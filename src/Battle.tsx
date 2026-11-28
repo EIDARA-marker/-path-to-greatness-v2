@@ -33,6 +33,7 @@ export default function Battle(){
   const [answerResult,setAnswerResult]=useState<any>(null);
   const [done,setDone]=useState(false);
   const [remaining,setRemaining]=useState(0);
+  const [restoredRoomId,setRestoredRoomId]=useState<string|null>(null);
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
 
@@ -64,13 +65,7 @@ export default function Battle(){
     setRoom(roomData);setPlayers(playerData??[]);setMessages(chatData??[]);setProfiles(profileMap);
     const {data:ratingData}=await client.from("battle_ratings").select("rating_scope,rating,wins,losses,draws").eq("user_id",user.id);
     setRatings(ratingData??[]);
-    if(roomData.status==="in_progress"&&!question&&!answerResult&&!done){
-      const {count}=await client.from("battle_answers").select("id",{count:"exact",head:true}).eq("room_id",roomId).eq("user_id",user.id);
-      const next=(count??0)+1;
-      setQuestionOrder(next);
-      if(next>roomData.question_count)setDone(true);
-    }
-  },[client,roomId,user,question,answerResult,done]);
+  },[client,roomId,user]);
 
   useEffect(()=>{
     if(!client)return;
@@ -122,8 +117,24 @@ export default function Battle(){
   },[client,roomId,room]);
 
   useEffect(()=>{
-    if(room?.status==="in_progress"&&!question&&!answerResult&&!done&&!busy)void loadQuestion(questionOrder);
-  },[room?.status,questionOrder,question,answerResult,done,busy,loadQuestion]);
+    if(!client||!roomId||!user||room?.status!=="in_progress"||restoredRoomId===roomId)return;
+    let active=true;
+    (async()=>{
+      const {count}=await client.from("battle_answers").select("id",{count:"exact",head:true}).eq("room_id",roomId).eq("user_id",user.id);
+      if(!active)return;
+      const next=(count??0)+1;
+      setQuestionOrder(next);setDone(next>room.question_count);setRestoredRoomId(roomId);
+    })();
+    return()=>{active=false};
+  },[client,roomId,user,room?.status,room?.question_count,restoredRoomId]);
+
+  useEffect(()=>{
+    if(room?.status==="in_progress"&&restoredRoomId===roomId&&!question&&!answerResult&&!done&&!busy)void loadQuestion(questionOrder);
+  },[room?.status,roomId,restoredRoomId,questionOrder,question,answerResult,done,busy,loadQuestion]);
+
+  useEffect(()=>{
+    if(room?.status==="in_progress"&&remaining===0){setDone(true);setQuestion(null);setAnswerResult(null);}
+  },[room?.status,remaining]);
 
   const createRoom=async()=>{
     if(!client||!user)return;
@@ -161,7 +172,7 @@ export default function Battle(){
     setBusy(true);setNotice("");
     const {error}=await client.rpc("battle_start_room",{p_room_id:roomId});setBusy(false);
     if(error){setNotice(error.message||"Jangni boshlash imkoni bo‘lmadi.");return;}
-    setQuestionOrder(1);setQuestion(null);setAnswerResult(null);setDone(false);await loadRoom();
+    setQuestionOrder(1);setQuestion(null);setAnswerResult(null);setDone(false);setRestoredRoomId(null);await loadRoom();
   };
 
   const submitAnswer=async(value:string)=>{
@@ -193,7 +204,7 @@ export default function Battle(){
     else await loadRoom();
   };
 
-  const leaveRoom=()=>{setRoomId(null);setRoom(null);setPlayers([]);setMessages([]);setQuestion(null);setAnswerResult(null);setDone(false);setQuestionOrder(1);setRoomCode("");setNotice("");void loadLobby();};
+  const leaveRoom=()=>{setRoomId(null);setRestoredRoomId(null);setRoom(null);setPlayers([]);setMessages([]);setQuestion(null);setAnswerResult(null);setDone(false);setQuestionOrder(1);setRoomCode("");setNotice("");void loadLobby();};
 
   if(!client)return <section className="battle-page"><h1>Battle / Jang</h1><p>Supabase ulanmagan.</p></section>;
   if(!user)return <section className="battle-page"><h1>Battle / Jang</h1><p>Jangda qatnashish uchun tizimga kiring.</p></section>;
