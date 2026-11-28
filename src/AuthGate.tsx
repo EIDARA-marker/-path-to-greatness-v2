@@ -9,7 +9,7 @@ async function ensureProfile(userId:string){
  const {data,error}=await client.from("profiles").select("id").eq("id",userId).maybeSingle();
  if(error)throw error;
  if(!data){
-  const {error:insertError}=await client.from("profiles").insert({id:userId,username:"learner_"+userId.replaceAll("-","").slice(0,12),display_name:"Learner"});
+  const {error:insertError}=await client.from("profiles").insert({id:userId,username:"learner_"+userId.replace(/-/g,"").slice(0,12),display_name:"Learner"});
   if(insertError)throw insertError;
  }
 }
