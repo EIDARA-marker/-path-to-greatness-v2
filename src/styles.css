@@ -105,3 +105,28 @@ body{background:radial-gradient(ellipse at 80% 0,#173c63 0,transparent 36%),radi
 .cards.course-grid button:nth-child(6){background:linear-gradient(135deg,#183d57,#0e1a2e)}
 @media(max-width:1000px){.cards.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.cards.course-grid{grid-template-columns:1fr}.cards.course-grid button{min-height:145px}.mobileNav{justify-content:flex-start}.mobileNav button{flex-basis:55px}}
+
+/* Neon winter visual theme inspired by the supplied reference */
+:root{--lime:#a5ff32;--winter-cyan:#48d9ff;--winter-blue:#3478ff}
+body{background:radial-gradient(ellipse at 78% 8%,#182d73 0,transparent 38%),radial-gradient(ellipse at 12% 28%,#35186a 0,transparent 34%),#050615}
+body::before,body::after{content:"";position:fixed;inset:-100vh 0 0;z-index:5;pointer-events:none;opacity:.3;background-image:radial-gradient(2px 2px at 10% 15%,#fff 99%,transparent),radial-gradient(2px 2px at 32% 42%,#c9f4ff 99%,transparent),radial-gradient(3px 3px at 77% 23%,#fff 99%,transparent),radial-gradient(2px 2px at 55% 64%,#d5eaff 99%,transparent),radial-gradient(2px 2px at 92% 83%,#fff 99%,transparent),radial-gradient(2px 2px at 21% 90%,#e8f6ff 99%,transparent);background-size:230px 260px;animation:ptgSnowDrift 20s linear infinite}
+body::after{opacity:.18;background-size:145px 170px;animation-duration:13s;animation-delay:-7s;background-position:40px 70px}
+@keyframes ptgSnowDrift{from{transform:translateY(0) translateX(0)}to{transform:translateY(100vh) translateX(35px)}}
+.sidebar,header,.mobileNav{backdrop-filter:blur(16px)}
+.sidebar{background:#07091be8;border-right-color:#254b9b;box-shadow:3px 0 24px #163c9230}
+.hero,.word,.battle-panel,.vocab-filters,.cards button,.home-help,.example,.flashcard,.match-grid button,.battle-lobby-item,.battle-player-list>div{box-shadow:0 0 14px #296bff16,0 0 1px #65baff55}
+.hero,.word,.cards button,.battle-panel,.home-help{border-color:#3569d9}
+.cards button:hover,.battle-panel:hover{border-color:#5aabff;box-shadow:0 0 18px #248dff40,0 0 24px #5d33ff24}
+.hero.home-hero{box-shadow:0 0 25px #345bff35,inset 0 0 24px #3e6aff14;background:linear-gradient(120deg,#0c1230,#13275b 56%,#17113c)}
+.cards.course-grid button{background:linear-gradient(140deg,#111e49,#0c1027);border-color:#274b9d}
+.cards.course-grid button:nth-child(2){background:linear-gradient(140deg,#1a174d,#0c1027)}
+.cards.course-grid button:nth-child(3){background:linear-gradient(140deg,#102b4c,#0c1027)}
+.cards.course-grid button:nth-child(4){background:linear-gradient(140deg,#17294f,#0c1027)}
+.cards.course-grid button:nth-child(5){background:linear-gradient(140deg,#19234a,#0c1027)}
+.cards.course-grid button:nth-child(6){background:linear-gradient(140deg,#122b54,#0c1027)}
+.cards.course-grid button.shop-home-card{background:linear-gradient(140deg,#29205a,#11102c);border-color:#8b62ff;box-shadow:0 0 16px #8151ff35}
+button.lime,.lime,.battle-primary{box-shadow:0 0 15px #79ff3940}
+.mobileNav{border-top-color:#2858a8;box-shadow:0 -8px 26px #246cff20}
+.mobileNav button.active{filter:drop-shadow(0 0 6px #9aff32)}
+.auth-panel{border-color:#386be3;box-shadow:0 0 35px #347bff30}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
