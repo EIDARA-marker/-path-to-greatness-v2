@@ -84,3 +84,7 @@
 .battle-final-list small{grid-column:1/-1;color:#9e96b5;font-size:10px}
 @media(max-width:850px){.battle-home-grid,.battle-room-layout{grid-template-columns:1fr}.battle-side-panel{min-height:320px}}
 @media(max-width:560px){.battle-heading{align-items:flex-start}.battle-heading h1{font-size:23px}.battle-panel{padding:13px}.battle-settings-grid{grid-template-columns:1fr 1fr}.battle-topic-list{grid-template-columns:1fr}.battle-answer-options{grid-template-columns:1fr}.battle-room-top{align-items:flex-start}.battle-room-meta{width:100%}.battle-join-row{flex-direction:column}}
+
+.battle-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.battle-rating-strip{display:flex;gap:6px;flex-wrap:wrap}
+.battle-rating-strip span{padding:8px 10px;border:1px solid #3b3158;background:#1a1631;border-radius:9px;color:#d9d0ef;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
