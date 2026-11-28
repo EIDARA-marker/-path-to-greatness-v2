@@ -1,0 +1,30 @@
+import {supabaseClient} from "./supabase";
+
+export type LessonKind = "vocabulary" | "grammar";
+export type LessonStatus = "started" | "completed";
+
+export async function saveLessonProgress(
+  lessonKind: LessonKind,
+  lessonId: string,
+  status: LessonStatus,
+  score?: number,
+): Promise<void> {
+  if (!supabaseClient || !lessonId) return;
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) return;
+
+  const payload = {
+    user_id: user.id,
+    lesson_kind: lessonKind,
+    lesson_id: lessonId,
+    status,
+    score: typeof score === "number" ? Math.max(0, Math.min(100, Math.round(score))) : null,
+    last_seen_at: new Date().toISOString(),
+    completed_at: status === "completed" ? new Date().toISOString() : null,
+  };
+  const { error } = await supabaseClient
+    .from("lesson_progress")
+    .upsert(payload, { onConflict: "user_id,lesson_kind,lesson_id" });
+  if (error) throw error;
+}
