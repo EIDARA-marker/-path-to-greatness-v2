@@ -7,120 +7,235 @@
       "title": "A1: Be (am/is/are)",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "‘Be’ fe’li odam yoki narsaning kimligi, holati, yoshi, kasbi yoki joylashuvini aytish uchun ishlatiladi. Hozirgi zamonda I bilan am, he/she/it bilan is, you/we/they bilan are ishlatiladi.",
+      "structure": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+      "whenToUse": "Kimligini, qayerdaligini, qanday holatda ekanini yoki kasbini aytganda.",
+      "examples": [
+        {
+          "en": "I am a student.",
+          "uz": "Men o‘quvchiman."
+        },
+        {
+          "en": "She is at home.",
+          "uz": "U uyda."
+        },
+        {
+          "en": "They are happy.",
+          "uz": "Ular xursand."
+        }
+      ],
+      "commonMistakes": [
+        "I is ... (to‘g‘risi: I am ...)",
+        "She are ... (to‘g‘risi: She is ...)"
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 2,
       "title": "A1: Subject pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Subject pronoun gapda ish-harakatni bajaruvchi shaxs yoki narsani bildiradi. Otni takrorlamaslik uchun ishlatiladi.",
+      "structure": "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
+      "whenToUse": "Gapning egasini ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "Ali is here. He is happy.",
+          "uz": "Ali shu yerda. U xursand."
+        },
+        {
+          "en": "My friends study. They study English.",
+          "uz": "Do‘stlarim o‘qiydi. Ular ingliz tilini o‘rganadi."
+        }
+      ],
+      "commonMistakes": [
+        "Subject va object shakllarini almashtirish: me go (xato), I go (to‘g‘ri)."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 3,
       "title": "A1: Object pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Object pronouns fe’l yoki predlogdan keyin kelib, harakat kimga yoki nimaga qaratilganini bildiradi.",
+      "structure": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+      "whenToUse": "Fe’lning to‘ldiruvchisi yoki predlogdan keyingi olmosh sifatida.",
+      "examples": [
+        {
+          "en": "She called me.",
+          "uz": "U menga qo‘ng‘iroq qildi."
+        },
+        {
+          "en": "I talked to them.",
+          "uz": "Men ular bilan gaplashdim."
+        }
+      ],
+      "commonMistakes": [
+        "I saw he (xato); I saw him (to‘g‘ri)."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 4,
       "title": "A1: Possessive adjectives",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Possessive adjectives biror narsa kimga tegishli ekanini bildiradi va ot oldidan ishlatiladi.",
+      "structure": "my, your, his, her, its, our, their + noun.",
+      "whenToUse": "Egalikni ot bilan birga ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "This is my bag.",
+          "uz": "Bu mening sumkam."
+        },
+        {
+          "en": "Their house is big.",
+          "uz": "Ularning uyi katta."
+        }
+      ],
+      "commonMistakes": [
+        "my book o‘rniga mine book deyish; mine ot bilan ishlatilmaydi."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 5,
       "title": "A1: Possessive pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Possessive pronouns egalikni bildiradi, lekin undan keyin ot kelmaydi. U otli birikmani almashtiradi.",
+      "structure": "mine, yours, his, hers, ours, theirs.",
+      "whenToUse": "Otni takrorlamasdan egalikni aytganda.",
+      "examples": [
+        {
+          "en": "This book is mine.",
+          "uz": "Bu kitob meniki."
+        },
+        {
+          "en": "That seat is theirs.",
+          "uz": "Ana u joy ularniki."
+        }
+      ],
+      "commonMistakes": [
+        "This is mine book — xato. This is my book yoki This book is mine — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 6,
       "title": "A1: Articles a/an",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "A va an birlikdagi sanaladigan ot oldidan, odatda noma’lum yoki ilk bor tilga olinayotgan narsa uchun ishlatiladi. An unli tovushdan boshlanadigan talaffuz oldida, a undosh tovush oldida ishlatiladi.",
+      "structure": "a + consonant sound; an + vowel sound. a book, an apple, an hour.",
+      "whenToUse": "Bir dona sanaladigan otni umumiy yoki ilk bor tanishtirganda.",
+      "examples": [
+        {
+          "en": "I have a dog.",
+          "uz": "Menda it bor."
+        },
+        {
+          "en": "She ate an apple.",
+          "uz": "U olma yedi."
+        }
+      ],
+      "commonMistakes": [
+        "a hour (xato); an hour (to‘g‘ri). Artikl harfga emas, tovushga qarab tanlanadi."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 7,
       "title": "A1: The definite article",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "The tinglovchi qaysi narsa haqida gap ketayotganini biladigan, aniq yoki kontekstdan ma’lum ot oldidan ishlatiladi. Shuningdek, ayrim yagona obyektlar va superlativlar bilan keladi.",
+      "structure": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+      "whenToUse": "Aniq narsa, oldin tilga olingan narsa yoki yagona obyekt haqida.",
+      "examples": [
+        {
+          "en": "Close the door, please.",
+          "uz": "Iltimos, eshikni yop."
+        },
+        {
+          "en": "The sun is bright.",
+          "uz": "Quyosh yorqin."
+        }
+      ],
+      "commonMistakes": [
+        "Umumiy ma’nodagi plural/countable va uncountable otlar oldiga asossiz the qo‘yish."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 8,
       "title": "A1: Singular and plural nouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Ko‘p otlarning ko‘pligi -s qo‘shish bilan yasaladi. -s, -sh, -ch, -x bilan tugagan ayrim otlarga -es qo‘shiladi. Ba’zi otlar irregular shaklga ega.",
+      "structure": "book → books; bus → buses; child → children; man → men.",
+      "whenToUse": "Bir nechta odam yoki narsani bildirganda.",
+      "examples": [
+        {
+          "en": "Two books are on the table.",
+          "uz": "Stol ustida ikkita kitob bor."
+        },
+        {
+          "en": "The children are playing.",
+          "uz": "Bolalar o‘ynayapti."
+        }
+      ],
+      "commonMistakes": [
+        "childs (xato) — children (to‘g‘ri); informations odatda ishlatilmaydi, information sanalmaydigan ot."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 9,
       "title": "A1: This/that/these/those",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "This/these yaqin narsalarni, that/those uzoq narsalarni ko‘rsatadi. This va that birlik, these va those ko‘plik bilan ishlatiladi.",
+      "structure": "this + singular; that + singular; these + plural; those + plural.",
+      "whenToUse": "Narsani masofa va soniga qarab ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "This is my pen.",
+          "uz": "Bu mening ruchkam."
+        },
+        {
+          "en": "Those are our shoes.",
+          "uz": "Ana ular bizning oyoq kiyimlarimiz."
+        }
+      ],
+      "commonMistakes": [
+        "These book (xato) — these books (to‘g‘ri)."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 10,
       "title": "A1: There is/there are",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "There is/there are biror joyda narsa yoki odam mavjudligini aytish uchun ishlatiladi. There is birlik va sanalmaydigan ot bilan, there are ko‘plik bilan ishlatiladi.",
+      "structure": "There is + singular/uncountable; There are + plural. Questions: Is there…? Are there…?",
+      "whenToUse": "Joyda mavjud narsalarni aytish yoki so‘rashda.",
+      "examples": [
+        {
+          "en": "There is a book on the desk.",
+          "uz": "Stol ustida kitob bor."
+        },
+        {
+          "en": "There are two windows.",
+          "uz": "Ikkita deraza bor."
+        }
+      ],
+      "commonMistakes": [
+        "There is two books (xato) — There are two books (to‘g‘ri)."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 11,
