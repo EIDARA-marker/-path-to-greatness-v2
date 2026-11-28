@@ -4,7 +4,7 @@ import { Search, Plus, Send, Users, Megaphone, MessageCircle, ArrowLeft, Papercl
 
 type Profile = { id:string; username:string|null; display_name:string; avatar_url:string|null; pro_active?:boolean };
 type Chat = { id:string; type:"direct"|"group"|"channel"; title:string|null; last_message_at:string|null; created_at:string; other?:Profile; members?:Profile[]; role?:string };
-type Msg = { id:string; conversation_id:string; sender_id:string; body:string; message_type:string; created_at:string; edited_at:string|null; deleted_at:string|null };
+type Msg = { id:string; conversation_id:string; sender_id:string; body:string; message_type:string; created_at:string; edited_at:string|null; deleted_at:string|null; reply_to_id?:string|null };
 type Story = { id:string; user_id:string; media_path:string; media_type:"image"|"video"; caption:string; expires_at:string; profile?:Profile };
 
 export default function Messenger(){
@@ -25,7 +25,7 @@ export default function Messenger(){
  const [showCreate,setShowCreate]=useState<"group"|"channel"|null>(null);
  const [newTitle,setNewTitle]=useState("");
  const [newDescription,setNewDescription]=useState("");
- const [activePanel,setActivePanel]=useState<"chats"|"people"|"stories">("chats");
+ const [activePanel,setActivePanel]=useState<"chats"|"people"|"stories"|"channels">("chats");
  const [editing,setEditing]=useState<string|null>(null);
  const [editDraft,setEditDraft]=useState("");
  const [uploadBusy,setUploadBusy]=useState(false);
