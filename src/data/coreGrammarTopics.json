@@ -103,6 +103,10 @@
         {
           "en": "My friends study. They study English.",
           "uz": "Do‘stlarim o‘qiydi. Ular ingliz tilini o‘rganadi."
+        },
+        {
+          "en": "We are learning English together.",
+          "uz": "Biz ingliz tilini birgalikda o‘rganyapmiz."
         }
       ],
       "commonMistakes": [
@@ -183,6 +187,10 @@
         {
           "en": "I talked to them.",
           "uz": "Men ular bilan gaplashdim."
+        },
+        {
+          "en": "Can you help us?",
+          "uz": "Bizga yordam bera olasanmi?"
         }
       ],
       "commonMistakes": [
@@ -263,6 +271,10 @@
         {
           "en": "Their house is big.",
           "uz": "Ularning uyi katta."
+        },
+        {
+          "en": "Our classroom is on the second floor.",
+          "uz": "Bizning sinfxonamiz ikkinchi qavatda."
         }
       ],
       "commonMistakes": [
@@ -343,6 +355,10 @@
         {
           "en": "That seat is theirs.",
           "uz": "Ana u joy ularniki."
+        },
+        {
+          "en": "This seat is yours.",
+          "uz": "Bu joy seniki."
         }
       ],
       "commonMistakes": [
@@ -423,6 +439,10 @@
         {
           "en": "She ate an apple.",
           "uz": "U olma yedi."
+        },
+        {
+          "en": "He is an engineer.",
+          "uz": "U muhandis."
         }
       ],
       "commonMistakes": [
@@ -503,6 +523,10 @@
         {
           "en": "The sun is bright.",
           "uz": "Quyosh yorqin."
+        },
+        {
+          "en": "The moon looks bright tonight.",
+          "uz": "Bugun kechqurun oy yorqin ko‘rinadi."
         }
       ],
       "commonMistakes": [
@@ -583,6 +607,10 @@
         {
           "en": "The children are playing.",
           "uz": "Bolalar o‘ynayapti."
+        },
+        {
+          "en": "One child is playing; two children are reading.",
+          "uz": "Bitta bola o‘ynayapti; ikkita bola o‘qiyapti."
         }
       ],
       "commonMistakes": [
@@ -663,6 +691,10 @@
         {
           "en": "Those are our shoes.",
           "uz": "Ana ular bizning oyoq kiyimlarimiz."
+        },
+        {
+          "en": "Those houses are very old.",
+          "uz": "Ana u uylar juda eski."
         }
       ],
       "commonMistakes": [
@@ -743,6 +775,10 @@
         {
           "en": "There are two windows.",
           "uz": "Ikkita deraza bor."
+        },
+        {
+          "en": "There are two windows in my room.",
+          "uz": "Xonamda ikkita deraza bor."
         }
       ],
       "commonMistakes": [
