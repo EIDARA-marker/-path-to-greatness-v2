@@ -1,6 +1,6 @@
 {
   "scope": "Required core grammar only",
-  "note": "Topic catalog for required A1-C2 lessons. Full Uzbek explanations, structures, examples, and common mistakes remain to be authored per topic; not yet complete.",
+  "note": "A1-C2 core grammar lessons are authored progressively; each published topic must include a complete Uzbek explanation, structure, usage, examples and common mistakes.",
   "topics": [
     {
       "id": 1,
@@ -242,120 +242,320 @@
       "title": "A1: Have got",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Have got va has got egalik, oilaviy munosabat, tashqi belgi yoki mavjud xususiyatni ifodalaydi. I/you/we/they bilan have got, he/she/it bilan has got ishlatiladi. Inkor shakli haven't got/hasn't got; savolda have/has egadan oldinga chiqadi. Bu shakl ayniqsa Britaniya ingliz tilida keng qo‘llanadi.",
+      "structure": "I/You/We/They have got + noun. He/She/It has got + noun. Negative: haven't got / hasn't got. Question: Have/Has + subject + got ...?",
+      "whenToUse": "Biror narsaga egalik, qarindoshlik, tashqi belgi yoki xususiyatni aytishda.",
+      "examples": [
+        {
+          "en": "I have got two sisters.",
+          "uz": "Mening ikkita opam/singlim bor."
+        },
+        {
+          "en": "He has got blue eyes.",
+          "uz": "Uning ko‘zlari ko‘k."
+        },
+        {
+          "en": "Have they got a new car?",
+          "uz": "Ularda yangi mashina bormi?"
+        },
+        {
+          "en": "She hasn't got a bicycle.",
+          "uz": "Uning velosipedi yo‘q."
+        }
+      ],
+      "commonMistakes": [
+        "She have got a cat — xato; She has got a cat — to‘g‘ri.",
+        "Have got bilan do/does ni qo‘shmang: Have you got ...? shaklidan foydalaning."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 12,
       "title": "A1: Present simple affirmative",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Simple odat, muntazam ish, umumiy haqiqat va doimiy holatlarni ifodalaydi. I/you/we/they bilan fe’lning asosiy shakli ishlatiladi; he/she/it bilan fe’lga odatda -s yoki -es qo‘shiladi. Uchinchi shaxsda have → has, go → goes kabi o‘zgarishlarga e’tibor bering.",
+      "structure": "I/You/We/They + base verb. He/She/It + verb-s/es. Example: I work; she works.",
+      "whenToUse": "Kundalik odatlar, jadval, ilmiy yoki umumiy haqiqatlar va doimiy holatlarni aytganda.",
+      "examples": [
+        {
+          "en": "I study English every day.",
+          "uz": "Men har kuni ingliz tilini o‘rganaman."
+        },
+        {
+          "en": "My brother plays football on Sundays.",
+          "uz": "Akam yakshanba kunlari futbol o‘ynaydi."
+        },
+        {
+          "en": "Water boils at 100°C at sea level.",
+          "uz": "Dengiz sathida suv 100°C da qaynaydi."
+        },
+        {
+          "en": "The bus leaves at eight.",
+          "uz": "Avtobus soat sakkizda jo‘naydi."
+        }
+      ],
+      "commonMistakes": [
+        "He play tennis — xato; He plays tennis — to‘g‘ri.",
+        "I goes to school — xato; I go to school — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 13,
       "title": "A1: Present simple negatives",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Simple inkor gapida I/you/we/they bilan do not (don't), he/she/it bilan does not (doesn't) ishlatiladi. Yordamchi fe’ldan keyin asosiy fe’l doimo boshlang‘ich shaklda qoladi. Doesn't ishlatilganda asosiy fe’lga -s qo‘shilmaydi.",
+      "structure": "Subject + don't/doesn't + base verb + ...",
+      "whenToUse": "Odat yoki holat sodir bo‘lmasligini, kimdir biror ishni qilmasligini aytganda.",
+      "examples": [
+        {
+          "en": "I don't drink coffee.",
+          "uz": "Men qahva ichmayman."
+        },
+        {
+          "en": "She doesn't live here.",
+          "uz": "U bu yerda yashamaydi."
+        },
+        {
+          "en": "They don't watch TV in the morning.",
+          "uz": "Ular ertalab televizor ko‘rishmaydi."
+        },
+        {
+          "en": "Tom doesn't speak French.",
+          "uz": "Tom fransuz tilida gapirmaydi."
+        }
+      ],
+      "commonMistakes": [
+        "She doesn't likes tea — xato; She doesn't like tea — to‘g‘ri.",
+        "I no understand — xato; I don't understand — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 14,
       "title": "A1: Present simple questions",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Simple savollarida do yoki does gap boshiga chiqadi. Do I/you/we/they bilan, does he/she/it bilan ishlatiladi. Does dan keyin asosiy fe’lga -s qo‘shilmaydi. Qisqa javoblarda Yes/No dan keyin tegishli yordamchi fe’l takrorlanadi.",
+      "structure": "Do/Does + subject + base verb + ...? Short answers: Yes, I do. / No, she doesn't.",
+      "whenToUse": "Odatlar, kundalik ishlar yoki umumiy holatlar haqida ha/yo‘q javobli savol berganda.",
+      "examples": [
+        {
+          "en": "Do you play chess?",
+          "uz": "Sen shaxmat o‘ynaysanmi?"
+        },
+        {
+          "en": "Does your sister study English?",
+          "uz": "Singling ingliz tilini o‘rganadimi?"
+        },
+        {
+          "en": "Do they work on Saturdays?",
+          "uz": "Ular shanba kunlari ishlashadimi?"
+        },
+        {
+          "en": "Does he drive to school?",
+          "uz": "U maktabga mashinada boradimi?"
+        }
+      ],
+      "commonMistakes": [
+        "Does she works here? — xato; Does she work here? — to‘g‘ri.",
+        "You like music? — boshlang‘ich darajadagi standart shakl emas; Do you like music? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 15,
       "title": "A1: Wh- questions",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Wh- savollar ma’lumot olish uchun ishlatiladi. What — nima, where — qayerda/qayerga, when — qachon, who — kim, why — nima uchun, which — qaysi, how — qanday/qay tarzda ma’nolarini beradi. Present Simple da odatda Wh- so‘zidan keyin do/does, so‘ng ega va asosiy fe’l keladi.",
+      "structure": "Wh-word + do/does + subject + base verb? Example: Where do you live?",
+      "whenToUse": "Shaxs, joy, vaqt, sabab, tanlov yoki usul haqida aniq ma’lumot so‘raganda.",
+      "examples": [
+        {
+          "en": "Where do you live?",
+          "uz": "Qayerda yashaysan?"
+        },
+        {
+          "en": "What does she do after school?",
+          "uz": "U maktabdan keyin nima qiladi?"
+        },
+        {
+          "en": "Why do they learn English?",
+          "uz": "Ular nima uchun ingliz tilini o‘rganishadi?"
+        },
+        {
+          "en": "When does the lesson start?",
+          "uz": "Dars qachon boshlanadi?"
+        }
+      ],
+      "commonMistakes": [
+        "Where you live? — xato; Where do you live? — to‘g‘ri.",
+        "What does he wants? — xato; What does he want? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 16,
       "title": "A1: Yes/no questions",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Yes/No questions javobi odatda yes yoki no bo‘ladigan savollardir. Present Simple da do/does, be fe’lida am/is/are, can bilan esa can egadan oldinga chiqadi. Savol tuzishda gapdagi yordamchi fe’lni aniqlash muhim; bitta savolda keraksiz ikkita yordamchi fe’l ishlatilmaydi.",
+      "structure": "Do/Does + subject + verb? / Am-Is-Are + subject ...? / Can + subject + verb?",
+      "whenToUse": "Biror holat, odat, joylashuv, qobiliyat yoki ruxsatni tasdiqlash yoki inkor etishni so‘raganda.",
+      "examples": [
+        {
+          "en": "Are you ready?",
+          "uz": "Tayyormisan?"
+        },
+        {
+          "en": "Does he work here?",
+          "uz": "U shu yerda ishlaydimi?"
+        },
+        {
+          "en": "Can your brother swim?",
+          "uz": "Ukang suza oladimi?"
+        },
+        {
+          "en": "Is the library open?",
+          "uz": "Kutubxona ochiqmi?"
+        }
+      ],
+      "commonMistakes": [
+        "Do you are tired? — xato; Are you tired? — to‘g‘ri.",
+        "Can she to drive? — xato; Can she drive? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 17,
       "title": "A1: Imperatives",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Imperative buyruq, ko‘rsatma, iltimos yoki maslahat berish uchun ishlatiladi. Ijobiy shaklda fe’lning asosiy shakli bilan boshlanadi va ega odatda aytilmaydi. Inkor buyruqda Don't + fe’l ishlatiladi. Muloyimlik uchun please qo‘shish mumkin.",
+      "structure": "Base verb + ... . Negative: Don't + base verb + ... . Polite form: Please + imperative.",
+      "whenToUse": "Ko‘rsatma, yo‘l-yo‘riq, iltimos, ogohlantirish yoki qisqa maslahat berganda.",
+      "examples": [
+        {
+          "en": "Open your book, please.",
+          "uz": "Iltimos, kitobingni och."
+        },
+        {
+          "en": "Turn left at the next street.",
+          "uz": "Keyingi ko‘chadan chapga buril."
+        },
+        {
+          "en": "Don't touch the hot pan.",
+          "uz": "Issiq tovaga tegma."
+        },
+        {
+          "en": "Be careful!",
+          "uz": "Ehtiyot bo‘l!"
+        }
+      ],
+      "commonMistakes": [
+        "You open the door! — oddiy buyruqda ortiqcha; Open the door! — tabiiy shakl.",
+        "Don't to run — xato; Don't run — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 18,
       "title": "A1: Can for ability and permission",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Can modal fe’li qobiliyat yoki imkoniyatni, shuningdek ruxsat va oddiy iltimosni ifodalaydi. Undan keyin fe’lning asosiy shakli keladi; he/she/it bilan ham can o‘zgarmaydi. Inkor shakli cannot yoki can't, savolda can egadan oldinga chiqadi.",
+      "structure": "Subject + can + base verb. Negative: can't + base verb. Question: Can + subject + base verb?",
+      "whenToUse": "Qobiliyat, ruxsat, imkoniyat yoki oddiy iltimosni ifodalashda.",
+      "examples": [
+        {
+          "en": "I can ride a bicycle.",
+          "uz": "Men velosiped mina olaman."
+        },
+        {
+          "en": "She can speak three languages.",
+          "uz": "U uchta tilda gaplasha oladi."
+        },
+        {
+          "en": "Can I use your pen?",
+          "uz": "Ruchkangizdan foydalansam bo‘ladimi?"
+        },
+        {
+          "en": "You can't park here.",
+          "uz": "Bu yerda mashina qo‘yish mumkin emas."
+        }
+      ],
+      "commonMistakes": [
+        "He cans swim — xato; He can swim — to‘g‘ri.",
+        "She can to sing — xato; She can sing — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 19,
       "title": "A1: Like/love/hate + noun or -ing",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Like, love va hate yoqtirish, sevish yoki yoqtirmaslikni ifodalaydi. Ulardan keyin ot yoki gerund (-ing bilan tugaydigan fe’l shakli) kelishi mumkin. Umumiy yoqtirish haqida gapirganda like/love/hate + -ing juda keng tarqalgan. Bu mavzuda -ing shaklini Present Continuous bilan adashtirmang.",
+      "structure": "like/love/hate + noun OR like/love/hate + verb-ing",
+      "whenToUse": "Mashg‘ulotlar, taomlar, fanlar yoki boshqa narsalarga munosabat va didni aytganda.",
+      "examples": [
+        {
+          "en": "I love music.",
+          "uz": "Men musiqani juda yaxshi ko‘raman."
+        },
+        {
+          "en": "She likes reading before bed.",
+          "uz": "U uxlashdan oldin kitob o‘qishni yoqtiradi."
+        },
+        {
+          "en": "They hate waiting for buses.",
+          "uz": "Ular avtobus kutishni yomon ko‘rishadi."
+        },
+        {
+          "en": "He doesn't like spicy food.",
+          "uz": "U achchiq ovqatni yoqtirmaydi."
+        }
+      ],
+      "commonMistakes": [
+        "I enjoy to read / I like read — xato; I like reading — to‘g‘ri.",
+        "He like football — xato; He likes football — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 20,
       "title": "A1: Adverbs of frequency",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Frequency adverbs ish-harakat qanchalik tez-tez sodir bo‘lishini bildiradi: always, usually, often, sometimes, rarely, never. Oddiy asosiy fe’ldan oldin, be fe’lidan keyin keladi. Usually, often kabi so‘zlar gap boshida yoki oxirida ham urg‘u uchun ishlatilishi mumkin, ammo boshlang‘ich qoida — fe’l oldi/be dan keyin.",
+      "structure": "Subject + frequency adverb + main verb. With be: Subject + am/is/are + frequency adverb.",
+      "whenToUse": "Kundalik tartib, odat va muntazamlik darajasini tasvirlaganda.",
+      "examples": [
+        {
+          "en": "I usually get up at seven.",
+          "uz": "Men odatda soat yettida turaman."
+        },
+        {
+          "en": "She is always polite.",
+          "uz": "U har doim odobli."
+        },
+        {
+          "en": "We sometimes play board games.",
+          "uz": "Biz ba’zan stol o‘yinlarini o‘ynaymiz."
+        },
+        {
+          "en": "He never drinks coffee.",
+          "uz": "U hech qachon qahva ichmaydi."
+        }
+      ],
+      "commonMistakes": [
+        "I go always to school — odatiy tartibda xato; I always go to school — to‘g‘ri.",
+        "She always is happy — odatiy tartibda noqulay; She is always happy — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 21,
