@@ -66,12 +66,12 @@ export default function Battle(){
     if(roomError){setNotice("Xona ma’lumotlarini yuklab bo‘lmadi.");return;}
     const [{data:playerData},{data:chatData}] = await Promise.all([
       client.from("battle_room_players").select("*").eq("room_id",roomId).order("joined_at"),
-      client.from("battle_chat_messages").select("*").eq("room_id",roomId).order("created_at",{ascending:true}).limit(60)
+      client.from("battle_chat_messages").select("*").eq("room_id",roomId).order("created_at",{ascending:false}).limit(60)
     ]);
     const ids=(playerData??[]).map((p:any)=>p.user_id);
     const {data:profileData}=ids.length?await client.from("profiles").select("id,username,display_name").in("id",ids):{data:[]};
     const profileMap=Object.fromEntries((profileData??[]).map((p:any)=>[p.id,p]));
-    setRoom(roomData);setPlayers(playerData??[]);setMessages(chatData??[]);setProfiles(profileMap);
+    setRoom(roomData);setPlayers(playerData??[]);setMessages([...(chatData??[])].reverse());setProfiles(profileMap);
     const {data:ratingData}=await client.from("battle_ratings").select("rating_scope,rating,wins,losses,draws").eq("user_id",user.id);
     setRatings(ratingData??[]);
   },[client,roomId,user]);
