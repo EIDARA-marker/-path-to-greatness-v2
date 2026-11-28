@@ -1,0 +1,81 @@
+import {useCallback,useEffect,useMemo,useState} from "react";
+import {supabaseClient} from "./lib/supabase";
+import {Plus,Save,Trash2,RefreshCw,ShieldCheck,Lock} from "lucide-react";
+
+type Field={key:string;label:string;kind?:"text"|"number"|"textarea"|"json"|"boolean";required?:boolean;placeholder?:string};
+type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string};
+const configs:Config[]=[
+ {key:"units",label:"Vocabulary · Units",table:"vocab_units",order:"unit_number",titleField:"title",fields:[
+  {key:"title",label:"Unit nomi",required:true},{key:"description",label:"Tavsif",kind:"textarea"},{key:"cefr_level",label:"CEFR",required:true,placeholder:"A1–C2"},{key:"book_source",label:"Manba"},{key:"unit_number",label:"Unit raqami",kind:"number",required:true},{key:"is_published",label:"Nashr qilingan",kind:"boolean"}]},
+ {key:"words",label:"Vocabulary · Words",table:"vocab_words",order:"sort_order",titleField:"word",fields:[
+  {key:"unit_id",label:"Unit ID",kind:"number",required:true},{key:"word",label:"English so‘z",required:true},{key:"pronunciation",label:"Talaffuz"},{key:"translation_uz",label:"O‘zbekcha tarjima",required:true},{key:"definition_en",label:"English definition",kind:"textarea"},{key:"example_en",label:"English example",kind:"textarea"},{key:"example_uz",label:"O‘zbekcha misol",kind:"textarea"},{key:"sort_order",label:"Tartib",kind:"number"}]},
+ {key:"grammar",label:"Grammar",table:"grammar_topics",order:"sort_order",titleField:"title",fields:[
+  {key:"title",label:"Mavzu nomi",required:true},{key:"cefr_level",label:"CEFR",required:true},{key:"explanation_uz",label:"O‘zbekcha to‘liq izoh",kind:"textarea",required:true},{key:"explanation_en",label:"English explanation",kind:"textarea"},{key:"examples",label:"Misollar (JSON)",kind:"json"},{key:"sort_order",label:"Tartib",kind:"number"},{key:"is_published",label:"Nashr qilingan",kind:"boolean"}]},
+ {key:"reading",label:"Reading",table:"reading_materials",order:"sort_order",titleField:"title",fields:[
+  {key:"title",label:"Matn sarlavhasi",required:true},{key:"cefr_level",label:"CEFR",required:true},{key:"passage",label:"Reading matni",kind:"textarea",required:true},{key:"translation_uz",label:"O‘zbekcha tarjima",kind:"textarea"},{key:"vocabulary_notes",label:"Savollar/izohlar (JSON)",kind:"json"},{key:"published",label:"Nashr qilingan",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]},
+ {key:"speaking",label:"Speaking",table:"speaking_prompts",order:"sort_order",titleField:"title",fields:[
+  {key:"title",label:"Topshiriq nomi",required:true},{key:"prompt",label:"Savol/topshiriq",kind:"textarea",required:true},{key:"cefr_level",label:"CEFR",required:true},{key:"suggested_duration_seconds",label:"Vaqt (soniya)",kind:"number"},{key:"guidance_uz",label:"O‘zbekcha ko‘rsatma",kind:"textarea"},{key:"published",label:"Nashr qilingan",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]},
+ {key:"writing",label:"Writing",table:"writing_tasks",order:"sort_order",titleField:"title",fields:[
+  {key:"title",label:"Topshiriq nomi",required:true},{key:"prompt",label:"Writing topshirig‘i",kind:"textarea",required:true},{key:"cefr_level",label:"CEFR",required:true},{key:"min_words",label:"Minimal so‘z",kind:"number"},{key:"max_words",label:"Maksimal so‘z",kind:"number"},{key:"guidance_uz",label:"O‘zbekcha ko‘rsatma",kind:"textarea"},{key:"published",label:"Nashr qilingan",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]},
+ {key:"questions",label:"Quiz questions",table:"quiz_questions",order:"sort_order",titleField:"prompt",fields:[
+  {key:"content_type",label:"Bo‘lim (vocabulary/grammar/reading)",required:true},{key:"cefr_level",label:"CEFR"},{key:"unit_id",label:"Unit ID",kind:"number"},{key:"grammar_topic_id",label:"Grammar topic ID",kind:"number"},{key:"reading_material_id",label:"Reading ID",kind:"number"},{key:"prompt",label:"Savol",kind:"textarea",required:true},{key:"choices",label:"Variantlar JSON",kind:"json",required:true},{key:"question_format",label:"Savol formati"},{key:"explanation_uz",label:"O‘zbekcha izoh",kind:"textarea"},{key:"points",label:"Ball",kind:"number"},{key:"published",label:"Nashr qilingan",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]}
+];
+function blankFor(config:Config){return Object.fromEntries(config.fields.map(f=>[f.key,f.kind==="json"?"[]":f.kind==="boolean"?false:""]));}
+export default function AdminPanel(){
+ const [allowed,setAllowed]=useState(false),[checking,setChecking]=useState(true),[section,setSection]=useState(configs[0].key);
+ const [rows,setRows]=useState<any[]>([]),[form,setForm]=useState<Record<string,any>>({}),[editing,setEditing]=useState<number|null>(null);
+ const [busy,setBusy]=useState(false),[notice,setNotice]=useState("");
+ const config=useMemo(()=>configs.find(x=>x.key===section)??configs[0],[section]);
+ const load=useCallback(async()=>{
+  if(!supabaseClient)return;
+  setBusy(true);
+  const {data,error}=await supabaseClient.from(config.table).select("*").order(config.order,{ascending:true}).limit(150);
+  if(error)setNotice(error.message);else setRows(data??[]);
+  setBusy(false);
+ },[config]);
+ useEffect(()=>{let live=true;(async()=>{if(!supabaseClient){if(live){setNotice("Supabase sozlamalari topilmadi.");setChecking(false);}return;}
+  const {data,error}=await supabaseClient.rpc("current_user_is_admin");
+  if(live){setAllowed(!error&&data===true);if(error)setNotice("Admin huquqini tekshirib bo‘lmadi: "+error.message);setChecking(false);}
+ })();return()=>{live=false};},[]);
+ useEffect(()=>{if(allowed)void load();},[allowed,load]);
+ const beginNew=()=>{setEditing(null);setForm(blankFor(config));setNotice("");};
+ const beginEdit=(row:any)=>{setEditing(Number(row.id));const next:Record<string,any>={};for(const f of config.fields){const value=row[f.key];next[f.key]=f.kind==="json"?JSON.stringify(value??[],null,2):value??(f.kind==="boolean"?false:"");}setForm(next);setNotice("");};
+ const save=async()=>{
+  if(!supabaseClient)return;
+  const payload:Record<string,any>={};
+  try{
+   for(const f of config.fields){const raw=form[f.key];if(f.required&&(raw===undefined||raw===null||String(raw).trim()===""))throw new Error(f.label+" maydoni majburiy.");
+    if(f.kind==="json")payload[f.key]=typeof raw==="string"?JSON.parse(raw||"[]"):raw;
+    else if(f.kind==="number")payload[f.key]=raw===""||raw===null?null:Number(raw);
+    else if(f.kind==="boolean")payload[f.key]=Boolean(raw);
+    else payload[f.key]=raw??"";
+   }
+  }catch(e:any){setNotice("Saqlash xatosi: "+(e.message||"Ma’lumotni tekshiring."));return;}
+  setBusy(true);setNotice("");
+  const result=editing===null?await supabaseClient.from(config.table).insert(payload):await supabaseClient.from(config.table).update(payload).eq("id",editing);
+  if(result.error)setNotice("Saqlanmadi: "+result.error.message);
+  else{setNotice("Ma’lumot muvaffaqiyatli saqlandi.");setForm({});setEditing(null);await load();}
+  setBusy(false);
+ };
+ const remove=async(id:number)=>{if(!supabaseClient||!window.confirm("Ushbu yozuvni o‘chirishni tasdiqlaysizmi?"))return;setBusy(true);const {error}=await supabaseClient.from(config.table).delete().eq("id",id);setNotice(error?"O‘chirish xatosi: "+error.message:"Yozuv o‘chirildi.");await load();setBusy(false);};
+ if(checking)return <div className="word"><p>Admin huquqi tekshirilmoqda…</p></div>;
+ if(!allowed)return <div className="word"><Lock/><h2>Ruxsat yo‘q</h2><p>Bu bo‘lim faqat tasdiqlangan Super Admin va administratorlar uchun.</p>{notice&&<div className="notice">{notice}</div>}</div>;
+ return <div className="word admin-panel">
+  <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Kontentni xavfsiz boshqarish · RLS orqali himoyalangan</small></div></div>
+  <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>
+  <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"16px 0"}}><b>{config.label}</b><span>{rows.length} ta yozuv (150 tagacha ko‘rsatiladi)</span><button onClick={beginNew}><Plus size={16}/> Yangi qo‘shish</button><button onClick={()=>void load()} disabled={busy}><RefreshCw size={16}/> Yangilash</button></div>
+  {notice&&<div className="notice">{notice}</div>}
+  {Object.keys(form).length>0&&<section className="example" style={{display:"grid",gap:10}}>
+   <h3>{editing===null?"Yangi yozuv":"Yozuvni tahrirlash"}</h3>
+   {config.fields.map(f=><label key={f.key} style={{display:"grid",gap:5}}>
+    <span>{f.label}{f.required?" *":""}</span>
+    {f.kind==="boolean"?<input type="checkbox" checked={Boolean(form[f.key])} onChange={e=>setForm(v=>({...v,[f.key]:e.target.checked}))}/>:f.kind==="textarea"||f.kind==="json"?<textarea rows={f.kind==="json"?5:4} value={String(form[f.key]??"")} placeholder={f.kind==="json"?"JSON formatida kiriting":""} onChange={e=>setForm(v=>({...v,[f.key]:e.target.value}))}/>:<input type={f.kind==="number"?"number":"text"} value={String(form[f.key]??"")} placeholder={f.placeholder??""} onChange={e=>setForm(v=>({...v,[f.key]:e.target.value}))}/>}
+   </label>)}
+   <div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button className="lime" onClick={()=>void save()} disabled={busy}><Save size={16}/> Saqlash</button><button onClick={()=>{setForm({});setEditing(null);}}>Bekor qilish</button></div>
+  </section>}
+  <div style={{display:"grid",gap:8,marginTop:14}}>{rows.map(row=><div key={row.id} className="example" style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"center",flexWrap:"wrap"}}>
+   <div><b>#{row.id} · {String(row[config.titleField]??"Untitled").slice(0,110)}</b><small style={{display:"block"}}>{row.cefr_level??row.content_type??""} {row.is_published===false||row.published===false?"· Draft":"· Published"}</small></div>
+   <div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(Number(row.id))} disabled={busy}><Trash2 size={15}/></button></div>
+  </div>)}</div>
+ </div>;
+}
