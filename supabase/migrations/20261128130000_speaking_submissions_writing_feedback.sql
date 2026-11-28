@@ -2,7 +2,8 @@
 create table if not exists public.speaking_submissions(
   id bigint generated always as identity primary key,
   user_id uuid not null references auth.users(id) on delete cascade,
-  prompt_id bigint not null references public.speaking_prompts(id) on delete restrict,
+  prompt_id bigint references public.speaking_prompts(id) on delete set null,
+  prompt_title text not null default '',
   response_text text not null,
   submitted_at timestamptz not null default now()
 );
