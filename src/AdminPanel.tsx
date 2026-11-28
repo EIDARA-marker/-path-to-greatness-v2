@@ -59,7 +59,7 @@ export default function AdminPanel(){
   else{setNotice("Ma’lumot muvaffaqiyatli saqlandi.");setForm({});setEditing(null);await load();}
   setBusy(false);
  };
- const remove=async(id:number)=>{if(!supabaseClient||!window.confirm("Ushbu yozuvni o‘chirishni tasdiqlaysizmi?"))return;setBusy(true);const {error}=await supabaseClient.from(config.table).delete().eq("id",id);setNotice(error?"O‘chirish xatosi: "+error.message:"Yozuv o‘chirildi.");await load();setBusy(false);};
+ const remove=async(id:string|number)=>{if(!supabaseClient||!window.confirm("Ushbu yozuvni o‘chirishni tasdiqlaysizmi?"))return;setBusy(true);const {error}=await supabaseClient.from(config.table).delete().eq("id",id);setNotice(error?"O‘chirish xatosi: "+error.message:"Yozuv o‘chirildi.");await load();setBusy(false);};
  if(checking)return <div className="word"><p>Admin huquqi tekshirilmoqda…</p></div>;
  if(!allowed)return <div className="word"><Lock/><h2>Ruxsat yo‘q</h2><p>Bu bo‘lim faqat tasdiqlangan Super Admin va administratorlar uchun.</p>{notice&&<div className="notice">{notice}</div>}</div>;
  return <div className="word admin-panel">
