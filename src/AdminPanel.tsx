@@ -25,7 +25,7 @@ const configs:Config[]=[
 function blankFor(config:Config){return Object.fromEntries(config.fields.map(f=>[f.key,f.kind==="json"?"[]":f.kind==="boolean"?false:""]));}
 export default function AdminPanel(){
  const [allowed,setAllowed]=useState(false),[checking,setChecking]=useState(true),[section,setSection]=useState(configs[0].key);
- const [rows,setRows]=useState<any[]>([]),[form,setForm]=useState<Record<string,any>>({}),[editing,setEditing]=useState<number|null>(null);
+ const [rows,setRows]=useState<any[]>([]),[form,setForm]=useState<Record<string,any>>({}),[editing,setEditing]=useState<string|number|null>(null);
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  const config=useMemo(()=>configs.find(x=>x.key===section)??configs[0],[section]);
  const load=useCallback(async()=>{
@@ -41,7 +41,7 @@ export default function AdminPanel(){
  })();return()=>{live=false};},[]);
  useEffect(()=>{if(allowed)void load();},[allowed,load]);
  const beginNew=()=>{setEditing(null);setForm(blankFor(config));setNotice("");};
- const beginEdit=(row:any)=>{setEditing(Number(row.id));const next:Record<string,any>={};for(const f of config.fields){const value=row[f.key];next[f.key]=f.kind==="json"?JSON.stringify(value??[],null,2):value??(f.kind==="boolean"?false:"");}setForm(next);setNotice("");};
+ const beginEdit=(row:any)=>{setEditing(row.id);const next:Record<string,any>={};for(const f of config.fields){const value=row[f.key];next[f.key]=f.kind==="json"?JSON.stringify(value??[],null,2):value??(f.kind==="boolean"?false:"");}setForm(next);setNotice("");};
  const save=async()=>{
   if(!supabaseClient)return;
   const payload:Record<string,any>={};
@@ -77,7 +77,7 @@ export default function AdminPanel(){
   </section>}
   <div style={{display:"grid",gap:8,marginTop:14}}>{rows.map(row=><div key={row.id} className="example" style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"center",flexWrap:"wrap"}}>
    <div><b>#{row.id} · {String(row[config.titleField]??"Untitled").slice(0,110)}</b><small style={{display:"block"}}>{row.cefr_level??row.content_type??""} {row.is_published===false||row.published===false?"· Draft":"· Published"}</small></div>
-   <div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(Number(row.id))} disabled={busy}><Trash2 size={15}/></button></div>
+   <div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(row.id)} disabled={busy}><Trash2 size={15}/></button></div>
   </div>)}</div>
  </div>;
 }
