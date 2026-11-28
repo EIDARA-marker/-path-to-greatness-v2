@@ -5626,120 +5626,630 @@
       "title": "B2: Past perfect continuous",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Past Perfect Continuous o‘tmishdagi bir nuqtagacha davom etib kelgan jarayonning davomiyligini ta’kidlaydi. Had been + verb-ing shaklida tuziladi. Ko‘pincha boshqa o‘tgan hodisadan oldin qancha vaqt davom etganini yoki o‘tmishdagi natijaning sababini tushuntiradi.",
+      "structure": "Subject + had been + verb-ing.",
+      "whenToUse": "O‘tmishdagi muayyan nuqtagacha davom etgan jarayon va uning davomiyligini ta’kidlaganda.",
+      "examples": [
+        {
+          "en": "They had been waiting for an hour when the bus arrived.",
+          "uz": "Avtobus kelganida ular bir soatdan beri kutayotgan edi."
+        },
+        {
+          "en": "She was tired because she had been studying all night.",
+          "uz": "U charchagan edi, chunki tun bo‘yi o‘qigan edi."
+        },
+        {
+          "en": "How long had you been living there before you moved?",
+          "uz": "Ko‘chib ketishdan oldin u yerda qancha vaqt yashayotgan eding?"
+        }
+      ],
+      "commonMistakes": [
+        "I had working — xato; I had been working — to‘g‘ri.",
+        "Had been + V3 emas, had been + verb-ing."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "They ___ for hours before help arrived.",
+          "options": [
+            "had waited",
+            "had been waiting",
+            "have been waiting",
+            "were wait"
+          ],
+          "answer": "had been waiting",
+          "explanationUz": "Past Perfect Continuous: had been + -ing."
+        },
+        {
+          "question": "Which form emphasizes duration?",
+          "options": [
+            "Past Simple",
+            "Past Perfect Continuous",
+            "Present Simple",
+            "Future Simple"
+          ],
+          "answer": "Past Perfect Continuous",
+          "explanationUz": "Davomiylik ta’kidlanadi."
+        },
+        {
+          "question": "Complete: He was exhausted because he ___ all day.",
+          "options": [
+            "had been running",
+            "has run",
+            "is running",
+            "will run"
+          ],
+          "answer": "had been running",
+          "explanationUz": "O‘tmishdagi natija sababi."
+        }
+      ]
     },
     {
       "id": 75,
       "title": "B2: Future perfect",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Future Perfect kelajakdagi ma’lum vaqtga qadar tugallangan bo‘ladigan ishni bildiradi. Will have + V3 shaklida tuziladi. By, by the time va before kabi vaqt iboralari bilan ko‘p ishlatiladi. E’tibor kelajakdagi yakuniy natijaga qaratiladi.",
+      "structure": "Subject + will have + V3.",
+      "whenToUse": "Kelajakdagi belgilangan vaqtga qadar ish tugagan bo‘lishini aytganda.",
+      "examples": [
+        {
+          "en": "By Friday, I will have finished the report.",
+          "uz": "Jumagacha hisobotni tugatgan bo‘laman."
+        },
+        {
+          "en": "She will have left by the time we arrive.",
+          "uz": "Biz yetib kelgunimizcha u ketgan bo‘ladi."
+        },
+        {
+          "en": "In June, they will have lived here for ten years.",
+          "uz": "Iyun oyida ular bu yerda o‘n yil yashagan bo‘lishadi."
+        }
+      ],
+      "commonMistakes": [
+        "I will have finish — xato; I will have finished — to‘g‘ri.",
+        "By 2030 I will finished — xato; will have finished — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "By 8 pm, we ___ dinner.",
+          "options": [
+            "will finish",
+            "will have finished",
+            "have finished",
+            "will be finish"
+          ],
+          "answer": "will have finished",
+          "explanationUz": "Future Perfect: will have + V3."
+        },
+        {
+          "question": "Future Perfect often uses ___.",
+          "options": [
+            "yesterday",
+            "by the time",
+            "at the moment",
+            "every day"
+          ],
+          "answer": "by the time",
+          "explanationUz": "By the time kelajakdagi yakun nuqtasini bildiradi."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "will has completed",
+            "will have complete",
+            "will have completed",
+            "will completed"
+          ],
+          "answer": "will have completed",
+          "explanationUz": "Will have dan keyin V3."
+        }
+      ]
     },
     {
       "id": 76,
       "title": "B2: Future perfect continuous",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Future Perfect Continuous kelajakdagi ma’lum bir vaqtga kelib harakat qancha muddat davom etayotgan bo‘lishini ta’kidlaydi. Will have been + verb-ing shaklida tuziladi. For bilan davomiylikni ko‘rsatish odatiy. Jarayonning davomiyligi muhim bo‘lganda ishlatiladi.",
+      "structure": "Subject + will have been + verb-ing + duration.",
+      "whenToUse": "Kelajakdagi nuqtaga kelib jarayonning davomiyligini ta’kidlashda.",
+      "examples": [
+        {
+          "en": "By July, I will have been working here for five years.",
+          "uz": "Iyulga kelib bu yerda besh yildan beri ishlayotgan bo‘laman."
+        },
+        {
+          "en": "At noon, she will have been studying for three hours.",
+          "uz": "Tush paytida u uch soatdan beri o‘qiyotgan bo‘ladi."
+        },
+        {
+          "en": "Next month, they will have been travelling for six weeks.",
+          "uz": "Keyingi oy ular olti haftadan beri sayohat qilayotgan bo‘lishadi."
+        }
+      ],
+      "commonMistakes": [
+        "will have working — xato; will have been working — to‘g‘ri.",
+        "Future Perfect Continuous bilan V3 emas, verb-ing ishlatiladi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "By 2028, she ___ here for a decade.",
+          "options": [
+            "will work",
+            "will have been working",
+            "has worked",
+            "will be work"
+          ],
+          "answer": "will have been working",
+          "explanationUz": "Will have been + -ing."
+        },
+        {
+          "question": "Which phrase expresses duration?",
+          "options": [
+            "for five years",
+            "yesterday",
+            "last week",
+            "at once"
+          ],
+          "answer": "for five years",
+          "explanationUz": "For davomiylikni bildiradi."
+        },
+        {
+          "question": "Complete: By noon, they will have been ___ for hours.",
+          "options": [
+            "travel",
+            "travelled",
+            "travelling",
+            "travels"
+          ],
+          "answer": "travelling",
+          "explanationUz": "Been dan keyin -ing."
+        }
+      ]
     },
     {
       "id": 77,
       "title": "B2: Third conditional",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Third Conditional o‘tmishda sodir bo‘lmagan shart va uning bo‘lmagan natijasi haqida gapiradi. If qismida Past Perfect, natija qismida would have + V3 ishlatiladi. Ko‘pincha afsus, tanqid yoki o‘tmishni boshqacha tasavvur qilishni bildiradi.",
+      "structure": "If + had + V3, would have + V3.",
+      "whenToUse": "O‘tmishda boshqacha qaror yoki vaziyat bo‘lganida natija qanday bo‘lishini tasavvur qilganda.",
+      "examples": [
+        {
+          "en": "If I had left earlier, I would have caught the train.",
+          "uz": "Ertaroq chiqqanimda, poyezdga ulgurgan bo‘lardim."
+        },
+        {
+          "en": "She would have passed if she had studied more.",
+          "uz": "Ko‘proq o‘qiganida, u imtihondan o‘tgan bo‘lardi."
+        },
+        {
+          "en": "If they had called, we could have helped.",
+          "uz": "Ular qo‘ng‘iroq qilganida, yordam bera olardik."
+        }
+      ],
+      "commonMistakes": [
+        "If I would have known — xato; If I had known — to‘g‘ri.",
+        "would have went — xato; would have gone — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If she had studied, she ___ the exam.",
+          "options": [
+            "will pass",
+            "would pass",
+            "would have passed",
+            "passed"
+          ],
+          "answer": "would have passed",
+          "explanationUz": "Third Conditional natijasi: would have + V3."
+        },
+        {
+          "question": "If I ___ earlier, I wouldn't have missed it.",
+          "options": [
+            "left",
+            "had left",
+            "would leave",
+            "have left"
+          ],
+          "answer": "had left",
+          "explanationUz": "If qismida Past Perfect."
+        },
+        {
+          "question": "Choose the correct structure.",
+          "options": [
+            "If + past, will",
+            "If + had V3, would have V3",
+            "If + present, would",
+            "If + will, would have"
+          ],
+          "answer": "If + had V3, would have V3",
+          "explanationUz": "Third Conditional qolipi."
+        }
+      ]
     },
     {
       "id": 78,
       "title": "B2: Mixed conditionals intro",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Mixed Conditionals shart va natija turli vaqtga tegishli bo‘lganda ishlatiladi. Ko‘p uchraydigan turi: o‘tmishdagi shartning hozirgi natijasi — If + Past Perfect, would + base verb. Boshqa turi: hozirgi doimiy holatning o‘tmishdagi natijasi — If + Past Simple, would have + V3. Kontekst vaqt munosabatini belgilaydi.",
+      "structure": "Past condition → present result: If + had V3, would + base verb. Present condition → past result: If + Past Simple, would have + V3.",
+      "whenToUse": "O‘tmishdagi shartning bugungi natijasini yoki hozirgi xususiyatning o‘tmishdagi natijasini ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "If I had studied medicine, I would be a doctor now.",
+          "uz": "Tibbiyotda o‘qiganimda, hozir shifokor bo‘lardim."
+        },
+        {
+          "en": "If she were more careful, she wouldn't have made that mistake.",
+          "uz": "U ehtiyotkorroq bo‘lganida, o‘sha xatoni qilmagan bo‘lardi."
+        },
+        {
+          "en": "He would feel better now if he had gone to bed earlier.",
+          "uz": "U ertaroq uxlaganida, hozir o‘zini yaxshiroq his qilardi."
+        }
+      ],
+      "commonMistakes": [
+        "Har bir mixed conditionalda would have ishlatiladi deb o‘ylash — xato; natija vaqtiga qarang.",
+        "If I had money yesterday, I would be rich — zamon ma’nosini tekshiring."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If I had taken that job, I ___ in London now.",
+          "options": [
+            "would live",
+            "would have lived",
+            "will live",
+            "lived"
+          ],
+          "answer": "would live",
+          "explanationUz": "O‘tmish sharti, hozirgi natija."
+        },
+        {
+          "question": "If he were more organised, he ___ the deadline yesterday.",
+          "options": [
+            "would meet",
+            "will meet",
+            "would have met",
+            "meets"
+          ],
+          "answer": "would have met",
+          "explanationUz": "Hozirgi holat, o‘tmishdagi natija."
+        },
+        {
+          "question": "Mixed conditionals connect ___.",
+          "options": [
+            "only two future events",
+            "different time periods",
+            "only past habits",
+            "two commands"
+          ],
+          "answer": "different time periods",
+          "explanationUz": "Shart va natija turli vaqtga tegishli."
+        }
+      ]
     },
     {
       "id": 79,
       "title": "B2: Wish + past simple",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Wish + Past Simple hozirgi vaziyat boshqacha bo‘lishini xohlash yoki undan norozilikni ifodalaydi. Shakl o‘tmish zamon bo‘lsa ham, ma’no hozirgi yoki kelajakdagi noreal holatga tegishli. Be fe’li bilan were barcha shaxslarda ishlatilishi mumkin: I wish I were taller.",
+      "structure": "wish + subject + Past Simple; wish + were for unreal present states.",
+      "whenToUse": "Hozirgi vaziyatdan afsuslanish yoki u boshqacha bo‘lishini istaganda.",
+      "examples": [
+        {
+          "en": "I wish I had more free time.",
+          "uz": "Qaniydi bo‘sh vaqtim ko‘proq bo‘lsa."
+        },
+        {
+          "en": "She wishes she lived near the sea.",
+          "uz": "U dengiz yaqinida yashashni istaydi."
+        },
+        {
+          "en": "I wish I were better at maths.",
+          "uz": "Qaniydi matematikani yaxshiroq bilsam."
+        }
+      ],
+      "commonMistakes": [
+        "I wish I have more time — xato; I wish I had more time — to‘g‘ri.",
+        "Wish I would be taller — odatiy hozirgi istakda xato; wish I were taller — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I wish I ___ more confident.",
+          "options": [
+            "am",
+            "were",
+            "will be",
+            "have been"
+          ],
+          "answer": "were",
+          "explanationUz": "Wish + Past Simple hozirgi noreal holat."
+        },
+        {
+          "question": "She wishes she ___ closer to work.",
+          "options": [
+            "lives",
+            "lived",
+            "will live",
+            "has lived"
+          ],
+          "answer": "lived",
+          "explanationUz": "Wish + Past Simple."
+        },
+        {
+          "question": "Wish + Past Simple usually refers to ___.",
+          "options": [
+            "an unreal present",
+            "a completed past fact",
+            "a timetable",
+            "a direct command"
+          ],
+          "answer": "an unreal present",
+          "explanationUz": "Hozirgi vaziyat boshqacha bo‘lishi istagi."
+        }
+      ]
     },
     {
       "id": 80,
       "title": "B2: Wish + past perfect",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Wish + Past Perfect o‘tmishda sodir bo‘lgan holat yoki qarordan afsuslanishni bildiradi. Had + V3 ishlatiladi va ma’no o‘zgartirib bo‘lmaydigan o‘tmishga tegishli. Hozirgi istak uchun Wish + Past Simple, o‘tmishdagi afsus uchun Wish + Past Perfect tanlanadi.",
+      "structure": "wish + subject + had + V3.",
+      "whenToUse": "O‘tmishda boshqacha qilgan bo‘lishni istash yoki afsusni ifodalaganda.",
+      "examples": [
+        {
+          "en": "I wish I had listened to your advice.",
+          "uz": "Qaniydi maslahatingga quloq solganimda."
+        },
+        {
+          "en": "She wishes she hadn't missed the meeting.",
+          "uz": "U uchrashuvni o‘tkazib yubormaganida edi, deb afsuslanadi."
+        },
+        {
+          "en": "We wish we had booked earlier.",
+          "uz": "Qaniydi oldinroq band qilganimizda."
+        }
+      ],
+      "commonMistakes": [
+        "I wish I listened yesterday — afsusni aniq ifodalashda; I wish I had listened — to‘g‘ri.",
+        "Wish + would have is not the standard form for past regret."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I wish I ___ earlier.",
+          "options": [
+            "leave",
+            "left",
+            "had left",
+            "would leave"
+          ],
+          "answer": "had left",
+          "explanationUz": "O‘tmishdagi afsus: had + V3."
+        },
+        {
+          "question": "She wishes she ___ that message.",
+          "options": [
+            "didn't send",
+            "hadn't sent",
+            "doesn't send",
+            "won't send"
+          ],
+          "answer": "hadn't sent",
+          "explanationUz": "Wish + Past Perfect negative."
+        },
+        {
+          "question": "Which form expresses regret about the past?",
+          "options": [
+            "wish + Present Simple",
+            "wish + Past Simple",
+            "wish + Past Perfect",
+            "wish + will"
+          ],
+          "answer": "wish + Past Perfect",
+          "explanationUz": "O‘tmishdagi afsus."
+        }
+      ]
     },
     {
       "id": 81,
       "title": "B2: If only",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "If only istak yoki afsusni kuchliroq ta’kidlaydi va wish bilan o‘xshash zamon qoliplarini ishlatadi. If only + Past Simple hozirgi noreal istakni, If only + Past Perfect o‘tmishdagi afsusni, If only + would esa boshqalarning xatti-harakati o‘zgarishini istashni bildirishi mumkin.",
+      "structure": "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+      "whenToUse": "Kuchli istak, afsus yoki o‘zgarishini xohlagan vaziyatni ta’kidlaganda.",
+      "examples": [
+        {
+          "en": "If only I knew the answer.",
+          "uz": "Qaniydi javobni bilsam."
+        },
+        {
+          "en": "If only we had arrived earlier.",
+          "uz": "Qaniydi ertaroq yetib kelganimizda."
+        },
+        {
+          "en": "If only he would stop interrupting.",
+          "uz": "Qaniydi u gapni bo‘lishni bas qilsa."
+        }
+      ],
+      "commonMistakes": [
+        "If only I will know — xato; If only I knew — to‘g‘ri.",
+        "O‘tmishdagi afsus uchun If only + had + V3 ishlatiladi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If only I ___ the answer now.",
+          "options": [
+            "know",
+            "knew",
+            "had known",
+            "will know"
+          ],
+          "answer": "knew",
+          "explanationUz": "Hozirgi noreal istak."
+        },
+        {
+          "question": "If only we ___ the tickets earlier.",
+          "options": [
+            "book",
+            "booked",
+            "had booked",
+            "will book"
+          ],
+          "answer": "had booked",
+          "explanationUz": "O‘tmishdagi afsus."
+        },
+        {
+          "question": "If only is generally ___ than wish.",
+          "options": [
+            "weaker",
+            "more emphatic",
+            "always formal",
+            "a question word"
+          ],
+          "answer": "more emphatic",
+          "explanationUz": "If only istakni kuchliroq ta’kidlaydi."
+        }
+      ]
     },
     {
       "id": 82,
       "title": "B2: Passive with modals",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Modal Passive modal fe’l va passive tuzilmani birlashtiradi. Modal fe’ldan keyin be + V3 keladi: must be completed, can be used, should be checked. O‘tmishdagi ehtimol yoki tanqid uchun modal + have been + V3 ishlatiladi: should have been sent.",
+      "structure": "modal + be + V3; past: modal + have been + V3.",
+      "whenToUse": "Majburiyat, imkoniyat, maslahat yoki taxminni passive gapda ifodalaganda.",
+      "examples": [
+        {
+          "en": "The form must be signed today.",
+          "uz": "Shakl bugun imzolanishi shart."
+        },
+        {
+          "en": "This software can be installed easily.",
+          "uz": "Bu dasturiy ta’minotni oson o‘rnatish mumkin."
+        },
+        {
+          "en": "The email should have been sent yesterday.",
+          "uz": "Elektron xat kecha yuborilishi kerak edi."
+        }
+      ],
+      "commonMistakes": [
+        "The form must signed — xato; must be signed — to‘g‘ri.",
+        "should been checked — xato; should have been checked — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The report must ___ by Friday.",
+          "options": [
+            "complete",
+            "be completed",
+            "been completed",
+            "be completing"
+          ],
+          "answer": "be completed",
+          "explanationUz": "Modal + be + V3."
+        },
+        {
+          "question": "The rules should ___ clearly.",
+          "options": [
+            "explain",
+            "be explained",
+            "explained",
+            "been explain"
+          ],
+          "answer": "be explained",
+          "explanationUz": "Passive shakl: be explained."
+        },
+        {
+          "question": "The package should have ___ yesterday.",
+          "options": [
+            "deliver",
+            "been delivered",
+            "be deliver",
+            "delivering"
+          ],
+          "answer": "been delivered",
+          "explanationUz": "Modal + have been + V3."
+        }
+      ]
     },
     {
       "id": 83,
       "title": "B2: Causative have/get",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Causative have/get ishni o‘zingiz emas, boshqa birov orqali bajartirganingizni bildiradi. Have + object + V3 neytralroq, get + object + V3 esa ko‘proq norasmiy. Have/get + person + to-infinitive ham ishlatiladi: I had the mechanic check the car. Ba’zan kutilmagan noxush hodisani ham bildiradi.",
+      "structure": "have/get + object + V3; have + person + base verb; get + person + to + verb.",
+      "whenToUse": "Xizmat, ta’mirlash yoki ishni boshqa odamga bajartirganingizni aytganda.",
+      "examples": [
+        {
+          "en": "I had my laptop repaired.",
+          "uz": "Noutbukimni ta’mirlatdim."
+        },
+        {
+          "en": "She is getting her hair cut tomorrow.",
+          "uz": "U ertaga sochini kestiradi."
+        },
+        {
+          "en": "We had the technician install the software.",
+          "uz": "Biz texnik xodimga dasturiy ta’minotni o‘rnatdirdik."
+        }
+      ],
+      "commonMistakes": [
+        "I repaired my car (agar ustaga bajartirgan bo‘lsangiz) ma’noni o‘zgartiradi; I had my car repaired — bajartirdim.",
+        "Get someone do — xato; get someone to do — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I had my phone ___.",
+          "options": [
+            "repair",
+            "repaired",
+            "repairing",
+            "to repair"
+          ],
+          "answer": "repaired",
+          "explanationUz": "Have + object + V3."
+        },
+        {
+          "question": "She got the technician ___ the printer.",
+          "options": [
+            "fix",
+            "to fix",
+            "fixed",
+            "fixing"
+          ],
+          "answer": "to fix",
+          "explanationUz": "Get + person + to-infinitive."
+        },
+        {
+          "question": "Causative have/get often means ___.",
+          "options": [
+            "doing everything yourself",
+            "arranging for someone else to do it",
+            "refusing a task",
+            "describing a habit"
+          ],
+          "answer": "arranging for someone else to do it",
+          "explanationUz": "Causative ishni boshqaga bajartirish."
+        }
+      ]
     },
     {
       "id": 84,
