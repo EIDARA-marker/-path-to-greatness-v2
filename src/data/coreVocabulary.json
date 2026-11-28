@@ -5028,10 +5028,10 @@
       "unit": 4,
       "unitTitle": "Core English 4",
       "translationUz": "pul",
-      "definitionEn": null,
-      "exampleEn": "I saved some money.",
-      "exampleUz": "Men biroz pul tejadim.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "The coins, banknotes, or digital funds used to pay for goods and services.",
+      "exampleEn": "I saved my money to buy a book.",
+      "exampleUz": "Men kitob sotib olish uchun pul yig‘dim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 388,
@@ -5067,10 +5067,10 @@
       "unit": 4,
       "unitTitle": "Core English 4",
       "translationUz": "yo‘l",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A long, hard surface that vehicles travel on between places.",
+      "exampleEn": "The road leads to the city centre.",
+      "exampleUz": "Yo‘l shahar markaziga olib boradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 391,
@@ -5093,10 +5093,10 @@
       "unit": 4,
       "unitTitle": "Core English 4",
       "translationUz": "yomg‘ir",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Water that falls from clouds in drops.",
+      "exampleEn": "The rain stopped in the afternoon.",
+      "exampleUz": "Yomg‘ir tushdan keyin to‘xtadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 393,
@@ -5145,10 +5145,10 @@
       "unit": 4,
       "unitTitle": "Core English 4",
       "translationUz": "sovuq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having a low temperature; or an illness that affects the nose and throat.",
+      "exampleEn": "It is cold outside today.",
+      "exampleUz": "Bugun tashqarida sovuq.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 397,
@@ -5353,10 +5353,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "reja",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An idea or set of steps for doing something in the future.",
+      "exampleEn": "We made a plan for the school project.",
+      "exampleUz": "Biz maktab loyihasi uchun reja tuzdik.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 413,
@@ -5379,10 +5379,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "yulduz",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A large ball of hot gas in space that produces light; also a famous performer.",
+      "exampleEn": "The stars are bright tonight.",
+      "exampleUz": "Bugun tunda yulduzlar yorqin.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 415,
@@ -5418,10 +5418,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "dala; soha",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An area of open land; or a subject of study or work.",
+      "exampleEn": "The children played in the field.",
+      "exampleUz": "Bolalar maydonda o‘ynashdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 418,
@@ -5561,10 +5561,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "o‘rgatmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To help someone learn by giving information or showing how to do something.",
+      "exampleEn": "My aunt teaches English.",
+      "exampleUz": "Xolam ingliz tilidan dars beradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 429,
@@ -5574,10 +5574,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "hafta",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A period of seven days.",
+      "exampleEn": "We have five school days each week.",
+      "exampleUz": "Har haftada besh kun maktabga boramiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 430,
@@ -5613,10 +5613,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "yashil",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The colour of grass and many leaves.",
+      "exampleEn": "The park is green in spring.",
+      "exampleUz": "Bahorda bog‘ yam-yashil bo‘ladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 433,
@@ -5639,10 +5639,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "tez",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Happening or moving in a short time; fast.",
+      "exampleEn": "She gave a quick answer.",
+      "exampleUz": "U tez javob berdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 435,
@@ -5652,10 +5652,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "rivojlantirmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To grow, change, or become more advanced over time.",
+      "exampleEn": "Children develop new skills through practice.",
+      "exampleUz": "Bolalar mashq orqali yangi ko‘nikmalarni rivojlantiradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 436,
@@ -5678,10 +5678,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "iliq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having a comfortable amount of heat; not cold.",
+      "exampleEn": "The room is warm and comfortable.",
+      "exampleUz": "Xona iliq va qulay.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 438,
@@ -5691,10 +5691,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "bepul; ozod",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Not costing money; or not controlled or occupied.",
+      "exampleEn": "The museum is free on Sundays.",
+      "exampleUz": "Yakshanba kunlari muzeyga kirish bepul.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 439,
@@ -5717,10 +5717,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "kuchli",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having great power or strength; not easily broken or damaged.",
+      "exampleEn": "This bridge is strong and safe.",
+      "exampleUz": "Bu ko‘prik mustahkam va xavfsiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 441,
@@ -5743,10 +5743,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "aql",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The part of a person that thinks, remembers, and understands.",
+      "exampleEn": "Reading helps develop the mind.",
+      "exampleUz": "Kitob o‘qish tafakkurni rivojlantirishga yordam beradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 443,
@@ -5769,10 +5769,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "aniq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Easy to see, hear, or understand; not cloudy.",
+      "exampleEn": "The instructions are clear.",
+      "exampleUz": "Ko‘rsatmalar tushunarli.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 445,
@@ -5821,10 +5821,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "ko‘cha",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A public road in a town or city, usually with buildings along it.",
+      "exampleEn": "Our school is on this street.",
+      "exampleUz": "Maktabimiz shu ko‘chada joylashgan.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 449,
@@ -5886,10 +5886,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "qolmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To remain in a place or situation.",
+      "exampleEn": "We will stay at home this evening.",
+      "exampleUz": "Bugun kechqurun uyda qolamiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 454,
@@ -5912,10 +5912,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "to‘la",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Containing as much as possible; with no empty space.",
+      "exampleEn": "The bus is full.",
+      "exampleUz": "Avtobus to‘la.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 456,
@@ -5938,10 +5938,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "ko‘k",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The colour of a clear daytime sky.",
+      "exampleEn": "The sky is blue today.",
+      "exampleUz": "Bugun osmon ko‘k.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 458,
@@ -5964,10 +5964,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "qaror qilmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To choose something after thinking about different possibilities.",
+      "exampleEn": "We need to decide which book to read.",
+      "exampleUz": "Qaysi kitobni o‘qishni hal qilishimiz kerak.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 460,
@@ -5990,10 +5990,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "chuqur",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Extending far down from the surface; or intense.",
+      "exampleEn": "The lake is very deep.",
+      "exampleUz": "Ko‘l juda chuqur.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 462,
@@ -6003,10 +6003,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "oy",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The natural object that moves around the Earth and shines at night.",
+      "exampleEn": "The moon looks bright tonight.",
+      "exampleUz": "Bugun tunda oy yorqin ko‘rinadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 463,
@@ -6016,10 +6016,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "orol",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An area of land completely surrounded by water.",
+      "exampleEn": "They visited a small island.",
+      "exampleUz": "Ular kichik orolga borishdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 464,
@@ -6042,10 +6042,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "tizim",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A group of connected parts that work together.",
+      "exampleEn": "The school uses a new computer system.",
+      "exampleUz": "Maktab yangi kompyuter tizimidan foydalanadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 466,
@@ -6055,10 +6055,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "band",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having a lot of things to do; or full of activity.",
+      "exampleEn": "The library is busy after school.",
+      "exampleUz": "Maktabdan keyin kutubxonada odam ko‘p bo‘ladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 467,
@@ -6068,10 +6068,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "test; sinov",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A set of questions or tasks used to measure knowledge or ability.",
+      "exampleEn": "We have an English test tomorrow.",
+      "exampleUz": "Ertaga ingliz tilidan testimiz bor.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 468,
@@ -6107,10 +6107,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "umumiy; keng tarqalgan",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Happening often or found in many places; usual.",
+      "exampleEn": "This is a common English expression.",
+      "exampleUz": "Bu ingliz tilida keng tarqalgan ibora.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 471,
@@ -6133,10 +6133,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "mumkin",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Able to happen or be done.",
+      "exampleEn": "Is it possible to finish today?",
+      "exampleUz": "Bugun tugatish mumkinmi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 473,
@@ -6172,10 +6172,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "quruq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Not wet; having little or no water.",
+      "exampleEn": "Keep the books in a dry place.",
+      "exampleUz": "Kitoblarni quruq joyda saqlang.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 476,
@@ -6185,10 +6185,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "hayron bo‘lmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To think about something with curiosity or uncertainty.",
+      "exampleEn": "I wonder why the sky changes colour.",
+      "exampleUz": "Osmon nega rangini o‘zgartirishini o‘ylayapman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 477,
@@ -6198,10 +6198,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "kulmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To make sounds and movements that show happiness or amusement.",
+      "exampleEn": "The children laugh at the funny story.",
+      "exampleUz": "Bolalar kulgili hikoyaga kulishdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 478,
@@ -6263,10 +6263,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "o‘yin",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An activity with rules that people play for fun or competition.",
+      "exampleEn": "We played a word game in class.",
+      "exampleUz": "Biz sinfda so‘z o‘yini o‘ynadik.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 483,
@@ -6302,10 +6302,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "issiq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having a high temperature; very warm.",
+      "exampleEn": "The tea is too hot to drink.",
+      "exampleUz": "Choy ichish uchun juda issiq.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 486,
@@ -6380,10 +6380,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "olib kelmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To take or carry something or someone to a place.",
+      "exampleEn": "Please bring your dictionary tomorrow.",
+      "exampleUz": "Iltimos, ertaga lug‘atingizni olib keling.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 492,
@@ -6393,10 +6393,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "ha",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A word used to give a positive answer or show agreement.",
+      "exampleEn": "Yes, I understand the question.",
+      "exampleUz": "Ha, savolni tushundim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 493,
@@ -6445,10 +6445,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "bo‘yamoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To cover a surface with colour; or a coloured liquid used for this.",
+      "exampleEn": "They will paint the classroom walls.",
+      "exampleUz": "Ular sinfxona devorlarini bo‘yashadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 497,
@@ -6458,10 +6458,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "til",
-      "definitionEn": null,
-      "exampleEn": "English is a useful language.",
-      "exampleUz": "Ingliz tili foydali til.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "A system of words and grammar used by people to communicate.",
+      "exampleEn": "Uzbek is my first language.",
+      "exampleUz": "O‘zbek tili mening ona tilim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 498,
@@ -6497,10 +6497,10 @@
       "unit": 5,
       "unitTitle": "Core English 5",
       "translationUz": "to‘p",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A round object used in games and sports.",
+      "exampleEn": "The ball rolled under the table.",
+      "exampleUz": "To‘p stol ostiga dumalab ketdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 501,
@@ -6549,10 +6549,10 @@
       "unit": 6,
       "unitTitle": "Core English 6",
       "translationUz": "yurak",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The organ that pumps blood around the body; also a symbol of affection.",
+      "exampleEn": "The heart pumps blood through the body.",
+      "exampleUz": "Yurak qonni tana bo‘ylab haydaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 505,
@@ -6575,10 +6575,10 @@
       "unit": 6,
       "unitTitle": "Core English 6",
       "translationUz": "hozirgi; sovg‘a",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Existing now; or a gift; or to show information to others.",
+      "exampleEn": "She gave me a birthday present.",
+      "exampleUz": "U menga tug‘ilgan kun sovg‘asini berdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 507,
@@ -6588,10 +6588,10 @@
       "unit": 6,
       "unitTitle": "Core English 6",
       "translationUz": "og‘ir",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having a lot of weight; difficult to lift.",
+      "exampleEn": "This box is too heavy for me to carry.",
+      "exampleUz": "Bu quti ko‘tarishim uchun juda og‘ir.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 508,
@@ -6601,10 +6601,10 @@
       "unit": 6,
       "unitTitle": "Core English 6",
       "translationUz": "raqsga tushmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To move the body in time with music.",
+      "exampleEn": "They dance at the school celebration.",
+      "exampleUz": "Ular maktab bayramida raqsga tushishadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 509,
@@ -6653,10 +6653,10 @@
       "unit": 6,
       "unitTitle": "Core English 6",
       "translationUz": "keng",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Measuring a large distance from one side to the other.",
+      "exampleEn": "The river is wide here.",
+      "exampleUz": "Daryo bu yerda keng.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 513,
