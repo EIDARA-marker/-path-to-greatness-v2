@@ -9280,120 +9280,625 @@
       "title": "C2: Advanced hypothetical structures",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced hypothetical structures noreal yoki faraziy holatlarni murakkab vaqt va modal munosabatlar bilan ifodalaydi. If it weren't for / had it not been for sababni, suppose/supposing va what if farazni, as if/as though noreal taassurotni, would rather/prefer esa afzal ko‘rishni bildiradi. Zamon tanlovi farazning hozirgi yoki o‘tmishga tegishliligini ko‘rsatadi.",
+      "structure": "if it weren't for + noun; had it not been for + noun; as if/as though + past or past perfect; suppose + clause.",
+      "whenToUse": "Murakkab faraz, sababga bog‘liq noreal vaziyat yoki ehtimoliy ssenariyni ifodalaganda.",
+      "examples": [
+        {
+          "en": "If it weren't for your support, we would have failed.",
+          "uz": "Sening yordaming bo‘lmaganida, muvaffaqiyatsizlikka uchragan bo‘lardik."
+        },
+        {
+          "en": "Had it not been for the delay, we would be there now.",
+          "uz": "Kechikish bo‘lmaganida, hozir u yerda bo‘lardik."
+        },
+        {
+          "en": "He talks as though he had known the answer all along.",
+          "uz": "U go‘yo javobni boshidan bilganidek gapiradi."
+        }
+      ],
+      "commonMistakes": [
+        "If it wasn't for ... ham norasmiy nutqda uchraydi, lekin rasmiy uslubda weren't afzal.",
+        "Had it not been for dan keyin if qo‘shilmaydi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ your help, we could not have finished.",
+          "options": [
+            "If it weren't for",
+            "Were it not for",
+            "Had it not been for",
+            "All can be possible with different time meanings"
+          ],
+          "answer": "All can be possible with different time meanings",
+          "explanationUz": "Har uchala qolip turli vaqt kontekstida mumkin."
+        },
+        {
+          "question": "He behaves as if he ___ the owner.",
+          "options": [
+            "is",
+            "were",
+            "will be",
+            "has been"
+          ],
+          "answer": "were",
+          "explanationUz": "As if + Past Simple noreal hozirgi holat."
+        },
+        {
+          "question": "'Supposing' introduces ___.",
+          "options": [
+            "a hypothesis",
+            "a result only",
+            "a command",
+            "a passive agent"
+          ],
+          "answer": "a hypothesis",
+          "explanationUz": "Supposing farazni boshlaydi."
+        }
+      ]
     },
     {
       "id": 133,
       "title": "C2: Advanced passive and agent omission",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced passive agentni ataylab tushirib qoldirish, umumiy agentni noaniq saqlash yoki jarayon va natijaga urg‘u berish uchun ishlatiladi. Get-passive, have/get something done, impersonal passive va prepositional passive murakkab variantlardir. By-phrase faqat bajaruvchi muhim, yangi yoki qarama-qarshi bo‘lsa qo‘shiladi.",
+      "structure": "passive + optional by-phrase; be/get + V3; be + preposition + V3.",
+      "whenToUse": "Bajaruvchini yashirish yoki ahamiyatsiz qoldirib, natija/jarayonga urg‘u berganda.",
+      "examples": [
+        {
+          "en": "The findings were published last week.",
+          "uz": "Natijalar o‘tgan hafta e’lon qilindi."
+        },
+        {
+          "en": "The proposal has been objected to by several members.",
+          "uz": "Taklifga bir nechta a’zo e’tiroz bildirdi."
+        },
+        {
+          "en": "He got promoted after the review.",
+          "uz": "Baholashdan keyin u lavozimi ko‘tarildi."
+        }
+      ],
+      "commonMistakes": [
+        "The proposal was objected — xato; was objected to — predlogni saqlash kerak.",
+        "By-phrase har doim kerak emas; faqat agent muhim bo‘lsa qo‘shing."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The proposal was objected ___ by the board.",
+          "options": [
+            "at",
+            "to",
+            "for",
+            "with"
+          ],
+          "answer": "to",
+          "explanationUz": "Prepositional passive da predlog saqlanadi."
+        },
+        {
+          "question": "The report was published. The agent is ___.",
+          "options": [
+            "always required",
+            "omitted because it is not important",
+            "the subject",
+            "a modal"
+          ],
+          "answer": "omitted because it is not important",
+          "explanationUz": "Agent muhim bo‘lmasa tushiriladi."
+        },
+        {
+          "question": "'He got promoted' is an example of ___.",
+          "options": [
+            "get-passive",
+            "cleft",
+            "subjunctive",
+            "ellipsis"
+          ],
+          "answer": "get-passive",
+          "explanationUz": "Get-passive."
+        }
+      ]
     },
     {
       "id": 134,
       "title": "C2: Complex nominal clauses",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Complex nominal clauses gapda ot vazifasini bajaruvchi that-, whether-, wh- va fused relative clause lardir. Ular subject, object, complement yoki predlogdan keyin kelishi mumkin. Akademik matnda da’vo, dalil, savol yoki noma’lum ma’lumotni murakkab sintaksisda joylashtiradi.",
+      "structure": "that/whether/wh-word + clause; fused relative: what/whatever/whoever + clause.",
+      "whenToUse": "Fikr, savol, dalil yoki ma’lumotni gapning ega/to‘ldiruvchi vazifasida ifodalaganda.",
+      "examples": [
+        {
+          "en": "What the data reveal is still uncertain.",
+          "uz": "Ma’lumotlar nimani ko‘rsatayotgani hali noma’lum."
+        },
+        {
+          "en": "The question is whether the results can be replicated.",
+          "uz": "Savol — natijalarni takrorlash mumkinmi yoki yo‘qmi."
+        },
+        {
+          "en": "That the method works is now widely accepted.",
+          "uz": "Usul ishlashi hozir keng tan olingan."
+        }
+      ],
+      "commonMistakes": [
+        "What the data reveals are — bu gapda subject clause birlik sifatida is bilan keladi.",
+        "Whether dan keyin indirect question word order ishlatiladi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ the experiment failed remains unclear.",
+          "options": [
+            "That",
+            "Whether",
+            "What",
+            "If"
+          ],
+          "answer": "Whether",
+          "explanationUz": "Whether-clause subject sifatida."
+        },
+        {
+          "question": "The issue is ___ the findings are reliable.",
+          "options": [
+            "that",
+            "whether",
+            "what",
+            "who"
+          ],
+          "answer": "whether",
+          "explanationUz": "Whether complement clause."
+        },
+        {
+          "question": "'What she said' functions as a ___.",
+          "options": [
+            "noun clause",
+            "passive verb",
+            "adverb only",
+            "preposition"
+          ],
+          "answer": "noun clause",
+          "explanationUz": "What-clause ot vazifasida."
+        }
+      ]
     },
     {
       "id": 135,
       "title": "C2: Advanced non-finite clauses",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced non-finite clauses infinitive, -ing va -ed shakllaridan foydalanib, finite zamon va shaxs ko‘rsatkichisiz murakkab ma’no beradi. Subject, object, complement yoki adjunct vazifasida kelishi mumkin. To-infinitive maqsad/niyat, gerund faoliyat, participle esa vaqt/sabab/passive ma’nolarini berishi mumkin; subjectni aniqlash muhim.",
+      "structure": "to-infinitive clause; -ing clause; -ed participle clause; perfect non-finite forms.",
+      "whenToUse": "Murakkab gapni ixchamlashtirib, vaqt, sabab yoki maqsadni non-finite shaklda berganda.",
+      "examples": [
+        {
+          "en": "To have completed the project on time was remarkable.",
+          "uz": "Loyihani o‘z vaqtida tugatgan bo‘lish ajoyib edi."
+        },
+        {
+          "en": "Not knowing the answer, she remained silent.",
+          "uz": "Javobni bilmagani uchun u jim qoldi."
+        },
+        {
+          "en": "The documents submitted yesterday are being reviewed.",
+          "uz": "Kecha topshirilgan hujjatlar ko‘rib chiqilmoqda."
+        }
+      ],
+      "commonMistakes": [
+        "Non-finite clause egasini kontekstdan aniqlash kerak; dangling modifierdan saqlaning.",
+        "To have completed va to complete vaqt jihatidan bir xil emas."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ the task early, she helped her colleague.",
+          "options": [
+            "Finishing",
+            "Having finished",
+            "To finished",
+            "Finished having"
+          ],
+          "answer": "Having finished",
+          "explanationUz": "Perfect participle oldin tugagan ish."
+        },
+        {
+          "question": "The files ___ yesterday are confidential.",
+          "options": [
+            "submit",
+            "submitting",
+            "submitted",
+            "to submit"
+          ],
+          "answer": "submitted",
+          "explanationUz": "Past participle passive ma’noda."
+        },
+        {
+          "question": "Non-finite clauses lack ___.",
+          "options": [
+            "a lexical verb",
+            "finite tense/person marking",
+            "meaning",
+            "a subject in every case"
+          ],
+          "answer": "finite tense/person marking",
+          "explanationUz": "Non-finite shakllarda finite tense yo‘q."
+        }
+      ]
     },
     {
       "id": 136,
       "title": "C2: Stylistic word order",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Stylistic word order axborot oqimi, tema-rema, fokus, kontrast va ritmga qarab gap bo‘laklarini odatiy tartibdan farqli joylashtiradi. Fronting, inversion, extraposition, end-focus va end-weight matnni tabiiy va ta’sirli qiladi. O‘zgarish grammatik qoidani buzmasligi va o‘quvchiga kerakli ma’lumotni bosqichma-bosqich berishi kerak.",
+      "structure": "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis.",
+      "whenToUse": "Rasmiy matn, hikoya yoki nutqda yangi va muhim ma’lumotni kerakli joyga joylashtirganda.",
+      "examples": [
+        {
+          "en": "What surprised us most was the final result.",
+          "uz": "Bizni eng ko‘p hayratlantirgan narsa yakuniy natija bo‘ldi."
+        },
+        {
+          "en": "At the end of the corridor stood a locked door.",
+          "uz": "Yo‘lak oxirida qulflangan eshik turardi."
+        },
+        {
+          "en": "It is essential to consider the long-term effects.",
+          "uz": "Uzoq muddatli ta’sirlarni hisobga olish muhim."
+        }
+      ],
+      "commonMistakes": [
+        "Word orderni o‘zgartirishda ega-fe’l mosligini yo‘qotmang.",
+        "End-weight uzun va murakkab bo‘lakni ko‘pincha gap oxiriga qo‘yadi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Stylistic word order helps manage ___.",
+          "options": [
+            "information flow and focus",
+            "spelling only",
+            "plural formation",
+            "verb endings only"
+          ],
+          "answer": "information flow and focus",
+          "explanationUz": "Axborot oqimi va urg‘u."
+        },
+        {
+          "question": "'At the end of the hall stood a statue' uses ___.",
+          "options": [
+            "inversion",
+            "reported speech",
+            "gerund",
+            "passive perfect"
+          ],
+          "answer": "inversion",
+          "explanationUz": "Joy iborasi boshida, keyin verb-subject."
+        },
+        {
+          "question": "End-weight tends to place longer information ___.",
+          "options": [
+            "at the beginning always",
+            "at the end",
+            "before the subject",
+            "inside a noun"
+          ],
+          "answer": "at the end",
+          "explanationUz": "Uzun bo‘lak gap oxiriga joylashadi."
+        }
+      ]
     },
     {
       "id": 137,
       "title": "C2: Register and grammar choices",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Register vaziyat, auditoriya, maqsad va munosabatga mos til tanlashdir. Formal yozuvda passive, nominalisation, hedging va to‘liq shakllar ko‘proq; norasmiy suhbatda qisqartmalar, phrasal verbs, ellipsis va discourse markers tabiiyroq. Grammatik jihatdan mumkin bo‘lgan shakl har doim ham barcha registrlarda mos bo‘lavermaydi.",
+      "structure": "choose grammar and vocabulary according to formality, audience and communicative purpose.",
+      "examples": [
+        {
+          "en": "Formal: We would appreciate your response at your earliest convenience.",
+          "uz": "Rasmiy: Imkon qadar tezroq javob bersangiz, minnatdor bo‘lamiz."
+        },
+        {
+          "en": "Informal: Can you get back to me soon?",
+          "uz": "Norasmiy: Tezroq javob bera olasanmi?"
+        },
+        {
+          "en": "Formal: The results indicate a possible association.",
+          "uz": "Rasmiy: Natijalar ehtimoliy bog‘liqlikni ko‘rsatadi."
+        }
+      ],
+      "commonMistakes": [
+        "Norasmiy qisqartmalarni rasmiy arizaga ko‘chirmang.",
+        "Haddan tashqari murakkab grammatikani ishlatish formal uslubni avtomatik yaxshilamaydi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Which is more appropriate in a formal report?",
+          "options": [
+            "Kids got loads of data.",
+            "The findings indicate a substantial increase.",
+            "We kinda saw more.",
+            "Things went up a lot."
+          ],
+          "answer": "The findings indicate a substantial increase.",
+          "explanationUz": "Formal, aniq va xolis ifoda."
+        },
+        {
+          "question": "Register depends on ___.",
+          "options": [
+            "audience and purpose",
+            "word length only",
+            "tense only",
+            "alphabet"
+          ],
+          "answer": "audience and purpose",
+          "explanationUz": "Auditoriya va maqsad."
+        },
+        {
+          "question": "Which feature is common in informal speech?",
+          "options": [
+            "contractions",
+            "strictly nominalised clauses only",
+            "no ellipsis",
+            "passive in every sentence"
+          ],
+          "answer": "contractions",
+          "explanationUz": "Qisqartmalar norasmiy nutqda ko‘p."
+        }
+      ]
     },
     {
       "id": 138,
       "title": "C2: Spoken grammar and discourse",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Spoken grammar spontan nutqdagi fragment, discourse marker, repetition, repair, tag question, vague language va ellipsis kabi xususiyatlarni o‘rganadi. Og‘zaki nutq yozma grammatikadan farq qiladi: gaplar qisqaroq, tuzilma moslashuvchan va fikr real vaqtda qayta tuzilishi mumkin. Bular xato emas, vaziyatga mos diskurs xususiyatlari bo‘lishi mumkin.",
+      "structure": "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+      "examples": [
+        {
+          "en": "Well, I mean, we could try another approach.",
+          "uz": "Xo‘sh, demoqchimanki, boshqa yondashuvni sinab ko‘rishimiz mumkin."
+        },
+        {
+          "en": "It's a bit complicated, you know?",
+          "uz": "Bu biroz murakkab, tushunyapsanmi?"
+        },
+        {
+          "en": "I was—well, I meant to call you yesterday.",
+          "uz": "Men... ya’ni kecha senga qo‘ng‘iroq qilmoqchi edim."
+        }
+      ],
+      "commonMistakes": [
+        "Spontan nutqdagi har bir fragmentni yozma grammatik xato deb baholamang.",
+        "Rasmiy yozuvda ortiqcha vague language dan saqlaning."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "A speaker saying 'I was—well, I meant...' demonstrates ___.",
+          "options": [
+            "repair/reformulation",
+            "passive voice",
+            "subjunctive",
+            "nominalisation"
+          ],
+          "answer": "repair/reformulation",
+          "explanationUz": "Nutqda o‘zini tuzatish."
+        },
+        {
+          "question": "Tag questions are common in ___.",
+          "options": [
+            "spoken interaction",
+            "formal legal headings only",
+            "noun phrases only",
+            "passive clauses only"
+          ],
+          "answer": "spoken interaction",
+          "explanationUz": "Tag questions suhbatni boshqaradi."
+        },
+        {
+          "question": "Spoken grammar is often ___.",
+          "options": [
+            "more flexible and interactive",
+            "always incomplete and wrong",
+            "identical to formal prose",
+            "without discourse markers"
+          ],
+          "answer": "more flexible and interactive",
+          "explanationUz": "Og‘zaki nutq interaktiv."
+        }
+      ]
     },
     {
       "id": 139,
       "title": "C2: Advanced cohesion patterns",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced cohesion lexical chains, semantic fields, reference, substitution, ellipsis, parallelism va thematic progression orqali matnni yaxlit qiladi. Theme-rheme progression ma’lumotning gapdan gapga qanday rivojlanishini ko‘rsatadi. Cohesive devices mazmuniy mantiqni qo‘llab-quvvatlashi, lekin sun’iy takror yoki ortiqcha bog‘lovchiga aylanmasligi kerak.",
+      "structure": "thematic progression + lexical chains + reference/substitution + logical connectors.",
+      "examples": [
+        {
+          "en": "The survey examined public transport. These services were rated highly by younger respondents.",
+          "uz": "So‘rov jamoat transportini o‘rgandi. Bu xizmatlar yosh respondentlar tomonidan yuqori baholandi."
+        },
+        {
+          "en": "One factor is cost. Another is accessibility. Both influence participation.",
+          "uz": "Bir omil — xarajat. Boshqasi — qulaylik. Ikkalasi ham ishtirokga ta’sir qiladi."
+        },
+        {
+          "en": "The first stage identifies the problem; the next proposes a response.",
+          "uz": "Birinchi bosqich muammoni aniqlaydi; keyingisi yechim taklif qiladi."
+        }
+      ],
+      "commonMistakes": [
+        "This/these referentini noaniq qoldirmang.",
+        "Lexical repetitionni to‘liq yo‘qotish ham mavzu izchilligini susaytirishi mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Thematic progression concerns ___.",
+          "options": [
+            "how information develops across clauses",
+            "only punctuation",
+            "plural noun endings",
+            "word stress"
+          ],
+          "answer": "how information develops across clauses",
+          "explanationUz": "Tema-rema rivoji."
+        },
+        {
+          "question": "A lexical chain uses ___.",
+          "options": [
+            "related vocabulary across a text",
+            "random synonyms only",
+            "the same tense only",
+            "questions only"
+          ],
+          "answer": "related vocabulary across a text",
+          "explanationUz": "Ma’nodosh yoki mavzuga oid leksika."
+        },
+        {
+          "question": "Cohesion should ___.",
+          "options": [
+            "support logical flow",
+            "replace clear meaning",
+            "be maximised in every sentence",
+            "remove all repetition"
+          ],
+          "answer": "support logical flow",
+          "explanationUz": "Cohesion mantiqni qo‘llaydi."
+        }
+      ]
     },
     {
       "id": 140,
       "title": "C2: Ambiguity and grammatical nuance",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Grammatik ambiguity bir tuzilma bir nechta talqinga ega bo‘lganda yuzaga keladi. Attachment ambiguity, scope ambiguity, pronoun reference va modifier placement ma’noni o‘zgartirishi mumkin. Yozuvchi noaniqlikni kontekst, so‘z tartibi, punktuatsiya yoki qayta tuzish orqali kamaytiradi; badiiy matnda esa ataylab ishlatishi mumkin.",
+      "structure": "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit.",
+      "examples": [
+        {
+          "en": "I saw the man with the telescope.",
+          "uz": "Bu gapda teleskop menda yoki erkakda ekanligi noaniq."
+        },
+        {
+          "en": "Every student read a book.",
+          "uz": "Har bir o‘quvchi bittadan kitob o‘qidimi yoki hammasi bitta kitobni o‘qidimi — kontekst aniqlaydi."
+        },
+        {
+          "en": "The old men and women were invited.",
+          "uz": "Old so‘zi erkaklarga yoki erkaklar va ayollarga tegishliligi noaniq bo‘lishi mumkin."
+        }
+      ],
+      "commonMistakes": [
+        "Noaniq olmosh referentini kontekstsiz qoldirmang.",
+        "Modifierni noto‘g‘ri joylashtirish kutilmagan talqin tug‘dirishi mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'I saw the teacher with binoculars' may contain ___.",
+          "options": [
+            "attachment ambiguity",
+            "tense agreement",
+            "passive voice",
+            "subjunctive"
+          ],
+          "answer": "attachment ambiguity",
+          "explanationUz": "With binoculars qaysi bo‘lakka bog‘langan?"
+        },
+        {
+          "question": "Scope ambiguity concerns ___.",
+          "options": [
+            "the range of a quantifier/negation",
+            "spelling",
+            "word stress",
+            "plural agreement only"
+          ],
+          "answer": "the range of a quantifier/negation",
+          "explanationUz": "Quantifier yoki inkor qamrovi."
+        },
+        {
+          "question": "A good editor should reduce ___ ambiguity.",
+          "options": [
+            "unintended",
+            "all artistic",
+            "phonetic only",
+            "useful"
+          ],
+          "answer": "unintended",
+          "explanationUz": "Maqsadsiz noaniqlik kamaytiriladi."
+        }
+      ]
     },
     {
       "id": 141,
       "title": "C2: Grammar for formal and academic register",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Formal va akademik registr grammatik aniqlik, izchil terminologiya, ehtiyotkor da’vo, parallelizm va mantiqiy tuzilishga tayanadi. Passive, nominalisation, complex noun phrases, subordinate clauses va hedging maqsadga muvofiq ishlatiladi. Juda uzun gaplar, keraksiz nominalisation va sun’iy murakkablikdan saqlanish kerak.",
+      "structure": "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+      "examples": [
+        {
+          "en": "The results suggest that further investigation is required.",
+          "uz": "Natijalar qo‘shimcha tadqiqot zarurligini ko‘rsatadi."
+        },
+        {
+          "en": "The data were collected using a standardised procedure.",
+          "uz": "Ma’lumotlar standartlashtirilgan tartibda to‘plandi."
+        },
+        {
+          "en": "A comparison of the two approaches indicates a modest improvement.",
+          "uz": "Ikki yondashuvni taqqoslash mo‘tadil yaxshilanishni ko‘rsatadi."
+        }
+      ],
+      "commonMistakes": [
+        "Formal uslubni keraksiz uzun gaplar bilan tenglashtirmang.",
+        "Academic hedging dalilni yashirish emas, ishonch darajasini to‘g‘ri ko‘rsatishdir."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Which is most appropriate in an academic report?",
+          "options": [
+            "The results kinda show...",
+            "The findings suggest...",
+            "We got loads of data...",
+            "Stuff changed a lot."
+          ],
+          "answer": "The findings suggest...",
+          "explanationUz": "Hedged, formal and precise."
+        },
+        {
+          "question": "Academic writing should avoid ___.",
+          "options": [
+            "clear terminology",
+            "appropriate hedging",
+            "unnecessary complexity",
+            "logical cohesion"
+          ],
+          "answer": "unnecessary complexity",
+          "explanationUz": "Sun’iy murakkablikdan saqlanish kerak."
+        },
+        {
+          "question": "Passive voice is useful when ___.",
+          "options": [
+            "the process/result is foregrounded",
+            "the writer wants slang",
+            "the agent must always be named",
+            "the sentence is a question"
+          ],
+          "answer": "the process/result is foregrounded",
+          "explanationUz": "Jarayon yoki natija muhim."
+        }
+      ]
     }
   ]
 }
