@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
+import coreGrammar from "./data/coreGrammarTopics.json";
 import {Swords,Users,Clock,Lock,Globe,MessageCircle,CheckCircle2,Play,RefreshCw,Send, Trophy,ChevronRight} from "lucide-react";
 
 type Mode="vocabulary"|"grammar"|"mixed";
@@ -22,7 +23,7 @@ export default function Battle(){
   const [selectedUnitIds,setSelectedUnitIds]=useState<string[]>([]);
   const [selectedTopicIds,setSelectedTopicIds]=useState<string[]>([]);
   const [topicLevel,setTopicLevel]=useState("A1");
-  const [questionCount,setQuestionCount]=useState(10);
+  const [questionCount,setQuestionCount]=useState(5);
   const [timeLimit,setTimeLimit]=useState(300);
   const [maxPlayers,setMaxPlayers]=useState(2);
   const [roomCode,setRoomCode]=useState("");
@@ -42,6 +43,14 @@ export default function Battle(){
   const allReady=players.length>=2&&players.every(p=>p.ready);
   const allFinished=players.length>=2&&players.every(p=>!!p.finished_at);
   const visibleTopics=useMemo(()=>topics.filter(t=>t.cefr_level===topicLevel),[topics,topicLevel]);
+  const availableGrammarQuestions=useMemo(()=>selectedTopicIds.reduce((total,id)=>{
+    const topic=topics.find(t=>String(t.id)===id);
+    const local=(coreGrammar as any).topics.find((t:any)=>t.title===topic?.title);
+    return total+(local?.quiz?.length??0);
+  },0),[selectedTopicIds,topics]);
+  const requiredGrammarQuestions=mode==="mixed"?Math.floor(questionCount/2):questionCount;
+  const enoughGrammarQuestions=mode==="vocabulary"||availableGrammarQuestions>=requiredGrammarQuestions;
+  const canCreateRoom=enoughGrammarQuestions&&((mode==="grammar")||selectedUnitIds.length>0);
 
   const loadLobby=useCallback(async()=>{
     if(!client||!user)return;
@@ -82,7 +91,7 @@ export default function Battle(){
       if(!active)return;
       setUnits(unitData??[]);setTopics(topicData??[]);
       if(unitData?.length)setSelectedUnitIds([String(unitData[0].id)]);
-      if(topicData?.length)setSelectedTopicIds([String(topicData[0].id)]);
+      if(topicData?.length)setSelectedTopicIds(topicData.filter((t:any)=>t.cefr_level==="A1").slice(0,2).map((t:any)=>String(t.id)));
     })();
     return()=>{active=false};
   },[client]);
@@ -217,14 +226,14 @@ export default function Battle(){
         <h2><Swords size={19}/> Yangi xona yaratish</h2>
         <label className="battle-label">Jang turi<select value={mode} onChange={e=>setMode(e.target.value as Mode)}><option value="vocabulary">Vocabulary / Lug‘at</option><option value="grammar">Grammar / Grammatika</option><option value="mixed">Mixed / Aralash</option></select></label>
         {(mode==="vocabulary"||mode==="mixed")&&<div className="battle-select-group"><b>Lug‘at unitlari</b><div className="battle-chip-grid">{units.map(u=><button key={u.id} className={selectedUnitIds.includes(String(u.id))?"selected":""} onClick={()=>setSelectedUnitIds(old=>old.includes(String(u.id))?old.filter(x=>x!==String(u.id)):[...old,String(u.id)])}>Unit {u.unit_number} · {u.cefr_level}</button>)}</div></div>}
-        {(mode==="grammar"||mode==="mixed")&&<div className="battle-select-group"><b>Grammatika mavzulari</b><select value={topicLevel} onChange={e=>setTopicLevel(e.target.value)}>{["A1","A2","B1","B2","C1","C2"].map(l=><option key={l}>{l}</option>)}</select><div className="battle-topic-list">{visibleTopics.map(t=><label key={t.id}><input type="checkbox" checked={selectedTopicIds.includes(String(t.id))} onChange={e=>setSelectedTopicIds(old=>e.target.checked?[...old,String(t.id)]:old.filter(x=>x!==String(t.id)))}/><span>{t.title.replace(/^A[1-2]: |^B[1-2]: |^C[1-2]: /,"")}</span></label>)}</div></div>}
+        {(mode==="grammar"||mode==="mixed")&&<div className="battle-select-group"><b>Grammatika mavzulari</b><select value={topicLevel} onChange={e=>{const level=e.target.value;setTopicLevel(level);setSelectedTopicIds(topics.filter(t=>t.cefr_level===level).slice(0,2).map(t=>String(t.id)));}}>{["A1","A2","B1","B2","C1","C2"].map(l=><option key={l}>{l}</option>)}</select><div className="battle-topic-list">{visibleTopics.map(t=><label key={t.id}><input type="checkbox" checked={selectedTopicIds.includes(String(t.id))} onChange={e=>setSelectedTopicIds(old=>e.target.checked?[...old,String(t.id)]:old.filter(x=>x!==String(t.id)))}/><span>{t.title.replace(/^A[1-2]: |^B[1-2]: |^C[1-2]: /,"")}</span></label>)}</div><small className="battle-muted">Tanlangan mavzularda {availableGrammarQuestions} ta savol mavjud.</small></div>}
         <div className="battle-settings-grid">
           <label className="battle-label">Savollar<select value={questionCount} onChange={e=>setQuestionCount(Number(e.target.value))}>{[5,10,15,20,25,30].map(n=><option key={n} value={n}>{n} ta</option>)}</select></label>
           <label className="battle-label">Vaqt<select value={timeLimit} onChange={e=>setTimeLimit(Number(e.target.value))}><option value={120}>2 daqiqa</option><option value={300}>5 daqiqa</option><option value={600}>10 daqiqa</option><option value={900}>15 daqiqa</option><option value={1800}>30 daqiqa</option></select></label>
           <label className="battle-label">Ishtirokchilar<select value={maxPlayers} onChange={e=>setMaxPlayers(Number(e.target.value))}>{[2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} kishi</option>)}</select></label>
           <label className="battle-label">Xona turi<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">Ochiq</option><option value="private">Yopiq</option></select></label>
         </div>
-        <button className="battle-primary" disabled={busy||((mode==="vocabulary"||mode==="mixed")&&!selectedUnitIds.length)||((mode==="grammar"||mode==="mixed")&&!selectedTopicIds.length)} onClick={()=>void createRoom()}>{busy?"Yaratilmoqda...":"Xona yaratish"}</button>
+        <button className="battle-primary" disabled={busy||!canCreateRoom||((mode==="grammar"||mode==="mixed")&&!selectedTopicIds.length)} onClick={()=>void createRoom()}>{busy?"Yaratilmoqda...":"Xona yaratish"}</button>
       </div>
       <div className="battle-panel">
         <h2><Users size={19}/> Xonaga qo‘shilish</h2>
