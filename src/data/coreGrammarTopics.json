@@ -2261,7 +2261,64 @@
         "I reading now — xato; I am reading now — to‘g‘ri.",
         "She is know the answer — odatda xato; She knows the answer — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: She ___ dinner now.",
+          "options": [
+            "cook",
+            "cooks",
+            "is cooking",
+            "cooking"
+          ],
+          "answer": "is cooking",
+          "explanationUz": "Present Continuous: is + verb-ing."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "They are play football.",
+            "They playing football.",
+            "They are playing football.",
+            "They is playing football."
+          ],
+          "answer": "They are playing football.",
+          "explanationUz": "They bilan are ishlatiladi."
+        },
+        {
+          "question": "Make a question: He is sleeping.",
+          "options": [
+            "Does he sleeping?",
+            "Is he sleeping?",
+            "Is sleeping he?",
+            "He is sleeping?"
+          ],
+          "answer": "Is he sleeping?",
+          "explanationUz": "Is egadan oldin keladi."
+        },
+        {
+          "question": "Which time phrase often signals Present Continuous?",
+          "options": [
+            "every Monday",
+            "usually",
+            "at the moment",
+            "never"
+          ],
+          "answer": "at the moment",
+          "explanationUz": "At the moment hozirgi jarayonni bildiradi."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "I am knowing him.",
+            "I know him.",
+            "I knowing him.",
+            "I does know him."
+          ],
+          "answer": "I know him.",
+          "explanationUz": "Know odatda stative verb bo‘lib Continuous ishlatilmaydi."
+        }
+      ]
     },
     {
       "id": 28,
@@ -2293,7 +2350,64 @@
         "I am going to school every day — odat uchun noqulay; I go to school every day — to‘g‘ri.",
         "She is wanting a new phone — odatda xato; She wants a new phone — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I usually ___ tea, but today I ___ coffee.",
+          "options": [
+            "drink / am drinking",
+            "am drinking / drink",
+            "drinks / drinking",
+            "drink / drink"
+          ],
+          "answer": "drink / am drinking",
+          "explanationUz": "Odat uchun Present Simple, bugungi vaqtinchalik holat uchun Continuous."
+        },
+        {
+          "question": "Choose the sentence about a routine.",
+          "options": [
+            "She is studying now.",
+            "She studies every evening.",
+            "She is staying here this week.",
+            "She is talking now."
+          ],
+          "answer": "She studies every evening.",
+          "explanationUz": "Every evening odatni ko‘rsatadi."
+        },
+        {
+          "question": "Complete: Listen! The baby ___.",
+          "options": [
+            "cries",
+            "is crying",
+            "cry",
+            "crying"
+          ],
+          "answer": "is crying",
+          "explanationUz": "Listen! ayni paytdagi jarayonni bildiradi."
+        },
+        {
+          "question": "Which verb is usually not used in the continuous form?",
+          "options": [
+            "run",
+            "write",
+            "believe",
+            "play"
+          ],
+          "answer": "believe",
+          "explanationUz": "Believe odatda holat fe’li."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "He works from home this week.",
+            "He is working from home this week.",
+            "He work from home this week.",
+            "He working from home this week."
+          ],
+          "answer": "He is working from home this week.",
+          "explanationUz": "This week vaqtinchalik vaziyat."
+        }
+      ]
     },
     {
       "id": 29,
@@ -2325,7 +2439,64 @@
         "I didn't visited — xato; I didn't visit — to‘g‘ri.",
         "She studyed — xato; She studied — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "What is the Past Simple of 'visit'?",
+          "options": [
+            "visitted",
+            "visited",
+            "visitied",
+            "visits"
+          ],
+          "answer": "visited",
+          "explanationUz": "Visit ga -ed qo‘shiladi."
+        },
+        {
+          "question": "Choose the correct form: study →",
+          "options": [
+            "studyed",
+            "studied",
+            "studys",
+            "studid"
+          ],
+          "answer": "studied",
+          "explanationUz": "Undosh + y: y → ied."
+        },
+        {
+          "question": "Complete: We ___ our grandparents yesterday.",
+          "options": [
+            "visit",
+            "visited",
+            "visiting",
+            "visits"
+          ],
+          "answer": "visited",
+          "explanationUz": "Yesterday Past Simple ni ko‘rsatadi."
+        },
+        {
+          "question": "Choose the correct negative.",
+          "options": [
+            "She didn't watched TV.",
+            "She doesn't watched TV.",
+            "She didn't watch TV.",
+            "She not watched TV."
+          ],
+          "answer": "She didn't watch TV.",
+          "explanationUz": "Didn't dan keyin asosiy fe’l."
+        },
+        {
+          "question": "Complete: Did you ___ the film?",
+          "options": [
+            "enjoyed",
+            "enjoy",
+            "enjoying",
+            "enjoys"
+          ],
+          "answer": "enjoy",
+          "explanationUz": "Did dan keyin asosiy fe’l ishlatiladi."
+        }
+      ]
     },
     {
       "id": 30,
@@ -2357,7 +2528,64 @@
         "She goed home — xato; She went home — to‘g‘ri.",
         "Did you saw him? — xato; Did you see him? — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "What is the past form of 'go'?",
+          "options": [
+            "goed",
+            "gone",
+            "went",
+            "going"
+          ],
+          "answer": "went",
+          "explanationUz": "Go ning Past Simple shakli went."
+        },
+        {
+          "question": "Complete: She ___ a new phone last week.",
+          "options": [
+            "buy",
+            "buyed",
+            "bought",
+            "buys"
+          ],
+          "answer": "bought",
+          "explanationUz": "Buy ning o‘tgan zamoni bought."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Did you saw him?",
+            "Did you see him?",
+            "Do you saw him?",
+            "Did you seen him?"
+          ],
+          "answer": "Did you see him?",
+          "explanationUz": "Did dan keyin see asosiy shaklda."
+        },
+        {
+          "question": "Complete: They ___ home late.",
+          "options": [
+            "come",
+            "came",
+            "comed",
+            "coming"
+          ],
+          "answer": "came",
+          "explanationUz": "Come → came."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "He didn't went out.",
+            "He didn't go out.",
+            "He doesn't went out.",
+            "He not go out."
+          ],
+          "answer": "He didn't go out.",
+          "explanationUz": "Didn't + go."
+        }
+      ]
     },
     {
       "id": 31,
@@ -2389,7 +2617,64 @@
         "Did he went? — xato; Did he go? — to‘g‘ri.",
         "They didn't came — xato; They didn't come — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: I ___ see him yesterday.",
+          "options": [
+            "didn't",
+            "don't",
+            "wasn't",
+            "doesn't"
+          ],
+          "answer": "didn't",
+          "explanationUz": "Past Simple inkori didn't."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Did she called you?",
+            "Does she call you yesterday?",
+            "Did she call you?",
+            "Was she call you?"
+          ],
+          "answer": "Did she call you?",
+          "explanationUz": "Did + ega + asosiy fe’l."
+        },
+        {
+          "question": "Complete: Where ___ they go?",
+          "options": [
+            "does",
+            "do",
+            "did",
+            "were"
+          ],
+          "answer": "did",
+          "explanationUz": "O‘tmishdagi savolda did."
+        },
+        {
+          "question": "Choose the correct short answer: Did you finish?",
+          "options": [
+            "Yes, I do.",
+            "Yes, I did.",
+            "Yes, I was.",
+            "Yes, I finished."
+          ],
+          "answer": "Yes, I did.",
+          "explanationUz": "Did savoliga did bilan qisqa javob."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "He didn't understood.",
+            "He not understand.",
+            "He didn't understand.",
+            "He doesn't understood."
+          ],
+          "answer": "He didn't understand.",
+          "explanationUz": "Didn't dan keyin understand."
+        }
+      ]
     },
     {
       "id": 32,
@@ -2421,7 +2706,64 @@
         "I were watching — xato; I was watching — to‘g‘ri.",
         "They was playing — xato; They were playing — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: At 8 pm, I ___ a book.",
+          "options": [
+            "read",
+            "was reading",
+            "am reading",
+            "were reading"
+          ],
+          "answer": "was reading",
+          "explanationUz": "I bilan was + -ing."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "They was playing.",
+            "They were playing.",
+            "They are played.",
+            "They were play."
+          ],
+          "answer": "They were playing.",
+          "explanationUz": "They bilan were ishlatiladi."
+        },
+        {
+          "question": "Complete: She ___ when I called.",
+          "options": [
+            "was sleeping",
+            "were sleeping",
+            "sleep",
+            "is sleeping"
+          ],
+          "answer": "was sleeping",
+          "explanationUz": "She bilan was sleeping."
+        },
+        {
+          "question": "Make a question: You were studying.",
+          "options": [
+            "Did you studying?",
+            "Were you studying?",
+            "Was you studying?",
+            "You were studying?"
+          ],
+          "answer": "Were you studying?",
+          "explanationUz": "Were egadan oldinga chiqadi."
+        },
+        {
+          "question": "Which phrase fits Past Continuous?",
+          "options": [
+            "at this moment tomorrow",
+            "at 9 pm yesterday",
+            "every day",
+            "next year"
+          ],
+          "answer": "at 9 pm yesterday",
+          "explanationUz": "O‘tmishdagi muayyan vaqt."
+        }
+      ]
     },
     {
       "id": 33,
@@ -2453,7 +2795,64 @@
         "When I was seeing him — odatiy uchrashib qolish ma’nosida xato; When I saw him — to‘g‘ri.",
         "I cooked when he was arriving — odatiy vaziyatda noqulay; I was cooking when he arrived — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I ___ when the phone ___.",
+          "options": [
+            "slept / was ringing",
+            "was sleeping / rang",
+            "sleep / rang",
+            "was sleep / rang"
+          ],
+          "answer": "was sleeping / rang",
+          "explanationUz": "Davom etayotgan fon va qisqa hodisa."
+        },
+        {
+          "question": "Complete: While we ___, it started to rain.",
+          "options": [
+            "walked",
+            "were walking",
+            "are walking",
+            "walk"
+          ],
+          "answer": "were walking",
+          "explanationUz": "While ko‘pincha davom etayotgan jarayon bilan keladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I was cooking when he arrived.",
+            "I cooked when he was arriving.",
+            "I cooking when he arrived.",
+            "I was cook when he arrived."
+          ],
+          "answer": "I was cooking when he arrived.",
+          "explanationUz": "Cooking jarayoni davom etgan, arrived esa tugallangan hodisa."
+        },
+        {
+          "question": "Which tense describes the background action?",
+          "options": [
+            "Past Simple",
+            "Past Continuous",
+            "Present Simple",
+            "Future Simple"
+          ],
+          "answer": "Past Continuous",
+          "explanationUz": "Fon jarayoni Past Continuous bilan."
+        },
+        {
+          "question": "Complete: He ___ his leg while he was running.",
+          "options": [
+            "break",
+            "was breaking",
+            "broke",
+            "breaks"
+          ],
+          "answer": "broke",
+          "explanationUz": "Qisqa hodisa Past Simple bilan ifodalanadi."
+        }
+      ]
     },
     {
       "id": 34,
@@ -2485,7 +2884,64 @@
         "I going to call — xato; I am going to call — to‘g‘ri.",
         "She is going to studies — xato; She is going to study — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: I ___ visit my aunt tomorrow.",
+          "options": [
+            "am going to",
+            "going to",
+            "will going to",
+            "am go to"
+          ],
+          "answer": "am going to",
+          "explanationUz": "I bilan am going to."
+        },
+        {
+          "question": "Look at the dark clouds. It ___.",
+          "options": [
+            "rains",
+            "is raining yesterday",
+            "is going to rain",
+            "going rain"
+          ],
+          "answer": "is going to rain",
+          "explanationUz": "Hozirgi dalilga asoslangan taxmin."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Do you going to study?",
+            "Are you going to study?",
+            "Are you go to study?",
+            "Will you going to study?"
+          ],
+          "answer": "Are you going to study?",
+          "explanationUz": "Are + subject + going to + base verb."
+        },
+        {
+          "question": "Choose the correct negative.",
+          "options": [
+            "She isn't going to come.",
+            "She doesn't going to come.",
+            "She not going come.",
+            "She isn't go to come."
+          ],
+          "answer": "She isn't going to come.",
+          "explanationUz": "Inkor be fe’lida: isn't going to."
+        },
+        {
+          "question": "After 'going to', use ___.",
+          "options": [
+            "verb-ing",
+            "past verb",
+            "base verb",
+            "to + verb-ing"
+          ],
+          "answer": "base verb",
+          "explanationUz": "Going to dan keyin asosiy fe’l keladi."
+        }
+      ]
     },
     {
       "id": 35,
@@ -2517,7 +2973,64 @@
         "She will goes — xato; She will go — to‘g‘ri.",
         "I will to call you — xato; I will call you — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: I think it ___ tomorrow.",
+          "options": [
+            "rains",
+            "will rain",
+            "is rain",
+            "will raining"
+          ],
+          "answer": "will rain",
+          "explanationUz": "Will dan keyin asosiy fe’l."
+        },
+        {
+          "question": "The phone is ringing. I ___ answer it.",
+          "options": [
+            "am going",
+            "will",
+            "am",
+            "will to"
+          ],
+          "answer": "will",
+          "explanationUz": "Ayni paytda qabul qilingan qaror."
+        },
+        {
+          "question": "Choose the correct negative.",
+          "options": [
+            "She won't be late.",
+            "She doesn't will be late.",
+            "She won't to be late.",
+            "She not will be late."
+          ],
+          "answer": "She won't be late.",
+          "explanationUz": "Will not = won't."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Will they come?",
+            "Do they will come?",
+            "Will come they?",
+            "Are they will come?"
+          ],
+          "answer": "Will they come?",
+          "explanationUz": "Will egadan oldin keladi."
+        },
+        {
+          "question": "Which use commonly fits 'will'?",
+          "options": [
+            "a fixed arrangement with a booked time",
+            "a spontaneous decision",
+            "a daily habit",
+            "an action happening now"
+          ],
+          "answer": "a spontaneous decision",
+          "explanationUz": "Will tezda qabul qilingan qaror uchun ishlatiladi."
+        }
+      ]
     },
     {
       "id": 36,
@@ -2549,7 +3062,64 @@
         "I meet my teacher tomorrow at four — kelishilgan aniq reja uchun mumkin, lekin I am meeting ... tabiiyroq.",
         "I am meeting him yesterday — vaqt mos emas; I met him yesterday — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the future arrangement.",
+          "options": [
+            "I am meeting my tutor at five tomorrow.",
+            "I meet my tutor every week.",
+            "I met my tutor yesterday.",
+            "I will maybe meet someone."
+          ],
+          "answer": "I am meeting my tutor at five tomorrow.",
+          "explanationUz": "Aniq kelishilgan uchrashuv."
+        },
+        {
+          "question": "Complete: We ___ to Bukhara on Friday.",
+          "options": [
+            "are travelling",
+            "travelled",
+            "travels",
+            "is travelling"
+          ],
+          "answer": "are travelling",
+          "explanationUz": "We bilan are travelling."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Are you having lunch with us tomorrow?",
+            "Do you having lunch tomorrow?",
+            "Are you have lunch tomorrow?",
+            "Will you having lunch tomorrow?"
+          ],
+          "answer": "Are you having lunch with us tomorrow?",
+          "explanationUz": "Present Continuous kelajak kelishuvi."
+        },
+        {
+          "question": "Which detail often accompanies an arrangement?",
+          "options": [
+            "a specific time or place",
+            "a general fact only",
+            "a past date only",
+            "a repeated habit only"
+          ],
+          "answer": "a specific time or place",
+          "explanationUz": "Kelishuv ko‘pincha aniq vaqt yoki joy bilan belgilanadi."
+        },
+        {
+          "question": "Complete: She ___ her dentist at 10 tomorrow.",
+          "options": [
+            "see",
+            "is seeing",
+            "saw",
+            "seeing"
+          ],
+          "answer": "is seeing",
+          "explanationUz": "She + is + verb-ing kelajakdagi kelishuvni bildiradi."
+        }
+      ]
     },
     {
       "id": 37,
