@@ -213,7 +213,10 @@ export default function Battle(){
     else await loadRoom();
   };
 
-  const leaveRoom=()=>{setRoomId(null);setRestoredRoomId(null);setRoom(null);setPlayers([]);setMessages([]);setQuestion(null);setAnswerResult(null);setDone(false);setQuestionOrder(1);setRoomCode("");setNotice("");void loadLobby();};
+  const leaveRoom=async()=>{
+    if(client&&roomId){const {error}=await client.rpc("battle_leave_room",{p_room_id:roomId});if(error){setNotice(error.message||"Xonadan chiqib bo‘lmadi.");return;}}
+    setRoomId(null);setRestoredRoomId(null);setRoom(null);setPlayers([]);setMessages([]);setQuestion(null);setAnswerResult(null);setDone(false);setQuestionOrder(1);setRoomCode("");setNotice("");void loadLobby();
+  };
 
   if(!client)return <section className="battle-page"><h1>Battle / Jang</h1><p>Supabase ulanmagan.</p></section>;
   if(!user)return <section className="battle-page"><h1>Battle / Jang</h1><p>Jangda qatnashish uchun tizimga kiring.</p></section>;
