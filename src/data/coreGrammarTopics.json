@@ -28,7 +28,64 @@
         "I is ... (to‘g‘risi: I am ...)",
         "She are ... (to‘g‘risi: She is ...)"
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: I ___ a student.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "am",
+          "explanationUz": "I bilan am ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She are happy.",
+            "She am happy.",
+            "She is happy.",
+            "She be happy."
+          ],
+          "answer": "She is happy.",
+          "explanationUz": "She bilan is ishlatiladi."
+        },
+        {
+          "question": "Make a question: They are ready.",
+          "options": [
+            "Do they ready?",
+            "Are they ready?",
+            "Is they ready?",
+            "They are ready?"
+          ],
+          "answer": "Are they ready?",
+          "explanationUz": "Be fe’li savolda egadan oldin keladi."
+        },
+        {
+          "question": "Choose the negative form: He is at home.",
+          "options": [
+            "He not is at home.",
+            "He doesn't at home.",
+            "He isn't at home.",
+            "He aren't at home."
+          ],
+          "answer": "He isn't at home.",
+          "explanationUz": "Is inkori isn't bo‘ladi."
+        },
+        {
+          "question": "Complete: We ___ from Uzbekistan.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanationUz": "We bilan are ishlatiladi."
+        }
+      ]
     },
     {
       "id": 2,
@@ -51,7 +108,64 @@
       "commonMistakes": [
         "Subject va object shakllarini almashtirish: me go (xato), I go (to‘g‘ri)."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Replace 'Ali' with a subject pronoun: ___ is my friend.",
+          "options": [
+            "He",
+            "Him",
+            "His",
+            "They"
+          ],
+          "answer": "He",
+          "explanationUz": "Ali erkak shaxs, ega sifatida he ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "Me am tired.",
+            "I am tired.",
+            "My am tired.",
+            "Mine am tired."
+          ],
+          "answer": "I am tired.",
+          "explanationUz": "Gap egasi uchun I ishlatiladi."
+        },
+        {
+          "question": "Which pronoun replaces 'the books'?",
+          "options": [
+            "It",
+            "He",
+            "They",
+            "She"
+          ],
+          "answer": "They",
+          "explanationUz": "Ko‘plikdagi narsalar uchun they."
+        },
+        {
+          "question": "Complete: My sister is kind. ___ helps me.",
+          "options": [
+            "Her",
+            "She",
+            "Hers",
+            "Them"
+          ],
+          "answer": "She",
+          "explanationUz": "Fe’l oldidagi ega shakli she."
+        },
+        {
+          "question": "Choose the subject pronoun.",
+          "options": [
+            "us",
+            "them",
+            "him",
+            "we"
+          ],
+          "answer": "we",
+          "explanationUz": "We — subject pronoun; qolganlari object pronouns."
+        }
+      ]
     },
     {
       "id": 3,
@@ -74,7 +188,64 @@
       "commonMistakes": [
         "I saw he (xato); I saw him (to‘g‘ri)."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: I can see ___. (Ali)",
+          "options": [
+            "he",
+            "his",
+            "him",
+            "they"
+          ],
+          "answer": "him",
+          "explanationUz": "See fe’lidan keyin object pronoun him keladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She called I.",
+            "She called me.",
+            "She called my.",
+            "She called mine."
+          ],
+          "answer": "She called me.",
+          "explanationUz": "Called fe’lidan keyin me ishlatiladi."
+        },
+        {
+          "question": "Complete: This gift is for ___. (we)",
+          "options": [
+            "our",
+            "ours",
+            "us",
+            "we"
+          ],
+          "answer": "us",
+          "explanationUz": "For predlogidan keyin us keladi."
+        },
+        {
+          "question": "Which is an object pronoun?",
+          "options": [
+            "They",
+            "He",
+            "She",
+            "Her"
+          ],
+          "answer": "Her",
+          "explanationUz": "Her object pronoun ham, possessive adjective ham bo‘lishi mumkin; bu yerda olmosh shakli."
+        },
+        {
+          "question": "Complete: I know Sara. I know ___.",
+          "options": [
+            "she",
+            "her",
+            "hers",
+            "they"
+          ],
+          "answer": "her",
+          "explanationUz": "Know fe’lining to‘ldiruvchisi her."
+        }
+      ]
     },
     {
       "id": 4,
@@ -97,7 +268,64 @@
       "commonMistakes": [
         "my book o‘rniga mine book deyish; mine ot bilan ishlatilmaydi."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: This is ___ book. (I)",
+          "options": [
+            "me",
+            "mine",
+            "my",
+            "I"
+          ],
+          "answer": "my",
+          "explanationUz": "Possessive adjective otdan oldin keladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She is my friend.",
+            "She is mine friend.",
+            "She is me friend.",
+            "She is I friend."
+          ],
+          "answer": "She is my friend.",
+          "explanationUz": "Friend otidan oldin my ishlatiladi."
+        },
+        {
+          "question": "Complete: They love ___ school.",
+          "options": [
+            "them",
+            "their",
+            "theirs",
+            "they"
+          ],
+          "answer": "their",
+          "explanationUz": "They ning possessive adjective shakli their."
+        },
+        {
+          "question": "Which word completes: The dog is wagging ___ tail.",
+          "options": [
+            "it's",
+            "its",
+            "it",
+            "itself"
+          ],
+          "answer": "its",
+          "explanationUz": "Its egalikni bildiradi; it's = it is."
+        },
+        {
+          "question": "Complete: We are doing ___ homework.",
+          "options": [
+            "our",
+            "ours",
+            "us",
+            "we"
+          ],
+          "answer": "our",
+          "explanationUz": "We ning egalik sifatdoshi our."
+        }
+      ]
     },
     {
       "id": 5,
@@ -120,7 +348,64 @@
       "commonMistakes": [
         "This is mine book — xato. This is my book yoki This book is mine — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: This pen is ___. (I)",
+          "options": [
+            "my",
+            "me",
+            "mine",
+            "I"
+          ],
+          "answer": "mine",
+          "explanationUz": "Possessive pronoun ot o‘rnida keladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "This is hers bag.",
+            "This bag is hers.",
+            "This is she bag.",
+            "This bag is her."
+          ],
+          "answer": "This bag is hers.",
+          "explanationUz": "Hers dan keyin ot kelmaydi."
+        },
+        {
+          "question": "Complete: Is this phone ___? (you)",
+          "options": [
+            "your",
+            "you",
+            "yours",
+            "yourself"
+          ],
+          "answer": "yours",
+          "explanationUz": "Yours — your phone birikmasining o‘rnini bosadi."
+        },
+        {
+          "question": "Which pair is correct?",
+          "options": [
+            "my — mine",
+            "mine — my book",
+            "her — hers book",
+            "our — ours house"
+          ],
+          "answer": "my — mine",
+          "explanationUz": "My + ot; mine esa otsiz ishlatiladi."
+        },
+        {
+          "question": "Complete: Their classroom is large; ___ is small.",
+          "options": [
+            "our",
+            "ours",
+            "we",
+            "us"
+          ],
+          "answer": "ours",
+          "explanationUz": "Ours otni takrorlamaslik uchun ishlatiladi."
+        }
+      ]
     },
     {
       "id": 6,
@@ -143,7 +428,64 @@
       "commonMistakes": [
         "a hour (xato); an hour (to‘g‘ri). Artikl harfga emas, tovushga qarab tanlanadi."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct article: ___ apple",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "Apple unli tovush bilan boshlanadi, shuning uchun an."
+        },
+        {
+          "question": "Complete: She is ___ teacher.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "—"
+          ],
+          "answer": "a",
+          "explanationUz": "Teacher undosh tovush bilan boshlanadi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "an university",
+            "a university",
+            "the university (first mention)",
+            "an book"
+          ],
+          "answer": "a university",
+          "explanationUz": "University /juː/ undosh tovush bilan boshlanadi."
+        },
+        {
+          "question": "Complete: He bought ___ orange.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "some"
+          ],
+          "answer": "an",
+          "explanationUz": "Orange unli tovush bilan boshlanadi."
+        },
+        {
+          "question": "Which phrase is correct?",
+          "options": [
+            "a hour",
+            "an hour",
+            "a honest man",
+            "an European city"
+          ],
+          "answer": "an hour",
+          "explanationUz": "Hour so‘zida h talaffuz qilinmaydi, unli tovush bilan boshlanadi."
+        }
+      ]
     },
     {
       "id": 7,
@@ -166,7 +508,64 @@
       "commonMistakes": [
         "Umumiy ma’nodagi plural/countable va uncountable otlar oldiga asossiz the qo‘yish."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct phrase: ___ sun",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "the",
+          "explanationUz": "Yagona deb qaraladigan quyosh oldidan the ishlatiladi."
+        },
+        {
+          "question": "Complete: I saw a dog. ___ dog was black.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "—"
+          ],
+          "answer": "The",
+          "explanationUz": "Oldin tilga olingan aniq it haqida gap ketmoqda."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "The Mount Everest is high.",
+            "Mount Everest is high.",
+            "A Mount Everest is high.",
+            "An Mount Everest is high."
+          ],
+          "answer": "Mount Everest is high.",
+          "explanationUz": "Ko‘pchilik yakka tog‘ cho‘qqilari oldidan artikl ishlatilmaydi."
+        },
+        {
+          "question": "Complete: Please close ___ door.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "—"
+          ],
+          "answer": "the",
+          "explanationUz": "Suhbatdoshga ma’lum bo‘lgan eshik nazarda tutiladi."
+        },
+        {
+          "question": "Choose the natural phrase.",
+          "options": [
+            "the my car",
+            "my the car",
+            "my car",
+            "a my car"
+          ],
+          "answer": "my car",
+          "explanationUz": "Egalik sifatdoshi my bilan the/a birga ishlatilmaydi."
+        }
+      ]
     },
     {
       "id": 8,
@@ -189,7 +588,64 @@
       "commonMistakes": [
         "childs (xato) — children (to‘g‘ri); informations odatda ishlatilmaydi, information sanalmaydigan ot."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the plural of 'book'.",
+          "options": [
+            "bookes",
+            "books",
+            "bookies",
+            "book"
+          ],
+          "answer": "books",
+          "explanationUz": "Ko‘pchilik otlarga -s qo‘shiladi."
+        },
+        {
+          "question": "Choose the plural of 'city'.",
+          "options": [
+            "citys",
+            "cities",
+            "cityes",
+            "citis"
+          ],
+          "answer": "cities",
+          "explanationUz": "Undosh + y bilan tugagan otlarda y → ies."
+        },
+        {
+          "question": "Complete: I have two ___.",
+          "options": [
+            "child",
+            "childs",
+            "children",
+            "childes"
+          ],
+          "answer": "children",
+          "explanationUz": "Child ning noto‘g‘ri ko‘plik shakli children."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "There are three apple.",
+            "There are three apples.",
+            "There is three apples.",
+            "There are three applees."
+          ],
+          "answer": "There are three apples.",
+          "explanationUz": "Ko‘plikdagi sanaladigan otga -s qo‘shiladi."
+        },
+        {
+          "question": "What is the plural of 'man'?",
+          "options": [
+            "mans",
+            "men",
+            "mens",
+            "manes"
+          ],
+          "answer": "men",
+          "explanationUz": "Man → men — irregular plural."
+        }
+      ]
     },
     {
       "id": 9,
@@ -212,7 +668,64 @@
       "commonMistakes": [
         "These book (xato) — these books (to‘g‘ri)."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the word for one thing near you.",
+          "options": [
+            "that",
+            "those",
+            "this",
+            "these"
+          ],
+          "answer": "this",
+          "explanationUz": "This — yaqin va birlik."
+        },
+        {
+          "question": "Choose the word for several things far away.",
+          "options": [
+            "this",
+            "that",
+            "these",
+            "those"
+          ],
+          "answer": "those",
+          "explanationUz": "Those — uzoq va ko‘plik."
+        },
+        {
+          "question": "Complete: ___ are my keys here.",
+          "options": [
+            "This",
+            "That",
+            "These",
+            "It"
+          ],
+          "answer": "These",
+          "explanationUz": "Keys ko‘plik va yaqin joyda."
+        },
+        {
+          "question": "Complete: What is ___ over there?",
+          "options": [
+            "these",
+            "those",
+            "this",
+            "that"
+          ],
+          "answer": "that",
+          "explanationUz": "Over there uzoqdagi birlik narsani bildiradi."
+        },
+        {
+          "question": "Which pair is correct?",
+          "options": [
+            "this — plural",
+            "these — singular",
+            "that — far singular",
+            "those — near singular"
+          ],
+          "answer": "that — far singular",
+          "explanationUz": "That uzoqdagi birlik uchun ishlatiladi."
+        }
+      ]
     },
     {
       "id": 10,
@@ -235,7 +748,64 @@
       "commonMistakes": [
         "There is two books (xato) — There are two books (to‘g‘ri)."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Complete: ___ a book on the table.",
+          "options": [
+            "There are",
+            "There is",
+            "It are",
+            "They is"
+          ],
+          "answer": "There is",
+          "explanationUz": "A book birlik, shuning uchun there is."
+        },
+        {
+          "question": "Complete: ___ three chairs in the room.",
+          "options": [
+            "There is",
+            "There are",
+            "It is",
+            "They are"
+          ],
+          "answer": "There are",
+          "explanationUz": "Three chairs ko‘plik, shuning uchun there are."
+        },
+        {
+          "question": "Choose the correct negative.",
+          "options": [
+            "There isn't any milk.",
+            "There aren't any milk.",
+            "There don't milk.",
+            "It isn't milk."
+          ],
+          "answer": "There isn't any milk.",
+          "explanationUz": "Milk sanalmaydigan birlik ot sifatida there isn't bilan ishlatiladi."
+        },
+        {
+          "question": "Make a question: There is a bank nearby.",
+          "options": [
+            "Is there a bank nearby?",
+            "Are there a bank nearby?",
+            "Does there a bank nearby?",
+            "There is a bank nearby?"
+          ],
+          "answer": "Is there a bank nearby?",
+          "explanationUz": "There is savolida is oldinga chiqadi."
+        },
+        {
+          "question": "Complete: ___ any students in the classroom?",
+          "options": [
+            "Is there",
+            "Are there",
+            "Does there",
+            "Do there"
+          ],
+          "answer": "Are there",
+          "explanationUz": "Students ko‘plik, savolda are there ishlatiladi."
+        }
+      ]
     },
     {
       "id": 11,
