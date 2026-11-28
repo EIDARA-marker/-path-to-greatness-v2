@@ -7201,144 +7201,756 @@
       "title": "C1: Advanced passive structures",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Murakkab passive tuzilmalar turli zamon, modal, infinitive va gerund shakllarida passiv ma’noni beradi. Perfect passive: has been completed; continuous passive: is being repaired; modal perfect passive: should have been done. Get-passive ko‘proq norasmiy uslubda va ko‘pincha hodisa yoki o‘zgarishga urg‘u beradi.",
+      "structure": "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+      "whenToUse": "Murakkab zamon va modal ma’nolarni bajaruvchidan ko‘ra natijaga qaratib ifodalaganda.",
+      "examples": [
+        {
+          "en": "The proposal is being reviewed by the committee.",
+          "uz": "Taklif qo‘mita tomonidan ko‘rib chiqilmoqda."
+        },
+        {
+          "en": "The results should have been announced yesterday.",
+          "uz": "Natijalar kecha e’lon qilinishi kerak edi."
+        },
+        {
+          "en": "The building is said to have been damaged.",
+          "uz": "Bino shikastlangan deb aytilmoqda."
+        }
+      ],
+      "commonMistakes": [
+        "The report has being checked — xato; has been checked — to‘g‘ri.",
+        "Modal passive da modal + be + V3 tartibini saqlang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The files ___ being transferred now.",
+          "options": [
+            "are",
+            "have",
+            "were",
+            "being"
+          ],
+          "answer": "are",
+          "explanationUz": "Present continuous passive: are being + V3."
+        },
+        {
+          "question": "The decision should ___ earlier.",
+          "options": [
+            "make",
+            "be made",
+            "have been made",
+            "made"
+          ],
+          "answer": "have been made",
+          "explanationUz": "Should have been + V3."
+        },
+        {
+          "question": "Choose the correct passive form.",
+          "options": [
+            "is being repaired",
+            "is repairing",
+            "has repairing",
+            "is been repair"
+          ],
+          "answer": "is being repaired",
+          "explanationUz": "Being + V3."
+        }
+      ]
     },
     {
       "id": 100,
       "title": "C1: Passive reporting structures",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Reporting passive tuzilmalari umumiy xabar yoki fikrni rasmiy uslubda yetkazadi. It is said/believed/expected that... va subject + is said/believed/expected + to-infinitive shakllari keng qo‘llanadi. Agar xabar qilingan harakat oldin sodir bo‘lgan bo‘lsa, perfect infinitive (to have + V3) ishlatiladi.",
+      "structure": "It + passive reporting verb + that-clause; subject + passive reporting verb + to-infinitive/to have + V3.",
+      "whenToUse": "Manbasi noma’lum yoki muhim bo‘lmagan xabarlarni akademik va rasmiy uslubda yetkazganda.",
+      "examples": [
+        {
+          "en": "It is believed that the painting is authentic.",
+          "uz": "Rasm asl deb hisoblanadi."
+        },
+        {
+          "en": "The minister is expected to announce new measures.",
+          "uz": "Vazir yangi choralarni e’lon qilishi kutilmoqda."
+        },
+        {
+          "en": "The company is thought to have changed its policy.",
+          "uz": "Kompaniya siyosatini o‘zgartirgan deb hisoblanadi."
+        }
+      ],
+      "commonMistakes": [
+        "It is said him to be rich — xato; He is said to be rich — to‘g‘ri.",
+        "Earlier action uchun to be done emas, to have been done kerak bo‘lishi mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The athlete is believed ___ the record.",
+          "options": [
+            "to break",
+            "to have broken",
+            "breaking",
+            "that broke"
+          ],
+          "answer": "to have broken",
+          "explanationUz": "Oldin sodir bo‘lgan harakat uchun perfect infinitive."
+        },
+        {
+          "question": "___ is expected that prices will rise.",
+          "options": [
+            "There",
+            "It",
+            "This",
+            "That"
+          ],
+          "answer": "It",
+          "explanationUz": "It is expected that qolipi."
+        },
+        {
+          "question": "The report is said ___ inaccurate.",
+          "options": [
+            "being",
+            "be",
+            "to be",
+            "to being"
+          ],
+          "answer": "to be",
+          "explanationUz": "Subject + is said + to-infinitive."
+        }
+      ]
     },
     {
       "id": 101,
       "title": "C1: Cleft sentences",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Cleft sentences gapning bitta qismini alohida ta’kidlash uchun gapni ikki qismga ajratadi. It-cleft: It was John who called. Wh-cleft: What I need is more time. The reason why, the thing that va all kabi tuzilmalar ham urg‘u yaratadi. Zamon va olmoshlar ma’noga mos bo‘lishi kerak.",
+      "structure": "It + be + focus + that/who + clause; What + clause + be + focus.",
+      "whenToUse": "Kim, nima, qachon yoki qayerga urg‘u berishni xohlaganda.",
+      "examples": [
+        {
+          "en": "It was Maya who solved the problem.",
+          "uz": "Muammoni aynan Maya hal qildi."
+        },
+        {
+          "en": "What I need is a clear explanation.",
+          "uz": "Menga kerak bo‘lgan narsa — aniq tushuntirish."
+        },
+        {
+          "en": "It was yesterday that we received the news.",
+          "uz": "Xabarni aynan kecha oldik."
+        }
+      ],
+      "commonMistakes": [
+        "It was Maya which called — odam uchun who ishlatiladi.",
+        "What I need are more time — xato; What I need is more time — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ I need is a little more time.",
+          "options": [
+            "It",
+            "What",
+            "Which",
+            "That"
+          ],
+          "answer": "What",
+          "explanationUz": "Wh-cleft: What I need is..."
+        },
+        {
+          "question": "It was Sara ___ found the key.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "what"
+          ],
+          "answer": "who",
+          "explanationUz": "Shaxsga urg‘u: who."
+        },
+        {
+          "question": "Cleft sentences are used to ___.",
+          "options": [
+            "remove emphasis",
+            "focus on one part",
+            "form questions only",
+            "show possession"
+          ],
+          "answer": "focus on one part",
+          "explanationUz": "Cleft urg‘u beradi."
+        }
+      ]
     },
     {
       "id": 102,
       "title": "C1: Fronting and emphasis",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Fronting gapdagi muhim elementni odatdagi o‘rnidan oldinga chiqarib ta’kidlaydi. Bu uslubiy usul hikoya, nutq va rasmiy yozuvda ishlatiladi. Oldinga chiqarilgan obyekt yoki predikativdan keyin qolgan gap grammatik jihatdan to‘g‘ri tuzilishi kerak; frontingni inversion bilan adashtirmang.",
+      "structure": "Fronted object/complement + subject + verb, where appropriate.",
+      "whenToUse": "Muhim ma’lumotni gap boshida ta’kidlash yoki matn oqimini boshqarishda.",
+      "examples": [
+        {
+          "en": "This book, I couldn't put down.",
+          "uz": "Bu kitobni qo‘limdan qo‘ya olmadim."
+        },
+        {
+          "en": "A more difficult question, I have never faced.",
+          "uz": "Bundan qiyinroq savolga hech duch kelmaganman."
+        },
+        {
+          "en": "Into the room walked the director.",
+          "uz": "Xonaga direktor kirib keldi."
+        }
+      ],
+      "commonMistakes": [
+        "Fronting har doim yordamchi fe’lni oldinga chiqaradi deb o‘ylash — xato; faqat kerakli inversion qolipida.",
+        "This book I couldn't put down — vergul uslubiy pauza uchun mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Fronting mainly changes ___.",
+          "options": [
+            "the tense",
+            "the position of an element",
+            "the verb form only",
+            "the subject's number"
+          ],
+          "answer": "the position of an element",
+          "explanationUz": "Fronting elementni gap boshiga chiqaradi."
+        },
+        {
+          "question": "Choose a fronted structure.",
+          "options": [
+            "I have never seen this.",
+            "This book, I really enjoyed.",
+            "I am reading now.",
+            "She likes music."
+          ],
+          "answer": "This book, I really enjoyed.",
+          "explanationUz": "Obyekt gap boshiga chiqarilgan."
+        },
+        {
+          "question": "Fronting is often used for ___.",
+          "options": [
+            "emphasis",
+            "plural nouns",
+            "questions only",
+            "negation only"
+          ],
+          "answer": "emphasis",
+          "explanationUz": "Urg‘u va diskurs tuzilishi."
+        }
+      ]
     },
     {
       "id": 103,
       "title": "C1: Inversion for emphasis",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Inversion ta’kid yoki rasmiy uslub uchun yordamchi fe’lni egadan oldinga chiqaradi. Not only, never, rarely, under no circumstances, only after va not until kabi iboralar gap boshida kelganda inversion talab qilishi mumkin. Only + subject bo‘lsa, inversion bo‘lmasligi mumkin: Only John knew.",
+      "structure": "fronted negative/restrictive phrase + auxiliary + subject + verb.",
+      "whenToUse": "Rasmiy nutq yoki yozuvda kuchli urg‘u va ta’sir yaratishda.",
+      "examples": [
+        {
+          "en": "Only after the meeting did I understand the problem.",
+          "uz": "Muammoni faqat uchrashuvdan keyin tushundim."
+        },
+        {
+          "en": "Under no circumstances should you share the password.",
+          "uz": "Hech qanday holatda parolni ulashmasligingiz kerak."
+        },
+        {
+          "en": "Not until midnight did they finish.",
+          "uz": "Ular faqat yarim tunda tugatishdi."
+        }
+      ],
+      "commonMistakes": [
+        "Only after I understood — inversion kerak bo‘lgan asosiy gapda; Only after did I understand — to‘g‘ri.",
+        "Only John did know — oddiy urg‘u kontekstidan tashqari ortiqcha."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Only then ___ the truth.",
+          "options": [
+            "I realised",
+            "did I realise",
+            "I did realised",
+            "realised I"
+          ],
+          "answer": "did I realise",
+          "explanationUz": "Only then gap boshida inversion."
+        },
+        {
+          "question": "Under no circumstances ___ leave the door open.",
+          "options": [
+            "you should",
+            "should you",
+            "you do",
+            "do you should"
+          ],
+          "answer": "should you",
+          "explanationUz": "Under no circumstances + auxiliary + subject."
+        },
+        {
+          "question": "Which phrase normally triggers inversion when fronted?",
+          "options": [
+            "Every day",
+            "Not until",
+            "My friend",
+            "The book"
+          ],
+          "answer": "Not until",
+          "explanationUz": "Not until gap boshida inversion talab qiladi."
+        }
+      ]
     },
     {
       "id": 104,
       "title": "C1: Ellipsis and substitution",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Ellipsis takrorlanishi aniq bo‘lgan so‘z yoki bo‘lakni tushirib qoldirib, gapni ixcham qiladi. Substitution esa takroriy birlikni so, not, do, one/ones, that/those kabi so‘zlar bilan almashtiradi. Ma’no kontekstdan tushunarli bo‘lishi kerak; rasmiy va norasmiy nutqda qo‘llanishi farq qiladi.",
+      "structure": "Ellipsis: omit recoverable words. Substitution: so/not/do/one(s)/that/those + context.",
+      "whenToUse": "Takrorni kamaytirish va tabiiy, ixcham nutq yoki yozuv yaratishda.",
+      "examples": [
+        {
+          "en": "I can play the piano, and my sister can too.",
+          "uz": "Men pianino chala olaman, singlim ham."
+        },
+        {
+          "en": "'Will they agree?' 'I think so.'",
+          "uz": "“Ular rozi bo‘ladimi?” “Menimcha, ha.”"
+        },
+        {
+          "en": "I prefer the blue one to the red one.",
+          "uz": "Men qizilidan ko‘ra ko‘kini afzal ko‘raman."
+        }
+      ],
+      "commonMistakes": [
+        "I think yes — ko‘p vaziyatda; I think so — tabiiyroq.",
+        "One/ones sanaladigan ot o‘rnini bosadi; uncountable nouns bilan odatda ishlatilmaydi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'Will it work?' 'I think ___.",
+          "options": [
+            "so",
+            "one",
+            "do",
+            "that"
+          ],
+          "answer": "so",
+          "explanationUz": "Think so fikrni almashtiradi."
+        },
+        {
+          "question": "I like the large ___ better.",
+          "options": [
+            "ones",
+            "one (plural)",
+            "those one",
+            "it"
+          ],
+          "answer": "ones",
+          "explanationUz": "Ones ko‘plik sanaladigan ot o‘rnida."
+        },
+        {
+          "question": "Ellipsis means ___.",
+          "options": [
+            "adding repeated words",
+            "omitting recoverable words",
+            "changing the tense",
+            "making a passive"
+          ],
+          "answer": "omitting recoverable words",
+          "explanationUz": "Ellipsis takroriy bo‘lakni tushiradi."
+        }
+      ]
     },
     {
       "id": 105,
       "title": "C1: Nominalisation",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Nominalisation fe’l yoki sifatni ot shakliga aylantirib, matnni rasmiy va ixcham qiladi: decide → decision, analyse → analysis, effective → effectiveness. Akademik yozuvda jarayon yoki tushunchani obyekt sifatida muhokama qilishga yordam beradi. Haddan tashqari nominalisation matnni og‘irlashtirishi mumkin, shuning uchun aniqlikni saqlang.",
+      "structure": "verb/adjective → noun (decide→decision; effective→effectiveness; analyse→analysis).",
+      "whenToUse": "Akademik yoki rasmiy yozuvda jarayon, natija va tushunchalarni ot shaklida ifodalashda.",
+      "examples": [
+        {
+          "en": "The committee decided to postpone the vote. → The committee's decision was to postpone the vote.",
+          "uz": "Qo‘mita ovoz berishni kechiktirishga qaror qildi. → Qo‘mitaning qarori ovoz berishni kechiktirish edi."
+        },
+        {
+          "en": "They analysed the data. → Their analysis of the data was detailed.",
+          "uz": "Ular ma’lumotlarni tahlil qildi. → Ma’lumotlar tahlili batafsil bo‘ldi."
+        },
+        {
+          "en": "The system became more efficient. → The system's efficiency improved.",
+          "uz": "Tizim samaraliroq bo‘ldi. → Tizim samaradorligi oshdi."
+        }
+      ],
+      "commonMistakes": [
+        "The decide was difficult — xato; the decision was difficult — to‘g‘ri.",
+        "Har bir fe’lni otga aylantirish shart emas; ravonlikni saqlang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The noun form of 'decide' is ___.",
+          "options": [
+            "deciding",
+            "decision",
+            "decisive",
+            "decided"
+          ],
+          "answer": "decision",
+          "explanationUz": "Decide → decision."
+        },
+        {
+          "question": "The noun form of 'efficient' is ___.",
+          "options": [
+            "efficiency",
+            "efficiently",
+            "efficience",
+            "effect"
+          ],
+          "answer": "efficiency",
+          "explanationUz": "Efficient → efficiency."
+        },
+        {
+          "question": "Nominalisation is common in ___.",
+          "options": [
+            "informal texting only",
+            "academic/formal writing",
+            "commands only",
+            "questions only"
+          ],
+          "answer": "academic/formal writing",
+          "explanationUz": "Rasmiy va akademik uslub."
+        }
+      ]
     },
     {
       "id": 106,
       "title": "C1: Advanced conditionals",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced conditionals shart ma’nosini inversion, ellipsis va formal birikmalar bilan ifodalaydi. If o‘rniga should, were yoki had gap boshiga chiqishi mumkin: Should you need help..., Were I to choose..., Had they known... . Provided/providing that, as long as, unless va on condition that shartning turini aniqlashtiradi.",
+      "structure": "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+      "whenToUse": "Rasmiy shart, ehtiyotkor taxmin yoki inversion bilan shartni ifodalashda.",
+      "examples": [
+        {
+          "en": "Should you require further information, contact us.",
+          "uz": "Qo‘shimcha ma’lumot kerak bo‘lsa, biz bilan bog‘laning."
+        },
+        {
+          "en": "Had I known the truth, I would have acted differently.",
+          "uz": "Haqiqatni bilganimda, boshqacha yo‘l tutgan bo‘lardim."
+        },
+        {
+          "en": "You may leave early provided that the work is complete.",
+          "uz": "Ish tugallangan bo‘lsa, erta ketishingiz mumkin."
+        }
+      ],
+      "commonMistakes": [
+        "Had I would known — xato; Had I known — to‘g‘ri.",
+        "Unless odatda if not ma’nosida; unless you don't... shaklida ikki inkorni aralashtirmang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ you need assistance, call this number.",
+          "options": [
+            "Should",
+            "Would",
+            "Had",
+            "Did"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should + subject conditional inversion."
+        },
+        {
+          "question": "___ I known earlier, I would have helped.",
+          "options": [
+            "Were",
+            "Should",
+            "Had",
+            "Have"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had + subject + V3."
+        },
+        {
+          "question": "'Provided that' is closest in meaning to ___.",
+          "options": [
+            "because",
+            "on condition that",
+            "although",
+            "therefore"
+          ],
+          "answer": "on condition that",
+          "explanationUz": "Provided that shart bildiradi."
+        }
+      ]
     },
     {
       "id": 107,
       "title": "C1: Mixed conditionals mastery",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Murakkab Mixed Conditionals da shart va natijaning vaqtini, real/noreal munosabatini aniqlash kerak. O‘tmishdagi shart hozirgi natijaga olib kelishi mumkin: If + Past Perfect, would + verb. Hozirgi doimiy xususiyat o‘tmishdagi natijaga ta’sir qilishi mumkin: If + Past Simple, would have + V3. Ba’zan could/might ham natijada ishlatiladi.",
+      "structure": "past → present: if + Past Perfect, would/could + base verb; present → past: if + Past Simple, would/could have + V3.",
+      "whenToUse": "Vaqti turlicha bo‘lgan shart va natijalarni nozik bog‘laganda.",
+      "examples": [
+        {
+          "en": "If I had accepted the offer, I would be working abroad now.",
+          "uz": "Taklifni qabul qilganimda, hozir chet elda ishlayotgan bo‘lardim."
+        },
+        {
+          "en": "If he were more organised, he wouldn't have missed the deadline.",
+          "uz": "U tartibliroq bo‘lganida, muddatni o‘tkazib yubormagan bo‘lardi."
+        },
+        {
+          "en": "She could be happier now if she had chosen a different path.",
+          "uz": "Boshqa yo‘lni tanlaganida, hozir baxtliroq bo‘lishi mumkin edi."
+        }
+      ],
+      "commonMistakes": [
+        "Har bir if qismiga Past Simple qo‘yish — vaqt munosabatini yo‘qotadi.",
+        "Would have ni hozirgi natijaga ishlatishdan oldin vaqt ma’nosini tekshiring."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If she had trained harder, she ___ a professional now.",
+          "options": [
+            "would be",
+            "would have been",
+            "will be",
+            "is"
+          ],
+          "answer": "would be",
+          "explanationUz": "O‘tmish sharti, hozirgi natija."
+        },
+        {
+          "question": "If he were more careful, he ___ that error yesterday.",
+          "options": [
+            "would avoid",
+            "will avoid",
+            "would have avoided",
+            "avoids"
+          ],
+          "answer": "would have avoided",
+          "explanationUz": "Hozirgi xususiyat, o‘tmish natijasi."
+        },
+        {
+          "question": "Mixed conditionals require attention to ___.",
+          "options": [
+            "spelling only",
+            "time reference in both clauses",
+            "article choice only",
+            "plural endings"
+          ],
+          "answer": "time reference in both clauses",
+          "explanationUz": "Har ikki qismning vaqtiga qarang."
+        }
+      ]
     },
     {
       "id": 108,
       "title": "C1: Unreal past and regret",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Unreal past shakllari o‘tmishdagi haqiqatni emas, hozirgi istak, afsus, tanqid yoki taklifni ifodalaydi. It's time + Past Simple, I'd rather + subject + Past Simple, wish/if only + Past Perfect va would rather + infinitive kabi tuzilmalar uchraydi. Shakl o‘tgan zamon bo‘lsa ham, ma’no kontekstga bog‘liq.",
+      "structure": "It's time + Past Simple; would rather + subject + Past Simple; wish/if only + Past Perfect.",
+      "whenToUse": "Hozirgi vaziyatga norozilik, afsus yoki boshqaning harakatiga doir istakni ifodalaganda.",
+      "examples": [
+        {
+          "en": "It's time we left.",
+          "uz": "Ketish vaqti bo‘ldi."
+        },
+        {
+          "en": "I'd rather you didn't mention the issue.",
+          "uz": "Bu masalani tilga olmaganing ma’qul."
+        },
+        {
+          "en": "If only I had taken the opportunity.",
+          "uz": "Qaniydi imkoniyatdan foydalanganimda."
+        }
+      ],
+      "commonMistakes": [
+        "It's time we leave — oddiy shaklda; It's time we left — unreal past qolipi.",
+        "I'd rather you don't — formal preference uchun I'd rather you didn't tabiiyroq."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "It's time we ___ home.",
+          "options": [
+            "go",
+            "went",
+            "will go",
+            "have gone"
+          ],
+          "answer": "went",
+          "explanationUz": "It's time + Past Simple."
+        },
+        {
+          "question": "I'd rather you ___ here tomorrow.",
+          "options": [
+            "come",
+            "came",
+            "will come",
+            "coming"
+          ],
+          "answer": "came",
+          "explanationUz": "Would rather + subject + Past Simple."
+        },
+        {
+          "question": "Past regret uses wish + ___.",
+          "options": [
+            "Present Simple",
+            "Past Perfect",
+            "Future Simple",
+            "Present Continuous"
+          ],
+          "answer": "Past Perfect",
+          "explanationUz": "O‘tmishdagi afsus uchun Past Perfect."
+        }
+      ]
     },
     {
       "id": 109,
       "title": "C1: Advanced wish/if only",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced wish/if only turli zamon va modal shakllar bilan istak, afsus va o‘zgarish talabini ifodalaydi. Wish + would boshqa odamning xatti-harakati yoki nazoratdan tashqari vaziyat o‘zgarishini xohlashda; wish + could qobiliyat yoki imkoniyat istagida; wish + Past Perfect o‘tmishdagi afsusda ishlatiladi. Wish + would odatda o‘zimizning oddiy xohishimiz uchun ishlatilmaydi.",
+      "structure": "wish + would + verb; wish + could + verb; wish + Past Simple; wish + Past Perfect.",
+      "whenToUse": "Istakning turi — hozirgi noreal holat, imkoniyat, boshqa birovning xatti-harakati yoki o‘tmishdagi afsus — farqlanganda.",
+      "examples": [
+        {
+          "en": "I wish the neighbours would turn the music down.",
+          "uz": "Qaniydi qo‘shnilar musiqani pasaytirsa."
+        },
+        {
+          "en": "I wish I could speak Japanese.",
+          "uz": "Qaniydi yapon tilida gaplasha olsam."
+        },
+        {
+          "en": "If only we had booked a table.",
+          "uz": "Qaniydi stolni oldindan band qilganimizda."
+        }
+      ],
+      "commonMistakes": [
+        "I wish I would speak Japanese — odatda xato; I wish I could speak Japanese — to‘g‘ri.",
+        "Past regret uchun wish + would have emas, wish + had + V3 ishlatiladi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I wish the bus ___ arrive on time for once.",
+          "options": [
+            "would",
+            "will",
+            "has",
+            "had"
+          ],
+          "answer": "would",
+          "explanationUz": "Wish + would istalgan o‘zgarishni bildiradi."
+        },
+        {
+          "question": "I wish I ___ drive.",
+          "options": [
+            "can",
+            "could",
+            "will",
+            "would have"
+          ],
+          "answer": "could",
+          "explanationUz": "Could qobiliyat istagi."
+        },
+        {
+          "question": "If only they ___ earlier.",
+          "options": [
+            "arrive",
+            "arrived",
+            "had arrived",
+            "will arrive"
+          ],
+          "answer": "had arrived",
+          "explanationUz": "O‘tmishdagi afsus."
+        }
+      ]
     },
     {
       "id": 110,
       "title": "C1: Advanced modal perfects",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced modal perfects o'tmishdagi xulosa va munosabatni aniqlik darajasi bilan ifodalaydi. Must have V3 kuchli xulosa, may/might/could have V3 ehtimol, can't/couldn't have V3 imkonsizlik, should/ought to have V3 bajarilmagan maslahat yoki majburiyat, needn't have V3 esa bajarilgan, ammo zarur bo‘lmagan ishni bildiradi.",
+      "structure": "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+      "whenToUse": "O‘tmishdagi hodisani ehtimol, ishonch, tanqid yoki keraksiz bajarilgan ish sifatida baholaganda.",
+      "examples": [
+        {
+          "en": "They must have taken the earlier train.",
+          "uz": "Ular oldingi poyezdga chiqqan bo‘lsa kerak."
+        },
+        {
+          "en": "You needn't have brought food; we had plenty.",
+          "uz": "Ovqat olib kelishing shart emas edi; bizda yetarli edi."
+        },
+        {
+          "en": "He can't have finished already.",
+          "uz": "U allaqachon tugatgan bo‘lishi mumkin emas."
+        }
+      ],
+      "commonMistakes": [
+        "Needn't have done = qildi, ammo shart emas edi; didn't need to do = qilish shart emas edi (bajarilganini bildirmaydi).",
+        "must had done — xato; must have done — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "You ___ have bought milk; there was some in the fridge.",
+          "options": [
+            "mustn't",
+            "needn't",
+            "needn't have",
+            "should"
+          ],
+          "answer": "needn't have",
+          "explanationUz": "Ish bajarilgan, lekin zarur bo‘lmagan."
+        },
+        {
+          "question": "She ___ have forgotten; she wrote it down.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "should"
+          ],
+          "answer": "can't",
+          "explanationUz": "Dalilga ko‘ra imkonsiz."
+        },
+        {
+          "question": "Which expresses strong past deduction?",
+          "options": [
+            "must have + V3",
+            "should + base",
+            "will have + V3",
+            "may + base"
+          ],
+          "answer": "must have + V3",
+          "explanationUz": "Must have kuchli xulosa."
+        }
+      ]
     },
     {
       "id": 111,
