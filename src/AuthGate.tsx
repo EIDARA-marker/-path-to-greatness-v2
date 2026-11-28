@@ -4,6 +4,15 @@ import {supabaseClient} from "./lib/supabase";
 import {Sparkles,Mail,Lock,ArrowRight,LoaderCircle} from "lucide-react";
 import App from "./App";
 const client=supabaseClient;
+async function ensureProfile(userId:string){
+ if(!client)return;
+ const {data,error}=await client.from("profiles").select("id").eq("id",userId).maybeSingle();
+ if(error)throw error;
+ if(!data){
+  const {error:insertError}=await client.from("profiles").insert({id:userId,username:"learner_"+userId.replaceAll("-","").slice(0,12),display_name:"Learner"});
+  if(insertError)throw insertError;
+ }
+}
 export default function AuthGate(){
  const [session,setSession]=useState<Session|null>(null);
  const [loading,setLoading]=useState(!!client);
@@ -12,8 +21,8 @@ export default function AuthGate(){
  const [password,setPassword]=useState("");
  const [notice,setNotice]=useState("");
  const [busy,setBusy]=useState(false);
- useEffect(()=>{if(!client){setLoading(false);return}client.auth.getSession().then(({data})=>setSession(data.session)).finally(()=>setLoading(false));const {data:{subscription}}=client.auth.onAuthStateChange((_event,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
- async function submit(e:React.FormEvent){e.preventDefault();if(!client){setNotice("Supabase sozlamalari .env orqali hali kiritilmagan.");return}setBusy(true);setNotice("");try{const result=signup?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(signup&&!result.data.session)setNotice("Ro'yxatdan o'tish so'rovi yuborildi. Supabase Auth email tasdiqlash sozlamasini keyin tekshiramiz.");else if(result.data.session)setSession(result.data.session)}catch(err:any){setNotice(err.message||"Kirishda xatolik yuz berdi.")}finally{setBusy(false)}}
+ useEffect(()=>{if(!client){setLoading(false);return}client.auth.getSession().then(async({data})=>{setSession(data.session);if(data.session?.user)try{await ensureProfile(data.session.user.id)}catch(error){console.warn("Profile initialization failed",error)}}).finally(()=>setLoading(false));const {data:{subscription}}=client.auth.onAuthStateChange((_event,s)=>{setSession(s);if(s?.user)void ensureProfile(s.user.id).catch(error=>console.warn("Profile initialization failed",error));});return()=>subscription.unsubscribe()},[]);
+ async function submit(e:React.FormEvent){e.preventDefault();if(!client){setNotice("Supabase sozlamalari .env orqali hali kiritilmagan.");return}setBusy(true);setNotice("");try{const result=signup?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(signup&&!result.data.session)setNotice("Ro'yxatdan o'tish so'rovi yuborildi. Supabase Auth email tasdiqlash sozlamasini keyin tekshiramiz.");else if(result.data.session){setSession(result.data.session);await ensureProfile(result.data.session.user.id)}}catch(err:any){setNotice(err.message||"Kirishda xatolik yuz berdi.")}finally{setBusy(false)}}
  async function signout(){await client?.auth.signOut();setSession(null)}
  if(loading)return <div className="auth-loading"><LoaderCircle className="spin"/>Loading LVLUP…</div>;
  if(session)return <><App/><button className="logout-floating" onClick={signout}>Log out</button></>;
