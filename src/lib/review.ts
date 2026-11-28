@@ -51,7 +51,7 @@ export async function gradeReviewCard(card:ReviewCard,rating:"again"|"hard"|"goo
   else if(rating==="hard"){repetitions+=1;interval=Math.max(1,Math.round(Math.max(1,interval)*1.2));}
   else if(rating==="good"){repetitions+=1;interval=intervals[Math.min(repetitions,intervals.length-1)];}
   else {repetitions+=2;interval=intervals[Math.min(repetitions,intervals.length-1)];}
-  const due=new Date();due.setDate(due.getDate()+interval);
+  const due=new Date();if(interval===0)due.setMinutes(due.getMinutes()+10);else due.setDate(due.getDate()+interval);
   const {error}=await supabaseClient.from("review_queue").update({
     repetitions,interval_days:interval,due_at:due.toISOString(),last_reviewed_at:new Date().toISOString(),
     ease_factor:rating==="hard"?2.3:rating==="easy"?2.7:2.5,
