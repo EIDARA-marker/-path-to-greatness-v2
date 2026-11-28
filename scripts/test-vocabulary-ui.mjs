@@ -14,10 +14,11 @@ const groups = Array.from(groupSource.matchAll(/\{name:"([^"]+)",words:\[([^\]]*
 }));
 assert.equal(groups.length, 14, `Expected 14 topic cards; found ${groups.length}`);
 assert.equal(new Set(groups.map(group => group.name)).size, groups.length, "Topic names must be unique");
+assert.equal(new Set(groups.map(group => group.image)).size, groups.length, "Topic cards must use distinct images");
 for (const group of groups) {
   assert(group.image.startsWith("https://"), `${group.name}: missing secure image URL`);
   assert(group.description.trim(), `${group.name}: missing Uzbek description`);
-  assert(Array.isArray(group.words), `${group.name}: words must be an array`);
+  assert(group.words.length > 0 || group.name === "Everyday & General", `${group.name}: empty topic word mapping`);
 }
 for (const feature of ["WordList", "Learn", "Flashcards", "Quiz", "Typing", "Matching", "Review"]) {
   assert(source.includes(feature), `Vocabulary mode missing: ${feature}`);
@@ -25,7 +26,10 @@ for (const feature of ["WordList", "Learn", "Flashcards", "Quiz", "Typing", "Mat
 for (const marker of ["submitQuiz", "submitTyping", "advanceReview", "setMatched", "setFlip", "say("]) {
   assert(source.includes(marker), `Expected learning interaction missing: ${marker}`);
 }
-for (const section of ["vocab-topiccards", "vocab-wordlist", "vocab-bottomnav", "vocab-filters"]) {
-  assert(source.includes(section), `Vocabulary UI section missing: ${section}`);
+for (const marker of ["vocab-topiccards", "vocab-wordlist", "vocab-bottomnav", "vocab-filters", "vocab-reviewunit", "vocab-count"]) {
+  assert(source.includes(marker), `Vocabulary UI section missing: ${marker}`);
 }
-console.log(`Vocabulary UI smoke checks passed: ${groups.length} topic cards/images and learning mode markers checked (static smoke tests; no browser interaction simulation).`);
+for (const marker of ["setTopic(", "setLevel(", "setUnitFilter(", "setCategory(", "setSearch(", "vocab-smart-review", "en-GB", "onKeyDown", "Math.min(10,list.length)", "localStorage.setItem"]) {
+  assert(source.includes(marker), `Expected filter, persistence, or interaction behavior missing: ${marker}`);
+}
+console.log(`Vocabulary UI static QA passed: ${groups.length} topic cards, unique images, topic descriptions/mappings, learning modes, filters, review persistence, British TTS and keyboard handler checked. This is source-level QA only; browser interaction tests are not run here.`);
