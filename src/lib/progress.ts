@@ -9,7 +9,7 @@ export async function saveLessonProgress(
   status: LessonStatus,
   score?: number,
 ): Promise<void> {
-  const numericLessonId = numericLessonId;
+  const numericLessonId = Number(lessonId);
   if (!supabaseClient || !Number.isSafeInteger(numericLessonId) || numericLessonId <= 0) return;
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
