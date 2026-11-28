@@ -307,3 +307,52 @@ header{height:62px;padding:0 15px}
 .home-sub-card{min-height:96px;padding:13px}
 .mobileNav{width:100%;border-radius:17px 17px 0 0}
 }
+
+/* Dedicated Reading and Speaking practice */
+.skills-practice{max-width:980px;margin:0 auto;padding-bottom:120px}
+.skills-heading{margin:20px 0 24px}
+.skills-heading h1{margin:8px 0;font-size:clamp(26px,4vw,38px)}
+.skills-heading p{color:#aaa5c8;line-height:1.7;max-width:680px}
+.skills-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.skills-task-card{display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:20px;text-align:left;border:1px solid #39306f;border-radius:18px;background:linear-gradient(145deg,#19143e,#10172f);box-shadow:0 8px 25px #07051566}
+.skills-task-card:hover{border-color:#8069ed;box-shadow:0 0 22px #6044cb33}
+.skill-task-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#332267;color:#a8dcff;margin-bottom:14px}
+.skills-task-card small,.question-number{font-size:10px;letter-spacing:1px;color:#8cdfff;font-weight:800}
+.skills-task-card h3{font-size:18px;margin:7px 0}
+.skills-task-card p{font-size:12px;line-height:1.6;color:#aaa5c8;margin:0 0 14px}
+.skills-task-card>b{display:flex;align-items:center;gap:7px;margin-top:auto;color:#bba1ff;font-size:11px}
+.reading-passage,.speaking-prompt,.recorder-panel,.reading-question,.reading-result,.speaking-feedback{border:1px solid #39306f;border-radius:17px;background:linear-gradient(145deg,#17143a,#10172e);padding:20px;margin:15px 0}
+.passage-toolbar,.section-row,.recorder-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.passage-toolbar b,.passage-toolbar button{display:flex;align-items:center;gap:8px;color:#a9dfff;font-size:12px}
+.passage-toolbar button{padding:8px 11px;border:1px solid #403879;border-radius:9px;background:#211b4b}
+.reading-passage>p{font-size:15px;line-height:1.9;color:#e2def2;white-space:pre-wrap}
+.reading-questions h2{font-size:21px}
+.reading-question{margin:12px 0}
+.reading-question h3{font-size:16px;line-height:1.5;margin:10px 0 16px}
+.reading-options{display:grid;gap:9px}
+.reading-options button{display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border:1px solid #37315e;border-radius:11px;background:#11132d;color:#ddd8ef;font-size:13px}
+.reading-options button.chosen{border-color:#8b6cff;background:#292052}
+.reading-options button span{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#2c2454;color:#bca8ff;font-weight:800}
+.reading-options button svg{margin-left:auto;color:#75e7a8}
+.answer-explanation{margin-top:13px;padding:12px;border-radius:10px;background:#0c2b35;color:#b4f3dc;font-size:12px}
+.answer-explanation p{margin:6px 0 0;color:#d0d8e8;line-height:1.6}
+.finish-reading{margin-top:12px}
+.reading-result{text-align:center;padding:24px}
+.reading-result h2{font-size:42px;color:#a9e8ff;margin:8px}
+.reading-result p{color:#b9b1d1}
+.speaking-prompt>small,.prompt-label{color:#9bdfff;font-size:10px;font-weight:800;letter-spacing:1.1px}
+.speaking-prompt h2{font-size:21px;line-height:1.6;margin:12px 0}
+.speaking-prompt>div{display:flex;align-items:center;gap:8px;color:#a9a1c8;font-size:11px}
+.speaking-prompt>p{font-size:12px;color:#c8c1e0;padding:8px 11px;margin:8px 0 0;border-radius:9px;background:#11132e}
+.recorder-panel h2{display:flex;align-items:center;gap:9px;font-size:17px}
+.record-button,.recording-button{display:flex;align-items:center;gap:9px;padding:12px 16px;border-radius:11px;background:linear-gradient(100deg,#6337c9,#3458be);font-size:12px;font-weight:800}
+.recording-button{background:#842e55;box-shadow:0 0 18px #f04b7855}
+.recorder-controls{justify-content:flex-start;margin:14px 0}
+.recorder-controls b{font-variant-numeric:tabular-nums;font-size:18px}
+.recorder-controls>span{color:#ff7392;font-size:11px;font-weight:900}
+.recorder-panel audio{width:100%;margin:8px 0}
+.recorder-panel>small,.assessment-note{display:block;color:#aaa5c8;font-size:10px;line-height:1.6;margin:9px 0 16px}
+.recorder-panel textarea{width:100%;margin-top:8px;padding:13px;border:1px solid #403879;border-radius:12px;background:#0c1028;color:#fff;resize:vertical}
+.speaking-feedback{white-space:normal;color:#ddd9ef;line-height:1.8}
+.speaking-feedback>b{color:#9ce5ff;font-size:11px;letter-spacing:1px}
+@media(max-width:640px){.skills-task-grid{grid-template-columns:1fr}.skills-task-card{min-height:155px}.reading-passage,.speaking-prompt,.recorder-panel,.reading-question{padding:15px}.reading-passage>p{font-size:14px}.skills-heading{margin:12px 0 18px}}
