@@ -6731,10 +6731,10 @@
       "unit": 6,
       "unitTitle": "Core English 6",
       "translationUz": "gapirmoq",
-      "definitionEn": null,
-      "exampleEn": "Speak slowly, please.",
-      "exampleUz": "Iltimos, sekin gapiring.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "To use your voice to say words or communicate with someone.",
+      "exampleEn": "Please speak clearly during the presentation.",
+      "exampleUz": "Iltimos, taqdimot paytida aniq gapiring.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 519,
