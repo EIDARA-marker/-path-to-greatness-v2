@@ -142,8 +142,10 @@ export default function Battle(){
   },[room?.status,roomId,restoredRoomId,questionOrder,question,answerResult,done,busy,loadQuestion]);
 
   useEffect(()=>{
-    if(room?.status==="in_progress"&&remaining===0){setDone(true);setQuestion(null);setAnswerResult(null);}
-  },[room?.status,remaining]);
+    if(room?.status==="in_progress"&&room.started_at&&Date.now()>=new Date(room.started_at).getTime()+room.time_limit_seconds*1000){
+      setDone(true);setQuestion(null);setAnswerResult(null);
+    }
+  },[room?.status,room?.started_at,room?.time_limit_seconds,remaining]);
 
   const createRoom=async()=>{
     if(!client||!user)return;
