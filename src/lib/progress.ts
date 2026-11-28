@@ -64,7 +64,7 @@ export async function saveLessonProgress(
   }
 }
 
-export async function saveWritingSubmission(taskId: number, responseText: string): Promise<void> {
+export async function saveWritingSubmission(taskId: number, responseText: string): Promise<number> {
   if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
@@ -72,11 +72,40 @@ export async function saveWritingSubmission(taskId: number, responseText: string
   const cleanText = responseText.trim();
   if (!cleanText) throw new Error("Avval javob matnini yozing.");
   const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
-  const { error } = await supabaseClient.from("writing_submissions").insert({
+  const { data, error } = await supabaseClient.from("writing_submissions").insert({
     user_id: user.id,
     task_id: taskId,
     response_text: cleanText,
     word_count: wordCount,
-  });
+  }).select("id").single();
   if (error) throw error;
+  return Number(data.id);
+}
+
+export async function saveSpeakingSubmission(promptId:number,responseText:string):Promise<number>{
+  if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+  if(userError)throw userError;
+  if(!user)throw new Error("Speaking javobini saqlash uchun tizimga kiring.");
+  const cleanText=responseText.trim();
+  if(!cleanText)throw new Error("Avval javobingizni yozing.");
+  const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,response_text:cleanText}).select("id").single();
+  if(error)throw error;
+  return Number(data.id);
+}
+
+export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string):Promise<string>{
+  if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
+  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Writing feedback",prompt:`Evaluate this learner's English writing. Give a CEFR estimate (A1-C2), strengths, grammar and vocabulary errors with corrections, coherence feedback, and 3 actionable improvements. Be supportive. Do not rewrite the whole essay.
+
+Task: ${taskPrompt}
+
+Learner response:
+${responseText}`}});
+  if(error)throw error;
+  const feedback=String(data?.answer??"").trim();
+  if(!feedback)throw new Error("AI tekshiruv javob qaytarmadi.");
+  const {error:updateError}=await supabaseClient.from("writing_submissions").update({feedback:{text:feedback,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+  if(updateError)throw updateError;
+  return feedback;
 }
