@@ -10,10 +10,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "(artikl; odatda tarjima qilinmaydi)",
-      "definitionEn": null,
-      "exampleEn": "The book is on the table.",
-      "exampleUz": "Kitob stol ustida.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used before a noun to refer to a particular person or thing that is known or understood.",
+      "exampleEn": "The sun is bright today.",
+      "exampleUz": "Bugun quyosh charaqlab turibdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 2,
@@ -23,10 +23,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "-ning",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to show a connection, belonging, or what something is made from.",
+      "exampleEn": "The cover of the book is blue.",
+      "exampleUz": "Kitobning muqovasi ko‘k.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 3,
@@ -36,10 +36,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "-ga; uchun",
-      "definitionEn": null,
-      "exampleEn": "I want to go to school.",
-      "exampleUz": "Men maktabga bormoqchiman.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to show direction, destination, or the infinitive form of a verb.",
+      "exampleEn": "I want to learn English.",
+      "exampleUz": "Men ingliz tilini o‘rganmoqchiman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 4,
@@ -49,10 +49,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "va",
-      "definitionEn": null,
-      "exampleEn": "Tom and Ali are friends.",
-      "exampleUz": "Tom va Ali do‘st.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to connect words, phrases, or ideas.",
+      "exampleEn": "Ali and Sara are classmates.",
+      "exampleUz": "Ali va Sara sinfdosh.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 5,
@@ -62,10 +62,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bir (artikl)",
-      "definitionEn": null,
-      "exampleEn": "I have a pen.",
-      "exampleUz": "Menda ruchka bor.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "An article used before a singular countable noun when it is mentioned for the first time.",
+      "exampleEn": "I saw a bird in the garden.",
+      "exampleUz": "Men bog‘da bir qushni ko‘rdim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 6,
@@ -75,10 +75,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "ichida; -da",
-      "definitionEn": null,
-      "exampleEn": "She is in the room.",
-      "exampleUz": "U xonada.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to show that someone or something is inside a place or area.",
+      "exampleEn": "The keys are in my bag.",
+      "exampleUz": "Kalitlar sumkam ichida.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 7,
@@ -88,10 +88,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bo‘ladi; -dir",
-      "definitionEn": null,
-      "exampleEn": "He is happy.",
-      "exampleUz": "U xursand.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "The present form of “be” used with he, she, it, and singular nouns.",
+      "exampleEn": "The room is clean.",
+      "exampleUz": "Xona toza.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 8,
@@ -101,10 +101,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "u (narsa)",
-      "definitionEn": null,
-      "exampleEn": "It is a small cat.",
-      "exampleUz": "Bu kichik mushuk.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "A pronoun used for a thing, animal, situation, or idea already mentioned.",
+      "exampleEn": "I found a book. It is interesting.",
+      "exampleUz": "Men kitob topdim. U qiziqarli.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 9,
@@ -114,10 +114,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "sen; siz",
-      "definitionEn": null,
-      "exampleEn": "You can do it.",
-      "exampleUz": "Sen buni qila olasan.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "The pronoun used to speak to one person or more than one person.",
+      "exampleEn": "You are welcome here.",
+      "exampleUz": "Siz bu yerda xush kelibsiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 10,
@@ -127,10 +127,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "o‘sha; bu",
-      "definitionEn": null,
-      "exampleEn": "That is my bag.",
-      "exampleUz": "Ana u mening sumkam.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to point to a person or thing, or to introduce a clause.",
+      "exampleEn": "That house is very old.",
+      "exampleUz": "Ana u uy juda eski.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 11,
@@ -140,10 +140,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "u (erkak)",
-      "definitionEn": null,
-      "exampleEn": "He works here.",
-      "exampleUz": "U shu yerda ishlaydi.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "A pronoun used to refer to a male person or animal already mentioned.",
+      "exampleEn": "He works in a hospital.",
+      "exampleUz": "U shifoxonada ishlaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 12,
@@ -153,10 +153,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "edi",
-      "definitionEn": null,
-      "exampleEn": "It was cold yesterday.",
-      "exampleUz": "Kecha sovuq edi.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "The past form of “be” used with I, he, she, it, and singular nouns.",
+      "exampleEn": "The weather was cold yesterday.",
+      "exampleUz": "Kecha ob-havo sovuq edi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 13,
@@ -166,10 +166,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "uchun",
-      "definitionEn": null,
-      "exampleEn": "This gift is for you.",
-      "exampleUz": "Bu sovg‘a sen uchun.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to show purpose, benefit, or the person receiving something.",
+      "exampleEn": "This letter is for you.",
+      "exampleUz": "Bu xat siz uchun.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 14,
@@ -179,10 +179,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "ustida; -da",
-      "definitionEn": null,
-      "exampleEn": "The phone is on the desk.",
+      "definitionEn": "Used to show that something touches or is supported by a surface.",
+      "exampleEn": "The phone is on the table.",
       "exampleUz": "Telefon stol ustida.",
-      "contentStatus": "translation_and_example_added"
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 15,
@@ -192,10 +192,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bo‘lmoq (ko‘plik)",
-      "definitionEn": null,
-      "exampleEn": "We are ready.",
-      "exampleUz": "Biz tayyormiz.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "The present form of “be” used with you, we, they, and plural nouns.",
+      "exampleEn": "The students are ready.",
+      "exampleUz": "O‘quvchilar tayyor.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 16,
@@ -205,10 +205,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bilan",
-      "definitionEn": null,
-      "exampleEn": "Come with me.",
-      "exampleUz": "Men bilan kel.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to show that people or things are together or that something is included.",
+      "exampleEn": "I went with my sister.",
+      "exampleUz": "Men singlim bilan bordim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 17,
@@ -218,10 +218,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "sifatida",
-      "definitionEn": null,
-      "exampleEn": "She works as a teacher.",
-      "exampleUz": "U o‘qituvchi bo‘lib ishlaydi.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to describe a role, function, or way something happens.",
+      "exampleEn": "She works as a doctor.",
+      "exampleUz": "U shifokor bo‘lib ishlaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 18,
@@ -231,10 +231,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "men",
-      "definitionEn": null,
-      "exampleEn": "I study English every day.",
-      "exampleUz": "Men har kuni ingliz tilini o‘rganaman.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "The pronoun used by a speaker to refer to themselves; written with a capital letter in English.",
+      "exampleEn": "I study every evening.",
+      "exampleUz": "Men har oqshom dars qilaman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 19,
@@ -244,10 +244,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "uning",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A possessive word used to show that something belongs to a male person.",
+      "exampleEn": "This is his bicycle.",
+      "exampleUz": "Bu uning velosipedi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 20,
@@ -257,10 +257,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "ular",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A pronoun used to refer to two or more people, animals, or things.",
+      "exampleEn": "They live near the school.",
+      "exampleUz": "Ular maktab yaqinida yashaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 21,
@@ -270,10 +270,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bo‘lmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The basic form of the verb used for identity, condition, or existence.",
+      "exampleEn": "Please be careful.",
+      "exampleUz": "Iltimos, ehtiyot bo‘ling.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 22,
@@ -283,10 +283,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "-da; yonida",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to show a particular place, time, or point.",
+      "exampleEn": "We meet at six o’clock.",
+      "exampleUz": "Biz soat oltida uchrashamiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 23,
@@ -296,10 +296,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bir",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The number 1; also used to refer to a single person or thing.",
+      "exampleEn": "One student is absent today.",
+      "exampleUz": "Bugun bitta o‘quvchi darsda yo‘q.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 24,
@@ -309,10 +309,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "ega bo‘lmoq",
-      "definitionEn": null,
-      "exampleEn": "I have a question.",
-      "exampleUz": "Menda savol bor.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to show possession, relationships, or experiences.",
+      "exampleEn": "I have two brothers.",
+      "exampleUz": "Mening ikkita akam bor.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 25,
@@ -322,10 +322,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bu",
-      "definitionEn": null,
-      "exampleEn": "This is my book.",
-      "exampleUz": "Bu mening kitobim.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to point to a person or thing that is near or being discussed.",
+      "exampleEn": "This is my notebook.",
+      "exampleUz": "Bu mening daftarim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 26,
@@ -335,10 +335,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "-dan",
-      "definitionEn": null,
-      "exampleEn": "I am from Uzbekistan.",
-      "exampleUz": "Men O‘zbekistondanman.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to show where someone or something starts or originates.",
+      "exampleEn": "My friend is from Bukhara.",
+      "exampleUz": "Do‘stim Buxorodan.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 27,
@@ -348,10 +348,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "yoki",
-      "definitionEn": null,
-      "exampleEn": "Tea or coffee?",
-      "exampleUz": "Choy yoki qahva?",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to introduce another possibility or choice.",
+      "exampleEn": "Would you like tea or coffee?",
+      "exampleUz": "Choy yoki qahva xohlaysizmi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 28,
@@ -361,10 +361,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bor edi; ega edi",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The past form of “have”; used for possession or as an auxiliary verb.",
+      "exampleEn": "We had a good time yesterday.",
+      "exampleUz": "Kecha vaqtimizni yaxshi o‘tkazdik.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 29,
@@ -374,10 +374,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "tomonidan; yonida",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to show who does an action, how something is done, or a nearby position.",
+      "exampleEn": "The book was written by a teacher.",
+      "exampleUz": "Kitob o‘qituvchi tomonidan yozilgan.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 30,
@@ -400,10 +400,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "lekin",
-      "definitionEn": null,
-      "exampleEn": "I like it, but it is expensive.",
-      "exampleUz": "Menga yoqadi, lekin qimmat.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to introduce a contrast or an exception.",
+      "exampleEn": "I was tired, but I finished my work.",
+      "exampleUz": "Men charchagan edim, lekin ishimni tugatdim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 32,
@@ -413,10 +413,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "nima",
-      "definitionEn": null,
-      "exampleEn": "What is your name?",
-      "exampleUz": "Isming nima?",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to ask about a thing, information, or the nature of something.",
+      "exampleEn": "What is your favourite subject?",
+      "exampleUz": "Sizning sevimli faningiz qaysi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 33,
@@ -426,10 +426,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bir nechta; biroz",
-      "definitionEn": null,
-      "exampleEn": "I need some water.",
-      "exampleUz": "Menga biroz suv kerak.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to refer to an amount or number that is not stated exactly.",
+      "exampleEn": "I need some help with this exercise.",
+      "exampleUz": "Bu mashqda menga biroz yordam kerak.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 34,
@@ -439,10 +439,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "biz",
-      "definitionEn": null,
-      "exampleEn": "We learn together.",
-      "exampleUz": "Biz birga o‘rganamiz.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "A pronoun used by a speaker to refer to themselves and at least one other person.",
+      "exampleEn": "We study English together.",
+      "exampleUz": "Biz ingliz tilini birga o‘rganamiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 35,
@@ -452,10 +452,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "qila olmoq",
-      "definitionEn": null,
-      "exampleEn": "I can swim.",
-      "exampleUz": "Men suza olaman.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "A modal verb used to express ability or possibility.",
+      "exampleEn": "She can speak Uzbek and English.",
+      "exampleUz": "U o‘zbek va ingliz tillarida gaplasha oladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 36,
@@ -465,10 +465,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "tashqariga",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to show movement away from the inside of a place or a state of not being inside.",
+      "exampleEn": "The children went out to play.",
+      "exampleUz": "Bolalar o‘ynash uchun tashqariga chiqishdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 37,
@@ -478,10 +478,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "boshqa",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to refer to a different person or thing from the one already mentioned.",
+      "exampleEn": "Do you have any other questions?",
+      "exampleUz": "Yana boshqa savollaringiz bormi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 38,
@@ -504,10 +504,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "barcha; hamma",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The whole amount or every person or thing in a group.",
+      "exampleEn": "All the students passed the test.",
+      "exampleUz": "Barcha o‘quvchilar testdan o‘tdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 40,
@@ -517,10 +517,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "u yerda",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to refer to a place away from the speaker; also used to introduce existence.",
+      "exampleEn": "Your bag is over there.",
+      "exampleUz": "Sumkangiz ana u yerda.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 41,
@@ -530,10 +530,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "qachon",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to ask about or refer to the time something happens.",
+      "exampleEn": "When does the lesson start?",
+      "exampleUz": "Dars qachon boshlanadi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 42,
@@ -543,10 +543,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "yuqoriga",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to show movement towards a higher place or position.",
+      "exampleEn": "Please stand up.",
+      "exampleUz": "Iltimos, o‘rningizdan turing.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 43,
@@ -556,10 +556,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "foydalanmoq",
-      "definitionEn": null,
-      "exampleEn": "Use this key.",
-      "exampleUz": "Bu kalitdan foydalan.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "To do something with a tool, object, or method for a purpose.",
+      "exampleEn": "Use a dictionary to check the meaning.",
+      "exampleUz": "Ma’nosini tekshirish uchun lug‘atdan foydalaning.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 44,
@@ -569,10 +569,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "sening; sizning",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A possessive word used to show that something belongs to the person being spoken to.",
+      "exampleEn": "What is your name?",
+      "exampleUz": "Ismingiz nima?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 45,
@@ -582,10 +582,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "qanday",
-      "definitionEn": null,
-      "exampleEn": "How are you?",
-      "exampleUz": "Qalaysan?",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "Used to ask about the way, method, or condition of something.",
+      "exampleEn": "How do you spell your name?",
+      "exampleUz": "Ismingiz qanday harflab yoziladi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 46,
@@ -595,10 +595,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "aytdi",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The past form and past participle of “say”.",
+      "exampleEn": "She said hello to her teacher.",
+      "exampleUz": "U o‘qituvchisiga salom berdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 47,
@@ -608,10 +608,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bir (artikl)",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An article used before a singular countable noun that begins with a vowel sound.",
+      "exampleEn": "He ate an apple.",
+      "exampleUz": "U olma yedi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 48,
