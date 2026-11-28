@@ -7957,12 +7957,63 @@
       "title": "C1: Hedging language",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Hedging language fikrni mutlaq da’vo sifatida emas, ehtiyotkorlik, noaniqlik yoki ilmiy xolislik bilan ifodalashga yordam beradi. May, might, could, appear, seem, tend to, likely, possibly, arguably, to some extent kabi birliklar ishonch darajasini boshqaradi. Akademik yozuvda dalildan ortiq xulosa chiqarmaslik uchun ishlatiladi.",
+      "structure": "It seems/appears that...; may/might/could + verb; tend to + verb; be likely to + verb; arguably/to some extent + claim.",
+      "whenToUse": "Akademik va rasmiy fikrda ehtiyotkor xulosa, taxmin yoki cheklangan da’vo bildirganda.",
+      "examples": [
+        {
+          "en": "The findings may suggest a link between sleep and memory.",
+          "uz": "Natijalar uyqu va xotira o‘rtasida bog‘liqlik borligini ko‘rsatishi mumkin."
+        },
+        {
+          "en": "This approach appears to be effective in some cases.",
+          "uz": "Bu yondashuv ayrim holatlarda samarali ko‘rinadi."
+        },
+        {
+          "en": "The policy is likely to affect smaller businesses.",
+          "uz": "Siyosat kichikroq bizneslarga ta’sir qilishi ehtimol."
+        }
+      ],
+      "commonMistakes": [
+        "Har bir gapda may/might ishlatib, fikrni haddan tashqari noaniq qilmang.",
+        "It seems that the results are... va the results seem to be... grammatik jihatdan farqli, ammo ikkisi ham mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Which phrase makes a claim more cautious?",
+          "options": [
+            "definitely proves",
+            "may suggest",
+            "always confirms",
+            "without doubt"
+          ],
+          "answer": "may suggest",
+          "explanationUz": "May suggest ehtiyotkor taxminni bildiradi."
+        },
+        {
+          "question": "The new method ___ to be effective.",
+          "options": [
+            "appears",
+            "appearing",
+            "appear",
+            "has appear"
+          ],
+          "answer": "appears",
+          "explanationUz": "Appear to be qolipi."
+        },
+        {
+          "question": "Hedging is especially useful in ___.",
+          "options": [
+            "careful academic writing",
+            "direct commands only",
+            "simple spelling tests",
+            "informal greetings"
+          ],
+          "answer": "careful academic writing",
+          "explanationUz": "Hedging ilmiy xolislik va ehtiyotkorlikni saqlaydi."
+        }
+      ]
     },
     {
       "id": 112,
