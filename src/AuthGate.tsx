@@ -1,10 +1,9 @@
 import {useEffect,useState} from "react";
-import {createClient, type Session} from "@supabase/supabase-js";
+import {type Session} from "@supabase/supabase-js";
+import {supabaseClient} from "./lib/supabase";
 import {Sparkles,Mail,Lock,ArrowRight,LoaderCircle} from "lucide-react";
 import App from "./App";
-const url=import.meta.env.VITE_SUPABASE_URL as string|undefined;
-const key=import.meta.env.VITE_SUPABASE_ANON_KEY as string|undefined;
-const client=(url&&key)?createClient(url,key):null;
+const client=supabaseClient;
 export default function AuthGate(){
  const [session,setSession]=useState<Session|null>(null);
  const [loading,setLoading]=useState(!!client);
