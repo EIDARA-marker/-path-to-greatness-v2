@@ -1,4 +1,4 @@
-import {useMemo,useState} from "react";
+import {useState} from "react";
 import {Volume2,ChevronLeft,ChevronRight} from "lucide-react";
 type Entry={id?:number|string;word:string;translationUz?:string;definitionEn?:string;exampleEn?:string;exampleUz?:string;pronunciation?:string;level?:string;unit?:number;unitTitle?:string};
 type Phrase={id:string;category:string;phrase:string;meaning:string;example:string;usage:string};
@@ -65,7 +65,7 @@ export default function VocabularyAcademy({entries}:{entries:Entry[]}){
  const cats=Array.from(new Set(phrases.map(p=>p.category)));
  const persistReview=(items:Review[])=>{setReview(items);try{localStorage.setItem("vocab-smart-review",JSON.stringify(items))}catch{}};
  const keyFor=(item:any)=>track==="CEFR"?"word:"+String(item.id??item.word):"phrase:"+item.id;
- const markReview=(item:any)=>{const key=keyFor(item);const exists=review.find(r=>r.key===key);const next=review.filter(r=>r.key!==key);next.push({key,due:Date.now(),stage:0,misses:exists?.misses??0});persistReview(next)};
+ const markReview=(item:any)=>{const key=keyFor(item);const exists=review.find(r=>r.key===key);const next=review.filter(r=>r.key!==key);next.push({key,due:Date.now(),stage:0,misses:exists?.misses??0});persistReview(next);if(track==="CEFR"&&item?.id)void import("./lib/progress").then(({saveLessonProgress})=>saveLessonProgress("vocabulary",String(item.id),"completed",100)).catch(error=>console.warn("Vocabulary progress save failed",error));};
  const advanceReview=(rating:"again"|"hard"|"good"|"easy",key:string)=>{const card=review.find(r=>r.key===key);if(!card)return;let stage=card.stage;if(rating==="again")stage=0;else if(rating==="hard")stage=Math.max(0,stage);else if(rating==="good")stage=Math.min(6,stage+1);else stage=Math.min(6,stage+2);const days=rating==="again"?0:rating==="hard"?Math.max(1,Math.floor(intervals[Math.min(stage,6)]/2)):intervals[stage];persistReview(review.map(r=>r.key===card.key?{...r,stage,misses:r.misses+(rating==="again"?1:0),due:Date.now()+days*86400000}:r));setReviewAnswer(false)};
  const queue=review.filter(r=>r.due<=Date.now()).sort((a,b)=>a.due-b.due);
  const quizOptions=track==="CEFR"?[...baseWords.filter(e=>e.translationUz&&e.id!==current?.id).slice(0,3).map(e=>e.translationUz),current?.translationUz||""]:[...phrases.filter(p=>p.id!==current?.id).slice(0,3).map(p=>p.meaning),current?.meaning||""];
