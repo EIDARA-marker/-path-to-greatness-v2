@@ -22,7 +22,7 @@ export default function AuthGate(){
  const [notice,setNotice]=useState("");
  const [busy,setBusy]=useState(false);
  useEffect(()=>{if(!client){setLoading(false);return}client.auth.getSession().then(({data})=>setSession(data.session)).finally(()=>setLoading(false));const {data:{subscription}}=client.auth.onAuthStateChange((_event,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
- useEffect(()=>{if(session?.user)void ensureProfile(session.user.id).catch(error=>console.warn("Profile initialization failed",error));},[session?.user?.id]);
+ useEffect(()=>{if(session?.user){void ensureProfile(session.user.id).catch(error=>console.warn("Profile initialization failed",error));if(session.user.email?.toLowerCase()==="akromnormamatov77@gmail.com"){void client?.rpc("bootstrap_super_admin").then(({error})=>{if(error)console.warn("Super Admin bootstrap pending:",error.message);});}}},[session?.user?.id]);
  async function submit(e:React.FormEvent){e.preventDefault();if(!client){setNotice("Supabase sozlamalari .env orqali hali kiritilmagan.");return}setBusy(true);setNotice("");try{const result=signup?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(signup&&!result.data.session)setNotice("Ro'yxatdan o'tish so'rovi yuborildi. Supabase Auth email tasdiqlash sozlamasini keyin tekshiramiz.");else if(result.data.session)setSession(result.data.session)}catch(err:any){setNotice(err.message||"Kirishda xatolik yuz berdi.")}finally{setBusy(false)}}
  async function signout(){await client?.auth.signOut();setSession(null)}
  if(loading)return <div className="auth-loading"><LoaderCircle className="spin"/>Loading LVLUP…</div>;
