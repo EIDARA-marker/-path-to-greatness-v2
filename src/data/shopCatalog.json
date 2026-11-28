@@ -1,0 +1,207 @@
+{
+  "catalogVersion": 1,
+  "virtualCurrency": "QC",
+  "note": "Shop seed catalog; purchase/equip functionality not yet implemented.",
+  "items": [
+    {
+      "id": "avatar-pack-01",
+      "category": "avatars",
+      "name": "Explorer Avatar Pack",
+      "priceQC": 250,
+      "items": 5,
+      "descriptionUz": "Profil uchun 5 ta yangi avatar."
+    },
+    {
+      "id": "avatar-pack-02",
+      "category": "avatars",
+      "name": "Neon Avatar Pack",
+      "priceQC": 350,
+      "items": 6,
+      "descriptionUz": "Neon uslubidagi 6 avatar."
+    },
+    {
+      "id": "avatar-pack-03",
+      "category": "avatars",
+      "name": "Nature Avatar Pack",
+      "priceQC": 200,
+      "items": 5,
+      "descriptionUz": "Tabiat mavzusidagi 5 avatar."
+    },
+    {
+      "id": "frame-01",
+      "category": "frames",
+      "name": "Lime Frame",
+      "priceQC": 150,
+      "items": 1,
+      "descriptionUz": "Profil suratiga lime ramka."
+    },
+    {
+      "id": "frame-02",
+      "category": "frames",
+      "name": "Neon Frame",
+      "priceQC": 250,
+      "items": 1,
+      "descriptionUz": "Profil suratiga neon ramka."
+    },
+    {
+      "id": "frame-03",
+      "category": "frames",
+      "name": "Crystal Frame",
+      "priceQC": 400,
+      "items": 1,
+      "descriptionUz": "Yaltiroq kristall ramka."
+    },
+    {
+      "id": "frame-04",
+      "category": "frames",
+      "name": "Champion Frame",
+      "priceQC": 600,
+      "items": 1,
+      "descriptionUz": "Chempion uslubidagi profil ramkasi."
+    },
+    {
+      "id": "theme-01",
+      "category": "profile_themes",
+      "name": "Midnight Theme",
+      "priceQC": 300,
+      "items": 1,
+      "descriptionUz": "Profil ko‘rinishi uchun qorong‘i mavzu."
+    },
+    {
+      "id": "theme-02",
+      "category": "profile_themes",
+      "name": "Aurora Theme",
+      "priceQC": 400,
+      "items": 1,
+      "descriptionUz": "Aurora rangli profil dizayni."
+    },
+    {
+      "id": "theme-03",
+      "category": "profile_themes",
+      "name": "Cyber Theme",
+      "priceQC": 450,
+      "items": 1,
+      "descriptionUz": "Cyber neon profil mavzusi."
+    },
+    {
+      "id": "badge-01",
+      "category": "badges",
+      "name": "Flame Badge",
+      "priceQC": 200,
+      "items": 1,
+      "descriptionUz": "Profilga olov belgisi."
+    },
+    {
+      "id": "badge-02",
+      "category": "badges",
+      "name": "Bookworm Badge",
+      "priceQC": 180,
+      "items": 1,
+      "descriptionUz": "Kitobxonlik belgisi."
+    },
+    {
+      "id": "badge-03",
+      "category": "badges",
+      "name": "Globe Badge",
+      "priceQC": 250,
+      "items": 1,
+      "descriptionUz": "Dunyo sayohatchisi belgisi."
+    },
+    {
+      "id": "title-01",
+      "category": "titles",
+      "name": "Word Master Title",
+      "priceQC": 300,
+      "items": 1,
+      "descriptionUz": "Profil sarlavhasi."
+    },
+    {
+      "id": "title-02",
+      "category": "titles",
+      "name": "Grammar Pro Title",
+      "priceQC": 350,
+      "items": 1,
+      "descriptionUz": "Profil sarlavhasi."
+    },
+    {
+      "id": "title-03",
+      "category": "titles",
+      "name": "Reading Ace Title",
+      "priceQC": 350,
+      "items": 1,
+      "descriptionUz": "Profil sarlavhasi."
+    },
+    {
+      "id": "boost-01",
+      "category": "boosters",
+      "name": "XP Boost 30 min",
+      "priceQC": 100,
+      "items": 1,
+      "descriptionUz": "Keyingi 30 daqiqa XP bonus."
+    },
+    {
+      "id": "boost-02",
+      "category": "boosters",
+      "name": "XP Boost 1 day",
+      "priceQC": 350,
+      "items": 1,
+      "descriptionUz": "Bir kun XP bonus."
+    },
+    {
+      "id": "boost-03",
+      "category": "boosters",
+      "name": "Streak Shield",
+      "priceQC": 250,
+      "items": 1,
+      "descriptionUz": "Streakni saqlash uchun himoya."
+    },
+    {
+      "id": "boost-04",
+      "category": "boosters",
+      "name": "Practice Hint Pack",
+      "priceQC": 120,
+      "items": 5,
+      "descriptionUz": "5 ta mashq yordamchisi."
+    },
+    {
+      "id": "profile-01",
+      "category": "profile_customization",
+      "name": "Profile Color",
+      "priceQC": 120,
+      "items": 1,
+      "descriptionUz": "Profil rangini sozlash."
+    },
+    {
+      "id": "profile-02",
+      "category": "profile_customization",
+      "name": "Nickname Change",
+      "priceQC": 500,
+      "items": 1,
+      "descriptionUz": "Nickname o‘zgartirish uchun token."
+    },
+    {
+      "id": "bundle-01",
+      "category": "bundles",
+      "name": "Starter Bundle",
+      "priceQC": 500,
+      "items": 3,
+      "descriptionUz": "Avatar, badge va XP boost jamlanmasi."
+    },
+    {
+      "id": "bundle-02",
+      "category": "bundles",
+      "name": "Learner Bundle",
+      "priceQC": 800,
+      "items": 4,
+      "descriptionUz": "O‘quvchi uchun kosmetik jamlanma."
+    },
+    {
+      "id": "bundle-03",
+      "category": "bundles",
+      "name": "Champion Bundle",
+      "priceQC": 1200,
+      "items": 5,
+      "descriptionUz": "Maxsus ramka, title va boost jamlanmasi."
+    }
+  ]
+}
