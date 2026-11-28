@@ -8650,120 +8650,630 @@
       "title": "C2: Subjunctive forms",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Subjunctive shakllar faktni emas, istak, talab, tavsiya, zarurat yoki farazni ifodalashi mumkin. Formal ingliz tilida base-form subjunctive (They recommended that he be present) va were-subjunctive (If I were...) uchraydi. Uchinchi shaxs birlikda -s qo‘shilmaydi; be shakli barcha shaxslar bilan be bo‘lib qoladi.",
+      "structure": "that + subject + base verb; if I/he/she were + complement.",
+      "whenToUse": "Rasmiy tavsiya, talab, zarurat yoki noreal farazni ifodalaganda.",
+      "examples": [
+        {
+          "en": "They recommended that he be present.",
+          "uz": "Ular uning hozir bo‘lishini tavsiya qilishdi."
+        },
+        {
+          "en": "If I were in your position, I would reconsider.",
+          "uz": "Men sening o‘rningda bo‘lganimda, qayta ko‘rib chiqardim."
+        },
+        {
+          "en": "It is essential that every applicant submit the form.",
+          "uz": "Har bir arizachi shaklni topshirishi juda muhim."
+        }
+      ],
+      "commonMistakes": [
+        "They recommended that he is present — formal subjunctive da be ishlatiladi.",
+        "The committee insists that she attends — mandative subjunctive da attend."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "They demanded that the report ___ revised.",
+          "options": [
+            "is",
+            "be",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Subjunctive base form."
+        },
+        {
+          "question": "If I ___ you, I would wait.",
+          "options": [
+            "was",
+            "am",
+            "were",
+            "be"
+          ],
+          "answer": "were",
+          "explanationUz": "Were-subjunctive."
+        },
+        {
+          "question": "In the subjunctive, he/she/it takes ___.",
+          "options": [
+            "verb-s",
+            "the base form",
+            "past form",
+            "to-infinitive"
+          ],
+          "answer": "the base form",
+          "explanationUz": "Uchinchi shaxsda -s qo‘shilmaydi."
+        }
+      ]
     },
     {
       "id": 123,
       "title": "C2: Mandative subjunctive",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Mandative subjunctive talab, tavsiya, buyruq yoki zaruratni bildiruvchi fe’l/sifat/otlardan keyin that-clause ichida ishlatiladi. Suggest, recommend, insist, demand, essential, important, requirement kabi birliklardan keyin subject + base verb keladi. Britaniya ingliz tilida should + infinitive varianti ham uchraydi.",
+      "structure": "recommend/demand/insist + that + subject + base verb; it is essential that + subject + base verb.",
+      "whenToUse": "Rasmiy talab, tavsiya yoki zaruratni ifodalovchi that-clause tuzganda.",
+      "examples": [
+        {
+          "en": "The panel recommended that the policy be revised.",
+          "uz": "Hay’at siyosat qayta ko‘rib chiqilishini tavsiya qildi."
+        },
+        {
+          "en": "It is vital that every member attend the meeting.",
+          "uz": "Har bir a’zo yig‘ilishda qatnashishi juda muhim."
+        },
+        {
+          "en": "They insisted that the evidence remain confidential.",
+          "uz": "Ular dalil maxfiy qolishini talab qilishdi."
+        }
+      ],
+      "commonMistakes": [
+        "The panel recommended that he revises — mandative subjunctive da revise.",
+        "It is essential that she is informed — formal variant: that she be informed."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The judge ordered that the witness ___ available.",
+          "options": [
+            "is",
+            "be",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Order that + base form."
+        },
+        {
+          "question": "It is crucial that he ___ on time.",
+          "options": [
+            "arrives",
+            "arrive",
+            "arrived",
+            "will arrive"
+          ],
+          "answer": "arrive",
+          "explanationUz": "Mandative subjunctive da -s yo‘q."
+        },
+        {
+          "question": "Which verb often triggers the mandative subjunctive?",
+          "options": [
+            "recommend",
+            "remember",
+            "enjoy",
+            "avoid"
+          ],
+          "answer": "recommend",
+          "explanationUz": "Recommend + that-clause."
+        }
+      ]
     },
     {
       "id": 124,
       "title": "C2: Advanced inversion patterns",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced inversion faqat inkor ravishlar bilan emas, so, such, neither/nor, as va comparative tuzilmalarida ham uchraydi. So + adjective + be + subject, Such + be + noun phrase + that... va Neither/Nor + auxiliary + subject shakllari ta’kid yoki parallel fikr beradi. Inversiya rasmiy va adabiy uslubda ko‘proq uchraydi.",
+      "structure": "So + adjective + be + subject + that...; Such + be + noun phrase + that...; neither/nor + auxiliary + subject.",
+      "whenToUse": "Rasmiy yoki adabiy uslubda ta’kid va parallel fikr yaratganda.",
+      "examples": [
+        {
+          "en": "So severe was the storm that flights were cancelled.",
+          "uz": "Bo‘ron shunchalik kuchli ediki, reyslar bekor qilindi."
+        },
+        {
+          "en": "Such was her influence that the decision changed.",
+          "uz": "Uning ta’siri shunchalik kuchli ediki, qaror o‘zgardi."
+        },
+        {
+          "en": "I did not agree, nor did my colleagues.",
+          "uz": "Men rozi bo‘lmadim, hamkasblarim ham."
+        }
+      ],
+      "commonMistakes": [
+        "So the storm was severe that — xato; So severe was the storm that — inversiya.",
+        "Nor my colleagues did — xato; nor did my colleagues — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "So convincing ___ that nobody questioned it.",
+          "options": [
+            "the argument was",
+            "was the argument",
+            "did the argument",
+            "the argument did"
+          ],
+          "answer": "was the argument",
+          "explanationUz": "So + adjective boshida inversion."
+        },
+        {
+          "question": "I have never been there, and neither ___.",
+          "options": [
+            "she has",
+            "has she",
+            "she did",
+            "does she have"
+          ],
+          "answer": "has she",
+          "explanationUz": "Neither + auxiliary + subject."
+        },
+        {
+          "question": "Such ___ his authority that everyone listened.",
+          "options": [
+            "was",
+            "were",
+            "did",
+            "has"
+          ],
+          "answer": "was",
+          "explanationUz": "Such was + noun phrase."
+        }
+      ]
     },
     {
       "id": 125,
       "title": "C2: Inversion in conditional clauses",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Formal conditional inversion if ni tushirib qoldirib, yordamchi yoki be fe’lini egadan oldinga chiqaradi. Should you need help = If you should need help; Were I to know = If I were to know; Had they arrived = If they had arrived. Bu shakllar rasmiy yozuv va nutqda ixchamlik beradi.",
+      "structure": "Should + subject + base verb; Were + subject + to-infinitive; Had + subject + V3.",
+      "whenToUse": "Rasmiy shartli gapni if siz, ixcham va ta’kidli shaklda tuzganda.",
+      "examples": [
+        {
+          "en": "Should further questions arise, please contact us.",
+          "uz": "Qo‘shimcha savollar tug‘ilsa, biz bilan bog‘laning."
+        },
+        {
+          "en": "Were the evidence stronger, the case would be different.",
+          "uz": "Dalillar kuchliroq bo‘lganida, ish boshqacha bo‘lardi."
+        },
+        {
+          "en": "Had I known, I would have acted sooner.",
+          "uz": "Bilganimda, ertaroq harakat qilgan bo‘lardim."
+        }
+      ],
+      "commonMistakes": [
+        "Had I would known — xato; Had I known — to‘g‘ri.",
+        "Should you will need — xato; Should you need — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ you require assistance, let us know.",
+          "options": [
+            "Should",
+            "Would",
+            "Had",
+            "Did"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should conditional inversion."
+        },
+        {
+          "question": "___ I been informed, I would have attended.",
+          "options": [
+            "Were",
+            "Had",
+            "Should",
+            "Have"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had + subject + been + V3."
+        },
+        {
+          "question": "Were I ___ the decision, I would choose differently.",
+          "options": [
+            "make",
+            "making",
+            "to make",
+            "made"
+          ],
+          "answer": "to make",
+          "explanationUz": "Were + subject + to-infinitive."
+        }
+      ]
     },
     {
       "id": 126,
       "title": "C2: Rhetorical cleft structures",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Rhetorical cleft structures urg‘u va argumentativ ta’sirni kuchaytiradi. It is not that..., what matters is..., the point is that..., all I am saying is... kabi qoliplar gapiruvchining asosiy da’vosini ajratib ko‘rsatadi. Bu shakllar oddiy axborotdan ko‘ra ritorik maqsadga xizmat qiladi.",
+      "structure": "It is not that + clause; What matters is + focus; The point is that + clause.",
+      "whenToUse": "Munozara, taqdimot yoki argumentda asosiy fikrni alohida ta’kidlaganda.",
+      "examples": [
+        {
+          "en": "What matters is how the evidence is interpreted.",
+          "uz": "Muhimi, dalil qanday talqin qilinishidir."
+        },
+        {
+          "en": "The point is not that the idea is new, but that it is practical.",
+          "uz": "Gap g‘oyaning yangiligida emas, balki amaliy ekanidadir."
+        },
+        {
+          "en": "All I am suggesting is that we review the figures.",
+          "uz": "Men faqat raqamlarni qayta ko‘rib chiqishni taklif qilyapman."
+        }
+      ],
+      "commonMistakes": [
+        "What matters are how — xato; What matters is how — to‘g‘ri.",
+        "Cleft tuzilmasida focus elementning grammatik vazifasini saqlang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ matters is how we respond.",
+          "options": [
+            "It",
+            "What",
+            "Which",
+            "That"
+          ],
+          "answer": "What",
+          "explanationUz": "What matters is... qolipi."
+        },
+        {
+          "question": "The point is ___ we need more evidence.",
+          "options": [
+            "what",
+            "that",
+            "which",
+            "whether to"
+          ],
+          "answer": "that",
+          "explanationUz": "The point is that + clause."
+        },
+        {
+          "question": "Rhetorical clefts mainly highlight ___.",
+          "options": [
+            "the central message",
+            "plural forms",
+            "pronunciation",
+            "a time sequence"
+          ],
+          "answer": "the central message",
+          "explanationUz": "Asosiy fikrni urg‘ulaydi."
+        }
+      ]
     },
     {
       "id": 127,
       "title": "C2: Advanced ellipsis",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced ellipsis kontekstdan tiklash mumkin bo‘lgan subject, auxiliary, complement yoki takroriy clause qismlarini tushirib qoldiradi. Gapping, stripping, comparative ellipsis va infinitival ellipsis kabi shakllar tabiiy nutq va murakkab yozuvda uchraydi. Tushirib qoldirishdan keyin ma’no va grammatik parallelizm aniq qolishi kerak.",
+      "structure": "omit repeated/recoverable material while retaining a clear parallel structure.",
+      "whenToUse": "Takroriy bo‘laklarni ixchamlashtirish va tabiiy diskursni saqlashda.",
+      "examples": [
+        {
+          "en": "Some preferred tea; others, coffee.",
+          "uz": "Ba’zilar choyni, boshqalar esa qahvani afzal ko‘rdi."
+        },
+        {
+          "en": "She can solve the first problem, and I can the second.",
+          "uz": "U birinchi masalani, men esa ikkinchisini yecha olaman."
+        },
+        {
+          "en": "I wanted to attend, but couldn't.",
+          "uz": "Men qatnashishni xohlagandim, ammo qila olmadim."
+        }
+      ],
+      "commonMistakes": [
+        "Ellipsisdan keyin qolgan bo‘lakni noaniq qoldirmang.",
+        "Formal matnda ellipsis faqat kontekst tiklay oladigan bo‘lakni tushiradi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'I wanted to go, but couldn't' omits ___.",
+          "options": [
+            "the subject only",
+            "the repeated verb phrase",
+            "the object noun",
+            "the conjunction"
+          ],
+          "answer": "the repeated verb phrase",
+          "explanationUz": "Could not go ma’nosi kontekstdan tiklanadi."
+        },
+        {
+          "question": "Advanced ellipsis should preserve ___.",
+          "options": [
+            "ambiguity",
+            "recoverability and clarity",
+            "a question mark",
+            "tense change"
+          ],
+          "answer": "recoverability and clarity",
+          "explanationUz": "Tushirilgan bo‘lak aniq tiklanishi kerak."
+        },
+        {
+          "question": "'Some chose tea; others, coffee' is an example of ___.",
+          "options": [
+            "passive voice",
+            "ellipsis",
+            "subjunctive",
+            "inversion"
+          ],
+          "answer": "ellipsis",
+          "explanationUz": "Verb phrase tushirib qoldirilgan."
+        }
+      ]
     },
     {
       "id": 128,
       "title": "C2: Complex coordination and subordination",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Complex coordination va subordination bir nechta mustaqil va ergash gaplarni mantiqiy ierarxiyada bog‘laydi. Coordination teng maqomdagi fikrlarni and/but/or/yet bilan bog‘laydi; subordination sabab, shart, concessive, relative va nominal clause orqali fikrlarni ierarxik qiladi. Uzun gaplarda parallelizm, punktuatsiya va referensiyani nazorat qilish zarur.",
+      "structure": "independent clause + coordinator + independent clause; main clause + subordinate clause(s).",
+      "whenToUse": "Murakkab argument va akademik fikrlarni aniq ierarxiya bilan bog‘laganda.",
+      "examples": [
+        {
+          "en": "Although the sample was limited, the pattern was consistent, and the researchers replicated the study.",
+          "uz": "Namuna cheklangan bo‘lsa-da, qonuniyat izchil edi va tadqiqotchilar tadqiqotni takrorlashdi."
+        },
+        {
+          "en": "The proposal, which had been revised after consultation, was approved because it addressed the main concerns.",
+          "uz": "Maslahatlashuvdan keyin qayta ko‘rib chiqilgan taklif asosiy xavotirlarni hal qilgani uchun tasdiqlandi."
+        },
+        {
+          "en": "Whether the policy succeeds depends on how consistently it is implemented.",
+          "uz": "Siyosat muvaffaqiyatli bo‘lishi uning qanchalik izchil amalga oshirilishiga bog‘liq."
+        }
+      ],
+      "commonMistakes": [
+        "Bir gapga haddan tashqari ko‘p ergash gap joylashtirib, asosiy fikrni yo‘qotmang.",
+        "Comma splice: ikki mustaqil gapni faqat vergul bilan bog‘lamang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Coordination links clauses of ___.",
+          "options": [
+            "unequal status",
+            "equal status",
+            "no grammatical relation",
+            "only time"
+          ],
+          "answer": "equal status",
+          "explanationUz": "Coordination teng bo‘laklarni bog‘laydi."
+        },
+        {
+          "question": "Subordination creates ___.",
+          "options": [
+            "a hierarchy of clauses",
+            "only a list",
+            "a question",
+            "a plural noun"
+          ],
+          "answer": "a hierarchy of clauses",
+          "explanationUz": "Ergash gaplar ierarxiyasi."
+        },
+        {
+          "question": "Two independent clauses joined only by a comma create a ___.",
+          "options": [
+            "relative clause",
+            "comma splice",
+            "cleft",
+            "gerund"
+          ],
+          "answer": "comma splice",
+          "explanationUz": "Comma splice punktuatsiya xatosi."
+        }
+      ]
     },
     {
       "id": 129,
       "title": "C2: Fine distinctions in modality",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Modality nozik farqlari majburiyat, ruxsat, ehtimol, xulosa va gapiruvchining munosabatini ajratadi. Must/have to, may/can, should/ought to, needn't/don't have to o‘rtasidagi farqlar registr va kontekstga bog‘liq. Modal perfectlar esa o‘tmishdagi baho va xulosani bildiradi; modal tanlovi ishonch darajasini ham ko‘rsatadi.",
+      "structure": "modal + base verb; modal + have + V3; semi-modal expressions such as be supposed to, be bound to.",
+      "whenToUse": "Majburiyat, ehtimol yoki ishonch darajasini aniq va nozik farqlab ifodalaganda.",
+      "examples": [
+        {
+          "en": "You needn't attend, but you are welcome to.",
+          "uz": "Qatnashishing shart emas, lekin xush kelibsan."
+        },
+        {
+          "en": "The figures must be accurate; they may be revised later.",
+          "uz": "Raqamlar aniq bo‘lishi shart; keyinroq qayta ko‘rib chiqilishi mumkin."
+        },
+        {
+          "en": "She was supposed to submit the form by noon.",
+          "uz": "U shaklni tushgacha topshirishi kerak edi."
+        }
+      ],
+      "commonMistakes": [
+        "Mustn't va don't have to ni tenglashtirmang: taqiq va majburiyat yo‘qligi farq qiladi.",
+        "May va can ruxsatda registr bo‘yicha farqlanishi mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'You needn't come' means ___.",
+          "options": [
+            "you are forbidden",
+            "it is not necessary",
+            "you must come",
+            "you cannot come"
+          ],
+          "answer": "it is not necessary",
+          "explanationUz": "Needn't zarurat yo‘qligini bildiradi."
+        },
+        {
+          "question": "Which is a strong deduction?",
+          "options": [
+            "might be",
+            "must be",
+            "could be",
+            "may be"
+          ],
+          "answer": "must be",
+          "explanationUz": "Must yuqori ishonch."
+        },
+        {
+          "question": "'Be supposed to' often expresses ___.",
+          "options": [
+            "expectation or obligation",
+            "past perfect only",
+            "comparison",
+            "possession"
+          ],
+          "answer": "expectation or obligation",
+          "explanationUz": "Kutilgan majburiyat."
+        }
+      ]
     },
     {
       "id": 130,
       "title": "C2: Nuanced tense and aspect choices",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Tense va aspect tanlovi vaqtning o‘zi bilan birga davomiylik, tugallanish, takrorlanish va gapiruvchining nuqtayi nazarini ko‘rsatadi. Simple, continuous, perfect va perfect continuous shakllar kontekstga qarab farqlanadi. Masalan, Present Perfect natijani, Present Perfect Continuous jarayonni ta’kidlashi mumkin; Past Perfect va Past Perfect Continuous ham shunday farq qiladi.",
+      "structure": "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+      "whenToUse": "Bir xil vaqtga tegishli bir nechta zamon shakli orasidan ma’no nuqtayi nazariga mosini tanlaganda.",
+      "examples": [
+        {
+          "en": "I've written three reports today.",
+          "uz": "Bugun uchta hisobot yozdim. (Natija/miqdor)"
+        },
+        {
+          "en": "I've been writing reports all morning.",
+          "uz": "Ertalabdan beri hisobot yozayapman. (Jarayon)"
+        },
+        {
+          "en": "She had worked there for years before she moved.",
+          "uz": "Ko‘chishidan oldin u u yerda yillar davomida ishlagan edi."
+        }
+      ],
+      "commonMistakes": [
+        "Perfect va Perfect Continuous har doim almashmaydi; natija va jarayon urg‘usini farqlang.",
+        "Stative verbs odatda continuous shaklini olmaydi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I've written five emails focuses on ___.",
+          "options": [
+            "duration only",
+            "completed result/quantity",
+            "a future plan",
+            "a repeated past habit"
+          ],
+          "answer": "completed result/quantity",
+          "explanationUz": "Present Perfect natijani ko‘rsatadi."
+        },
+        {
+          "question": "I've been writing all morning focuses on ___.",
+          "options": [
+            "the activity and duration",
+            "the final number only",
+            "a past event at a fixed time",
+            "a timetable"
+          ],
+          "answer": "the activity and duration",
+          "explanationUz": "Perfect Continuous jarayonni ta’kidlaydi."
+        },
+        {
+          "question": "Which factor helps determine aspect choice?",
+          "options": [
+            "speaker viewpoint",
+            "alphabetical order",
+            "noun gender",
+            "spelling only"
+          ],
+          "answer": "speaker viewpoint",
+          "explanationUz": "Aspect nuqtayi nazarni bildiradi."
+        }
+      ]
     },
     {
       "id": 131,
       "title": "C2: Pragmatic use of tense",
       "level": "C2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Tense pragmatik maqsadda vaqtning oddiy ko‘rsatkichidan tashqari muloyimlik, masofa, hikoya ta’siri yoki hozirgi dolzarblikni ifodalashi mumkin. Past forms muloyim so‘rovda (I was wondering...), historical present hikoyada, present simple sarlavha va sharhlarda ishlatiladi. Tanlov kontekst, janr va suhbatdosh bilan munosabatga bog‘liq.",
+      "structure": "past form for politeness/distance; historical present for vivid narrative; present simple for headlines/commentary.",
+      "whenToUse": "Vaqtdan tashqari muloyimlik, hikoya uslubi yoki diskurs ta’sirini boshqarganda.",
+      "examples": [
+        {
+          "en": "I was wondering if you could review this.",
+          "uz": "Shuni ko‘rib chiqishingiz mumkinmi, deb so‘ramoqchi edim."
+        },
+        {
+          "en": "So I'm walking home, and suddenly this dog runs towards me.",
+          "uz": "Uyga ketayotgan edim, birdan bir it menga qarab yugurdi."
+        },
+        {
+          "en": "Local team wins final after dramatic finish.",
+          "uz": "Mahalliy jamoa keskin yakundan so‘ng finalda g‘alaba qozondi."
+        }
+      ],
+      "commonMistakes": [
+        "Past form har doim o‘tgan vaqtni bildirmaydi; I was wondering muloyimlik bo‘lishi mumkin.",
+        "Historical presentni rasmiy akademik bayonda me’yoridan ortiq ishlatmang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'I was wondering if...' often softens ___.",
+          "options": [
+            "a request",
+            "a past fact only",
+            "a command",
+            "a comparison"
+          ],
+          "answer": "a request",
+          "explanationUz": "Past form muloyimlik yaratadi."
+        },
+        {
+          "question": "Historical present is often used to make a story ___.",
+          "options": [
+            "more vivid",
+            "more distant",
+            "passive",
+            "plural"
+          ],
+          "answer": "more vivid",
+          "explanationUz": "Hikoyani jonlantiradi."
+        },
+        {
+          "question": "Pragmatic tense choice depends on ___.",
+          "options": [
+            "context and communicative purpose",
+            "the subject's gender",
+            "the number of letters",
+            "word length"
+          ],
+          "answer": "context and communicative purpose",
+          "explanationUz": "Pragmatik maqsad muhim."
+        }
+      ]
     },
     {
       "id": 132,
