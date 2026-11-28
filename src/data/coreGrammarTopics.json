@@ -3126,180 +3126,1110 @@
       "title": "A2: Comparatives",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Comparative sifat ikki odam, narsa yoki joyni taqqoslaydi. Qisqa sifatlarga odatda -er qo‘shiladi, uzun sifatlardan oldin more ishlatiladi. Than taqqoslashning ikkinchi qismini kiritadi. Ba’zi shakllar noto‘g‘ri: good → better, bad → worse.",
+      "structure": "short adjective + -er + than; more + long adjective + than; irregular: good→better, bad→worse.",
+      "whenToUse": "Ikki narsa yoki shaxsning xususiyatini solishtirganda.",
+      "examples": [
+        {
+          "en": "My bag is heavier than yours.",
+          "uz": "Mening sumkam senikidan og‘irroq."
+        },
+        {
+          "en": "This exercise is more difficult than the last one.",
+          "uz": "Bu mashq avvalgisidan qiyinroq."
+        },
+        {
+          "en": "Today is better than yesterday.",
+          "uz": "Bugun kechagidan yaxshiroq."
+        }
+      ],
+      "commonMistakes": [
+        "more easier — xato; easier — to‘g‘ri.",
+        "She is taller that me — xato; taller than me — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "A train is ___ than a bus.",
+          "options": [
+            "fast",
+            "faster",
+            "more fast",
+            "fastest"
+          ],
+          "answer": "faster",
+          "explanationUz": "Fast qisqa sifat, -er oladi."
+        },
+        {
+          "question": "This book is ___ interesting than that one.",
+          "options": [
+            "most",
+            "more",
+            "much",
+            "many"
+          ],
+          "answer": "more",
+          "explanationUz": "Interesting uzun sifat."
+        },
+        {
+          "question": "Good ning comparative shakli?",
+          "options": [
+            "gooder",
+            "best",
+            "better",
+            "more good"
+          ],
+          "answer": "better",
+          "explanationUz": "Good → better."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "more easier",
+            "easier than",
+            "easyer than",
+            "most easy"
+          ],
+          "answer": "easier than",
+          "explanationUz": "Easy → easier, than bilan taqqoslanadi."
+        }
+      ]
     },
     {
       "id": 38,
       "title": "A2: Superlatives",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Superlative sifat guruh ichida eng yuqori yoki eng past darajani bildiradi. Qisqa sifatlarga -est qo‘shiladi va odatda oldidan the keladi; uzun sifatlardan oldin the most ishlatiladi. Good → the best, bad → the worst kabi noto‘g‘ri shakllarni yodlang.",
+      "structure": "the + short adjective-est; the most + long adjective; irregular: the best/the worst.",
+      "whenToUse": "Uch yoki undan ortiq narsa ichidan eng yaxshisi, kattasi yoki qiyini haqida gapirganda.",
+      "examples": [
+        {
+          "en": "Mount Everest is the highest mountain in the world.",
+          "uz": "Everest dunyodagi eng baland tog‘."
+        },
+        {
+          "en": "This is the most interesting lesson.",
+          "uz": "Bu eng qiziqarli dars."
+        },
+        {
+          "en": "She is the best player in our team.",
+          "uz": "U jamoamizdagi eng yaxshi o‘yinchi."
+        }
+      ],
+      "commonMistakes": [
+        "the most tallest — xato; the tallest — to‘g‘ri.",
+        "best student (aniq guruhda) — ko‘pincha the best student deyiladi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Which is correct?",
+          "options": [
+            "the tallest",
+            "the most tallest",
+            "tallest than",
+            "more tallest"
+          ],
+          "answer": "the tallest",
+          "explanationUz": "Tall qisqa sifat, -est oladi."
+        },
+        {
+          "question": "This is ___ film I have seen.",
+          "options": [
+            "the interesting",
+            "most interesting",
+            "the most interesting",
+            "more interesting"
+          ],
+          "answer": "the most interesting",
+          "explanationUz": "Long adjective bilan the most."
+        },
+        {
+          "question": "Bad ning superlative shakli?",
+          "options": [
+            "the baddest",
+            "the worst",
+            "the worse",
+            "the most bad"
+          ],
+          "answer": "the worst",
+          "explanationUz": "Bad → worse → the worst."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "He is tallest in class.",
+            "He is the tallest in the class.",
+            "He is more tall in class.",
+            "He is the most tall in class."
+          ],
+          "answer": "He is the tallest in the class.",
+          "explanationUz": "Superlative oldidan the ishlatiladi."
+        }
+      ]
     },
     {
       "id": 39,
       "title": "A2: Too/enough",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Too me’yordan ortiq darajani bildiradi va ko‘pincha salbiy natija borligini anglatadi: too hot to drink. Enough yetarli miqdor yoki darajani bildiradi. Sifat yoki ravishdan keyin, ot esa oldidan keladi: old enough, quickly enough, enough time.",
+      "structure": "too + adjective/adverb; adjective/adverb + enough; enough + noun; too + adjective + to-infinitive.",
+      "whenToUse": "Biror narsa haddan ortiq yoki yetarli darajada ekanini aytganda.",
+      "examples": [
+        {
+          "en": "The tea is too hot to drink.",
+          "uz": "Choy ichish uchun juda issiq."
+        },
+        {
+          "en": "He is old enough to drive.",
+          "uz": "U mashina haydash uchun yetarlicha katta."
+        },
+        {
+          "en": "We don't have enough chairs.",
+          "uz": "Bizda stullar yetarli emas."
+        }
+      ],
+      "commonMistakes": [
+        "enough tall — xato; tall enough — to‘g‘ri.",
+        "too much hot — xato; too hot — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The box is ___ heavy for me to lift.",
+          "options": [
+            "enough",
+            "too",
+            "many",
+            "very enough"
+          ],
+          "answer": "too",
+          "explanationUz": "Too + adjective."
+        },
+        {
+          "question": "She is clever ___.",
+          "options": [
+            "enough",
+            "too",
+            "very enough",
+            "enough clever"
+          ],
+          "answer": "enough",
+          "explanationUz": "Enough sifatdan keyin keladi."
+        },
+        {
+          "question": "We have ___ food for everyone.",
+          "options": [
+            "too",
+            "enough",
+            "enough of",
+            "many"
+          ],
+          "answer": "enough",
+          "explanationUz": "Enough ot oldidan keladi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "enough quickly",
+            "quickly enough",
+            "too enough quickly",
+            "enough quick"
+          ],
+          "answer": "quickly enough",
+          "explanationUz": "Enough ravishdan keyin keladi."
+        }
+      ]
     },
     {
       "id": 40,
       "title": "A2: Must/mustn't",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Must kuchli majburiyat yoki qat’iy zaruratni, mustn't esa qat’iy taqiqni bildiradi. Must dan keyin fe’lning asosiy shakli keladi. Mustn't 'shart emas' degani emas; 'mumkin emas/taqiqlanadi' ma’nosini beradi. Must barcha shaxslar bilan o‘zgarmaydi.",
+      "structure": "subject + must + base verb; subject + mustn't + base verb.",
+      "whenToUse": "Qat’iy qoida, majburiyat yoki taqiqni aytganda.",
+      "examples": [
+        {
+          "en": "You must wear a seat belt.",
+          "uz": "Xavfsizlik kamarini taqishing shart."
+        },
+        {
+          "en": "Students mustn't use phones during the test.",
+          "uz": "O‘quvchilar test vaqtida telefondan foydalanmasligi kerak."
+        },
+        {
+          "en": "We must be on time.",
+          "uz": "Biz o‘z vaqtida yetib borishimiz shart."
+        }
+      ],
+      "commonMistakes": [
+        "He musts study — xato; He must study — to‘g‘ri.",
+        "mustn't = shart emas emas; taqiq ma’nosida."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "You ___ stop at a red light.",
+          "options": [
+            "must",
+            "mustn't to",
+            "musts",
+            "have"
+          ],
+          "answer": "must",
+          "explanationUz": "Must majburiyatni bildiradi."
+        },
+        {
+          "question": "You ___ touch the wet paint. It is forbidden.",
+          "options": [
+            "must",
+            "mustn't",
+            "don't must",
+            "mustn't to"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Mustn't taqiqni bildiradi."
+        },
+        {
+          "question": "After must, use ___.",
+          "options": [
+            "verb-ing",
+            "to + verb",
+            "base verb",
+            "past verb"
+          ],
+          "answer": "base verb",
+          "explanationUz": "Modal fe’ldan keyin asosiy shakl."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She musts go.",
+            "She must to go.",
+            "She must go.",
+            "She must going."
+          ],
+          "answer": "She must go.",
+          "explanationUz": "Must shaxsga qarab o‘zgarmaydi."
+        }
+      ]
     },
     {
       "id": 41,
       "title": "A2: Have to/don't have to",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Have to tashqi qoida, vaziyat yoki talab sababli majburiyatni bildiradi. Don't have to esa biror ishni qilish shart emasligini, ya’ni ixtiyoriy ekanini anglatadi. He/she/it bilan has to ishlatiladi. Savol va inkorda do/does yordamchi fe’li qatnashadi.",
+      "structure": "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+      "whenToUse": "Qoidalar, ish yoki vaziyat sababli bajarilishi kerak bo‘lgan ish va majburiy bo‘lmagan holatlarni aytganda.",
+      "examples": [
+        {
+          "en": "I have to wear a uniform at school.",
+          "uz": "Maktabda forma kiyishim kerak."
+        },
+        {
+          "en": "She has to get up early.",
+          "uz": "U erta turishi kerak."
+        },
+        {
+          "en": "You don't have to come tomorrow.",
+          "uz": "Ertaga kelishing shart emas."
+        }
+      ],
+      "commonMistakes": [
+        "He have to work — xato; He has to work — to‘g‘ri.",
+        "Don't have to va mustn't bir xil emas: biri ixtiyoriy, ikkinchisi taqiq."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "My father ___ work on Saturdays.",
+          "options": [
+            "have to",
+            "has to",
+            "must to",
+            "having to"
+          ],
+          "answer": "has to",
+          "explanationUz": "He/she/it bilan has to."
+        },
+        {
+          "question": "You ___ bring food; lunch is provided.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "doesn't have to",
+            "not have to"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "Don't have to — majburiy emas."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Have she to go?",
+            "Does she have to go?",
+            "Does she has to go?",
+            "Do she have to go?"
+          ],
+          "answer": "Does she have to go?",
+          "explanationUz": "Does + she + have to."
+        },
+        {
+          "question": "Which means 'taqiqlangan'?",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "have to",
+            "should"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Mustn't taqiqni bildiradi."
+        }
+      ]
     },
     {
       "id": 42,
       "title": "A2: Should/shouldn't",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Should maslahat, tavsiya yoki kutilayotgan holatni bildiradi. Shouldn't biror ishni qilmaslikni maslahat beradi. Should barcha shaxslar bilan o‘zgarmaydi va undan keyin to siz asosiy fe’l keladi. U must ga qaraganda yumshoqroq.",
+      "structure": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+      "whenToUse": "Maslahat, tavsiya yoki to‘g‘ri deb hisoblangan harakatni aytganda.",
+      "examples": [
+        {
+          "en": "You should drink more water.",
+          "uz": "Ko‘proq suv ichishing kerak."
+        },
+        {
+          "en": "He shouldn't stay up too late.",
+          "uz": "U juda kech uxlamasligi kerak."
+        },
+        {
+          "en": "Should I call the teacher?",
+          "uz": "O‘qituvchiga qo‘ng‘iroq qilaymi?"
+        }
+      ],
+      "commonMistakes": [
+        "You should to rest — xato; You should rest — to‘g‘ri.",
+        "She shoulds study — xato; She should study — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "You look tired. You ___ rest.",
+          "options": [
+            "should",
+            "should to",
+            "shoulds",
+            "mustn't"
+          ],
+          "answer": "should",
+          "explanationUz": "Should maslahat beradi."
+        },
+        {
+          "question": "You ___ eat so quickly.",
+          "options": [
+            "should",
+            "shouldn't",
+            "should to",
+            "don't should"
+          ],
+          "answer": "shouldn't",
+          "explanationUz": "Shouldn't salbiy maslahat."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Do I should go?",
+            "Should I go?",
+            "Should go I?",
+            "Does I should go?"
+          ],
+          "answer": "Should I go?",
+          "explanationUz": "Should egadan oldinga chiqadi."
+        },
+        {
+          "question": "After should, use ___.",
+          "options": [
+            "to + verb",
+            "verb-ing",
+            "base verb",
+            "past verb"
+          ],
+          "answer": "base verb",
+          "explanationUz": "Should dan keyin to siz asosiy fe’l."
+        }
+      ]
     },
     {
       "id": 43,
       "title": "A2: Could for requests and past ability",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Could can fe’lining o‘tgan zamondagi qobiliyat shakli bo‘lishi mumkin, shuningdek muloyim iltimos va ehtimolni ifodalaydi. O‘tmishdagi umumiy qobiliyat uchun could ishlatiladi; bitta aniq muvaffaqiyatli hodisada ko‘pincha was/were able to yoki managed to tabiiyroq. Could dan keyin asosiy fe’l keladi.",
+      "structure": "Past general ability: subject + could + base verb. Polite request: Could + subject + base verb ...?",
+      "whenToUse": "O‘tmishdagi umumiy qobiliyat yoki muloyim iltimosni ifodalashda.",
+      "examples": [
+        {
+          "en": "When I was five, I could swim.",
+          "uz": "Men besh yoshimda suza olardim."
+        },
+        {
+          "en": "Could you open the window, please?",
+          "uz": "Iltimos, derazani ochib bera olasizmi?"
+        },
+        {
+          "en": "We could hear the music from outside.",
+          "uz": "Biz musiqani tashqaridan eshita olardik."
+        }
+      ],
+      "commonMistakes": [
+        "Could you to help me? — xato; Could you help me? — to‘g‘ri.",
+        "I could to swim — xato; I could swim — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "When he was young, he ___ run very fast.",
+          "options": [
+            "can",
+            "could",
+            "could to",
+            "was can"
+          ],
+          "answer": "could",
+          "explanationUz": "O‘tmishdagi umumiy qobiliyat."
+        },
+        {
+          "question": "___ you help me, please?",
+          "options": [
+            "Could",
+            "Do",
+            "Are",
+            "Did"
+          ],
+          "answer": "Could",
+          "explanationUz": "Could muloyim iltimos uchun."
+        },
+        {
+          "question": "After could, use ___.",
+          "options": [
+            "to + verb",
+            "base verb",
+            "verb-ing",
+            "past verb"
+          ],
+          "answer": "base verb",
+          "explanationUz": "Could dan keyin asosiy fe’l."
+        },
+        {
+          "question": "Which is more natural for one specific successful past action?",
+          "options": [
+            "could",
+            "was able to",
+            "can",
+            "could to"
+          ],
+          "answer": "was able to",
+          "explanationUz": "Aniq bitta muvaffaqiyatli hodisada was able to tabiiyroq."
+        }
+      ]
     },
     {
       "id": 44,
       "title": "A2: Infinitive of purpose",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Infinitive of purpose biror ish nima maqsadda bajarilishini ko‘rsatadi. To + fe’lning asosiy shakli '... uchun' ma’nosini beradi. In order to va so as to rasmiyroq variantlar; inkor maqsad uchun so as not to ishlatilishi mumkin. Maqsadni bildiruvchi infinitive odatda bosh gapdagi harakatning sabab-maqsadini ochadi.",
+      "structure": "main clause + to/in order to/so as to + base verb.",
+      "whenToUse": "Biror ishning maqsadini, nima uchun bajarilganini tushuntirganda.",
+      "examples": [
+        {
+          "en": "I went to the shop to buy some bread.",
+          "uz": "Men non sotib olish uchun do‘konga bordim."
+        },
+        {
+          "en": "She studies hard to pass the exam.",
+          "uz": "U imtihondan o‘tish uchun qattiq o‘qiydi."
+        },
+        {
+          "en": "He whispered so as not to wake the baby.",
+          "uz": "U chaqaloqni uyg‘otmaslik uchun pichirladi."
+        }
+      ],
+      "commonMistakes": [
+        "I went to shop for buy bread — xato; I went to the shop to buy bread — to‘g‘ri.",
+        "To buying — xato; to buy — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I use a dictionary ___ learn new words.",
+          "options": [
+            "for",
+            "to",
+            "at",
+            "by"
+          ],
+          "answer": "to",
+          "explanationUz": "Maqsad uchun to + base verb."
+        },
+        {
+          "question": "She went outside ___ get some fresh air.",
+          "options": [
+            "to",
+            "for",
+            "so",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "Infinitive of purpose."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "to buying",
+            "for buy",
+            "in order to study",
+            "in order studying"
+          ],
+          "answer": "in order to study",
+          "explanationUz": "In order to dan keyin asosiy fe’l."
+        },
+        {
+          "question": "He closed the door so as not ___ anyone.",
+          "options": [
+            "disturb",
+            "to disturb",
+            "disturbing",
+            "disturbed"
+          ],
+          "answer": "to disturb",
+          "explanationUz": "So as not to + base verb."
+        }
+      ]
     },
     {
       "id": 45,
       "title": "A2: Gerund and infinitive basics",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Gerund fe’lning -ing shakli bo‘lib, gapda ot vazifasini bajaradi; infinitive esa to + fe’l shaklidir. Enjoy, avoid, finish kabi fe’llardan keyin odatda gerund; want, decide, hope kabi fe’llardan keyin infinitive keladi. Like, love, hate kabi fe’llardan keyin ikkalasi ham kelishi mumkin, ma’no ko‘pincha yaqin bo‘ladi.",
+      "structure": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+      "whenToUse": "Ikki fe’l birikkanida ikkinchi fe’lning -ing yoki to + verb shaklini tanlashda.",
+      "examples": [
+        {
+          "en": "I enjoy learning languages.",
+          "uz": "Men tillarni o‘rganishdan zavqlanaman."
+        },
+        {
+          "en": "They decided to leave early.",
+          "uz": "Ular erta ketishga qaror qilishdi."
+        },
+        {
+          "en": "He avoids driving at night.",
+          "uz": "U tunda mashina haydashdan qochadi."
+        }
+      ],
+      "commonMistakes": [
+        "I enjoy to read — xato; I enjoy reading — to‘g‘ri.",
+        "She wants going home — xato; She wants to go home — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I enjoy ___ books.",
+          "options": [
+            "to read",
+            "reading",
+            "read",
+            "reads"
+          ],
+          "answer": "reading",
+          "explanationUz": "Enjoy dan keyin gerund."
+        },
+        {
+          "question": "They decided ___ early.",
+          "options": [
+            "leaving",
+            "leave",
+            "to leave",
+            "left"
+          ],
+          "answer": "to leave",
+          "explanationUz": "Decide dan keyin infinitive."
+        },
+        {
+          "question": "Which verb is commonly followed by a gerund?",
+          "options": [
+            "enjoy",
+            "want",
+            "decide",
+            "hope"
+          ],
+          "answer": "enjoy",
+          "explanationUz": "Enjoy + -ing."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She avoids to drive.",
+            "She avoids driving.",
+            "She avoid drive.",
+            "She avoids drive."
+          ],
+          "answer": "She avoids driving.",
+          "explanationUz": "Avoid + gerund."
+        }
+      ]
     },
     {
       "id": 46,
       "title": "A2: Object + infinitive",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Ayrim fe’llardan keyin object (to‘ldiruvchi) va to-infinitive keladi. Masalan, want/ask/tell/expect/need + object + to + verb. Bu tuzilma kimdir boshqa odamdan nima qilishini xohlashi, so‘rashi yoki kutishini ifodalaydi. Make va let kabi fe’llar esa active gapda ko‘pincha to siz infinitive oladi.",
+      "structure": "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+      "whenToUse": "Biror odamdan nimanidir qilishni so‘rash, aytish, kutish yoki xohlashda.",
+      "examples": [
+        {
+          "en": "I want you to listen carefully.",
+          "uz": "Men sening diqqat bilan tinglashingni xohlayman."
+        },
+        {
+          "en": "The teacher told us to open our books.",
+          "uz": "O‘qituvchi bizga kitoblarimizni ochishni aytdi."
+        },
+        {
+          "en": "They expect him to arrive early.",
+          "uz": "Ular uning erta kelishini kutishmoqda."
+        }
+      ],
+      "commonMistakes": [
+        "I want that you come — bu tuzilma uchun xato; I want you to come — to‘g‘ri.",
+        "She told me go — xato; She told me to go — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I want you ___ the truth.",
+          "options": [
+            "tell",
+            "telling",
+            "to tell",
+            "told"
+          ],
+          "answer": "to tell",
+          "explanationUz": "Want + object + to-infinitive."
+        },
+        {
+          "question": "The coach told us ___ harder.",
+          "options": [
+            "train",
+            "to train",
+            "training",
+            "trained"
+          ],
+          "answer": "to train",
+          "explanationUz": "Tell + object + to-infinitive."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I expect him arrive.",
+            "I expect him to arrive.",
+            "I expect to him arrive.",
+            "I expect he to arrive."
+          ],
+          "answer": "I expect him to arrive.",
+          "explanationUz": "Expect + object + to + verb."
+        },
+        {
+          "question": "Which pattern is correct?",
+          "options": [
+            "ask + object + to + verb",
+            "ask + to + object + verb",
+            "ask + object + verb-ing always",
+            "ask + object + past verb"
+          ],
+          "answer": "ask + object + to + verb",
+          "explanationUz": "Ask someone to do something."
+        }
+      ]
     },
     {
       "id": 47,
       "title": "A2: Zero conditional",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Zero Conditional umumiy haqiqat, ilmiy qonuniyat yoki doim takrorlanadigan natijani ifodalaydi. If qismida ham, natija qismida ham odatda Present Simple ishlatiladi. If o‘rniga when ishlatilishi mumkin, agar ma’no har safar sodir bo‘ladigan holat bo‘lsa.",
+      "structure": "If + Present Simple, Present Simple. Example: If you heat ice, it melts.",
+      "whenToUse": "Tabiiy qonun, qoida yoki har safar bir xil natija beradigan holatni aytganda.",
+      "examples": [
+        {
+          "en": "If you heat ice, it melts.",
+          "uz": "Muzni qizdirsang, u eriydi."
+        },
+        {
+          "en": "If people don't drink water, they get thirsty.",
+          "uz": "Odamlar suv ichmasa, chanqaydi."
+        },
+        {
+          "en": "Plants die if they don't get water.",
+          "uz": "O‘simliklar suv olmasa, nobud bo‘ladi."
+        }
+      ],
+      "commonMistakes": [
+        "If you will heat ice, it melts — xato; If you heat ice, it melts — to‘g‘ri.",
+        "If water freeze — xato; If water freezes — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If you mix red and blue, you ___ purple.",
+          "options": [
+            "get",
+            "gets",
+            "will get",
+            "getting"
+          ],
+          "answer": "get",
+          "explanationUz": "Zero Conditional da ikkala qism Present Simple."
+        },
+        {
+          "question": "If ice gets warm, it ___.",
+          "options": [
+            "melt",
+            "melts",
+            "will melted",
+            "melting"
+          ],
+          "answer": "melts",
+          "explanationUz": "Ice birlik, melts."
+        },
+        {
+          "question": "Choose the correct structure.",
+          "options": [
+            "If + will, will",
+            "If + past, would",
+            "If + present, present",
+            "If + present, will always"
+          ],
+          "answer": "If + present, present",
+          "explanationUz": "Zero Conditional qolipi."
+        },
+        {
+          "question": "If people don't sleep enough, they ___ tired.",
+          "options": [
+            "feel",
+            "feels",
+            "will felt",
+            "feeling"
+          ],
+          "answer": "feel",
+          "explanationUz": "People ko‘plik, feel."
+        }
+      ]
     },
     {
       "id": 48,
       "title": "A2: First conditional",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "First Conditional kelajakda ro‘y berishi mumkin bo‘lgan real yoki ehtimoliy vaziyat va uning natijasini ifodalaydi. If qismida Present Simple, natija qismida will + asosiy fe’l ishlatiladi. If qismida odatda will ishlatilmaydi. Natija qismida can, may yoki imperative ham kelishi mumkin.",
+      "structure": "If + Present Simple, will + base verb. Example: If it rains, we will stay home.",
+      "whenToUse": "Kelajakda shart bajarilsa, qanday natija bo‘lishini aytganda.",
+      "examples": [
+        {
+          "en": "If it rains, we will stay at home.",
+          "uz": "Yomg‘ir yog‘sa, uyda qolamiz."
+        },
+        {
+          "en": "If you study, you will pass the test.",
+          "uz": "O‘qisang, testdan o‘tasan."
+        },
+        {
+          "en": "I'll call you if I arrive early.",
+          "uz": "Erta yetib borsam, senga qo‘ng‘iroq qilaman."
+        }
+      ],
+      "commonMistakes": [
+        "If it will rain, we will stay home — odatiy First Conditional da xato; If it rains, we will stay home — to‘g‘ri.",
+        "If you study, you pass the test — umumiy natija bo‘lsa mumkin; kelajak natijasi uchun will pass."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If I ___ time, I'll help you.",
+          "options": [
+            "will have",
+            "have",
+            "had",
+            "having"
+          ],
+          "answer": "have",
+          "explanationUz": "If qismida Present Simple."
+        },
+        {
+          "question": "If she studies, she ___ the exam.",
+          "options": [
+            "passes",
+            "passed",
+            "will pass",
+            "passing"
+          ],
+          "answer": "will pass",
+          "explanationUz": "Natija qismida will + verb."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "If it will snow, we will stay in.",
+            "If it snows, we will stay in.",
+            "If it snow, we stayed in.",
+            "If it snowed, we will stay in."
+          ],
+          "answer": "If it snows, we will stay in.",
+          "explanationUz": "If qismida will ishlatilmaydi."
+        },
+        {
+          "question": "If you see Tom, ___ him to call me.",
+          "options": [
+            "tell",
+            "will tell",
+            "told",
+            "telling"
+          ],
+          "answer": "tell",
+          "explanationUz": "Natija qismida imperative ishlatish mumkin."
+        }
+      ]
     },
     {
       "id": 49,
       "title": "A2: When/while/before/after",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "When, while, before va after vaqt munosabatini ko‘rsatadi. When bir hodisa sodir bo‘lgan paytni, while davom etayotgan jarayonni, before oldin, after esa keyin ma’nosini beradi. Kelajak haqida gapirganda vaqt ergash gapida odatda Present Simple ishlatiladi: when I arrive, not when I will arrive.",
+      "structure": "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+      "whenToUse": "Ikki hodisaning qachon va qanday tartibda sodir bo‘lishini ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "Call me when you arrive.",
+          "uz": "Yetib kelganingda menga qo‘ng‘iroq qil."
+        },
+        {
+          "en": "I listened to music while I was studying.",
+          "uz": "O‘qiyotganimda musiqa tingladim."
+        },
+        {
+          "en": "Wash your hands before you eat.",
+          "uz": "Ovqatlanishdan oldin qo‘llaringni yuv."
+        }
+      ],
+      "commonMistakes": [
+        "When I will arrive, I'll call — xato; When I arrive, I'll call — to‘g‘ri.",
+        "While I cooked, he arrived — davom etayotgan jarayon uchun I was cooking tabiiyroq."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I'll text you when I ___.",
+          "options": [
+            "will arrive",
+            "arrive",
+            "arrived",
+            "arriving"
+          ],
+          "answer": "arrive",
+          "explanationUz": "Kelajak vaqt ergash gapida Present Simple."
+        },
+        {
+          "question": "___ I was walking, it began to rain.",
+          "options": [
+            "While",
+            "Before",
+            "After",
+            "Until"
+          ],
+          "answer": "While",
+          "explanationUz": "While davom etayotgan jarayonni bildiradi."
+        },
+        {
+          "question": "Brush your teeth ___ you go to bed.",
+          "options": [
+            "after",
+            "before",
+            "while",
+            "when"
+          ],
+          "answer": "before",
+          "explanationUz": "Before — oldin."
+        },
+        {
+          "question": "We had dinner after he ___.",
+          "options": [
+            "arrives",
+            "arrived",
+            "will arrive",
+            "arriving"
+          ],
+          "answer": "arrived",
+          "explanationUz": "O‘tmishdagi ketma-ketlikda Past Simple."
+        }
+      ]
     },
     {
       "id": 50,
       "title": "A2: Relative clauses with who/which/that",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Relative clause ot haqida qo‘shimcha ma’lumot beradi. Who odamlar uchun, which narsalar va hayvonlar uchun, that esa ko‘pincha defining clause da odam yoki narsa uchun ishlatiladi. Defining relative clause otni aniqlash uchun zarur ma’lumot beradi; bu turda vergul qo‘yilmaydi.",
+      "structure": "person + who/that + verb; thing + which/that + clause.",
+      "whenToUse": "Odam yoki narsani aniqlash va u haqida qo‘shimcha zarur ma’lumot berishda.",
+      "examples": [
+        {
+          "en": "The woman who lives next door is a doctor.",
+          "uz": "Yon qo‘shnimizda yashaydigan ayol shifokor."
+        },
+        {
+          "en": "This is the phone that I bought yesterday.",
+          "uz": "Bu men kecha sotib olgan telefon."
+        },
+        {
+          "en": "I like books which teach new skills.",
+          "uz": "Menga yangi ko‘nikmalar o‘rgatadigan kitoblar yoqadi."
+        }
+      ],
+      "commonMistakes": [
+        "The man which works here — xato; The man who works here — to‘g‘ri.",
+        "The book who I read — xato; The book which/that I read — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The boy ___ won the race is my cousin.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "who",
+          "explanationUz": "Who odamlar uchun."
+        },
+        {
+          "question": "This is the film ___ we watched.",
+          "options": [
+            "who",
+            "where",
+            "which",
+            "when"
+          ],
+          "answer": "which",
+          "explanationUz": "Which narsalar uchun."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "The girl which sings",
+            "The girl who sings",
+            "The girl where sings",
+            "The girl when sings"
+          ],
+          "answer": "The girl who sings",
+          "explanationUz": "Girl — odam, who ishlatiladi."
+        },
+        {
+          "question": "In a defining relative clause, commas are usually ___.",
+          "options": [
+            "required",
+            "not used",
+            "used after every word",
+            "used only with that"
+          ],
+          "answer": "not used",
+          "explanationUz": "Defining clause zarur ma’lumot beradi, vergul talab qilmaydi."
+        }
+      ]
     },
     {
       "id": 51,
       "title": "A2: Adverbs of manner",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Adverbs of manner ish-harakat qanday bajarilishini bildiradi va ko‘pincha fe’ldan keyin keladi. Ko‘p ravishlar sifatga -ly qo‘shish orqali yasaladi: careful → carefully. Lekin good → well, fast → fast kabi istisnolar bor. Be va linking verbs dan keyin odatda sifat ishlatiladi: She looks happy.",
+      "structure": "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+      "whenToUse": "Harakat qanday bajarilayotganini tasvirlaganda.",
+      "examples": [
+        {
+          "en": "She speaks English clearly.",
+          "uz": "U ingliz tilida aniq gapiradi."
+        },
+        {
+          "en": "He drives carefully.",
+          "uz": "U ehtiyotkorlik bilan mashina haydaydi."
+        },
+        {
+          "en": "The children ran fast.",
+          "uz": "Bolalar tez yugurishdi."
+        }
+      ],
+      "commonMistakes": [
+        "She sings beautiful — xato; She sings beautifully — to‘g‘ri.",
+        "He plays good — xato; He plays well — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "She speaks very ___.",
+          "options": [
+            "clear",
+            "clearly",
+            "clearness",
+            "clearing"
+          ],
+          "answer": "clearly",
+          "explanationUz": "Speak harakatini ravish tasvirlaydi."
+        },
+        {
+          "question": "He drives ___.",
+          "options": [
+            "careful",
+            "carefully",
+            "care",
+            "carefulness"
+          ],
+          "answer": "carefully",
+          "explanationUz": "Careful + -ly."
+        },
+        {
+          "question": "Good ravish shakli qaysi?",
+          "options": [
+            "goodly",
+            "well",
+            "good",
+            "better"
+          ],
+          "answer": "well",
+          "explanationUz": "Good → well."
+        },
+        {
+          "question": "The soup smells ___.",
+          "options": [
+            "deliciously",
+            "delicious",
+            "deliciousness",
+            "deliciously good"
+          ],
+          "answer": "delicious",
+          "explanationUz": "Smell linking verb, undan keyin sifat keladi."
+        }
+      ]
     },
     {
       "id": 52,
