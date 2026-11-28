@@ -40,3 +40,20 @@ export async function saveLessonProgress(
     .upsert(payload, { onConflict: "user_id,lesson_kind,lesson_id" });
   if (error) throw error;
 }
+
+export async function saveWritingSubmission(taskId: number, responseText: string): Promise<void> {
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) throw new Error("Yozuvni saqlash uchun tizimga kiring.");
+  const cleanText = responseText.trim();
+  if (!cleanText) throw new Error("Avval javob matnini yozing.");
+  const wordCount = cleanText.split(/\\s+/).filter(Boolean).length;
+  const { error } = await supabaseClient.from("writing_submissions").insert({
+    user_id: user.id,
+    task_id: taskId,
+    response_text: cleanText,
+    word_count: wordCount,
+  });
+  if (error) throw error;
+}
