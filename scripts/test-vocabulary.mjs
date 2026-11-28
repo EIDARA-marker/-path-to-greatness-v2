@@ -23,4 +23,15 @@ for (const [index, entry] of entries.entries()) {
   if (entry.word && /^(word|example|placeholder|test)$/i.test(entry.word.trim())) problems.push(`Entry ${row}: placeholder-like word ${entry.word}`);
 }
 assert.equal(problems.length, 0, problems.slice(0, 30).join("\n") + (problems.length > 30 ? `\n... ${problems.length-30} more` : ""));
-console.log(`Vocabulary QA passed: ${entries.length} entries, unique headwords, required fields, CEFR labels.`);
+const extension = JSON.parse(await readFile(new URL("../src/data/vocabularyExpansionWords.json", import.meta.url), "utf8"));
+assert(Array.isArray(extension.words), "Vocabulary expansion index must contain words array");
+assert(extension.words.length >= 10000, `Expected at least 10,000 expansion words; found ${extension.words.length}`);
+const expansionSeen = new Set();
+for (const word of extension.words) {
+  const normalized = String(word || "").trim().toLowerCase();
+  assert(/^[a-z]{3,30}$/.test(normalized), `Invalid expansion word: ${word}`);
+  assert(!seenWords.has(normalized), `Expansion word duplicates core list: ${normalized}`);
+  assert(!expansionSeen.has(normalized), `Duplicate expansion word: ${normalized}`);
+  expansionSeen.add(normalized);
+}
+console.log(`Vocabulary QA passed: ${entries.length} enriched core entries + ${extension.words.length} unique expansion-index words; core required fields/CEFR checked.`);
