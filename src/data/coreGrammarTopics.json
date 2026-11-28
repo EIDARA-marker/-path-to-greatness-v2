@@ -1774,120 +1774,320 @@
       "title": "A2: Present continuous",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Continuous ayni paytda davom etayotgan yoki hozirgi davrda vaqtincha sodir bo‘layotgan ish-harakatni bildiradi. Am/is/are yordamchi fe’li va asosiy fe’lning -ing shakli ishlatiladi. Hozir aynan gapirayotgan payt bo‘lishi shart emas: this week, these days kabi iboralar ham vaqtinchalik jarayonni bildiradi. Stative verbs (know, believe, own kabi) odatda Continuous shaklida ishlatilmaydi.",
+      "structure": "Subject + am/is/are + verb-ing. Negative: am not/isn't/aren't + verb-ing. Question: Am/Is/Are + subject + verb-ing?",
+      "whenToUse": "Hozir davom etayotgan ish, vaqtinchalik vaziyat yoki hozirgi davrdagi o‘zgarishni tasvirlashda.",
+      "examples": [
+        {
+          "en": "I am reading a book now.",
+          "uz": "Men hozir kitob o‘qiyapman."
+        },
+        {
+          "en": "She is staying with her aunt this week.",
+          "uz": "U bu hafta xolasinikida turibdi."
+        },
+        {
+          "en": "The weather is getting warmer.",
+          "uz": "Havo iliqlashib boryapti."
+        },
+        {
+          "en": "Are they waiting for the bus?",
+          "uz": "Ular avtobus kutishyaptimi?"
+        }
+      ],
+      "commonMistakes": [
+        "I reading now — xato; I am reading now — to‘g‘ri.",
+        "She is know the answer — odatda xato; She knows the answer — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 28,
       "title": "A2: Present simple vs present continuous",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Simple odatlar, doimiy holatlar va umumiy haqiqatlar uchun; Present Continuous esa hozirgi yoki vaqtinchalik jarayonlar uchun ishlatiladi. Usually, every day, never kabi so‘zlar ko‘pincha Present Simple bilan; now, at the moment, this week kabi iboralar Present Continuous bilan keladi. Ba’zi fe’llar holatni bildiradi va odatda Continuous ishlatilmaydi.",
+      "structure": "Present Simple: subject + base verb(-s). Present Continuous: subject + am/is/are + verb-ing.",
+      "whenToUse": "Odatdagi ishni hozirgi yoki vaqtinchalik harakatdan farqlashda.",
+      "examples": [
+        {
+          "en": "I usually walk to school, but today I am taking the bus.",
+          "uz": "Men odatda maktabga piyoda boraman, ammo bugun avtobusda ketyapman."
+        },
+        {
+          "en": "He works in a bank.",
+          "uz": "U bankda ishlaydi."
+        },
+        {
+          "en": "He is working from home this week.",
+          "uz": "U bu hafta uydan ishlayapti."
+        },
+        {
+          "en": "Do you understand this question?",
+          "uz": "Bu savolni tushunyapsanmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I am going to school every day — odat uchun noqulay; I go to school every day — to‘g‘ri.",
+        "She is wanting a new phone — odatda xato; She wants a new phone — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 29,
       "title": "A2: Past simple regular verbs",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Past Simple o‘tmishda boshlangan va tugagan ish-harakatni ifodalaydi. Muntazam fe’llarga odatda -ed qo‘shiladi; fe’l -e bilan tugasa faqat -d, undosh + y bilan tugasa y → ied bo‘ladi. Talaffuzda -ed /t/, /d/ yoki /ɪd/ bo‘lishi mumkin. Inkor va savolda did ishlatiladi, shuning uchun asosiy fe’l boshlang‘ich shaklga qaytadi.",
+      "structure": "Affirmative: subject + verb-ed. Negative: subject + didn't + base verb. Question: Did + subject + base verb?",
+      "whenToUse": "O‘tmishda aniq vaqtda sodir bo‘lib tugagan ishlarni aytganda.",
+      "examples": [
+        {
+          "en": "We visited Samarkand last summer.",
+          "uz": "Biz o‘tgan yoz Samarqandga bordik."
+        },
+        {
+          "en": "She studied for the exam yesterday.",
+          "uz": "U kecha imtihonga tayyorlandi."
+        },
+        {
+          "en": "They didn't watch the film.",
+          "uz": "Ular filmni tomosha qilishmadi."
+        },
+        {
+          "en": "Did you finish your homework?",
+          "uz": "Uy vazifangni tugatdingmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I didn't visited — xato; I didn't visit — to‘g‘ri.",
+        "She studyed — xato; She studied — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 30,
       "title": "A2: Past simple irregular verbs",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Noto‘g‘ri fe’llar Past Simple da -ed qo‘shimchasini olmaydi; ularning o‘tgan zamon shakli alohida yodlanadi: go → went, see → saw, buy → bought. Ijobiy gapda irregular past form ishlatiladi. Did yoki didn't kelganda esa fe’l yana asosiy shaklga qaytadi: Did you go? / I didn't go.",
+      "structure": "Affirmative: subject + irregular past form. Negative: subject + didn't + base verb. Question: Did + subject + base verb?",
+      "whenToUse": "O‘tmishda tugagan ish-harakatni noto‘g‘ri fe’llar bilan ifodalashda.",
+      "examples": [
+        {
+          "en": "I went to the library yesterday.",
+          "uz": "Men kecha kutubxonaga bordim."
+        },
+        {
+          "en": "He bought a new dictionary.",
+          "uz": "U yangi lug‘at sotib oldi."
+        },
+        {
+          "en": "We saw our teacher in town.",
+          "uz": "Biz o‘qituvchimizni shaharda ko‘rdik."
+        },
+        {
+          "en": "Did she write the email?",
+          "uz": "U xatni yozdimi?"
+        }
+      ],
+      "commonMistakes": [
+        "She goed home — xato; She went home — to‘g‘ri.",
+        "Did you saw him? — xato; Did you see him? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 31,
       "title": "A2: Past simple negatives and questions",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Past Simple inkorida didn't + asosiy fe’l, savolida Did + ega + asosiy fe’l ishlatiladi. Did barcha shaxslar bilan bir xil. Did yoki didn't gapda bo‘lsa, fe’lga -ed yoki irregular past shakli qo‘shilmaydi. Be fe’lining o‘tgan shakli was/were esa alohida savol va inkor qoidalariga ega.",
+      "structure": "Negative: subject + didn't + base verb. Question: Did + subject + base verb? Short answer: Yes, I did. / No, I didn't.",
+      "whenToUse": "O‘tmishdagi harakatni inkor etish yoki u haqida savol berishda.",
+      "examples": [
+        {
+          "en": "I didn't call him last night.",
+          "uz": "Men kecha kechqurun unga qo‘ng‘iroq qilmadim."
+        },
+        {
+          "en": "Did they arrive on time?",
+          "uz": "Ular o‘z vaqtida yetib kelishdimi?"
+        },
+        {
+          "en": "She didn't understand the question.",
+          "uz": "U savolni tushunmadi."
+        },
+        {
+          "en": "Where did you buy this book?",
+          "uz": "Bu kitobni qayerdan sotib olding?"
+        }
+      ],
+      "commonMistakes": [
+        "Did he went? — xato; Did he go? — to‘g‘ri.",
+        "They didn't came — xato; They didn't come — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 32,
       "title": "A2: Past continuous",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Past Continuous o‘tmishdagi ma’lum bir vaqtda davom etayotgan jarayonni ifodalaydi. Was/were yordamchi fe’li va -ing shakli bilan tuziladi. Ko‘pincha boshqa qisqa harakat sodir bo‘lgan paytdagi fon vaziyatini ko‘rsatadi. At 8 pm yesterday, while kabi vaqt ko‘rsatkichlari bilan ishlatiladi.",
+      "structure": "I/He/She/It + was + verb-ing. You/We/They + were + verb-ing. Negative: wasn't/weren't + verb-ing.",
+      "whenToUse": "O‘tmishdagi muayyan paytda davom etgan ish yoki boshqa hodisa uchun fon bo‘lgan jarayonni tasvirlashda.",
+      "examples": [
+        {
+          "en": "At nine last night, I was doing my homework.",
+          "uz": "Kecha soat to‘qqizda uy vazifamni qilayotgan edim."
+        },
+        {
+          "en": "They were playing outside.",
+          "uz": "Ular tashqarida o‘ynayotgan edi."
+        },
+        {
+          "en": "She wasn't sleeping at midnight.",
+          "uz": "U yarim tunda uxlamayotgan edi."
+        },
+        {
+          "en": "Were you studying at six?",
+          "uz": "Soat oltida o‘qiyotganmiding?"
+        }
+      ],
+      "commonMistakes": [
+        "I were watching — xato; I was watching — to‘g‘ri.",
+        "They was playing — xato; They were playing — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 33,
       "title": "A2: Past simple vs past continuous",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Past Simple tugallangan, ko‘pincha qisqa hodisani; Past Continuous esa o‘tmishda davom etayotgan fon jarayonini bildiradi. When bilan qisqa hodisa, while bilan davom etayotgan jarayon kelishi ko‘p uchraydi, ammo bu qat’iy yagona qoida emas. Ikki zamon bir gapda birga ishlatilishi mumkin.",
+      "structure": "Background: was/were + verb-ing. Completed event: Past Simple. Example: I was reading when the phone rang.",
+      "whenToUse": "O‘tmishda davom etgan jarayon va uning orasida sodir bo‘lgan hodisani farqlashda.",
+      "examples": [
+        {
+          "en": "I was cooking when the lights went out.",
+          "uz": "Chiroqlar o‘chganda men ovqat tayyorlayotgan edim."
+        },
+        {
+          "en": "While we were walking, it started to rain.",
+          "uz": "Biz yurayotganimizda yomg‘ir yog‘a boshladi."
+        },
+        {
+          "en": "He fell while he was running.",
+          "uz": "U yugurayotganida yiqildi."
+        },
+        {
+          "en": "I saw Maya while I was waiting for the bus.",
+          "uz": "Avtobus kutayotganimda Mayani ko‘rdim."
+        }
+      ],
+      "commonMistakes": [
+        "When I was seeing him — odatiy uchrashib qolish ma’nosida xato; When I saw him — to‘g‘ri.",
+        "I cooked when he was arriving — odatiy vaziyatda noqulay; I was cooking when he arrived — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 34,
       "title": "A2: Future with going to",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Be going to kelajakdagi oldindan qilingan reja yoki hozirgi dalillarga asoslangan taxminni bildiradi. Am/is/are dan keyin going to va fe’lning asosiy shakli keladi. Inkor va savolda be yordamchi fe’li o‘zgaradi. Bu shakl aniq reja yoki ko‘rinib turgan natija haqida gapirishda qulay.",
+      "structure": "Subject + am/is/are + going to + base verb. Negative: isn't/aren't/am not going to. Question: Am/Is/Are + subject + going to ...?",
+      "whenToUse": "Oldindan rejalashtirilgan ish yoki hozirgi dalilga asoslangan kelajak taxminini aytganda.",
+      "examples": [
+        {
+          "en": "I'm going to study medicine.",
+          "uz": "Men tibbiyot yo‘nalishida o‘qimoqchiman."
+        },
+        {
+          "en": "Look at those clouds. It's going to rain.",
+          "uz": "Ana u bulutlarga qara. Yomg‘ir yog‘moqchi."
+        },
+        {
+          "en": "They aren't going to travel this winter.",
+          "uz": "Ular bu qishda sayohat qilishmoqchi emas."
+        },
+        {
+          "en": "Are you going to join us?",
+          "uz": "Bizga qo‘shilmoqchimisan?"
+        }
+      ],
+      "commonMistakes": [
+        "I going to call — xato; I am going to call — to‘g‘ri.",
+        "She is going to studies — xato; She is going to study — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 35,
       "title": "A2: Will for predictions and decisions",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Will kelajak haqidagi taxmin, ayni paytda qabul qilingan qaror, va’da yoki taklifni ifodalaydi. Will barcha shaxslar bilan bir xil va undan keyin fe’lning asosiy shakli keladi. Inkor shakli will not yoki won't; savolda will egadan oldinga chiqadi. Oldindan rejalashtirilgan niyat uchun ko‘pincha going to mosroq bo‘ladi.",
+      "structure": "Subject + will + base verb. Negative: won't + base verb. Question: Will + subject + base verb?",
+      "whenToUse": "Taxmin, tezda qabul qilingan qaror, va’da yoki yordam taklifini bildirganda.",
+      "examples": [
+        {
+          "en": "I think our team will win.",
+          "uz": "Menimcha, jamoamiz g‘alaba qozonadi."
+        },
+        {
+          "en": "The phone is ringing. I'll answer it.",
+          "uz": "Telefon jiringlayapti. Men javob beraman."
+        },
+        {
+          "en": "I will help you with your project.",
+          "uz": "Men loyihangga yordam beraman."
+        },
+        {
+          "en": "Will you be at home tonight?",
+          "uz": "Bugun kechqurun uyda bo‘lasanmi?"
+        }
+      ],
+      "commonMistakes": [
+        "She will goes — xato; She will go — to‘g‘ri.",
+        "I will to call you — xato; I will call you — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 36,
       "title": "A2: Present continuous for arrangements",
       "level": "A2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Continuous kelajakdagi aniq kelishilgan uchrashuv yoki tashkil qilingan rejani ifodalash uchun ham ishlatiladi. Odatda vaqt yoki joy aniq bo‘ladi va boshqa odamlar bilan kelishuv mavjud bo‘ladi. Bu qo‘llanishda gap hozirgi zamon shaklida bo‘lsa ham, kelajak ma’nosini beradi.",
+      "structure": "Subject + am/is/are + verb-ing + future time expression.",
+      "whenToUse": "Oldindan kelishilgan uchrashuv, safar yoki aniq tashkil qilingan tadbir haqida gapirganda.",
+      "examples": [
+        {
+          "en": "I'm meeting my teacher at four tomorrow.",
+          "uz": "Men ertaga soat to‘rtda o‘qituvchim bilan uchrashyapman."
+        },
+        {
+          "en": "We are flying to Tashkent on Friday.",
+          "uz": "Biz juma kuni Toshkentga uchyapmiz."
+        },
+        {
+          "en": "She isn't working this weekend.",
+          "uz": "U bu dam olish kunlari ishlamayapti."
+        },
+        {
+          "en": "Are you having lunch with us tomorrow?",
+          "uz": "Ertaga biz bilan tushlik qilyapsanmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I meet my teacher tomorrow at four — kelishilgan aniq reja uchun mumkin, lekin I am meeting ... tabiiyroq.",
+        "I am meeting him yesterday — vaqt mos emas; I met him yesterday — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written"
     },
     {
       "id": 37,
