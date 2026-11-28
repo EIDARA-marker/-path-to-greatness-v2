@@ -933,7 +933,7 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "ikki",
-      "definitionEn": "The number 2.",
+      "definitionEn": "The number 2, representing a pair or one more than one.",
       "exampleEn": "I have two pencils.",
       "exampleUz": "Menda ikkita qalam bor.",
       "contentStatus": "reviewed_core_content"
@@ -1973,7 +1973,7 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "uch",
-      "definitionEn": "The number 3.",
+      "definitionEn": "The number 3, representing one more than two and one less than four.",
       "exampleEn": "I have three English books.",
       "exampleUz": "Menda uchta ingliz tili kitobi bor.",
       "contentStatus": "reviewed_core_content"
@@ -2584,7 +2584,7 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "ota",
-      "definitionEn": "A male parent.",
+      "definitionEn": "A male parent; the man who has a child.",
       "exampleEn": "My father reads every evening.",
       "exampleUz": "Otam har oqshom kitob o‘qiydi.",
       "contentStatus": "reviewed_core_content"
@@ -2818,7 +2818,7 @@
       "unit": 3,
       "unitTitle": "Core English 3",
       "translationUz": "to‘rt",
-      "definitionEn": "The number 4.",
+      "definitionEn": "The number 4, representing one more than three and one less than five.",
       "exampleEn": "There are four chairs in the room.",
       "exampleUz": "Xonada to‘rtta stul bor.",
       "contentStatus": "reviewed_core_content"
@@ -4625,7 +4625,7 @@
       "unit": 4,
       "unitTitle": "Core English 4",
       "translationUz": "besh",
-      "definitionEn": "The number 5.",
+      "definitionEn": "The number 5, equal to three plus two and the number of fingers on one hand.",
       "exampleEn": "She bought five apples.",
       "exampleUz": "U beshta olma sotib oldi.",
       "contentStatus": "reviewed_core_content"
@@ -4794,7 +4794,7 @@
       "unit": 4,
       "unitTitle": "Core English 4",
       "translationUz": "olti",
-      "definitionEn": "The number 6.",
+      "definitionEn": "The number 6, representing one more than five and one less than seven.",
       "exampleEn": "My class has six groups.",
       "exampleUz": "Sinfimizda oltita guruh bor.",
       "contentStatus": "reviewed_core_content"
@@ -4859,7 +4859,7 @@
       "unit": 4,
       "unitTitle": "Core English 4",
       "translationUz": "o‘n",
-      "definitionEn": "The number 10.",
+      "definitionEn": "The number 10, equal to five plus five and the base of the decimal counting system.",
       "exampleEn": "The lesson starts in ten minutes.",
       "exampleUz": "Dars o‘n daqiqadan keyin boshlanadi.",
       "contentStatus": "reviewed_core_content"
@@ -7797,7 +7797,7 @@
       "unit": 6,
       "unitTitle": "Core English 6",
       "translationUz": "sakkiz",
-      "definitionEn": "The number 8.",
+      "definitionEn": "The number 8, representing one more than seven and one less than nine.",
       "exampleEn": "There are eight students in this group.",
       "exampleUz": "Bu guruhda sakkizta o‘quvchi bor.",
       "contentStatus": "reviewed_core_content"
@@ -7927,7 +7927,7 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "yetti",
-      "definitionEn": "The number 7.",
+      "definitionEn": "The number 7, representing one more than six and one less than eight.",
       "exampleEn": "The week has seven days.",
       "exampleUz": "Haftada yetti kun bor.",
       "contentStatus": "reviewed_core_content"
@@ -9006,7 +9006,7 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "yigirma",
-      "definitionEn": "The number 20.",
+      "definitionEn": "The number 20, equal to two groups of ten.",
       "exampleEn": "The book costs twenty thousand so‘m.",
       "exampleUz": "Kitob yigirma ming so‘m turadi.",
       "contentStatus": "reviewed_core_content"
@@ -11346,7 +11346,7 @@
       "unit": 9,
       "unitTitle": "Core English 9",
       "translationUz": "to‘qqiz",
-      "definitionEn": "The number 9.",
+      "definitionEn": "The number 9, representing one more than eight and one less than ten.",
       "exampleEn": "There are nine chairs in the hall.",
       "exampleUz": "Zalda to‘qqizta stul bor.",
       "contentStatus": "reviewed_core_content"
