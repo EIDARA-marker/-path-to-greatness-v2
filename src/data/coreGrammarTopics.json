@@ -6256,180 +6256,945 @@
       "title": "B2: Reported speech tense changes",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Reported Speech da reporting verb o‘tmishda bo‘lsa, ko‘pincha zamon orqaga siljiydi: Present Perfect → Past Perfect, Past Continuous → Past Perfect Continuous, will → would, can → could. Vaqt ko‘rsatkichlari ham o‘zgarishi mumkin: today → that day, tomorrow → the next day, here → there. Ma’no hozir ham to‘g‘ri bo‘lsa yoki umumiy haqiqat bo‘lsa, backshift shart emas.",
+      "structure": "Present Perfect → Past Perfect; will → would; can → could; today → that day; tomorrow → the next day.",
+      "whenToUse": "Murakkab zamonlarda birovning gapini bilvosita yetkazganda.",
+      "examples": [
+        {
+          "en": "'I have finished.' → She said she had finished.",
+          "uz": "“Tugatdim.” → U tugatganini aytdi."
+        },
+        {
+          "en": "'We will leave tomorrow.' → They said they would leave the next day.",
+          "uz": "“Ertaga ketamiz.” → Ular keyingi kuni ketishlarini aytishdi."
+        },
+        {
+          "en": "'I was working.' → He said he had been working.",
+          "uz": "“Ishlayotgan edim.” → U ishlayotgan bo‘lganini aytdi."
+        }
+      ],
+      "commonMistakes": [
+        "He said he has finished — o‘tgan reporting verbda ko‘pincha had finished bo‘ladi.",
+        "Tomorrow so‘zini reported contextda avtomatik qoldirmang; vaqt nuqtasini tekshiring."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'I have seen it.' → He said he ___ it.",
+          "options": [
+            "has seen",
+            "had seen",
+            "saw now",
+            "will see"
+          ],
+          "answer": "had seen",
+          "explanationUz": "Present Perfect → Past Perfect."
+        },
+        {
+          "question": "'I can swim.' → She said she ___ swim.",
+          "options": [
+            "can",
+            "could",
+            "will",
+            "has"
+          ],
+          "answer": "could",
+          "explanationUz": "Can → could."
+        },
+        {
+          "question": "'We will come tomorrow.' → They said they would come ___.",
+          "options": [
+            "tomorrow",
+            "the next day",
+            "yesterday",
+            "today"
+          ],
+          "answer": "the next day",
+          "explanationUz": "Tomorrow → the next day."
+        }
+      ]
     },
     {
       "id": 85,
       "title": "B2: Reporting verbs patterns",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Reporting verbs (admit, deny, suggest, recommend, promise, warn, advise, remind va boshqalar) turli grammatik qoliplarni talab qiladi. Admit/deny dan keyin ko‘pincha gerund; promise/agree dan keyin to-infinitive; advise/remind/warn + object + to-infinitive; suggest + gerund yoki that-clause ishlatiladi. Fe’l bilan birga uning qolipini ham yodlash kerak.",
+      "structure": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+      "whenToUse": "Birovning so‘zini said/told dan aniqroq fe’l bilan yetkazganda.",
+      "examples": [
+        {
+          "en": "He denied taking the money.",
+          "uz": "U pulni olganini inkor qildi."
+        },
+        {
+          "en": "She promised to call me.",
+          "uz": "U menga qo‘ng‘iroq qilishga va’da berdi."
+        },
+        {
+          "en": "They advised us to book early.",
+          "uz": "Ular bizga erta band qilishni maslahat berishdi."
+        }
+      ],
+      "commonMistakes": [
+        "She suggested me to go — odatiy qolipda xato; She suggested going / suggested that I go — to‘g‘ri.",
+        "He denied to take it — xato; denied taking it — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "He denied ___ the window.",
+          "options": [
+            "to break",
+            "breaking",
+            "break",
+            "broke"
+          ],
+          "answer": "breaking",
+          "explanationUz": "Deny + gerund."
+        },
+        {
+          "question": "She promised ___ me later.",
+          "options": [
+            "calling",
+            "call",
+            "to call",
+            "called"
+          ],
+          "answer": "to call",
+          "explanationUz": "Promise + to-infinitive."
+        },
+        {
+          "question": "The doctor advised him ___ smoking.",
+          "options": [
+            "stop",
+            "to stop",
+            "stopping",
+            "stopped"
+          ],
+          "answer": "to stop",
+          "explanationUz": "Advise + object + to-infinitive."
+        }
+      ]
     },
     {
       "id": 86,
       "title": "B2: Inversion after negative adverbials",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Never, rarely, seldom, hardly, scarcely, no sooner, not only va under no circumstances kabi inkor yoki cheklovchi iboralar gap boshida kelganda yordamchi fe’l egadan oldinga chiqadi. Bu inversiya rasmiy yoki ta’kidli uslubda ishlatiladi. Yordamchi fe’l bo‘lmasa do/does/did qo‘shiladi.",
+      "structure": "Negative adverbial + auxiliary + subject + main verb. Example: Never have I seen ...",
+      "whenToUse": "Rasmiy, ta’kidli nutq yoki yozuvda inkor iborasini gap boshiga chiqarib urg‘ulaganda.",
+      "examples": [
+        {
+          "en": "Never have I seen such a view.",
+          "uz": "Men hech qachon bunday manzarani ko‘rmaganman."
+        },
+        {
+          "en": "Rarely does he arrive late.",
+          "uz": "U kamdan-kam kechikadi."
+        },
+        {
+          "en": "Not only did she win, but she also broke the record.",
+          "uz": "U nafaqat g‘alaba qozondi, balki rekordni ham yangiladi."
+        }
+      ],
+      "commonMistakes": [
+        "Never I have seen — xato; Never have I seen — to‘g‘ri.",
+        "Rarely he visits — xato; Rarely does he visit — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Never ___ such a difficult task.",
+          "options": [
+            "I have faced",
+            "have I faced",
+            "I faced have",
+            "did I have faced"
+          ],
+          "answer": "have I faced",
+          "explanationUz": "Never boshida inversiya talab qilinadi."
+        },
+        {
+          "question": "Rarely ___ late.",
+          "options": [
+            "he arrives",
+            "does he arrive",
+            "he does arrives",
+            "arrives he"
+          ],
+          "answer": "does he arrive",
+          "explanationUz": "Present Simple da do-support."
+        },
+        {
+          "question": "Not only ___ the prize, but she also set a record.",
+          "options": [
+            "she won",
+            "did she win",
+            "she did won",
+            "won she"
+          ],
+          "answer": "did she win",
+          "explanationUz": "Not only boshida inversion."
+        }
+      ]
     },
     {
       "id": 87,
       "title": "B2: Gerund vs infinitive advanced",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Ayrim fe’llardan keyin gerund yoki infinitive kelishi ma’noni o‘zgartiradi. Stop doing — ishni to‘xtatish; stop to do — boshqa ishni bajarish uchun to‘xtash. Remember/forget/regret + -ing o‘tmishdagi ishni, to-infinitive esa bajarilishi kerak bo‘lgan ishni bildirishi mumkin. Try doing tajriba qilish, try to do esa urinib ko‘rish ma’nosini beradi.",
+      "structure": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+      "whenToUse": "Gerund va infinitive o‘rtasidagi ma’no farqini aniq ifodalashda.",
+      "examples": [
+        {
+          "en": "I stopped smoking last year.",
+          "uz": "Men o‘tgan yili chekishni tashladim."
+        },
+        {
+          "en": "We stopped to take a photo.",
+          "uz": "Biz suratga tushish uchun to‘xtadik."
+        },
+        {
+          "en": "Remember to lock the door.",
+          "uz": "Eshikni qulflashni esdan chiqarmang."
+        }
+      ],
+      "commonMistakes": [
+        "I stopped to smoke (chekishni tashlash) — ma’nosi boshqa; stopped smoking — tashladim.",
+        "Remember locking the door = qulflaganimni eslayman; remember to lock = qulflashni unutmang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "He stopped ___ because it was unhealthy.",
+          "options": [
+            "to smoke",
+            "smoking",
+            "smoke",
+            "smoked"
+          ],
+          "answer": "smoking",
+          "explanationUz": "Stop + gerund = odatni to‘xtatish."
+        },
+        {
+          "question": "We stopped ___ some water.",
+          "options": [
+            "drinking",
+            "to buy",
+            "buying",
+            "bought"
+          ],
+          "answer": "to buy",
+          "explanationUz": "Stop to do = boshqa ish uchun to‘xtash."
+        },
+        {
+          "question": "Remember ___ your assignment tomorrow.",
+          "options": [
+            "sending",
+            "to send",
+            "sent",
+            "send"
+          ],
+          "answer": "to send",
+          "explanationUz": "Remember to do = bajarishni esdan chiqarmaslik."
+        }
+      ]
     },
     {
       "id": 88,
       "title": "B2: Perfect infinitives",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Perfect infinitive to have + V3 shaklida bo‘ladi va asosiy fe’l bildirgan vaqtga nisbatan oldin sodir bo‘lgan harakatni ko‘rsatadi. Modal fe’llardan keyin could/might/must/should have + V3 kabi shakllar ishlatiladi. Seem/appear/claim kabi fe’llardan keyin ham perfect infinitive kelishi mumkin.",
+      "structure": "to have + V3; modal + have + V3.",
+      "whenToUse": "Asosiy gapdagi vaqtga nisbatan oldin sodir bo‘lgan harakatni ifodalashda.",
+      "examples": [
+        {
+          "en": "She seems to have forgotten the meeting.",
+          "uz": "U uchrashuvni unutganga o‘xshaydi."
+        },
+        {
+          "en": "He claims to have seen the document.",
+          "uz": "U hujjatni ko‘rganini da’vo qilmoqda."
+        },
+        {
+          "en": "You should have checked the details.",
+          "uz": "Tafsilotlarni tekshirishing kerak edi."
+        }
+      ],
+      "commonMistakes": [
+        "to has finished — xato; to have finished — to‘g‘ri.",
+        "should had called — xato; should have called — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "He seems ___ the message.",
+          "options": [
+            "to forget",
+            "to have forgotten",
+            "having forgotten",
+            "to has forgotten"
+          ],
+          "answer": "to have forgotten",
+          "explanationUz": "Perfect infinitive: to have + V3."
+        },
+        {
+          "question": "You should ___ earlier.",
+          "options": [
+            "leave",
+            "left",
+            "have left",
+            "to leave"
+          ],
+          "answer": "have left",
+          "explanationUz": "Should have + V3."
+        },
+        {
+          "question": "Perfect infinitive refers to an action ___.",
+          "options": [
+            "later than the main verb",
+            "earlier than the main verb",
+            "happening now only",
+            "repeated every day"
+          ],
+          "answer": "earlier than the main verb",
+          "explanationUz": "Asosiy fe’lga nisbatan oldin."
+        }
+      ]
     },
     {
       "id": 89,
       "title": "B2: Perfect gerunds",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Perfect Gerund having + V3 shaklida bo‘lib, asosiy fe’lga nisbatan oldin sodir bo‘lgan harakatni gerund shaklida ko‘rsatadi. Admit, deny, regret, remember kabi fe’llardan keyin ishlatilishi mumkin. Passive ma’noda having been + V3 shakli qo‘llanadi.",
+      "structure": "having + V3; passive: having been + V3.",
+      "whenToUse": "Asosiy fe’lga nisbatan oldin bajarilgan ishni gerund bilan ifodalaganda.",
+      "examples": [
+        {
+          "en": "He admitted having made a mistake.",
+          "uz": "U xato qilganini tan oldi."
+        },
+        {
+          "en": "She regretted having said those words.",
+          "uz": "U o‘sha so‘zlarni aytganidan afsuslandi."
+        },
+        {
+          "en": "He was proud of having been selected.",
+          "uz": "U tanlanganidan faxrlanardi."
+        }
+      ],
+      "commonMistakes": [
+        "having make — xato; having made — to‘g‘ri.",
+        "having been choose — xato; having been chosen — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "She denied ___ the file.",
+          "options": [
+            "delete",
+            "to delete",
+            "having deleted",
+            "deleted"
+          ],
+          "answer": "having deleted",
+          "explanationUz": "Perfect gerund: having + V3."
+        },
+        {
+          "question": "He was proud of ___ for the team.",
+          "options": [
+            "selecting",
+            "having been selected",
+            "to select",
+            "been selecting"
+          ],
+          "answer": "having been selected",
+          "explanationUz": "Passive perfect gerund: having been + V3."
+        },
+        {
+          "question": "Perfect gerund shows an action ___ the main verb.",
+          "options": [
+            "after",
+            "before",
+            "instead of",
+            "unrelated to"
+          ],
+          "answer": "before",
+          "explanationUz": "Oldin sodir bo‘lgan harakat."
+        }
+      ]
     },
     {
       "id": 90,
       "title": "B2: Participle clauses",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Participle clauses -ing, V3 yoki having + V3 shakllari bilan qisqa qo‘shimcha gap tuzadi. Present participle odatda faol va bir vaqtdagi harakatni, past participle passive yoki holatni, perfect participle esa oldinroq tugagan harakatni bildiradi. Ularning yashirin egasi asosiy gap egasi bilan bir xil bo‘lishi kerak.",
+      "structure": "verb-ing clause; V3 clause; having + V3 clause.",
+      "whenToUse": "Yozuvni ixchamlashtirish va bir nechta harakatni bog‘lashda.",
+      "examples": [
+        {
+          "en": "Walking along the river, I met an old friend.",
+          "uz": "Daryo bo‘ylab yurib, eski do‘stimni uchratdim."
+        },
+        {
+          "en": "Built in the 19th century, the house is now a museum.",
+          "uz": "XIX asrda qurilgan uy hozir muzey."
+        },
+        {
+          "en": "Having finished the report, she went home.",
+          "uz": "Hisobotni tugatgach, u uyiga ketdi."
+        }
+      ],
+      "commonMistakes": [
+        "Walking down the street, the rain started — xato (dangling participle); Walking down the street, I saw the rain begin — to‘g‘ri.",
+        "Having finish — xato; having finished — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ the work, he went home.",
+          "options": [
+            "Having finished",
+            "Having finish",
+            "Finished having",
+            "To finishing"
+          ],
+          "answer": "Having finished",
+          "explanationUz": "Oldin tugagan harakat: having + V3."
+        },
+        {
+          "question": "___ in 1900, the building is historic.",
+          "options": [
+            "Building",
+            "Built",
+            "Having build",
+            "Build"
+          ],
+          "answer": "Built",
+          "explanationUz": "V3 passive ma’noda."
+        },
+        {
+          "question": "The understood subject of a participle clause should normally match ___.",
+          "options": [
+            "the object in the next sentence",
+            "the main clause subject",
+            "any noun nearby",
+            "the tense marker"
+          ],
+          "answer": "the main clause subject",
+          "explanationUz": "Dangling participle xatosidan saqlaning."
+        }
+      ]
     },
     {
       "id": 91,
       "title": "B2: Reduced relative clauses",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Reduced Relative Clauses who/which/that qatnashgan relative clause ni ixchamlashtiradi. Faol ma’noda ko‘pincha -ing, passive ma’noda V3 ishlatiladi: students studying abroad; the documents signed yesterday. Ba’zi holatlarda to-infinitive ham ishlatiladi, ayniqsa first/next/only/superlative dan keyin.",
+      "structure": "active: noun + verb-ing; passive: noun + V3; selected cases: noun + to-infinitive.",
+      "whenToUse": "Noun haqida ma’lumotni ixcham va tabiiy shaklda berishda.",
+      "examples": [
+        {
+          "en": "The woman talking to the manager is my aunt.",
+          "uz": "Menejer bilan gaplashayotgan ayol mening xolam."
+        },
+        {
+          "en": "The books written by Orwell are widely read.",
+          "uz": "Orwell yozgan kitoblar keng o‘qiladi."
+        },
+        {
+          "en": "She was the first person to arrive.",
+          "uz": "U birinchi bo‘lib yetib kelgan odam edi."
+        }
+      ],
+      "commonMistakes": [
+        "The man works here talking to you — tartib chalkash; The man talking to you works here — to‘g‘ri.",
+        "The report writing yesterday — passive ma’noda xato; the report written yesterday — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The people ___ outside are waiting for the bus.",
+          "options": [
+            "stand",
+            "standing",
+            "stood",
+            "to standing"
+          ],
+          "answer": "standing",
+          "explanationUz": "Faol ma’no uchun -ing."
+        },
+        {
+          "question": "The documents ___ yesterday are on my desk.",
+          "options": [
+            "signing",
+            "signed",
+            "sign",
+            "to sign"
+          ],
+          "answer": "signed",
+          "explanationUz": "Passive ma’no uchun V3."
+        },
+        {
+          "question": "She was the first person ___ the answer.",
+          "options": [
+            "knowing",
+            "know",
+            "to know",
+            "known"
+          ],
+          "answer": "to know",
+          "explanationUz": "First + noun + to-infinitive."
+        }
+      ]
     },
     {
       "id": 92,
       "title": "B2: Modals in the past",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "O‘tmishdagi ehtimol, tanqid, afsus yoki bajarilmagan majburiyatni modal + have + V3 orqali ifodalash mumkin. Must have V3 kuchli xulosa, might/may/could have V3 ehtimol, can't have V3 imkonsizlik, should have V3 bajarilishi kerak bo‘lgan ish, shouldn't have V3 esa noto‘g‘ri qarorni bildiradi.",
+      "structure": "modal + have + V3.",
+      "whenToUse": "O‘tmishdagi hodisa haqida xulosa, ehtimol, afsus yoki tanqid bildirganda.",
+      "examples": [
+        {
+          "en": "She must have forgotten the appointment.",
+          "uz": "U uchrashuvni unutgan bo‘lsa kerak."
+        },
+        {
+          "en": "You should have told me earlier.",
+          "uz": "Menga oldinroq aytishing kerak edi."
+        },
+        {
+          "en": "They might have taken the wrong train.",
+          "uz": "Ular noto‘g‘ri poyezdga chiqqan bo‘lishi mumkin."
+        }
+      ],
+      "commonMistakes": [
+        "must had gone — xato; must have gone — to‘g‘ri.",
+        "should went — xato; should have gone — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "He ___ left; his car is gone.",
+          "options": [
+            "must have",
+            "must has",
+            "must had",
+            "must"
+          ],
+          "answer": "must have",
+          "explanationUz": "O‘tmishdagi xulosa: must have + V3."
+        },
+        {
+          "question": "You ___ have checked the address.",
+          "options": [
+            "should",
+            "should to",
+            "should had",
+            "should have"
+          ],
+          "answer": "should have",
+          "explanationUz": "Should have + V3."
+        },
+        {
+          "question": "Which expresses impossibility in the past?",
+          "options": [
+            "must have",
+            "can't have",
+            "might have",
+            "should have"
+          ],
+          "answer": "can't have",
+          "explanationUz": "Can't have kuchli imkonsizlik."
+        }
+      ]
     },
     {
       "id": 93,
       "title": "B2: Speculation and probability",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Taxmin va ehtimol darajasini modal fe’llar va ehtimollik iboralari bilan ifodalash mumkin. Must/certainly ehtimoli juda yuqori, probably/likely yuqori, may/might/could mumkin, unlikely ehtimoli past, can't/impossible esa deyarli imkonsiz ma’nosini beradi. Modalning tanlovi dalil va ishonch darajasiga bog‘liq.",
+      "structure": "must/can't + base verb; may/might/could + base verb; be likely/unlikely to + verb.",
+      "whenToUse": "Dalillar asosida ehtimol yoki ishonch darajasini nozik ifodalaganda.",
+      "examples": [
+        {
+          "en": "The roads are busy, so we are likely to be late.",
+          "uz": "Yo‘llar tirband, shuning uchun kechikishimiz ehtimol."
+        },
+        {
+          "en": "She might know the answer.",
+          "uz": "U javobni bilishi mumkin."
+        },
+        {
+          "en": "That can't be the correct address.",
+          "uz": "Bu to‘g‘ri manzil bo‘lishi mumkin emas."
+        }
+      ],
+      "commonMistakes": [
+        "He maybe is at home — noaniq; He may be at home / Maybe he is at home — to‘g‘ri.",
+        "Likely to go shaklida to ishlatiladi: likely going emas."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "There is a strong chance of rain. It is ___ to rain.",
+          "options": [
+            "unlikely",
+            "likely",
+            "impossible",
+            "never"
+          ],
+          "answer": "likely",
+          "explanationUz": "Likely yuqori ehtimol."
+        },
+        {
+          "question": "She ___ be at the library; I'm not sure.",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "has to"
+          ],
+          "answer": "might",
+          "explanationUz": "Might noaniq ehtimol."
+        },
+        {
+          "question": "Which expresses near impossibility?",
+          "options": [
+            "may",
+            "could",
+            "can't",
+            "probably"
+          ],
+          "answer": "can't",
+          "explanationUz": "Can't kuchli inkor xulosa."
+        }
+      ]
     },
     {
       "id": 94,
       "title": "B2: Articles with abstract nouns",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Abstract nouns g‘oya, his-tuyg‘u, sifat yoki tushunchalarni bildiradi: knowledge, freedom, education, love. Umumiy ma’noda ko‘pincha artiklsiz keladi; aniq bir holat yoki kontekstda the ishlatiladi. A/an faqat sanaladigan birlik ma’noda yoki tur/jihatni bildirganda qo‘llanadi.",
+      "structure": "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+      "whenToUse": "Abstrakt tushunchani umumiy yoki aniq bir holat sifatida aytganda artikl tanlashda.",
+      "examples": [
+        {
+          "en": "Education is important for society.",
+          "uz": "Ta’lim jamiyat uchun muhim."
+        },
+        {
+          "en": "The education I received changed my life.",
+          "uz": "Men olgan ta’lim hayotimni o‘zgartirdi."
+        },
+        {
+          "en": "It was a great pleasure to meet you.",
+          "uz": "Siz bilan uchrashish katta mamnuniyat bo‘ldi."
+        }
+      ],
+      "commonMistakes": [
+        "The knowledge is important (umumiy ma’noda) — odatda ortiqcha; Knowledge is important — to‘g‘ri.",
+        "Love is powerful (umumiy) va the love between them (aniq) farqini unutmang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ knowledge is valuable.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "—"
+          ],
+          "answer": "—",
+          "explanationUz": "Umumiy abstract noun artiklsiz."
+        },
+        {
+          "question": "___ advice you gave me was useful.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "—"
+          ],
+          "answer": "The",
+          "explanationUz": "Aniq maslahat nazarda tutilgan."
+        },
+        {
+          "question": "It was ___ pleasure to meet you.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "—"
+          ],
+          "answer": "a",
+          "explanationUz": "Pleasure bu yerda sanaladigan holat."
+        }
+      ]
     },
     {
       "id": 95,
       "title": "B2: Determiners and quantifiers",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Determiners otni aniqlaydi, quantifiers esa miqdorni bildiradi. Each/every birlik ot bilan, both/all ko‘plik yoki umumiy guruh bilan, either/neither ikki variant bilan ishlatiladi. Few/a few sanaladigan ko‘plik, little/a little sanalmaydigan ot bilan keladi; a- shakli ijobiy miqdor, a-siz shakli yetishmovchilikni anglatishi mumkin.",
+      "structure": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+      "whenToUse": "Miqdor, taqsimot yoki ikki variant orasidagi tanlovni aniq ifodalaganda.",
+      "examples": [
+        {
+          "en": "Each student has a workbook.",
+          "uz": "Har bir o‘quvchida ish daftari bor."
+        },
+        {
+          "en": "Both answers are correct.",
+          "uz": "Ikkala javob ham to‘g‘ri."
+        },
+        {
+          "en": "We have a little time left.",
+          "uz": "Bizda ozgina vaqt qoldi."
+        }
+      ],
+      "commonMistakes": [
+        "Every students — xato; every student — to‘g‘ri.",
+        "A few money — xato; a little money — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ student must register.",
+          "options": [
+            "Every",
+            "All",
+            "Both",
+            "Many"
+          ],
+          "answer": "Every",
+          "explanationUz": "Every + birlik ot."
+        },
+        {
+          "question": "We have ___ time, so let's continue.",
+          "options": [
+            "few",
+            "a little",
+            "many",
+            "a few"
+          ],
+          "answer": "a little",
+          "explanationUz": "Time sanalmaydi; a little ijobiy oz miqdor."
+        },
+        {
+          "question": "___ of the two options is acceptable.",
+          "options": [
+            "Neither",
+            "All",
+            "Every",
+            "Much"
+          ],
+          "answer": "Neither",
+          "explanationUz": "Neither ikki variantning ikkalasi ham emas."
+        }
+      ]
     },
     {
       "id": 96,
       "title": "B2: Complex comparatives",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Murakkab taqqoslashlarda farq miqdori, parallel o‘zgarish yoki kuchayib borayotgan holat ifodalanadi. Much/far/a lot + comparative farqni kuchaytiradi; a bit/slightly oz farqni bildiradi. The + comparative ..., the + comparative ... qolipi bir o‘zgarish boshqasiga ta’sir qilishini ko‘rsatadi. More and more + adjective o‘zgarish kuchayishini bildiradi.",
+      "structure": "much/far + comparative; the + comparative ..., the + comparative ...; more and more + adjective.",
+      "whenToUse": "Taqqoslash darajasini, farq miqdorini yoki ikki jarayonning birga o‘zgarishini ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "This route is far quicker than the old one.",
+          "uz": "Bu yo‘l eskisidan ancha tezroq."
+        },
+        {
+          "en": "The more you practise, the more confident you become.",
+          "uz": "Qancha ko‘p mashq qilsang, shuncha ishonchli bo‘lasan."
+        },
+        {
+          "en": "Technology is becoming more and more advanced.",
+          "uz": "Texnologiya tobora rivojlanib bormoqda."
+        }
+      ],
+      "commonMistakes": [
+        "very better — xato; much better — to‘g‘ri.",
+        "The more fast — xato; the faster — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "This option is ___ cheaper.",
+          "options": [
+            "very",
+            "much",
+            "more",
+            "most"
+          ],
+          "answer": "much",
+          "explanationUz": "Much comparative ni kuchaytiradi."
+        },
+        {
+          "question": "The ___ you read, the more you learn.",
+          "options": [
+            "much",
+            "most",
+            "more",
+            "many"
+          ],
+          "answer": "more",
+          "explanationUz": "The + comparative qolipi."
+        },
+        {
+          "question": "The city is becoming ___ crowded.",
+          "options": [
+            "more and more",
+            "most and most",
+            "much and much",
+            "the more"
+          ],
+          "answer": "more and more",
+          "explanationUz": "O‘sib borayotgan daraja."
+        }
+      ]
     },
     {
       "id": 97,
       "title": "B2: Concession although/even though/despite",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Concession kutilgan natijaga zid holatni ko‘rsatadi. Although/even though dan keyin ega va fe’l qatnashgan clause keladi; despite/in spite of dan keyin ot, olmosh yoki gerund keladi. Despite the fact that dan keyin to‘liq clause ishlatish mumkin. Although va but ni bitta oddiy gapda ortiqcha qo‘shmang.",
+      "structure": "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+      "whenToUse": "Qarama-qarshilik yoki kutilmagan natijani bog‘laganda.",
+      "examples": [
+        {
+          "en": "Although it was raining, we went for a walk.",
+          "uz": "Yomg‘ir yog‘ayotgan bo‘lsa-da, sayrga chiqdik."
+        },
+        {
+          "en": "Despite the rain, the match continued.",
+          "uz": "Yomg‘irga qaramay, o‘yin davom etdi."
+        },
+        {
+          "en": "Even though he was tired, he finished the work.",
+          "uz": "U charchagan bo‘lsa ham, ishni tugatdi."
+        }
+      ],
+      "commonMistakes": [
+        "Despite it was raining — xato; Despite the rain / Although it was raining — to‘g‘ri.",
+        "Although it was late, but we stayed — ortiqcha; Although it was late, we stayed — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ the heavy traffic, we arrived on time.",
+          "options": [
+            "Although",
+            "Despite",
+            "Even though",
+            "Because"
+          ],
+          "answer": "Despite",
+          "explanationUz": "Despite + noun phrase."
+        },
+        {
+          "question": "___ it was cold, they went swimming.",
+          "options": [
+            "Despite",
+            "Although",
+            "In spite",
+            "Due to"
+          ],
+          "answer": "Although",
+          "explanationUz": "Although + clause."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "Despite of being tired",
+            "Despite being tired",
+            "Although being tired",
+            "Even though the rain"
+          ],
+          "answer": "Despite being tired",
+          "explanationUz": "Despite + gerund."
+        }
+      ]
     },
     {
       "id": 98,
       "title": "B2: Purpose and result clauses",
       "level": "B2",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Purpose clauses harakat maqsadini, result clauses esa uning natijasini bildiradi. Purpose uchun so that + clause, in order to + verb, so as to + verb ishlatiladi. Result uchun so ... that, such ... that, therefore, consequently ishlatilishi mumkin. So + adjective/adverb + that, such + noun phrase + that qoliplariga e’tibor bering.",
+      "structure": "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+      "whenToUse": "Harakat nima maqsadda bajarilganini yoki qanday natija berganini ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "I spoke slowly so that everyone could understand.",
+          "uz": "Hamma tushunishi uchun sekin gapirdim."
+        },
+        {
+          "en": "It was so cold that the lake froze.",
+          "uz": "Shunchalik sovuq ediki, ko‘l muzlab qoldi."
+        },
+        {
+          "en": "It was such a difficult task that we needed help.",
+          "uz": "Bu shunchalik qiyin vazifa ediki, bizga yordam kerak bo‘ldi."
+        }
+      ],
+      "commonMistakes": [
+        "so a difficult task that — xato; such a difficult task that — to‘g‘ri.",
+        "in order that + verb — xato; in order to + verb — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I saved money ___ I could buy a laptop.",
+          "options": [
+            "so that",
+            "such",
+            "despite",
+            "therefore"
+          ],
+          "answer": "so that",
+          "explanationUz": "So that + clause maqsadni bildiradi."
+        },
+        {
+          "question": "It was ___ an interesting lecture that nobody left.",
+          "options": [
+            "so",
+            "such",
+            "too",
+            "enough"
+          ],
+          "answer": "such",
+          "explanationUz": "Such + adjective + noun + that."
+        },
+        {
+          "question": "The road was ___ narrow that two cars couldn't pass.",
+          "options": [
+            "such",
+            "so",
+            "such a",
+            "enough"
+          ],
+          "answer": "so",
+          "explanationUz": "So + adjective + that."
+        }
+      ]
     },
     {
       "id": 99,
