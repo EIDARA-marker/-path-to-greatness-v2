@@ -5,7 +5,7 @@ import {saveWritingSubmission} from "./lib/progress";
 import examSkills from "./data/examSkillsBank.json";
 
 type Track="CEFR"|"IELTS";
-const cefrTasks=(examSkills.items as any[]).filter(x=>x.type==="writing");
+const cefrTasks=(examSkills.items as any[]).filter(x=>x.type==="writing").map((task:any)=>({...task,min:task.level==="A2"?50:task.level==="B1"?100:task.level==="B2"?180:250,max:task.level==="A2"?70:task.level==="B1"?140:task.level==="B2"?220:300,range:task.wordRange}));
 const ieltsTasks=[
  {id:"ielts-academic-1",level:"IELTS",kind:"Task 1 · Academic",title:"Changes in public transport",prompt:"The table below shows the percentage of commuters using four forms of transport in a city in 2000 and 2025.\n\nCar: 2000 — 48%, 2025 — 35%\nBus: 2000 — 30%, 2025 — 32%\nTrain: 2000 — 15%, 2025 — 24%\nBicycle: 2000 — 7%, 2025 — 9%\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",range:"At least 150 words",min:150,max:220,criteria:["Accurate overview","Key features and comparisons","Data selection","Coherence and lexical accuracy"]},
  {id:"ielts-general-1",level:"IELTS",kind:"Task 1 · General Training",title:"Letter about a course",prompt:"You recently completed a short course at a local college. Write a letter to the course director.\n\n• Explain which course you attended.\n• Describe what you enjoyed about it.\n• Suggest one improvement for future students.\n\nWrite in an appropriate tone.",range:"At least 150 words",min:150,max:220,criteria:["Purpose clearly stated","All bullet points covered","Appropriate tone","Organisation and language"]},
