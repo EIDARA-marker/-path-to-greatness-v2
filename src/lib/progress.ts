@@ -82,14 +82,14 @@ export async function saveWritingSubmission(taskId: number, responseText: string
   return Number(data.id);
 }
 
-export async function saveSpeakingSubmission(promptId:number,responseText:string):Promise<number>{
+export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string):Promise<number>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError)throw userError;
   if(!user)throw new Error("Speaking javobini saqlash uchun tizimga kiring.");
   const cleanText=responseText.trim();
   if(!cleanText)throw new Error("Avval javobingizni yozing.");
-  const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,response_text:cleanText}).select("id").single();
+  const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,response_text:cleanText}).select("id").single();
   if(error)throw error;
   return Number(data.id);
 }
