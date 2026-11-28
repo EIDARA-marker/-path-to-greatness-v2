@@ -356,3 +356,7 @@ header{height:62px;padding:0 15px}
 .speaking-feedback{white-space:normal;color:#ddd9ef;line-height:1.8}
 .speaking-feedback>b{color:#9ce5ff;font-size:11px;letter-spacing:1px}
 @media(max-width:640px){.skills-task-grid{grid-template-columns:1fr}.skills-task-card{min-height:155px}.reading-passage,.speaking-prompt,.recorder-panel,.reading-question{padding:15px}.reading-passage>p{font-size:14px}.skills-heading{margin:12px 0 18px}}
+
+.reading-type-answer{display:grid;gap:7px;margin-top:13px;color:#9edfff;font-size:11px;font-weight:700}
+.reading-type-answer input{width:100%;padding:12px 13px;border:1px solid #403879;border-radius:10px;background:#0c1028;color:#fff;font:inherit;font-weight:400;outline:none}
+.reading-type-answer input:focus{border-color:#8b6cff;box-shadow:0 0 0 3px #7955db22}
