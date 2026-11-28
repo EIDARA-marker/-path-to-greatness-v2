@@ -15,26 +15,25 @@ export async function saveLessonProgress(
   if (userError) throw userError;
   if (!user) return;
 
-  if (status === "started") {
-    const { data: existing, error: lookupError } = await supabaseClient
-      .from("lesson_progress")
-      .select("status")
-      .eq("user_id", user.id)
-      .eq("lesson_kind", lessonKind)
-      .eq("lesson_id", numericLessonId)
-      .maybeSingle();
-    if (lookupError) throw lookupError;
-    if (existing?.status === "completed") return;
-  }
+  const { data: existing, error: lookupError } = await supabaseClient
+    .from("lesson_progress")
+    .select("status,score,completed_at")
+    .eq("user_id", user.id)
+    .eq("lesson_kind", lessonKind)
+    .eq("lesson_id", numericLessonId)
+    .maybeSingle();
+  if (lookupError) throw lookupError;
+  if (status === "started" && existing?.status === "completed") return;
 
+  const now = new Date().toISOString();
   const payload = {
     user_id: user.id,
     lesson_kind: lessonKind,
     lesson_id: numericLessonId,
     status,
-    score: typeof score === "number" ? Math.max(0, Math.min(100, Math.round(score))) : null,
-    last_seen_at: new Date().toISOString(),
-    completed_at: status === "completed" ? new Date().toISOString() : null,
+    score: typeof score === "number" ? Math.max(0, Math.min(100, Math.round(score))) : existing?.score ?? null,
+    last_seen_at: now,
+    completed_at: status === "completed" ? existing?.completed_at ?? now : existing?.completed_at ?? null,
   };
   const { error } = await supabaseClient
     .from("lesson_progress")
@@ -58,10 +57,10 @@ export async function saveLessonProgress(
       repetitions: 0,
       ease_factor: 2.5,
     };
-    const result = reviewItem
-      ? await supabaseClient.from("review_queue").update(reviewPayload).eq("id", reviewItem.id)
-      : await supabaseClient.from("review_queue").insert(reviewPayload);
-    if (result.error) throw result.error;
+    if (!reviewItem) {
+      const { error: insertError } = await supabaseClient.from("review_queue").insert(reviewPayload);
+      if (insertError) throw insertError;
+    }
   }
 }
 
