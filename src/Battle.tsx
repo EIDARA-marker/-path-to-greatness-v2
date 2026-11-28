@@ -84,12 +84,13 @@ export default function Battle(){
       if(!active)return;
       setUser(current??null);
       if(!current){setNotice("Jangda qatnashish uchun avval tizimga kiring.");return;}
-      const [{data:unitData},{data:topicData}]=await Promise.all([
+      const [{data:unitData},{data:topicData},{data:initialRatings}]=await Promise.all([
         client.from("vocab_units").select("id,title,cefr_level,unit_number,book_source").eq("is_published",true).order("unit_number"),
-        client.from("grammar_topics").select("id,title,cefr_level").eq("is_published",true).order("sort_order")
+        client.from("grammar_topics").select("id,title,cefr_level").eq("is_published",true).order("sort_order"),
+        client.from("battle_ratings").select("rating_scope,rating,wins,losses,draws").eq("user_id",current.id)
       ]);
       if(!active)return;
-      setUnits(unitData??[]);setTopics(topicData??[]);
+      setUnits(unitData??[]);setTopics(topicData??[]);setRatings(initialRatings??[]);
       if(unitData?.length)setSelectedUnitIds([String(unitData[0].id)]);
       if(topicData?.length)setSelectedTopicIds(topicData.filter((t:any)=>t.cefr_level==="A1").slice(0,2).map((t:any)=>String(t.id)));
     })();
@@ -224,7 +225,7 @@ export default function Battle(){
   if(!user)return <section className="battle-page"><h1>Battle / Jang</h1><p>Jangda qatnashish uchun tizimga kiring.</p></section>;
 
   return <section className="battle-page">
-    <div className="battle-heading"><div><small>REAL-TIME MULTIPLAYER</small><h1><Swords/> Battle / Jang</h1><p>Tanlangan lug‘at yoki grammatika bo‘yicha bir xil savollar bilan bellashing.</p></div><button className="battle-refresh" onClick={()=>{void loadLobby();if(roomId)void loadRoom();}}><RefreshCw size={16}/> Yangilash</button></div>
+    <div className="battle-heading"><div><small>REAL-TIME MULTIPLAYER</small><h1><Swords/> Battle / Jang</h1><p>Tanlangan lug‘at yoki grammatika bo‘yicha bir xil savollar bilan bellashing.</p></div><div className="battle-heading-actions"><div className="battle-rating-strip">{ratings.length?ratings.map(r=><span key={r.rating_scope}>{r.rating_scope.toUpperCase()} · {r.rating}</span>):<span>FREE · 1000</span>}</div><button className="battle-refresh" onClick={()=>{void loadLobby();if(roomId)void loadRoom();}}><RefreshCw size={16}/> Yangilash</button></div></div>
     {notice&&<div className="battle-notice">{notice}</div>}
     {!roomId&&<div className="battle-home-grid">
       <div className="battle-panel">
