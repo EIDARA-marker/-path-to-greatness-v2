@@ -267,7 +267,64 @@
         "She have got a cat — xato; She has got a cat — to‘g‘ri.",
         "Have got bilan do/does ni qo‘shmang: Have you got ...? shaklidan foydalaning."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She have got a dog.",
+            "She has got a dog.",
+            "She got has a dog.",
+            "She is got a dog."
+          ],
+          "answer": "She has got a dog.",
+          "explanationUz": "He/she/it bilan has got ishlatiladi."
+        },
+        {
+          "question": "Complete: ___ you got a passport?",
+          "options": [
+            "Has",
+            "Do",
+            "Have",
+            "Are"
+          ],
+          "answer": "Have",
+          "explanationUz": "You bilan savolda Have egadan oldin keladi."
+        },
+        {
+          "question": "Choose the negative form: He has got a bike.",
+          "options": [
+            "He don't got a bike.",
+            "He hasn't got a bike.",
+            "He doesn't has got a bike.",
+            "He not got a bike."
+          ],
+          "answer": "He hasn't got a bike.",
+          "explanationUz": "Has got inkori hasn't got bo‘ladi."
+        },
+        {
+          "question": "Which sentence expresses possession?",
+          "options": [
+            "I am got tired.",
+            "They have got a new house.",
+            "She has a got pen.",
+            "We got have books."
+          ],
+          "answer": "They have got a new house.",
+          "explanationUz": "Have got egalikni ifodalaydi."
+        },
+        {
+          "question": "Complete: My sister ___ got long hair.",
+          "options": [
+            "have",
+            "is",
+            "has",
+            "does"
+          ],
+          "answer": "has",
+          "explanationUz": "My sister = she, shuning uchun has got."
+        }
+      ]
     },
     {
       "id": 12,
@@ -299,7 +356,64 @@
         "He play tennis — xato; He plays tennis — to‘g‘ri.",
         "I goes to school — xato; I go to school — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "He play tennis.",
+            "He plays tennis.",
+            "He playing tennis.",
+            "He does plays tennis."
+          ],
+          "answer": "He plays tennis.",
+          "explanationUz": "He/she/it bilan fe’lga odatda -s qo‘shiladi."
+        },
+        {
+          "question": "Complete: I ___ English every day.",
+          "options": [
+            "studies",
+            "studying",
+            "study",
+            "am study"
+          ],
+          "answer": "study",
+          "explanationUz": "I bilan fe’lning asosiy shakli ishlatiladi."
+        },
+        {
+          "question": "Choose the correct form: She ___ to school by bus.",
+          "options": [
+            "go",
+            "goes",
+            "going",
+            "is go"
+          ],
+          "answer": "goes",
+          "explanationUz": "Go fe’li he/she/it bilan goes bo‘ladi."
+        },
+        {
+          "question": "Which sentence describes a routine?",
+          "options": [
+            "I am sleeping now.",
+            "I usually walk to school.",
+            "I walked yesterday.",
+            "I will walk tomorrow."
+          ],
+          "answer": "I usually walk to school.",
+          "explanationUz": "Present Simple odatiy ishlarni ifodalaydi."
+        },
+        {
+          "question": "Complete: Water ___ at 100°C at sea level.",
+          "options": [
+            "boil",
+            "boils",
+            "boiling",
+            "is boil"
+          ],
+          "answer": "boils",
+          "explanationUz": "Umumiy haqiqatda Present Simple ishlatiladi; water birlik."
+        }
+      ]
     },
     {
       "id": 13,
@@ -331,7 +445,64 @@
         "She doesn't likes tea — xato; She doesn't like tea — to‘g‘ri.",
         "I no understand — xato; I don't understand — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct negative.",
+          "options": [
+            "She don't like tea.",
+            "She doesn't likes tea.",
+            "She doesn't like tea.",
+            "She not like tea."
+          ],
+          "answer": "She doesn't like tea.",
+          "explanationUz": "Doesn't dan keyin fe’l asosiy shaklda keladi."
+        },
+        {
+          "question": "Complete: We ___ watch TV in the morning.",
+          "options": [
+            "doesn't",
+            "don't",
+            "aren't",
+            "not"
+          ],
+          "answer": "don't",
+          "explanationUz": "We bilan don't ishlatiladi."
+        },
+        {
+          "question": "Which is correct?",
+          "options": [
+            "He doesn't work here.",
+            "He don't work here.",
+            "He doesn't works here.",
+            "He not works here."
+          ],
+          "answer": "He doesn't work here.",
+          "explanationUz": "He bilan doesn't, keyin work."
+        },
+        {
+          "question": "Complete: My parents ___ live in London.",
+          "options": [
+            "doesn't",
+            "isn't",
+            "don't",
+            "aren't"
+          ],
+          "answer": "don't",
+          "explanationUz": "My parents = they, shuning uchun don't."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "I doesn't understand.",
+            "I don't understand.",
+            "I not understand.",
+            "I am not understand."
+          ],
+          "answer": "I don't understand.",
+          "explanationUz": "I bilan Present Simple inkori don't + verb."
+        }
+      ]
     },
     {
       "id": 14,
@@ -363,7 +534,64 @@
         "Does she works here? — xato; Does she work here? — to‘g‘ri.",
         "You like music? — boshlang‘ich darajadagi standart shakl emas; Do you like music? — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Does she works here?",
+            "Do she work here?",
+            "Does she work here?",
+            "Is she work here?"
+          ],
+          "answer": "Does she work here?",
+          "explanationUz": "Does + she + fe’lning asosiy shakli."
+        },
+        {
+          "question": "Complete: ___ they play chess?",
+          "options": [
+            "Does",
+            "Do",
+            "Are",
+            "Is"
+          ],
+          "answer": "Do",
+          "explanationUz": "They bilan Do ishlatiladi."
+        },
+        {
+          "question": "Choose the correct short answer: Do you study English?",
+          "options": [
+            "Yes, I am.",
+            "Yes, I do.",
+            "Yes, I does.",
+            "Yes, I study."
+          ],
+          "answer": "Yes, I do.",
+          "explanationUz": "Do bilan berilgan savolga qisqa javobda do takrorlanadi."
+        },
+        {
+          "question": "Complete: What time ___ the lesson start?",
+          "options": [
+            "do",
+            "is",
+            "does",
+            "are"
+          ],
+          "answer": "does",
+          "explanationUz": "The lesson birlik, shu sabab does."
+        },
+        {
+          "question": "Which question is correct?",
+          "options": [
+            "Where does he live?",
+            "Where he does live?",
+            "Where do he live?",
+            "Where is he live?"
+          ],
+          "answer": "Where does he live?",
+          "explanationUz": "Does savol boshqaruvchisi, asosiy fe’l live."
+        }
+      ]
     },
     {
       "id": 15,
@@ -395,7 +623,64 @@
         "Where you live? — xato; Where do you live? — to‘g‘ri.",
         "What does he wants? — xato; What does he want? — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Which question asks about a place?",
+          "options": [
+            "When do you study?",
+            "Where do you study?",
+            "Why do you study?",
+            "Who do you study?"
+          ],
+          "answer": "Where do you study?",
+          "explanationUz": "Where joy haqida so‘raydi."
+        },
+        {
+          "question": "Complete: ___ does the train leave?",
+          "options": [
+            "Who",
+            "Why",
+            "When",
+            "Which"
+          ],
+          "answer": "When",
+          "explanationUz": "When vaqtni so‘raydi."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "What she likes?",
+            "What does she like?",
+            "What do she like?",
+            "What is she like? (intended: what does she like)"
+          ],
+          "answer": "What does she like?",
+          "explanationUz": "She bilan does ishlatiladi va like asosiy shaklda qoladi."
+        },
+        {
+          "question": "Which word asks for a reason?",
+          "options": [
+            "Where",
+            "Why",
+            "When",
+            "Who"
+          ],
+          "answer": "Why",
+          "explanationUz": "Why sababni so‘raydi."
+        },
+        {
+          "question": "Complete: ___ is your English teacher?",
+          "options": [
+            "Where",
+            "Who",
+            "When",
+            "How often"
+          ],
+          "answer": "Who",
+          "explanationUz": "Who shaxs haqida so‘raydi."
+        }
+      ]
     },
     {
       "id": 16,
@@ -427,7 +712,64 @@
         "Do you are tired? — xato; Are you tired? — to‘g‘ri.",
         "Can she to drive? — xato; Can she drive? — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Do you are ready?",
+            "Are you ready?",
+            "You are ready? do",
+            "Is you ready?"
+          ],
+          "answer": "Are you ready?",
+          "explanationUz": "Be fe’li savolda egadan oldin keladi."
+        },
+        {
+          "question": "Complete: ___ your brother swim?",
+          "options": [
+            "Does",
+            "Is",
+            "Can",
+            "Do"
+          ],
+          "answer": "Can",
+          "explanationUz": "Can qobiliyatni so‘raydi va egadan oldin keladi."
+        },
+        {
+          "question": "Choose the correct Present Simple question.",
+          "options": [
+            "Does he work here?",
+            "Is he work here?",
+            "Do he works here?",
+            "Does he works here?"
+          ],
+          "answer": "Does he work here?",
+          "explanationUz": "Does + he + work."
+        },
+        {
+          "question": "Which is a yes/no question?",
+          "options": [
+            "Where is the station?",
+            "Why are you late?",
+            "Are they at home?",
+            "What time is it?"
+          ],
+          "answer": "Are they at home?",
+          "explanationUz": "Bu savolga yes yoki no bilan javob berish mumkin."
+        },
+        {
+          "question": "Choose the correct question with be.",
+          "options": [
+            "Do they happy?",
+            "Are they happy?",
+            "Does they happy?",
+            "They are happy?"
+          ],
+          "answer": "Are they happy?",
+          "explanationUz": "They bilan are ishlatiladi."
+        }
+      ]
     },
     {
       "id": 17,
@@ -459,7 +801,64 @@
         "You open the door! — oddiy buyruqda ortiqcha; Open the door! — tabiiy shakl.",
         "Don't to run — xato; Don't run — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct instruction.",
+          "options": [
+            "To open your book.",
+            "Open your book.",
+            "You opening your book.",
+            "Opens your book."
+          ],
+          "answer": "Open your book.",
+          "explanationUz": "Buyruq gap fe’lning asosiy shakli bilan boshlanadi."
+        },
+        {
+          "question": "Choose the correct negative imperative.",
+          "options": [
+            "Not touch it.",
+            "Don't touch it.",
+            "Doesn't touch it.",
+            "Don't to touch it."
+          ],
+          "answer": "Don't touch it.",
+          "explanationUz": "Inkor buyruq: Don't + asosiy fe’l."
+        },
+        {
+          "question": "Which word makes a request more polite?",
+          "options": [
+            "Never",
+            "Please",
+            "Does",
+            "Not"
+          ],
+          "answer": "Please",
+          "explanationUz": "Please iltimosni muloyimroq qiladi."
+        },
+        {
+          "question": "Complete: ___ careful!",
+          "options": [
+            "Are",
+            "Be",
+            "Do",
+            "Being"
+          ],
+          "answer": "Be",
+          "explanationUz": "Be fe’lining asosiy shakli bilan buyruq tuziladi."
+        },
+        {
+          "question": "Which is an imperative?",
+          "options": [
+            "She is careful.",
+            "They were late.",
+            "Turn left here.",
+            "He turns left."
+          ],
+          "answer": "Turn left here.",
+          "explanationUz": "Bu ko‘rsatma beruvchi buyruq gap."
+        }
+      ]
     },
     {
       "id": 18,
@@ -491,7 +890,64 @@
         "He cans swim — xato; He can swim — to‘g‘ri.",
         "She can to sing — xato; She can sing — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "He cans swim.",
+            "He can swim.",
+            "He can to swim.",
+            "He is can swim."
+          ],
+          "answer": "He can swim.",
+          "explanationUz": "Can dan keyin fe’lning asosiy shakli keladi."
+        },
+        {
+          "question": "Complete: ___ I borrow your pen?",
+          "options": [
+            "Do",
+            "Am",
+            "Can",
+            "Does"
+          ],
+          "answer": "Can",
+          "explanationUz": "Can ruxsat so‘rash uchun ishlatiladi."
+        },
+        {
+          "question": "Choose the correct negative.",
+          "options": [
+            "She don't can drive.",
+            "She can't drive.",
+            "She can't to drive.",
+            "She isn't can drive."
+          ],
+          "answer": "She can't drive.",
+          "explanationUz": "Can inkori can't + asosiy fe’l."
+        },
+        {
+          "question": "Which sentence expresses ability?",
+          "options": [
+            "Can I come in?",
+            "You can park here.",
+            "My brother can swim.",
+            "Can you help me?"
+          ],
+          "answer": "My brother can swim.",
+          "explanationUz": "Bu gap qobiliyatni bildiradi."
+        },
+        {
+          "question": "Complete: They can ___ English.",
+          "options": [
+            "speaks",
+            "speaking",
+            "to speak",
+            "speak"
+          ],
+          "answer": "speak",
+          "explanationUz": "Modal fe’ldan keyin to siz asosiy fe’l keladi."
+        }
+      ]
     },
     {
       "id": 19,
@@ -523,7 +979,64 @@
         "I enjoy to read / I like read — xato; I like reading — to‘g‘ri.",
         "He like football — xato; He likes football — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I like read books.",
+            "I like reading books.",
+            "I likes reading books.",
+            "I liking read books."
+          ],
+          "answer": "I like reading books.",
+          "explanationUz": "Like dan keyin faoliyatni -ing bilan berish mumkin."
+        },
+        {
+          "question": "Complete: She loves ___ music.",
+          "options": [
+            "listen",
+            "listening to",
+            "listens",
+            "to listening"
+          ],
+          "answer": "listening to",
+          "explanationUz": "Love + gerund ishlatilishi mumkin; listen to birikmasi kerak."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "He hate coffee.",
+            "He hates coffee.",
+            "He hating coffee.",
+            "He is hate coffee."
+          ],
+          "answer": "He hates coffee.",
+          "explanationUz": "He bilan Present Simple da hates ishlatiladi."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "They hate waiting.",
+            "They hate wait.",
+            "They hates waiting.",
+            "They are hate waiting."
+          ],
+          "answer": "They hate waiting.",
+          "explanationUz": "Hate dan keyin gerund kelishi mumkin."
+        },
+        {
+          "question": "Complete: I don't like ___ early.",
+          "options": [
+            "get up",
+            "getting up",
+            "gets up",
+            "to getting up"
+          ],
+          "answer": "getting up",
+          "explanationUz": "Like + gerund odatiy faoliyatni ifodalaydi."
+        }
+      ]
     },
     {
       "id": 20,
@@ -555,7 +1068,64 @@
         "I go always to school — odatiy tartibda xato; I always go to school — to‘g‘ri.",
         "She always is happy — odatiy tartibda noqulay; She is always happy — to‘g‘ri."
       ],
-      "contentStatus": "lesson_written"
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct word order.",
+          "options": [
+            "I go always to school.",
+            "I always go to school.",
+            "Always I go to school every day.",
+            "I go to school always usually."
+          ],
+          "answer": "I always go to school.",
+          "explanationUz": "Frequency adverb odatda asosiy fe’ldan oldin keladi."
+        },
+        {
+          "question": "Complete: She is ___ polite.",
+          "options": [
+            "always",
+            "never is",
+            "oftenly",
+            "usual"
+          ],
+          "answer": "always",
+          "explanationUz": "Be fe’lidan keyin frequency adverb keladi."
+        },
+        {
+          "question": "Which adverb means 'hech qachon'?",
+          "options": [
+            "Often",
+            "Usually",
+            "Never",
+            "Sometimes"
+          ],
+          "answer": "Never",
+          "explanationUz": "Never — hech qachon."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "He never drinks coffee.",
+            "He drinks never coffee.",
+            "He never drink coffee.",
+            "He is never drink coffee."
+          ],
+          "answer": "He never drinks coffee.",
+          "explanationUz": "He bilan drinks, never fe’ldan oldin."
+        },
+        {
+          "question": "Which word means 'ba'zan'?",
+          "options": [
+            "Always",
+            "Sometimes",
+            "Never",
+            "Rarely"
+          ],
+          "answer": "Sometimes",
+          "explanationUz": "Sometimes — ba’zan."
+        }
+      ]
     },
     {
       "id": 21,
