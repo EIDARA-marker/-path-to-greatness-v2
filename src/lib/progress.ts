@@ -14,10 +14,22 @@ export async function saveLessonProgress(
   if (userError) throw userError;
   if (!user) return;
 
+  if (status === "started") {
+    const { data: existing, error: lookupError } = await supabaseClient
+      .from("lesson_progress")
+      .select("status")
+      .eq("user_id", user.id)
+      .eq("lesson_kind", lessonKind)
+      .eq("lesson_id", Number(lessonId))
+      .maybeSingle();
+    if (lookupError) throw lookupError;
+    if (existing?.status === "completed") return;
+  }
+
   const payload = {
     user_id: user.id,
     lesson_kind: lessonKind,
-    lesson_id: lessonId,
+    lesson_id: Number(lessonId),
     status,
     score: typeof score === "number" ? Math.max(0, Math.min(100, Math.round(score))) : null,
     last_seen_at: new Date().toISOString(),
