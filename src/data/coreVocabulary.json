@@ -1232,10 +1232,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "pastga",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Towards a lower place or position.",
+      "exampleEn": "The ball rolled down the hill.",
+      "exampleUz": "To‘p tepalikdan pastga dumaladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 96,
@@ -1258,10 +1258,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "bo‘lgan",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The past participle of “be”, used in perfect tenses.",
+      "exampleEn": "I have been to Bukhara twice.",
+      "exampleUz": "Men Buxoroga ikki marta borganman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 98,
@@ -1271,10 +1271,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "hozir",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "At the present time; not in the past or future.",
+      "exampleEn": "I am doing my homework now.",
+      "exampleUz": "Men hozir uy vazifamni qilyapman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 99,
@@ -1284,10 +1284,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "topmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To discover or locate something after looking for it.",
+      "exampleEn": "I cannot find my keys.",
+      "exampleUz": "Kalitlarimni topa olmayapman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 100,
@@ -1297,10 +1297,10 @@
       "unit": 1,
       "unitTitle": "Core English 1",
       "translationUz": "har qanday; biror",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used in questions and negative statements to refer to one or more things, without saying which.",
+      "exampleEn": "Do you have any questions?",
+      "exampleUz": "Savollaringiz bormi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 101,
@@ -1310,10 +1310,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "yangi",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Recently made, discovered, or not used before.",
+      "exampleEn": "I bought a new school bag.",
+      "exampleUz": "Men yangi maktab sumkasi sotib oldim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 102,
@@ -1323,10 +1323,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "ish; ishlamoq",
-      "definitionEn": null,
-      "exampleEn": "I work at home.",
-      "exampleUz": "Men uyda ishlayman.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "An activity done to earn money or achieve a result; also to function.",
+      "exampleEn": "My parents work in the city.",
+      "exampleUz": "Ota-onam shaharda ishlaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 103,
@@ -1336,10 +1336,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "qism",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "One piece or section of something larger.",
+      "exampleEn": "This is the most difficult part of the task.",
+      "exampleUz": "Bu vazifaning eng qiyin qismi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 104,
@@ -1349,10 +1349,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "olmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To carry or move something with you; also to accept or use something.",
+      "exampleEn": "Please take your notebook.",
+      "exampleUz": "Iltimos, daftaringizni oling.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 105,
@@ -1362,10 +1362,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "olmoq; erishmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To receive, obtain, or become something.",
+      "exampleEn": "I get up at seven every morning.",
+      "exampleUz": "Men har kuni ertalab soat yettida turaman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 106,
@@ -1375,10 +1375,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "joy",
-      "definitionEn": null,
-      "exampleEn": "This is a quiet place.",
-      "exampleUz": "Bu tinch joy.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "A particular area, position, or location.",
+      "exampleEn": "This is a quiet place to study.",
+      "exampleUz": "Bu dars qilish uchun tinch joy.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 107,
@@ -1401,10 +1401,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "yashamoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To have your home in a particular place; or to be alive.",
+      "exampleEn": "They live in a small village.",
+      "exampleUz": "Ular kichik qishloqda yashaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 109,
@@ -1414,10 +1414,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "qayerda",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to ask about or refer to a place.",
+      "exampleEn": "Where is the nearest library?",
+      "exampleUz": "Eng yaqin kutubxona qayerda?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 110,
@@ -1427,10 +1427,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "keyin",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Later than something in time or following something in order.",
+      "exampleEn": "We play football after school.",
+      "exampleUz": "Biz maktabdan keyin futbol o‘ynaymiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 111,
@@ -1440,10 +1440,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "orqa; qaytib",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The rear part of something; or towards the place someone came from.",
+      "exampleEn": "Please come back tomorrow.",
+      "exampleUz": "Iltimos, ertaga qaytib keling.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 112,
@@ -1453,10 +1453,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "kichik; oz",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Small in size or amount.",
+      "exampleEn": "There is a little milk in the fridge.",
+      "exampleUz": "Muzlatkichda ozgina sut bor.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 113,
@@ -1466,10 +1466,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "faqat",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "No more than one or a small number; or nothing else.",
+      "exampleEn": "Only two students answered correctly.",
+      "exampleUz": "Faqat ikki o‘quvchi to‘g‘ri javob berdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 114,
@@ -1505,10 +1505,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "yil",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A period of twelve months.",
+      "exampleEn": "My brother is ten years old.",
+      "exampleUz": "Ukam o‘n yoshda.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 117,
@@ -1531,10 +1531,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "ko‘rsatmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To let someone see something; or a programme for entertainment.",
+      "exampleEn": "Can you show me your homework?",
+      "exampleUz": "Uy vazifangizni menga ko‘rsata olasizmi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 119,
@@ -1544,10 +1544,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "har",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Each one in a group, without exception.",
+      "exampleEn": "I read every day.",
+      "exampleUz": "Men har kuni kitob o‘qiyman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 120,
@@ -1557,10 +1557,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "yaxshi",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having the qualities that are wanted or needed; of a high standard.",
+      "exampleEn": "She is a good student.",
+      "exampleUz": "U yaxshi o‘quvchi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 121,
@@ -1583,10 +1583,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "bermoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To hand something to someone or provide something.",
+      "exampleEn": "Please give me a pencil.",
+      "exampleUz": "Iltimos, menga qalam bering.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 123,
@@ -1622,10 +1622,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "ism",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The word by which a person, place, or thing is known.",
+      "exampleEn": "What is the name of your school?",
+      "exampleUz": "Maktabingizning nomi nima?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 126,
@@ -1635,10 +1635,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "juda",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Used to emphasise an adjective or adverb.",
+      "exampleEn": "The lesson was very interesting.",
+      "exampleUz": "Dars juda qiziqarli bo‘ldi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 127,
@@ -1648,10 +1648,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "orqali",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "From one side or end to the other; or during a period.",
+      "exampleEn": "We walked through the park.",
+      "exampleUz": "Biz bog‘ ichidan yurib o‘tdik.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 128,
@@ -1661,10 +1661,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "shunchaki; hozirgina",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A short time ago; exactly; or only.",
+      "exampleEn": "I have just finished my homework.",
+      "exampleUz": "Men hozirgina uy vazifamni tugatdim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 129,
@@ -1700,10 +1700,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "ajoyib; katta",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Very good, important, or large.",
+      "exampleEn": "We had a great time together.",
+      "exampleUz": "Biz birga vaqtni juda yaxshi o‘tkazdik.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 132,
@@ -1713,10 +1713,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "o‘ylamoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To use your mind to consider or understand something.",
+      "exampleEn": "I think this answer is correct.",
+      "exampleUz": "Menimcha, bu javob to‘g‘ri.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 133,
@@ -1726,10 +1726,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "aytmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To express something using words.",
+      "exampleEn": "What did the teacher say?",
+      "exampleUz": "O‘qituvchi nima dedi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 134,
@@ -1739,10 +1739,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "yordam bermoq",
-      "definitionEn": null,
-      "exampleEn": "Can you help me?",
-      "exampleUz": "Menga yordam bera olasanmi?",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "To make it easier for someone to do something.",
+      "exampleEn": "Can you help me with this question?",
+      "exampleUz": "Bu savolda menga yordam bera olasizmi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 135,
@@ -1843,10 +1843,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "oldin",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Earlier than a particular time or event.",
+      "exampleEn": "Wash your hands before dinner.",
+      "exampleUz": "Kechki ovqatdan oldin qo‘llaringizni yuving.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 143,
@@ -1856,10 +1856,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "harakatlanmoq; ko‘chmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To change position or go to another place.",
+      "exampleEn": "Please move your chair closer.",
+      "exampleUz": "Iltimos, stulingizni yaqinroq suring.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 144,
@@ -1869,10 +1869,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "to‘g‘ri; o‘ng",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Correct; or the direction opposite to left.",
+      "exampleEn": "Your answer is right.",
+      "exampleUz": "Javobingiz to‘g‘ri.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 145,
@@ -1895,10 +1895,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "eski; qari",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having existed for a long time; or not new.",
+      "exampleEn": "This is an old photograph.",
+      "exampleUz": "Bu eski surat.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 147,
@@ -1921,10 +1921,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "bir xil",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Exactly alike or not different.",
+      "exampleEn": "We are in the same class.",
+      "exampleUz": "Biz bir sinfda o‘qiymiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 149,
@@ -1934,10 +1934,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "aytib bermoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To give information or say something to someone.",
+      "exampleEn": "Please tell me the truth.",
+      "exampleUz": "Iltimos, menga haqiqatni ayting.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 150,
@@ -1973,10 +1973,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "uch",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The number 3.",
+      "exampleEn": "I have three English books.",
+      "exampleUz": "Menda uchta ingliz tili kitobi bor.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 153,
@@ -1986,10 +1986,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "xohlamoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To wish to have or do something.",
+      "exampleEn": "I want to learn another language.",
+      "exampleUz": "Men yana bir til o‘rganmoqchiman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 154,
@@ -2012,10 +2012,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "yaxshi",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "In a good or satisfactory way; also healthy.",
+      "exampleEn": "She speaks English well.",
+      "exampleUz": "U ingliz tilida yaxshi gapiradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 156,
@@ -2025,10 +2025,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "ham",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "In addition; too.",
+      "exampleEn": "He also studies French.",
+      "exampleUz": "U fransuz tilini ham o‘rganadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 157,
@@ -2038,10 +2038,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "o‘ynamoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To take part in a game or sport; or to perform music.",
+      "exampleEn": "The children play in the garden.",
+      "exampleUz": "Bolalar bog‘da o‘ynashadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 158,
@@ -2051,10 +2051,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "kichik",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Little in size, amount, or degree.",
+      "exampleEn": "We live in a small house.",
+      "exampleUz": "Biz kichik uyda yashaymiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 159,
@@ -2077,10 +2077,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "qo‘ymoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To move something to a particular place or position.",
+      "exampleEn": "Put your books on the shelf.",
+      "exampleUz": "Kitoblaringizni tokchaga qo‘ying.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 161,
@@ -2090,10 +2090,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "uy",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The place where a person lives.",
+      "exampleEn": "I went home after school.",
+      "exampleUz": "Men maktabdan keyin uyga bordim.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 162,
@@ -2103,10 +2103,10 @@
       "unit": 2,
       "unitTitle": "Core English 2",
       "translationUz": "o‘qimoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To look at and understand written words.",
+      "exampleEn": "I read a story every evening.",
+      "exampleUz": "Men har oqshom hikoya o‘qiyman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 163,
