@@ -7969,120 +7969,630 @@
       "title": "C1: Complex participle clauses",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Murakkab participle clauses bir necha harakat yoki sabab-natijani ixcham bog‘laydi. Having + V3 oldin tugagan faol harakatni, having been + V3 oldin bajarilgan passive harakatni, being + V3 esa davom etayotgan passive jarayonni bildirishi mumkin. Participle clause egasi asosiy gap egasiga mos kelishi kerak.",
+      "structure": "having + V3; having been + V3; being + V3; while/when + participle clause.",
+      "whenToUse": "Murakkab matnda vaqt va sabab munosabatlarini ixcham ifodalashda.",
+      "examples": [
+        {
+          "en": "Having been warned about the delay, we changed our plans.",
+          "uz": "Kechikish haqida ogohlantirilgach, rejalarimizni o‘zgartirdik."
+        },
+        {
+          "en": "Being unfamiliar with the area, she used a map.",
+          "uz": "Hududni yaxshi bilmagani uchun u xaritadan foydalandi."
+        },
+        {
+          "en": "Having completed the research, the team published its findings.",
+          "uz": "Tadqiqotni yakunlab, jamoa natijalarini e’lon qildi."
+        }
+      ],
+      "commonMistakes": [
+        "Having been warn — xato; having been warned — to‘g‘ri.",
+        "Participle clause egasini asosiy gap egasiga moslang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ the data, the team wrote its report.",
+          "options": [
+            "Having analysed",
+            "Having analyse",
+            "Analysing been",
+            "To analysed"
+          ],
+          "answer": "Having analysed",
+          "explanationUz": "Oldin tugagan faol harakat."
+        },
+        {
+          "question": "___ informed, we took another route.",
+          "options": [
+            "Having been",
+            "Having",
+            "Being have",
+            "Been"
+          ],
+          "answer": "Having been",
+          "explanationUz": "Passive perfect participle."
+        },
+        {
+          "question": "A dangling participle occurs when ___.",
+          "options": [
+            "the clause is too short",
+            "the implied subject does not match",
+            "the verb is regular",
+            "there is a comma"
+          ],
+          "answer": "the implied subject does not match",
+          "explanationUz": "Yashirin ega mos kelmasligi."
+        }
+      ]
     },
     {
       "id": 113,
       "title": "C1: Absolute clauses",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Absolute clauses o‘z egasi va participle yoki sifat/ot birikmasiga ega bo‘lgan qo‘shimcha tuzilmalardir. Ular asosiy gapga fon, sabab yoki vaqt ma’nosini qo‘shadi va odatda vergul bilan ajratiladi. Ega asosiy gap egasidan mustaqil bo‘lishi mumkin: The weather being fine, we went out.",
+      "structure": "noun/pronoun + participle/adjective/noun phrase, main clause.",
+      "whenToUse": "Asosiy gapga mustaqil ega bilan qo‘shimcha fon yoki sabab ma’lumotini qo‘shganda.",
+      "examples": [
+        {
+          "en": "The weather being fine, we ate outside.",
+          "uz": "Ob-havo yaxshi bo‘lgani uchun tashqarida ovqatlandik."
+        },
+        {
+          "en": "All things considered, the plan is reasonable.",
+          "uz": "Barcha jihatlarni hisobga olsak, reja mantiqli."
+        },
+        {
+          "en": "Her hands trembling, she opened the letter.",
+          "uz": "Qo‘llari titragan holda u xatni ochdi."
+        }
+      ],
+      "commonMistakes": [
+        "Absolute clause egasini asosiy gap egasiga tenglashtirish shart emas.",
+        "The weather being fine we... — vergul bilan ajratish aniqroq."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The meeting having ended, everyone ___.",
+          "options": [
+            "leave",
+            "left",
+            "leaving",
+            "to leave"
+          ],
+          "answer": "left",
+          "explanationUz": "Absolute clause fon vaqtini bildiradi."
+        },
+        {
+          "question": "Which is an absolute clause?",
+          "options": [
+            "Walking home, I called her.",
+            "The weather being cold, we stayed in.",
+            "I called her yesterday.",
+            "She likes reading."
+          ],
+          "answer": "The weather being cold, we stayed in.",
+          "explanationUz": "O‘z egasi: the weather."
+        },
+        {
+          "question": "Absolute clauses usually add ___.",
+          "options": [
+            "only a question",
+            "background information",
+            "a command",
+            "a direct quotation"
+          ],
+          "answer": "background information",
+          "explanationUz": "Fon, sabab yoki vaqt ma’nosi."
+        }
+      ]
     },
     {
       "id": 114,
       "title": "C1: Advanced relative clauses",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced relative clauses preposition + which/whom, whose, whereby, in which, to whom va reduced/embedded shakllarni o‘z ichiga oladi. Rasmiy uslubda predlog relative pronoun oldiga chiqadi: the issue about which we spoke. Defining va non-defining farqi, vergul hamda relative pronounni tushirish imkoniyatini hisobga olish kerak.",
+      "structure": "preposition + which/whom; whose + noun; whereby + clause; noun + in which/at which...",
+      "whenToUse": "Murakkab rasmiy matnda aniq munosabat va bog‘lanishni ifodalashda.",
+      "examples": [
+        {
+          "en": "The proposal to which we objected was withdrawn.",
+          "uz": "Biz qarshi chiqqan taklif qaytarib olindi."
+        },
+        {
+          "en": "The researcher whose work we cited won an award.",
+          "uz": "Ishidan iqtibos keltirgan tadqiqotchi mukofot oldi."
+        },
+        {
+          "en": "They developed a system whereby users can track progress.",
+          "uz": "Ular foydalanuvchilar rivojlanishni kuzata oladigan tizim yaratishdi."
+        }
+      ],
+      "commonMistakes": [
+        "The person to that I spoke — xato; the person to whom I spoke — rasmiy to‘g‘ri.",
+        "Whose faqat odamlar uchun emas, narsalar uchun ham ishlatilishi mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The colleague to ___ I sent the report replied.",
+          "options": [
+            "who",
+            "whom",
+            "which",
+            "whose"
+          ],
+          "answer": "whom",
+          "explanationUz": "Predlogdan keyin rasmiy object pronoun whom."
+        },
+        {
+          "question": "The company ___ products we use is expanding.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "where"
+          ],
+          "answer": "whose",
+          "explanationUz": "Whose egalikni bildiradi."
+        },
+        {
+          "question": "'Whereby' is used to introduce ___.",
+          "options": [
+            "a method or means",
+            "a person only",
+            "a time only",
+            "a direct question"
+          ],
+          "answer": "a method or means",
+          "explanationUz": "Whereby vosita yoki usulni bildiradi."
+        }
+      ]
     },
     {
       "id": 115,
       "title": "C1: Apposition",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Apposition bir ot yoki ot birikmasini yonidagi boshqa ot birikmasi bilan izohlaydi yoki qayta nomlaydi. Non-defining apposition vergul bilan ajratiladi; defining apposition esa shaxs yoki tushunchani aniqlashi mumkin. Akademik va jurnalistik yozuvda atama, lavozim yoki shaxsni qisqa tushuntirish uchun ishlatiladi.",
+      "structure": "noun phrase + appositive noun phrase; non-defining apposition uses commas.",
+      "whenToUse": "Ot yoki atamani qo‘shimcha izohlash yoki qayta nomlashda.",
+      "examples": [
+        {
+          "en": "My brother, a software engineer, works remotely.",
+          "uz": "Akam, dasturiy ta’minot muhandisi, masofadan ishlaydi."
+        },
+        {
+          "en": "The poet Alisher Navoi wrote in Chagatai.",
+          "uz": "Shoir Alisher Navoiy chig‘atoy tilida ijod qilgan."
+        },
+        {
+          "en": "Paris, the capital of France, attracts millions of visitors.",
+          "uz": "Fransiya poytaxti Parij millionlab sayyohlarni jalb qiladi."
+        }
+      ],
+      "commonMistakes": [
+        "Appositive ikki alohida gap emas; u yonidagi otni izohlaydi.",
+        "Vergulni qo‘llash ma’lumot zarur yoki qo‘shimcha ekaniga bog‘liq."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'My aunt, a doctor, ...' contains ___.",
+          "options": [
+            "an appositive",
+            "a passive verb",
+            "a conditional",
+            "a question tag"
+          ],
+          "answer": "an appositive",
+          "explanationUz": "A doctor my auntni izohlaydi."
+        },
+        {
+          "question": "In non-defining apposition, the phrase is usually set off by ___.",
+          "options": [
+            "brackets only",
+            "commas",
+            "a question mark",
+            "no punctuation"
+          ],
+          "answer": "commas",
+          "explanationUz": "Qo‘shimcha izoh vergul bilan ajratiladi."
+        },
+        {
+          "question": "Which is apposition?",
+          "options": [
+            "The tall building",
+            "My friend, a keen runner, arrived.",
+            "She runs quickly.",
+            "They have arrived."
+          ],
+          "answer": "My friend, a keen runner, arrived.",
+          "explanationUz": "Keen runner friendni qayta izohlaydi."
+        }
+      ]
     },
     {
       "id": 116,
       "title": "C1: Advanced discourse markers",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced discourse markers fikrlar orasidagi munosabatni nozik ko‘rsatadi: nevertheless/nonetheless — shunga qaramay; consequently — natijada; conversely — aksincha; hence — shu sababli; admittedly — tan olish kerakki; in contrast — farqli ravishda. Ularning registri, tinish belgisi va gapdagi o‘rni muhim.",
+      "structure": "sentence; however/nevertheless, sentence. Consequently, sentence. In contrast, sentence.",
+      "whenToUse": "Akademik yoki rasmiy nutqda fikrlar orasidagi mantiqiy bog‘lanishni aniq ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "The sample was small; nevertheless, the results were significant.",
+          "uz": "Namuna kichik edi; shunga qaramay, natijalar muhim bo‘ldi."
+        },
+        {
+          "en": "The system failed. Consequently, the launch was delayed.",
+          "uz": "Tizim ishlamay qoldi. Natijada, ishga tushirish kechiktirildi."
+        },
+        {
+          "en": "Admittedly, the proposal is expensive; however, it is sustainable.",
+          "uz": "Tan olish kerak, taklif qimmat; biroq u barqaror."
+        }
+      ],
+      "commonMistakes": [
+        "Nevertheless ni although bilan bitta clause ichida noto‘g‘ri birlashtirmang.",
+        "Consequently oldidan nuqta yoki nuqtali vergul talab qilinishi mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The plan was risky; ___, it succeeded.",
+          "options": [
+            "consequently",
+            "nevertheless",
+            "therefore",
+            "hence"
+          ],
+          "answer": "nevertheless",
+          "explanationUz": "Qarama-qarshilik."
+        },
+        {
+          "question": "The roads were closed. ___, the event was postponed.",
+          "options": [
+            "Conversely",
+            "Consequently",
+            "Admittedly",
+            "Likewise"
+          ],
+          "answer": "Consequently",
+          "explanationUz": "Natija bog‘lovchisi."
+        },
+        {
+          "question": "'Admittedly' commonly introduces ___.",
+          "options": [
+            "a concession",
+            "a command",
+            "a question",
+            "a time clause"
+          ],
+          "answer": "a concession",
+          "explanationUz": "Tan olish yoki yon berish."
+        }
+      ]
     },
     {
       "id": 117,
       "title": "C1: Advanced linking and cohesion",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Cohesion matn qismlarini leksik takror, olmosh, sinonim, substitution, parallelizm va referensiya orqali bog‘laydi. Linking expressions sabab, natija, qarama-qarshilik, qo‘shimcha va ketma-ketlikni bildiradi. Matn ravon bo‘lishi uchun bog‘lovchilarni ortiqcha ishlatmaslik, referentni aniq saqlash va paragraf ichidagi mantiqiy oqimni nazorat qilish kerak.",
+      "structure": "reference + lexical chains + logical connectors + consistent topic progression.",
+      "whenToUse": "Uzun akademik yoki argumentativ matnni mantiqan yaxlit va ravon qilishda.",
+      "examples": [
+        {
+          "en": "The policy reduced costs. This improvement benefited small firms.",
+          "uz": "Siyosat xarajatlarni kamaytirdi. Bu yaxshilanish kichik korxonalarga foyda berdi."
+        },
+        {
+          "en": "First, the causes are examined; subsequently, possible solutions are discussed.",
+          "uz": "Avval sabablar ko‘rib chiqiladi; keyin mumkin bo‘lgan yechimlar muhokama qilinadi."
+        },
+        {
+          "en": "The proposal is ambitious. Such an approach, however, requires funding.",
+          "uz": "Taklif katta maqsadli. Biroq bunday yondashuv moliyalashtirishni talab qiladi."
+        }
+      ],
+      "commonMistakes": [
+        "This/it/they olmoshining qaysi so‘zga tegishli ekanini noaniq qoldirmang.",
+        "Har bir gapni moreover bilan boshlash matnni sun’iy qiladi."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "A clear pronoun reference helps improve ___.",
+          "options": [
+            "cohesion",
+            "spelling only",
+            "tense agreement only",
+            "word stress"
+          ],
+          "answer": "cohesion",
+          "explanationUz": "Referensiya matnni bog‘laydi."
+        },
+        {
+          "question": "Which connector signals sequence?",
+          "options": [
+            "Nevertheless",
+            "Subsequently",
+            "Conversely",
+            "Admittedly"
+          ],
+          "answer": "Subsequently",
+          "explanationUz": "Subsequently keyingi bosqichni bildiradi."
+        },
+        {
+          "question": "Overusing linking words can make writing ___.",
+          "options": [
+            "more precise always",
+            "unnatural",
+            "grammatically impossible",
+            "shorter"
+          ],
+          "answer": "unnatural",
+          "explanationUz": "Bog‘lovchilar me’yorida ishlatiladi."
+        }
+      ]
     },
     {
       "id": 118,
       "title": "C1: Parallel structures",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Parallel structures bir xil grammatik vazifani bajarayotgan elementlarning shaklini moslashtiradi. Ro‘yxat, taqqoslash, juft bog‘lovchilar (not only...but also, either...or, both...and) va koordinatsiyada bir xil grammatik shakl ishlatiladi. Parallelizm gapni ravon, aniq va ishonchli qiladi.",
+      "structure": "to read, to write and to analyse; both + noun + and + noun; not only + clause + but also + clause.",
+      "whenToUse": "Ro‘yxat, taqqoslash yoki juft bog‘lovchilar bilan bir nechta fikrni teng tuzilishda berganda.",
+      "examples": [
+        {
+          "en": "The role requires planning, organising and evaluating.",
+          "uz": "Lavozim rejalashtirish, tashkil etish va baholashni talab qiladi."
+        },
+        {
+          "en": "She is not only talented but also hardworking.",
+          "uz": "U nafaqat iste’dodli, balki mehnatkash ham."
+        },
+        {
+          "en": "The course aims to develop confidence and to improve fluency.",
+          "uz": "Kurs ishonchni rivojlantirish va ravonlikni oshirishni maqsad qiladi."
+        }
+      ],
+      "commonMistakes": [
+        "Planning, to organise and evaluating — shakllar mos emas; planning, organising and evaluating — to‘g‘ri.",
+        "Either to stay or leaving — parallel emas; either to stay or to leave — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the parallel list.",
+          "options": [
+            "reading, to write, analysis",
+            "reading, writing, analysing",
+            "read, writing, to analyse",
+            "to read, writing, analysed"
+          ],
+          "answer": "reading, writing, analysing",
+          "explanationUz": "Uchala element -ing shaklida."
+        },
+        {
+          "question": "Either we leave now or ___ later.",
+          "options": [
+            "to return",
+            "returning",
+            "we return",
+            "returned"
+          ],
+          "answer": "we return",
+          "explanationUz": "Either/or da clause shakllari parallel."
+        },
+        {
+          "question": "Parallelism improves ___.",
+          "options": [
+            "grammatical balance and clarity",
+            "verb tense only",
+            "pronunciation only",
+            "article use only"
+          ],
+          "answer": "grammatical balance and clarity",
+          "explanationUz": "Parallelizm ravonlik va aniqlik beradi."
+        }
+      ]
     },
     {
       "id": 119,
       "title": "C1: Advanced verb patterns",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced verb patterns fe’lning keyingi bo‘lagi qanday shaklda kelishini belgilaydi: verb + object + infinitive, verb + preposition + gerund, verb + that-clause yoki ikki object. Accuse someone of doing, prevent someone from doing, enable someone to do, insist that... kabi qoliplar fe’l bilan birga o‘rganiladi.",
+      "structure": "verb + object + to-infinitive; verb + preposition + gerund; verb + that-clause.",
+      "whenToUse": "Murakkab fe’l birikmalarida grammatik jihatdan to‘g‘ri davomni tanlaganda.",
+      "examples": [
+        {
+          "en": "They accused him of leaking the information.",
+          "uz": "Ular uni ma’lumotni oshkor qilganlikda ayblashdi."
+        },
+        {
+          "en": "The new system enables users to work faster.",
+          "uz": "Yangi tizim foydalanuvchilarga tezroq ishlash imkonini beradi."
+        },
+        {
+          "en": "She insisted that the report be revised.",
+          "uz": "U hisobot qayta ko‘rib chiqilishini talab qildi."
+        }
+      ],
+      "commonMistakes": [
+        "Accuse him for doing — xato; accuse him of doing — to‘g‘ri.",
+        "Enable someone do — xato; enable someone to do — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "They prevented us ___ entering the room.",
+          "options": [
+            "to",
+            "from",
+            "of",
+            "for"
+          ],
+          "answer": "from",
+          "explanationUz": "Prevent + object + from + gerund."
+        },
+        {
+          "question": "The tool enables users ___ errors.",
+          "options": [
+            "detect",
+            "detecting",
+            "to detect",
+            "detected"
+          ],
+          "answer": "to detect",
+          "explanationUz": "Enable + object + to-infinitive."
+        },
+        {
+          "question": "She insisted ___ the decision.",
+          "options": [
+            "to review",
+            "on reviewing",
+            "review",
+            "reviewed"
+          ],
+          "answer": "on reviewing",
+          "explanationUz": "Insist on + gerund."
+        }
+      ]
     },
     {
       "id": 120,
       "title": "C1: Advanced article usage",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced article usage geografik nomlar, tashkilotlar, abstrakt otlar va umumiy/aniq ma’no farqini qamrab oladi. The daryolar, dengizlar, okeanlar, tog‘ tizmalari, ayrim davlat nomlari va superlative bilan ishlatiladi; ko‘pchilik shahar, yakka tog‘ cho‘qqisi, ko‘l va tillar oldidan artikl qo‘yilmaydi. Muassasa nomlarida fixed usage ni o‘rganish kerak.",
+      "structure": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+      "whenToUse": "Murakkab ot birikmalarida artiklni ma’no va nom turiga qarab tanlaganda.",
+      "examples": [
+        {
+          "en": "The Nile flows through several countries.",
+          "uz": "Nil daryosi bir nechta mamlakatdan oqib o‘tadi."
+        },
+        {
+          "en": "Mount Kilimanjaro is in Tanzania.",
+          "uz": "Kilimanjaro tog‘i Tanzaniyada joylashgan."
+        },
+        {
+          "en": "The United Kingdom includes four countries.",
+          "uz": "Birlashgan Qirollik to‘rtta mamlakatni o‘z ichiga oladi."
+        }
+      ],
+      "commonMistakes": [
+        "The London — odatda xato; London — to‘g‘ri.",
+        "The Mount Fuji — xato; Mount Fuji — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "___ Amazon is a major river.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "—"
+          ],
+          "answer": "The",
+          "explanationUz": "Daryo nomi oldidan the."
+        },
+        {
+          "question": "___ Mount Fuji is in Japan.",
+          "options": [
+            "A",
+            "The",
+            "An",
+            "—"
+          ],
+          "answer": "—",
+          "explanationUz": "Yakka tog‘ cho‘qqisi oldidan artikl yo‘q."
+        },
+        {
+          "question": "Which normally takes 'the'?",
+          "options": [
+            "London",
+            "English",
+            "the Alps",
+            "Mount Everest"
+          ],
+          "answer": "the Alps",
+          "explanationUz": "Tog‘ tizmalari bilan the."
+        }
+      ]
     },
     {
       "id": 121,
       "title": "C1: Advanced prepositions",
       "level": "C1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Advanced prepositions rasmiy birikmalar, fe’l/sifat/ot + predlog kollokatsiyalarini va predlogning gap oxirida yoki relative clause oldida kelishini qamrab oladi. Be committed to, object to, responsible for, in accordance with, with regard to kabi birikmalarni butun holda o‘rganish kerak. Predlogdan keyin ot, olmosh yoki gerund keladi.",
+      "structure": "adjective/noun/verb + preposition + noun/pronoun/gerund.",
+      "whenToUse": "Rasmiy matn, akademik nutq va mustahkam collocationlarda to‘g‘ri predlog tanlaganda.",
+      "examples": [
+        {
+          "en": "The organisation is committed to reducing waste.",
+          "uz": "Tashkilot chiqindini kamaytirishga sodiq."
+        },
+        {
+          "en": "With regard to your application, we need more information.",
+          "uz": "Arizangizga kelsak, bizga qo‘shimcha ma’lumot kerak."
+        },
+        {
+          "en": "The issue we are dealing with is complex.",
+          "uz": "Biz ko‘rib chiqayotgan masala murakkab."
+        }
+      ],
+      "commonMistakes": [
+        "Committed to reduce — bu ma’noda xato; committed to reducing — to‘g‘ri.",
+        "Object against — odatiy qolip emas; object to — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "They are committed to ___ emissions.",
+          "options": [
+            "reduce",
+            "reducing",
+            "reduced",
+            "to reduce"
+          ],
+          "answer": "reducing",
+          "explanationUz": "To bu yerda predlog, undan keyin gerund."
+        },
+        {
+          "question": "She is responsible ___ the project.",
+          "options": [
+            "to",
+            "for",
+            "with",
+            "at"
+          ],
+          "answer": "for",
+          "explanationUz": "Responsible for birikmasi."
+        },
+        {
+          "question": "'With regard to' is a formal expression meaning ___.",
+          "options": [
+            "because of",
+            "concerning",
+            "instead of",
+            "despite"
+          ],
+          "answer": "concerning",
+          "explanationUz": "With regard to — ...ga kelsak."
+        }
+      ]
     },
     {
       "id": 122,
