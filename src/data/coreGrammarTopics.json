@@ -4236,132 +4236,697 @@
       "title": "B1: Present perfect—form and use",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Perfect o‘tmishda sodir bo‘lgan, ammo hozirgi payt bilan aloqasi bor harakat yoki tajribani ifodalaydi. Have/has + past participle (V3) shaklida tuziladi. Aniq tugagan vaqt ko‘rsatilmasa, tajriba, natija yoki hozirgacha davom etayotgan davr haqida gapirishda ishlatiladi. For davomiylikni, since esa boshlanish nuqtasini ko‘rsatadi.",
+      "structure": "Subject + have/has + V3. Negative: haven't/hasn't + V3. Question: Have/Has + subject + V3?",
+      "whenToUse": "Hozirga aloqasi bor tajriba, natija yoki tugamagan vaqt oralig‘i haqida gapirganda.",
+      "examples": [
+        {
+          "en": "I have visited London twice.",
+          "uz": "Men Londonga ikki marta borganman."
+        },
+        {
+          "en": "She has lost her keys.",
+          "uz": "U kalitlarini yo‘qotib qo‘ygan."
+        },
+        {
+          "en": "We have lived here for five years.",
+          "uz": "Biz bu yerda besh yildan beri yashaymiz."
+        }
+      ],
+      "commonMistakes": [
+        "I have seen him yesterday — xato; I saw him yesterday — to‘g‘ri.",
+        "She have finished — xato; She has finished — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "She ___ finished her homework.",
+          "options": [
+            "have",
+            "has",
+            "is",
+            "was"
+          ],
+          "answer": "has",
+          "explanationUz": "She bilan has ishlatiladi."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "have went",
+            "has gone",
+            "have go",
+            "has going"
+          ],
+          "answer": "has gone",
+          "explanationUz": "Go ning V3 shakli gone."
+        },
+        {
+          "question": "Which phrase commonly goes with Present Perfect?",
+          "options": [
+            "yesterday",
+            "last year",
+            "so far",
+            "in 2019"
+          ],
+          "answer": "so far",
+          "explanationUz": "So far hozirgacha bo‘lgan davrni bildiradi."
+        }
+      ]
     },
     {
       "id": 53,
       "title": "B1: Present perfect vs past simple",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Perfect hozirgi vaqt bilan bog‘liq tajriba yoki natijani, Past Simple esa o‘tmishda aniq vaqtda sodir bo‘lib tugagan hodisani bildiradi. Yesterday, last week, in 2020 kabi tugagan vaqt ko‘rsatkichlari Past Simple bilan ishlatiladi. Ever, never, recently, so far kabi iboralar ko‘pincha Present Perfect bilan keladi.",
+      "structure": "Present Perfect: have/has + V3. Past Simple: V2; use with a finished past time.",
+      "whenToUse": "Hozirgi tajriba yoki natijani aniq o‘tgan zamondagi hodisadan farqlaganda.",
+      "examples": [
+        {
+          "en": "I have seen that film.",
+          "uz": "Men u filmni ko‘rganman."
+        },
+        {
+          "en": "I saw that film last night.",
+          "uz": "Men u filmni kecha kechqurun ko‘rdim."
+        },
+        {
+          "en": "Have you ever eaten sushi?",
+          "uz": "Hech sushi yeb ko‘rganmisan?"
+        }
+      ],
+      "commonMistakes": [
+        "Have you visited Samarkand last year? — xato; Did you visit Samarkand last year? — to‘g‘ri.",
+        "I have finished two hours ago — xato; I finished two hours ago — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I ___ him yesterday.",
+          "options": [
+            "have seen",
+            "saw",
+            "has seen",
+            "see"
+          ],
+          "answer": "saw",
+          "explanationUz": "Yesterday bilan Past Simple."
+        },
+        {
+          "question": "Have you ever ___ to Japan?",
+          "options": [
+            "go",
+            "went",
+            "been",
+            "being"
+          ],
+          "answer": "been",
+          "explanationUz": "Have been tajriba haqida."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I have bought it last week.",
+            "I bought it last week.",
+            "I have buy it last week.",
+            "I buy it last week."
+          ],
+          "answer": "I bought it last week.",
+          "explanationUz": "Last week tugagan vaqt."
+        }
+      ]
     },
     {
       "id": 54,
       "title": "B1: Present perfect with ever/never",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Ever savol va ayrim shartli gaplarda 'umring davomida biror marta' ma’nosini beradi. Never esa 'hech qachon' degani va o‘zi inkor ma’nosini bildiradi, shu sababli don't/hasn't bilan birga qo‘sh inkor hosil qilinmaydi. Bu so‘zlar odatda have/has va V3 orasida keladi.",
+      "structure": "Have/Has + subject + ever + V3? Subject + have/has + never + V3.",
+      "whenToUse": "Hayotiy tajriba haqida so‘raganda yoki hech qachon bo‘lmagan tajribani aytganda.",
+      "examples": [
+        {
+          "en": "Have you ever ridden a horse?",
+          "uz": "Hech ot minib ko‘rganmisan?"
+        },
+        {
+          "en": "I have never flown in a helicopter.",
+          "uz": "Men hech qachon vertolyotda uchmaganman."
+        },
+        {
+          "en": "Has she ever met a famous actor?",
+          "uz": "U hech mashhur aktyor bilan uchrashganmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I haven't never tried it — qo‘sh inkor; I have never tried it — to‘g‘ri.",
+        "Have ever you been there? — xato; Have you ever been there? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Have you ___ visited Paris?",
+          "options": [
+            "never",
+            "ever",
+            "yet",
+            "since"
+          ],
+          "answer": "ever",
+          "explanationUz": "Ever tajriba haqida savolda."
+        },
+        {
+          "question": "I have ___ eaten octopus.",
+          "options": [
+            "ever",
+            "never",
+            "already",
+            "for"
+          ],
+          "answer": "never",
+          "explanationUz": "Never hech qachon ma’nosida."
+        },
+        {
+          "question": "Choose the correct word order.",
+          "options": [
+            "Have ever you tried it?",
+            "Have you ever tried it?",
+            "Ever have tried you it?",
+            "Have you tried ever it?"
+          ],
+          "answer": "Have you ever tried it?",
+          "explanationUz": "Ever have/has va V3 orasida keladi."
+        }
+      ]
     },
     {
       "id": 55,
       "title": "B1: Present perfect with just/already/yet",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Just yaqinda sodir bo‘lgan ishni, already kutilganidan oldin yoki shu paytgacha bajarilgan ishni, yet esa savol va inkorda 'hali' ma’nosini bildiradi. Just va already odatda have/has dan keyin, V3 dan oldin keladi. Yet odatda gap oxirida turadi.",
+      "structure": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+      "whenToUse": "Yaqinda bajarilgan ish yoki kutilayotgan ishning hali bajarilmaganini aytganda.",
+      "examples": [
+        {
+          "en": "I've just arrived.",
+          "uz": "Men hozirgina yetib keldim."
+        },
+        {
+          "en": "She has already eaten lunch.",
+          "uz": "U tushlikni allaqachon qilib bo‘lgan."
+        },
+        {
+          "en": "Have you finished yet?",
+          "uz": "Hali tugatdingmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I have yet finished — xato; I haven't finished yet — to‘g‘ri.",
+        "She already has went — xato; She has already gone — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I've ___ finished the task.",
+          "options": [
+            "yet",
+            "just",
+            "since",
+            "for"
+          ],
+          "answer": "just",
+          "explanationUz": "Just yaqinda bajarilgan ish."
+        },
+        {
+          "question": "Have they arrived ___?",
+          "options": [
+            "already",
+            "just",
+            "yet",
+            "never"
+          ],
+          "answer": "yet",
+          "explanationUz": "Yet savol oxirida."
+        },
+        {
+          "question": "She has ___ seen this film, so she knows the story.",
+          "options": [
+            "already",
+            "yet",
+            "ever",
+            "for"
+          ],
+          "answer": "already",
+          "explanationUz": "Already bajarilgan ishni bildiradi."
+        }
+      ]
     },
     {
       "id": 56,
       "title": "B1: Present perfect continuous",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Perfect Continuous o‘tmishda boshlangan va hozirgacha davom etayotgan yoki hozirgi natijasi ko‘rinib turgan jarayonni ta’kidlaydi. Have/has been + verb-ing shaklida tuziladi. For davomiylikni, since boshlanish nuqtasini ko‘rsatadi. Harakatning qancha vaqt davom etgani muhim bo‘lsa, bu zamon ko‘pincha Present Perfect dan mosroq.",
+      "structure": "Subject + have/has been + verb-ing.",
+      "whenToUse": "Jarayonning davomiyligi yoki yaqindagi faoliyat natijasini ta’kidlashda.",
+      "examples": [
+        {
+          "en": "I have been studying for three hours.",
+          "uz": "Men uch soatdan beri o‘qiyapman."
+        },
+        {
+          "en": "It has been raining since morning.",
+          "uz": "Ertalabdan beri yomg‘ir yog‘moqda."
+        },
+        {
+          "en": "Your hands are dirty. Have you been gardening?",
+          "uz": "Qo‘llaring kir. Bog‘da ishladingmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I have studying — xato; I have been studying — to‘g‘ri.",
+        "I have been knowing her — odatda xato; I have known her — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "She ___ for two hours.",
+          "options": [
+            "has been reading",
+            "have been read",
+            "is been reading",
+            "has reading"
+          ],
+          "answer": "has been reading",
+          "explanationUz": "Has been + -ing."
+        },
+        {
+          "question": "Use ___ for a starting point.",
+          "options": [
+            "for",
+            "since",
+            "during",
+            "by"
+          ],
+          "answer": "since",
+          "explanationUz": "Since boshlanish nuqtasi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I have been working since 9.",
+            "I have working for 9.",
+            "I has been working since 9.",
+            "I have been work since 9."
+          ],
+          "answer": "I have been working since 9.",
+          "explanationUz": "Have been + verb-ing; since + start time."
+        }
+      ]
     },
     {
       "id": 57,
       "title": "B1: Past perfect",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Past Perfect o‘tmishdagi boshqa bir hodisadan oldin sodir bo‘lgan ishni ko‘rsatadi. Had + past participle (V3) shaklida tuziladi va barcha shaxslar bilan had ishlatiladi. Ko‘pincha ikki o‘tgan hodisaning qaysi biri oldin sodir bo‘lganini aniq ko‘rsatadi.",
+      "structure": "Subject + had + V3. Negative: hadn't + V3. Question: Had + subject + V3?",
+      "whenToUse": "O‘tmishdagi ikki hodisadan qaysi biri oldin sodir bo‘lganini ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "The train had left before we arrived.",
+          "uz": "Biz yetib kelishimizdan oldin poyezd ketib bo‘lgan edi."
+        },
+        {
+          "en": "She was tired because she had worked all day.",
+          "uz": "U charchagan edi, chunki kun bo‘yi ishlagan edi."
+        },
+        {
+          "en": "Had you finished before the lesson started?",
+          "uz": "Dars boshlanishidan oldin tugatganmiding?"
+        }
+      ],
+      "commonMistakes": [
+        "When I arrived, he has left — xato; When I arrived, he had left — to‘g‘ri.",
+        "Had went — xato; had gone — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "By the time we arrived, the film ___.",
+          "options": [
+            "started",
+            "has started",
+            "had started",
+            "starts"
+          ],
+          "answer": "had started",
+          "explanationUz": "Oldin tugagan hodisa Past Perfect."
+        },
+        {
+          "question": "Past Perfect form is ___.",
+          "options": [
+            "have + V3",
+            "had + V3",
+            "was + V-ing",
+            "will + V3"
+          ],
+          "answer": "had + V3",
+          "explanationUz": "Past Perfect qolipi."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "had went",
+            "had gone",
+            "has went",
+            "have gone"
+          ],
+          "answer": "had gone",
+          "explanationUz": "Go ning V3 shakli gone."
+        }
+      ]
     },
     {
       "id": 58,
       "title": "B1: Used to",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Used to o‘tmishda muntazam bo‘lgan, ammo hozir endi mavjud bo‘lmagan odat yoki holatni bildiradi. Ijobiy shakli used to + asosiy fe’l. Inkor va savolda did ishlatilganda use to shakli qo‘llanadi: didn't use to, Did you use to...? Hozirgi odat uchun Present Simple ishlatiladi.",
+      "structure": "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?",
+      "whenToUse": "Oldingi odat yoki holat hozir o‘zgarganini ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "I used to play tennis every weekend.",
+          "uz": "Men ilgari har dam olish kuni tennis o‘ynardim."
+        },
+        {
+          "en": "She didn't use to like coffee.",
+          "uz": "U ilgari qahvani yoqtirmas edi."
+        },
+        {
+          "en": "Did you use to live here?",
+          "uz": "Ilgari shu yerda yasharmiding?"
+        }
+      ],
+      "commonMistakes": [
+        "I use to play — hozirgi odat emas, o‘tgan odat uchun used to.",
+        "Did you used to...? — xato; Did you use to...? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "I ___ have long hair when I was younger.",
+          "options": [
+            "use to",
+            "used to",
+            "am used to",
+            "using to"
+          ],
+          "answer": "used to",
+          "explanationUz": "O‘tmish odati: used to."
+        },
+        {
+          "question": "Did she ___ walk to school?",
+          "options": [
+            "used to",
+            "use to",
+            "using to",
+            "uses to"
+          ],
+          "answer": "use to",
+          "explanationUz": "Did dan keyin use to."
+        },
+        {
+          "question": "Which meaning fits used to?",
+          "options": [
+            "a current habit",
+            "a past habit that changed",
+            "a future plan",
+            "an action happening now"
+          ],
+          "answer": "a past habit that changed",
+          "explanationUz": "Used to oldingi odatni bildiradi."
+        }
+      ]
     },
     {
       "id": 59,
       "title": "B1: Would for past habits",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Would + asosiy fe’l o‘tmishda qayta-qayta sodir bo‘lgan harakatlarni eslashda ishlatiladi. Odatda avval o‘tmish davri yoki vaziyat aytiladi. Would ko‘proq takroriy harakatlar bilan qo‘llanadi, ammo holat fe’llari (be, know, own kabi) uchun odatda used to yoki Past Simple ishlatiladi.",
+      "structure": "Past time setting + subject + would + base verb.",
+      "whenToUse": "O‘tmishdagi muntazam takrorlangan harakatlarni hikoya qilganda.",
+      "examples": [
+        {
+          "en": "Every summer, we would visit our grandparents.",
+          "uz": "Har yozda buvi-buvamiznikiga borardik."
+        },
+        {
+          "en": "My father would tell us stories at night.",
+          "uz": "Otam kechqurun bizga hikoyalar aytib berardi."
+        },
+        {
+          "en": "After school, I would play outside with friends.",
+          "uz": "Maktabdan keyin do‘stlarim bilan tashqarida o‘ynardim."
+        }
+      ],
+      "commonMistakes": [
+        "I would be shy as a child — holat uchun odatda I used to be shy tabiiyroq.",
+        "Would to visit — xato; would visit — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "When we were children, we ___ in the garden.",
+          "options": [
+            "would play",
+            "would to play",
+            "will play",
+            "are playing"
+          ],
+          "answer": "would play",
+          "explanationUz": "Would + asosiy fe’l."
+        },
+        {
+          "question": "Would is especially suitable for ___.",
+          "options": [
+            "past repeated actions",
+            "permanent present states",
+            "future arrangements",
+            "one current action"
+          ],
+          "answer": "past repeated actions",
+          "explanationUz": "Would takroriy o‘tgan harakatlar uchun."
+        },
+        {
+          "question": "Choose the natural sentence.",
+          "options": [
+            "I would know him when I was five.",
+            "I used to know him when I was five.",
+            "I would to know him.",
+            "I am would know him."
+          ],
+          "answer": "I used to know him when I was five.",
+          "explanationUz": "Know holat fe’li; used to tabiiyroq."
+        }
+      ]
     },
     {
       "id": 60,
       "title": "B1: Future continuous",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Future Continuous kelajakdagi ma’lum bir vaqtda davom etayotgan bo‘ladigan harakatni ifodalaydi. Will be + verb-ing shaklida tuziladi. Kelajakdagi jarayonni tasvirlash, muloyim tarzda reja haqida so‘rash yoki tabiiy ravishda kutilayotgan harakatni aytishda ishlatiladi.",
+      "structure": "Subject + will be + verb-ing. Negative: won't be + verb-ing. Question: Will + subject + be + verb-ing?",
+      "whenToUse": "Kelajakdagi aniq bir paytda davom etayotgan jarayonni tasvirlaganda.",
+      "examples": [
+        {
+          "en": "This time tomorrow, I'll be flying to Tashkent.",
+          "uz": "Ertaga shu paytda Toshkentga uchayotgan bo‘laman."
+        },
+        {
+          "en": "At eight, they will be having dinner.",
+          "uz": "Soat sakkizda ular kechki ovqatni yeyayotgan bo‘lishadi."
+        },
+        {
+          "en": "Will you be using the computer tonight?",
+          "uz": "Bugun kechqurun kompyuterdan foydalanayotgan bo‘lasanmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I will working — xato; I will be working — to‘g‘ri.",
+        "Will she be works? — xato; Will she be working? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "At 9 tomorrow, I ___ studying.",
+          "options": [
+            "will",
+            "will be",
+            "am",
+            "have"
+          ],
+          "answer": "will be",
+          "explanationUz": "Future Continuous: will be + -ing."
+        },
+        {
+          "question": "Choose the correct form.",
+          "options": [
+            "will be travel",
+            "will travelling",
+            "will be travelling",
+            "will to be travelling"
+          ],
+          "answer": "will be travelling",
+          "explanationUz": "Be dan keyin -ing."
+        },
+        {
+          "question": "Future Continuous describes ___.",
+          "options": [
+            "a past habit",
+            "an action in progress at a future time",
+            "a completed past action",
+            "a general fact"
+          ],
+          "answer": "an action in progress at a future time",
+          "explanationUz": "Kelajakdagi jarayon."
+        }
+      ]
     },
     {
       "id": 61,
       "title": "B1: Future forms comparison",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Kelajak ma’nosida bir nechta shakl ishlatiladi. Will — tezda qabul qilingan qaror, taxmin yoki va’da; going to — oldindan reja yoki dalilga asoslangan taxmin; Present Continuous — aniq kelishilgan reja; Present Simple — jadval va rasmiy vaqtlar uchun ishlatiladi. Tanlov gapiruvchining maqsadi va kontekstga bog‘liq.",
+      "structure": "will + base verb; be going to + base verb; am/is/are + verb-ing; Present Simple for timetables.",
+      "whenToUse": "Kelajakdagi reja, kelishuv, jadval, taxmin va qaror o‘rtasidagi farqni ifodalaganda.",
+      "examples": [
+        {
+          "en": "I'll answer the phone.",
+          "uz": "Telefonni men olaman. (Ayni paytdagi qaror)"
+        },
+        {
+          "en": "I'm going to learn German.",
+          "uz": "Men nemis tilini o‘rganmoqchiman. (Oldindan niyat)"
+        },
+        {
+          "en": "I'm meeting Sara at six.",
+          "uz": "Men soat oltida Sara bilan uchrashyapman. (Kelishuv)"
+        },
+        {
+          "en": "The train leaves at 7:15.",
+          "uz": "Poyezd 7:15 da jo‘naydi. (Jadval)"
+        }
+      ],
+      "commonMistakes": [
+        "Barcha kelajak gaplarida will ishlatish shart emas; reja va kelishuvga mos shaklni tanlang.",
+        "I'm meeting him yesterday — vaqt mos emas."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The phone is ringing. I ___ answer it.",
+          "options": [
+            "am going to",
+            "will",
+            "am answering yesterday",
+            "would"
+          ],
+          "answer": "will",
+          "explanationUz": "Ayni paytda qabul qilingan qaror."
+        },
+        {
+          "question": "We have booked a table. We ___ at seven.",
+          "options": [
+            "are having dinner",
+            "will have maybe",
+            "have dinner yesterday",
+            "had dinner"
+          ],
+          "answer": "are having dinner",
+          "explanationUz": "Oldindan kelishilgan reja."
+        },
+        {
+          "question": "The timetable says the bus ___ at 8.",
+          "options": [
+            "is leaving yesterday",
+            "leaves",
+            "will leaving",
+            "leave"
+          ],
+          "answer": "leaves",
+          "explanationUz": "Jadval uchun Present Simple."
+        }
+      ]
     },
     {
       "id": 62,
       "title": "B1: Second conditional",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Second Conditional hozirgi yoki kelajakdagi noreal, xayoliy yoki ehtimoli past vaziyat va uning natijasini ifodalaydi. If qismida Past Simple, natija qismida would + asosiy fe’l ishlatiladi. Be fe’li bilan rasmiyroq shaklda barcha shaxslar uchun were ishlatilishi mumkin: If I were you...",
+      "structure": "If + Past Simple, would + base verb. Example: If I had time, I would travel.",
+      "whenToUse": "Hozirgi yoki kelajakdagi xayoliy shart va uning ehtimoliy natijasini aytganda.",
+      "examples": [
+        {
+          "en": "If I had more time, I would learn another language.",
+          "uz": "Vaqtim ko‘proq bo‘lganida, yana bir til o‘rganardim."
+        },
+        {
+          "en": "If she lived closer, we would meet more often.",
+          "uz": "U yaqinroqda yashaganida, tez-tez uchrashardik."
+        },
+        {
+          "en": "If I were you, I'd ask the teacher.",
+          "uz": "Men sening o‘rningda bo‘lganimda, o‘qituvchidan so‘rardim."
+        }
+      ],
+      "commonMistakes": [
+        "If I would have money — xato; If I had money — to‘g‘ri.",
+        "If she was here, she would help — norasmiy nutqda uchrashi mumkin; If she were here — standartroq."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If I ___ rich, I would travel the world.",
+          "options": [
+            "am",
+            "was being",
+            "were",
+            "will be"
+          ],
+          "answer": "were",
+          "explanationUz": "Second Conditional if qismida Past Simple."
+        },
+        {
+          "question": "If he studied more, he ___ better marks.",
+          "options": [
+            "gets",
+            "will get",
+            "would get",
+            "got"
+          ],
+          "answer": "would get",
+          "explanationUz": "Natija qismida would + verb."
+        },
+        {
+          "question": "Choose the correct structure.",
+          "options": [
+            "If + will, would",
+            "If + past, would + base verb",
+            "If + present, will",
+            "If + past perfect, would have"
+          ],
+          "answer": "If + past, would + base verb",
+          "explanationUz": "Second Conditional qolipi."
+        }
+      ]
     },
     {
       "id": 63,
