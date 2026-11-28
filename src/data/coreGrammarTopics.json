@@ -4933,132 +4933,693 @@
       "title": "B1: First vs second conditional",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "First Conditional real yoki mumkin bo‘lgan kelajak shartini, Second Conditional esa xayoliy yoki ehtimoli past hozirgi/kelajak vaziyatni bildiradi. First: if + Present Simple, will + verb. Second: if + Past Simple, would + verb. Zamon shakli vaqtning o‘zi emas, vaziyatning reallik darajasini ko‘rsatadi.",
+      "structure": "First: If + Present Simple, will + base verb. Second: If + Past Simple, would + base verb.",
+      "whenToUse": "Real ehtimol bilan xayoliy vaziyatni farqlashda.",
+      "examples": [
+        {
+          "en": "If I have time, I'll call you.",
+          "uz": "Vaqtim bo‘lsa, senga qo‘ng‘iroq qilaman."
+        },
+        {
+          "en": "If I had time, I would learn French.",
+          "uz": "Vaqtim bo‘lganida, fransuz tilini o‘rganardim."
+        },
+        {
+          "en": "If it rains, we'll stay inside.",
+          "uz": "Yomg‘ir yog‘sa, ichkarida qolamiz."
+        }
+      ],
+      "commonMistakes": [
+        "If I will have time — First Conditional if qismida odatda xato; If I have time — to‘g‘ri.",
+        "If I have more money, I would travel — aralash qolip; ma’noga mos zamonlarni tanlang."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "If it rains tomorrow, we ___ at home.",
+          "options": [
+            "would stay",
+            "will stay",
+            "stayed",
+            "stay yesterday"
+          ],
+          "answer": "will stay",
+          "explanationUz": "Real kelajak sharti: First Conditional."
+        },
+        {
+          "question": "If I were taller, I ___ basketball.",
+          "options": [
+            "will play",
+            "play",
+            "would play",
+            "played"
+          ],
+          "answer": "would play",
+          "explanationUz": "Xayoliy vaziyat: Second Conditional."
+        },
+        {
+          "question": "Which describes an unlikely situation?",
+          "options": [
+            "First Conditional",
+            "Second Conditional",
+            "Zero Conditional",
+            "Present Simple"
+          ],
+          "answer": "Second Conditional",
+          "explanationUz": "Second Conditional xayoliy/ehtimoli past vaziyat."
+        }
+      ]
     },
     {
       "id": 64,
       "title": "B1: Passive voice—present and past",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Passive Voice da e’tibor harakatni bajargan shaxsga emas, harakat ta’sir qilgan narsa yoki shaxsga qaratiladi. Present Simple Passive: am/is/are + V3; Past Simple Passive: was/were + V3. Harakat bajaruvchisi muhim bo‘lsa by bilan ko‘rsatiladi, aks holda tushirib qoldirilishi mumkin.",
+      "structure": "Present: am/is/are + V3. Past: was/were + V3.",
+      "whenToUse": "Bajaruvchi noma’lum, ahamiyatsiz yoki diqqat markazida bo‘lmaganda.",
+      "examples": [
+        {
+          "en": "English is spoken in many countries.",
+          "uz": "Ingliz tilida ko‘plab mamlakatlarda gaplashiladi."
+        },
+        {
+          "en": "The bridge was built in 1998.",
+          "uz": "Ko‘prik 1998-yilda qurilgan."
+        },
+        {
+          "en": "The letters are delivered every morning.",
+          "uz": "Xatlar har kuni ertalab yetkaziladi."
+        }
+      ],
+      "commonMistakes": [
+        "The house built in 2000 — xato; The house was built in 2000 — to‘g‘ri.",
+        "The books is sold — xato; The books are sold — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The classroom ___ every day.",
+          "options": [
+            "cleans",
+            "is cleaned",
+            "is cleaning",
+            "cleaned"
+          ],
+          "answer": "is cleaned",
+          "explanationUz": "Present Passive: is + V3."
+        },
+        {
+          "question": "The road ___ last year.",
+          "options": [
+            "was repaired",
+            "is repaired",
+            "repaired",
+            "was repairing"
+          ],
+          "answer": "was repaired",
+          "explanationUz": "Past Passive: was + V3."
+        },
+        {
+          "question": "Choose the correct passive form.",
+          "options": [
+            "The meal cooked by Ali.",
+            "The meal was cooked by Ali.",
+            "The meal is cook by Ali.",
+            "The meal was cooking by Ali."
+          ],
+          "answer": "The meal was cooked by Ali.",
+          "explanationUz": "Was + V3."
+        }
+      ]
     },
     {
       "id": 65,
       "title": "B1: Present perfect passive",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Present Perfect Passive o‘tmishda bajarilgan va hozirgi natijasi muhim bo‘lgan harakatni passive shaklda ifodalaydi. Have/has been + V3 bilan tuziladi. E’tibor natija yoki obyektga qaratiladi; bajaruvchi ko‘rsatilmasa ham bo‘ladi.",
+      "structure": "Subject + have/has been + V3.",
+      "whenToUse": "Hozirgi natijasi muhim bo‘lgan ishni passive shaklda aytganda.",
+      "examples": [
+        {
+          "en": "The invitations have been sent.",
+          "uz": "Taklifnomalar yuborilgan."
+        },
+        {
+          "en": "The room has been cleaned.",
+          "uz": "Xona tozalangan."
+        },
+        {
+          "en": "Several new schools have been built.",
+          "uz": "Bir nechta yangi maktablar qurilgan."
+        }
+      ],
+      "commonMistakes": [
+        "The room has cleaned — xato; The room has been cleaned — to‘g‘ri.",
+        "The letters have been send — xato; have been sent — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The documents ___ already been signed.",
+          "options": [
+            "have",
+            "has",
+            "are",
+            "were"
+          ],
+          "answer": "have",
+          "explanationUz": "Documents ko‘plik, have been."
+        },
+        {
+          "question": "The window has been ___.",
+          "options": [
+            "break",
+            "broke",
+            "broken",
+            "breaking"
+          ],
+          "answer": "broken",
+          "explanationUz": "Passive shaklda V3."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "The room has cleaned.",
+            "The room has been cleaned.",
+            "The room have been cleaned.",
+            "The room has been clean."
+          ],
+          "answer": "The room has been cleaned.",
+          "explanationUz": "Has been + V3."
+        }
+      ]
     },
     {
       "id": 66,
       "title": "B1: Reported statements",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Reported Speech birovning gapini aynan qo‘shtirnoq bilan takrorlamasdan yetkazadi. Reporting verb o‘tmishda bo‘lsa, ko‘pincha zamon bir pog‘ona orqaga siljiydi: Present Simple → Past Simple, will → would, can → could. Olmoshlar va vaqt/joy ko‘rsatkichlari ham vaziyatga qarab o‘zgaradi; umumiy haqiqatlarda backshift shart emas.",
+      "structure": "said (that) + reported clause; told + object + reported clause.",
+      "whenToUse": "Boshqa odam aytgan fikr yoki xabarni keyinroq yetkazganda.",
+      "examples": [
+        {
+          "en": "Direct: 'I am tired.' → She said (that) she was tired.",
+          "uz": "Ko‘chirma: “Charchadim.” → U charchaganini aytdi."
+        },
+        {
+          "en": "Direct: 'We will come.' → They said they would come.",
+          "uz": "“Kelamiz.” → Ular kelishlarini aytishdi."
+        },
+        {
+          "en": "He told me that he liked music.",
+          "uz": "U menga musiqani yoqtirishini aytdi."
+        }
+      ],
+      "commonMistakes": [
+        "She said me — xato; She told me yoki She said to me — to‘g‘ri.",
+        "He said that he is tired — kontekstga qarab; o‘tgan reporting verb bilan ko‘pincha was."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Direct: 'I am busy.' → She said she ___ busy.",
+          "options": [
+            "is",
+            "was",
+            "will be",
+            "has"
+          ],
+          "answer": "was",
+          "explanationUz": "Present Simple/Be backshift: am → was."
+        },
+        {
+          "question": "Direct: 'I will help.' → He said he ___ help.",
+          "options": [
+            "will",
+            "would",
+            "can",
+            "has"
+          ],
+          "answer": "would",
+          "explanationUz": "Will → would."
+        },
+        {
+          "question": "Choose the correct pattern.",
+          "options": [
+            "said me that",
+            "told that me",
+            "told me that",
+            "said to me that (without object)"
+          ],
+          "answer": "told me that",
+          "explanationUz": "Tell dan keyin object keladi."
+        }
+      ]
     },
     {
       "id": 67,
       "title": "B1: Reported questions",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Reported questions savolning mazmunini bilvosita yetkazadi. Yes/No savollar if yoki whether bilan, Wh- savollar esa o‘z savol so‘zi bilan boshlanadi. So‘z tartibi oddiy darak gap tartibiga o‘tadi; do/does/did yordamchilari odatda tushib qoladi va savol belgisi ishlatilmaydi.",
+      "structure": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+      "whenToUse": "Birov bergan savolni bilvosita yetkazganda.",
+      "examples": [
+        {
+          "en": "'Are you ready?' → He asked if I was ready.",
+          "uz": "“Tayyormisan?” → U tayyor ekanimni so‘radi."
+        },
+        {
+          "en": "'Where do you live?' → She asked where I lived.",
+          "uz": "“Qayerda yashaysan?” → U qayerda yashashimni so‘radi."
+        },
+        {
+          "en": "'Did you call me?' → He asked whether I had called him.",
+          "uz": "“Menga qo‘ng‘iroq qildingmi?” → U qo‘ng‘iroq qilgan-qilmaganimni so‘radi."
+        }
+      ],
+      "commonMistakes": [
+        "She asked where did I live — xato; where I lived — to‘g‘ri.",
+        "He asked that if I was ready — xato; asked if I was ready — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'Do you like tea?' → He asked if I ___ tea.",
+          "options": [
+            "like",
+            "liked",
+            "do like",
+            "will like"
+          ],
+          "answer": "liked",
+          "explanationUz": "Reported questionda zamon ko‘pincha orqaga siljiydi."
+        },
+        {
+          "question": "'Where is the station?' → She asked where the station ___.",
+          "options": [
+            "is",
+            "was",
+            "does",
+            "be"
+          ],
+          "answer": "was",
+          "explanationUz": "So‘z tartibi darak gap tartibida."
+        },
+        {
+          "question": "Reported yes/no question uses ___.",
+          "options": [
+            "if/whether",
+            "that only",
+            "to",
+            "because"
+          ],
+          "answer": "if/whether",
+          "explanationUz": "Yes/No savollar if/whether bilan."
+        }
+      ]
     },
     {
       "id": 68,
       "title": "B1: Reported commands",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Reported commands buyruq, iltimos yoki ko‘rsatmani bilvosita yetkazadi. Tell/ask/order kabi fe’llardan keyin object + to-infinitive ishlatiladi. Inkor buyruqda not to + fe’l keladi. Buyruqni aytgan shaxs va kimga qaratilganini aniq ko‘rsatish kerak.",
+      "structure": "told/asked/ordered + object + to + base verb; negative: + not to + base verb.",
+      "whenToUse": "Birovning iltimosi, buyrug‘i yoki ko‘rsatmasini boshqa odamga yetkazganda.",
+      "examples": [
+        {
+          "en": "'Close the door.' → He told me to close the door.",
+          "uz": "“Eshikni yop.” → U menga eshikni yopishimni aytdi."
+        },
+        {
+          "en": "'Please wait.' → She asked us to wait.",
+          "uz": "“Iltimos, kuting.” → U bizdan kutishimizni so‘radi."
+        },
+        {
+          "en": "'Don't touch it.' → The teacher told us not to touch it.",
+          "uz": "“Bunga tegmang.” → O‘qituvchi bizga tegmaslikni aytdi."
+        }
+      ],
+      "commonMistakes": [
+        "He told to me wait — xato; He told me to wait — to‘g‘ri.",
+        "She asked me don't go — xato; She asked me not to go — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "'Sit down.' → The teacher told us ___ down.",
+          "options": [
+            "sit",
+            "sitting",
+            "to sit",
+            "that sit"
+          ],
+          "answer": "to sit",
+          "explanationUz": "Tell + object + to-infinitive."
+        },
+        {
+          "question": "'Don't run.' → He told me ___ run.",
+          "options": [
+            "to not",
+            "not to",
+            "don't",
+            "not"
+          ],
+          "answer": "not to",
+          "explanationUz": "Inkor buyruqda not to."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She asked me wait.",
+            "She asked me to wait.",
+            "She asked to me wait.",
+            "She asked that I to wait."
+          ],
+          "answer": "She asked me to wait.",
+          "explanationUz": "Ask + object + to-infinitive."
+        }
+      ]
     },
     {
       "id": 69,
       "title": "B1: Defining relative clauses",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Defining Relative Clause odam yoki narsani aniqlash uchun zarur bo‘lgan ma’lumot beradi. Who odamlar, which narsalar, that esa ikkalasi uchun ishlatilishi mumkin. Object vazifasidagi relative pronoun ba’zan tushirib qoldiriladi: the book (that) I bought. Defining clause vergul bilan ajratilmaydi.",
+      "structure": "noun + who/which/that + clause; object pronoun may be omitted.",
+      "whenToUse": "Qaysi odam yoki narsa nazarda tutilayotganini aniq belgilashda.",
+      "examples": [
+        {
+          "en": "The student who won the prize is my friend.",
+          "uz": "Sovrinni yutgan o‘quvchi mening do‘stim."
+        },
+        {
+          "en": "This is the laptop that I bought.",
+          "uz": "Bu men sotib olgan noutbuk."
+        },
+        {
+          "en": "The film (which) we watched was excellent.",
+          "uz": "Biz tomosha qilgan film ajoyib edi."
+        }
+      ],
+      "commonMistakes": [
+        "My brother, who lives in London, ... — bu vergulli non-defining; zarur aniqlovchi ma’noda vergul ishlatmang.",
+        "The person which called — xato; the person who called — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The woman ___ works here is a doctor.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "who",
+          "explanationUz": "Odamlar uchun who."
+        },
+        {
+          "question": "This is the song ___ I told you about.",
+          "options": [
+            "who",
+            "where",
+            "that",
+            "when"
+          ],
+          "answer": "that",
+          "explanationUz": "Narsalar uchun that/which."
+        },
+        {
+          "question": "In defining relative clauses, commas are ___.",
+          "options": [
+            "always required",
+            "normally not used",
+            "used before every pronoun",
+            "used only with who"
+          ],
+          "answer": "normally not used",
+          "explanationUz": "Defining clause zarur ma’lumot."
+        }
+      ]
     },
     {
       "id": 70,
       "title": "B1: Non-defining relative clauses",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Non-defining Relative Clause allaqachon ma’lum bo‘lgan ot haqida qo‘shimcha, zarur bo‘lmagan ma’lumot beradi. U vergullar bilan ajratiladi. Odamlar uchun who, narsalar uchun which ishlatiladi; that odatda non-defining clause da qo‘llanmaydi. Relative pronounni tushirib qoldirish ham mumkin emas.",
+      "structure": "noun, who/which + extra information, main clause.",
+      "whenToUse": "Shaxs yoki narsa allaqachon aniq bo‘lganda, unga qo‘shimcha ma’lumot qo‘shishda.",
+      "examples": [
+        {
+          "en": "My sister, who lives in Bukhara, is a doctor.",
+          "uz": "Buxoroda yashaydigan singlim shifokor."
+        },
+        {
+          "en": "Tashkent, which is the capital of Uzbekistan, is a large city.",
+          "uz": "O‘zbekiston poytaxti bo‘lgan Toshkent katta shahar."
+        },
+        {
+          "en": "Mr Brown, who teaches English, is very kind.",
+          "uz": "Ingliz tilidan dars beradigan janob Braun juda mehribon."
+        }
+      ],
+      "commonMistakes": [
+        "My car, that is red, ... — odatiy non-defining shaklda xato; which is red — to‘g‘ri.",
+        "Vergulni tashlab yuborish ma’noni o‘zgartirishi mumkin."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "My uncle, ___ lives in Canada, is visiting us.",
+          "options": [
+            "that",
+            "who",
+            "where",
+            "what"
+          ],
+          "answer": "who",
+          "explanationUz": "Non-defining clause da odam uchun who."
+        },
+        {
+          "question": "The museum, ___ opened in 1900, is famous.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Narsa uchun which."
+        },
+        {
+          "question": "Non-defining relative clauses are separated by ___.",
+          "options": [
+            "brackets only",
+            "commas",
+            "question marks",
+            "no punctuation"
+          ],
+          "answer": "commas",
+          "explanationUz": "Qo‘shimcha ma’lumot vergul bilan ajratiladi."
+        }
+      ]
     },
     {
       "id": 71,
       "title": "B1: Modals of deduction—present",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Hozirgi vaziyat haqida mantiqiy xulosa chiqarishda must, may/might/could va can't ishlatiladi. Must kuchli ijobiy ishonchni, may/might/could ehtimolni, can't esa deyarli imkonsiz deb hisoblangan holatni bildiradi. Modal fe’ldan keyin be yoki asosiy fe’lning boshlang‘ich shakli keladi.",
+      "structure": "must/may/might/could/can't + base verb or be + adjective/noun.",
+      "whenToUse": "Dalillarga qarab hozirgi holat haqida ishonch yoki ehtimol darajasini ifodalaganda.",
+      "examples": [
+        {
+          "en": "The lights are on. They must be at home.",
+          "uz": "Chiroqlar yonib turibdi. Ular uyda bo‘lsa kerak."
+        },
+        {
+          "en": "She might be in the library.",
+          "uz": "U kutubxonada bo‘lishi mumkin."
+        },
+        {
+          "en": "He can't be 60; he looks much younger.",
+          "uz": "U 60 yoshda bo‘lishi mumkin emas; ancha yosh ko‘rinadi."
+        }
+      ],
+      "commonMistakes": [
+        "He must to be tired — xato; He must be tired — to‘g‘ri.",
+        "She cans be at home — xato; She may/might be at home — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The ground is wet. It ___ have rained.",
+          "options": [
+            "must",
+            "can't",
+            "shouldn't",
+            "does"
+          ],
+          "answer": "must",
+          "explanationUz": "Kuchli xulosa: must have + V3 (past deduction); wet ground dalil."
+        },
+        {
+          "question": "He ___ be at school; I just saw him at home.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "should"
+          ],
+          "answer": "can't",
+          "explanationUz": "Dalilga ko‘ra imkonsiz."
+        },
+        {
+          "question": "Which modal shows possibility?",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "have to"
+          ],
+          "answer": "might",
+          "explanationUz": "Might ehtimolni bildiradi."
+        }
+      ]
     },
     {
       "id": 72,
       "title": "B1: Modals of obligation and advice",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Must va have to majburiyatni bildiradi; must ko‘pincha gapiruvchining kuchli talabi, have to esa tashqi qoida yoki zaruratni ifodalaydi. Should maslahat beradi. Mustn't taqiq, don't have to esa majburiyat yo‘qligini bildiradi. Ma’nolarni aralashtirmaslik muhim.",
+      "structure": "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+      "whenToUse": "Majburiyat, qoida, taqiq, ixtiyoriylik yoki maslahatni aniq farqlab aytganda.",
+      "examples": [
+        {
+          "en": "You must wear a helmet here.",
+          "uz": "Bu yerda dubulg‘a kiyishing shart."
+        },
+        {
+          "en": "I have to get up early for work.",
+          "uz": "Ish uchun erta turishim kerak."
+        },
+        {
+          "en": "You should ask for help.",
+          "uz": "Yordam so‘rashing kerak."
+        }
+      ],
+      "commonMistakes": [
+        "You mustn't come tomorrow (taqiq) bilan You don't have to come tomorrow (shart emas) bir xil emas.",
+        "He shoulds rest — xato; He should rest — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "You ___ smoke in this building. It is forbidden.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "should",
+            "have to"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Mustn't qat’iy taqiq."
+        },
+        {
+          "question": "You ___ bring a gift; it is optional.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "must",
+            "shouldn't"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "Don't have to — majburiy emas."
+        },
+        {
+          "question": "Which modal is used for advice?",
+          "options": [
+            "should",
+            "mustn't",
+            "can't",
+            "will"
+          ],
+          "answer": "should",
+          "explanationUz": "Should maslahat beradi."
+        }
+      ]
     },
     {
       "id": 73,
       "title": "B1: Make/let/help",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Make, let va help boshqa odamga ta’sir ko‘rsatish yoki yordam berishni ifodalaydi. Make + object + bare infinitive majburlash yoki sabab bo‘lishni, let + object + bare infinitive ruxsat berishni bildiradi. Help + object + (to) infinitive bilan keladi; to ishlatilishi mumkin yoki tushib qolishi mumkin.",
+      "structure": "make/let + object + base verb; help + object + (to) base verb.",
+      "whenToUse": "Kimdir boshqa odamga biror ishni qildirishi, ruxsat berishi yoki yordam berishini aytganda.",
+      "examples": [
+        {
+          "en": "The teacher made us rewrite the essay.",
+          "uz": "O‘qituvchi inshoni qayta yozishimizni talab qildi."
+        },
+        {
+          "en": "My parents let me choose the course.",
+          "uz": "Ota-onam menga kursni tanlashga ruxsat berishdi."
+        },
+        {
+          "en": "Can you help me (to) carry these books?",
+          "uz": "Bu kitoblarni ko‘tarishga yordam bera olasanmi?"
+        }
+      ],
+      "commonMistakes": [
+        "She made me to wait — xato; She made me wait — to‘g‘ri.",
+        "They let him to go — xato; They let him go — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The coach made us ___ again.",
+          "options": [
+            "to practise",
+            "practise",
+            "practising",
+            "practised"
+          ],
+          "answer": "practise",
+          "explanationUz": "Make + object + bare infinitive."
+        },
+        {
+          "question": "My parents let me ___ out.",
+          "options": [
+            "to go",
+            "going",
+            "go",
+            "went"
+          ],
+          "answer": "go",
+          "explanationUz": "Let + object + base verb."
+        },
+        {
+          "question": "Help can be followed by ___.",
+          "options": [
+            "only V-ing",
+            "base verb or to-infinitive",
+            "only past form",
+            "only modal"
+          ],
+          "answer": "base verb or to-infinitive",
+          "explanationUz": "Help me do yoki help me to do."
+        }
+      ]
     },
     {
       "id": 74,
