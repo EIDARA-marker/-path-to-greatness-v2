@@ -12988,6 +12988,19 @@
       "exampleEn": null,
       "exampleUz": null,
       "contentStatus": "needs_lexical_content"
+    },
+    {
+      "id": 1000,
+      "word": "valuable",
+      "rank": 1000,
+      "level": "C2",
+      "unit": 10,
+      "unitTitle": "Core English 10",
+      "translationUz": null,
+      "definitionEn": null,
+      "exampleEn": null,
+      "exampleUz": null,
+      "contentStatus": "needs_lexical_content"
     }
   ]
 }
