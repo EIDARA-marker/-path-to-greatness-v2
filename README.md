@@ -46,3 +46,8 @@ Mobile-first English-learning app built with Vite, React, and TypeScript. Dark n
 
 ## Data provenance
 Vocabulary data is frequency-focused; CEFR levels are provisional and require editorial review. The practice Reading/Speaking/Writing prompts are original exam-style tasks, not copied official past papers.
+
+
+## Vocabulary module
+
+The vocabulary bank contains 1,000 English entries across 10 published units (CEFR A1–C2). Each entry includes an Uzbek translation, an English definition, and an English example with its Uzbek translation. The app provides learning cards, browser-based English pronunciation, flashcards, matching, typing practice, quizzes, filters, and persisted learner progress with spaced repetition.
