@@ -39,6 +39,29 @@ export async function saveLessonProgress(
     .from("lesson_progress")
     .upsert(payload, { onConflict: "user_id,lesson_kind,lesson_id" });
   if (error) throw error;
+  if (status === "completed") {
+    const { data: reviewItem, error: reviewLookupError } = await supabaseClient
+      .from("review_queue")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("item_type", lessonKind)
+      .eq("item_id", Number(lessonId))
+      .maybeSingle();
+    if (reviewLookupError) throw reviewLookupError;
+    const reviewPayload = {
+      user_id: user.id,
+      item_type: lessonKind,
+      item_id: Number(lessonId),
+      due_at: new Date().toISOString(),
+      interval_days: 0,
+      repetitions: 0,
+      ease_factor: 2.5,
+    };
+    const result = reviewItem
+      ? await supabaseClient.from("review_queue").update(reviewPayload).eq("id", reviewItem.id)
+      : await supabaseClient.from("review_queue").insert(reviewPayload);
+    if (result.error) throw result.error;
+  }
 }
 
 export async function saveWritingSubmission(taskId: number, responseText: string): Promise<void> {
