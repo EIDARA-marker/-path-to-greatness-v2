@@ -48,7 +48,7 @@ export async function saveWritingSubmission(taskId: number, responseText: string
   if (!user) throw new Error("Yozuvni saqlash uchun tizimga kiring.");
   const cleanText = responseText.trim();
   if (!cleanText) throw new Error("Avval javob matnini yozing.");
-  const wordCount = cleanText.split(/\\s+/).filter(Boolean).length;
+  const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
   const { error } = await supabaseClient.from("writing_submissions").insert({
     user_id: user.id,
     task_id: taskId,
