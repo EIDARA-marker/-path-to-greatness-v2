@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabaseClient } from "./lib/supabase";
-import { Search, Plus, Send, Users, Megaphone, MessageCircle, ArrowLeft, Paperclip, Image as ImageIcon, Video, Smile, MoreHorizontal, ShieldAlert, Trash2, Pencil, Radio, CircleDot, X, Crown, Eye } from "lucide-react";
+import { Search, Plus, Send, Users, Megaphone, MessageCircle, ArrowLeft, Paperclip, Video, Smile, MoreHorizontal, ShieldAlert, Trash2, Pencil, Radio, CircleDot, X, Pin, Reply, Forward, Ban, Flag, UserPlus, LogOut, Eye, Download } from "lucide-react";
 
 type Profile = { id:string; username:string|null; display_name:string; avatar_url:string|null; pro_active?:boolean };
 type Chat = { id:string; type:"direct"|"group"|"channel"; title:string|null; last_message_at:string|null; created_at:string; other?:Profile; members?:Profile[]; role?:string };
@@ -29,6 +29,11 @@ export default function Messenger(){
  const [editing,setEditing]=useState<string|null>(null);
  const [editDraft,setEditDraft]=useState("");
  const [uploadBusy,setUploadBusy]=useState(false);
+ const [attachments,setAttachments]=useState<Record<string,{url:string;name:string;mime:string}>>({});
+ const [replying,setReplying]=useState<Msg|null>(null);
+ const [pinned,setPinned]=useState<string[]>([]);
+ const [publicChannels,setPublicChannels]=useState<any[]>([]);
+ const [storyViewer,setStoryViewer]=useState<{url:string;story:Story;views:string[]}|null>(null);
  const messagesEnd=useRef<HTMLDivElement|null>(null);
  const fileRef=useRef<HTMLInputElement|null>(null);
  const storyRef=useRef<HTMLInputElement|null>(null);
@@ -56,6 +61,15 @@ export default function Messenger(){
   setChats(next);
  },[]);
 
+ const loadPublicChannels=useCallback(async()=>{
+  if(!supabaseClient)return;
+  const {data,error}=await supabaseClient.from("messenger_channels").select("conversation_id,name,description,created_at").eq("is_public",true).limit(50);
+  if(error){setNotice(error.message);return;}
+  const ids=(data??[]).map(x=>x.conversation_id);
+  const {data:joined}=ids.length?await supabaseClient.from("conversation_members").select("conversation_id").eq("user_id",userId).in("conversation_id",ids):{data:[] as any[]};
+  const joinedIds=new Set((joined??[]).map(x=>x.conversation_id));
+  setPublicChannels((data??[]).map(x=>({...x,joined:joinedIds.has(x.conversation_id)})));
+ },[userId]);
  const loadStories=useCallback(async()=>{
   if(!supabaseClient)return;
   const {data,error}=await supabaseClient.from("stories").select("id,user_id,media_path,media_type,caption,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(40);
@@ -71,6 +85,15 @@ export default function Messenger(){
   const {data,error}=await supabaseClient.from("messages").select("id,conversation_id,sender_id,body,message_type,created_at,edited_at,deleted_at").eq("conversation_id",chat.id).order("created_at",{ascending:true}).limit(150);
   if(error){setNotice(error.message);return;}
   setMessages((data??[]) as Msg[]);
+  const ids=(data??[]).map(m=>m.id);
+  if(ids.length){
+   const {data:files}=await supabaseClient.from("message_attachments").select("message_id,storage_path,file_name,mime_type").in("message_id",ids);
+   const fileMap:Record<string,{url:string;name:string;mime:string}>={};
+   for(const file of files??[]){const {data:link}=await supabaseClient.storage.from("messenger-media").createSignedUrl(file.storage_path,3600);if(link?.signedUrl)fileMap[file.message_id]={url:link.signedUrl,name:file.file_name,mime:file.mime_type};}
+   setAttachments(fileMap);
+  }else setAttachments({});
+  const {data:pins}=await supabaseClient.from("message_pins").select("message_id").eq("conversation_id",chat.id);
+  setPinned((pins??[]).map(p=>p.message_id));
   const unread=(data??[]).filter(m=>m.sender_id!==uid);
   if(unread.length){
    await supabaseClient.from("message_reads").upsert(unread.map(m=>({message_id:m.id,user_id:uid})),{onConflict:"message_id,user_id"});
@@ -94,6 +117,7 @@ export default function Messenger(){
   const authSub=supabaseClient?.auth.onAuthStateChange((_event,session)=>{if(session?.user&&mounted){setUserId(session.user.id);void loadChats(session.user.id);}});
   return()=>{mounted=false;authSub?.data.subscription.unsubscribe();};
  },[loadChats,loadStories]);
+ useEffect(()=>{if(userId)void loadPublicChannels();},[userId,loadPublicChannels]);
 
  useEffect(()=>{
   if(!supabaseClient||!userId)return;
@@ -144,8 +168,8 @@ export default function Messenger(){
  const sendMessage=async()=>{
   if(!supabaseClient||!active||!draft.trim())return;
   const body=draft.trim();setDraft("");
-  const {error}=await supabaseClient.from("messages").insert({conversation_id:active.id,sender_id:userId,body,message_type:"text"});
-  if(error){setDraft(body);setNotice(error.message);return;}
+  const {error}=await supabaseClient.from("messages").insert({conversation_id:active.id,sender_id:userId,body,message_type:"text",reply_to_id:replying?.id??null});
+  if(error){setDraft(body);setNotice(error.message);return;} setReplying(null);
   await loadChats(userId);
   if(active.type==="channel"){
    const {data:latest}=await supabaseClient.from("messages").select("id").eq("conversation_id",active.id).eq("sender_id",userId).order("created_at",{ascending:false}).limit(1).maybeSingle();
@@ -201,6 +225,53 @@ export default function Messenger(){
   const {error}=await supabaseClient.from("messages").update({body:"Xabar o‘chirildi",deleted_at:new Date().toISOString()}).eq("id",id).eq("sender_id",userId);
   if(error)setNotice(error.message);
  };
+ const joinChannel=async(id:string)=>{
+  if(!supabaseClient)return;
+  const {error}=await supabaseClient.rpc("messenger_join_public_channel",{p_conversation:id});
+  if(error)setNotice(error.message);else{await loadChats(userId);await loadPublicChannels();setActivePanel("chats");}
+ };
+ const manageMember=async(member:Profile)=>{
+  if(!supabaseClient||!active)return;
+  const action=window.prompt(member.display_name+" uchun amal: remove yoki role (admin/moderator/member)","role");
+  if(!action)return;
+  if(action==="remove"||action==="leave"){
+   const {error}=await supabaseClient.rpc("messenger_manage_member",{p_conversation:active.id,p_user:member.id,p_action:action,p_role:"member"});
+   if(error)setNotice(error.message);else await loadChats(userId);
+  }else if(action==="role"){
+   const role=window.prompt("Yangi rol: admin, moderator yoki member","moderator");
+   if(!role)return;
+   const {error}=await supabaseClient.rpc("messenger_manage_member",{p_conversation:active.id,p_user:member.id,p_action:"role",p_role:role});
+   if(error)setNotice(error.message);else await loadChats(userId);
+  }else setNotice("Amal noto‘g‘ri kiritildi.");
+ };
+ const togglePin=async(m:Msg)=>{
+  if(!supabaseClient||!active)return;
+  const pin=!pinned.includes(m.id);
+  const {error}=await supabaseClient.rpc("messenger_toggle_pin",{p_conversation:active.id,p_message:m.id,p_pin:pin});
+  if(error)setNotice(error.message);else setPinned(old=>pin?[...old,m.id]:old.filter(id=>id!==m.id));
+ };
+ const forwardMessage=async(m:Msg)=>{
+  if(!supabaseClient)return;
+  const choices=chats.filter(c=>c.id!==active?.id);
+  const selected=window.prompt("Xabarni qaysi chatga yuboramiz? Raqamini tanlang:\n"+choices.map((c,i)=>(i+1)+". "+titleFor(c)).join("\n"));
+  const index=Number(selected)-1, target=choices[index];
+  if(!target)return;
+  const {error}=await supabaseClient.from("messages").insert({conversation_id:target.id,sender_id:userId,body:m.body,message_type:"text"});
+  if(error)setNotice(error.message);else setNotice("Xabar "+titleFor(target)+" chatiga uzatildi.");
+ };
+ const blockUser=async()=>{
+  if(!supabaseClient||!active?.other)return;
+  if(!window.confirm(active.other.display_name+" foydalanuvchisini bloklaysizmi?"))return;
+  const {error}=await supabaseClient.from("user_blocks").upsert({blocker_id:userId,blocked_id:active.other.id},{onConflict:"blocker_id,blocked_id"});
+  if(error)setNotice(error.message);else{setNotice("Foydalanuvchi bloklandi.");setActive(null);await loadChats(userId);}
+ };
+ const reportUser=async()=>{
+  if(!supabaseClient||!active)return;
+  const reason=window.prompt("Shikoyat sababini yozing:");
+  if(!reason?.trim())return;
+  const {error}=await supabaseClient.from("user_reports").insert({reporter_id:userId,reported_user_id:active.other?.id??null,conversation_id:active.id,reason:reason.trim()});
+  if(error)setNotice(error.message);else setNotice("Shikoyat adminlarga yuborildi.");
+ };
  const reactToMessage=async(id:string,emoji:string)=>{
   if(!supabaseClient)return;
   const {error}=await supabaseClient.from("message_reactions").upsert({message_id:id,user_id:userId,reaction:emoji},{onConflict:"message_id,user_id,reaction"});
@@ -213,21 +284,22 @@ export default function Messenger(){
  return <section className="messenger-shell">
   <div className="messenger-top"><div><small>PATH TO GREATNESS</small><h1>Messenger</h1></div><div className="messenger-top-actions"><span className="messenger-user">{myProfile?.display_name??"Foydalanuvchi"}</span><button onClick={()=>setShowCreate("group")} title="Yangi guruh"><Users/></button><button onClick={()=>setShowCreate("channel")} title="Yangi kanal"><Megaphone/></button></div></div>
   {notice&&<div className="messenger-notice"><span>{notice}</span><button onClick={()=>setNotice("")}><X size={15}/></button></div>}
-  <div className="messenger-tabs"><button className={activePanel==="chats"?"selected":""} onClick={()=>setActivePanel("chats")}><MessageCircle size={16}/> Chatlar</button><button className={activePanel==="people"?"selected":""} onClick={()=>setActivePanel("people")}><Search size={16}/> Odamlar</button><button className={activePanel==="stories"?"selected":""} onClick={()=>setActivePanel("stories")}><CircleDot size={16}/> Stories</button></div>
-  {activePanel==="stories"?<div className="messenger-stories"><button className="story-add" onClick={()=>storyRef.current?.click()}><Plus/><span>Story qo‘shish</span></button>{stories.map(s=><button className="story-card" key={s.id} onClick={async()=>{if(!supabaseClient)return;const {data}=await supabaseClient.storage.from("messenger-stories").createSignedUrl(s.media_path,300);if(data?.signedUrl)window.open(data.signedUrl,"_blank","noopener");await supabaseClient.from("story_views").upsert({story_id:s.id,viewer_id:userId},{onConflict:"story_id,viewer_id"});}}><span className="story-ring">{s.profile?.avatar_url?<img src={s.profile.avatar_url}/>:<b>{(s.profile?.display_name??"U").slice(0,1)}</b>}</span><span>{s.profile?.display_name??"User"}</span><small>{new Date(s.expires_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})} gacha</small></button>)}<input ref={storyRef} hidden type="file" accept="image/*,video/mp4,video/webm" onChange={e=>{const f=e.target.files?.[0];if(f)void uploadStory(f);e.currentTarget.value="";}}/></div>:<div className="messenger-workspace">
+  <div className="messenger-tabs"><button className={activePanel==="chats"?"selected":""} onClick={()=>setActivePanel("chats")}><MessageCircle size={16}/> Chatlar</button><button className={activePanel==="people"?"selected":""} onClick={()=>setActivePanel("people")}><Search size={16}/> Odamlar</button><button className={activePanel==="channels"?"selected":""} onClick={()=>setActivePanel("channels")}><Megaphone size={16}/> Kanallar</button><button className={activePanel==="stories"?"selected":""} onClick={()=>setActivePanel("stories")}><CircleDot size={16}/> Stories</button></div>
+  {activePanel==="channels"?<div className="messenger-discover">{publicChannels.map(ch=><article key={ch.conversation_id}><div><b>{ch.name}</b><p>{ch.description}</p></div><button onClick={()=>ch.joined?setActive(chats.find(c=>c.id===ch.conversation_id)??{id:ch.conversation_id,type:"channel",title:ch.name,last_message_at:null,created_at:ch.created_at} as Chat):void joinChannel(ch.conversation_id)}>{ch.joined?"Ochish":"Obuna bo‘lish"}</button></article>)}</div>:activePanel==="stories"?<div className="messenger-stories"><button className="story-add" onClick={()=>storyRef.current?.click()}><Plus/><span>Story qo‘shish</span></button>{stories.map(s=><button className="story-card" key={s.id} onClick={async()=>{if(!supabaseClient)return;const {data}=await supabaseClient.storage.from("messenger-stories").createSignedUrl(s.media_path,300);if(data?.signedUrl){const {data:views}=await supabaseClient.from("story_views").select("viewer_id").eq("story_id",s.id);const viewerIds=(views??[]).map(v=>v.viewer_id);let names:string[]=[];if(viewerIds.length){const {data:vp}=await supabaseClient.from("profiles").select("display_name").in("id",viewerIds);names=(vp??[]).map(v=>v.display_name);}setStoryViewer({url:data.signedUrl,story:s,views:names});}await supabaseClient.rpc("messenger_increment_story_view",{p_story:s.id});}}><span className="story-ring">{s.profile?.avatar_url?<img src={s.profile.avatar_url}/>:<b>{(s.profile?.display_name??"U").slice(0,1)}</b>}</span><span>{s.profile?.display_name??"User"}</span><small>{new Date(s.expires_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})} gacha</small></button>)}<input ref={storyRef} hidden type="file" accept="image/*,video/mp4,video/webm" onChange={e=>{const f=e.target.files?.[0];if(f)void uploadStory(f);e.currentTarget.value="";}}/></div>:<div className="messenger-workspace">
    <aside className={"messenger-list "+(active?"mobile-hidden":"")}>
     <div className="messenger-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")void searchPeople();}} placeholder="Chat yoki username qidirish"/><button onClick={()=>void searchPeople()}><Search size={15}/></button></div>
     {activePanel==="people"?<div className="people-results">{people.map(p=><button className="messenger-person" key={p.id} onClick={()=>void openDirect(p)}><span className="messenger-avatar">{p.avatar_url?<img src={p.avatar_url}/>:p.display_name.slice(0,1)}</span><span><b>{p.display_name}</b><small>@{p.username??"username-yo‘q"}</small></span><MessageCircle size={16}/></button>)}{!people.length&&<p className="messenger-hint">Username yoki ism yozib qidiring.</p>}</div>:<div className="messenger-chat-list">{filteredChats.map(c=><button className={"messenger-chat-preview "+(active?.id===c.id?"chosen":"")} key={c.id} onClick={()=>setActive(c)}><span className="messenger-avatar">{c.other?.avatar_url&&c.type==="direct"?<img src={c.other.avatar_url}/>:c.type==="channel"?<Megaphone size={18}/>:c.type==="group"?<Users size={18}/>:titleFor(c).slice(0,1)}</span><span className="messenger-chat-meta"><b>{titleFor(c)} {c.type==="channel"&&<Radio size={12}/>}</b><small>{c.type==="direct"?(online.includes(c.other?.id??"")?"● onlayn":"shaxsiy chat"):c.type==="group"?"Guruh · "+(c.members?.length??0)+" a’zo":"Kanal"}</small></span><small className="messenger-time">{c.last_message_at?new Date(c.last_message_at).toLocaleDateString():""}</small></button>)}{!filteredChats.length&&<p className="messenger-hint">Hozircha chat yo‘q. Odamlarni qidirib, suhbat boshlang.</p>}</div>}
     <button className="messenger-new" onClick={()=>setActivePanel("people")}><Plus size={17}/> Yangi suhbat</button>
    </aside>
    <main className={"messenger-chat "+(!active?"no-active":"")}>
-    {active?<><div className="messenger-chat-head"><button className="back-mobile" onClick={()=>setActive(null)}><ArrowLeft/></button><span className="messenger-avatar">{active.other?.avatar_url&&active.type==="direct"?<img src={active.other.avatar_url}/>:active.type==="group"?<Users/>:active.type==="channel"?<Megaphone/>:activeName.slice(0,1)}</span><span><b>{activeName}</b><small>{active.type==="direct"?(online.includes(active.other?.id??"")?"onlayn":"shaxsiy suhbat"):active.type==="group"?"Guruh · "+(active.members?.length??0)+" a’zo":"Kanal · "+(active.members?.length??0)+" obunachi"}</small></span><div className="messenger-chat-tools"><button title="Audio/video qo‘ng‘iroqlar keyingi bosqichda WebRTC signaling bilan ulanadi" disabled><Video/></button><button title="Qo‘ng‘iroqlar keyingi bosqichda WebRTC signaling bilan ulanadi" disabled><MoreHorizontal/></button></div></div>
-     <div className="messenger-messages">{messages.map(m=><article key={m.id} className={"messenger-bubble "+(m.sender_id===userId?"mine":"")}>{m.sender_id!==userId&&<small>{profiles[m.sender_id]?.display_name??"Foydalanuvchi"}</small>}{editing===m.id?<div className="messenger-edit"><input value={editDraft} onChange={e=>setEditDraft(e.target.value)}/><button onClick={()=>void editMessage(m.id)}>Saqlash</button><button onClick={()=>setEditing(null)}>Bekor</button></div>:<p>{m.deleted_at?"Bu xabar o‘chirildi":m.body}</p>}<footer><time>{new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</time>{m.edited_at&&<time> · tahrirlangan</time>}{m.sender_id===userId&&!m.deleted_at&&<span className="messenger-msg-actions"><button title="Tahrirlash" onClick={()=>{setEditing(m.id);setEditDraft(m.body);}}><Pencil size={12}/></button><button title="O‘chirish" onClick={()=>void deleteMessage(m.id)}><Trash2 size={12}/></button></span>}<span className="messenger-reactions"><button onClick={()=>void reactToMessage(m.id,"👍")}>👍</button><button onClick={()=>void reactToMessage(m.id,"❤️")}>❤️</button></span></footer></article>)}{typing&&<small className="messenger-typing">yozmoqda…</small>}<div ref={messagesEnd}/></div>
-     <div className="messenger-composer"><input ref={fileRef} hidden type="file" accept="image/*,video/*,audio/*,.pdf,.txt" onChange={e=>{const f=e.target.files?.[0];if(f)void uploadAttachment(f);e.currentTarget.value="";}}/><button title="Rasm, video yoki fayl" disabled={uploadBusy} onClick={()=>fileRef.current?.click()}><Paperclip/></button><input value={draft} onChange={e=>{setDraft(e.target.value);sendTyping();}} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();void sendMessage();}}} placeholder={active.type==="channel"&&active.role==="member"?"Kanalga faqat admin post joylaydi":"Xabar yozing…"} disabled={active.type==="channel"&&active.role==="member"}/><button title="Emoji" onClick={()=>setDraft(v=>v+" 🙂")}><Smile/></button><button className="send" onClick={()=>void sendMessage()} disabled={!draft.trim()}><Send size={18}/></button></div>
+    {active?<><div className="messenger-chat-head"><button className="back-mobile" onClick={()=>setActive(null)}><ArrowLeft/></button><span className="messenger-avatar">{active.other?.avatar_url&&active.type==="direct"?<img src={active.other.avatar_url}/>:active.type==="group"?<Users/>:active.type==="channel"?<Megaphone/>:activeName.slice(0,1)}</span><span><b>{activeName}</b><small>{active.type==="direct"?(online.includes(active.other?.id??"")?"onlayn":"shaxsiy suhbat"):active.type==="group"?"Guruh · "+(active.members?.length??0)+" a’zo":"Kanal · "+(active.members?.length??0)+" obunachi"}</small></span><div className="messenger-chat-tools">{active.type==="group"&&<button title="A’zolarni boshqarish" onClick={()=>{const member=active.members?.find(x=>x.id!==userId);if(member)void manageMember(member);}}><Users/></button>}<button title="Shikoyat qilish" onClick={()=>void reportUser()}><Flag/></button>{active.type==="direct"&&<button title="Bloklash" onClick={()=>void blockUser()}><Ban/></button>}<button title="Audio/video qo‘ng‘iroq: signaling tayyor, WebRTC media serveri sozlanmagan" disabled><Video/></button></div></div>
+     <div className="messenger-messages">{messages.map(m=><article key={m.id} className={"messenger-bubble "+(m.sender_id===userId?"mine":"")}>{m.sender_id!==userId&&<small>{profiles[m.sender_id]?.display_name??"Foydalanuvchi"}</small>}{m.reply_to_id&&<small className="messenger-reply-ref">Javob xabari</small>}{editing===m.id?<div className="messenger-edit"><input value={editDraft} onChange={e=>setEditDraft(e.target.value)}/><button onClick={()=>void editMessage(m.id)}>Saqlash</button><button onClick={()=>setEditing(null)}>Bekor</button></div>:<p>{m.deleted_at?"Bu xabar o‘chirildi":m.body}</p>}{attachments[m.id]&&<div className="messenger-attachment">{attachments[m.id].mime.startsWith("image/")?<a href={attachments[m.id].url} target="_blank" rel="noreferrer"><img src={attachments[m.id].url} alt={attachments[m.id].name}/></a>:attachments[m.id].mime.startsWith("video/")?<video controls src={attachments[m.id].url}/>:attachments[m.id].mime.startsWith("audio/")?<audio controls src={attachments[m.id].url}/>:<a href={attachments[m.id].url} target="_blank" rel="noreferrer"><Download size={14}/> {attachments[m.id].name}</a>}</div>}<footer><time>{new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</time>{m.edited_at&&<time> · tahrirlangan</time>}{m.sender_id===userId&&!m.deleted_at&&<span className="messenger-msg-actions"><button title="Tahrirlash" onClick={()=>{setEditing(m.id);setEditDraft(m.body);}}><Pencil size={12}/></button><button title="O‘chirish" onClick={()=>void deleteMessage(m.id)}><Trash2 size={12}/></button></span>}<span className="messenger-reactions"><button title="Javob berish" onClick={()=>setReplying(m)}><Reply size={12}/></button><button title="Uzatish" onClick={()=>void forwardMessage(m)}><Forward size={12}/></button><button title="Mahkamlash" onClick={()=>void togglePin(m)}><Pin size={12} color={pinned.includes(m.id)?"#55ddff":"currentColor"}/></button><button onClick={()=>void reactToMessage(m.id,"👍")}>👍</button><button onClick={()=>void reactToMessage(m.id,"❤️")}>❤️</button></span></footer></article>)}{typing&&<small className="messenger-typing">yozmoqda…</small>}<div ref={messagesEnd}/></div>
+     <div className="messenger-composer">{replying&&<div className="messenger-replying">Javob: {replying.body.slice(0,70)} <button onClick={()=>setReplying(null)}><X size={13}/></button></div>}<input ref={fileRef} hidden type="file" accept="image/*,video/*,audio/*,.pdf,.txt" onChange={e=>{const f=e.target.files?.[0];if(f)void uploadAttachment(f);e.currentTarget.value="";}}/><button title="Rasm, video yoki fayl" disabled={uploadBusy} onClick={()=>fileRef.current?.click()}><Paperclip/></button><input value={draft} onChange={e=>{setDraft(e.target.value);sendTyping();}} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();void sendMessage();}}} placeholder={active.type==="channel"&&active.role==="member"?"Kanalga faqat admin post joylaydi":"Xabar yozing…"} disabled={active.type==="channel"&&active.role==="member"}/><button title="Emoji" onClick={()=>setDraft(v=>v+" 🙂")}><Smile/></button><button className="send" onClick={()=>void sendMessage()} disabled={!draft.trim()}><Send size={18}/></button></div>
     </>:<div className="messenger-empty"><MessageCircle size={42}/><h2>Suhbatni tanlang</h2><p>Chap tomondan chat oching yoki yangi odam qidirib yozing.</p><button onClick={()=>setActivePanel("people")}><Plus size={16}/> Suhbat boshlash</button></div>}
    </main>
   </div>}
   {showCreate&&<div className="messenger-modal-backdrop"><div className="messenger-modal"><button className="modal-close" onClick={()=>setShowCreate(null)}><X/></button><small>YANGI {showCreate==="group"?"GURUH":"KANAL"}</small><h2>{showCreate==="group"?"Guruh yaratish":"Kanal yaratish"}</h2><label>Nomi<input value={newTitle} onChange={e=>setNewTitle(e.target.value)} maxLength={80} placeholder="Masalan: English Club"/></label><label>Tavsif<textarea value={newDescription} onChange={e=>setNewDescription(e.target.value)} maxLength={500} placeholder="Qisqacha ma’lumot..."/></label><button className="messenger-primary" disabled={busy||!newTitle.trim()} onClick={()=>void createSpace()}>{busy?"Yaratilmoqda…":"Yaratish"}</button></div></div>}
-  <div className="messenger-footnote"><ShieldAlert size={13}/> Maxfiy chatlar RLS orqali himoyalangan. Ovozli/video qo‘ng‘iroqlar WebRTC serveri ulanmaguncha yoqilmagan.</div>
+  {storyViewer&&<div className="messenger-modal-backdrop" onClick={()=>setStoryViewer(null)}><div className="messenger-story-viewer" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setStoryViewer(null)}><X/></button>{storyViewer.story.media_type==="video"?<video controls autoPlay src={storyViewer.url}/>:<img src={storyViewer.url} alt="Story"/>}<h3>{storyViewer.story.profile?.display_name??"Story"}</h3><small><Eye size={13}/> Ko‘rganlar: {storyViewer.views.length}</small>{storyViewer.story.user_id===userId&&<ul>{storyViewer.views.map((v,i)=><li key={i}>{v}</li>)}</ul>}</div></div>}
+  <div className="messenger-footnote"><ShieldAlert size={13}/> Chatlar, guruhlar va media maxfiy RLS siyosatlari bilan himoyalangan. Qo‘ng‘iroq signaling qatlami tayyor; WebRTC media serveri ulanmaguncha qo‘ng‘iroq ishlamaydi.</div>
  </section>;
 }
