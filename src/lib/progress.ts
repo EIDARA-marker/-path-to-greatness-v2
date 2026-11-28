@@ -9,7 +9,8 @@ export async function saveLessonProgress(
   status: LessonStatus,
   score?: number,
 ): Promise<void> {
-  if (!supabaseClient || !lessonId) return;
+  const numericLessonId = numericLessonId;
+  if (!supabaseClient || !Number.isSafeInteger(numericLessonId) || numericLessonId <= 0) return;
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
   if (!user) return;
@@ -20,7 +21,7 @@ export async function saveLessonProgress(
       .select("status")
       .eq("user_id", user.id)
       .eq("lesson_kind", lessonKind)
-      .eq("lesson_id", Number(lessonId))
+      .eq("lesson_id", numericLessonId)
       .maybeSingle();
     if (lookupError) throw lookupError;
     if (existing?.status === "completed") return;
@@ -29,7 +30,7 @@ export async function saveLessonProgress(
   const payload = {
     user_id: user.id,
     lesson_kind: lessonKind,
-    lesson_id: Number(lessonId),
+    lesson_id: numericLessonId,
     status,
     score: typeof score === "number" ? Math.max(0, Math.min(100, Math.round(score))) : null,
     last_seen_at: new Date().toISOString(),
@@ -45,13 +46,13 @@ export async function saveLessonProgress(
       .select("id")
       .eq("user_id", user.id)
       .eq("item_type", lessonKind)
-      .eq("item_id", Number(lessonId))
+      .eq("item_id", numericLessonId)
       .maybeSingle();
     if (reviewLookupError) throw reviewLookupError;
     const reviewPayload = {
       user_id: user.id,
       item_type: lessonKind,
-      item_id: Number(lessonId),
+      item_id: numericLessonId,
       due_at: new Date().toISOString(),
       interval_days: 0,
       repetitions: 0,
