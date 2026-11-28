@@ -1702,72 +1702,534 @@
       "title": "A1: Prepositions of place",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Joy predloglari narsa yoki shaxsning qayerda joylashganini ko‘rsatadi. In — ichida, on — ustida, under — ostida, next to — yonida, behind — orqasida, in front of — oldida, between — orasida ma’nolarini beradi. Predlog tanlashda narsalarning o‘zaro joylashuvi muhim.",
+      "structure": "Subject + be + preposition of place + noun. Example: The keys are on the table.",
+      "whenToUse": "Joylashuv, manzil yoki buyumlarning bir-biriga nisbatan o‘rnini aytganda.",
+      "examples": [
+        {
+          "en": "The cat is under the chair.",
+          "uz": "Mushuk stulning ostida."
+        },
+        {
+          "en": "The bank is next to the supermarket.",
+          "uz": "Bank supermarketning yonida."
+        },
+        {
+          "en": "My bag is in front of the door.",
+          "uz": "Sumkam eshikning oldida."
+        },
+        {
+          "en": "The school is between the park and the library.",
+          "uz": "Maktab park va kutubxona orasida."
+        }
+      ],
+      "commonMistakes": [
+        "The picture is in the wall — odatda xato; The picture is on the wall — to‘g‘ri.",
+        "Behind of the house — xato; behind the house — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Where is the book? It is ___ the bag.",
+          "options": [
+            "in",
+            "at",
+            "between",
+            "behind"
+          ],
+          "answer": "in",
+          "explanationUz": "In ichkarida joylashganini bildiradi."
+        },
+        {
+          "question": "The shoes are ___ the bed.",
+          "options": [
+            "under",
+            "between",
+            "in front",
+            "next"
+          ],
+          "answer": "under",
+          "explanationUz": "Under — ostida."
+        },
+        {
+          "question": "The bank is ___ the post office and the café.",
+          "options": [
+            "between",
+            "on",
+            "in",
+            "under"
+          ],
+          "answer": "between",
+          "explanationUz": "Between ikki narsa orasida ishlatiladi."
+        },
+        {
+          "question": "The picture is ___ the wall.",
+          "options": [
+            "on",
+            "in",
+            "under",
+            "between"
+          ],
+          "answer": "on",
+          "explanationUz": "Devorga osilgan rasm uchun on ishlatiladi."
+        },
+        {
+          "question": "My school is ___ to the park.",
+          "options": [
+            "next",
+            "between",
+            "under",
+            "behind of"
+          ],
+          "answer": "next",
+          "explanationUz": "Next to — yonida."
+        }
+      ]
     },
     {
       "id": 22,
       "title": "A1: Prepositions of time",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Vaqt predloglaridan at aniq soat va qisqa vaqt nuqtalari bilan, on kun va sanalar bilan, in oylar, yillar, fasllar va kun qismlari bilan ishlatiladi. Masalan: at 7 o'clock, on Monday, in July, in 2026, in the morning. Last, next, every, this kabi so‘zlardan oldin odatda predlog qo‘yilmaydi.",
+      "structure": "at + clock time; on + day/date; in + month/year/season/part of day.",
+      "whenToUse": "Voqea qachon sodir bo‘lishini aniq ko‘rsatganda.",
+      "examples": [
+        {
+          "en": "The lesson starts at nine.",
+          "uz": "Dars soat to‘qqizda boshlanadi."
+        },
+        {
+          "en": "We have English on Friday.",
+          "uz": "Bizda juma kuni ingliz tili darsi bor."
+        },
+        {
+          "en": "My birthday is in May.",
+          "uz": "Tug‘ilgan kunim may oyida."
+        },
+        {
+          "en": "I visited them last week.",
+          "uz": "Men ularnikiga o‘tgan hafta bordim."
+        }
+      ],
+      "commonMistakes": [
+        "In Monday — xato; on Monday — to‘g‘ri.",
+        "At the morning — xato; in the morning — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "The train leaves ___ 6:30.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "to"
+          ],
+          "answer": "at",
+          "explanationUz": "At aniq soat bilan ishlatiladi."
+        },
+        {
+          "question": "We have a test ___ Tuesday.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "by"
+          ],
+          "answer": "on",
+          "explanationUz": "On hafta kunlari bilan ishlatiladi."
+        },
+        {
+          "question": "My family travels ___ August.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "for"
+          ],
+          "answer": "in",
+          "explanationUz": "In oylar bilan ishlatiladi."
+        },
+        {
+          "question": "She was born ___ 2012.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "from"
+          ],
+          "answer": "in",
+          "explanationUz": "In yillar bilan ishlatiladi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "in last week",
+            "on last week",
+            "last week",
+            "at last week"
+          ],
+          "answer": "last week",
+          "explanationUz": "Last week oldidan predlog ishlatilmaydi."
+        }
+      ]
     },
     {
       "id": 23,
       "title": "A1: Countable and uncountable nouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Countable nouns dona-dona sanaladi va birlik/ko‘plik shakliga ega: a book, two books. Uncountable nouns odatda modda, tushuncha yoki umumiy miqdorni bildiradi va odatda ko‘plik -s shaklini olmaydi: water, rice, information. Countable birlik ot oldidan a/an, uncountable ot oldidan esa odatda a/an qo‘yilmaydi.",
+      "structure": "a/an + singular countable noun; number + plural countable noun; some/much + uncountable noun.",
+      "whenToUse": "Narsalarni sanash mumkinligi, miqdori va birlik-ko‘pligini ifodalaganda.",
+      "examples": [
+        {
+          "en": "I have three books.",
+          "uz": "Menda uchta kitob bor."
+        },
+        {
+          "en": "There is some water in the bottle.",
+          "uz": "Shishada biroz suv bor."
+        },
+        {
+          "en": "We need information.",
+          "uz": "Bizga ma’lumot kerak."
+        },
+        {
+          "en": "She bought an apple and some rice.",
+          "uz": "U bitta olma va biroz guruch sotib oldi."
+        }
+      ],
+      "commonMistakes": [
+        "Two informations — xato; two pieces of information — to‘g‘ri.",
+        "A water — odatda xato; some water yoki a bottle of water — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Which noun is uncountable?",
+          "options": [
+            "chair",
+            "apple",
+            "information",
+            "student"
+          ],
+          "answer": "information",
+          "explanationUz": "Information odatda sanalmaydigan ot."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "three rice",
+            "three books",
+            "a books",
+            "an water"
+          ],
+          "answer": "three books",
+          "explanationUz": "Book sanaladi va ko‘plikda books bo‘ladi."
+        },
+        {
+          "question": "Complete: There is ___ milk in the fridge.",
+          "options": [
+            "a",
+            "an",
+            "some",
+            "many"
+          ],
+          "answer": "some",
+          "explanationUz": "Milk sanalmaydi; some ishlatish mumkin."
+        },
+        {
+          "question": "Which is correct?",
+          "options": [
+            "two informations",
+            "two pieces of information",
+            "an information (general)",
+            "many information"
+          ],
+          "answer": "two pieces of information",
+          "explanationUz": "Information sanalmaydi; piece of information deyiladi."
+        },
+        {
+          "question": "Choose the correct article: ___ orange",
+          "options": [
+            "a",
+            "an",
+            "some",
+            "many"
+          ],
+          "answer": "an",
+          "explanationUz": "Orange unli tovush bilan boshlanadi va birlikda sanaladi."
+        }
+      ]
     },
     {
       "id": 24,
       "title": "A1: Some/any",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Some odatda ijobiy gaplarda, any esa inkor va savollarda ishlatiladi. Iltimos yoki taklif bildiruvchi ayrim savollarda, ayniqsa yes javobi kutilganda, some ishlatilishi mumkin: Would you like some tea? Some/any sanaladigan ko‘plik otlar va sanalmaydigan otlar bilan qo‘llanadi.",
+      "structure": "Affirmative: some + plural/uncountable noun. Negative/question: any + plural/uncountable noun. Offer: Would you like some ...?",
+      "whenToUse": "Noma’lum yoki aniq ko‘rsatilmagan miqdorni aytganda, so‘raganda yoki taklif qilganda.",
+      "examples": [
+        {
+          "en": "There are some apples on the table.",
+          "uz": "Stol ustida bir nechta olma bor."
+        },
+        {
+          "en": "We haven't got any milk.",
+          "uz": "Bizda umuman sut yo‘q."
+        },
+        {
+          "en": "Do you have any questions?",
+          "uz": "Savollaring bormi?"
+        },
+        {
+          "en": "Would you like some water?",
+          "uz": "Biroz suv xohlaysizmi?"
+        }
+      ],
+      "commonMistakes": [
+        "I don't have some money — odatiy inkorda xato; I don't have any money — to‘g‘ri.",
+        "Would you like any tea? — taklifda odatda some tabiiyroq."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "There are ___ oranges in the bowl.",
+          "options": [
+            "some",
+            "any",
+            "much",
+            "a"
+          ],
+          "answer": "some",
+          "explanationUz": "Ijobiy gapda some."
+        },
+        {
+          "question": "I don't have ___ brothers.",
+          "options": [
+            "some",
+            "any",
+            "a",
+            "much"
+          ],
+          "answer": "any",
+          "explanationUz": "Inkor gapda any."
+        },
+        {
+          "question": "Do you need ___ help?",
+          "options": [
+            "some",
+            "any",
+            "many",
+            "a"
+          ],
+          "answer": "any",
+          "explanationUz": "Oddiy savolda any ishlatiladi."
+        },
+        {
+          "question": "Would you like ___ coffee?",
+          "options": [
+            "any",
+            "some",
+            "many",
+            "a"
+          ],
+          "answer": "some",
+          "explanationUz": "Taklifda some tabiiy."
+        },
+        {
+          "question": "We have ___ bread, so we can make sandwiches.",
+          "options": [
+            "some",
+            "any",
+            "many",
+            "an"
+          ],
+          "answer": "some",
+          "explanationUz": "Ijobiy gapda sanalmaydigan bread bilan some."
+        }
+      ]
     },
     {
       "id": 25,
       "title": "A1: Much/many/a lot of",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Many sanaladigan ko‘plik otlar bilan, much sanalmaydigan otlar bilan ishlatiladi. A lot of ikkala turdagi ot bilan ham qo‘llanadi va ijobiy gaplarda juda keng tarqalgan. Much va many savol hamda inkor gaplarda ko‘p ishlatiladi; how much/how many miqdorni so‘raydi.",
+      "structure": "many + plural countable noun; much + uncountable noun; a lot of + either type.",
+      "whenToUse": "Miqdor haqida gapirganda yoki qancha ekanini so‘raganda.",
+      "examples": [
+        {
+          "en": "How many students are in your class?",
+          "uz": "Sinfingda nechta o‘quvchi bor?"
+        },
+        {
+          "en": "How much water do you drink?",
+          "uz": "Qancha suv ichasan?"
+        },
+        {
+          "en": "There are a lot of books in the library.",
+          "uz": "Kutubxonada juda ko‘p kitoblar bor."
+        },
+        {
+          "en": "We don't have much time.",
+          "uz": "Bizda ko‘p vaqt yo‘q."
+        }
+      ],
+      "commonMistakes": [
+        "Much students — xato; many students — to‘g‘ri.",
+        "How many money? — xato; How much money? — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "How ___ apples do you need?",
+          "options": [
+            "much",
+            "many",
+            "a lot",
+            "any"
+          ],
+          "answer": "many",
+          "explanationUz": "Apples sanaladigan ko‘plik ot."
+        },
+        {
+          "question": "How ___ sugar is in the tea?",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "a number"
+          ],
+          "answer": "much",
+          "explanationUz": "Sugar sanalmaydigan ot."
+        },
+        {
+          "question": "There are ___ people at the station.",
+          "options": [
+            "much",
+            "many",
+            "a lot of",
+            "any of"
+          ],
+          "answer": "a lot of",
+          "explanationUz": "A lot of ko‘plik sanaladigan ot bilan ishlaydi."
+        },
+        {
+          "question": "We haven't got ___ time.",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "a number"
+          ],
+          "answer": "much",
+          "explanationUz": "Time bu ma’noda sanalmaydi."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "How many milk?",
+            "How much milk?",
+            "How much bottles?",
+            "How many water?"
+          ],
+          "answer": "How much milk?",
+          "explanationUz": "Milk sanalmaydi, much ishlatiladi."
+        }
+      ]
     },
     {
       "id": 26,
       "title": "A1: Basic adjectives and word order",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": null,
-      "structure": null,
-      "whenToUse": null,
-      "examples": [],
-      "commonMistakes": [],
-      "contentStatus": "lesson_explanation_pending"
+      "explanationUz": "Sifat otning belgisini bildiradi. Ingliz tilida sifat odatda otdan oldin keladi: a beautiful house. Be fe’lidan keyin ham kelishi mumkin: The house is beautiful. Sifatlar odatda ko‘plik qo‘shimchasini olmaydi va artikl/egalik so‘zlari bilan ot oldida tartibga rioya qiladi.",
+      "structure": "Determiner + adjective + noun; subject + be + adjective.",
+      "whenToUse": "Odam, joy, buyum yoki holatning qanday ekanini tasvirlaganda.",
+      "examples": [
+        {
+          "en": "She has a small blue bag.",
+          "uz": "Uning kichkina ko‘k sumkasi bor."
+        },
+        {
+          "en": "The lesson is interesting.",
+          "uz": "Dars qiziqarli."
+        },
+        {
+          "en": "They live in a modern house.",
+          "uz": "Ular zamonaviy uyda yashaydi."
+        },
+        {
+          "en": "My new shoes are comfortable.",
+          "uz": "Yangi oyoq kiyimlarim qulay."
+        }
+      ],
+      "commonMistakes": [
+        "A car red — xato; a red car — to‘g‘ri.",
+        "The bags are reds — xato; the bags are red — to‘g‘ri."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
+          "question": "Choose the correct word order.",
+          "options": [
+            "a car red",
+            "a red car",
+            "red a car",
+            "a car reds"
+          ],
+          "answer": "a red car",
+          "explanationUz": "Sifat odatda otdan oldin keladi."
+        },
+        {
+          "question": "Complete: The film is ___.",
+          "options": [
+            "interest",
+            "interesting",
+            "interestingly",
+            "interests"
+          ],
+          "answer": "interesting",
+          "explanationUz": "Be fe’lidan keyin sifat keladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She has blue a bag.",
+            "She has a blue bag.",
+            "She has a bag blue.",
+            "She has blues bag."
+          ],
+          "answer": "She has a blue bag.",
+          "explanationUz": "Artikl + sifat + ot tartibi."
+        },
+        {
+          "question": "Which adjective is correct for plural nouns?",
+          "options": [
+            "The cars are reds.",
+            "The cars are red.",
+            "The cars is red.",
+            "The cars are redly."
+          ],
+          "answer": "The cars are red.",
+          "explanationUz": "Sifat odatda ko‘plik -s olmaydi."
+        },
+        {
+          "question": "Complete: It is a ___ house.",
+          "options": [
+            "beautiful",
+            "beautifully",
+            "beauty",
+            "beautify"
+          ],
+          "answer": "beautiful",
+          "explanationUz": "Otni tasvirlash uchun sifat ishlatiladi."
+        }
+      ]
     },
     {
       "id": 27,
