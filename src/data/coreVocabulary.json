@@ -7810,10 +7810,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "qishloq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A small community in the countryside, smaller than a town.",
+      "exampleEn": "My grandparents live in a quiet village.",
+      "exampleUz": "Buvam va bobom sokin qishloqda yashaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 602,
@@ -7823,10 +7823,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "uchrashmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To come together with someone, often by arrangement or for the first time.",
+      "exampleEn": "Let's meet outside the library.",
+      "exampleUz": "Keling, kutubxona tashqarisida uchrashamiz.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 603,
@@ -7849,10 +7849,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "sotib olmoq",
-      "definitionEn": null,
-      "exampleEn": "I want to buy a book.",
-      "exampleUz": "Men kitob sotib olmoqchiman.",
-      "contentStatus": "translation_and_example_added"
+      "definitionEn": "To get something by paying money for it.",
+      "exampleEn": "I need to buy a new notebook.",
+      "exampleUz": "Menga yangi daftar sotib olish kerak.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 605,
@@ -7875,10 +7875,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "yechmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To find an answer to a problem or a way to deal with a difficult situation.",
+      "exampleEn": "Can you solve this maths problem?",
+      "exampleUz": "Bu matematik masalani yecha olasizmi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 607,
@@ -7914,10 +7914,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "itarmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To use force to move something away from you.",
+      "exampleEn": "Push the door gently.",
+      "exampleUz": "Eshikni sekin itaring.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 610,
@@ -7940,10 +7940,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "paragraf",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A section of writing that deals with one main idea.",
+      "exampleEn": "Write one paragraph about your hometown.",
+      "exampleUz": "Ona shahringiz haqida bitta paragraf yozing.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 612,
@@ -8005,10 +8005,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tasvirlamoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To say or write what someone or something is like.",
+      "exampleEn": "Describe your favourite place.",
+      "exampleUz": "Sevimli joyingizni tasvirlab bering.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 617,
@@ -8018,10 +8018,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "ovqat pishirmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To prepare food by heating it.",
+      "exampleEn": "My father likes to cook dinner.",
+      "exampleUz": "Dadam kechki ovqat tayyorlashni yoqtiradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 618,
@@ -8096,10 +8096,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "xavfsiz",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Not in danger or likely to be harmed.",
+      "exampleEn": "Keep your passport in a safe place.",
+      "exampleUz": "Pasportingizni xavfsiz joyda saqlang.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 624,
@@ -8109,10 +8109,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "mushuk",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A small animal with fur, whiskers, and sharp claws, often kept as a pet.",
+      "exampleEn": "The cat is sleeping on the sofa.",
+      "exampleUz": "Mushuk divanda uxlayapti.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 625,
@@ -8161,10 +8161,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "qonun",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An official rule made by a government that people must obey.",
+      "exampleEn": "Everyone must follow the law.",
+      "exampleUz": "Hamma qonunga rioya qilishi kerak.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 629,
@@ -8187,10 +8187,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "sohil",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The land beside the sea or ocean.",
+      "exampleEn": "We spent our holiday on the coast.",
+      "exampleUz": "Ta’tilimizni dengiz sohilida o‘tkazdik.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 631,
@@ -8200,10 +8200,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "nusxa ko‘chirmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To make something that is the same as an original; or a duplicate.",
+      "exampleEn": "Please copy the sentence into your notebook.",
+      "exampleUz": "Iltimos, gapni daftaringizga ko‘chiring.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 632,
@@ -8239,10 +8239,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "baland",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having a greater than average height.",
+      "exampleEn": "That is a tall building.",
+      "exampleUz": "Bu baland bino.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 635,
@@ -8252,10 +8252,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "qum",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Tiny grains of rock found on beaches and in deserts.",
+      "exampleEn": "The children built a sandcastle.",
+      "exampleUz": "Bolalar qumdan qal’a yasashdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 636,
@@ -8265,10 +8265,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tuproq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The top layer of earth in which plants grow.",
+      "exampleEn": "Good soil helps plants grow.",
+      "exampleUz": "Yaxshi tuproq o‘simliklarning o‘sishiga yordam beradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 637,
@@ -8304,10 +8304,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "barmoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "One of the five long parts at the end of a hand.",
+      "exampleEn": "She pointed at the map with her finger.",
+      "exampleUz": "U xaritani barmog‘i bilan ko‘rsatdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 640,
@@ -8330,10 +8330,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "qiymat",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "How much something is worth or how important it is.",
+      "exampleEn": "Education has great value.",
+      "exampleUz": "Ta’lim juda katta ahamiyatga ega.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 642,
@@ -8395,10 +8395,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tabiiy",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Existing in nature and not made by people; normal or expected.",
+      "exampleEn": "This area is famous for its natural beauty.",
+      "exampleUz": "Bu hudud tabiiy go‘zalligi bilan mashhur.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 647,
@@ -8408,10 +8408,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "ko‘rinish; qarash",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "What you can see from a particular place; or an opinion.",
+      "exampleEn": "The hotel room has a beautiful view.",
+      "exampleUz": "Mehmonxona xonasidan chiroyli manzara ko‘rinadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 648,
@@ -8421,10 +8421,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "sezgi; ma’no",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "One of the abilities to see, hear, smell, taste, or touch; or a meaning.",
+      "exampleEn": "Dogs have a strong sense of smell.",
+      "exampleUz": "Itlarning hid bilish sezgisi kuchli.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 649,
@@ -8447,10 +8447,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "boshqa",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "In addition to or different from the person or thing already mentioned.",
+      "exampleEn": "Would you like anything else?",
+      "exampleUz": "Yana boshqa biror narsa xohlaysizmi?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 651,
@@ -8486,10 +8486,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "holat; kelishik",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A particular situation or example; or a container for something.",
+      "exampleEn": "In this case, we should wait.",
+      "exampleUz": "Bu holatda kutishimiz kerak.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 654,
@@ -8499,10 +8499,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "o‘rta",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The central part or point of something.",
+      "exampleEn": "The school is in the middle of the town.",
+      "exampleUz": "Maktab shaharning o‘rtasida joylashgan.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 655,
@@ -8511,11 +8511,11 @@
       "level": "B2",
       "unit": 7,
       "unitTitle": "Core English 7",
-      "translationUz": null,
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "needs_lexical_content"
+      "translationUz": "o‘ldirmoq",
+      "definitionEn": "To cause a living thing to die.",
+      "exampleEn": "The story explains how pollution can kill fish.",
+      "exampleUz": "Hikoyada ifloslanish baliqlarning nobud bo‘lishiga sabab bo‘lishi tushuntiriladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 656,
@@ -8525,10 +8525,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "o‘g‘il",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A person's male child.",
+      "exampleEn": "Their son is learning to play the piano.",
+      "exampleUz": "Ularning o‘g‘li pianino chalishni o‘rganyapti.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 657,
@@ -8538,10 +8538,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "ko‘l",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A large area of water surrounded by land.",
+      "exampleEn": "We went boating on the lake.",
+      "exampleUz": "Biz ko‘lda qayiqda sayr qildik.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 658,
@@ -8551,10 +8551,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "lahza",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A very short period of time.",
+      "exampleEn": "Please wait a moment.",
+      "exampleUz": "Iltimos, bir lahza kuting.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 659,
@@ -8590,10 +8590,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "bahor; prujina",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The season between winter and summer; or a coiled piece of metal.",
+      "exampleEn": "Flowers begin to grow in spring.",
+      "exampleUz": "Bahorda gullar o‘sa boshlaydi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 662,
@@ -8616,10 +8616,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "bola",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A young person who is not yet an adult.",
+      "exampleEn": "Every child needs time to play.",
+      "exampleUz": "Har bir bolaga o‘ynash uchun vaqt kerak.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 664,
@@ -8655,10 +8655,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "millat",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A country and the people who live in it.",
+      "exampleEn": "The nation celebrated an important holiday.",
+      "exampleUz": "Xalq muhim bayramni nishonladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 667,
@@ -8681,10 +8681,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "sut",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A white liquid produced by mammals and used as food.",
+      "exampleEn": "She drinks a glass of milk every morning.",
+      "exampleUz": "U har kuni ertalab bir stakan sut ichadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 669,
@@ -8694,10 +8694,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tezlik",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "How fast someone or something moves or operates.",
+      "exampleEn": "The train travels at high speed.",
+      "exampleUz": "Poyezd yuqori tezlikda harakatlanadi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 670,
@@ -8707,10 +8707,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "usul",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A particular way of doing something.",
+      "exampleEn": "This method makes learning easier.",
+      "exampleUz": "Bu usul o‘rganishni osonlashtiradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 671,
@@ -8733,10 +8733,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "to‘lamoq",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "To give money in exchange for goods, services, or work.",
+      "exampleEn": "I will pay for the tickets online.",
+      "exampleUz": "Chiptalar uchun internet orqali to‘layman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 673,
@@ -8746,10 +8746,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "yosh",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The number of years someone has lived or something has existed.",
+      "exampleEn": "What is the age of this building?",
+      "exampleUz": "Bu binoning yoshi qancha?",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 674,
@@ -8798,10 +8798,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "hayrat",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An unexpected event or feeling caused by something unexpected.",
+      "exampleEn": "The party was a wonderful surprise.",
+      "exampleUz": "Bazm ajoyib kutilmagan sovg‘a bo‘ldi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 678,
@@ -8811,10 +8811,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tinch",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Making little or no noise; calm.",
+      "exampleEn": "The library is usually quiet.",
+      "exampleUz": "Kutubxona odatda tinch bo‘ladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 679,
@@ -8824,10 +8824,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tosh",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A small piece of rock or hard mineral material.",
+      "exampleEn": "He picked up a smooth stone.",
+      "exampleUz": "U silliq toshni oldi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 680,
@@ -8863,10 +8863,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "salqin",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Slightly cold; also fashionable or impressive in informal speech.",
+      "exampleEn": "The evening air is cool.",
+      "exampleUz": "Kechki havo salqin.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 683,
@@ -8876,10 +8876,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "dizayn",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A plan or drawing showing how something will look or work.",
+      "exampleEn": "She made a design for the school poster.",
+      "exampleUz": "U maktab e’loni uchun dizayn tayyorladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 684,
@@ -8889,10 +8889,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "kambag‘al",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Having little money; or low in quality or ability.",
+      "exampleEn": "The charity helps poor families.",
+      "exampleUz": "Xayriya tashkiloti kam ta’minlangan oilalarga yordam beradi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 685,
@@ -8915,10 +8915,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tajriba",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A scientific test carried out to discover or prove something.",
+      "exampleEn": "The students did a simple science experiment.",
+      "exampleUz": "O‘quvchilar oddiy ilmiy tajriba o‘tkazishdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 687,
@@ -8941,10 +8941,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "kalit",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A small shaped piece of metal used to open a lock; or something important to success.",
+      "exampleEn": "I cannot find my house key.",
+      "exampleUz": "Uyimning kalitini topa olmayapman.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 689,
@@ -8967,10 +8967,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "bitta; yolg‘iz",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "Only one; or not married.",
+      "exampleEn": "There is a single seat left.",
+      "exampleUz": "Faqat bitta joy qoldi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 691,
@@ -9019,10 +9019,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "teri",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The outer covering of a person's or animal's body.",
+      "exampleEn": "The skin protects the body.",
+      "exampleUz": "Teri tanani himoya qiladi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 695,
@@ -9032,10 +9032,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "tabassum",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A happy expression made by turning up the corners of the mouth.",
+      "exampleEn": "Her smile made everyone feel welcome.",
+      "exampleUz": "Uning tabassumi hammaga o‘zini xush kelgandek his qildirdi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 696,
@@ -9058,10 +9058,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "teshik",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "An empty space or opening in something solid.",
+      "exampleEn": "There is a hole in my pocket.",
+      "exampleUz": "Cho‘ntagimda teshik bor.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 698,
@@ -9071,10 +9071,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "savdo",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "The activity of buying, selling, or exchanging goods and services.",
+      "exampleEn": "Trade between the two countries is growing.",
+      "exampleUz": "Ikki mamlakat o‘rtasidagi savdo rivojlanmoqda.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 699,
@@ -9097,10 +9097,10 @@
       "unit": 7,
       "unitTitle": "Core English 7",
       "translationUz": "safar",
-      "definitionEn": null,
-      "exampleEn": null,
-      "exampleUz": null,
-      "contentStatus": "translation_added"
+      "definitionEn": "A journey to a place and back, usually for a short time.",
+      "exampleEn": "Our class went on a trip to the museum.",
+      "exampleUz": "Sinfimiz muzeyga sayohat qildi.",
+      "contentStatus": "reviewed_core_content"
     },
     {
       "id": 701,
