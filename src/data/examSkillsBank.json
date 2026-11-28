@@ -1,0 +1,301 @@
+{
+  "note": "Original exam-style practice questions and prompts, not copied from proprietary live tests.",
+  "items": [
+    {
+      "type": "reading",
+      "id": "read-a2-01",
+      "level": "A2",
+      "title": "A New Routine",
+      "passage": "Maya started a new routine last month. She walks to school three days a week and reads for twenty minutes before bed. At first, she found it difficult to stop using her phone in the evening. Now she keeps it in another room, so she can focus. She says she sleeps better and feels more prepared for her lessons.",
+      "questions": [
+        {
+          "q": "When did Maya start her routine?",
+          "choices": [
+            "Last week",
+            "Last month",
+            "Last year",
+            "Yesterday"
+          ],
+          "answer": 1,
+          "explanationUz": "Matnda last month deyiladi."
+        },
+        {
+          "q": "What does Maya do before bed?",
+          "choices": [
+            "Watches a film",
+            "Studies with friends",
+            "Reads for twenty minutes",
+            "Exercises"
+          ],
+          "answer": 2,
+          "explanationUz": "She reads for twenty minutes before bed."
+        },
+        {
+          "q": "Why does she keep her phone in another room?",
+          "choices": [
+            "To charge it",
+            "To focus better",
+            "To call her friends",
+            "To listen to music"
+          ],
+          "answer": 1,
+          "explanationUz": "Telefonni boshqa xonada qoldirish diqqati jamlanishiga yordam beradi."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "read-b1-01",
+      "level": "B1",
+      "title": "The Community Garden",
+      "passage": "When an unused piece of land in their neighborhood became a community garden, residents had different expectations. Some wanted fresh vegetables, while others hoped to meet their neighbors. After six months, the project had achieved both goals. People shared tools and advice, and children learned how plants grow. The organizers now plan to add a small outdoor library, although they need permission from the local council first.",
+      "questions": [
+        {
+          "q": "What was the land used for before?",
+          "choices": [
+            "A playground",
+            "A library",
+            "Nothing; it was unused",
+            "A market"
+          ],
+          "answer": 2,
+          "explanationUz": "It was an unused piece of land."
+        },
+        {
+          "q": "What was one result of the project?",
+          "choices": [
+            "Residents moved away",
+            "People met and shared skills",
+            "The council closed it",
+            "Children stopped visiting"
+          ],
+          "answer": 1,
+          "explanationUz": "Residents shared tools, advice and connected with each other."
+        },
+        {
+          "q": "What must organizers do before adding a library?",
+          "choices": [
+            "Buy new plants",
+            "Hire teachers",
+            "Get council permission",
+            "Build a fence"
+          ],
+          "answer": 2,
+          "explanationUz": "Permission from local council is needed."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "read-b2-01",
+      "level": "B2",
+      "title": "Rethinking Public Transport",
+      "passage": "Cities often respond to traffic congestion by widening roads, yet this can encourage more people to drive. A growing number of planners instead focus on reliable public transport, safe cycling routes and walkable neighborhoods. These changes do not happen overnight: residents may need time to adjust, and funding decisions can be controversial. However, when transport options are convenient and connected, people are more likely to leave their cars at home.",
+      "questions": [
+        {
+          "q": "What unintended effect can road widening have?",
+          "choices": [
+            "Fewer buses",
+            "More driving",
+            "Lower fares",
+            "Safer walking"
+          ],
+          "answer": 1,
+          "explanationUz": "Road expansion may encourage increased car use."
+        },
+        {
+          "q": "Which approach is favored by many planners?",
+          "choices": [
+            "More parking only",
+            "Removing all transport",
+            "Integrated transit and active travel",
+            "Wider roads everywhere"
+          ],
+          "answer": 2,
+          "explanationUz": "They favor connected transit, cycling and walkability."
+        },
+        {
+          "q": "What can make these changes difficult?",
+          "choices": [
+            "No residents",
+            "Adjustment time and contested funding",
+            "Too many bicycles",
+            "Weather only"
+          ],
+          "answer": 1,
+          "explanationUz": "The passage mentions adjustment and funding challenges."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "read-c1-01",
+      "level": "C1",
+      "title": "The Value of Deliberate Attention",
+      "passage": "In an environment engineered to reward rapid responses, sustained attention can appear inefficient. Yet complex tasks frequently demand the opposite: the willingness to remain with an unfamiliar problem long enough for its structure to emerge. This is not merely a matter of avoiding distraction. It involves selecting what deserves attention, tolerating uncertainty, and revising an initial interpretation when evidence contradicts it. The capacity to do so may be less visible than speed, but it is central to thoughtful decision-making.",
+      "questions": [
+        {
+          "q": "What is the central claim?",
+          "choices": [
+            "Speed is always harmful",
+            "Deep attention remains essential for complex tasks",
+            "Uncertainty should be avoided",
+            "Every task needs the same method"
+          ],
+          "answer": 1,
+          "explanationUz": "Murakkab vazifalarda davomli, chuqur e’tibor muhim."
+        },
+        {
+          "q": "What does 'tolerating uncertainty' imply here?",
+          "choices": [
+            "Refusing new evidence",
+            "Accepting that understanding may not be immediate",
+            "Making random guesses",
+            "Avoiding difficult tasks"
+          ],
+          "answer": 1,
+          "explanationUz": "Natija darhol aniq bo‘lmasa ham o‘rganishni davom ettirish."
+        },
+        {
+          "q": "The author contrasts sustained attention with…",
+          "choices": [
+            "Careful planning",
+            "Rapid responses",
+            "Evidence",
+            "Decision making"
+          ],
+          "answer": 1,
+          "explanationUz": "Matn tez javob berish odati bilan chuqur e’tiborni solishtiradi."
+        }
+      ]
+    },
+    {
+      "type": "speaking",
+      "id": "speak-a2-01",
+      "level": "A2",
+      "title": "Daily Life",
+      "prompt": "Describe your usual weekday. Say when you wake up, what you do, and what you enjoy.",
+      "followUps": [
+        "What is your favorite part of the day?",
+        "Do you prefer studying in the morning or evening? Why?"
+      ],
+      "durationSec": 60,
+      "criteria": [
+        "Task completion",
+        "Basic vocabulary",
+        "Clear sentences",
+        "Understandable pronunciation"
+      ]
+    },
+    {
+      "type": "speaking",
+      "id": "speak-b1-01",
+      "level": "B1",
+      "title": "A Memorable Experience",
+      "prompt": "Describe a memorable day or event. Explain what happened, who was there, and why you remember it.",
+      "followUps": [
+        "Would you change anything about that day?",
+        "What did you learn from the experience?"
+      ],
+      "durationSec": 90,
+      "criteria": [
+        "Organization",
+        "Past-tense accuracy",
+        "Vocabulary range",
+        "Fluency"
+      ]
+    },
+    {
+      "type": "speaking",
+      "id": "speak-b2-01",
+      "level": "B2",
+      "title": "Technology and Learning",
+      "prompt": "Discuss how technology has changed the way people learn. Give examples and explain both benefits and challenges.",
+      "followUps": [
+        "Can technology replace teachers?",
+        "How can learners avoid distraction?"
+      ],
+      "durationSec": 120,
+      "criteria": [
+        "Developed ideas",
+        "Examples",
+        "Coherent argument",
+        "Language range"
+      ]
+    },
+    {
+      "type": "speaking",
+      "id": "speak-c1-01",
+      "level": "C1",
+      "title": "Learning Beyond Formal Education",
+      "prompt": "Evaluate the role of independent learning in professional and personal development. Present a balanced view and support it with examples.",
+      "followUps": [
+        "How should people evaluate online information?",
+        "Does formal education still have a unique value?"
+      ],
+      "durationSec": 150,
+      "criteria": [
+        "Critical analysis",
+        "Nuance",
+        "Discourse control",
+        "Lexical precision"
+      ]
+    },
+    {
+      "type": "writing",
+      "id": "write-a2-01",
+      "level": "A2",
+      "title": "A Message to a Friend",
+      "prompt": "Write a short message to a friend about your weekend plans. Include when, where, and what you plan to do.",
+      "wordRange": "50–70 words",
+      "criteria": [
+        "Task coverage",
+        "Basic sentence structure",
+        "Vocabulary",
+        "Punctuation"
+      ]
+    },
+    {
+      "type": "writing",
+      "id": "write-b1-01",
+      "level": "B1",
+      "title": "Benefits of a Hobby",
+      "prompt": "Write a short paragraph explaining why having a hobby is useful. Give at least two reasons and one example.",
+      "wordRange": "100–140 words",
+      "criteria": [
+        "Clear main idea",
+        "Reasons and example",
+        "Paragraph structure",
+        "Grammar and vocabulary"
+      ]
+    },
+    {
+      "type": "writing",
+      "id": "write-b2-01",
+      "level": "B2",
+      "title": "Online and Classroom Learning",
+      "prompt": "Write an essay comparing online learning with classroom learning. Discuss advantages and disadvantages and give your opinion.",
+      "wordRange": "180–220 words",
+      "criteria": [
+        "Balanced comparison",
+        "Clear position",
+        "Paragraph cohesion",
+        "Range and accuracy"
+      ]
+    },
+    {
+      "type": "writing",
+      "id": "write-c1-01",
+      "level": "C1",
+      "title": "Public Libraries in the Digital Age",
+      "prompt": "Write an essay evaluating whether public libraries remain important in the digital age. Consider access, community, and changing needs.",
+      "wordRange": "250–300 words",
+      "criteria": [
+        "Well-developed argument",
+        "Critical evaluation",
+        "Cohesion",
+        "Academic vocabulary and grammar"
+      ]
+    }
+  ]
+}
