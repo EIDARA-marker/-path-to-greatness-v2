@@ -130,3 +130,13 @@ button.lime,.lime,.battle-primary{box-shadow:0 0 15px #79ff3940}
 .mobileNav button.active{filter:drop-shadow(0 0 6px #9aff32)}
 .auth-panel{border-color:#386be3;box-shadow:0 0 35px #347bff30}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+/* Winter neon polish: consistent blue edge-light and accessible focus */
+:root{--winter-glow:rgba(56,135,255,.35);--winter-edge:#3478ff}
+nav button.active,.mobileNav button.active{border-color:#438dff;box-shadow:0 0 12px rgba(49,121,255,.24),inset 0 0 10px rgba(49,121,255,.08)}
+nav button:hover,.mobileNav button:hover{background:rgba(34,86,170,.16);color:#e8f6ff}
+button:focus-visible,[role=button]:focus-visible{outline:2px solid #55cfff;outline-offset:3px}
+.cards.course-grid button,.battle-panel,.word,.auth-panel,.vocab-filters{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.cards.course-grid button:hover{transform:translateY(-2px);box-shadow:0 0 20px rgba(53,132,255,.25),0 0 34px rgba(98,67,255,.1)}
+.hero,.home-help,.example{box-shadow:0 0 18px rgba(53,132,255,.14),inset 0 0 18px rgba(63,121,255,.05)}
+@media(prefers-reduced-motion:reduce){.cards.course-grid button,.battle-panel,.word,.auth-panel,.vocab-filters{transition:none}.cards.course-grid button:hover{transform:none}}
