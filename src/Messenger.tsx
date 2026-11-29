@@ -190,18 +190,28 @@ export default function Messenger(){
  };
  const uploadAttachment=async(file:File)=>{
   if(!supabaseClient||!active)return;
+  const maxSize=50*1024*1024;
+  const allowed=["image/jpeg","image/png","image/gif","image/webp","video/mp4","video/webm","audio/mpeg","audio/ogg","audio/webm","application/pdf","text/plain"];
+  if(file.size>maxSize){setNotice("Fayl 50 MB dan katta. Kichikroq fayl tanlang.");return;}
+  if(!allowed.includes(file.type)){setNotice("Bu fayl turi Messenger’da qo‘llab-quvvatlanmaydi.");return;}
   setUploadBusy(true);setNotice("");
+  let uploadedPath:string|null=null;
   try{
    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
    const path=active.id+"/"+userId+"/"+crypto.randomUUID()+"-"+safeName;
    const {error:uploadError}=await supabaseClient.storage.from("messenger-media").upload(path,file,{contentType:file.type,upsert:false});
    if(uploadError)throw uploadError;
+   uploadedPath=path;
    const kind=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"voice":"file";
    const {data:msg,error:msgError}=await supabaseClient.from("messages").insert({conversation_id:active.id,sender_id:userId,body:file.name,message_type:kind}).select("id").single();
    if(msgError)throw msgError;
    const {error:attachError}=await supabaseClient.from("message_attachments").insert({message_id:msg.id,storage_path:path,file_name:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});
    if(attachError)throw attachError;
-  }catch(e:any){setNotice(e?.message??"Fayl yuborilmadi.");}
+   void loadMessages(active,userId);void loadChats(userId);
+  }catch(e:any){
+   if(uploadedPath)await supabaseClient.storage.from("messenger-media").remove([uploadedPath]);
+   setNotice(e?.message??"Fayl yuborilmadi.");
+  }
   finally{setUploadBusy(false);}
  };
  const uploadStory=async(file:File)=>{
