@@ -52,7 +52,8 @@
       "definitionEn": "Used to connect words, phrases, or ideas.",
       "exampleEn": "Ali and Sara are classmates.",
       "exampleUz": "Ali va Sara sinfdosh.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ənd"
     },
     {
       "id": 5,
@@ -65,7 +66,8 @@
       "definitionEn": "An article used before a singular countable noun when it is mentioned for the first time.",
       "exampleEn": "I saw a bird in the garden.",
       "exampleUz": "Men bog‘da bir qushni ko‘rdim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ə"
     },
     {
       "id": 6,
@@ -169,7 +171,8 @@
       "definitionEn": "Used to show purpose, benefit, or the person receiving something.",
       "exampleEn": "This letter is for you.",
       "exampleUz": "Bu xat siz uchun.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɔr"
     },
     {
       "id": 14,
@@ -195,7 +198,8 @@
       "definitionEn": "The present form of “be” used with you, we, they, and plural nouns.",
       "exampleEn": "The students are ready.",
       "exampleUz": "O‘quvchilar tayyor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɑr"
     },
     {
       "id": 16,
@@ -221,7 +225,8 @@
       "definitionEn": "Used to describe a role, function, or way something happens.",
       "exampleEn": "She works as a doctor.",
       "exampleUz": "U shifokor bo‘lib ishlaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "eɪz"
     },
     {
       "id": 18,
@@ -273,7 +278,8 @@
       "definitionEn": "The basic form of the verb used for identity, condition, or existence.",
       "exampleEn": "Please be careful.",
       "exampleUz": "Iltimos, ehtiyot bo‘ling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bi"
     },
     {
       "id": 22,
@@ -286,7 +292,8 @@
       "definitionEn": "Used to show a particular place, time, or point.",
       "exampleEn": "We meet at six o’clock.",
       "exampleUz": "Biz soat oltida uchrashamiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "æt"
     },
     {
       "id": 23,
@@ -377,7 +384,8 @@
       "definitionEn": "Used to show who does an action, how something is done, or a nearby position.",
       "exampleEn": "The book was written by a teacher.",
       "exampleUz": "Kitob o‘qituvchi tomonidan yozilgan.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "baɪ"
     },
     {
       "id": 30,
@@ -403,7 +411,8 @@
       "definitionEn": "Used to introduce a contrast or an exception.",
       "exampleEn": "I was tired, but I finished my work.",
       "exampleUz": "Men charchagan edim, lekin ishimni tugatdim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bət"
     },
     {
       "id": 32,
@@ -455,7 +464,8 @@
       "definitionEn": "A modal verb used to express ability or possibility.",
       "exampleEn": "She can speak Uzbek and English.",
       "exampleUz": "U o‘zbek va ingliz tillarida gaplasha oladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kæn"
     },
     {
       "id": 36,
@@ -507,7 +517,8 @@
       "definitionEn": "The whole amount or every person or thing in a group.",
       "exampleEn": "All the students passed the test.",
       "exampleUz": "Barcha o‘quvchilar testdan o‘tdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɔɫ"
     },
     {
       "id": 40,
@@ -611,7 +622,8 @@
       "definitionEn": "An article used before a singular countable noun that begins with a vowel sound.",
       "exampleEn": "He ate an apple.",
       "exampleUz": "U olma yedi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "æn"
     },
     {
       "id": 48,
@@ -624,7 +636,8 @@
       "definitionEn": "Used to refer to every individual person or thing in a group, considered separately.",
       "exampleEn": "Each student has a notebook.",
       "exampleUz": "Har bir o‘quvchida daftar bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "itʃ"
     },
     {
       "id": 49,
@@ -663,7 +676,8 @@
       "definitionEn": "A verb used for actions, tasks, and questions; also an auxiliary verb in the present simple.",
       "exampleEn": "I do my homework after dinner.",
       "exampleUz": "Men kechki ovqatdan keyin uy vazifamni qilaman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "du"
     },
     {
       "id": 52,
@@ -741,7 +755,8 @@
       "definitionEn": "Used to show the subject of something or an approximate amount.",
       "exampleEn": "We talked about our plans.",
       "exampleUz": "Biz rejalarimiz haqida gaplashdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əbaʊt"
     },
     {
       "id": 58,
@@ -988,7 +1003,8 @@
       "definitionEn": "A period of 24 hours; or the time between sunrise and sunset.",
       "exampleEn": "Have a nice day!",
       "exampleUz": "Kuningiz yaxshi o‘tsin!",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "deɪ"
     },
     {
       "id": 77,
@@ -1001,7 +1017,8 @@
       "definitionEn": "The past form of “can”; also used for polite requests and possibilities.",
       "exampleEn": "Could you help me, please?",
       "exampleUz": "Iltimos, menga yordam bera olasizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kʊd"
     },
     {
       "id": 78,
@@ -1027,7 +1044,8 @@
       "definitionEn": "To move towards the speaker or a place being discussed.",
       "exampleEn": "Please come to the classroom.",
       "exampleUz": "Iltimos, sinfxonaga keling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəm"
     },
     {
       "id": 80,
@@ -1040,7 +1058,8 @@
       "definitionEn": "The past form of “do”; also used to form past simple questions and negatives.",
       "exampleEn": "Did you finish the exercise?",
       "exampleUz": "Mashqni tugatdingizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪd"
     },
     {
       "id": 81,
@@ -1183,7 +1202,8 @@
       "definitionEn": "To phone someone; or to give someone or something a name.",
       "exampleEn": "I will call my friend this evening.",
       "exampleUz": "Men bugun kechqurun do‘stimga qo‘ng‘iroq qilaman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɔɫ"
     },
     {
       "id": 92,
@@ -1196,7 +1216,8 @@
       "definitionEn": "Coming before all others in time, order, or importance.",
       "exampleEn": "This is my first English lesson.",
       "exampleUz": "Bu mening birinchi ingliz tili darsim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɝst"
     },
     {
       "id": 93,
@@ -1235,7 +1256,8 @@
       "definitionEn": "Towards a lower place or position.",
       "exampleEn": "The ball rolled down the hill.",
       "exampleUz": "To‘p tepalikdan pastga dumaladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "daʊn"
     },
     {
       "id": 96,
@@ -1261,7 +1283,8 @@
       "definitionEn": "The past participle of “be”, used in perfect tenses.",
       "exampleEn": "I have been to Bukhara twice.",
       "exampleUz": "Men Buxoroga ikki marta borganman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪn"
     },
     {
       "id": 98,
@@ -1287,7 +1310,8 @@
       "definitionEn": "To discover or locate something after looking for it.",
       "exampleEn": "I cannot find my keys.",
       "exampleUz": "Kalitlarimni topa olmayapman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "faɪnd"
     },
     {
       "id": 100,
@@ -1300,7 +1324,8 @@
       "definitionEn": "Used in questions and negative statements to refer to one or more things, without saying which.",
       "exampleEn": "Do you have any questions?",
       "exampleUz": "Savollaringiz bormi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛni"
     },
     {
       "id": 101,
@@ -1430,7 +1455,8 @@
       "definitionEn": "Later than something in time or following something in order.",
       "exampleEn": "We play football after school.",
       "exampleUz": "Biz maktabdan keyin futbol o‘ynaymiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "æftɝ"
     },
     {
       "id": 111,
@@ -1443,7 +1469,8 @@
       "definitionEn": "The rear part of something; or towards the place someone came from.",
       "exampleEn": "Please come back tomorrow.",
       "exampleUz": "Iltimos, ertaga qaytib keling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bæk"
     },
     {
       "id": 112,
@@ -1482,7 +1509,8 @@
       "definitionEn": "Shaped like a circle or sphere; also meaning around a place.",
       "exampleEn": "We sat at a round table.",
       "exampleUz": "Biz dumaloq stol atrofida o‘tirdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "raʊnd"
     },
     {
       "id": 115,
@@ -1521,7 +1549,8 @@
       "definitionEn": "The past form of “come”, meaning moved towards a place or person.",
       "exampleEn": "My friend came early.",
       "exampleUz": "Do‘stim erta keldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "keɪm"
     },
     {
       "id": 118,
@@ -1547,7 +1576,8 @@
       "definitionEn": "Each one in a group, without exception.",
       "exampleEn": "I read every day.",
       "exampleUz": "Men har kuni kitob o‘qiyman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛvɝi"
     },
     {
       "id": 120,
@@ -1677,7 +1707,8 @@
       "definitionEn": "The shape or structure of something; also a document to complete.",
       "exampleEn": "Please fill in this form.",
       "exampleUz": "Iltimos, bu blankani to‘ldiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɔrm"
     },
     {
       "id": 130,
@@ -1781,7 +1812,8 @@
       "definitionEn": "To be unlike or not the same as something else.",
       "exampleEn": "The two answers differ.",
       "exampleUz": "Ikki javob bir-biridan farq qiladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪfɝ"
     },
     {
       "id": 138,
@@ -1807,7 +1839,8 @@
       "definitionEn": "The reason something happens; or to make something happen.",
       "exampleEn": "Heavy rain can cause floods.",
       "exampleUz": "Kuchli yomg‘ir suv toshqiniga sabab bo‘lishi mumkin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəz"
     },
     {
       "id": 140,
@@ -1846,7 +1879,8 @@
       "definitionEn": "Earlier than a particular time or event.",
       "exampleEn": "Wash your hands before dinner.",
       "exampleUz": "Kechki ovqatdan oldin qo‘llaringizni yuving.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪfɔr"
     },
     {
       "id": 143,
@@ -1885,7 +1919,8 @@
       "definitionEn": "A male child or young person.",
       "exampleEn": "The boy is playing football.",
       "exampleUz": "O‘g‘il bola futbol o‘ynayapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɔɪ"
     },
     {
       "id": 146,
@@ -1950,7 +1985,8 @@
       "definitionEn": "The third-person singular present form of “do”.",
       "exampleEn": "She does her homework after school.",
       "exampleUz": "U maktabdan keyin uy vazifasini qiladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "doʊz"
     },
     {
       "id": 151,
@@ -2002,7 +2038,8 @@
       "definitionEn": "The mixture of gases that surrounds the Earth and that people breathe.",
       "exampleEn": "Open the window and let in some fresh air.",
       "exampleUz": "Derazani oching va toza havo kiriting.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛr"
     },
     {
       "id": 155,
@@ -2028,7 +2065,8 @@
       "definitionEn": "In addition; too.",
       "exampleEn": "He also studies French.",
       "exampleUz": "U fransuz tilini ham o‘rganadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɔɫsoʊ"
     },
     {
       "id": 157,
@@ -2067,7 +2105,8 @@
       "definitionEn": "The final part of something or the point where it stops.",
       "exampleEn": "The lesson ends at three.",
       "exampleUz": "Dars soat uchda tugaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛnd"
     },
     {
       "id": 160,
@@ -2171,7 +2210,8 @@
       "definitionEn": "To put something together with something else; or to calculate a total.",
       "exampleEn": "Add two more examples to your list.",
       "exampleUz": "Ro‘yxatingizga yana ikkita misol qo‘shing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "æd"
     },
     {
       "id": 168,
@@ -2184,7 +2224,8 @@
       "definitionEn": "Used to emphasise something surprising; or level and equal.",
       "exampleEn": "Even my younger brother knows this word.",
       "exampleUz": "Hatto ukam ham bu so‘zni biladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ivɪn"
     },
     {
       "id": 169,
@@ -2236,7 +2277,8 @@
       "definitionEn": "Large in size, amount, or importance.",
       "exampleEn": "They have a big garden.",
       "exampleUz": "Ularning katta bog‘i bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪɡ"
     },
     {
       "id": 173,
@@ -2275,7 +2317,8 @@
       "definitionEn": "To go after someone or something; or to do what an instruction says.",
       "exampleEn": "Follow the signs to the station.",
       "exampleUz": "Bekatga borish uchun belgilar bo‘ylab yuring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɑɫoʊ"
     },
     {
       "id": 176,
@@ -2288,7 +2331,8 @@
       "definitionEn": "To do something or behave in a particular way; also a part of a play.",
       "exampleEn": "We must act quickly.",
       "exampleUz": "Biz tez harakat qilishimiz kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ækt"
     },
     {
       "id": 177,
@@ -2314,7 +2358,8 @@
       "definitionEn": "To say something in order to get an answer or request something.",
       "exampleEn": "You can ask the teacher for help.",
       "exampleUz": "O‘qituvchidan yordam so‘rashingiz mumkin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "æsk"
     },
     {
       "id": 179,
@@ -2340,7 +2385,8 @@
       "definitionEn": "To become different or make something different.",
       "exampleEn": "The weather can change quickly.",
       "exampleUz": "Ob-havo tez o‘zgarishi mumkin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃeɪndʒ"
     },
     {
       "id": 181,
@@ -2470,7 +2516,8 @@
       "definitionEn": "One more time; another time.",
       "exampleEn": "Please read the sentence again.",
       "exampleUz": "Iltimos, gapni yana bir marta o‘qing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əɡɛn"
     },
     {
       "id": 191,
@@ -2483,7 +2530,8 @@
       "definitionEn": "A living creature that is not a plant or a human being.",
       "exampleEn": "The elephant is a large animal.",
       "exampleUz": "Fil katta hayvon.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ænəməɫ"
     },
     {
       "id": 192,
@@ -2548,7 +2596,8 @@
       "definitionEn": "To make something by putting parts or materials together.",
       "exampleEn": "They plan to build a new school.",
       "exampleUz": "Ular yangi maktab qurishni rejalashtirishyapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪɫd"
     },
     {
       "id": 197,
@@ -2574,7 +2623,8 @@
       "definitionEn": "The planet on which people live; soil or ground.",
       "exampleEn": "The Earth moves around the Sun.",
       "exampleUz": "Yer Quyosh atrofida aylanadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɝθ"
     },
     {
       "id": 199,
@@ -2587,7 +2637,8 @@
       "definitionEn": "A male parent; the man who has a child.",
       "exampleEn": "My father reads every evening.",
       "exampleUz": "Otam har oqshom kitob o‘qiydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɑðɝ"
     },
     {
       "id": 200,
@@ -2665,7 +2716,8 @@
       "definitionEn": "An area of land with its own government and borders.",
       "exampleEn": "Uzbekistan is a beautiful country.",
       "exampleUz": "O‘zbekiston go‘zal mamlakat.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəntri"
     },
     {
       "id": 206,
@@ -2678,7 +2730,8 @@
       "definitionEn": "The past form of “find”; also the past form of “found” meaning established.",
       "exampleEn": "She found her keys on the desk.",
       "exampleUz": "U kalitlarini stol ustidan topdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "faʊnd"
     },
     {
       "id": 207,
@@ -2691,7 +2744,8 @@
       "definitionEn": "A reply to a question; or to respond to a question.",
       "exampleEn": "Write your answer in the space below.",
       "exampleUz": "Javobingizni pastdagi joyga yozing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ænsɝ"
     },
     {
       "id": 208,
@@ -2782,7 +2836,8 @@
       "definitionEn": "To put something over another thing; also the outer part of a book.",
       "exampleEn": "Cover the food before you leave.",
       "exampleUz": "Ketishdan oldin ovqatning ustini yoping.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəvɝ"
     },
     {
       "id": 215,
@@ -2795,7 +2850,8 @@
       "definitionEn": "Things that people or animals eat to stay alive and healthy.",
       "exampleEn": "Fresh food is important for health.",
       "exampleUz": "Yangi oziq-ovqat sog‘liq uchun muhim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fud"
     },
     {
       "id": 216,
@@ -2821,7 +2877,8 @@
       "definitionEn": "The number 4, representing one more than three and one less than five.",
       "exampleEn": "There are four chairs in the room.",
       "exampleUz": "Xonada to‘rtta stul bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɔr"
     },
     {
       "id": 218,
@@ -2834,7 +2891,8 @@
       "definitionEn": "In or into the space separating two things or people.",
       "exampleEn": "The bank is between the shop and the school.",
       "exampleUz": "Bank do‘kon bilan maktab orasida.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪtwin"
     },
     {
       "id": 219,
@@ -2873,7 +2931,8 @@
       "definitionEn": "The part of the body used for seeing.",
       "exampleEn": "She has brown eyes.",
       "exampleUz": "Uning ko‘zlari jigarrang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "aɪ"
     },
     {
       "id": 222,
@@ -2938,7 +2997,8 @@
       "definitionEn": "A large and important town where many people live and work.",
       "exampleEn": "Tashkent is the largest city in Uzbekistan.",
       "exampleUz": "Toshkent O‘zbekistondagi eng katta shahar.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "sɪti"
     },
     {
       "id": 227,
@@ -2964,7 +3024,8 @@
       "definitionEn": "To go from one side to the other; also a shape made by two lines.",
       "exampleEn": "Look both ways before you cross the road.",
       "exampleUz": "Yo‘lni kesib o‘tishdan oldin ikki tomonga qarang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "krɔs"
     },
     {
       "id": 229,
@@ -2977,7 +3038,8 @@
       "definitionEn": "An area of land used for growing crops or keeping animals.",
       "exampleEn": "My uncle works on a farm.",
       "exampleUz": "Amakim fermada ishlaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɑrm"
     },
     {
       "id": 230,
@@ -3055,7 +3117,8 @@
       "definitionEn": "At or to a great distance in space or time.",
       "exampleEn": "The bus stop is not far from here.",
       "exampleUz": "Avtobus bekati bu yerdan uzoq emas.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɑr"
     },
     {
       "id": 236,
@@ -3081,7 +3144,8 @@
       "definitionEn": "To make a picture using a pen or pencil; also to pull something.",
       "exampleEn": "The children draw animals at school.",
       "exampleUz": "Bolalar maktabda hayvonlarni chizishadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "drɔ"
     },
     {
       "id": 238,
@@ -3133,7 +3197,8 @@
       "definitionEn": "The short form of “do not”, used to make a negative statement or command.",
       "exampleEn": "Don't forget your notebook.",
       "exampleUz": "Daftaringizni unutib qo‘ymang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "doʊnt"
     },
     {
       "id": 242,
@@ -3172,7 +3237,8 @@
       "definitionEn": "To shut something; or near in distance or relationship.",
       "exampleEn": "Please close the door quietly.",
       "exampleUz": "Iltimos, eshikni sekin yoping.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫoʊs"
     },
     {
       "id": 245,
@@ -3224,7 +3290,8 @@
       "definitionEn": "A small number of people or things.",
       "exampleEn": "Only a few students were absent.",
       "exampleUz": "Faqat bir nechta o‘quvchi darsda yo‘q edi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fju"
     },
     {
       "id": 249,
@@ -3315,7 +3382,8 @@
       "definitionEn": "The plural form of “child”; young people who are not adults.",
       "exampleEn": "The children are reading in the classroom.",
       "exampleUz": "Bolalar sinfxonada kitob o‘qishyapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃɪɫdrən"
     },
     {
       "id": 256,
@@ -3328,7 +3396,8 @@
       "definitionEn": "To start doing something or to start happening.",
       "exampleEn": "The concert will begin soon.",
       "exampleUz": "Konsert tez orada boshlanadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪɡɪn"
     },
     {
       "id": 257,
@@ -3367,7 +3436,8 @@
       "definitionEn": "Something that shows what a general rule or idea is like.",
       "exampleEn": "This sentence is a good example.",
       "exampleUz": "Bu gap yaxshi misol.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪɡzæmpəɫ"
     },
     {
       "id": 260,
@@ -3380,7 +3450,8 @@
       "definitionEn": "The state of being comfortable or free from difficulty.",
       "exampleEn": "The new app makes learning easier.",
       "exampleUz": "Yangi ilova o‘rganishni osonlashtiradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "iz"
     },
     {
       "id": 261,
@@ -3419,7 +3490,8 @@
       "definitionEn": "At every time or on every occasion; without exception.",
       "exampleEn": "She always arrives on time.",
       "exampleUz": "U har doim vaqtida keladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɔɫweɪz"
     },
     {
       "id": 264,
@@ -3458,7 +3530,8 @@
       "definitionEn": "The two people or things together.",
       "exampleEn": "Both answers are correct.",
       "exampleUz": "Ikkala javob ham to‘g‘ri.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "boʊθ"
     },
     {
       "id": 267,
@@ -3549,7 +3622,8 @@
       "definitionEn": "A road vehicle with an engine, usually carrying a small number of people.",
       "exampleEn": "My family travels by car.",
       "exampleUz": "Oilam avtomobilda sayohat qiladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑr"
     },
     {
       "id": 274,
@@ -3562,7 +3636,8 @@
       "definitionEn": "The plural of “foot”; also a unit of length equal to 12 inches.",
       "exampleEn": "My feet are cold.",
       "exampleUz": "Oyoqlarim sovqotyapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fit"
     },
     {
       "id": 275,
@@ -3575,7 +3650,8 @@
       "definitionEn": "The feeling of being concerned about someone or something; attention given to keep something safe.",
       "exampleEn": "Take care of your little brother.",
       "exampleUz": "Ukingizga g‘amxo‘rlik qiling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɛr"
     },
     {
       "id": 276,
@@ -3601,7 +3677,8 @@
       "definitionEn": "A set of written or printed pages joined together; or to reserve something.",
       "exampleEn": "I borrowed a book from the library.",
       "exampleUz": "Men kutubxonadan kitob oldim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bʊk"
     },
     {
       "id": 278,
@@ -3614,7 +3691,8 @@
       "definitionEn": "To hold something and take it from one place to another.",
       "exampleEn": "Can you carry this bag?",
       "exampleUz": "Bu sumkani ko‘tara olasizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kæri"
     },
     {
       "id": 279,
@@ -3653,7 +3731,8 @@
       "definitionEn": "To put food into your mouth, chew it, and swallow it.",
       "exampleEn": "We eat lunch at school.",
       "exampleUz": "Biz maktabda tushlik qilamiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "it"
     },
     {
       "id": 282,
@@ -3679,7 +3758,8 @@
       "definitionEn": "A person you know well and like.",
       "exampleEn": "My friend lives near my school.",
       "exampleUz": "Do‘stim maktabim yaqinida yashaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "frɛnd"
     },
     {
       "id": 284,
@@ -3692,7 +3772,8 @@
       "definitionEn": "The past form of “begin”.",
       "exampleEn": "The lesson began at nine.",
       "exampleUz": "Dars soat to‘qqizda boshlandi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪɡæn"
     },
     {
       "id": 285,
@@ -3718,7 +3799,8 @@
       "definitionEn": "An animal that lives in water and breathes through gills; also its meat.",
       "exampleEn": "We saw fish in the lake.",
       "exampleUz": "Biz ko‘lda baliqlarni ko‘rdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪʃ"
     },
     {
       "id": 287,
@@ -3770,7 +3852,8 @@
       "definitionEn": "The bottom part that supports something; or the main place from which activity happens.",
       "exampleEn": "The lamp has a heavy base.",
       "exampleUz": "Chiroqning tag qismi og‘ir.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "beɪs"
     },
     {
       "id": 291,
@@ -3809,7 +3892,8 @@
       "definitionEn": "To divide or open something with a sharp tool; also an injury made this way.",
       "exampleEn": "Cut the paper into two pieces.",
       "exampleUz": "Qog‘ozni ikki bo‘lakka kesing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kət"
     },
     {
       "id": 294,
@@ -3848,7 +3932,8 @@
       "definitionEn": "The quality of an object that is seen as red, blue, green, and so on.",
       "exampleEn": "What color is your school bag?",
       "exampleUz": "Maktab sumkangiz qanday rangda?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəɫɝ"
     },
     {
       "id": 297,
@@ -3861,7 +3946,8 @@
       "definitionEn": "The front part of the head, including the eyes, nose, and mouth.",
       "exampleEn": "Wash your face in the morning.",
       "exampleUz": "Ertalab yuzingizni yuving.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "feɪs"
     },
     {
       "id": 298,
@@ -3900,7 +3986,8 @@
       "definitionEn": "As much or as many as needed.",
       "exampleEn": "We have enough time to finish.",
       "exampleUz": "Tugatish uchun vaqtimiz yetarli.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪnəf"
     },
     {
       "id": 301,
@@ -3978,7 +4065,8 @@
       "definitionEn": "In or to a higher position than something.",
       "exampleEn": "The clock is above the door.",
       "exampleUz": "Soat eshikning tepasida.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əbəv"
     },
     {
       "id": 307,
@@ -3991,7 +4079,8 @@
       "definitionEn": "At any time; used especially in questions and negative statements.",
       "exampleEn": "Have you ever visited Khiva?",
       "exampleUz": "Siz hech Xivaga borganmisiz?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛvɝ"
     },
     {
       "id": 308,
@@ -4043,7 +4132,8 @@
       "definitionEn": "To experience an emotion or physical sensation.",
       "exampleEn": "I feel happy today.",
       "exampleUz": "Bugun o‘zimni xursand his qilyapman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fiɫ"
     },
     {
       "id": 312,
@@ -4069,7 +4159,8 @@
       "definitionEn": "An animal with feathers, wings, and a beak.",
       "exampleEn": "A small bird is sitting in the tree.",
       "exampleUz": "Daraxtda kichik qush o‘tiribdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɝd"
     },
     {
       "id": 314,
@@ -4095,7 +4186,8 @@
       "definitionEn": "The physical structure of a person or animal.",
       "exampleEn": "Exercise helps keep the body active.",
       "exampleUz": "Mashq tanani faol saqlashga yordam beradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɑdi"
     },
     {
       "id": 316,
@@ -4108,7 +4200,8 @@
       "definitionEn": "A common animal often kept as a pet.",
       "exampleEn": "Our dog likes running in the garden.",
       "exampleUz": "Itimiz bog‘da yugurishni yoqtiradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɔɡ"
     },
     {
       "id": 317,
@@ -4121,7 +4214,8 @@
       "definitionEn": "A group of people who are related to one another.",
       "exampleEn": "My family eats dinner together.",
       "exampleUz": "Oilam bilan birga kechki ovqat qilamiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fæməɫi"
     },
     {
       "id": 318,
@@ -4134,7 +4228,8 @@
       "definitionEn": "Going straight from one place to another; or to guide someone.",
       "exampleEn": "This is a direct flight to Tashkent.",
       "exampleUz": "Bu Toshkentga to‘g‘ridan-to‘g‘ri parvoz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɝɛkt"
     },
     {
       "id": 319,
@@ -4199,7 +4294,8 @@
       "definitionEn": "A movable barrier used to open and close an entrance.",
       "exampleEn": "Please close the door.",
       "exampleUz": "Iltimos, eshikni yoping.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɔr"
     },
     {
       "id": 324,
@@ -4225,7 +4321,8 @@
       "definitionEn": "The darkest colour, like coal or the night sky without stars.",
       "exampleEn": "The cat is black.",
       "exampleUz": "Mushuk qora.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɫæk"
     },
     {
       "id": 326,
@@ -4264,7 +4361,8 @@
       "definitionEn": "A group of students taught together; or a lesson or category.",
       "exampleEn": "Our class starts at eight.",
       "exampleUz": "Bizning darsimiz soat sakkizda boshlanadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫæs"
     },
     {
       "id": 329,
@@ -4316,7 +4414,8 @@
       "definitionEn": "Having all parts; or to finish doing something.",
       "exampleEn": "Please complete the exercise.",
       "exampleUz": "Iltimos, mashqni tugating.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəmpɫit"
     },
     {
       "id": 333,
@@ -4342,7 +4441,8 @@
       "definitionEn": "A particular part of a place or subject.",
       "exampleEn": "This area is famous for its gardens.",
       "exampleUz": "Bu hudud bog‘lari bilan mashhur.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛriə"
     },
     {
       "id": 335,
@@ -4394,7 +4494,8 @@
       "definitionEn": "The heat and light produced when something burns.",
       "exampleEn": "The family sat near the fire.",
       "exampleUz": "Oila olov yonida o‘tirdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "faɪɝ"
     },
     {
       "id": 339,
@@ -4563,7 +4664,8 @@
       "definitionEn": "Better than all others; the highest quality or standard.",
       "exampleEn": "This is the best answer.",
       "exampleUz": "Bu eng yaxshi javob.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɛst"
     },
     {
       "id": 352,
@@ -4589,7 +4691,8 @@
       "definitionEn": "Of a higher quality or more suitable than another.",
       "exampleEn": "I feel better today.",
       "exampleUz": "Bugun o‘zimni yaxshiroq his qilyapman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɛtɝ"
     },
     {
       "id": 354,
@@ -4602,7 +4705,8 @@
       "definitionEn": "At some point in the course of a period of time.",
       "exampleEn": "Please stay quiet during the lesson.",
       "exampleUz": "Iltimos, dars davomida jim o‘tiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dʊrɪŋ"
     },
     {
       "id": 355,
@@ -4628,7 +4732,8 @@
       "definitionEn": "The number 5, equal to three plus two and the number of fingers on one hand.",
       "exampleEn": "She bought five apples.",
       "exampleUz": "U beshta olma sotib oldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "faɪv"
     },
     {
       "id": 357,
@@ -4667,7 +4772,8 @@
       "definitionEn": "Before the usual or expected time.",
       "exampleEn": "I woke up early this morning.",
       "exampleUz": "Bugun ertalab erta uyg‘ondim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɝɫi"
     },
     {
       "id": 360,
@@ -4745,7 +4851,8 @@
       "definitionEn": "Moving or happening quickly.",
       "exampleEn": "The train is very fast.",
       "exampleUz": "Poyezd juda tez.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fæst"
     },
     {
       "id": 366,
@@ -4953,7 +5060,8 @@
       "definitionEn": "Opposing or disagreeing with someone or something; touching or supported by something.",
       "exampleEn": "Our team played against a strong team.",
       "exampleUz": "Jamoamiz kuchli jamoaga qarshi o‘ynadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əɡɛnst"
     },
     {
       "id": 382,
@@ -4992,7 +5100,8 @@
       "definitionEn": "The middle point or part of something.",
       "exampleEn": "The library is in the center of town.",
       "exampleUz": "Kutubxona shaharning markazida.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "sɛntɝ"
     },
     {
       "id": 385,
@@ -5057,7 +5166,8 @@
       "definitionEn": "To become visible or to seem to be something.",
       "exampleEn": "A rainbow appeared after the rain.",
       "exampleUz": "Yomg‘irdan keyin kamalak paydo bo‘ldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əpɪr"
     },
     {
       "id": 390,
@@ -5148,7 +5258,8 @@
       "definitionEn": "Having a low temperature; or an illness that affects the nose and throat.",
       "exampleEn": "It is cold outside today.",
       "exampleUz": "Bugun tashqarida sovuq.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "koʊɫd"
     },
     {
       "id": 397,
@@ -5226,7 +5337,8 @@
       "definitionEn": "Good or acceptable; also money paid as a punishment.",
       "exampleEn": "I'm fine, thank you.",
       "exampleUz": "Rahmat, men yaxshiman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "faɪn"
     },
     {
       "id": 403,
@@ -5239,7 +5351,8 @@
       "definitionEn": "Known to be true or definite; or particular but not named.",
       "exampleEn": "I'm certain that she is right.",
       "exampleUz": "Uning haq ekaniga ishonchim komil.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "sɝtən"
     },
     {
       "id": 404,
@@ -5252,7 +5365,8 @@
       "definitionEn": "To move through the air using wings; also a small flying insect.",
       "exampleEn": "Birds fly south in winter.",
       "exampleUz": "Qushlar qishda janubga uchadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɫaɪ"
     },
     {
       "id": 405,
@@ -5265,7 +5379,8 @@
       "definitionEn": "To move down towards the ground; also the season after summer in American English.",
       "exampleEn": "Leaves fall from the trees in autumn.",
       "exampleUz": "Kuzda daraxtlardan barglar to‘kiladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɔɫ"
     },
     {
       "id": 406,
@@ -5291,7 +5406,8 @@
       "definitionEn": "To produce tears because of sadness, pain, or strong feelings.",
       "exampleEn": "The baby began to cry.",
       "exampleUz": "Chaqaloq yig‘lay boshladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kraɪ"
     },
     {
       "id": 408,
@@ -5304,7 +5420,8 @@
       "definitionEn": "With little or no light; or a colour close to black.",
       "exampleEn": "It gets dark early in winter.",
       "exampleUz": "Qishda erta qorong‘i tushadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɑrk"
     },
     {
       "id": 409,
@@ -5369,7 +5486,8 @@
       "definitionEn": "A number or shape; also a person's body shape or an important person.",
       "exampleEn": "The figure in the chart is easy to read.",
       "exampleUz": "Diagrammadagi raqamni o‘qish oson.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪɡjɝ"
     },
     {
       "id": 414,
@@ -5395,7 +5513,8 @@
       "definitionEn": "A container with flat sides, usually square or rectangular.",
       "exampleEn": "Put the toys in the box.",
       "exampleUz": "O‘yinchoqlarni qutiga soling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɑks"
     },
     {
       "id": 416,
@@ -5421,7 +5540,8 @@
       "definitionEn": "An area of open land; or a subject of study or work.",
       "exampleEn": "The children played in the field.",
       "exampleUz": "Bolalar maydonda o‘ynashdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fiɫd"
     },
     {
       "id": 418,
@@ -5447,7 +5567,8 @@
       "definitionEn": "Free from mistakes; or to make something right.",
       "exampleEn": "Choose the correct answer.",
       "exampleUz": "To‘g‘ri javobni tanlang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɝɛkt"
     },
     {
       "id": 420,
@@ -5460,7 +5581,8 @@
       "definitionEn": "Having the skill, strength, or opportunity to do something.",
       "exampleEn": "She is able to speak three languages.",
       "exampleUz": "U uchta tilda gaplasha oladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "eɪbəɫ"
     },
     {
       "id": 421,
@@ -5486,7 +5608,8 @@
       "definitionEn": "Finished or completed; the past participle of “do”.",
       "exampleEn": "Have you done your homework?",
       "exampleUz": "Uy vazifangizni bajardingizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dən"
     },
     {
       "id": 423,
@@ -5499,7 +5622,8 @@
       "definitionEn": "The quality of being attractive or pleasing to the senses or mind.",
       "exampleEn": "The beauty of the mountains surprised us.",
       "exampleUz": "Tog‘larning go‘zalligi bizni hayratda qoldirdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bjuti"
     },
     {
       "id": 424,
@@ -5512,7 +5636,8 @@
       "definitionEn": "To control a vehicle and make it move; or a journey in a vehicle.",
       "exampleEn": "My sister can drive a car.",
       "exampleUz": "Opam mashina hayday oladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "draɪv"
     },
     {
       "id": 425,
@@ -5538,7 +5663,8 @@
       "definitionEn": "To have something inside or as a part.",
       "exampleEn": "This bottle contains clean water.",
       "exampleUz": "Bu idishda toza suv bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kənteɪn"
     },
     {
       "id": 427,
@@ -5590,7 +5716,8 @@
       "definitionEn": "Coming at the end of a series or process.",
       "exampleEn": "Tomorrow is our final lesson this week.",
       "exampleUz": "Ertaga bu haftadagi oxirgi darsimiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "faɪnəɫ"
     },
     {
       "id": 431,
@@ -5655,7 +5782,8 @@
       "definitionEn": "To grow, change, or become more advanced over time.",
       "exampleEn": "Children develop new skills through practice.",
       "exampleUz": "Bolalar mashq orqali yangi ko‘nikmalarni rivojlantiradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪvɛɫəp"
     },
     {
       "id": 436,
@@ -5694,7 +5822,8 @@
       "definitionEn": "Not costing money; or not controlled or occupied.",
       "exampleEn": "The museum is free on Sundays.",
       "exampleUz": "Yakshanba kunlari muzeyga kirish bepul.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fri"
     },
     {
       "id": 439,
@@ -5759,7 +5888,8 @@
       "definitionEn": "At or towards the back of something or someone.",
       "exampleEn": "The garden is behind the house.",
       "exampleUz": "Bog‘ uyning orqasida.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪhaɪnd"
     },
     {
       "id": 444,
@@ -5772,7 +5902,8 @@
       "definitionEn": "Easy to see, hear, or understand; not cloudy.",
       "exampleEn": "The instructions are clear.",
       "exampleUz": "Ko‘rsatmalar tushunarli.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫɪr"
     },
     {
       "id": 445,
@@ -5811,7 +5942,8 @@
       "definitionEn": "Something that is known or proved to be true.",
       "exampleEn": "It is a fact that water freezes at zero degrees Celsius.",
       "exampleUz": "Suv Selsiy bo‘yicha nol darajada muzlashi — fakt.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fækt"
     },
     {
       "id": 448,
@@ -5876,7 +6008,8 @@
       "definitionEn": "A series of lessons; a direction of movement; or one part of a meal.",
       "exampleEn": "I am taking an English course.",
       "exampleUz": "Men ingliz tili kursiga qatnayapman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɔrs"
     },
     {
       "id": 453,
@@ -5928,7 +6061,8 @@
       "definitionEn": "Strength or energy used to make something happen or move.",
       "exampleEn": "It takes force to open this heavy door.",
       "exampleUz": "Bu og‘ir eshikni ochish uchun kuch kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɔrs"
     },
     {
       "id": 457,
@@ -5941,7 +6075,8 @@
       "definitionEn": "The colour of a clear daytime sky.",
       "exampleEn": "The sky is blue today.",
       "exampleUz": "Bugun osmon ko‘k.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɫu"
     },
     {
       "id": 458,
@@ -5967,7 +6102,8 @@
       "definitionEn": "To choose something after thinking about different possibilities.",
       "exampleEn": "We need to decide which book to read.",
       "exampleUz": "Qaysi kitobni o‘qishni hal qilishimiz kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪsaɪd"
     },
     {
       "id": 460,
@@ -5993,7 +6129,8 @@
       "definitionEn": "Extending far down from the surface; or intense.",
       "exampleEn": "The lake is very deep.",
       "exampleUz": "Ko‘l juda chuqur.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dip"
     },
     {
       "id": 462,
@@ -6032,7 +6169,8 @@
       "definitionEn": "The part of the body at the end of the leg; also a unit of length.",
       "exampleEn": "He hurt his foot while running.",
       "exampleUz": "U yugurayotganda oyog‘ini og‘ritib oldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fʊt"
     },
     {
       "id": 465,
@@ -6058,7 +6196,8 @@
       "definitionEn": "Having a lot of things to do; or full of activity.",
       "exampleEn": "The library is busy after school.",
       "exampleUz": "Maktabdan keyin kutubxonada odam ko‘p bo‘ladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪzi"
     },
     {
       "id": 467,
@@ -6097,7 +6236,8 @@
       "definitionEn": "A small vehicle used for travelling on water.",
       "exampleEn": "We crossed the lake by boat.",
       "exampleUz": "Biz ko‘lni qayiqda kesib o‘tdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "boʊt"
     },
     {
       "id": 470,
@@ -6110,7 +6250,8 @@
       "definitionEn": "Happening often or found in many places; usual.",
       "exampleEn": "This is a common English expression.",
       "exampleUz": "Bu ingliz tilida keng tarqalgan ibora.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑmən"
     },
     {
       "id": 471,
@@ -6175,7 +6316,8 @@
       "definitionEn": "Not wet; having little or no water.",
       "exampleEn": "Keep the books in a dry place.",
       "exampleUz": "Kitoblarni quruq joyda saqlang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "draɪ"
     },
     {
       "id": 476,
@@ -6227,7 +6369,8 @@
       "definitionEn": "Before the present time, measured from now.",
       "exampleEn": "I met him two years ago.",
       "exampleUz": "Men u bilan ikki yil oldin tanishganman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əɡoʊ"
     },
     {
       "id": 480,
@@ -6253,7 +6396,8 @@
       "definitionEn": "To examine something to make sure it is correct or safe.",
       "exampleEn": "Please check your answers.",
       "exampleUz": "Iltimos, javoblaringizni tekshiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃɛk"
     },
     {
       "id": 482,
@@ -6292,7 +6436,8 @@
       "definitionEn": "To consider one thing equal or equivalent to another.",
       "exampleEn": "We should not equate price with quality.",
       "exampleUz": "Narxni sifat bilan tenglashtirmasligimiz kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪkweɪt"
     },
     {
       "id": 485,
@@ -6331,7 +6476,8 @@
       "definitionEn": "The past form and past participle of “bring”.",
       "exampleEn": "She brought her notebook to class.",
       "exampleUz": "U darsga daftarini olib keldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "brɔt"
     },
     {
       "id": 488,
@@ -6383,7 +6529,8 @@
       "definitionEn": "To take or carry something or someone to a place.",
       "exampleEn": "Please bring your dictionary tomorrow.",
       "exampleUz": "Iltimos, ertaga lug‘atingizni olib keling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "brɪŋ"
     },
     {
       "id": 492,
@@ -6409,7 +6556,8 @@
       "definitionEn": "Far away in space or time.",
       "exampleEn": "We could see distant mountains.",
       "exampleUz": "Biz uzoqdagi tog‘larni ko‘ra oldik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪstənt"
     },
     {
       "id": 494,
@@ -6422,7 +6570,8 @@
       "definitionEn": "To make something full by putting things into it.",
       "exampleEn": "Fill the glass with water.",
       "exampleUz": "Stakanni suv bilan to‘ldiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪɫ"
     },
     {
       "id": 495,
@@ -6435,7 +6584,8 @@
       "definitionEn": "The direction where the sun rises.",
       "exampleEn": "The sun rises in the east.",
       "exampleUz": "Quyosh sharqdan chiqadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ist"
     },
     {
       "id": 496,
@@ -6474,7 +6624,8 @@
       "definitionEn": "In the middle of or included in a group of people or things.",
       "exampleEn": "She was sitting among her classmates.",
       "exampleUz": "U sinfdoshlari orasida o‘tirgan edi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əməŋ"
     },
     {
       "id": 499,
@@ -6500,7 +6651,8 @@
       "definitionEn": "A round object used in games and sports.",
       "exampleEn": "The ball rolled under the table.",
       "exampleUz": "To‘p stol ostiga dumalab ketdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɔɫ"
     },
     {
       "id": 501,
@@ -6539,7 +6691,8 @@
       "definitionEn": "To let something fall; or a very small amount of liquid.",
       "exampleEn": "Be careful not to drop the glass.",
       "exampleUz": "Stakanni tushirib yubormaslikka ehtiyot bo‘ling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "drɑp"
     },
     {
       "id": 504,
@@ -6565,7 +6718,8 @@
       "definitionEn": "The first-person singular present form of “be”, used with “I”.",
       "exampleEn": "I am ready for the lesson.",
       "exampleUz": "Men darsga tayyorman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "eɪɛm"
     },
     {
       "id": 506,
@@ -6604,7 +6758,8 @@
       "definitionEn": "To move the body in time with music.",
       "exampleEn": "They dance at the school celebration.",
       "exampleUz": "Ular maktab bayramida raqsga tushishadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dæns"
     },
     {
       "id": 509,
@@ -6617,7 +6772,8 @@
       "definitionEn": "A machine that uses energy to make a vehicle or device work.",
       "exampleEn": "The car engine is quiet.",
       "exampleUz": "Mashina dvigateli sokin ishlaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛndʒən"
     },
     {
       "id": 510,
@@ -6643,7 +6799,8 @@
       "definitionEn": "The part of the body from the shoulder to the hand.",
       "exampleEn": "He raised his right arm.",
       "exampleUz": "U o‘ng qo‘lini ko‘tardi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɑrm"
     },
     {
       "id": 512,
@@ -6799,7 +6956,8 @@
       "definitionEn": "A round shape in which every point is the same distance from the centre.",
       "exampleEn": "Draw a circle around the correct word.",
       "exampleUz": "To‘g‘ri so‘z atrofida doira chizing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "sɝkəɫ"
     },
     {
       "id": 524,
@@ -6838,7 +6996,8 @@
       "definitionEn": "To separate something into parts or groups.",
       "exampleEn": "Divide the class into four teams.",
       "exampleUz": "Sinfni to‘rtta jamoaga bo‘ling.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪvaɪd"
     },
     {
       "id": 527,
@@ -6864,7 +7023,8 @@
       "definitionEn": "The past form and past participle of “feel”.",
       "exampleEn": "She felt happy after the exam.",
       "exampleUz": "U imtihondan keyin xursand bo‘ldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɛɫt"
     },
     {
       "id": 529,
@@ -6916,7 +7076,8 @@
       "definitionEn": "To say numbers in order or find the total number of things.",
       "exampleEn": "Can you count from one to twenty?",
       "exampleUz": "Birdan yigirmagacha sanay olasizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kaʊnt"
     },
     {
       "id": 533,
@@ -6981,7 +7142,8 @@
       "definitionEn": "The use of imagination and skill to create paintings, music, or other works.",
       "exampleEn": "My sister studies art at school.",
       "exampleUz": "Singlim maktabda san’atni o‘rganadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɑrt"
     },
     {
       "id": 538,
@@ -7020,7 +7182,8 @@
       "definitionEn": "The power needed to do work or make things happen.",
       "exampleEn": "Plants get energy from sunlight.",
       "exampleUz": "O‘simliklar energiyani quyosh nuridan oladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛnɝdʒi"
     },
     {
       "id": 541,
@@ -7059,7 +7222,8 @@
       "definitionEn": "A piece of furniture used for sleeping or resting.",
       "exampleEn": "I usually go to bed at ten.",
       "exampleUz": "Men odatda soat o‘nda uxlashga yotaman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɛd"
     },
     {
       "id": 544,
@@ -7072,7 +7236,8 @@
       "definitionEn": "A boy or man who has the same parent or parents as another person.",
       "exampleEn": "My brother is two years older than me.",
       "exampleUz": "Akam mendan ikki yosh katta.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "brəðɝ"
     },
     {
       "id": 545,
@@ -7085,7 +7250,8 @@
       "definitionEn": "An oval object produced by a female bird or other animal, from which a young animal may develop.",
       "exampleEn": "I usually eat an egg for breakfast.",
       "exampleUz": "Men odatda nonushtada tuxum yeyman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛɡ"
     },
     {
       "id": 546,
@@ -7111,7 +7277,8 @@
       "definitionEn": "The smallest basic unit of a living thing; or a small room in a prison.",
       "exampleEn": "A plant cell has a cell wall.",
       "exampleUz": "O‘simlik hujayrasida hujayra devori bo‘ladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "sɛɫ"
     },
     {
       "id": 548,
@@ -7124,7 +7291,8 @@
       "definitionEn": "To think that something is true or that someone is telling the truth.",
       "exampleEn": "I believe you can do it.",
       "exampleUz": "Men buni uddalay olishingizga ishonaman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪɫiv"
     },
     {
       "id": 549,
@@ -7137,7 +7305,8 @@
       "definitionEn": "A part of a whole, usually written as one number over another.",
       "exampleEn": "One half is a simple fraction.",
       "exampleUz": "Bir ikkidan biri oddiy kasr.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "frækʃən"
     },
     {
       "id": 550,
@@ -7150,7 +7319,8 @@
       "definitionEn": "A large area covered mainly with trees.",
       "exampleEn": "Many animals live in the forest.",
       "exampleUz": "O‘rmonda ko‘plab hayvonlar yashaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɔrəst"
     },
     {
       "id": 551,
@@ -7293,7 +7463,8 @@
       "definitionEn": "Physical activity or a task designed to practise a skill.",
       "exampleEn": "Walking is a simple form of exercise.",
       "exampleUz": "Piyoda yurish jismoniy mashqning oddiy turidir.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛksɝsaɪz"
     },
     {
       "id": 562,
@@ -7319,7 +7490,8 @@
       "definitionEn": "To take hold of something moving; or to reach someone or something.",
       "exampleEn": "Catch the ball with both hands.",
       "exampleUz": "To‘pni ikki qo‘lingiz bilan ushlang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kætʃ"
     },
     {
       "id": 564,
@@ -7371,7 +7543,8 @@
       "definitionEn": "A flat piece of wood or other material; also a group that manages an organisation.",
       "exampleEn": "Write the answer on the board.",
       "exampleUz": "Javobni doskaga yozing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɔrd"
     },
     {
       "id": 568,
@@ -7501,7 +7674,8 @@
       "definitionEn": "A large farm animal kept for milk or meat.",
       "exampleEn": "The cow is eating grass.",
       "exampleUz": "Sigir o‘t yeyapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kaʊ"
     },
     {
       "id": 578,
@@ -7527,7 +7701,8 @@
       "definitionEn": "The outside limit or border of something.",
       "exampleEn": "Do not stand near the edge of the platform.",
       "exampleUz": "Platformaning chetiga yaqin turmang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛdʒ"
     },
     {
       "id": 580,
@@ -7605,7 +7780,8 @@
       "definitionEn": "Giving or reflecting a lot of light; or intelligent and quick to learn.",
       "exampleEn": "The room is bright in the morning.",
       "exampleUz": "Ertalab xona yorug‘ bo‘ladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "braɪt"
     },
     {
       "id": 586,
@@ -7670,7 +7846,8 @@
       "definitionEn": "A large wild animal; as a verb, to accept or carry something difficult.",
       "exampleEn": "We saw a bear in the wildlife park.",
       "exampleUz": "Biz yovvoyi hayvonlar bog‘ida ayiqni ko‘rdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɛr"
     },
     {
       "id": 591,
@@ -7683,7 +7860,8 @@
       "definitionEn": "To complete an activity or reach the end of something.",
       "exampleEn": "Please finish your homework before dinner.",
       "exampleUz": "Iltimos, uy vazifangizni kechki ovqatdan oldin tugating.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪnɪʃ"
     },
     {
       "id": 592,
@@ -7722,7 +7900,8 @@
       "definitionEn": "The colourful part of a plant that often produces seeds.",
       "exampleEn": "This flower smells wonderful.",
       "exampleUz": "Bu gulning hidi juda yoqimli.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɫaʊɝ"
     },
     {
       "id": 595,
@@ -7735,7 +7914,8 @@
       "definitionEn": "To provide someone with clothes.",
       "exampleEn": "The charity helps clothe children in need.",
       "exampleUz": "Xayriya tashkiloti yordamga muhtoj bolalarni kiyim bilan ta’minlaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫoʊð"
     },
     {
       "id": 596,
@@ -7787,7 +7967,8 @@
       "definitionEn": "A very young child who has not yet learned to walk or speak.",
       "exampleEn": "The baby is sleeping in the cot.",
       "exampleUz": "Chaqaloq beshikda uxlayapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "beɪbi"
     },
     {
       "id": 600,
@@ -7800,7 +7981,8 @@
       "definitionEn": "The number 8, representing one more than seven and one less than nine.",
       "exampleEn": "There are eight students in this group.",
       "exampleUz": "Bu guruhda sakkizta o‘quvchi bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "eɪt"
     },
     {
       "id": 601,
@@ -7852,7 +8034,8 @@
       "definitionEn": "To get something by paying money for it.",
       "exampleEn": "I need to buy a new notebook.",
       "exampleUz": "Menga yangi daftar sotib olish kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "baɪ"
     },
     {
       "id": 605,
@@ -8008,7 +8191,8 @@
       "definitionEn": "To say or write what someone or something is like.",
       "exampleEn": "Describe your favourite place.",
       "exampleUz": "Sevimli joyingizni tasvirlab bering.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪskraɪb"
     },
     {
       "id": 617,
@@ -8021,7 +8205,8 @@
       "definitionEn": "To prepare food by heating it.",
       "exampleEn": "My father likes to cook dinner.",
       "exampleUz": "Dadam kechki ovqat tayyorlashni yoqtiradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kʊk"
     },
     {
       "id": 618,
@@ -8034,7 +8219,8 @@
       "definitionEn": "The surface that people walk on inside a building; or a level of a building.",
       "exampleEn": "The keys fell on the floor.",
       "exampleUz": "Kalitlar polga tushib ketdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɫɔr"
     },
     {
       "id": 619,
@@ -8047,7 +8233,8 @@
       "definitionEn": "One or the other of two choices; used with “or” to show alternatives.",
       "exampleEn": "You can choose either tea or water.",
       "exampleUz": "Choy yoki suvdan birini tanlashingiz mumkin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "iðɝ"
     },
     {
       "id": 620,
@@ -8073,7 +8260,8 @@
       "definitionEn": "To be damaged by fire or heat; or to produce heat and light.",
       "exampleEn": "Dry leaves burn quickly.",
       "exampleUz": "Quruq barglar tez yonadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɝn"
     },
     {
       "id": 622,
@@ -8112,7 +8300,8 @@
       "definitionEn": "A small animal with fur, whiskers, and sharp claws, often kept as a pet.",
       "exampleEn": "The cat is sleeping on the sofa.",
       "exampleUz": "Mushuk divanda uxlayapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kæt"
     },
     {
       "id": 625,
@@ -8125,7 +8314,8 @@
       "definitionEn": "A period of one hundred years.",
       "exampleEn": "This building was built in the nineteenth century.",
       "exampleUz": "Bu bino o‘n to‘qqizinchi asrda qurilgan.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "sɛntʃɝi"
     },
     {
       "id": 626,
@@ -8138,7 +8328,8 @@
       "definitionEn": "To think carefully about something before making a decision.",
       "exampleEn": "Please consider all the options.",
       "exampleUz": "Iltimos, barcha variantlarni ko‘rib chiqing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kənsɪdɝ"
     },
     {
       "id": 627,
@@ -8177,7 +8368,8 @@
       "definitionEn": "A small amount or piece; also the past form of “bite”.",
       "exampleEn": "Wait a bit, please.",
       "exampleUz": "Iltimos, biroz kuting.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɪt"
     },
     {
       "id": 630,
@@ -8190,7 +8382,8 @@
       "definitionEn": "The land beside the sea or ocean.",
       "exampleEn": "We spent our holiday on the coast.",
       "exampleUz": "Ta’tilimizni dengiz sohilida o‘tkazdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "koʊst"
     },
     {
       "id": 631,
@@ -8203,7 +8396,8 @@
       "definitionEn": "To make something that is the same as an original; or a duplicate.",
       "exampleEn": "Please copy the sentence into your notebook.",
       "exampleUz": "Iltimos, gapni daftaringizga ko‘chiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑpi"
     },
     {
       "id": 632,
@@ -8307,7 +8501,8 @@
       "definitionEn": "One of the five long parts at the end of a hand.",
       "exampleEn": "She pointed at the map with her finger.",
       "exampleUz": "U xaritani barmog‘i bilan ko‘rsatdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪŋɡɝ"
     },
     {
       "id": 640,
@@ -8346,7 +8541,8 @@
       "definitionEn": "To use effort to oppose something; or to argue or compete strongly.",
       "exampleEn": "The two teams fight for the top position.",
       "exampleUz": "Ikki jamoa yuqori o‘rin uchun kurashadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "faɪt"
     },
     {
       "id": 643,
@@ -8372,7 +8568,8 @@
       "definitionEn": "To defeat someone in a game; or to make a repeated regular sound.",
       "exampleEn": "Our team beat the champions.",
       "exampleUz": "Jamoamiz chempionlarni mag‘lub etdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bit"
     },
     {
       "id": 645,
@@ -8385,7 +8582,8 @@
       "definitionEn": "To make someone feel very interested, happy, or enthusiastic.",
       "exampleEn": "The school trip will excite the students.",
       "exampleUz": "Maktab sayohati o‘quvchilarni hayajonga soladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪksaɪt"
     },
     {
       "id": 646,
@@ -8437,7 +8635,8 @@
       "definitionEn": "The part of the body used for hearing.",
       "exampleEn": "My left ear hurts.",
       "exampleUz": "Chap qulog‘im og‘riyapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ir"
     },
     {
       "id": 650,
@@ -8450,7 +8649,8 @@
       "definitionEn": "In addition to or different from the person or thing already mentioned.",
       "exampleEn": "Would you like anything else?",
       "exampleUz": "Yana boshqa biror narsa xohlaysizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛɫs"
     },
     {
       "id": 651,
@@ -8476,7 +8676,8 @@
       "definitionEn": "The past form of “break”; also informal for having no money.",
       "exampleEn": "He broke the old pencil by accident.",
       "exampleUz": "U eski qalamni tasodifan sindirib qo‘ydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "broʊk"
     },
     {
       "id": 653,
@@ -8489,7 +8690,8 @@
       "definitionEn": "A particular situation or example; or a container for something.",
       "exampleEn": "In this case, we should wait.",
       "exampleUz": "Bu holatda kutishimiz kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "keɪs"
     },
     {
       "id": 654,
@@ -8619,7 +8821,8 @@
       "definitionEn": "A young person who is not yet an adult.",
       "exampleEn": "Every child needs time to play.",
       "exampleUz": "Har bir bolaga o‘ynash uchun vaqt kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃaɪɫd"
     },
     {
       "id": 664,
@@ -8645,7 +8848,8 @@
       "definitionEn": "A speech sound made by partly or fully stopping the flow of air; a letter representing it.",
       "exampleEn": "B is a consonant.",
       "exampleUz": "B — undosh harf.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑnsənənt"
     },
     {
       "id": 666,
@@ -8671,7 +8875,8 @@
       "definitionEn": "A book or digital resource that explains words and gives their meanings.",
       "exampleEn": "Look up the word in a dictionary.",
       "exampleUz": "So‘zni lug‘atdan qidiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪkʃənɛri"
     },
     {
       "id": 668,
@@ -8749,7 +8954,8 @@
       "definitionEn": "The number of years someone has lived or something has existed.",
       "exampleEn": "What is the age of this building?",
       "exampleUz": "Bu binoning yoshi qancha?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "eɪdʒ"
     },
     {
       "id": 674,
@@ -8775,7 +8981,8 @@
       "definitionEn": "A piece of clothing, usually worn by women or girls; or to put clothes on.",
       "exampleEn": "She bought a blue dress.",
       "exampleUz": "U ko‘k ko‘ylak sotib oldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "drɛs"
     },
     {
       "id": 676,
@@ -8788,7 +8995,8 @@
       "definitionEn": "A mass of tiny water drops or ice crystals in the sky.",
       "exampleEn": "A dark cloud covered the sun.",
       "exampleUz": "Qora bulut quyoshni to‘sdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫaʊd"
     },
     {
       "id": 677,
@@ -8853,7 +9061,8 @@
       "definitionEn": "To move up something using your hands and feet.",
       "exampleEn": "They climbed the hill together.",
       "exampleUz": "Ular tepalikka birga ko‘tarilishdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫaɪm"
     },
     {
       "id": 682,
@@ -8866,7 +9075,8 @@
       "definitionEn": "Slightly cold; also fashionable or impressive in informal speech.",
       "exampleEn": "The evening air is cool.",
       "exampleUz": "Kechki havo salqin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kuɫ"
     },
     {
       "id": 683,
@@ -8879,7 +9089,8 @@
       "definitionEn": "A plan or drawing showing how something will look or work.",
       "exampleEn": "She made a design for the school poster.",
       "exampleUz": "U maktab e’loni uchun dizayn tayyorladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪzaɪn"
     },
     {
       "id": 684,
@@ -8918,7 +9129,8 @@
       "definitionEn": "A scientific test carried out to discover or prove something.",
       "exampleEn": "The students did a simple science experiment.",
       "exampleUz": "O‘quvchilar oddiy ilmiy tajriba o‘tkazishdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪkspɛrəmənt"
     },
     {
       "id": 687,
@@ -8931,7 +9143,8 @@
       "definitionEn": "The lowest part of something.",
       "exampleEn": "Write your name at the bottom of the page.",
       "exampleUz": "Ismingizni sahifaning pastki qismiga yozing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɑtəm"
     },
     {
       "id": 688,
@@ -8996,7 +9209,8 @@
       "definitionEn": "Level and smooth, without raised or curved parts; also a British word for an apartment.",
       "exampleEn": "The road is flat here.",
       "exampleUz": "Bu yerda yo‘l tekis.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɫæt"
     },
     {
       "id": 693,
@@ -9048,7 +9262,8 @@
       "definitionEn": "A line or mark made when paper or cloth is folded or pressed.",
       "exampleEn": "There is a crease in my shirt.",
       "exampleUz": "Ko‘ylagimda buklama izi bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kris"
     },
     {
       "id": 697,
@@ -9165,7 +9380,8 @@
       "definitionEn": "Completely correct and accurate; not approximate.",
       "exampleEn": "Can you tell me the exact time?",
       "exampleUz": "Aniq vaqtni ayta olasizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪɡzækt"
     },
     {
       "id": 706,
@@ -9191,7 +9407,8 @@
       "definitionEn": "To stop living.",
       "exampleEn": "Plants may die without water.",
       "exampleUz": "O‘simliklar suvsiz qolsa nobud bo‘lishi mumkin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "daɪ"
     },
     {
       "id": 708,
@@ -9243,7 +9460,8 @@
       "definitionEn": "Not including someone or something.",
       "exampleEn": "Everyone came except Ali.",
       "exampleUz": "Alidan tashqari hamma keldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪksɛpt"
     },
     {
       "id": 712,
@@ -9321,7 +9539,8 @@
       "definitionEn": "Not dirty; or to remove dirt from something.",
       "exampleEn": "Please clean your desk after the lesson.",
       "exampleUz": "Iltimos, darsdan keyin stolingizni tozalang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫin"
     },
     {
       "id": 718,
@@ -9334,7 +9553,8 @@
       "definitionEn": "To separate something into pieces; or a short rest.",
       "exampleEn": "Let's take a ten-minute break.",
       "exampleUz": "Keling, o‘n daqiqalik tanaffus qilamiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "breɪk"
     },
     {
       "id": 719,
@@ -9386,7 +9606,8 @@
       "definitionEn": "Not good; unpleasant, harmful, or of poor quality.",
       "exampleEn": "It is a bad idea to skip breakfast.",
       "exampleUz": "Nonushtani qoldirish yaxshi fikr emas.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bæd"
     },
     {
       "id": 723,
@@ -9399,7 +9620,8 @@
       "definitionEn": "To move air from the mouth; or for the wind to move.",
       "exampleEn": "The wind began to blow.",
       "exampleUz": "Shamol esa boshladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɫoʊ"
     },
     {
       "id": 724,
@@ -9425,7 +9647,8 @@
       "definitionEn": "The red liquid that moves through the body.",
       "exampleEn": "Blood carries oxygen around the body.",
       "exampleUz": "Qon kislorodni tana bo‘ylab tashiydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɫəd"
     },
     {
       "id": 726,
@@ -9464,7 +9687,8 @@
       "definitionEn": "A unit of money equal to one hundredth of a dollar or euro.",
       "exampleEn": "The toy costs fifty cents.",
       "exampleUz": "O‘yinchoq ellik sent turadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "sɛnt"
     },
     {
       "id": 729,
@@ -9516,7 +9740,8 @@
       "definitionEn": "The amount of money needed to buy or do something.",
       "exampleEn": "How much does this book cost?",
       "exampleUz": "Bu kitob qancha turadi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑst"
     },
     {
       "id": 733,
@@ -9542,7 +9767,8 @@
       "definitionEn": "A colour made by mixing red, yellow, and black.",
       "exampleEn": "The dog has brown eyes.",
       "exampleUz": "Itning ko‘zlari jigarrang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "braʊn"
     },
     {
       "id": 735,
@@ -9581,7 +9807,8 @@
       "definitionEn": "The same in size, amount, value, or importance.",
       "exampleEn": "Two plus three is equal to five.",
       "exampleUz": "Ikki qo‘shuv uch beshga teng.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ikwəɫ"
     },
     {
       "id": 738,
@@ -9607,7 +9834,8 @@
       "definitionEn": "To decide which person or thing you want.",
       "exampleEn": "Choose the correct answer.",
       "exampleUz": "To‘g‘ri javobni tanlang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃuz"
     },
     {
       "id": 740,
@@ -9620,7 +9848,8 @@
       "definitionEn": "The past form of “fall”.",
       "exampleEn": "The book fell off the table.",
       "exampleUz": "Kitob stoldan tushib ketdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɛɫ"
     },
     {
       "id": 741,
@@ -9633,7 +9862,8 @@
       "definitionEn": "To be the right size or shape; or to be healthy and strong.",
       "exampleEn": "These shoes fit me well.",
       "exampleUz": "Bu oyoq kiyim menga yaxshi mos keladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪt"
     },
     {
       "id": 742,
@@ -9646,7 +9876,8 @@
       "definitionEn": "To move smoothly and continuously, like water or air.",
       "exampleEn": "The river flows through the valley.",
       "exampleUz": "Daryo vodiy bo‘ylab oqadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɫoʊ"
     },
     {
       "id": 743,
@@ -9659,7 +9890,8 @@
       "definitionEn": "Treating people equally and reasonably; also an event with rides and stalls.",
       "exampleEn": "The teacher is fair to every student.",
       "exampleUz": "O‘qituvchi barcha o‘quvchilarga adolatli munosabatda bo‘ladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɛr"
     },
     {
       "id": 744,
@@ -9672,7 +9904,8 @@
       "definitionEn": "An organisation that keeps and lends money; or land beside a river.",
       "exampleEn": "I need to go to the bank after work.",
       "exampleUz": "Ishdan keyin bankka borishim kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bæŋk"
     },
     {
       "id": 745,
@@ -9685,7 +9918,8 @@
       "definitionEn": "To bring things together or gather them.",
       "exampleEn": "We collect books for the school library.",
       "exampleUz": "Biz maktab kutubxonasi uchun kitoblar to‘playmiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəɫɛkt"
     },
     {
       "id": 746,
@@ -9711,7 +9945,8 @@
       "definitionEn": "The power to direct or manage something; or to operate it.",
       "exampleEn": "You can control the volume with this button.",
       "exampleUz": "Bu tugma yordamida ovoz balandligini boshqarishingiz mumkin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəntroʊɫ"
     },
     {
       "id": 748,
@@ -9724,7 +9959,8 @@
       "definitionEn": "A number written using a decimal point to show parts of a whole.",
       "exampleEn": "0.5 is a decimal number.",
       "exampleUz": "0,5 — o‘nli kasr.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɛsəməɫ"
     },
     {
       "id": 749,
@@ -9763,7 +9999,8 @@
       "definitionEn": "The leader of a team, ship, or aircraft.",
       "exampleEn": "Our team captain encouraged everyone.",
       "exampleUz": "Jamoamiz sardori hammaga dalda berdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kæptən"
     },
     {
       "id": 752,
@@ -9802,7 +10039,8 @@
       "definitionEn": "Not easy to do, understand, or solve.",
       "exampleEn": "This question is difficult but interesting.",
       "exampleUz": "Bu savol qiyin, ammo qiziqarli.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪfəkəɫt"
     },
     {
       "id": 755,
@@ -9815,7 +10053,8 @@
       "definitionEn": "A person trained to examine people who are ill and help them get better.",
       "exampleEn": "The doctor examined the patient.",
       "exampleUz": "Shifokor bemorni tekshirdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɑktɝ"
     },
     {
       "id": 756,
@@ -9906,7 +10145,8 @@
       "definitionEn": "A person's qualities; a person in a story; or a written symbol.",
       "exampleEn": "The main character is very brave.",
       "exampleUz": "Asosiy qahramon juda jasur.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɛrɪktɝ"
     },
     {
       "id": 763,
@@ -9932,7 +10172,8 @@
       "definitionEn": "The past form and past participle of “catch”.",
       "exampleEn": "He caught the ball easily.",
       "exampleUz": "U to‘pni osonlik bilan ushladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑt"
     },
     {
       "id": 765,
@@ -9997,7 +10238,8 @@
       "definitionEn": "The smallest unit of a chemical element that keeps its chemical properties.",
       "exampleEn": "An atom contains a nucleus and electrons.",
       "exampleUz": "Atom tarkibida yadro va elektronlar bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ætəm"
     },
     {
       "id": 770,
@@ -10036,7 +10278,8 @@
       "definitionEn": "A change or result caused by an action or event.",
       "exampleEn": "The new rule had a positive effect.",
       "exampleUz": "Yangi qoida ijobiy ta’sir ko‘rsatdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪfɛkt"
     },
     {
       "id": 773,
@@ -10049,7 +10292,8 @@
       "definitionEn": "Using or relating to electricity.",
       "exampleEn": "This train is electric.",
       "exampleUz": "Bu poyezd elektr energiyasida ishlaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪɫɛktrɪk"
     },
     {
       "id": 774,
@@ -10062,7 +10306,8 @@
       "definitionEn": "To think that something will happen or that someone will arrive.",
       "exampleEn": "I expect the bus to arrive soon.",
       "exampleUz": "Avtobus tez orada keladi deb kutyapman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪkspɛkt"
     },
     {
       "id": 775,
@@ -10075,7 +10320,8 @@
       "definitionEn": "A plant grown by farmers for food or other use; or the amount harvested.",
       "exampleEn": "Cotton is an important crop in Uzbekistan.",
       "exampleUz": "Paxta O‘zbekistonda muhim ekin hisoblanadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "krɑp"
     },
     {
       "id": 776,
@@ -10101,7 +10347,8 @@
       "definitionEn": "A basic part of something; or a substance made of one type of atom.",
       "exampleEn": "Oxygen is a chemical element.",
       "exampleUz": "Kislorod kimyoviy element.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛɫəmənt"
     },
     {
       "id": 778,
@@ -10140,7 +10387,8 @@
       "definitionEn": "The place where two lines, walls, or edges meet.",
       "exampleEn": "There is a chair in the corner of the room.",
       "exampleUz": "Xonaning burchagida stul bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɔrnɝ"
     },
     {
       "id": 781,
@@ -10179,7 +10427,8 @@
       "definitionEn": "Any of the hard parts that form the skeleton of a human or animal.",
       "exampleEn": "Calcium helps keep bones strong.",
       "exampleUz": "Kalsiy suyaklarni mustahkam saqlashga yordam beradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "boʊn"
     },
     {
       "id": 784,
@@ -10231,7 +10480,8 @@
       "definitionEn": "To have the same opinion or accept a suggestion.",
       "exampleEn": "I agree with your idea.",
       "exampleUz": "Men fikringizga qo‘shilaman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əɡri"
     },
     {
       "id": 788,
@@ -10257,7 +10507,8 @@
       "definitionEn": "The most important city of a country; also money or a large letter.",
       "exampleEn": "Tashkent is the capital of Uzbekistan.",
       "exampleUz": "Toshkent — O‘zbekiston poytaxti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kæpətəɫ"
     },
     {
       "id": 790,
@@ -10283,7 +10534,8 @@
       "definitionEn": "A seat for one person; or the person who leads a meeting.",
       "exampleEn": "Please take a chair.",
       "exampleUz": "Iltimos, stulga o‘tiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃɛr"
     },
     {
       "id": 792,
@@ -10296,7 +10548,8 @@
       "definitionEn": "The possibility that someone or something may be harmed.",
       "exampleEn": "The sign warns people of danger.",
       "exampleUz": "Belgi odamlarni xavfdan ogohlantiradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "deɪndʒɝ"
     },
     {
       "id": 793,
@@ -10439,7 +10692,8 @@
       "definitionEn": "To make something new or bring something into existence.",
       "exampleEn": "The students will create a poster.",
       "exampleUz": "O‘quvchilar plakat yaratishadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "krieɪt"
     },
     {
       "id": 804,
@@ -10478,7 +10732,8 @@
       "definitionEn": "A flying mammal that is active at night; or a piece of equipment used in some sports.",
       "exampleEn": "A bat can fly at night.",
       "exampleUz": "Ko‘rshapalak tunda ucha oladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bæt"
     },
     {
       "id": 807,
@@ -10504,7 +10759,8 @@
       "definitionEn": "A large group of people gathered together.",
       "exampleEn": "A crowd waited outside the stadium.",
       "exampleUz": "Stadion tashqarisida olomon kutib turdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kraʊd"
     },
     {
       "id": 809,
@@ -10517,7 +10773,8 @@
       "definitionEn": "A tall plant that produces large yellow seeds; also the seeds themselves.",
       "exampleEn": "Corn grows well in warm weather.",
       "exampleUz": "Makkajo‘xori iliq ob-havoda yaxshi o‘sadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɔrn"
     },
     {
       "id": 810,
@@ -10530,7 +10787,8 @@
       "definitionEn": "To examine two or more things to see how they are similar or different.",
       "exampleEn": "Compare the two pictures.",
       "exampleUz": "Ikkita rasmni solishtiring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəmpɛr"
     },
     {
       "id": 811,
@@ -10569,7 +10827,8 @@
       "definitionEn": "A hollow metal object that makes a ringing sound when struck.",
       "exampleEn": "The school bell rang at eight.",
       "exampleUz": "Maktab qo‘ng‘irog‘i soat sakkizda chalindi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɛɫ"
     },
     {
       "id": 814,
@@ -10582,7 +10841,8 @@
       "definitionEn": "To be affected or decided by something; or to trust someone for help.",
       "exampleEn": "The result may depend on the weather.",
       "exampleUz": "Natija ob-havoga bog‘liq bo‘lishi mumkin.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪpɛnd"
     },
     {
       "id": 815,
@@ -10634,7 +10894,8 @@
       "definitionEn": "Known by many people.",
       "exampleEn": "The city is famous for its old buildings.",
       "exampleUz": "Shahar qadimiy binolari bilan mashhur.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "feɪməs"
     },
     {
       "id": 819,
@@ -10647,7 +10908,8 @@
       "definitionEn": "The unit of money used in the United States and several other countries.",
       "exampleEn": "The notebook costs two dollars.",
       "exampleUz": "Daftar ikki dollar turadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɑɫɝ"
     },
     {
       "id": 820,
@@ -10673,7 +10935,8 @@
       "definitionEn": "The feeling you have when you think something may be dangerous or unpleasant.",
       "exampleEn": "She has a fear of heights.",
       "exampleUz": "U balandlikdan qo‘rqadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪr"
     },
     {
       "id": 822,
@@ -10751,7 +11014,8 @@
       "definitionEn": "The leader of a group; or most important.",
       "exampleEn": "The chief spoke to the team.",
       "exampleUz": "Boshliq jamoa bilan gaplashdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃif"
     },
     {
       "id": 828,
@@ -10764,7 +11028,8 @@
       "definitionEn": "A country or area controlled by another country; or a group of animals living together.",
       "exampleEn": "The textbook explains the history of the colony.",
       "exampleUz": "Darslikda mustamlaka tarixi tushuntirilgan.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑɫəni"
     },
     {
       "id": 829,
@@ -10777,7 +11042,8 @@
       "definitionEn": "A device that shows the time.",
       "exampleEn": "The clock on the wall is slow.",
       "exampleUz": "Devordagi soat orqada qolmoqda.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫɑk"
     },
     {
       "id": 830,
@@ -10816,7 +11082,8 @@
       "definitionEn": "To go or come into a place; or to put information into a system.",
       "exampleEn": "Please enter your name here.",
       "exampleUz": "Iltimos, ismingizni shu yerga kiriting.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛntɝ"
     },
     {
       "id": 833,
@@ -10842,7 +11109,8 @@
       "definitionEn": "Recently made, picked, or prepared; not old or spoiled.",
       "exampleEn": "We bought fresh vegetables at the market.",
       "exampleUz": "Bozordan yangi sabzavotlar sotib oldik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "frɛʃ"
     },
     {
       "id": 835,
@@ -10907,7 +11175,8 @@
       "definitionEn": "To let someone do something or let something happen.",
       "exampleEn": "The teacher does not allow phones during the test.",
       "exampleUz": "O‘qituvchi test paytida telefondan foydalanishga ruxsat bermaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əɫaʊ"
     },
     {
       "id": 840,
@@ -10933,7 +11202,8 @@
       "definitionEn": "No longer alive.",
       "exampleEn": "The old tree is dead.",
       "exampleUz": "Eski daraxt qurib qolgan.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɛd"
     },
     {
       "id": 842,
@@ -10959,7 +11229,8 @@
       "definitionEn": "A large dry area of land with very little rain.",
       "exampleEn": "Few plants can grow in the desert.",
       "exampleUz": "Cho‘lda kam o‘simlik o‘sadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɛzɝt"
     },
     {
       "id": 844,
@@ -10985,7 +11256,8 @@
       "definitionEn": "Happening or existing now; also the flow of water or electricity.",
       "exampleEn": "What is the current price?",
       "exampleUz": "Hozirgi narx qancha?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɝənt"
     },
     {
       "id": 846,
@@ -11024,7 +11296,8 @@
       "definitionEn": "To keep happening or doing something without stopping.",
       "exampleEn": "Please continue reading the next paragraph.",
       "exampleUz": "Iltimos, keyingi xatboshini o‘qishda davom eting.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəntɪnju"
     },
     {
       "id": 849,
@@ -11037,7 +11310,8 @@
       "definitionEn": "A solid piece of material; or something that prevents movement or progress.",
       "exampleEn": "A large block of ice floated in the water.",
       "exampleUz": "Suvda katta muz bo‘lagi suzib yurardi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɫɑk"
     },
     {
       "id": 850,
@@ -11050,7 +11324,8 @@
       "definitionEn": "A visual display of information, often using lines, bars, or symbols.",
       "exampleEn": "The chart shows our weekly progress.",
       "exampleUz": "Diagramma haftalik rivojlanishimizni ko‘rsatadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃɑrt"
     },
     {
       "id": 851,
@@ -11102,7 +11377,8 @@
       "definitionEn": "A business organisation; or being with another person.",
       "exampleEn": "She works for an international company.",
       "exampleUz": "U xalqaro kompaniyada ishlaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəmpəni"
     },
     {
       "id": 855,
@@ -11128,7 +11404,8 @@
       "definitionEn": "Something that happens, especially something planned or important.",
       "exampleEn": "The school event starts at ten.",
       "exampleUz": "Maktab tadbiri soat o‘nda boshlanadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪvɛnt"
     },
     {
       "id": 857,
@@ -11154,7 +11431,8 @@
       "definitionEn": "An agreement or arrangement; or to take action to manage a situation.",
       "exampleEn": "We made a deal to share the work.",
       "exampleUz": "Ishni bo‘lishib bajarishga kelishdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "diɫ"
     },
     {
       "id": 859,
@@ -11258,7 +11536,8 @@
       "definitionEn": "To put things in a particular order; or make plans for something.",
       "exampleEn": "Please arrange the books by size.",
       "exampleUz": "Iltimos, kitoblarni hajmiga qarab tartiblang.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɝeɪndʒ"
     },
     {
       "id": 867,
@@ -11271,7 +11550,8 @@
       "definitionEn": "A place where people stay in tents or temporary buildings; or to stay there.",
       "exampleEn": "We stayed at a summer camp.",
       "exampleUz": "Biz yozgi lagerda turdik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kæmp"
     },
     {
       "id": 868,
@@ -11297,7 +11577,8 @@
       "definitionEn": "A soft white fibre that grows around the seeds of a plant and is used to make cloth.",
       "exampleEn": "This shirt is made of cotton.",
       "exampleUz": "Bu ko‘ylak paxtadan tayyorlangan.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑtən"
     },
     {
       "id": 870,
@@ -11310,7 +11591,8 @@
       "definitionEn": "Having come into the world at birth.",
       "exampleEn": "She was born in Samarkand.",
       "exampleUz": "U Samarqandda tug‘ilgan.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɔrn"
     },
     {
       "id": 871,
@@ -11323,7 +11605,8 @@
       "definitionEn": "To discover or decide something after considering the facts.",
       "exampleEn": "The test will determine your level.",
       "exampleUz": "Test sizning darajangizni aniqlaydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dətɝmən"
     },
     {
       "id": 872,
@@ -11401,7 +11684,8 @@
       "definitionEn": "An opportunity or possibility that something may happen.",
       "exampleEn": "You have a good chance of passing the exam.",
       "exampleUz": "Imtihondan o‘tish imkoniyatingiz yaxshi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃæns"
     },
     {
       "id": 878,
@@ -11492,7 +11776,8 @@
       "definitionEn": "A vertical arrangement of words or numbers; or a regular article in a newspaper.",
       "exampleEn": "Write the numbers in the first column.",
       "exampleUz": "Raqamlarni birinchi ustunga yozing.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑɫəm"
     },
     {
       "id": 885,
@@ -11583,7 +11868,8 @@
       "definitionEn": "Wide from side to side; or covering many subjects.",
       "exampleEn": "The river is broad at this point.",
       "exampleUz": "Daryo bu joyda keng.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "brɔd"
     },
     {
       "id": 892,
@@ -11648,7 +11934,8 @@
       "definitionEn": "A strong feeling of being upset or annoyed.",
       "exampleEn": "He spoke calmly despite his anger.",
       "exampleUz": "U jahli chiqqan bo‘lsa ham xotirjam gapirdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "æŋɡɝ"
     },
     {
       "id": 897,
@@ -11661,7 +11948,8 @@
       "definitionEn": "To say that something is true, especially when it may be questioned.",
       "exampleEn": "They claim the product is safe.",
       "exampleUz": "Ular mahsulot xavfsiz ekanini da’vo qilishadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɫeɪm"
     },
     {
       "id": 898,
@@ -11674,7 +11962,8 @@
       "definitionEn": "One of the large main areas of land on Earth.",
       "exampleEn": "Asia is the largest continent.",
       "exampleUz": "Osiyo eng katta qit’a.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑntənənt"
     },
     {
       "id": 899,
@@ -11713,7 +12002,8 @@
       "definitionEn": "The end of the life of a person, animal, or plant.",
       "exampleEn": "The book discusses life and death in a historical context.",
       "exampleUz": "Kitob tarixiy kontekstda hayot va o‘lim mavzusini muhokama qiladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɛθ"
     },
     {
       "id": 902,
@@ -11830,7 +12120,8 @@
       "definitionEn": "A part of a tree that grows out from its trunk; or a division of an organisation.",
       "exampleEn": "A bird is sitting on a branch.",
       "exampleUz": "Shoxda qush o‘tiribdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bræntʃ"
     },
     {
       "id": 911,
@@ -11869,7 +12160,8 @@
       "definitionEn": "More than usual or more than others; particularly.",
       "exampleEn": "I enjoy science, especially biology.",
       "exampleUz": "Men tabiiy fanlarni, ayniqsa biologiyani yoqtiraman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əspɛʃɫi"
     },
     {
       "id": 914,
@@ -11882,7 +12174,8 @@
       "definitionEn": "A soft, sweet fruit that grows on a tree.",
       "exampleEn": "We ate fresh figs after lunch.",
       "exampleUz": "Tushlikdan keyin yangi anjir yedik.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɪɡ"
     },
     {
       "id": 915,
@@ -11895,7 +12188,8 @@
       "definitionEn": "Feeling fear or worry about something.",
       "exampleEn": "She is afraid of spiders.",
       "exampleUz": "U o‘rgimchaklardan qo‘rqadi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "əfreɪd"
     },
     {
       "id": 916,
@@ -11947,7 +12241,8 @@
       "definitionEn": "To talk about something with another person or group.",
       "exampleEn": "We will discuss the results tomorrow.",
       "exampleUz": "Natijalarni ertaga muhokama qilamiz.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪskəs"
     },
     {
       "id": 920,
@@ -11960,7 +12255,8 @@
       "definitionEn": "Towards the front or in the direction ahead.",
       "exampleEn": "Please move one step forward.",
       "exampleUz": "Iltimos, bir qadam oldinga yuring.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fɔrwɝd"
     },
     {
       "id": 921,
@@ -11999,7 +12295,8 @@
       "definitionEn": "Knowledge or skill gained by doing or seeing things; an event that happens to someone.",
       "exampleEn": "Working in a team was a useful experience.",
       "exampleUz": "Jamoada ishlash foydali tajriba bo‘ldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɪkspɪriəns"
     },
     {
       "id": 924,
@@ -12025,7 +12322,8 @@
       "definitionEn": "A round fruit with firm flesh and usually red, green, or yellow skin.",
       "exampleEn": "I eat an apple at break time.",
       "exampleUz": "Men tanaffusda olma yeyman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "æpəɫ"
     },
     {
       "id": 926,
@@ -12038,7 +12336,8 @@
       "definitionEn": "The past form and past participle of “buy”.",
       "exampleEn": "I bought a new notebook yesterday.",
       "exampleUz": "Men kecha yangi daftar sotib oldim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɑt"
     },
     {
       "id": 927,
@@ -12077,7 +12376,8 @@
       "definitionEn": "A piece of clothing worn over other clothes to keep warm.",
       "exampleEn": "Put on your coat; it is cold outside.",
       "exampleUz": "Paltongizni kiying, tashqarida sovuq.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "koʊt"
     },
     {
       "id": 930,
@@ -12103,7 +12403,8 @@
       "definitionEn": "A small piece of stiff paper used for messages, games, or identification.",
       "exampleEn": "I sent my friend a birthday card.",
       "exampleUz": "Do‘stimga tug‘ilgan kun tabriknomasi yubordim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɑrd"
     },
     {
       "id": 932,
@@ -12116,7 +12417,8 @@
       "definitionEn": "A group of musicians; or a narrow strip of material.",
       "exampleEn": "The band played three songs.",
       "exampleUz": "Musiqa guruhi uchta qo‘shiq ijro etdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bænd"
     },
     {
       "id": 933,
@@ -12168,7 +12470,8 @@
       "definitionEn": "A series of thoughts or images during sleep; or a strong hope for the future.",
       "exampleEn": "Her dream is to become a scientist.",
       "exampleUz": "Uning orzusi olima bo‘lish.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "drim"
     },
     {
       "id": 937,
@@ -12181,7 +12484,8 @@
       "definitionEn": "The later part of the day, between afternoon and night.",
       "exampleEn": "I do my reading in the evening.",
       "exampleUz": "Men kechqurun kitob o‘qiyman.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ivnɪŋ"
     },
     {
       "id": 938,
@@ -12194,7 +12498,8 @@
       "definitionEn": "The state something is in; or a rule that must be met.",
       "exampleEn": "The car is in good condition.",
       "exampleUz": "Mashina yaxshi holatda.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kəndɪʃən"
     },
     {
       "id": 939,
@@ -12207,7 +12512,8 @@
       "definitionEn": "To give food to a person or animal.",
       "exampleEn": "Please feed the cat every morning.",
       "exampleUz": "Iltimos, har kuni ertalab mushukka ovqat bering.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fid"
     },
     {
       "id": 940,
@@ -12246,7 +12552,8 @@
       "definitionEn": "Simple and important; forming the main part of something.",
       "exampleEn": "You should learn basic grammar first.",
       "exampleUz": "Avval asosiy grammatikani o‘rganishingiz kerak.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "beɪsɪk"
     },
     {
       "id": 943,
@@ -12298,7 +12605,8 @@
       "definitionEn": "Twice as much or as many; to make something twice its size or amount.",
       "exampleEn": "This room is double the size of ours.",
       "exampleUz": "Bu xona biznikidan ikki baravar katta.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dəbəɫ"
     },
     {
       "id": 947,
@@ -12324,7 +12632,8 @@
       "definitionEn": "To reach a place, especially at the end of a journey.",
       "exampleEn": "The bus will arrive in ten minutes.",
       "exampleUz": "Avtobus o‘n daqiqada yetib keladi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɝaɪv"
     },
     {
       "id": 949,
@@ -12389,7 +12698,8 @@
       "definitionEn": "The process of separating something into parts; in mathematics, an operation that splits a number.",
       "exampleEn": "Division is the opposite of multiplication.",
       "exampleUz": "Bo‘lish ko‘paytirishning teskarisi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪvɪʒən"
     },
     {
       "id": 954,
@@ -12428,7 +12738,8 @@
       "definitionEn": "An act of kindness or help given to someone.",
       "exampleEn": "Could you do me a favour?",
       "exampleUz": "Menga bir yaxshilik qila olasizmi?",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "feɪvɝ"
     },
     {
       "id": 957,
@@ -12441,7 +12752,8 @@
       "definitionEn": "To join two or more things together.",
       "exampleEn": "This road connects the two villages.",
       "exampleUz": "Bu yo‘l ikkita qishloqni bog‘laydi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kənɛkt"
     },
     {
       "id": 958,
@@ -12480,7 +12792,8 @@
       "definitionEn": "A group of musical notes played together; in geometry, a line joining two points on a curve.",
       "exampleEn": "The guitarist played a simple chord.",
       "exampleUz": "Gitarachi oddiy akkord chaldi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "kɔrd"
     },
     {
       "id": 961,
@@ -12493,7 +12806,8 @@
       "definitionEn": "A natural substance found in food and living things that stores energy; also an ingredient in cooking.",
       "exampleEn": "Olive oil contains healthy types of fat.",
       "exampleUz": "Zaytun yog‘ida foydali yog‘ turlari bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "fæt"
     },
     {
       "id": 962,
@@ -12558,7 +12872,8 @@
       "definitionEn": "An informal word for father.",
       "exampleEn": "My dad helps me with mathematics.",
       "exampleUz": "Dadam menga matematikadan yordam beradi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dæd"
     },
     {
       "id": 967,
@@ -12571,7 +12886,8 @@
       "definitionEn": "A common food made from flour and baked dough.",
       "exampleEn": "I bought fresh bread this morning.",
       "exampleUz": "Bugun ertalab yangi non sotib oldim.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "brɛd"
     },
     {
       "id": 968,
@@ -12584,7 +12900,8 @@
       "definitionEn": "The amount of money asked for a service; or to fill a battery with electricity.",
       "exampleEn": "There is no charge for entry.",
       "exampleUz": "Kirish bepul.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃɑrdʒ"
     },
     {
       "id": 969,
@@ -12610,7 +12927,8 @@
       "definitionEn": "A long solid piece of material; or a place that serves drinks.",
       "exampleEn": "There is a chocolate bar in my bag.",
       "exampleUz": "Sumkamda bir dona shokolad bor.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "bɑr"
     },
     {
       "id": 971,
@@ -12662,7 +12980,8 @@
       "definitionEn": "A water bird with a broad bill; as a verb, to lower your head or body quickly.",
       "exampleEn": "A duck is swimming on the pond.",
       "exampleUz": "Hovuzda o‘rdak suzyapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dək"
     },
     {
       "id": 975,
@@ -12701,7 +13020,8 @@
       "definitionEn": "A unit for measuring temperature or angles; or a university qualification.",
       "exampleEn": "The temperature is twenty degrees today.",
       "exampleUz": "Bugun harorat yigirma daraja.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪɡri"
     },
     {
       "id": 978,
@@ -12727,7 +13047,8 @@
       "definitionEn": "A young bird, especially a young chicken.",
       "exampleEn": "The hen is looking after her chicks.",
       "exampleUz": "Tovuq jo‘jalariga qarayapti.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "tʃɪk"
     },
     {
       "id": 980,
@@ -12740,7 +13061,8 @@
       "definitionEn": "Loved or valued; also used at the beginning of a letter.",
       "exampleEn": "My dear friend helped me with the project.",
       "exampleUz": "Qadrdon do‘stim loyihada menga yordam berdi.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "dɪr"
     },
     {
       "id": 981,
@@ -12753,7 +13075,8 @@
       "definitionEn": "A person or group that opposes or is hostile to another.",
       "exampleEn": "The story is about two old enemies.",
       "exampleUz": "Hikoya ikki eski dushman haqida.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "ɛnəmi"
     },
     {
       "id": 982,
@@ -12779,7 +13102,8 @@
       "definitionEn": "A liquid that people can swallow; or to take liquid into the body.",
       "exampleEn": "Drink a glass of water after exercise.",
       "exampleUz": "Mashqdan keyin bir stakan suv iching.",
-      "contentStatus": "reviewed_core_content"
+      "contentStatus": "reviewed_core_content",
+      "pronunciation": "drɪŋk"
     },
     {
       "id": 984,
@@ -13002,5 +13326,7 @@
       "exampleUz": "Bu kitob qimmatli ma’lumotlarni o‘z ichiga oladi.",
       "contentStatus": "reviewed_core_content"
     }
-  ]
+  ],
+  "pronunciationSource": "CMUdict-IPA dataset (American English), IPA strings without stress marks; some alternate pronunciations omitted.",
+  "pronunciationAttribution": "https://github.com/lingz/cmudict-ipa"
 }
