@@ -584,3 +584,13 @@ header{height:62px;padding:0 15px}
 .messenger-profile-message{width:100%!important;border-radius:9px!important;background:#3390ec!important;color:#fff!important;padding:12px!important;margin-top:10px!important;font-weight:600!important}
 @media(max-width:800px){.messenger-workspace{height:74vh!important;min-height:540px!important;grid-template-columns:1fr!important}.messenger-profile-card{padding-bottom:18px!important}}
 @media(max-width:420px){.messenger-top{padding:10px 12px!important}.messenger-tabs button{padding:7px 7px!important;font-size:11px!important}.messenger-chat-head{padding:9px 10px!important}.messenger-messages{padding:12px 9px!important}.messenger-bubble{max-width:88%!important}}
+
+.messenger-profile-edit{display:grid;gap:12px;text-align:left;margin-top:12px}
+.messenger-profile-edit label{display:grid;gap:6px;font-size:12px;font-weight:600;color:#52647a}
+.messenger-profile-edit input,.messenger-profile-edit textarea{box-sizing:border-box;width:100%;border:1px solid #dce5ef;border-radius:9px;background:#f8fbff;padding:10px 11px;color:#1d2c40;font:inherit;font-weight:400;outline:none}
+.messenger-profile-edit input:focus,.messenger-profile-edit textarea:focus{border-color:#68a9f4;box-shadow:0 0 0 3px #3390ec18}
+.messenger-profile-edit textarea{min-height:76px;resize:vertical}
+.messenger-profile-edit label small{font-size:10px;color:#8796a9;font-weight:400}
+.messenger-profile-edit-actions{display:flex;gap:8px}
+.messenger-profile-edit-actions button{flex:1;border:1px solid #dce5ef;border-radius:9px;padding:10px;background:#f4f7fb;color:#405773;font-weight:600}
+.messenger-profile-edit-actions button:last-child{background:#3390ec;color:white;border-color:#3390ec}
