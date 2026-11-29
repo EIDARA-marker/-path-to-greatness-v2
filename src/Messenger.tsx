@@ -139,6 +139,7 @@ export default function Messenger(){
    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages",filter:"conversation_id=eq."+active.id},payload=>{
     const next=payload.new as Msg;setMessages(current=>current.map(m=>m.id===next.id?next:m));
    })
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"message_attachments"},()=>{void loadMessages(active,userId);})
    .on("broadcast",{event:"typing"},payload=>{if(payload.payload?.user_id!==userId){setTyping(true);window.setTimeout(()=>setTyping(false),1800);}})
    .subscribe();
   return()=>{void supabaseClient?.removeChannel(channel);setTyping(false);};
