@@ -101,10 +101,10 @@ create table if not exists public.user_reports(
 create index if not exists messages_conversation_created_idx on public.messages(conversation_id,created_at desc);
 create index if not exists stories_expiry_idx on public.stories(expires_at);
 create index if not exists conversation_members_user_idx on public.conversation_members(user_id,archived);
-create or replace function public.messenger_is_member(p_conversation uuid)
+create or replace function private.messenger_is_member(p_conversation uuid)
 returns boolean language sql stable security definer set search_path=''
 as $$ select exists(select 1 from public.conversation_members cm where cm.conversation_id=p_conversation and cm.user_id=auth.uid()); $$;
-create or replace function public.messenger_is_manager(p_conversation uuid)
+create or replace function private.messenger_is_manager(p_conversation uuid)
 returns boolean language sql stable security definer set search_path=''
 as $$ select exists(select 1 from public.conversation_members cm where cm.conversation_id=p_conversation and cm.user_id=auth.uid() and cm.role in ('admin','moderator')); $$;
 create or replace function public.messenger_touch_conversation()
@@ -126,37 +126,37 @@ alter table public.message_reactions enable row level security;
 alter table public.user_blocks enable row level security;
 alter table public.user_reports enable row level security;
 drop policy if exists messenger_conversation_select on public.conversations;
-create policy messenger_conversation_select on public.conversations for select to authenticated using(public.messenger_is_member(id) or (type='channel' and exists(select 1 from public.messenger_channels c where c.conversation_id=id and c.is_public)));
+create policy messenger_conversation_select on public.conversations for select to authenticated using(private.messenger_is_member(id) or (type='channel' and exists(select 1 from public.messenger_channels c where c.conversation_id=id and c.is_public)));
 drop policy if exists messenger_member_select on public.conversation_members;
-create policy messenger_member_select on public.conversation_members for select to authenticated using(public.messenger_is_member(conversation_id));
+create policy messenger_member_select on public.conversation_members for select to authenticated using(private.messenger_is_member(conversation_id));
 drop policy if exists messenger_member_insert_self on public.conversation_members;
 create policy messenger_member_insert_self on public.conversation_members for insert to authenticated with check(user_id=auth.uid() and role='member');
 drop policy if exists messenger_member_update_manager on public.conversation_members;
-create policy messenger_member_update_manager on public.conversation_members for update to authenticated using(public.messenger_is_manager(conversation_id)) with check(public.messenger_is_manager(conversation_id));
+create policy messenger_member_update_manager on public.conversation_members for update to authenticated using(private.messenger_is_manager(conversation_id)) with check(private.messenger_is_manager(conversation_id));
 drop policy if exists messenger_message_select on public.messages;
-create policy messenger_message_select on public.messages for select to authenticated using(public.messenger_is_member(conversation_id));
+create policy messenger_message_select on public.messages for select to authenticated using(private.messenger_is_member(conversation_id));
 drop policy if exists messenger_message_insert on public.messages;
-create policy messenger_message_insert on public.messages for insert to authenticated with check(sender_id=auth.uid() and public.messenger_is_member(conversation_id) and (not exists(select 1 from public.messenger_channels c where c.conversation_id=messages.conversation_id) or public.messenger_is_manager(conversation_id)));
+create policy messenger_message_insert on public.messages for insert to authenticated with check(sender_id=auth.uid() and private.messenger_is_member(conversation_id) and (not exists(select 1 from public.messenger_channels c where c.conversation_id=messages.conversation_id) or private.messenger_is_manager(conversation_id)));
 drop policy if exists messenger_message_update on public.messages;
-create policy messenger_message_update on public.messages for update to authenticated using(sender_id=auth.uid() and public.messenger_is_member(conversation_id)) with check(sender_id=auth.uid() and public.messenger_is_member(conversation_id));
+create policy messenger_message_update on public.messages for update to authenticated using(sender_id=auth.uid() and private.messenger_is_member(conversation_id)) with check(sender_id=auth.uid() and private.messenger_is_member(conversation_id));
 drop policy if exists messenger_message_delete on public.messages;
-create policy messenger_message_delete on public.messages for delete to authenticated using(sender_id=auth.uid() or public.messenger_is_manager(conversation_id));
+create policy messenger_message_delete on public.messages for delete to authenticated using(sender_id=auth.uid() or private.messenger_is_manager(conversation_id));
 drop policy if exists messenger_attachment_access on public.message_attachments;
-create policy messenger_attachment_access on public.message_attachments for all to authenticated using(exists(select 1 from public.messages m where m.id=message_id and public.messenger_is_member(m.conversation_id))) with check(exists(select 1 from public.messages m where m.id=message_id and public.messenger_is_member(m.conversation_id)));
+create policy messenger_attachment_access on public.message_attachments for all to authenticated using(exists(select 1 from public.messages m where m.id=message_id and private.messenger_is_member(m.conversation_id))) with check(exists(select 1 from public.messages m where m.id=message_id and private.messenger_is_member(m.conversation_id)));
 drop policy if exists messenger_pin_access on public.message_pins;
-create policy messenger_pin_access on public.message_pins for select to authenticated using(public.messenger_is_member(conversation_id));
+create policy messenger_pin_access on public.message_pins for select to authenticated using(private.messenger_is_member(conversation_id));
 drop policy if exists messenger_pin_manage on public.message_pins;
-create policy messenger_pin_manage on public.message_pins for all to authenticated using(public.messenger_is_manager(conversation_id)) with check(public.messenger_is_manager(conversation_id));
+create policy messenger_pin_manage on public.message_pins for all to authenticated using(private.messenger_is_manager(conversation_id)) with check(private.messenger_is_manager(conversation_id));
 drop policy if exists messenger_read_access on public.message_reads;
-create policy messenger_read_access on public.message_reads for all to authenticated using(user_id=auth.uid() or exists(select 1 from public.messages m where m.id=message_id and public.messenger_is_member(m.conversation_id))) with check(user_id=auth.uid());
+create policy messenger_read_access on public.message_reads for all to authenticated using(user_id=auth.uid() or exists(select 1 from public.messages m where m.id=message_id and private.messenger_is_member(m.conversation_id))) with check(user_id=auth.uid());
 drop policy if exists messenger_channels_select on public.messenger_channels;
-create policy messenger_channels_select on public.messenger_channels for select to authenticated using(is_public or public.messenger_is_member(conversation_id));
+create policy messenger_channels_select on public.messenger_channels for select to authenticated using(is_public or private.messenger_is_member(conversation_id));
 drop policy if exists messenger_channel_manage on public.messenger_channels;
-create policy messenger_channel_manage on public.messenger_channels for all to authenticated using(public.messenger_is_manager(conversation_id)) with check(public.messenger_is_manager(conversation_id));
+create policy messenger_channel_manage on public.messenger_channels for all to authenticated using(private.messenger_is_manager(conversation_id)) with check(private.messenger_is_manager(conversation_id));
 drop policy if exists messenger_posts_access on public.channel_posts;
-create policy messenger_posts_access on public.channel_posts for select to authenticated using(public.messenger_is_member(conversation_id));
+create policy messenger_posts_access on public.channel_posts for select to authenticated using(private.messenger_is_member(conversation_id));
 drop policy if exists messenger_posts_insert on public.channel_posts;
-create policy messenger_posts_insert on public.channel_posts for insert to authenticated with check(public.messenger_is_manager(conversation_id));
+create policy messenger_posts_insert on public.channel_posts for insert to authenticated with check(private.messenger_is_manager(conversation_id));
 drop policy if exists messenger_stories_read on public.stories;
 create policy messenger_stories_read on public.stories for select to authenticated using(expires_at>now());
 drop policy if exists messenger_stories_create on public.stories;
@@ -168,13 +168,17 @@ create policy messenger_story_views on public.story_views for select to authenti
 drop policy if exists messenger_story_view_insert on public.story_views;
 create policy messenger_story_view_insert on public.story_views for insert to authenticated with check(viewer_id=auth.uid());
 drop policy if exists messenger_reactions_access on public.message_reactions;
-create policy messenger_reactions_access on public.message_reactions for all to authenticated using(exists(select 1 from public.messages m where m.id=message_id and public.messenger_is_member(m.conversation_id))) with check(user_id=auth.uid() and exists(select 1 from public.messages m where m.id=message_id and public.messenger_is_member(m.conversation_id)));
+create policy messenger_reactions_access on public.message_reactions for all to authenticated using(exists(select 1 from public.messages m where m.id=message_id and private.messenger_is_member(m.conversation_id))) with check(user_id=auth.uid() and exists(select 1 from public.messages m where m.id=message_id and private.messenger_is_member(m.conversation_id)));
 drop policy if exists messenger_blocks_access on public.user_blocks;
 create policy messenger_blocks_access on public.user_blocks for all to authenticated using(blocker_id=auth.uid()) with check(blocker_id=auth.uid());
 drop policy if exists messenger_reports_insert on public.user_reports;
 create policy messenger_reports_insert on public.user_reports for insert to authenticated with check(reporter_id=auth.uid());
 drop policy if exists messenger_reports_admin on public.user_reports;
 create policy messenger_reports_admin on public.user_reports for select to authenticated using(public.current_user_is_admin());
+revoke all on function private.messenger_is_member(uuid) from public,anon;
+revoke all on function private.messenger_is_manager(uuid) from public,anon;
+grant execute on function private.messenger_is_member(uuid) to authenticated;
+grant execute on function private.messenger_is_manager(uuid) to authenticated;
 create or replace function public.messenger_create_direct_chat(p_other_user uuid)
 returns uuid language plpgsql security definer set search_path=''
 as $$
@@ -220,7 +224,7 @@ as $$ begin
 create or replace function public.messenger_manage_member(p_conversation uuid,p_user uuid,p_action text,p_role text default 'member')
 returns boolean language plpgsql security definer set search_path=''
 as $$ begin
- if not public.messenger_is_manager(p_conversation) then raise exception 'Not authorized'; end if;
+ if not private.messenger_is_manager(p_conversation) then raise exception 'Not authorized'; end if;
  if p_action='remove' or p_action='leave' then
   if p_action='leave' and p_user<>auth.uid() then raise exception 'Can only leave as yourself'; end if;
   delete from public.conversation_members where conversation_id=p_conversation and user_id=p_user;
@@ -232,7 +236,7 @@ as $$ begin
 create or replace function public.messenger_toggle_pin(p_conversation uuid,p_message uuid,p_pin boolean)
 returns boolean language plpgsql security definer set search_path=''
 as $$ begin
- if not public.messenger_is_manager(p_conversation) then raise exception 'Only admins/moderators can pin'; end if;
+ if not private.messenger_is_manager(p_conversation) then raise exception 'Only admins/moderators can pin'; end if;
  if p_pin then insert into public.message_pins(conversation_id,message_id,pinned_by) values(p_conversation,p_message,auth.uid()) on conflict do nothing;
  else delete from public.message_pins where conversation_id=p_conversation and message_id=p_message; end if;
  return true; end; $$;
@@ -259,9 +263,9 @@ grant execute on function public.messenger_increment_story_view(uuid) to authent
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('messenger-media','messenger-media',false,52428800,array['image/jpeg','image/png','image/gif','image/webp','video/mp4','video/webm','audio/mpeg','audio/ogg','audio/webm','application/pdf','text/plain']) on conflict(id) do nothing;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('messenger-stories','messenger-stories',false,157286400,array['image/jpeg','image/png','image/webp','video/mp4','video/webm']) on conflict(id) do nothing;
 drop policy if exists messenger_media_member_access on storage.objects;
-create policy messenger_media_member_access on storage.objects for select to authenticated using(bucket_id='messenger-media' and public.messenger_is_member((split_part(name,'/',1))::uuid));
+create policy messenger_media_member_access on storage.objects for select to authenticated using(bucket_id='messenger-media' and private.messenger_is_member((split_part(name,'/',1))::uuid));
 drop policy if exists messenger_media_upload_member on storage.objects;
-create policy messenger_media_upload_member on storage.objects for insert to authenticated with check(bucket_id='messenger-media' and (split_part(name,'/',2))=auth.uid()::text and public.messenger_is_member((split_part(name,'/',1))::uuid));
+create policy messenger_media_upload_member on storage.objects for insert to authenticated with check(bucket_id='messenger-media' and (split_part(name,'/',2))=auth.uid()::text and private.messenger_is_member((split_part(name,'/',1))::uuid));
 drop policy if exists messenger_media_delete_owner on storage.objects;
 create policy messenger_media_delete_owner on storage.objects for delete to authenticated using(bucket_id='messenger-media' and (split_part(name,'/',2))=auth.uid()::text);
 drop policy if exists messenger_story_read on storage.objects;
