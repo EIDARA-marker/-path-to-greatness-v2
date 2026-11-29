@@ -206,7 +206,11 @@ export default function Messenger(){
    const {data:msg,error:msgError}=await supabaseClient.from("messages").insert({conversation_id:active.id,sender_id:userId,body:file.name,message_type:kind}).select("id").single();
    if(msgError)throw msgError;
    const {error:attachError}=await supabaseClient.from("message_attachments").insert({message_id:msg.id,storage_path:path,file_name:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});
-   if(attachError)throw attachError;
+   if(attachError){
+    // Remove the placeholder message too, so a failed attachment leaves no orphan chat entry.
+    await supabaseClient.from("messages").delete().eq("id",msg.id).eq("sender_id",userId);
+    throw attachError;
+   }
    void loadMessages(active,userId);void loadChats(userId);
   }catch(e:any){
    if(uploadedPath)await supabaseClient.storage.from("messenger-media").remove([uploadedPath]);
