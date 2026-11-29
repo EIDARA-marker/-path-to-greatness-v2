@@ -216,15 +216,24 @@ export default function Messenger(){
  };
  const uploadStory=async(file:File)=>{
   if(!supabaseClient)return;
+  const maxSize=150*1024*1024;
+  if(file.size>maxSize){setNotice("Story 150 MB dan oshmasligi kerak.");return;}
+  if(!["image/jpeg","image/png","image/webp","video/mp4","video/webm"].includes(file.type)){setNotice("Story faqat JPG, PNG, WEBP yoki MP4/WEBM bo‘lishi mumkin.");return;}
   setUploadBusy(true);setNotice("");
+  let uploadedPath:string|null=null;
   try{
-   const path=userId+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const path=userId+"/"+crypto.randomUUID()+"-"+safeName;
    const {error:upErr}=await supabaseClient.storage.from("messenger-stories").upload(path,file,{contentType:file.type});
    if(upErr)throw upErr;
+   uploadedPath=path;
    const {error}=await supabaseClient.from("stories").insert({user_id:userId,media_path:path,media_type:file.type.startsWith("video/")?"video":"image"});
    if(error)throw error;
    await loadStories();
-  }catch(e:any){setNotice(e?.message??"Story yuklanmadi.");}
+  }catch(e:any){
+   if(uploadedPath)await supabaseClient.storage.from("messenger-stories").remove([uploadedPath]);
+   setNotice(e?.message??"Story yuklanmadi.");
+  }
   finally{setUploadBusy(false);}
  };
  const editMessage=async(id:string)=>{
