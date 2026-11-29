@@ -10,7 +10,11 @@ type Story = { id:string; user_id:string; media_path:string; media_type:"image"|
 export default function Messenger(){
  const [userId,setUserId]=useState("");
  const [myProfile,setMyProfile]=useState<Profile|null>(null);
- const [profileView,setProfileView]=useState<Profile|null>(null);\n const [profileEditing,setProfileEditing]=useState(false);\n const [profileNameDraft,setProfileNameDraft]=useState("");\n const [profileUsernameDraft,setProfileUsernameDraft]=useState("");\n const [profileBioDraft,setProfileBioDraft]=useState("");
+ const [profileView,setProfileView]=useState<Profile|null>(null);
+ const [profileEditing,setProfileEditing]=useState(false);
+ const [profileNameDraft,setProfileNameDraft]=useState("");
+ const [profileUsernameDraft,setProfileUsernameDraft]=useState("");
+ const [profileBioDraft,setProfileBioDraft]=useState("");
  const [chats,setChats]=useState<Chat[]>([]);
  const [active,setActive]=useState<Chat|null>(null);
  const [messages,setMessages]=useState<Msg[]>([]);
