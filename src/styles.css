@@ -429,3 +429,100 @@ header{height:62px;padding:0 15px}
 .messenger-chat-tools{flex-wrap:wrap!important}
 .messenger-attachment img,.messenger-attachment video{max-width:min(100%,360px)!important;max-height:300px!important;object-fit:contain!important;border-radius:10px!important}
 @media(max-width:720px){.messenger-reply-ref{font-size:11px!important}.messenger-msg-actions button,.messenger-reactions button{min-width:29px;min-height:29px}.messenger-chat-head{gap:8px!important;padding:10px!important}.messenger-chat-tools{gap:4px!important}.messenger-chat-tools button{width:32px!important;height:32px!important}}
+
+
+/* Messenger UI refresh — clean Telegram-inspired light layout */
+.messenger-shell{color:#17243a;background:#f4f7fb;border:1px solid #e3e9f2;border-radius:20px;overflow:hidden;box-shadow:0 14px 44px #162b4815}
+.messenger-top{padding:18px 22px;background:#fff;border-bottom:1px solid #e8edf4}
+.messenger-top small,.messenger-modal>small{color:#3184ee;letter-spacing:1.25px}
+.messenger-top h1{color:#17243a;font-size:23px;margin-top:3px}
+.messenger-top-actions button,.messenger-chat-tools button{background:#f3f6fb;border:1px solid #e4ebf4;color:#4e6a8b;transition:background .15s,color .15s,transform .15s}
+.messenger-top-actions button:hover,.messenger-chat-tools button:hover{background:#e8f2ff;color:#2878f5;transform:translateY(-1px)}
+.messenger-user{color:#718198}
+.messenger-tabs{background:#fff;border-bottom:1px solid #e7edf5;padding:10px 14px;gap:6px}
+.messenger-tabs button{color:#77869b;background:#f4f7fb;border-radius:12px;padding:9px 12px}
+.messenger-tabs button.selected{background:#e9f2ff;color:#2878f5;box-shadow:inset 0 0 0 1px #d3e5ff}
+.messenger-workspace{grid-template-columns:320px minmax(0,1fr);min-height:600px;height:min(74vh,780px);background:#f4f7fb}
+.messenger-list{background:#fff;border-right:1px solid #e7edf5}
+.messenger-search{margin:12px;border:1px solid #e5ebf3;background:#f5f8fc;color:#8192a8}
+.messenger-search input{color:#17243a}
+.messenger-search input::placeholder{color:#8291a5}
+.messenger-search button{color:#2878f5}
+.messenger-chat-list,.people-results{padding:0 8px 8px}
+.messenger-chat-preview,.messenger-person{color:#17243a;border-radius:13px;padding:10px 9px;gap:11px;transition:background .15s}
+.messenger-chat-preview:hover,.messenger-person:hover{background:#f2f6fb}
+.messenger-chat-preview.chosen{background:#eaf3ff;box-shadow:inset 3px 0 #3184ee}
+.messenger-avatar{background:#e3efff;color:#3174cf}
+.messenger-chat-meta b{font-size:12px;color:#192941}
+.messenger-chat-meta small,.messenger-person small{color:#8392a7}
+.messenger-time{color:#8c9bb0}
+.messenger-hint{color:#8392a7}
+.messenger-new{margin:12px;border:1px solid #d9e8ff;background:#edf5ff;color:#2878f5;border-radius:12px}
+.messenger-new:hover{background:#e1efff}
+.messenger-chat{background:#f4f7fb}
+.messenger-chat-head{background:#fff;border-bottom:1px solid #e7edf5;padding:13px 20px}
+.messenger-chat-head b{color:#17243a;font-size:14px}
+.messenger-chat-head small{color:#24a66d}
+.messenger-chat-tools button{width:36px;height:36px;border-radius:11px}
+.messenger-messages{background:#f4f7fb;padding:20px clamp(12px,3vw,36px);gap:12px}
+.messenger-bubble{background:#fff;border:1px solid #e8edf4;color:#17243a;border-radius:7px 17px 17px 17px;box-shadow:0 2px 5px #18335408;padding:10px 13px}
+.messenger-bubble.mine{background:#e7f1ff;border-color:#d9e9ff;border-radius:17px 7px 17px 17px}
+.messenger-bubble>small{color:#2878f5}
+.messenger-bubble p{color:#17243a}
+.messenger-bubble footer{color:#8292a8}
+.messenger-msg-actions button,.messenger-reactions button{color:#6884a5}
+.messenger-edit input{background:#fff;color:#17243a;border-color:#d5e1ef}
+.messenger-edit button{background:#e5f1ff;color:#2878f5}
+.messenger-typing{color:#6985a6}
+.messenger-composer{background:#fff;border-top:1px solid #e7edf5;padding:12px 14px}
+.messenger-composer>input:not([type=file]){background:#f4f7fb;border:1px solid #e4ebf3;color:#17243a}
+.messenger-composer>input:not([type=file])::placeholder{color:#8292a8}
+.messenger-composer>button{background:#f1f6fc;color:#4d78a9;border-radius:12px}
+.messenger-composer>button.send{background:#2878f5;color:#fff}
+.messenger-empty{color:#6090c2}
+.messenger-empty h2{color:#253b59}
+.messenger-empty p{color:#7d8ea6}
+.messenger-empty button{background:#e9f3ff;color:#2878f5}
+.messenger-stories{background:#fff;border-top:1px solid #e8edf4}
+.story-add{color:#2878f5}
+.story-add>svg{border-color:#b9d7ff;background:#eef6ff}
+.story-ring{border-color:#5ba0ff;background:#e9f2ff;color:#3175d1}
+.messenger-modal-backdrop{background:#182b48a8}
+.messenger-modal{background:#fff;border-color:#e0e8f2;box-shadow:0 24px 80px #0a1a3050;color:#17243a}
+.messenger-modal label{color:#61748e}
+.messenger-modal input,.messenger-modal textarea{border-color:#e0e8f2;background:#f5f8fc;color:#17243a}
+.messenger-primary{background:#2878f5;color:#fff}
+.messenger-notice{background:#fff4f5;color:#bd4258}
+.messenger-footnote{background:#fff;border-top:1px solid #e8edf4;color:#8292a8}
+.messenger-discover article{border-color:#e4ebf3;background:#fff}
+.messenger-discover b{color:#192941}
+.messenger-discover p{color:#8392a7}
+.messenger-discover button{background:#e9f3ff;color:#2878f5}
+.messenger-replying{background:#edf5ff;color:#2878f5}
+.messenger-reply-ref{background:#f0f6ff;color:#2878f5;border-left-color:#2878f5}
+.messenger-story-viewer{background:#fff;border-color:#e3ebf4;color:#17243a}
+.messenger-story-viewer small{color:#7f91a8}
+.messenger-story-viewer ul{color:#5f7897}
+@media(max-width:800px){
+ .messenger-content{padding:10px 6px 86px!important}
+ .messenger-shell{border-radius:16px}
+ .messenger-workspace{grid-template-columns:1fr;height:72vh;min-height:540px}
+ .messenger-list{border-right:0}
+ .messenger-chat{background:#f4f7fb}
+ .messenger-chat:not(.no-active){border-radius:0}
+ .messenger-chat-head{padding:11px 12px}
+ .messenger-chat-tools{gap:4px}
+ .messenger-chat-tools button{width:33px;height:33px}
+ .messenger-messages{padding:16px 12px}
+ .messenger-bubble{max-width:88%;padding:9px 12px}
+ .messenger-composer{padding:10px 9px;gap:7px}
+ .messenger-composer>button{width:35px;height:35px}
+ .messenger-footnote{font-size:8px;padding:8px 10px}
+}
+@media(max-width:420px){
+ .messenger-top{padding:13px 15px}
+ .messenger-top h1{font-size:20px}
+ .messenger-tabs{gap:4px;padding:7px 6px}
+ .messenger-tabs button{padding:8px 6px;font-size:10px;gap:4px}
+ .messenger-chat-tools button:nth-child(2){display:none}
+}
