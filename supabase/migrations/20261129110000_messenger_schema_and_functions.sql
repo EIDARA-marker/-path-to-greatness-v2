@@ -270,3 +270,16 @@ drop policy if exists messenger_story_upload_owner on storage.objects;
 create policy messenger_story_upload_owner on storage.objects for insert to authenticated with check(bucket_id='messenger-stories' and (split_part(name,'/',1))=auth.uid()::text);
 drop policy if exists messenger_story_delete_owner on storage.objects;
 create policy messenger_story_delete_owner on storage.objects for delete to authenticated using(bucket_id='messenger-stories' and (split_part(name,'/',1))=auth.uid()::text);
+
+-- Explicit grants for API roles on the newly created objects.
+grant select,insert,update,delete on public.conversations,public.conversation_members,public.messages,public.message_attachments,public.message_pins,public.message_reads,public.messenger_channels,public.channel_posts,public.stories,public.story_views,public.message_reactions,public.user_blocks,public.user_reports to authenticated;
+grant usage,select on all sequences in schema public to authenticated;
+-- Enable live message/read/reaction events where the Supabase Realtime publication exists.
+do $$
+begin
+ if exists(select 1 from pg_publication where pubname='supabase_realtime') then
+  begin alter publication supabase_realtime add table public.messages; exception when duplicate_object then null; end;
+  begin alter publication supabase_realtime add table public.message_reads; exception when duplicate_object then null; end;
+  begin alter publication supabase_realtime add table public.message_reactions; exception when duplicate_object then null; end;
+ end if;
+end $$;
