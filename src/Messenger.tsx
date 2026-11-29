@@ -133,7 +133,8 @@ export default function Messenger(){
   const channel=supabaseClient.channel("messenger-chat-"+active.id)
    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+active.id},payload=>{
     const next=payload.new as Msg;
-    setMessages(current=>current.some(m=>m.id===next.id)?current:[...current,next]);
+    setMessages(current=>current.some(m=>m.id===next.id)?current:[...current,next].sort((a,b)=>new Date(a.created_at).getTime()-new Date(b.created_at).getTime()));
+    void loadChats(userId);
     if(next.sender_id!==userId)void supabaseClient?.from("message_reads").upsert({message_id:next.id,user_id:userId},{onConflict:"message_id,user_id"});
    })
    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages",filter:"conversation_id=eq."+active.id},payload=>{
