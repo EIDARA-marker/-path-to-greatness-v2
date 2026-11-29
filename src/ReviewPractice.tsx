@@ -5,7 +5,7 @@ type Mode="cards"|"typing"|"listen"|"reverse";
 export default function ReviewPractice({cards,onGrade}:Props){
  const [mode,setMode]=useState<Mode>("cards"),[list,setList]=useState(cards),[index,setIndex]=useState(0),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState(""),[revealed,setRevealed]=useState(false),[busy,setBusy]=useState(false),[missed,setMissed]=useState<ReviewCard[]>([]);
  useEffect(()=>{setList(cards);setIndex(0);setAnswer("");setFeedback("");setRevealed(false);},[cards]);
- const vocab=list.filter(c=>c.item_type==="vocabulary"),source=mode==="reverse"?vocab:list,current=source[Math.min(index,Math.max(source.length-1,0))];
+ const vocab=list.filter(c=>c.item_type==="vocabulary"),source=(mode==="reverse"||mode==="listen")?vocab:list,current=source[Math.min(index,Math.max(source.length-1,0))];
  const norm=(v:string)=>v.toLocaleLowerCase().trim().normalize("NFKC").replace(/[’‘ʻ'.,!?;:()[\]{}]/g,"").replace(/\s+/g," ");
  const expected=mode==="reverse"&&current?current.prompt:current?.answer,prompt=mode==="reverse"&&current?current.answer:current?.prompt;
  const speak=(value:string)=>{if(typeof window!=="undefined"&&"speechSynthesis" in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(value));}};
