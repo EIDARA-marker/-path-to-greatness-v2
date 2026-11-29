@@ -360,3 +360,21 @@ header{height:62px;padding:0 15px}
 .reading-type-answer{display:grid;gap:7px;margin-top:13px;color:#9edfff;font-size:11px;font-weight:700}
 .reading-type-answer input{width:100%;padding:12px 13px;border:1px solid #403879;border-radius:10px;background:#0c1028;color:#fff;font:inherit;font-weight:400;outline:none}
 .reading-type-answer input:focus{border-color:#8b6cff;box-shadow:0 0 0 3px #7955db22}
+
+/* Global season themes and subtle seasonal particles */
+.layout.season-spring{--lime:#f2a5d6;--muted:#c6a4c1}
+.layout.season-summer{--lime:#ffd45b;--muted:#c2b48a}
+.layout.season-autumn{--lime:#ff9d54;--muted:#b99b83}
+.layout.season-winter{--lime:#a5ff32;--muted:#a19ab9}
+.layout.season-spring body,.season-spring{--season-glow:#f5b5d8}
+.season-spring .hero{background-image:radial-gradient(ellipse at 80% 15%,#ee8fc322,transparent 42%),linear-gradient(135deg,#211339,#12152c)}
+.season-summer .hero{background-image:radial-gradient(ellipse at 80% 15%,#ffd65b24,transparent 42%),linear-gradient(135deg,#28213b,#12172c)}
+.season-autumn .hero{background-image:radial-gradient(ellipse at 80% 15%,#ff914b22,transparent 42%),linear-gradient(135deg,#302039,#17172b)}
+.season-winter .hero{background-image:radial-gradient(ellipse at 80% 15%,#8bdcff20,transparent 42%),linear-gradient(135deg,#211044,#12172c)}
+.season-spring:after,.season-summer:after,.season-autumn:after,.season-winter:after{content:"";position:fixed;pointer-events:none;inset:0;z-index:1;opacity:.23;background-repeat:repeat;background-size:220px 240px;animation:ptg-season-drift 22s linear infinite}
+.season-spring:after{background-image:radial-gradient(ellipse 3px 5px at 22px 44px,#ffc0df 99%,transparent),radial-gradient(ellipse 4px 3px at 130px 110px,#fff0fa 99%,transparent),radial-gradient(ellipse 3px 5px at 182px 198px,#e6a6c7 99%,transparent)}
+.season-summer:after{background-image:radial-gradient(circle 2px at 35px 35px,#ffe77a 99%,transparent),radial-gradient(circle 2px at 155px 130px,#fff2b2 99%,transparent)}
+.season-autumn:after{background-image:radial-gradient(ellipse 4px 7px at 44px 65px,#ffb46c 99%,transparent),radial-gradient(ellipse 4px 7px at 165px 155px,#b96938 99%,transparent)}
+.season-winter:after{background-image:radial-gradient(circle 2px at 35px 35px,#d9f6ff 99%,transparent),radial-gradient(circle 2px at 155px 130px,#fff 99%,transparent)}
+@keyframes ptg-season-drift{from{background-position:0 0}to{background-position:0 240px}}
+@media(prefers-reduced-motion:reduce){.season-spring:after,.season-summer:after,.season-autumn:after,.season-winter:after{animation:none}}

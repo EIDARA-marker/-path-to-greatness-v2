@@ -5,6 +5,8 @@ import {Plus,Save,Trash2,RefreshCw,ShieldCheck,Lock} from "lucide-react";
 type Field={key:string;label:string;kind?:"text"|"number"|"textarea"|"json"|"boolean";required?:boolean;placeholder?:string};
 type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string};
 const configs:Config[]=[
+ {key:"season",label:"Global Season",table:"global_season_settings",order:"id",titleField:"season",fields:[{key:"id",label:"Settings ID (1)",kind:"number",required:true},{key:"season",label:"Season (spring/summer/autumn/winter)",required:true,placeholder:"winter"},{key:"updated_at",label:"Updated at (leave blank)",placeholder:""}]},
+
  {key:"units",label:"Vocabulary · Units",table:"vocab_units",order:"unit_number",titleField:"title",fields:[
   {key:"title",label:"Unit nomi",required:true},{key:"description",label:"Tavsif",kind:"textarea"},{key:"cefr_level",label:"CEFR",required:true,placeholder:"A1–C2"},{key:"book_source",label:"Manba"},{key:"unit_number",label:"Unit raqami",kind:"number",required:true},{key:"is_published",label:"Nashr qilingan",kind:"boolean"}]},
  {key:"words",label:"Vocabulary · Words",table:"vocab_words",order:"sort_order",titleField:"word",fields:[
