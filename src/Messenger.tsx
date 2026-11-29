@@ -113,8 +113,9 @@ export default function Messenger(){
   if(unread.length){
    await supabaseClient.from("message_reads").upsert(unread.map(m=>({message_id:m.id,user_id:uid})),{onConflict:"message_id,user_id"});
    await supabaseClient.from("conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",chat.id).eq("user_id",uid);
+   await loadChats(uid);
   }
- },[]);
+ },[loadChats]);
 
  useEffect(()=>{
   let mounted=true;
@@ -325,7 +326,7 @@ export default function Messenger(){
   if(username&&!/^[a-z0-9_]{3,24}$/.test(username)){setNotice("Username 3–24 belgidan iborat bo‘lsin: harflar, raqamlar yoki _");return;}
   setBusy(true);setNotice("");
   const {data,error}=await supabaseClient.from("profiles").update({display_name,username:username||null,bio:profileBioDraft.trim()}).eq("id",userId).select("id,username,display_name,avatar_url,bio").single();
-  if(error){setNotice(error.message);setBusy(false);return;}
+  if(error){setNotice(error.code==="23505"?"Bu username band. Boshqasini tanlang.":error.message);setBusy(false);return;}
   const updated=data as Profile;setMyProfile(updated);setProfileView(updated);setProfileEditing(false);setBusy(false);
  };
  const titleFor=(chat:Chat)=>chat.type==="direct"?(chat.other?.display_name??chat.other?.username??"Yangi suhbat"):(chat.title??(chat.type==="group"?"Guruh":"Kanal"));
