@@ -175,6 +175,7 @@ drop policy if exists messenger_reports_insert on public.user_reports;
 create policy messenger_reports_insert on public.user_reports for insert to authenticated with check(reporter_id=auth.uid());
 drop policy if exists messenger_reports_admin on public.user_reports;
 create policy messenger_reports_admin on public.user_reports for select to authenticated using(public.current_user_is_admin());
+grant usage on schema private to authenticated;
 revoke all on function private.messenger_is_member(uuid) from public,anon;
 revoke all on function private.messenger_is_manager(uuid) from public,anon;
 grant execute on function private.messenger_is_member(uuid) to authenticated;
