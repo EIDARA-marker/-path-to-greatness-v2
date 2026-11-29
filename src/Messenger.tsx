@@ -3,7 +3,7 @@ import { supabaseClient } from "./lib/supabase";
 import { Search, Plus, Send, Users, Megaphone, MessageCircle, ArrowLeft, Paperclip, Video, Smile, MoreHorizontal, ShieldAlert, Trash2, Pencil, Radio, CircleDot, X, Pin, Reply, Forward, Ban, Flag, UserPlus, LogOut, Eye, Download } from "lucide-react";
 
 type Profile = { id:string; username:string|null; display_name:string; avatar_url:string|null; bio?:string; pro_active?:boolean };
-type Chat = { id:string; type:"direct"|"group"|"channel"; title:string|null; last_message_at:string|null; created_at:string; other?:Profile; members?:Profile[]; role?:string; lastMessage?:string|null; lastSenderId?:string|null };
+type Chat = { id:string; type:"direct"|"group"|"channel"; title:string|null; last_message_at:string|null; created_at:string; other?:Profile; members?:Profile[]; role?:string; lastMessage?:string|null; lastSenderId?:string|null; unreadCount?:number };
 type Msg = { id:string; conversation_id:string; sender_id:string; body:string; message_type:string; created_at:string; edited_at:string|null; deleted_at:string|null; reply_to_id?:string|null };
 type Story = { id:string; user_id:string; media_path:string; media_type:"image"|"video"; caption:string; expires_at:string; profile?:Profile };
 
@@ -45,13 +45,13 @@ export default function Messenger(){
 
  const loadChats=useCallback(async(uid:string)=>{
   if(!supabaseClient)return;
-  const {data:members,error}=await supabaseClient.from("conversation_members").select("conversation_id,role").eq("user_id",uid).eq("archived",false);
+  const {data:members,error}=await supabaseClient.from("conversation_members").select("conversation_id,role,last_read_at").eq("user_id",uid).eq("archived",false);
   if(error)throw error;
   const ids=(members??[]).map(x=>x.conversation_id);
   if(!ids.length){setChats([]);return;}
   const [{data:rows,error:chatError},{data:allMembers,error:memberError}]=await Promise.all([
    supabaseClient.from("conversations").select("id,type,title,last_message_at,created_at").in("id",ids).order("last_message_at",{ascending:false,nullsFirst:false}),
-   supabaseClient.from("conversation_members").select("conversation_id,user_id,role").in("conversation_id",ids)
+   supabaseClient.from("conversation_members").select("conversation_id,user_id,role,last_read_at").in("conversation_id",ids)
   ]);
   if(chatError)throw chatError;if(memberError)throw memberError;
   const userIds=Array.from(new Set((allMembers??[]).map(x=>x.user_id)));
@@ -64,7 +64,7 @@ export default function Messenger(){
    const roomMembers=(allMembers??[]).filter(m=>m.conversation_id===row.id);
    const other=roomMembers.find(m=>m.user_id!==uid);
    const last=latestByChat.get(row.id);
-   return {...row,lastMessage:last?.deleted_at?"Xabar o‘chirildi":last?.body??null,lastSenderId:last?.sender_id??null,other:other?map.get(other.user_id):undefined,members:roomMembers.map(m=>map.get(m.user_id)).filter(Boolean) as Profile[],role:roomMembers.find(m=>m.user_id===uid)?.role} as Chat;
+   return {...row,lastMessage:last?.deleted_at?"Xabar o‘chirildi":last?.body??null,lastSenderId:last?.sender_id??null,unreadCount,other:other?map.get(other.user_id):undefined,members:roomMembers.map(m=>map.get(m.user_id)).filter(Boolean) as Profile[],role:roomMembers.find(m=>m.user_id===uid)?.role} as Chat;
   });
   setProfiles(Object.fromEntries((peopleRows??[]).map(p=>[p.id,p as Profile])));
   setChats(next);

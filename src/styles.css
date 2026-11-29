@@ -594,3 +594,7 @@ header{height:62px;padding:0 15px}
 .messenger-profile-edit-actions{display:flex;gap:8px}
 .messenger-profile-edit-actions button{flex:1;border:1px solid #dce5ef;border-radius:9px;padding:10px;background:#f4f7fb;color:#405773;font-weight:600}
 .messenger-profile-edit-actions button:last-child{background:#3390ec;color:white;border-color:#3390ec}
+
+/* Messenger unread count badge */
+.messenger-unread-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#3390ec;color:#fff;font-size:10px;font-weight:700;line-height:19px;margin-left:5px;vertical-align:middle}
+.messenger-chat-preview .messenger-preview{padding-right:3px}
