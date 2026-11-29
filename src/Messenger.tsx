@@ -82,9 +82,9 @@ export default function Messenger(){
 
  const loadMessages=useCallback(async(chat:Chat,uid:string)=>{
   if(!supabaseClient)return;
-  const {data,error}=await supabaseClient.from("messages").select("id,conversation_id,sender_id,body,message_type,created_at,edited_at,deleted_at,reply_to_id").eq("conversation_id",chat.id).order("created_at",{ascending:true}).limit(150);
+  const {data,error}=await supabaseClient.from("messages").select("id,conversation_id,sender_id,body,message_type,created_at,edited_at,deleted_at,reply_to_id").eq("conversation_id",chat.id).order("created_at",{ascending:false}).limit(150);
   if(error){setNotice(error.message);return;}
-  setMessages((data??[]) as Msg[]);
+  setMessages(((data??[]) as Msg[]).slice().reverse());
   const ids=(data??[]).map(m=>m.id);
   if(ids.length){
    const {data:files}=await supabaseClient.from("message_attachments").select("message_id,storage_path,file_name,mime_type").in("message_id",ids);
