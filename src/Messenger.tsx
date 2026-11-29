@@ -60,12 +60,18 @@ export default function Messenger(){
   const {data:recentMessages}=await supabaseClient.from("messages").select("conversation_id,body,sender_id,created_at,deleted_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(300);
   const latestByChat=new Map<string,any>();
   for(const msg of recentMessages??[]){if(!latestByChat.has(msg.conversation_id))latestByChat.set(msg.conversation_id,msg);}
-  const next=(rows??[]).map(row=>{
+  const next=await Promise.all((rows??[]).map(async row=>{
    const roomMembers=(allMembers??[]).filter(m=>m.conversation_id===row.id);
+   const selfMember=(members??[]).find(m=>m.conversation_id===row.id);
    const other=roomMembers.find(m=>m.user_id!==uid);
    const last=latestByChat.get(row.id);
+   let unreadCount=0;
+   let unreadQuery=supabaseClient.from("messages").select("id",{count:"exact",head:true}).eq("conversation_id",row.id).neq("sender_id",uid).is("deleted_at",null);
+   if(selfMember?.last_read_at)unreadQuery=unreadQuery.gt("created_at",selfMember.last_read_at);
+   const {count,error:unreadError}=await unreadQuery;
+   if(unreadError)console.warn("Unread count failed",unreadError.message);else unreadCount=count??0;
    return {...row,lastMessage:last?.deleted_at?"Xabar o‘chirildi":last?.body??null,lastSenderId:last?.sender_id??null,unreadCount,other:other?map.get(other.user_id):undefined,members:roomMembers.map(m=>map.get(m.user_id)).filter(Boolean) as Profile[],role:roomMembers.find(m=>m.user_id===uid)?.role} as Chat;
-  });
+  }));
   setProfiles(Object.fromEntries((peopleRows??[]).map(p=>[p.id,p as Profile])));
   setChats(next);
  },[]);
