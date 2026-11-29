@@ -232,7 +232,7 @@ export default function Messenger(){
  };
  const manageMember=async(member:Profile)=>{
   if(!supabaseClient||!active)return;
-  const roster=(active.members??[]).filter(x=>x.id!==userId);const chosen=window.prompt("A’zoni raqam bilan tanlang:\\n"+roster.map((x,i)=>(i+1)+". "+x.display_name).join("\\n"));const target=roster[Number(chosen)-1];if(!target){setNotice("A’zo tanlanmadi.");return;}const action=window.prompt(target.display_name+" uchun amal: remove yoki role (admin/moderator/member)","role");
+  const roster=(active.members??[]).filter(x=>x.id!==userId);const chosen=window.prompt("A’zoni raqam bilan tanlang:\\n"+roster.map((x,i)=>(i+1)+". "+x.display_name).join("\n"));const target=roster[Number(chosen)-1];if(!target){setNotice("A’zo tanlanmadi.");return;}const action=window.prompt(target.display_name+" uchun amal: remove yoki role (admin/moderator/member)","role");
   if(!action)return;
   if(action==="remove"||action==="leave"){
    const {error}=await supabaseClient.rpc("messenger_manage_member",{p_conversation:active.id,p_user:target.id,p_action:action,p_role:"member"});
