@@ -419,3 +419,13 @@ header{height:62px;padding:0 15px}
 .messenger-composer{background:#17263b!important;border-top:1px solid #2a3c53!important;padding:10px 12px!important;gap:8px!important}.messenger-composer>input:not([type=file]){border:0!important;border-radius:24px!important;background:#213149!important;padding:13px 16px!important;font-size:13px!important}.messenger-composer>button{border-radius:50%!important;background:#223851!important;color:#a9d6f8!important}.messenger-composer>button.send{border-radius:50%!important;background:#348ce0!important;color:white!important}
 .messenger-new{border:0!important;border-radius:10px!important;background:#2d7fc6!important;color:#fff!important}.messenger-empty{color:#8dbce1!important}.messenger-empty button{border-radius:10px!important;background:#2d7fc6!important;color:#fff!important}
 @media(max-width:720px){.messenger-workspace{grid-template-columns:1fr!important;min-height:68vh!important;height:68vh!important}.messenger-list{border-right:0!important}.messenger-chat{min-height:68vh!important}.messenger-bubble{max-width:86%!important}.vocab-modebar{top:0}}
+
+/* Messenger quality details: quoted replies, accessible action toolbar, compact mobile spacing */
+.messenger-reply-ref{display:block!important;margin:0 0 7px!important;padding:7px 9px!important;border-left:3px solid #7fc9f5!important;border-radius:0 7px 7px 0!important;background:#14263a!important;color:#b8d9f1!important;white-space:normal!important;line-height:1.4!important;font-size:10px!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.messenger-bubble footer{flex-wrap:wrap!important;row-gap:5px!important}
+.messenger-msg-actions,.messenger-reactions{align-items:center!important;flex-wrap:wrap!important}
+.messenger-msg-actions button,.messenger-reactions button{min-width:26px;min-height:26px;display:inline-grid;place-items:center;border-radius:7px!important;transition:background .15s}
+.messenger-msg-actions button:hover,.messenger-reactions button:hover{background:#ffffff16!important}
+.messenger-chat-tools{flex-wrap:wrap!important}
+.messenger-attachment img,.messenger-attachment video{max-width:min(100%,360px)!important;max-height:300px!important;object-fit:contain!important;border-radius:10px!important}
+@media(max-width:720px){.messenger-reply-ref{font-size:11px!important}.messenger-msg-actions button,.messenger-reactions button{min-width:29px;min-height:29px}.messenger-chat-head{gap:8px!important;padding:10px!important}.messenger-chat-tools{gap:4px!important}.messenger-chat-tools button{width:32px!important;height:32px!important}}
