@@ -55,7 +55,7 @@ export default function Messenger(){
   ]);
   if(chatError)throw chatError;if(memberError)throw memberError;
   const userIds=Array.from(new Set((allMembers??[]).map(x=>x.user_id)));
-  const {data:peopleRows}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url").in("id",userIds);
+  const {data:peopleRows}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").in("id",userIds);
   const map=new Map((peopleRows??[]).map(p=>[p.id,p as Profile]));
   const {data:recentMessages}=await supabaseClient.from("messages").select("conversation_id,body,sender_id,created_at,deleted_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(300);
   const latestByChat=new Map<string,any>();
@@ -90,7 +90,7 @@ export default function Messenger(){
   const {data,error}=await supabaseClient.from("stories").select("id,user_id,media_path,media_type,caption,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(40);
   if(error){console.warn(error);return;}
   const ids=Array.from(new Set((data??[]).map(s=>s.user_id)));
-  const {data:ps}=ids.length?await supabaseClient.from("profiles").select("id,username,display_name,avatar_url").in("id",ids):{data:[] as any[]};
+  const {data:ps}=ids.length?await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").in("id",ids):{data:[] as any[]};
   const map=new Map((ps??[]).map(p=>[p.id,p as Profile]));
   setStories((data??[]).map(s=>({...s,profile:map.get(s.user_id)})));
  },[]);
@@ -168,7 +168,7 @@ export default function Messenger(){
   if(!supabaseClient||!search.trim())return;
   setBusy(true);setNotice("");
   const term=search.trim().replace(/[,%()]/g," ");
-  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url").neq("id",userId).or("username.ilike.%"+term+"%,display_name.ilike.%"+term+"%").limit(20);
+  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").neq("id",userId).or("username.ilike.%"+term+"%,display_name.ilike.%"+term+"%").limit(20);
   if(error)setNotice(error.message);else setPeople((data??[]) as Profile[]);
   setBusy(false);setActivePanel("people");
  };
