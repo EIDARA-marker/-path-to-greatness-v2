@@ -378,3 +378,44 @@ header{height:62px;padding:0 15px}
 .season-winter:after{background-image:radial-gradient(circle 2px at 35px 35px,#d9f6ff 99%,transparent),radial-gradient(circle 2px at 155px 130px,#fff 99%,transparent)}
 @keyframes ptg-season-drift{from{background-position:0 0}to{background-position:0 240px}}
 @media(prefers-reduced-motion:reduce){.season-spring:after,.season-summer:after,.season-autumn:after,.season-winter:after{animation:none}}
+
+/* UX refresh: Vocabulary, Reading/Skills and Telegram-inspired Messenger */
+.vocab-modebar{position:sticky;top:8px;z-index:4;display:flex;gap:7px;overflow:auto;padding:8px;border-radius:15px;background:#111a2cdd;backdrop-filter:blur(14px);border:1px solid #2a3850}
+.vocab-modebar button{white-space:nowrap;padding:10px 14px;border-radius:11px;background:#1b2740;color:#c6d6ed;font-weight:700;font-size:12px;transition:background .18s,transform .18s}
+.vocab-modebar button.sel{background:linear-gradient(120deg,#327fe8,#35b5ee);color:#fff;box-shadow:0 5px 18px #217dd544}
+.vocab-modebar button:active{transform:scale(.98)}
+.word{border:1px solid #2c3b54!important;border-radius:20px!important;background:linear-gradient(160deg,#17253b,#111a2b)!important;color:#edf4ff!important;padding:clamp(16px,3vw,26px)!important;box-shadow:0 12px 32px #060b1844}
+.word h2{font-size:clamp(25px,4vw,36px);line-height:1.25;letter-spacing:-.5px;color:#f6f9ff}
+.word p{line-height:1.75;color:#bdcce0}
+.word .example{border:1px solid #2b4c67;border-radius:15px;background:#10253a;padding:16px;color:#e8f4ff}
+.word .sound{border-radius:13px;background:#183a59;color:#80dfff;border:1px solid #2d5e83}
+.vocab-count{border-radius:14px;background:#13263b;border:1px solid #2b4a68;padding:12px 16px;color:#a8d9f7}
+.match-grid button,.word button.full:not(.lime){border:1px solid #2e425e;border-radius:13px;background:#172740;color:#dbe9fa;padding:12px;transition:background .15s,border-color .15s}
+.match-grid button.sel{border-color:#3da5ef;background:#1c4164}.match-grid button.matched{border-color:#30b58b;background:#164337;color:#a5f5d7}
+.vocab-answer{border:1px solid #38506d!important;border-radius:13px!important;background:#0e1b2d!important;color:#f2f7ff!important;padding:14px!important}
+.skills-practice{max-width:1100px;padding:10px 16px 120px}
+.skills-heading{padding:8px 4px 18px}.skills-heading h1{letter-spacing:-.6px}.skills-task-grid{gap:16px}
+.skills-task-card{border:1px solid #2d405b;border-radius:20px;background:linear-gradient(145deg,#182942,#111c30);padding:22px;box-shadow:0 10px 25px #060b1740;transition:transform .18s,border-color .18s}
+.skills-task-card:hover{transform:translateY(-2px);border-color:#418cc8}.skill-task-icon{border-radius:14px;background:#1d3a5a;color:#83d9ff}
+.reading-passage,.speaking-prompt,.recorder-panel,.reading-question,.reading-result,.speaking-feedback{border:1px solid #2d415d;border-radius:18px;background:linear-gradient(145deg,#172942,#111d30);box-shadow:0 9px 24px #060b1840;padding:clamp(15px,3vw,24px)}
+.reading-passage>p{font-size:clamp(14px,1.7vw,17px);line-height:1.9;color:#dce9f7}.reading-question h3{line-height:1.65;color:#f1f6ff}
+.reading-options button{border:1px solid #304966;border-radius:12px;background:#14263d;color:#d9e7f7;padding:13px}.reading-options button.chosen{background:#1d4164;border-color:#52a8e9}
+/* Telegram-like flat chat UI */
+.messenger-shell{border:1px solid #2b3a51!important;border-radius:14px!important;background:#101a2a!important;box-shadow:0 8px 30px #04081266!important;overflow:hidden}
+.messenger-top{background:#17263b!important;border-bottom:1px solid #2a3a50!important;padding:16px 20px!important}
+.messenger-top h1{font-size:22px!important}.messenger-top small{color:#69bfff!important}
+.messenger-tabs{background:#142238!important;padding:9px 12px!important;border-bottom:1px solid #283b53!important;gap:4px!important}
+.messenger-tabs button{border-radius:8px!important;color:#a9bad0!important}.messenger-tabs button.selected{background:#23476b!important;color:#8fd1ff!important;box-shadow:none!important}
+.messenger-workspace{grid-template-columns:minmax(270px,340px) minmax(0,1fr)!important;background:#101a2a!important}
+.messenger-list{background:#111d30!important;border-right:1px solid #2a3b52!important}
+.messenger-search{border:0!important;border-radius:10px!important;background:#1b2b42!important;margin:12px!important}.messenger-search input{font-size:13px!important}
+.messenger-chat-list{padding:3px 5px!important}.messenger-chat-preview{border-radius:10px!important;padding:12px 9px!important;gap:12px!important}.messenger-chat-preview.chosen{background:#213c59!important;box-shadow:inset 3px 0 #51a8f4!important}
+.messenger-avatar{width:46px!important;height:46px!important;background:linear-gradient(135deg,#398ed0,#4268b5)!important;color:#fff!important}
+.messenger-chat-meta b{font-size:13px!important}.messenger-chat-meta small{font-size:11px!important;color:#92a9c4!important}
+.messenger-chat{background-color:#101a29!important;background-image:radial-gradient(circle at 15% 20%,#24364b33 1px,transparent 1.5px),radial-gradient(circle at 80% 75%,#23364b33 1px,transparent 1.5px)!important;background-size:24px 24px!important}
+.messenger-chat-head{background:#17263b!important;border-bottom:1px solid #2b3b52!important;padding:13px 16px!important}.messenger-chat-head small{color:#92b8d7!important}
+.messenger-messages{padding:20px clamp(10px,3vw,32px)!important;gap:8px!important}.messenger-bubble{border:0!important;background:#1b2b40!important;border-radius:12px 12px 12px 3px!important;padding:9px 12px!important;box-shadow:0 2px 5px #050b1450!important;max-width:min(78%,620px)!important}.messenger-bubble.mine{background:#24527b!important;border-radius:12px 12px 3px 12px!important;color:#f4f9ff!important}
+.messenger-bubble p{font-size:13px!important;line-height:1.5!important}.messenger-bubble footer{color:#b0c8df!important}.messenger-bubble.mine footer{color:#c0ddf4!important}
+.messenger-composer{background:#17263b!important;border-top:1px solid #2a3c53!important;padding:10px 12px!important;gap:8px!important}.messenger-composer>input:not([type=file]){border:0!important;border-radius:24px!important;background:#213149!important;padding:13px 16px!important;font-size:13px!important}.messenger-composer>button{border-radius:50%!important;background:#223851!important;color:#a9d6f8!important}.messenger-composer>button.send{border-radius:50%!important;background:#348ce0!important;color:white!important}
+.messenger-new{border:0!important;border-radius:10px!important;background:#2d7fc6!important;color:#fff!important}.messenger-empty{color:#8dbce1!important}.messenger-empty button{border-radius:10px!important;background:#2d7fc6!important;color:#fff!important}
+@media(max-width:720px){.messenger-workspace{grid-template-columns:1fr!important;min-height:68vh!important;height:68vh!important}.messenger-list{border-right:0!important}.messenger-chat{min-height:68vh!important}.messenger-bubble{max-width:86%!important}.vocab-modebar{top:0}}
