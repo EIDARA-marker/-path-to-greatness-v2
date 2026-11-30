@@ -3,7 +3,7 @@ import {supabaseClient} from "./lib/supabase";
 import {ArrowLeft,ArrowRight,Clock,Flag,Play,RefreshCw,Save,Trophy} from "lucide-react";
 
 type DtmQuestion={n:number;subject:string;topic:string|null;prompt:string;options:string[]};
-type DtmResult={finished?:boolean;done?:boolean;id?:string;deadline?:string;questions?:DtmQuestion[];answers?:Record<string,number>;score?:number;correct?:number;blocks?:Array<{key:string;correct:number;score:number;max:number}>};
+type DtmResult={finished?:boolean;done?:boolean;id?:string;deadline?:string;kind?:"sample"|"past";main1?:string;main2?:string;questions?:DtmQuestion[];answers?:Record<string,number>;score?:number;correct?:number;blocks?:Array<{key:string;correct:number;score:number;max:number}>};
 const subjects=[["ingliz","Ingliz tili"],["matematika","Matematika"],["fizika","Fizika"],["kimyo","Kimyo"],["biologiya","Biologiya"],["ona_tili","Ona tili"],["tarix","Tarix"],["geografiya","Geografiya"]] as const;
 const subjectName=(key:string)=>subjects.find(x=>x[0]===key)?.[1]??(key==="ozb_tarixi"?"O‘zbekiston tarixi":key);
 const blockName=(index:number)=>index<30?"Majburiy fanlar":index<60?"1-asosiy fan":"2-asosiy fan";
@@ -75,7 +75,7 @@ export default function DtmExam(){
   if(error){setNotice(error.message);setBusy(false);return;}
   const payload=data as DtmResult;
   if(payload.done){setResult(payload);setBusy(false);await loadRecent();return;}
-  setAttemptId(payload.id??id);setDeadline(payload.deadline??"");setQuestions(payload.questions??[]);setAnswers(payload.answers??{});setIndex(0);setSaveState("Davom ettirilyapti");setBusy(false);
+  setAttemptId(payload.id??id);setKind(payload.kind??"sample");setMain1(payload.main1??"ingliz");setMain2(payload.main2??"matematika");setDeadline(payload.deadline??"");setQuestions(payload.questions??[]);setAnswers(payload.answers??{});setIndex(0);setSaveState("Davom ettirilyapti");setBusy(false);
  }
 
  const formatTime=(value:number)=>String(Math.floor(value/3600)).padStart(2,"0")+":"+String(Math.floor(value%3600/60)).padStart(2,"0")+":"+String(value%60).padStart(2,"0");
