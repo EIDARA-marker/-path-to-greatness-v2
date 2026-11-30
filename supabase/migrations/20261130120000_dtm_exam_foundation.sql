@@ -191,6 +191,247 @@ begin
   final_answers := a.answers;
   if p_answers is not null and now() <= a.deadline_at + interval '2500 milliseconds' then
     if jsonb_typeof(p_answers) <> 'object' then raise exception 'Answers must be an object'; end if;
+
+    -- Apply the same strict payload validation as dtm_save. This endpoint can
+    -- receive the final autosave directly, so it must not trust client JSON.
+    for item in select key, value from jsonb_each(p_answers)
+    loop
+      if item.key !~ '^(0|[1-9][0-9]?)
+
+  for item in
+    select q.answer, (u.ordinality - 1)::integer as idx
+    from unnest(a.question_ids) with ordinality as u(id, ordinality)
+    join public.dtm_questions q on q.id = u.id
+  loop
+    chosen := null;
+    if final_answers ? item.idx::text then
+      chosen := (final_answers ->> item.idx::text)::integer;
+    end if;
+    if chosen is not null and chosen = item.answer then
+      total_correct := total_correct + 1;
+      block_index := case
+        when item.idx < 10 then 1
+        when item.idx < 20 then 2
+        when item.idx < 30 then 3
+        when item.idx < 60 then 4
+        else 5
+      end;
+      block_correct[block_index] := block_correct[block_index] + 1;
+    end if;
+  end loop;
+
+  for block_index in 1..5 loop
+    block_score[block_index] := round(block_correct[block_index] * weights[block_index], 1);
+    total_score := total_score + block_score[block_index];
+  end loop;
+
+  update public.dtm_attempts
+  set answers = final_answers,
+      finished_at = now(),
+      score = total_score,
+      correct = total_correct,
+      block_stats = jsonb_build_array(
+        jsonb_build_object('key','m1','correct',block_correct[1],'score',block_score[1],'max',11),
+        jsonb_build_object('key','m2','correct',block_correct[2],'score',block_score[2],'max',11),
+        jsonb_build_object('key','m3','correct',block_correct[3],'score',block_score[3],'max',11),
+        jsonb_build_object('key','a1','correct',block_correct[4],'score',block_score[4],'max',93),
+        jsonb_build_object('key','a2','correct',block_correct[5],'score',block_score[5],'max',63)
+      )
+  where id = a.id;
+
+  return jsonb_build_object(
+    'finished', true,
+    'score', total_score,
+    'max_score', 189,
+    'correct', total_correct,
+    'blocks', (
+      select block_stats from public.dtm_attempts where id = a.id
+    )
+  );
+end;
+$$;
+
+
+-- Loads an owned attempt without exposing answer keys. Finished attempts can be
+-- reviewed by a later result UI using the finalized score and block_stats.
+create or replace function public.dtm_load(p_attempt_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  a public.dtm_attempts%rowtype;
+  question_payload jsonb;
+begin
+  if auth.uid() is null then raise exception 'Login required'; end if;
+  select * into a from public.dtm_attempts
+  where id = p_attempt_id and user_id = auth.uid();
+  if not found then raise exception 'Attempt not found'; end if;
+
+  if a.finished_at is not null then
+    return jsonb_build_object(
+      'done', true, 'id', a.id, 'score', a.score,
+      'correct', a.correct, 'blocks', a.block_stats,
+      'finished_at', a.finished_at
+    );
+  end if;
+
+  if now() > a.deadline_at + interval '2500 milliseconds' then
+    return public.dtm_finish(a.id, null) || jsonb_build_object('done', true);
+  end if;
+
+  select jsonb_agg(jsonb_build_object(
+    'n', numbered.ordinality,
+    'subject', q.subject,
+    'topic', q.topic,
+    'prompt', q.prompt,
+    'options', q.options
+  ) order by numbered.ordinality)
+  into question_payload
+  from unnest(a.question_ids) with ordinality as numbered(id, ordinality)
+  join public.dtm_questions q on q.id = numbered.id;
+
+  return jsonb_build_object(
+    'done', false, 'id', a.id, 'kind', a.kind,
+    'main1', a.main1, 'main2', a.main2,
+    'deadline', a.deadline_at, 'started_at', a.started_at,
+    'answers', a.answers,
+    'questions', coalesce(question_payload, '[]'::jsonb)
+  );
+end;
+$;
+
+revoke all on function public.dtm_start(text,text,text) from public, anon;
+revoke all on function public.dtm_save(uuid,jsonb) from public, anon;
+revoke all on function public.dtm_finish(uuid,jsonb) from public, anon;
+revoke all on function public.dtm_load(uuid) from public, anon;
+grant execute on function public.dtm_start(text,text,text) to authenticated;
+grant execute on function public.dtm_save(uuid,jsonb) to authenticated;
+grant execute on function public.dtm_finish(uuid,jsonb) to authenticated;
+grant execute on function public.dtm_load(uuid) to authenticated;
+
+         or item.key::integer > 89
+         or jsonb_typeof(item.value) <> 'number'
+         or item.value::text !~ '^[0-3]
+
+  for item in
+    select q.answer, (u.ordinality - 1)::integer as idx
+    from unnest(a.question_ids) with ordinality as u(id, ordinality)
+    join public.dtm_questions q on q.id = u.id
+  loop
+    chosen := null;
+    if final_answers ? item.idx::text then
+      chosen := (final_answers ->> item.idx::text)::integer;
+    end if;
+    if chosen is not null and chosen = item.answer then
+      total_correct := total_correct + 1;
+      block_index := case
+        when item.idx < 10 then 1
+        when item.idx < 20 then 2
+        when item.idx < 30 then 3
+        when item.idx < 60 then 4
+        else 5
+      end;
+      block_correct[block_index] := block_correct[block_index] + 1;
+    end if;
+  end loop;
+
+  for block_index in 1..5 loop
+    block_score[block_index] := round(block_correct[block_index] * weights[block_index], 1);
+    total_score := total_score + block_score[block_index];
+  end loop;
+
+  update public.dtm_attempts
+  set answers = final_answers,
+      finished_at = now(),
+      score = total_score,
+      correct = total_correct,
+      block_stats = jsonb_build_array(
+        jsonb_build_object('key','m1','correct',block_correct[1],'score',block_score[1],'max',11),
+        jsonb_build_object('key','m2','correct',block_correct[2],'score',block_score[2],'max',11),
+        jsonb_build_object('key','m3','correct',block_correct[3],'score',block_score[3],'max',11),
+        jsonb_build_object('key','a1','correct',block_correct[4],'score',block_score[4],'max',93),
+        jsonb_build_object('key','a2','correct',block_correct[5],'score',block_score[5],'max',63)
+      )
+  where id = a.id;
+
+  return jsonb_build_object(
+    'finished', true,
+    'score', total_score,
+    'max_score', 189,
+    'correct', total_correct,
+    'blocks', (
+      select block_stats from public.dtm_attempts where id = a.id
+    )
+  );
+end;
+$$;
+
+
+-- Loads an owned attempt without exposing answer keys. Finished attempts can be
+-- reviewed by a later result UI using the finalized score and block_stats.
+create or replace function public.dtm_load(p_attempt_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  a public.dtm_attempts%rowtype;
+  question_payload jsonb;
+begin
+  if auth.uid() is null then raise exception 'Login required'; end if;
+  select * into a from public.dtm_attempts
+  where id = p_attempt_id and user_id = auth.uid();
+  if not found then raise exception 'Attempt not found'; end if;
+
+  if a.finished_at is not null then
+    return jsonb_build_object(
+      'done', true, 'id', a.id, 'score', a.score,
+      'correct', a.correct, 'blocks', a.block_stats,
+      'finished_at', a.finished_at
+    );
+  end if;
+
+  if now() > a.deadline_at + interval '2500 milliseconds' then
+    return public.dtm_finish(a.id, null) || jsonb_build_object('done', true);
+  end if;
+
+  select jsonb_agg(jsonb_build_object(
+    'n', numbered.ordinality,
+    'subject', q.subject,
+    'topic', q.topic,
+    'prompt', q.prompt,
+    'options', q.options
+  ) order by numbered.ordinality)
+  into question_payload
+  from unnest(a.question_ids) with ordinality as numbered(id, ordinality)
+  join public.dtm_questions q on q.id = numbered.id;
+
+  return jsonb_build_object(
+    'done', false, 'id', a.id, 'kind', a.kind,
+    'main1', a.main1, 'main2', a.main2,
+    'deadline', a.deadline_at, 'started_at', a.started_at,
+    'answers', a.answers,
+    'questions', coalesce(question_payload, '[]'::jsonb)
+  );
+end;
+$;
+
+revoke all on function public.dtm_start(text,text,text) from public, anon;
+revoke all on function public.dtm_save(uuid,jsonb) from public, anon;
+revoke all on function public.dtm_finish(uuid,jsonb) from public, anon;
+revoke all on function public.dtm_load(uuid) from public, anon;
+grant execute on function public.dtm_start(text,text,text) to authenticated;
+grant execute on function public.dtm_save(uuid,jsonb) to authenticated;
+grant execute on function public.dtm_finish(uuid,jsonb) to authenticated;
+grant execute on function public.dtm_load(uuid) to authenticated;
+ then
+        raise exception 'Invalid answer payload';
+      end if;
+    end loop;
+
     final_answers := p_answers;
   end if;
 
