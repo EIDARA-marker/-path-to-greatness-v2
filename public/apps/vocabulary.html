@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Path to Greatness — Vocabulary</title>
+<title>Path to Greatness — Vocabulary Academy</title>
 <style>
-:root{--bg:#080716;--p:#121027;--p2:#211b39;--t:#f5f0ff;--m:#a19ab9;--a:#8b5cf6;--b:#a5ff32;--g:#a5ff32;--r:#ff4d79;--y:#ffd24d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#080716;--p:#14112b;--p2:#20183d;--t:#f5f1ff;--m:#aaa0c9;--a:#8b5cf6;--b:#b8ff5a;--g:#b8ff5a;--r:#ff5c83;--y:#ffd166;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -82,6 +82,7 @@ body[data-s=set] .card{border-radius:10px;box-shadow:none}
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
 <script>
+const SEED=``;
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -94,47 +95,37 @@ let G=null,S,R={tab:"home",unit:null,sess:null,rs:"due",rm:"mix",rd:today(),ru:[
 const nw=(en,uz,o)=>Object.assign({id:uid(),en,uz,ex:"",exUz:"",def:"",pron:"",syn:"",ant:"",l:null,b:0,d:null},o||{});
 const fresh=()=>({units:[],xp:0,goal:10,log:{},streak:0,last:""});
 function save(){try{localStorage.setItem("lq1",JSON.stringify(S))}catch(e){}}
-function seedPathToGreatness(){
-  let imported=[];try{imported=JSON.parse(localStorage.getItem("ptg-vocabulary-seed")||"[]")}catch(e){}
-  if(!Array.isArray(imported))imported=[];
-  S.ptgImportedIds=Array.isArray(S.ptgImportedIds)?S.ptgImportedIds:[];
-  const seen=new Set(S.ptgImportedIds);
-  const norm=v=>String(v||"").toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N} ]/gu," ").replace(/\s+/g," ").trim();
-  for(const e of imported){
-    const word=String(e.word||"").trim(),uz=String(e.translationUz||"").trim();
-    if(!word||!uz)continue;
-    const sid=String(e.id||norm(word)+"|"+norm(uz));
-    if(seen.has(sid))continue;
-    const level=/^(A1|A2|B1|B2|C1|C2)$/.test(String(e.level||""))?String(e.level):"A1";
-    const n=Math.max(1,Number(e.unit)||1),id="ptg-"+level+"-"+n;
-    let u=S.units.find(x=>x.id===id);
-    if(!u){u={id,n,t:level+" · Unit "+n,kind:"cefr",w:[]};S.units.push(u);}
-    const exists=S.units.some(x=>x.w.some(w=>norm(w.en)===norm(word)&&norm(w.uz)===norm(uz)));
-    if(!exists)u.w.push(nw(word,uz,{id:"ptg-"+sid,level,source:"path-to-greatness-v2",sourceId:sid,pron:e.pronunciation||"",def:e.definitionEn||"",ex:e.exampleEn||"",exUz:e.exampleUz||""}));
-    seen.add(sid);S.ptgImportedIds.push(sid);
-  }
-  let phraseData=[];try{phraseData=JSON.parse(localStorage.getItem("ptg-vocabulary-phrases")||"[]")}catch(e){}
-  S.ptgPhraseImportedIds=Array.isArray(S.ptgPhraseImportedIds)?S.ptgPhraseImportedIds:[];
-  const phraseSeen=new Set(S.ptgPhraseImportedIds);
-  for(const p of (Array.isArray(phraseData)?phraseData:[])){
-    const phrase=String(p.phrase||"").trim(),meaning=String(p.meaning||"").trim(),sid=String(p.id||phrase);
-    if(!phrase||!meaning||phraseSeen.has(sid))continue;
-    const category=String(p.category||"IELTS phrases");
-    const slug=category.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"ielts";
-    const unitId="ptg-phrase-"+slug;
-    let u=S.units.find(x=>x.id===unitId);
-    if(!u){u={id:unitId,n:1000+S.units.filter(x=>String(x.id).startsWith("ptg-phrase-")).length,t:category,kind:"additional",sourceName:"IELTS · Speaking / Writing",w:[]};S.units.push(u);}
-    const exists=u.w.some(w=>norm(w.en)===norm(phrase)&&norm(w.uz)===norm(meaning));
-    if(!exists)u.w.push(nw(phrase,meaning,{id:"ptg-phrase-"+sid,def:p.usage||"",ex:p.example||"",source:"path-to-greatness-v2-ielts"}));
-    phraseSeen.add(sid);S.ptgPhraseImportedIds.push(sid);
-  }
-  S.units.sort((a,b)=>a.n-b.n);
+function seed(){seedPtg();save()}
+function load(){try{S=JSON.parse(localStorage.getItem("lq1")||"null")}catch(e){S=null}if(!S||!Array.isArray(S.units))S=fresh();seedPtg()}
+function merge(){seedPtg()}
+function seedPtg(){
+ let words=[],phrases=[];
+ try{words=JSON.parse(localStorage.getItem("ptg-vocabulary-seed")||"[]")}catch(e){}
+ try{phrases=JSON.parse(localStorage.getItem("ptg-vocabulary-phrases")||"[]")}catch(e){}
+ const imported=new Set(S.ptgImportedIds||[]),levels=["A1","A2","B1","B2","C1","C2"];
+ const names={A1:"Beginner",A2:"Elementary",B1:"Intermediate",B2:"Upper-intermediate",C1:"Advanced",C2:"Proficiency"};
+ const unit=(id,n,title,kind,level,sourceName)=>{let u=S.units.find(x=>x.id===id);if(!u){u={id,n,t:title,w:[],kind,level,sourceName};S.units.push(u)}return u};
+ for(const e of words){const en=String(e.word||e.en||"").trim(),uz=String(e.translationUz||e.uz||"").trim();if(!en||!uz)continue;
+  const key="word:"+String(e.id||en.toLowerCase());if(imported.has(key))continue;
+  const lv=String(e.level||"").toUpperCase(),level=levels.includes(lv)?lv:"A1",idx=levels.indexOf(level);
+  unit("ptg_cefr_"+level,101+idx,level+" · "+names[level],"cefr",level,"V2 core vocabulary").w.push(nw(en,uz,{ex:e.exampleEn||"",exUz:e.exampleUz||"",def:e.definitionEn||"",pron:e.pronunciation||"",level,source:"ptg-v2"}));imported.add(key)
+ }
+ for(const p of phrases){const en=String(p.phrase||p.word||p.english||"").trim(),uz=String(p.meaning||p.translation||p.uzbek||"").trim();if(!en||!uz)continue;
+  const key="phrase:"+String(p.id||en.toLowerCase());if(imported.has(key))continue;
+  const category=String(p.category||"Personal phrases"),slug=category.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,36)||"personal";
+  unit("ptg_phrase_"+slug,201+S.units.filter(x=>x.kind==="additional").length,category,"additional",null,"V2 IELTS / Speaking / Writing").w.push(nw(en,uz,{ex:p.example||"",syn:p.usage||"",source:"ptg-phrase"}));imported.add(key)
+ }
+ S.ptgImportedIds=[...imported];S.units.sort((a,b)=>a.n-b.n);save()
 }
-function seed(){seedPathToGreatness();save()}
-function load(){
-  try{S=JSON.parse(localStorage.getItem("lq1")||"null")}catch(e){S=null}
-  if(!S||!Array.isArray(S.units)){S=fresh();seed()}else{seedPathToGreatness();save()}
-}
+const INUSE_PDF_WORDS=[];
+const INUSE_UNIT_TITLES={};
+const INUSE_1_70_WORDS=[];
+function seedInUsePdf(){}
+const CEFR_WORDS=[];
+const CEFR_TOPICS=[];
+function seedCefr(){}
+const ADDITIONAL_SETS=[];
+function seedAdditional(){}
 const all=()=>S.units.flatMap(u=>u.w.map(w=>({w,u:u.id})));
 const U=()=>S.units.find(u=>u.id===R.unit);
 function gain(xp,n){const t=today(),L=S.log[t]=S.log[t]||{xp:0,n:0};L.xp+=xp;L.n+=n;S.xp+=xp;if(S.last!==t){S.streak=S.last===add(t,-1)?S.streak+1:1;S.last=t}save()}
@@ -156,19 +147,21 @@ const rw=w=>`<div class="wr"><div><b>${esc(w.en)}</b><br><small>${esc(w.uz)}</sm
 function vHome(){
   const t=today(),L=S.log[t]||{xp:0,n:0},lw=all().filter(x=>x.w.l===t),dn=all().filter(x=>x.w.l&&x.w.d<=t).length;
   const lvl=Math.floor(S.xp/100)+1,p=S.xp%100,gp=Math.min(100,L.n/S.goal*100),st=(S.last===t||S.last===add(t,-1))?S.streak:0;
-  return `<h1>🎮 Path to Greatness · Vocabulary</h1>
+  return `<h1>🎮 LugatQuest</h1>
   <div class="card"><div class="row"><span class="lvl">LVL ${lvl}</span><b>${S.xp} XP</b><b>🔥 ${st} kun</b></div><div class="bar"><i style="width:${p}%"></i></div><small>Keyingi darajagacha ${100-p} XP</small></div>
   <div class="card"><div class="row"><b>🎯 Kunlik maqsad</b><b>${L.n}/${S.goal}</b></div><div class="bar"><i style="width:${gp}%"></i></div><small>Bugun: +${L.xp} XP</small></div>
   ${vStats()}<button class="btn big" onclick="goRev('due')">⏰ Vaqti kelgan so‘zlar: ${dn} ta</button>
   <div class="card"><div class="row"><b>Bugun yod olganlarim (${lw.length})</b><button class="btn s" onclick="goRev('today')">Takrorlash</button></div>${lw.map(x=>rw(x.w)).join("")||'<p class="m">Hali yo‘q. «O‘rganish» bo‘limidan boshlang.</p>'}</div>`}
 function vLearn(){
+ const us=S.units.filter(u=>R.lsrc==="cefr"?u.kind==="cefr":R.lsrc==="additional"?u.kind==="additional":u.kind!=="cefr"&&u.kind!=="additional");
+ if(R.lsrc==="additional"){
+  return `<h1>🧩 Additional Vocabulary</h1><div class="chips"><button class="chip" onclick="R.lsrc='inuse';R.unit=null;render()">📘 In Use · 1–100</button><button class="chip" onclick="R.lsrc='cefr';R.unit=null;R.cefrLevel=null;render()">🌍 CEFR · A1–C2</button><button class="chip on">🧩 Additional Vocabulary</button></div><p class="m">Yangi manbalar alohida saqlanadi. Har bir manbani ochib, so‘zlarni o‘rganish, ovozini eshitish va takrorlash mumkin.</p><div class="grid">${us.map(u=>`<div class="card unit" onclick="R.unit='${u.id}';render()"><small>${u.w.length} ta lug‘at birligi</small><b>${esc(u.t)}</b><small>${esc(u.sourceName||'Qo‘shimcha manba')}</small><div class="bar"><i style="width:${u.w.length?100:0}%"></i></div></div>`).join('')}</div><p class="m">Qo‘shimcha manbalar va A harfi lug‘ati alohida saqlanadi. Units 1–70 dagi yangi so‘zlar esa o‘z unitlariga biriktirilgan.</p>`;
+ }
+ if(R.lsrc==="cefr"){
   const levels=[['A1','Beginner','Boshlang‘ich'],['A2','Elementary','Elementar'],['B1','Intermediate','O‘rta'],['B2','Upper-intermediate','O‘rta-yuqori'],['C1','Advanced','Yuqori'],['C2','Proficiency','Mukammal']];
-  if(R.lsrc==="additional"){
-    const us=S.units.filter(u=>u.kind==="additional");
-    return "<h1>🧩 Shaxsiy lug‘at</h1><div class=\"chips\"><button class=\"chip\" onclick=\"R.lsrc='cefr';R.unit=null;R.cefrLevel=null;render()\">🌍 CEFR · A1–C2</button><button class=\"chip on\">🧩 Shaxsiy lug‘at</button></div><p class=\"m\">O‘zingiz qo‘shgan so‘zlar va mavzuli bo‘limlar shu yerda saqlanadi.</p><div class=\"grid\">"+us.map(u=>"<div class=\"card unit\" onclick=\"R.unit='"+u.id+"';render()\"><small>"+u.w.length+" ta so‘z</small><b>"+esc(u.t)+"</b><div class=\"bar\"><i style=\"width:"+(u.w.length?100:0)+"%\"></i></div></div>").join("")+"</div><button class=\"btn big\" onclick=\"unitForm()\">＋ Yangi lug‘at bo‘limi</button>";
-  }
-  const total=all().filter(x=>S.units.find(u=>u.id===x.u)?.kind==="cefr").length;
-  return "<h1>🌍 Vocabulary Academy</h1><div class=\"chips\"><button class=\"chip on\">🌍 CEFR · A1–C2</button><button class=\"chip\" onclick=\"R.lsrc='additional';R.unit=null;R.cefrLevel=null;render()\">🧩 Shaxsiy lug‘at</button></div><p class=\"m\">Path to Greatness lug‘at bazasi · "+total+" ta so‘z. Darajani tanlang va o‘rganishni boshlang.</p><div class=\"grid\">"+levels.map(([lv,en,uz])=>{const n=all().filter(x=>S.units.find(u=>u.id===x.u)?.kind==="cefr"&&x.w.level===lv).length;return "<div class=\"card unit\" onclick=\"openCefrLevel('"+lv+"')\"><small>CEFR "+lv+"</small><b>"+en+"</b><small>"+uz+"</small><div class=\"bar\"><i style=\"width:"+(n?100:0)+"%\"></i></div><small>"+n+" ta so‘z</small></div>"}).join("")+"</div>";
+  return `<h1>🌍 CEFR lug‘ati</h1><div class="chips"><button class="chip" onclick="R.lsrc='inuse';R.cefrLevel=null;R.unit=null;render()">📘 In Use · 1–100</button><button class="chip on">🌍 CEFR · A1–C2</button><button class="chip" onclick="R.lsrc='additional';R.cefrLevel=null;R.unit=null;render()">🧩 Additional Vocabulary</button></div><p class="m">Har bir daraja alohida sahifada. Darajani tanlang — shu darajadagi so‘zlar chiqadi.</p><div class="grid">${levels.map(([lv,en,uz])=>{const n=all().filter(x=>x.u&&S.units.find(u=>u.id===x.u)?.kind==='cefr'&&x.w.level===lv).length;return `<div class="card unit" onclick="openCefrLevel('${lv}')"><small>CEFR ${lv}</small><b>${en}</b><small>${uz}</small><div class="bar"><i style="width:${n?100:0}%"></i></div><small>${n} ta so‘z</small></div>`}).join('')}</div><p class="m">Jami: ${all().filter(x=>S.units.find(u=>u.id===x.u)?.kind==='cefr').length} ta CEFR so‘zi.</p>`;
+ }
+ return `<h1>📚 Lug‘at</h1><div class="chips"><button class="chip on">📘 In Use · 1–100</button><button class="chip" onclick="R.lsrc='cefr';R.cefrLevel=null;R.unit=null;render()">🌍 CEFR · A1–C2</button><button class="chip" onclick="R.lsrc='additional';R.unit=null;render()">🧩 Additional Vocabulary</button></div><input id="q" placeholder="🔍 So‘z qidirish..." oninput="srch(this.value)"><div id="sr"></div><div class="grid">${us.map(u=>{const k=u.w.filter(w=>w.l).length,n=u.w.length;return `<div class="card unit" onclick="R.unit='${u.id}';render()"><small>UNIT ${u.n}</small><b>${esc(u.t)}</b><div class="bar"><i style="width:${n?k/n*100:0}%"></i></div><small>${k}/${n} so‘z</small></div>`}).join("")}</div><button class="btn big" onclick="unitForm()">＋ Yangi Unit</button>`
 }
 function openCefrLevel(level){R.cefrLevel=level;R.unit=null;render()}
 function vCefrLevel(){
@@ -181,27 +174,24 @@ function filterCefrWords(value){const q=value.trim().toLowerCase();const level=R
 
 function vUnit(){
   const u=U(),nn=u.w.filter(w=>!w.l).length;
-  return '<button class="btn s" onclick="R.unit=null;render()">← Orqaga</button><h1>'+(u.kind==="cefr"?'CEFR · ':'🧩 ')+esc(u.t)+'</h1><p class="m">'+u.w.length+' ta so‘z · '+nn+' ta yangi so‘z</p><div class="row"><button class="btn" '+(nn?'':'disabled')+' onclick="startLearn()">▶ O‘rganish ('+nn+')</button><button class="btn s" onclick="wordForm()">＋ So‘z</button><button class="btn s" onclick="unitForm(\''+u.id+'\')">✎</button><button class="btn s" onclick="delUnit()">🗑</button></div>'+
-  (u.w.length?u.w.map(w=>'<div class="wr"><div><b>'+esc(w.en)+'</b> '+(w.level?'<span class="lvl">'+w.level+'</span>':'')+(w.l?' ✅':'')+'<br><small>'+esc(w.uz)+'</small>'+(w.pron?'<br><small>🔊 '+esc(w.pron)+'</small>':'')+(w.def?'<br><small>Izoh: '+esc(w.def)+'</small>':'')+(w.ex?'<br><small>Misol: '+esc(w.ex)+'</small>':'')+(w.exUz?'<br><small>'+esc(w.exUz)+'</small>':'')+(w.syn?'<br><small>Sinonim: '+esc(w.syn)+'</small>':'')+(w.ant?'<br><small>Antonim: '+esc(w.ant)+'</small>':'')+'</div><div>'+(w.l?'<button class="ic" onclick="tl(\''+w.id+'\')">✅</button>':'<button class="chip on" onclick="tl(\''+w.id+'\')">✓ Yod oldim</button>')+'<button class="ic" onclick="sp(\''+w.id+'\')">🔊</button><button class="ic" onclick="wordForm(\''+w.id+'\')">✎</button><button class="ic" onclick="delWord(\''+w.id+'\')">🗑</button></div></div>').join(''):'<div class="card"><p>Bu bo‘limda hali so‘z yo‘q. «＋ So‘z» tugmasi orqali qo‘shing.</p></div>');
-}
+  return `<button class="btn s" onclick="R.unit=null;render()">← Orqaga</button><h1>${u.kind==='cefr'?'CEFR · '+esc(u.t):u.kind==='additional'?'🧩 '+esc(u.t):'Unit '+u.n}</h1><p class="m">${u.kind==='cefr'?'A1–C2 darajalari bo‘yicha mavzuli lug‘at':u.kind==='additional'?esc(u.sourceName||'Qo‘shimcha manba')+' · '+u.w.length+' ta birlik':esc(u.t)}</p>
+  <div class="row"><button class="btn" ${nn?"":"disabled"} onclick="startLearn()">▶ O‘rganish (${nn})</button><button class="btn s" onclick="wordForm()">＋ So‘z</button><button class="btn s" onclick="unitForm('${u.id}')">✎</button><button class="btn s" onclick="delUnit()">🗑</button></div>
+  ${u.w.length?u.w.map(w=>`<div class="wr"><div><b>${esc(w.en)}</b> ${w.level?`<span class="lvl">${w.level}</span>`:""} ${w.l?"✅":""}<br><small>${esc(w.uz)}</small>${w.pron?`<br><small>🔊 ${esc(w.pron)}</small>`:""}${w.def?`<br><small>${esc(w.def)}</small>`:""}${w.ex?`<br><small>Misol: ${esc(w.ex)}</small>`:""}${w.exUz?`<br><small>${esc(w.exUz)}</small>`:""}${w.syn?`<br><small>Sinonimlar: ${esc(w.syn)}</small>`:""}</div><div>${w.l?`<button class="ic" onclick="tl('${w.id}')">✅</button>`:`<button class="chip on" onclick="tl('${w.id}')">✓ Yod oldim</button>`}<button class="ic" onclick="sp('${w.id}')">🔊</button><button class="ic" onclick="wordForm('${w.id}')">✎</button><button class="ic" onclick="delWord('${w.id}')">🗑</button></div></div>`).join(""):'<div class="card"><p>Bu Unitda so‘z yo‘q. Qo‘lda qo‘shing yoki «Sozlama» orqali matn import qiling.</p></div>'}`}
 function wordForm(id){
   const w=id?U().w.find(x=>x.id===id):{};
-  modal('<h2>'+(id?'Tahrirlash':'Yangi so‘z')+'</h2>'+[['en','Inglizcha'],['uz','O‘zbekcha'],['pron','Talaffuz'],['def','Inglizcha izoh'],['ex','Inglizcha misol'],['exUz','Misol tarjimasi'],['syn','Sinonim'],['ant','Antonim']].map(f=>'<label>'+f[1]+'<input id="f_'+f[0]+'" value="'+esc(w[f[0]]||'')+'"></label>').join('')+'<div class="row"><button class="btn s" onclick="closeM()">Bekor</button><button class="btn" onclick="saveWord(\''+(id||'')+'\')">Saqlash</button></div>');
-}
+  modal(`<h2>${id?"Tahrirlash":"Yangi so‘z"}</h2>`+[["en","Inglizcha"],["uz","O‘zbekcha"],["pron","Talaffuz"],["def","Inglizcha ta’rif"],["ex","Misol gap"],["exUz","Misol tarjimasi"],["syn","Sinonim"],["ant","Antonim"]].map(f=>`<label>${f[1]}<input id="f_${f[0]}" value="${esc(w[f[0]]||"")}"></label>`).join("")+`<div class="row"><button class="btn s" onclick="closeM()">Bekor</button><button class="btn" onclick="saveWord('${id||""}')">Saqlash</button></div>`)}
 function saveWord(id){
-  const g=k=>$("#f_"+k).value.trim();
-  if(!g("en")||!g("uz"))return toast("Inglizcha va o‘zbekcha kerak");
+  const g=k=>$("#f_"+k).value.trim();if(!g("en")||!g("uz"))return toast("Inglizcha va o‘zbekcha kerak");
   const u=U(),o={en:g("en"),uz:g("uz"),pron:g("pron"),def:g("def"),ex:g("ex"),exUz:g("exUz"),syn:g("syn"),ant:g("ant")};
   if(id)Object.assign(u.w.find(x=>x.id===id),o);else u.w.push(nw(o.en,o.uz,o));
-  save();closeM();render();
-}
+  save();closeM();render()}
 function delWord(id){ask("So‘z o‘chirilsinmi?",()=>{const u=U();u.w=u.w.filter(x=>x.id!==id);save();render()})}
 function unitForm(id){
   const u=id?S.units.find(x=>x.id===id):null;
   modal(`<h2>${u?"Unitni tahrirlash":"Yangi Unit"}</h2><label>Raqam<input id="f_n" type="number" value="${u?u.n:Math.max(0,...S.units.map(x=>x.n))+1}"></label><label>Nomi<input id="f_t" value="${esc(u?u.t:"")}"></label><div class="row"><button class="btn s" onclick="closeM()">Bekor</button><button class="btn" onclick="saveUnit('${id||""}')">Saqlash</button></div>`)}
 function saveUnit(id){
   const n=+$("#f_n").value,t=$("#f_t").value.trim();if(!t)return toast("Nom kiriting");
-  if(id){const u=S.units.find(x=>x.id===id);u.n=n;u.t=t}else S.units.push({id:"u"+uid(),n,t,w:[],kind:"additional",sourceName:"Shaxsiy lug‘at"});
+  if(id){const u=S.units.find(x=>x.id===id);u.n=n;u.t=t}else S.units.push({id:"u"+uid(),n,t,w:[],kind:"additional",sourceName:"Personal Vocabulary"});
   S.units.sort((a,b)=>a.n-b.n);save();closeM();render()}
 function delUnit(){ask("Butun Unit o‘chirilsinmi?",()=>{S.units=S.units.filter(u=>u.id!==R.unit);R.unit=null;save();render()})}
 function pw(){const l=all().filter(x=>x.w.l).map(x=>x.w);return l.length>=6?l:all().map(x=>x.w)}
@@ -223,7 +213,7 @@ if(G.g==="grid")return `<div class="row"><button class="btn s" onclick="go('play
 if(G.g==="blitz"){if(G.over)return `<div class="card c"><h2>⏱ Tugadi!</h2><p class="xp">${G.s} ta to‘g‘ri · +${G.s*2} XP</p></div><button class="btn big" onclick="blitz()">Yana</button><button class="btn s big" onclick="go('play')">Menyu</button>`;
 return `<div class="row"><b>⏱ <span id="tm">${G.t}</span> s</b><b>✅ ${G.s}</b></div><div class="card c"><h2>${esc(G.w.en)}</h2></div>`+G.o.map((o,i)=>`<button class="btn opt ${G.fl<0?"":o===G.w.uz?"good":i===G.fl?"bad":""}" onclick="ba(${i})">${esc(o)}</button>`).join("")}
 return `<div class="row"><button class="btn s" onclick="go('play')">←</button><b>✅ ${G.s}</b></div><div class="card c"><small>HARFLARDAN SO‘Z TUZING</small><h2 style="letter-spacing:6px">${G.a.join(" ").toUpperCase()}</h2><p class="m">${esc(G.w.uz)}</p></div>`+(G.fb===1?`<div class="card fb good">✓ ${esc(G.w.en)} · +5 XP</div><button class="btn big" onclick="sn()">Keyingisi →</button>`:`<input id="in" class="big-in" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')sc()"><button class="btn big" onclick="sc()">Tekshirish</button><button class="btn s big" onclick="sn()">O‘tkazish</button>`)}
-function tl(id){const w=all().map(x=>x.w).find(x=>x.id===id);if(!w)return;if(w.l){w.l=null;w.d=null;w.b=0}else{w.l=today();w.b=0;w.d=add(today(),1);gain(10,1)}save();render()}
+function tl(id){const w=U().w.find(x=>x.id===id);if(w.l){w.l=null;w.d=null;w.b=0}else{w.l=today();w.b=0;w.d=add(today(),1);gain(10,1)}save();render()}
 function startLearn(){const id=R.unit;R.sess={kind:"learn",q:U().w.filter(w=>!w.l).map(w=>({w,u:id})),i:0,ok:0,xp:0,rev:false};render()}
 function pool(){
   const t=today(),s=R.rs;
@@ -264,7 +254,7 @@ function vSess(){
   const w=s.q[s.i].w,top=`<div class="top"><button class="btn s" onclick="R.sess=null;render()">✕</button><div class="bar"><i style="width:${s.i/s.q.length*100}%"></i></div><small>${s.i+1}/${s.q.length}</small></div>`;
   const spk=`<button class="ic" onclick="event.stopPropagation();speak(cur().en)">🔊</button>`;
   if(L||s.t==="flash"){
-    const det=(w.pron?`<p><small>Talaffuz: ${esc(w.pron)}</small></p>`:"")+(w.def?`<p><small>Izoh: ${esc(w.def)}</small></p>`:"")+(w.ex?`<p class="m">“${esc(w.ex)}”</p>`:"")+(w.exUz?`<p><small>${esc(w.exUz)}</small></p>`:"")+(w.syn?`<p><small>Sinonim: ${esc(w.syn)}</small></p>`:"")+(w.ant?`<p><small>Antonim: ${esc(w.ant)}</small></p>`:"");
+    const det=(w.ex?`<p class="m">“${esc(w.ex)}”</p>`:"")+(w.syn?`<p><small>Sinonim: ${esc(w.syn)}</small></p>`:"")+(w.ant?`<p><small>Antonim: ${esc(w.ant)}</small></p>`:"");
     return top+`<div class="card fc" onclick="R.sess.rev=true;render()"><small>${L?"YANGI SO‘Z":"FLASHCARD"}</small><h2>${esc(w.en)}</h2>${spk}${s.rev?`<hr><h3>${esc(w.uz)}</h3>${det}`:'<p class="m">Javobni ko‘rish uchun bosing</p>'}</div>`+(s.rev||L?`<div class="row"><button class="btn bad" onclick="${L?"nextL()":"fa(false)"}">${L?"Keyinroq":"✗ Bilmadim"}</button><button class="btn good" onclick="${L?"learned()":"fa(true)"}">${L?"✓ Yod oldim":"✓ Bildim"}</button></div>`:"")}
   if(s.t==="test")return top+`<div class="card c"><small>TO‘G‘RI JAVOBNI TANLANG</small><h2>${esc(w.en)}</h2>${spk}</div>`+s.o.map((o,i)=>`<button class="btn opt ${s.fb?(o===w.uz?"good":i===s.pk?"bad":""):""}" ${s.fb?"disabled":""} onclick="pickA(${i})">${esc(o)}</button>`).join("")+fbk(s,w);
   return top+`<div class="card c"><small>${s.t==="listen"?"ESHITIB YOZING":"INGLIZCHASINI YOZING"}</small>${s.t==="listen"?"<h2>🎧</h2>"+spk:`<h2>${esc(w.uz)}</h2>`}</div><input id="in" class="big-in" autocomplete="off" autocapitalize="off" placeholder="Javob..." value="${esc(s.val)}" ${s.fb?"disabled":""} onkeydown="if(event.key==='Enter')chk()">`+(s.fb?"":'<button class="btn big" onclick="chk()">Tekshirish</button>')+fbk(s,w)}
@@ -272,7 +262,7 @@ function vSet(){
   return `<h1>⚙️ Sozlama</h1>
   <div class="card"><label>Kunlik maqsad (so‘z soni)<input type="number" min="1" value="${S.goal}" onchange="S.goal=Math.max(1,+this.value||10);save();toast('Saqlandi')"></label></div>
   <div class="card"><b>Zaxira nusxa (JSON)</b><div class="row"><button class="btn s" onclick="expo()">Eksport</button><button class="btn s" onclick="impo()">Import</button></div><label>Fayldan yuklash<input type="file" accept=".json,.txt" onchange="rf(this)"></label><textarea id="ta" rows="5" placeholder="JSON shu yerda"></textarea></div>
-  <div class="card"><b>Matn import (Unit / so‘z — tarjima)</b><p class="m"><small>«70. Sarlavha» va «inglizcha — o‘zbekcha» qatorlarini shu yerga joylang.</small></p><textarea id="tt" rows="6"></textarea><button class="btn big" onclick="imt()">Qo‘shish</button></div>
+  <div class="card"><b>Matn import (PDF formati)</b><p class="m"><small>«70. Sarlavha» va «inglizcha — o‘zbekcha» qatorlarini shu yerga joylang.</small></p><textarea id="tt" rows="6"></textarea><button class="btn big" onclick="imt()">Qo‘shish</button></div>
   <div class="card"><button class="btn bad" onclick="rst()">Barcha ma’lumotni tozalash</button></div>
   <p class="m"><small>Ma’lumot shu qurilmada saqlanadi, internet shart emas. Har bir foydalanuvchi o‘z natijasini ko‘radi.</small></p>`}
 function expo(){
@@ -296,4 +286,96 @@ function imt(){
 function rst(){ask("Hamma narsa o‘chiriladi. Ishonchingiz komilmi?",()=>{S=fresh();seed();render()})}
 {const _rr=render;render=function(){document.body.dataset.s=R.tab;_rr()}}
 load();render();
-</script></body></html>
+</script><script>
+/* QuestHubE bridge: connects this learning app to the QuestHubE account (server progress + Lovable AI). */
+(function(){
+  var P = window.parent && window.parent !== window ? window.parent : null;
+  var E = function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  window.qheRenderAI = function(r){
+    if(!r) return "";
+    if(r.error) return '<div class="card" style="border-color:#ff4d79"><b>🤖 AI</b><p>'+E(r.error)+'</p></div>';
+    var o=r.output||{}, h='<div class="card" style="border-color:#7c5cff"><b>🤖 AI tahlili</b> <small>'+(r.plan==="pro"?"PRO":"Free")+' · qolgan: '+E(r.remaining)+'</small>';
+    function list(t,a){ if(!a||!a.length) return ""; return '<h3>'+t+'</h3>'+a.map(function(x){return '<p>• '+E(x)+'</p>'}).join(""); }
+    if(o.why_wrong) h+='<p><b>Nega noto‘g‘ri:</b> '+E(o.why_wrong)+'</p>';
+    if(o.correct_answer) h+='<p><b>To‘g‘ri javob:</b> '+E(o.correct_answer)+'</p>';
+    if(o.rule) h+='<p><b>Qoida:</b> '+E(o.rule)+'</p>';
+    if(o.overall) h+='<p><b>Umumiy baho:</b> '+E(o.overall)+'</p>';
+    if(o.summary) h+='<p>'+E(o.summary)+'</p>';
+    if(o.criteria&&o.criteria.length) h+='<h3>Mezonlar</h3>'+o.criteria.map(function(c){return '<div class="ex"><b>'+E(c.name)+': '+E(c.score)+'</b><small>'+E(c.comment)+'</small></div>'}).join("");
+    if(o.errors&&o.errors.length) h+='<h3>Xatolar</h3>'+o.errors.map(function(c){return '<div class="ex">❌ '+E(c.original)+' → ✅ '+E(c.correction)+'<small>'+E(c.explanation)+'</small></div>'}).join("");
+    h+=list("Misollar",o.examples)+list("Kuchli tomonlar",o.strengths)+list("Yaxshilash uchun",o.improvements)+list("Maslahatlar",o.tips);
+    if(o.tip) h+='<p>💡 '+E(o.tip)+'</p>';
+    if(o.improved_version) h+='<h3>✨ Yaxshilangan variant</h3><p>'+E(o.improved_version)+'</p>';
+    if(o.next_question) h+='<div class="ex"><b>Keyingi savol:</b> '+E(o.next_question)+'</div>';
+    return h+'</div>';
+  };
+  async function ask(payload){
+    if(!P||typeof P.QHE_AI!=="function") return {error:"AI tahlili uchun QuestHubE hisobingizga kiring."};
+    try{ return await P.QHE_AI(payload); }catch(e){ return {error:(e&&e.message)||"AI xatoligi"}; }
+  }
+  // ---- Grammar quiz: report answers + AI explanation for wrong answers ----
+  if(typeof qa==="function" && typeof vQ==="function"){
+    window.QHE_EX={};
+    var _qa=qa;
+    qa=function(i){
+      var pre=Q&&Q.fb==null, k=Q&&Q.items&&Q.items[Q.i];
+      _qa(i);
+      if(pre&&k&&P&&typeof P.QHE_REPORT==="function"){
+        try{P.QHE_REPORT({source:"grammar_app",topic:Q.title,prompt:k.q,chosen:k.o[i],correct_answer:k.o[k.a],is_correct:i===k.a});}catch(e){}
+      }
+    };
+    var _vQ=vQ;
+    vQ=function(){
+      var h=_vQ();
+      try{
+        if(Q&&!Q.done&&Q.fb!=null){
+          var k=Q.items[Q.i], key=Q.title+"|"+Q.i;
+          if(Q.fb!==k.a){
+            var r=window.QHE_EX[key];
+            h+= r==="loading" ? '<div class="card"><b>🤖 AI tushuntirmoqda...</b></div>' : r ? window.qheRenderAI(r) : '<button class="btn s big" onclick="qheExplain()">🤖 AI: nega xato? (o‘zbekcha tushuntirish)</button>';
+          }
+        }
+      }catch(e){}
+      return h;
+    };
+    window.qheExplain=async function(){
+      var k=Q.items[Q.i], key=Q.title+"|"+Q.i;
+      window.QHE_EX[key]="loading"; render();
+      var r=await ask({kind:"explain",topic:Q.title,question:k.q,options:k.o,chosen:k.o[Q.fb],correct:k.o[k.a]});
+      window.QHE_EX[key]=r; render();
+    };
+  }
+  // ---- Writing: AI analysis (IELTS / CEFR) ----
+  if(typeof writingAI==="function"){
+    writingAI=async function(id){
+      var e=document.getElementById("wa_"+id); if(!e||!e.value.trim()){alert("Avval javobingizni yozing.");return;}
+      var card=e.closest(".card"), task=card&&card.querySelector(".cta p")?card.querySelector(".cta p").textContent:"", lvl=card&&card.querySelector(".pill")?card.querySelector(".pill").textContent:"";
+      var box=document.getElementById("qhw_"+id); if(!box){box=document.createElement("div");box.id="qhw_"+id;card.appendChild(box);}
+      box.innerHTML='<div class="card"><b>🤖 AI tahlil qilmoqda...</b></div>';
+      var r=await ask({kind:"writing",task:task,level:lvl,answer:e.value,task_id:id});
+      box.innerHTML=window.qheRenderAI(r);
+    };
+  }
+  // ---- Speaking (written answer): AI analysis + adaptive next question ----
+  if(typeof spAn==="function"){
+    var _spAn=spAn;
+    spAn=function(){
+      _spAn();
+      try{
+        var r=SPS.run; if(r&&r.fb&&r.fb.indexOf("qheSpk")<0&&r.txt&&r.txt.trim().split(/\s+/).length>=5){
+          r.fb+='<button class="btn big" onclick="qheSpeak()">🤖 AI tahlil (mazmun, grammatika, lug‘at, ravonlik)</button><div id="qheSpk"></div>';
+          render();
+        }
+      }catch(e){}
+    };
+    window.qheSpeak=async function(){
+      var r=SPS.run, el=document.getElementById("qheSpk"); if(el) el.innerHTML='<div class="card"><b>🤖 AI tahlil qilmoqda...</b></div>';
+      var res=await ask({kind:"speaking",question:(r.it&&r.it.q)||"",part:(r.it&&r.it.p)||"",answer:r.txt});
+      var html=window.qheRenderAI(res);
+      r.fb=r.fb.replace(/<div id="qheSpk">[\s\S]*$/,'<div id="qheSpk">'+html+'</div>');
+      el=document.getElementById("qheSpk"); if(el) el.innerHTML=html;
+    };
+  }
+})();
+</script>
+</body></html>
