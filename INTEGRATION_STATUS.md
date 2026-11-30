@@ -5,6 +5,12 @@ Updated: 2026-11-30
 ## Completed in this branch
 - Approved integration decisions documented in INTEGRATION_DECISIONS.md.
 - Dedicated branch created: integration/battlelab-merge.
+- Portable Battle Lab rules added in src/lib/battleLabRules.ts:
+  - answer scoring and Elo/rating calculations;
+  - CEFR estimation and deterministic question shuffling;
+  - answer timeout calculation;
+  - DTM subject blocks and weighted score calculation.
+  - This is a reusable logic port only; it is not yet wired to the V2 Battle UI or DTM screens.
 - Review scheduler improved in src/lib/review.ts:
   - adaptive intervals based on Again/Hard/Good/Easy ratings;
   - ease factor retained and adjusted;
@@ -21,7 +27,7 @@ Updated: 2026-11-30
 - Battle Lab has a committed root .env file according to its repository tree. It was deliberately not fetched or copied. Treat any committed credentials as potentially exposed and rotate them; exclude .env and secrets from integration.
 
 ## Not yet completed
-- Full source-level merge of Battle Lab battle functions, DTM, admin, AI/server functions and UI components.
+- Full source-level merge of Battle Lab battle functions, DTM screens/server functions, admin, AI/server functions and UI components. The portable battle/DTM rules are not a substitute for these integrations.
 - Consolidation of both vocabulary and grammar datasets with deduplication and validation.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
