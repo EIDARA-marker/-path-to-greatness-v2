@@ -10,7 +10,7 @@ Mobile-first English-learning app built with Vite, React, and TypeScript. Dark n
 
 ## Frontend
 - Home dashboard (currently demo stats)
-- Vocabulary Academy: V2's 1,000-word dataset and IELTS phrases in the ported Battle Lab learning flow (flashcards, quiz, typing/listening review, spaced repetition, games, custom units/words, XP/streak, import/export; browser-local progress for now)
+- Vocabulary Academy: V2's 1,000-word dataset, IELTS phrases, plus Battle Lab's 2,309 deduplicated vocabulary entries (4,306 translation prompts + 75 synonym prompts normalized to word cards), integrated into the full learning flow (flashcards, quiz, typing/listening review, spaced repetition, games, custom units/words, XP/streak, import/export; browser-local progress for now)
 - Grammar catalog (141 topics; 10 have full Uzbek explanations)
 - Reading, Speaking, Writing practice pages (original practice material)
 - Cross-device Supabase sync for the embedded Vocabulary Academy's personal words and review history (not yet wired)
