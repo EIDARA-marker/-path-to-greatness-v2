@@ -58,3 +58,9 @@ Vocabulary data is frequency-focused; CEFR levels are provisional and require ed
 - Grammar lessons, spaced-review completions, Writing and Speaking submissions, completed Battle rooms and finished DTM exams award XP through an idempotent server-side progression ledger.
 - The Home dashboard displays the learner's XP total and rank. Shop QC remains a separate wallet system for now.
 - Apply `20261130150000_unified_learning_xp.sql` after the DTM foundation migration before XP awards become active.
+
+
+## Admin-managed Battle tournaments
+- Only admins can create and publish official tournaments from AdminPanel.
+- Learners can view published events and join or leave while registration is open.
+- Requires `20261130160000_admin_battle_tournaments.sql`.
