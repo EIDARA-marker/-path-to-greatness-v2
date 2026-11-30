@@ -34,6 +34,7 @@ Updated: 2026-11-30
 - Battle Lab has a committed root .env file according to its repository tree. It was deliberately not fetched or copied. Treat any committed credentials as potentially exposed and rotate them; exclude .env and secrets from integration.
 
 ## Not yet completed
+- Hardened the DTM finish RPC: direct final-answer payloads now receive the same strict index/type/range validation as autosaves before scoring. Also repaired the DTM migration's function delimiters and removed duplicated/truncated SQL introduced during the previous edit. SQL has been structurally inspected but still needs execution against a disposable Supabase database.
 - DTM frontend screens, result review/history, and admin question-management UI are still pending. The new database migration provides secure start/load/save/finish RPCs, but it has not yet been applied to the production Supabase project.
 - Full source-level merge/adaptation of Battle Lab solo mode, advanced question-bank filters/catalog, admin and AI/server functions. Quick matchmaking is now ported, but needs runtime verification.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
