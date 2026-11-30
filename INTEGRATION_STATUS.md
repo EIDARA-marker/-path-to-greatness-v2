@@ -3,6 +3,7 @@
 Updated: 2026-11-30
 
 ## Completed in this branch
+- Added the first V2-native DTM database migration: 90-question exam assembly, 3-hour deadline, autosave, server-side scoring (maximum 189), owner-scoped attempts, and admin-only question-bank writes. Correct-answer keys are not returned by the start RPC.
 - Approved integration decisions documented in INTEGRATION_DECISIONS.md.
 - Dedicated branch created: integration/battlelab-merge.
 - Portable Battle Lab rules added in src/lib/battleLabRules.ts:
@@ -31,7 +32,7 @@ Updated: 2026-11-30
 - Battle Lab has a committed root .env file according to its repository tree. It was deliberately not fetched or copied. Treat any committed credentials as potentially exposed and rotate them; exclude .env and secrets from integration.
 
 ## Not yet completed
-- V2-compatible DTM schema, secure server/RPC workflow, screens and admin question management.
+- V2-compatible DTM database foundation added in `supabase/migrations/20261130120000_dtm_exam_foundation.sql`: question bank, user-owned attempts, admin-only question management, and authenticated server-side start/save/finish RPCs. Questions are not imported; admins must add rights-cleared material. DTM frontend screens, result review/history, and admin question-management UI are still pending.
 - Full source-level merge/adaptation of Battle Lab battle functions, admin and AI/server functions. The portable rules module is not a substitute for wiring and verifying the existing V2 battle RPC flow.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
 - Final merge of rights-cleared vocabulary/grammar learning content and question banks; the audit is complete, but no content has been imported yet.
