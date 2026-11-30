@@ -167,3 +167,5 @@ drop trigger if exists battle_award_progression_xp on public.battle_rooms;
 create trigger battle_award_progression_xp
   after update of status on public.battle_rooms
   for each row execute function public.award_battle_xp_after_finish();
+revoke all on function public.award_dtm_xp_after_finish() from public, anon, authenticated;
+revoke all on function public.award_battle_xp_after_finish() from public, anon, authenticated;
