@@ -128,5 +128,7 @@ export async function requestSpeakingFeedback(submissionId:number,prompt:string,
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI Speaking tekshiruvi javob qaytarmadi.");
+  const {error:updateError}=await supabaseClient.from("speaking_submissions").update({feedback:{text:feedback,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+  if(updateError)throw updateError;
   return feedback;
 }
