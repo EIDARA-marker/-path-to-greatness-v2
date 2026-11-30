@@ -44,7 +44,7 @@ Updated: 2026-11-30
 - Imported Battle Lab's complete vocabulary-only dataset from `data/battle-bank/bank_01.json` through `bank_06.json`: 4,306 translation questions plus 75 synonym questions were normalized into 2,309 unique English headwords/expressions with Uzbek meanings, CEFR labels, source-book/unit references and synonyms. Existing V2 headwords are merged rather than duplicated. The original multiple-choice question wording/options and book text are not copied; only compact vocabulary entries and metadata are imported. The data is available in `src/data/battleLabVocabulary.json` and is loaded by the Vocabulary Academy.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
-- GitHub Actions run `46368540204` passed on the previous integration commit. The full dataset import has new build and syntax checks running on the latest commit; confirm those before release. Lint, automated tests and end-to-end Android verification remain pending.
+- Latest full build for the Battle Lab vocabulary import passed on commit `2eb677231d79b048aa1f589d93c9005dbff8337e` (GitHub Actions run `46372937490`); embedded Vocabulary JavaScript syntax validation also passed. The integration branch is 47 commits ahead of `main` and 0 behind. Lint, automated tests and end-to-end Android verification remain pending.
 - Production Supabase migration review and end-to-end verification.
 - Repository visibility change to Private. The available GitHub actions expose repository metadata but not a visibility-update operation.
 
