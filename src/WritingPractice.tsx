@@ -38,7 +38,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   setBusy(true);setNotice("");setFeedback("");
   try{
    let submissionId:number|null=null;
-   if(track==="CEFR"&&/^\\d+$/.test(String(task.id))) submissionId=await saveWritingSubmission(Number(task.id),answer);
+   if(track==="CEFR"&&/^\d+$/.test(String(task.id))) submissionId=await saveWritingSubmission(Number(task.id),answer);
    if(!supabaseClient)throw new Error("AI tekshiruvi uchun Supabase ulanishi kerak.");
    const instruction=track==="IELTS"
     ? "Assess this IELTS Writing response using IELTS public band descriptors. Give an estimated overall band (0-9) and separate Task Achievement/Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy feedback. For Task 1, check overview and data selection; for Task 2, check position, argument development and examples. Do not pretend this is an official score."
