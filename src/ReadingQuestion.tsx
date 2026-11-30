@@ -16,6 +16,11 @@ const formatName = (format: string) => ({
   matching_headings: "MATCHING HEADINGS",
   matching_information: "MATCHING INFORMATION",
   matching_features: "MATCHING FEATURES",
+  matching_sentence_endings: "MATCHING SENTENCE ENDINGS",
+  matching_names: "MATCHING NAMES",
+  matching_paragraph_information: "MATCHING PARAGRAPH INFORMATION",
+  diagram_label_completion: "DIAGRAM LABEL COMPLETION",
+  map_label_completion: "MAP LABEL COMPLETION",
   sentence_completion: "SENTENCE COMPLETION",
   summary_completion: "SUMMARY COMPLETION",
   note_completion: "NOTE COMPLETION",
@@ -50,7 +55,7 @@ export default function ReadingQuestion({ question: q, index, value, disabled, s
     : format === "yes_no_not_given" ? ["Yes", "No", "Not Given"] : []);
   const correct = isReadingAnswerCorrect(q, value);
   const singleChoice = ["multiple_choice", "true_false_not_given", "yes_no_not_given"].includes(format);
-  const textFormats = ["sentence_completion", "summary_completion", "note_completion", "table_completion", "flow_chart_completion", "short_answer"];
+  const textFormats = ["sentence_completion", "summary_completion", "note_completion", "table_completion", "flow_chart_completion", "short_answer", "diagram_label_completion", "map_label_completion"];
   return <div className="reading-question">
     <small>{formatName(format)} · QUESTION {index + 1}</small>
     <h3>{q.q || q.instruction || q.title || "Complete the task"}</h3>
