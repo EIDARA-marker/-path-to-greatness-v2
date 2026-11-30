@@ -52,3 +52,9 @@ Vocabulary data is frequency-focused; CEFR levels are provisional and require ed
 - DTM exam interface is available from the Challenge hub and mobile navigation.
 - Requires the `20261130120000_dtm_exam_foundation.sql` migration and an admin-populated question bank before users can start an exam.
 - Exam attempts contain 90 questions, allow three hours, autosave answers, and are scored server-side.
+
+
+## Shared progression
+- Grammar lessons, spaced-review completions, Writing and Speaking submissions, completed Battle rooms and finished DTM exams award XP through an idempotent server-side progression ledger.
+- The Home dashboard displays the learner's XP total and rank. Shop QC remains a separate wallet system for now.
+- Apply `20261130150000_unified_learning_xp.sql` after the DTM foundation migration before XP awards become active.
