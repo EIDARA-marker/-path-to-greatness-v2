@@ -55,7 +55,7 @@ begin
   update public.battle_rooms
   set status='cancelled', finished_at=now()
   where is_quick and status='waiting'
-    and quick_seen_at < now() - interval '60 seconds';
+    and quick_seen_at < now() - interval '5 minutes';
 
   -- A player may refresh/retry without creating several queue entries.
   select * into v_room
@@ -66,7 +66,7 @@ begin
     and r.selected_topic_ids=coalesce(p_topic_ids,'{}'::bigint[])
     and r.question_count=p_question_count
     and r.time_limit_seconds=p_time_limit_seconds
-    and r.quick_seen_at > now() - interval '60 seconds'
+    and r.quick_seen_at > now() - interval '5 minutes'
   order by r.created_at desc
   limit 1
   for update;
@@ -86,7 +86,7 @@ begin
     and r.selected_topic_ids=coalesce(p_topic_ids,'{}'::bigint[])
     and r.question_count=p_question_count
     and r.time_limit_seconds=p_time_limit_seconds
-    and r.quick_seen_at > now() - interval '60 seconds'
+    and r.quick_seen_at > now() - interval '5 minutes'
     and (select count(*) from public.battle_room_players rp where rp.room_id=r.id)=1
   order by r.created_at
   limit 1
