@@ -50,3 +50,11 @@ Updated: 2026-11-30
 
 ## Safety and release gates
 Do not merge this branch to main or mark the project production-ready until the code merge, migrations, secret rotation, build, lint, tests and end-to-end checks pass. Keep both source repositories unchanged during integration.
+
+
+## Latest continuation — DTM application wiring
+- Added `src/DtmExam.tsx`: user-facing DTM start screen, two main-subject selection, 90-question exam flow, 3-hour countdown, answer autosave through `dtm_save`, resume through `dtm_load`, server-scored completion through `dtm_finish`, and recent-attempt list.
+- Connected DTM to the main application tab and the Challenge hub.
+- Added DTM question-bank CRUD to the protected Admin panel using the existing `dtm_questions` RLS policy.
+- Added responsive DTM exam styling in `src/styles.css`.
+- The DTM migration still must be applied to Supabase, and administrators must seed enough approved questions for each selected subject/block before an exam can start. No production data or `main` branch was changed.
