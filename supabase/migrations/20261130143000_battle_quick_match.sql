@@ -24,6 +24,7 @@ declare
   v_room public.battle_rooms%rowtype;
   v_code text;
   v_tier text;
+  v_match_found boolean := false;
 begin
   if v_uid is null then raise exception 'Sign in required'; end if;
   if p_mode not in ('vocabulary','grammar','mixed')
@@ -90,12 +91,13 @@ begin
   order by r.created_at
   limit 1
   for update;
+  v_match_found := found;
 
   v_tier := private.battle_tier(v_uid);
   insert into public.battle_ratings(user_id,rating_scope)
   values(v_uid,v_tier) on conflict do nothing;
 
-  if found then
+  if v_match_found then
     insert into public.battle_room_players(room_id,user_id,rating_scope,ready)
     values(v_room.id,v_uid,v_tier,true);
     update public.battle_rooms set quick_seen_at=now() where id=v_room.id;
