@@ -143,6 +143,19 @@ function seedPtg(){
   }
   battleImported.add(key);
  }
+ // Imported vocabulary is split into manageable lessons without changing word IDs or progress.
+ const lessonSources=u=>String(u.id||"").startsWith("ptg_cefr_")||String(u.id||"").startsWith("ptg_phrase_")||String(u.id||"").startsWith("ptg_battlelab_");
+ const reorganized=[];
+ for(const u of S.units){
+  if(!lessonSources(u)||u.w.length<=25){reorganized.push(u);continue;}
+  const originalTitle=String(u.t||"Vocabulary");
+  const total=Math.ceil(u.w.length/25);
+  for(let i=0;i<total;i++){
+   const wordsChunk=u.w.slice(i*25,(i+1)*25);
+   reorganized.push({...u,id:i===0?u.id:u.id+"_lesson_"+(i+1),n:Number(u.n||0)+i/1000,t:originalTitle+" · Dars "+String(i+1).padStart(2,"0"),w:wordsChunk});
+  }
+ }
+ S.units=reorganized;
  S.ptgImportedIds=[...imported];S.ptgBattleLabImportedIds=[...battleImported];S.units.sort((a,b)=>a.n-b.n);save()
 }
 window.addEventListener("message",event=>{
