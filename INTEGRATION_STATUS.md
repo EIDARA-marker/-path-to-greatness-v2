@@ -18,6 +18,7 @@ Updated: 2026-11-30
   - authenticated-user ownership check before updating a review row;
   - uses existing review_queue columns (no schema change required).
 - Audited current V2 Messenger, Battle, Admin, vocabulary, grammar, Reading/Speaking, Writing, Shop, Auth and progress modules.
+- Content audit added in CONTENT_MERGE_AUDIT.md: Battle Lab has 4,381 vocabulary-question rows and 432 grammar-question rows; V2 has 1,000 vocabulary cards and 141 grammar topics. The audit found 2,305 distinct normalized Battle Lab vocabulary word forms, 399 exact headword overlaps with V2, and 357 distinct Battle Lab grammar prompts after exact prompt deduplication. No content was copied; book-derived material is held pending provenance/rights review.
 
 ## Findings that affect the merge
 - V2 already contains a substantial Messenger module: direct/group/channel conversations, search, unread counts, message editing, replies, reactions, attachments, stories, online/typing state and profile views. Telegram-like UI refinement should extend this implementation rather than replace it.
@@ -33,7 +34,7 @@ Updated: 2026-11-30
 - V2-compatible DTM schema, secure server/RPC workflow, screens and admin question management.
 - Full source-level merge/adaptation of Battle Lab battle functions, admin and AI/server functions. The portable rules module is not a substitute for wiring and verifying the existing V2 battle RPC flow.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
-- Consolidation of both vocabulary and grammar datasets with deduplication and validation.
+- Final merge of rights-cleared vocabulary/grammar learning content and question banks; the audit is complete, but no content has been imported yet.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
 - Build, lint and automated test execution. The GitHub connector can edit repository files but this session has no checked-out Node workspace to run the project test commands.
