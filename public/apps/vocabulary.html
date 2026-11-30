@@ -94,15 +94,19 @@ const NAV=[["home","🏠","Bugun"],["learn","📚","O‘rganish"],["review","⚡
 let G=null,S,R={tab:"home",unit:null,sess:null,rs:"due",rm:"mix",rd:today(),ru:[],lsrc:"cefr"};
 const nw=(en,uz,o)=>Object.assign({id:uid(),en,uz,ex:"",exUz:"",def:"",pron:"",syn:"",ant:"",l:null,b:0,d:null},o||{});
 const fresh=()=>({units:[],xp:0,goal:10,log:{},streak:0,last:""});
-function save(){try{localStorage.setItem("lq1",JSON.stringify(S))}catch(e){}}
+let saveTimer=null;
+function persistNow(){try{localStorage.setItem("lq1",JSON.stringify(S))}catch(e){}}
+function save(){if(saveTimer!==null)clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveTimer=null;persistNow()},250)}
+window.addEventListener("pagehide",()=>{if(saveTimer!==null){clearTimeout(saveTimer);saveTimer=null;persistNow()}});
 function seed(){seedPtg();save()}
 function load(){try{S=JSON.parse(localStorage.getItem("lq1")||"null")}catch(e){S=null}if(!S||!Array.isArray(S.units))S=fresh();seedPtg()}
 function merge(){seedPtg()}
 function seedPtg(){
- let words=[],phrases=[],battleWords=[];
- try{words=JSON.parse(localStorage.getItem("ptg-vocabulary-seed")||"[]")}catch(e){}
- try{phrases=JSON.parse(localStorage.getItem("ptg-vocabulary-phrases")||"[]")}catch(e){}
- try{battleWords=JSON.parse(localStorage.getItem("ptg-battlelab-vocabulary")||"[]")}catch(e){}
+ const supplied=window.__QUESTHUBE_VOCAB_SEED||{};
+ let words=Array.isArray(supplied.words)?supplied.words:[],phrases=Array.isArray(supplied.phrases)?supplied.phrases:[],battleWords=Array.isArray(supplied.battleWords)?supplied.battleWords:[];
+ try{if(!words.length)words=JSON.parse(localStorage.getItem("ptg-vocabulary-seed")||"[]")}catch(e){}
+ try{if(!phrases.length)phrases=JSON.parse(localStorage.getItem("ptg-vocabulary-phrases")||"[]")}catch(e){}
+ try{if(!battleWords.length)battleWords=JSON.parse(localStorage.getItem("ptg-battlelab-vocabulary")||"[]")}catch(e){}
  const imported=new Set(S.ptgImportedIds||[]),levels=["A1","A2","B1","B2","C1","C2"];
  const names={A1:"Beginner",A2:"Elementary",B1:"Intermediate",B2:"Upper-intermediate",C1:"Advanced",C2:"Proficiency"};
  const unit=(id,n,title,kind,level,sourceName)=>{let u=S.units.find(x=>x.id===id);if(!u){u={id,n,t:title,w:[],kind,level,sourceName};S.units.push(u)}return u};
@@ -141,6 +145,12 @@ function seedPtg(){
  }
  S.ptgImportedIds=[...imported];S.ptgBattleLabImportedIds=[...battleImported];S.units.sort((a,b)=>a.n-b.n);save()
 }
+window.addEventListener("message",event=>{
+ if(event.source!==window.parent||event.origin!==window.location.origin||event.data?.type!=="QUESTHUBE_VOCAB_SEED")return;
+ const payload=event.data.payload||{};
+ window.__QUESTHUBE_VOCAB_SEED={words:Array.isArray(payload.words)?payload.words:[],phrases:Array.isArray(payload.phrases)?payload.phrases:[],battleWords:Array.isArray(payload.battleWords)?payload.battleWords:[]};
+ seedPtg();render();
+});
 const INUSE_PDF_WORDS=[];
 const INUSE_UNIT_TITLES={};
 const INUSE_1_70_WORDS=[];
