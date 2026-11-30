@@ -37,6 +37,7 @@ export default function Battle(){
   const [restoredRoomId,setRestoredRoomId]=useState<string|null>(null);
   const [busy,setBusy]=useState(false);
   const [quickSearching,setQuickSearching]=useState(false);
+  const [autoStartRequested,setAutoStartRequested]=useState<string|null>(null);
   const [notice,setNotice]=useState("");
 
   const isHost=!!user&&room?.host_id===user.id;
@@ -211,9 +212,10 @@ export default function Battle(){
   };
 
   useEffect(()=>{
-    if(!client||!roomId||!room||room.status!=="waiting"||!room.is_quick||!isHost||!allReady||busy)return;
+    if(!client||!roomId||!room||room.status!=="waiting"||!room.is_quick||!isHost||!allReady||busy||autoStartRequested===roomId)return;
+    setAutoStartRequested(roomId);
     void startMatch();
-  },[client,roomId,room?.status,room?.is_quick,isHost,allReady,busy,players.length]);
+  },[client,roomId,room?.status,room?.is_quick,isHost,allReady,busy,autoStartRequested,startMatch]);
 
   const submitAnswer=async(value:string)=>{
     if(!client||!roomId||!question||answerResult)return;
