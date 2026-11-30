@@ -61,6 +61,8 @@ export async function saveLessonProgress(
       const { error: insertError } = await supabaseClient.from("review_queue").insert(reviewPayload);
       if (insertError) throw insertError;
     }
+    const {error:xpError}=await supabaseClient.rpc("award_learning_xp",{p_source_type:lessonKind+"_lesson",p_source_id:String(numericLessonId),p_xp:lessonKind==="grammar"?15:10});
+    if(xpError)console.warn("Learning XP could not be awarded; the idempotent award can be retried.",xpError);
   }
 }
 
@@ -79,7 +81,10 @@ export async function saveWritingSubmission(taskId: number, responseText: string
     word_count: wordCount,
   }).select("id").single();
   if (error) throw error;
-  return Number(data.id);
+  const submissionId=Number(data.id);
+  const {error:xpError}=await supabaseClient.rpc("award_learning_xp",{p_source_type:"writing_submission",p_source_id:String(submissionId),p_xp:20});
+  if(xpError)console.warn("Writing XP could not be awarded.",xpError);
+  return submissionId;
 }
 
 export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string):Promise<number>{
@@ -91,7 +96,10 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
   if(!cleanText)throw new Error("Avval javobingizni yozing.");
   const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,response_text:cleanText}).select("id").single();
   if(error)throw error;
-  return Number(data.id);
+  const submissionId=Number(data.id);
+  const {error:xpError}=await supabaseClient.rpc("award_learning_xp",{p_source_type:"speaking_submission",p_source_id:String(submissionId),p_xp:20});
+  if(xpError)console.warn("Speaking XP could not be awarded.",xpError);
+  return submissionId;
 }
 
 export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string):Promise<string>{
