@@ -1,5 +1,3 @@
-import React from "react";
-
 type ReadingQuestionProps = {
   question: any;
   index: number;
@@ -37,9 +35,10 @@ export function isReadingAnswerCorrect(q: any, value: any): boolean {
     return expected.length === actual.length && expected.every((x: string, i: number) => x === actual[i]);
   }
   const accepted = q.acceptedAnswers || q.answers || [q.answer];
-  const actual = format === "multiple_choice" ? String(value) : normalize(value);
+  const rawValue = format === "multiple_choice" && String(value ?? "").startsWith("text:") ? String(value).slice(5) : value;
+  const actual = format === "multiple_choice" ? (String(value ?? "").startsWith("text:") ? normalize(rawValue) : String(rawValue)) : normalize(rawValue);
   return accepted.some((answer: any) => {
-    const expected = format === "multiple_choice" ? String(answer) : normalize(answer);
+    const expected = format === "multiple_choice" ? (String(value ?? "").startsWith("text:") ? normalize(q.choices?.[Number(answer)] ?? answer) : String(answer)) : normalize(answer);
     return actual === expected;
   });
 }
