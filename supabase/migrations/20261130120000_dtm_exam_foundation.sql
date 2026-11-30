@@ -247,9 +247,62 @@ begin
 end;
 $$;
 
+
+-- Loads an owned attempt without exposing answer keys. Finished attempts can be
+-- reviewed by a later result UI using the finalized score and block_stats.
+create or replace function public.dtm_load(p_attempt_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  a public.dtm_attempts%rowtype;
+  question_payload jsonb;
+begin
+  if auth.uid() is null then raise exception 'Login required'; end if;
+  select * into a from public.dtm_attempts
+  where id = p_attempt_id and user_id = auth.uid();
+  if not found then raise exception 'Attempt not found'; end if;
+
+  if a.finished_at is not null then
+    return jsonb_build_object(
+      'done', true, 'id', a.id, 'score', a.score,
+      'correct', a.correct, 'blocks', a.block_stats,
+      'finished_at', a.finished_at
+    );
+  end if;
+
+  if now() > a.deadline_at + interval '2500 milliseconds' then
+    return public.dtm_finish(a.id, null) || jsonb_build_object('done', true);
+  end if;
+
+  select jsonb_agg(jsonb_build_object(
+    'n', numbered.ordinality,
+    'subject', q.subject,
+    'topic', q.topic,
+    'prompt', q.prompt,
+    'options', q.options
+  ) order by numbered.ordinality)
+  into question_payload
+  from unnest(a.question_ids) with ordinality as numbered(id, ordinality)
+  join public.dtm_questions q on q.id = numbered.id;
+
+  return jsonb_build_object(
+    'done', false, 'id', a.id, 'kind', a.kind,
+    'main1', a.main1, 'main2', a.main2,
+    'deadline', a.deadline_at, 'started_at', a.started_at,
+    'answers', a.answers,
+    'questions', coalesce(question_payload, '[]'::jsonb)
+  );
+end;
+$;
+
 revoke all on function public.dtm_start(text,text,text) from public, anon;
 revoke all on function public.dtm_save(uuid,jsonb) from public, anon;
 revoke all on function public.dtm_finish(uuid,jsonb) from public, anon;
+revoke all on function public.dtm_load(uuid) from public, anon;
 grant execute on function public.dtm_start(text,text,text) to authenticated;
 grant execute on function public.dtm_save(uuid,jsonb) to authenticated;
 grant execute on function public.dtm_finish(uuid,jsonb) to authenticated;
+grant execute on function public.dtm_load(uuid) to authenticated;
