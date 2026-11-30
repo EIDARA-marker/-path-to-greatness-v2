@@ -46,3 +46,9 @@ Mobile-first English-learning app built with Vite, React, and TypeScript. Dark n
 
 ## Data provenance
 Vocabulary data is frequency-focused; CEFR levels are provisional and require editorial review. The practice Reading/Speaking/Writing prompts are original exam-style tasks, not copied official past papers.
+
+
+## DTM
+- DTM exam interface is available from the Challenge hub and mobile navigation.
+- Requires the `20261130120000_dtm_exam_foundation.sql` migration and an admin-populated question bank before users can start an exam.
+- Exam attempts contain 90 questions, allow three hours, autosave answers, and are scored server-side.
