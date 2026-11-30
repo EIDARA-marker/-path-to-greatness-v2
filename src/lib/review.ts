@@ -42,19 +42,65 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
   });
 }
 
+/**
+ * Adaptive spaced repetition scheduler.
+ * Uses the existing review_queue columns so no database migration is required.
+ * Battle Lab is the product basis for the review experience; this scheduler
+ * adds adaptive intervals and keeps the queue compatible with current content.
+ */
 export async function gradeReviewCard(card:ReviewCard,rating:"again"|"hard"|"good"|"easy"):Promise<void>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const intervals=[0,1,3,7,14,30,60];
-  let repetitions=card.repetitions;
-  let interval=card.interval_days;
-  if(rating==="again"){repetitions=0;interval=0;}
-  else if(rating==="hard"){repetitions+=1;interval=Math.max(1,Math.round(Math.max(1,interval)*1.2));}
-  else if(rating==="good"){repetitions+=1;interval=intervals[Math.min(repetitions,intervals.length-1)];}
-  else {repetitions+=2;interval=intervals[Math.min(repetitions,intervals.length-1)];}
-  const due=new Date();if(interval===0)due.setMinutes(due.getMinutes()+10);else due.setDate(due.getDate()+interval);
+
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+  if(userError)throw userError;
+  if(!user)throw new Error("Takrorlash natijasini saqlash uchun tizimga kiring.");
+
+  const {data:stored,error:readError}=await supabaseClient
+    .from("review_queue")
+    .select("ease_factor,repetitions,interval_days")
+    .eq("id",card.id)
+    .eq("user_id",user.id)
+    .maybeSingle();
+  if(readError)throw readError;
+  if(!stored)throw new Error("Takrorlash kartasi topilmadi.");
+
+  const previousEase=Number(stored.ease_factor??2.5);
+  const previousRepetitions=Math.max(0,Number(stored.repetitions??0));
+  const previousInterval=Math.max(0,Number(stored.interval_days??0));
+  let ease=Math.min(2.8,Math.max(1.3,previousEase));
+  let repetitions=previousRepetitions;
+  let interval=previousInterval;
+
+  if(rating==="again"){
+    repetitions=0;
+    interval=0;
+    ease=Math.max(1.3,ease-0.2);
+  }else if(rating==="hard"){
+    repetitions+=1;
+    ease=Math.max(1.3,ease-0.15);
+    interval=previousInterval===0?1:Math.max(1,Math.round(previousInterval*1.2));
+  }else if(rating==="good"){
+    repetitions+=1;
+    interval=previousRepetitions===0?1:previousRepetitions===1?3:Math.max(4,Math.round(Math.max(3,previousInterval)*ease));
+  }else{
+    repetitions+=1;
+    ease=Math.min(2.8,ease+0.1);
+    interval=previousRepetitions===0?3:previousRepetitions===1?6:Math.max(7,Math.round(Math.max(3,previousInterval)*ease*1.3));
+  }
+
+  // Cap intervals to one year; missed cards can be reviewed again without runaway dates.
+  interval=Math.min(interval,365);
+  const now=new Date();
+  const due=new Date(now);
+  if(interval===0)due.setMinutes(due.getMinutes()+10);
+  else due.setDate(due.getDate()+interval);
+
   const {error}=await supabaseClient.from("review_queue").update({
-    repetitions,interval_days:interval,due_at:due.toISOString(),last_reviewed_at:new Date().toISOString(),
-    ease_factor:rating==="hard"?2.3:rating==="easy"?2.7:2.5,
-  }).eq("id",card.id);
+    repetitions,
+    interval_days:interval,
+    due_at:due.toISOString(),
+    last_reviewed_at:now.toISOString(),
+    ease_factor:Number(ease.toFixed(2)),
+  }).eq("id",card.id).eq("user_id",user.id);
   if(error)throw error;
 }
