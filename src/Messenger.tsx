@@ -47,6 +47,7 @@ export default function Messenger(){
 
  const loadChats=useCallback(async(uid:string)=>{
   if(!supabaseClient)return;
+  const client=supabaseClient;
   const {data:members,error}=await supabaseClient.from("conversation_members").select("conversation_id,role,last_read_at").eq("user_id",uid).eq("archived",false);
   if(error)throw error;
   const ids=(members??[]).map(x=>x.conversation_id);
@@ -68,7 +69,7 @@ export default function Messenger(){
    const other=roomMembers.find(m=>m.user_id!==uid);
    const last=latestByChat.get(row.id);
    let unreadCount=0;
-   let unreadQuery=supabaseClient.from("messages").select("id",{count:"exact",head:true}).eq("conversation_id",row.id).neq("sender_id",uid).is("deleted_at",null);
+   let unreadQuery=client.from("messages").select("id",{count:"exact",head:true}).eq("conversation_id",row.id).neq("sender_id",uid).is("deleted_at",null);
    if(selfMember?.last_read_at)unreadQuery=unreadQuery.gt("created_at",selfMember.last_read_at);
    const {count,error:unreadError}=await unreadQuery;
    if(unreadError)console.warn("Unread count failed",unreadError.message);else unreadCount=count??0;
