@@ -1,9 +1,15 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import bank from "./data/examSkillsBank.json";
+import battleLabBank from "./data/battleLabSkillsBank.json";
 import {saveSpeakingSubmission,requestSpeakingFeedback} from "./lib/progress";
 import {ArrowLeft,Mic,Square,Volume2,CheckCircle2,RotateCcw,Send,BookOpen,Clock,ChevronRight} from "lucide-react";
 type Props={mode:"Reading"|"Speaking";onBack:()=>void};
-const all=(bank as any).items as any[];
+const legacyItems=(bank as any).items as any[];
+const importedSpeaking=[
+ ...(battleLabBank.speaking_part1 as any[]).map((item:any,index:number)=>({type:"speaking",id:"battlelab-p1-"+index,level:"B1",title:"IELTS Speaking Part 1 · "+item.topic,prompt:item.questions.join("\n"),followUps:[],durationSec:60})),
+ ...(battleLabBank.speaking_part2 as any[]).map((item:any)=>({type:"speaking",id:"battlelab-"+item.id,level:"B2",title:"IELTS Speaking Part 2 · "+item.id,prompt:item.topic+"\n\nYou should say:\n"+item.bullets.map((b:string)=>"• "+b).join("\n"),followUps:item.part3??[],durationSec:120}))
+];
+const all=[...legacyItems,...importedSpeaking];
 const clean=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ");
 export default function SkillsPractice({mode,onBack}:Props){
  const [level,setLevel]=useState("All"),[task,setTask]=useState<any>(null),[answers,setAnswers]=useState<Record<number,string>>({}),[done,setDone]=useState(false);
