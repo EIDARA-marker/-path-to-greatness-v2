@@ -79,6 +79,28 @@ body[data-s=review]{--a:#8b5cf6;--b:#c4b5fd;--g:#a78bfa;--bg:#0d0a1f;--p:#171233
 body[data-s=review] .card{border-radius:30px;backdrop-filter:blur(8px);border:1px solid #c4b5fd33}
 body[data-s=set]{--a:#94a3b8;--b:#cbd5e1;--g:#94a3b8;--bg:#101215;--p:#1a1d22;--p2:#23272e;background:var(--bg)}
 body[data-s=set] .card{border-radius:10px;box-shadow:none}
+/* QUESTHUBE Vocabulary visual refresh — calm, premium, unified */
+:root{--bg:#0d0e17;--p:#171925;--p2:#202333;--t:#f2f3f8;--m:#9da4b8;--a:#8b7cff;--b:#c7f36b;--g:#c7f36b;--r:#ff6b88;--y:#f4c86a}
+body{background:radial-gradient(850px 420px at 4% -12%,#5a48a533,transparent 70%),var(--bg)}
+h1{background:none;color:var(--t);font-size:24px;letter-spacing:-.45px}
+#app{max-width:680px;padding:18px 16px 108px}
+.card{background:var(--p);border:1px solid #ffffff0e;border-radius:20px;box-shadow:none;padding:16px}
+.btn{background:var(--a);box-shadow:none;border-radius:12px;color:#fff}
+.btn.s{background:var(--p2);border-color:#ffffff15}
+.chip{background:#191c2a;border-color:#ffffff12}
+.chip.on{background:var(--b);color:#11170a}
+.bar{background:#ffffff12;height:7px}
+.bar i{background:var(--b);box-shadow:none}
+.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.unit{transition:transform .15s ease,border-color .15s ease}
+.unit:active{transform:scale(.985)}
+.unit b{font-size:15px;line-height:1.35}
+.wr{padding:13px 6px;border-bottom-color:#ffffff0c}
+.wr b{font-size:15px;line-height:1.45}
+input,textarea{background:#151824;border-color:#ffffff14;border-radius:13px}
+nav{background:#11131df5;border-top-color:#ffffff12}
+nav button{padding:10px 0;color:#9da4b8}
+nav button.on{color:var(--b)}
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
 <script>
