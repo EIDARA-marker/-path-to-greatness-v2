@@ -62,7 +62,7 @@ $$;
 revoke all on function public._award_progression_event(uuid,text,text,integer) from public, anon, authenticated;
 
 create or replace function public.award_learning_xp(
-  p_source_type text, p_source_id text, p_xp integer
+  p_source_type text, p_source_id text
 )
 returns jsonb
 language plpgsql
@@ -72,23 +72,54 @@ as $$
 declare
   uid uuid := auth.uid();
   total bigint;
+  amount integer;
+  source_numeric_id bigint;
 begin
   if uid is null then raise exception 'Login required'; end if;
-  if p_source_type not in ('vocabulary_lesson','grammar_lesson','writing_submission','speaking_submission','review') then
-    raise exception 'Invalid XP source';
-  end if;
-  if p_xp not between 1 and 100 then raise exception 'Invalid XP amount'; end if;
   if p_source_id is null or length(p_source_id) = 0 or length(p_source_id) > 128 then
     raise exception 'Invalid XP source id';
   end if;
 
-  perform public._award_progression_event(uid, p_source_type, p_source_id, p_xp);
+  if p_source_type in ('vocabulary_lesson','grammar_lesson','writing_submission','speaking_submission','review') then
+    if p_source_id !~ '^[0-9]+$' then raise exception 'Invalid XP source id'; end if;
+    source_numeric_id := p_source_id::bigint;
+  end if;
+
+  if p_source_type = 'vocabulary_lesson' or p_source_type = 'grammar_lesson' then
+    if not exists(
+      select 1 from public.lesson_progress lp
+      where lp.user_id=uid
+        and lp.lesson_kind=case when p_source_type='vocabulary_lesson' then 'vocabulary' else 'grammar' end
+        and lp.lesson_id=source_numeric_id
+        and lp.status='completed'
+    ) then raise exception 'Completed lesson not found'; end if;
+    amount := case when p_source_type='grammar_lesson' then 15 else 10 end;
+  elsif p_source_type = 'writing_submission' then
+    if not exists(select 1 from public.writing_submissions where id=source_numeric_id and user_id=uid) then
+      raise exception 'Writing submission not found';
+    end if;
+    amount := 20;
+  elsif p_source_type = 'speaking_submission' then
+    if not exists(select 1 from public.speaking_submissions where id=source_numeric_id and user_id=uid) then
+      raise exception 'Speaking submission not found';
+    end if;
+    amount := 20;
+  elsif p_source_type = 'review' then
+    if not exists(select 1 from public.review_queue where id=source_numeric_id and user_id=uid and last_reviewed_at is not null) then
+      raise exception 'Reviewed card not found';
+    end if;
+    amount := 3;
+  else
+    raise exception 'Invalid XP source';
+  end if;
+
+  perform public._award_progression_event(uid, p_source_type, p_source_id, amount);
   select xp_total into total from public.user_progression where user_id = uid;
-  return jsonb_build_object('xp_total', coalesce(total,0));
+  return jsonb_build_object('xp_total', coalesce(total,0), 'xp_awarded', amount);
 end;
 $$;
-revoke all on function public.award_learning_xp(text,text,integer) from public, anon;
-grant execute on function public.award_learning_xp(text,text,integer) to authenticated;
+revoke all on function public.award_learning_xp(text,text) from public, anon;
+grant execute on function public.award_learning_xp(text,text) to authenticated;
 
 create or replace function public.award_dtm_xp_after_finish()
 returns trigger
