@@ -29,6 +29,6 @@ export default function ProgressOverview(){
   <div className="progress-track"><div className="progress-fill" style={{width:progress+"%"}}/></div>
   <div className="progression-ranks"><span>Beginner</span><span>Explorer</span><span>Achiever</span><span>Expert</span><span>Legend</span></div>
   {notice&&<small className="progression-note">{notice}</small>}
-  <small className="progression-note"><Sparkles size={13}/> Dars, Writing, Speaking, Battle va DTM natijalari XP beradi.</small>
+  <small className="progression-note"><Sparkles size={13}/> Grammar, Review, Writing, Speaking, Battle va DTM natijalari XP beradi.</small>
  </section>;
 }
