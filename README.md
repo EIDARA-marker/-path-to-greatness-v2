@@ -10,10 +10,10 @@ Mobile-first English-learning app built with Vite, React, and TypeScript. Dark n
 
 ## Frontend
 - Home dashboard (currently demo stats)
-- Vocabulary card view (1000-item dataset)
+- Vocabulary Academy: V2's 1,000-word dataset and IELTS phrases in the ported Battle Lab learning flow (flashcards, quiz, typing/listening review, spaced repetition, games, custom units/words, XP/streak, import/export; browser-local progress for now)
 - Grammar catalog (141 topics; 10 have full Uzbek explanations)
 - Reading, Speaking, Writing practice pages (original practice material)
-- Review schedule preview (interval policy only; personal queue not wired yet)
+- Cross-device Supabase sync for the embedded Vocabulary Academy's personal words and review history (not yet wired)
 - Shop catalog (25 cosmetic/virtual items; no purchase flow yet)
 - Admin preview (no real content management UI yet)
 - AuthGate uses Supabase Auth email/password; requires `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
