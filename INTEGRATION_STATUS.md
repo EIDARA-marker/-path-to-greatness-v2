@@ -32,7 +32,7 @@ Updated: 2026-11-30
 - Battle Lab has a committed root .env file according to its repository tree. It was deliberately not fetched or copied. Treat any committed credentials as potentially exposed and rotate them; exclude .env and secrets from integration.
 
 ## Not yet completed
-- V2-compatible DTM database foundation added in `supabase/migrations/20261130120000_dtm_exam_foundation.sql`: question bank, user-owned attempts, admin-only question management, and authenticated server-side start/save/finish RPCs. Questions are not imported; admins must add rights-cleared material. DTM frontend screens, result review/history, and admin question-management UI are still pending.
+- DTM frontend screens, result review/history, and admin question-management UI are still pending. The new database migration provides secure start/load/save/finish RPCs, but it has not yet been applied to the production Supabase project.
 - Full source-level merge/adaptation of Battle Lab battle functions, admin and AI/server functions. The portable rules module is not a substitute for wiring and verifying the existing V2 battle RPC flow.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
 - Final merge of rights-cleared vocabulary/grammar learning content and question banks; the audit is complete, but no content has been imported yet.
