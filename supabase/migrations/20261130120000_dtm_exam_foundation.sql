@@ -191,12 +191,18 @@ begin
   final_answers := a.answers;
   if p_answers is not null and now() <= a.deadline_at + interval '2500 milliseconds' then
     if jsonb_typeof(p_answers) <> 'object' then raise exception 'Answers must be an object'; end if;
-
-    -- Apply the same strict payload validation as dtm_save. This endpoint can
-    -- receive the final autosave directly, so it must not trust client JSON.
+    -- Validate final answers exactly like autosaves before any text-to-integer cast.
     for item in select key, value from jsonb_each(p_answers)
     loop
-      if item.key !~ '^(0|[1-9][0-9]?)
+      if item.key !~ '^(0|[1-9][0-9]?)$'
+         or item.key::integer > 89
+         or jsonb_typeof(item.value) <> 'number'
+         or item.value::text !~ '^[0-3]$' then
+        raise exception 'Invalid answer payload';
+      end if;
+    end loop;
+    final_answers := p_answers;
+  end if;
 
   for item in
     select q.answer, (u.ordinality - 1)::integer as idx
@@ -244,9 +250,7 @@ begin
     'score', total_score,
     'max_score', 189,
     'correct', total_correct,
-    'blocks', (
-      select block_stats from public.dtm_attempts where id = a.id
-    )
+    'blocks', (select block_stats from public.dtm_attempts where id = a.id)
   );
 end;
 $$;
