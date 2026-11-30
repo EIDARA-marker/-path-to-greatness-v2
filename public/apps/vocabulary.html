@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Path to Greatness — Vocabulary Academy</title>
+<title>QUESTHUBE — Vocabulary Academy</title>
 <style>
 :root{--bg:#080716;--p:#14112b;--p2:#20183d;--t:#f5f1ff;--m:#aaa0c9;--a:#8b5cf6;--b:#b8ff5a;--g:#b8ff5a;--r:#ff5c83;--y:#ffd166;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -181,7 +181,7 @@ const rw=w=>`<div class="wr"><div><b>${esc(w.en)}</b><br><small>${esc(w.uz)}</sm
 function vHome(){
   const t=today(),L=S.log[t]||{xp:0,n:0},lw=all().filter(x=>x.w.l===t),dn=all().filter(x=>x.w.l&&x.w.d<=t).length;
   const lvl=Math.floor(S.xp/100)+1,p=S.xp%100,gp=Math.min(100,L.n/S.goal*100),st=(S.last===t||S.last===add(t,-1))?S.streak:0;
-  return `<h1>🎮 LugatQuest</h1>
+  return `<h1>🎮 QUESTHUBE</h1>
   <div class="card"><div class="row"><span class="lvl">LVL ${lvl}</span><b>${S.xp} XP</b><b>🔥 ${st} kun</b></div><div class="bar"><i style="width:${p}%"></i></div><small>Keyingi darajagacha ${100-p} XP</small></div>
   <div class="card"><div class="row"><b>🎯 Kunlik maqsad</b><b>${L.n}/${S.goal}</b></div><div class="bar"><i style="width:${gp}%"></i></div><small>Bugun: +${L.xp} XP</small></div>
   ${vStats()}<button class="btn big" onclick="goRev('due')">⏰ Vaqti kelgan so‘zlar: ${dn} ta</button>
