@@ -2,6 +2,7 @@ import {useEffect,useMemo,useRef,useState} from "react";
 import bank from "./data/examSkillsBank.json";
 import battleLabBank from "./data/battleLabSkillsBank.json";
 import readingFormatsBank from "./data/readingFormatsBank.json";
+import readingExtendedBank from "./data/readingExtendedBank.json";
 import {saveSpeakingSubmission,requestSpeakingFeedback} from "./lib/progress";
 import {ArrowLeft,Mic,Square,Volume2,RotateCcw,Send,BookOpen,Clock,ChevronRight} from "lucide-react";
 import ReadingQuestion,{isReadingAnswerCorrect} from "./ReadingQuestion";
