@@ -103,4 +103,6 @@ export async function gradeReviewCard(card:ReviewCard,rating:"again"|"hard"|"goo
     ease_factor:Number(ease.toFixed(2)),
   }).eq("id",card.id).eq("user_id",user.id);
   if(error)throw error;
+  const {error:xpError}=await supabaseClient.rpc("award_learning_xp",{p_source_type:"review",p_source_id:String(card.id)});
+  if(xpError)console.warn("Review XP could not be awarded.",xpError);
 }
