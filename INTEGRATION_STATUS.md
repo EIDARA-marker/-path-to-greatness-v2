@@ -20,8 +20,8 @@ Updated: 2026-11-30
   - one-year interval cap;
   - authenticated-user ownership check before updating a review row;
   - uses existing review_queue columns (no schema change required).
-- Ported the Battle Lab standalone Vocabulary learning flow into `public/apps/vocabulary.html` and wired it into V2's Vocabulary Academy. It now includes CEFR level/unit browsing, flashcard learning, tests, typing/listening review, spaced repetition filters, learned/difficult words, vocabulary games (matching, memory, timed blitz, letter scramble), daily goal/XP/streak/statistics, word/unit CRUD, search, and JSON/text import/export.
-- Imported V2's 1,000 vocabulary entries with Uzbek translations, definitions, examples and pronunciation into the ported module, plus the existing IELTS/Speaking/Writing phrase collection. Book/PDF-derived Battle Lab seed banks and question-bank rows were not copied because their reuse rights remain unverified.
+- Replaced the earlier partial Vocabulary port with the full Battle Lab standalone Vocabulary application flow in `public/apps/vocabulary.html`, including its main screens, navigation, learning/review sessions, flashcards, tests, typing/listening, spaced-repetition filters, learned/difficult words, matching/memory/timed/scramble games, daily goals, XP/streak/statistics, word/unit CRUD, search, and JSON/text import/export. The UI is adapted to V2 styling and data integration.
+- Connected the full port to V2's 1,000 vocabulary entries (Uzbek translation, English definition, pronunciation, bilingual examples) and the existing IELTS/Speaking/Writing phrase collection. Core words are grouped into CEFR levels; phrases are grouped by category. Imports are deduplicated and existing local learning progress is preserved. Battle Lab book/PDF-derived seed lists are excluded pending reuse-rights verification.
 - Audited current V2 Messenger, Battle, Admin, vocabulary, grammar, Reading/Speaking, Writing, Shop, Auth and progress modules.
 - Content audit added in CONTENT_MERGE_AUDIT.md: Battle Lab has 4,381 vocabulary-question rows and 432 grammar-question rows; V2 has 1,000 vocabulary cards and 141 grammar topics. The audit found 2,305 distinct normalized Battle Lab vocabulary word forms, 399 exact headword overlaps with V2, and 357 distinct Battle Lab grammar prompts after exact prompt deduplication. No content was copied; book-derived material is held pending provenance/rights review.
 
@@ -44,7 +44,7 @@ Updated: 2026-11-30
 - Import of Battle Lab book-derived vocabulary/question banks remains on hold until provenance and reuse rights are verified. The current port intentionally uses V2's existing word/phrase content.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
-- GitHub Actions now syntax-checks the embedded Vocabulary JavaScript successfully. The full `npm run build` remains blocked by an existing TypeScript error in `src/Messenger.tsx:71` (`supabaseClient` may be null); no Vocabulary file errors were reported. Lint and automated tests are still pending.
+- The latest GitHub Actions run for the full Vocabulary port is pending. The previous run passed the embedded Vocabulary JavaScript syntax check, then failed the full build on the existing unrelated TypeScript nullability error in `src/Messenger.tsx:71` (`supabaseClient` may be null). Lint and automated tests are still pending.
 - Production Supabase migration review and end-to-end verification.
 - Repository visibility change to Private. The available GitHub actions expose repository metadata but not a visibility-update operation.
 
