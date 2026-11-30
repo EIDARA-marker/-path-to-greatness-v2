@@ -1,5 +1,6 @@
 import {useEffect,useState} from "react";
 import {vocabularyPhrases} from "./data/vocabularyPhrases";
+import battleLabVocabulary from "./data/battleLabVocabulary.json";
 type Entry={id?:number|string;word:string;translationUz?:string;definitionEn?:string;exampleEn?:string;exampleUz?:string;pronunciation?:string;level?:string;unit?:number};
 export default function VocabularyAcademy({entries}:{entries:Entry[]}){
  const [ready,setReady]=useState(false);
@@ -9,6 +10,7 @@ export default function VocabularyAcademy({entries}:{entries:Entry[]}){
   try{
    localStorage.setItem("ptg-vocabulary-seed",JSON.stringify(entries.map(e=>({id:e.id,word:e.word,translationUz:e.translationUz,definitionEn:e.definitionEn,exampleEn:e.exampleEn,exampleUz:e.exampleUz,pronunciation:e.pronunciation,level:e.level,unit:e.unit}))));
    localStorage.setItem("ptg-vocabulary-phrases",JSON.stringify(vocabularyPhrases));
+   localStorage.setItem("ptg-battlelab-vocabulary",JSON.stringify(battleLabVocabulary.entries));
   }catch(error){console.warn("Vocabulary seed could not be saved locally",error);setStorageIssue(true);}
   setFrameVersion(v=>v+1);
   setReady(true);
