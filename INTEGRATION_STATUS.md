@@ -41,10 +41,10 @@ Updated: 2026-11-30
 - Full source-level merge/adaptation of Battle Lab solo mode, advanced question-bank filters/catalog, admin and AI/server functions. Quick matchmaking is now ported, but needs runtime verification.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
 - Vocabulary progress, custom units/words and review scheduling currently persist in browser localStorage within the embedded module; they still need per-user Supabase persistence and cross-device sync.
-- Import of Battle Lab book-derived vocabulary/question banks remains on hold until provenance and reuse rights are verified. The current port intentionally uses V2's existing word/phrase content.
+- Imported Battle Lab's complete vocabulary-only dataset from `data/battle-bank/bank_01.json` through `bank_06.json`: 4,306 translation questions plus 75 synonym questions were normalized into 2,309 unique English headwords/expressions with Uzbek meanings, CEFR labels, source-book/unit references and synonyms. Existing V2 headwords are merged rather than duplicated. The original multiple-choice question wording/options and book text are not copied; only compact vocabulary entries and metadata are imported. The data is available in `src/data/battleLabVocabulary.json` and is loaded by the Vocabulary Academy.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
-- GitHub Actions run `46368540204` passed on commit `b525eabaa14b3a6649500747081d0ee07973c351`: the embedded Vocabulary JavaScript syntax check and full `npm run build` both succeeded. The existing Messenger nullability build blocker was fixed with a minimal checked-client capture before the nested async callback. Lint, automated tests and end-to-end Android verification are still pending.
+- GitHub Actions run `46368540204` passed on the previous integration commit. The full dataset import has new build and syntax checks running on the latest commit; confirm those before release. Lint, automated tests and end-to-end Android verification remain pending.
 - Production Supabase migration review and end-to-end verification.
 - Repository visibility change to Private. The available GitHub actions expose repository metadata but not a visibility-update operation.
 
