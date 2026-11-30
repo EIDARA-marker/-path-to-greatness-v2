@@ -1,0 +1,912 @@
+{
+  "writing_task1": [
+    {
+      "id": "t1_01",
+      "type": "Line graph",
+      "title": "Commuting to work",
+      "prompt": "The line graph below shows commuting to work over the period shown. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2000 — Car: 48%, Bus: 24%, Bicycle: 8%, Walking: 20%\n2010 — Car: 45%, Bus: 26%, Bicycle: 11%, Walking: 18%\n2020 — Car: 39%, Bus: 29%, Bicycle: 16%, Walking: 16%",
+      "tip_uz": "Avval umumiy o‘sish va pasayishlarni aniqlab, so‘ng muhim raqamlarni taqqoslang."
+    },
+    {
+      "id": "t1_02",
+      "type": "Line graph",
+      "title": "Household waste recycling",
+      "prompt": "The line graph below shows household waste recycling over the period shown. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2005 — Paper: 35%, Glass: 28%, Plastic: 5%\n2010 — Paper: 42%, Glass: 33%, Plastic: 9%\n2015 — Paper: 51%, Glass: 39%, Plastic: 14%\n2020 — Paper: 58%, Glass: 45%, Plastic: 22%",
+      "tip_uz": "Avval umumiy o‘sish va pasayishlarni aniqlab, so‘ng muhim raqamlarni taqqoslang."
+    },
+    {
+      "id": "t1_03",
+      "type": "Line graph",
+      "title": "Library visits",
+      "prompt": "The line graph below shows library visits over the period shown. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2012 — Adults: 120, Children: 80\n2014 — Adults: 135, Children: 95\n2016 — Adults: 150, Children: 125\n2018 — Adults: 145, Children: 160\n2020 — Adults: 110, Children: 150",
+      "tip_uz": "Avval umumiy o‘sish va pasayishlarni aniqlab, so‘ng muhim raqamlarni taqqoslang."
+    },
+    {
+      "id": "t1_04",
+      "type": "Bar chart",
+      "title": "Annual visitors to four museums",
+      "prompt": "The bar chart below compares annual visitors to four museums. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2018 — National Museum: 1.2m, Art Gallery: 0.8m, Science Centre: 0.6m, History House: 0.5m\n2023 — National Museum: 1.6m, Art Gallery: 1.1m, Science Centre: 0.9m, History House: 0.4m",
+      "tip_uz": "Eng katta va eng kichik ko‘rsatkichlarni topib, guruhlar orasidagi farqni yozing."
+    },
+    {
+      "id": "t1_05",
+      "type": "Bar chart",
+      "title": "Average monthly spending by students",
+      "prompt": "The bar chart below compares average monthly spending by students. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2022 — Rent: $620, Food: $240, Transport: $90, Entertainment: $110, Other: $140",
+      "tip_uz": "Eng katta va eng kichik ko‘rsatkichlarni topib, guruhlar orasidagi farqni yozing."
+    },
+    {
+      "id": "t1_06",
+      "type": "Bar chart",
+      "title": "Employees by department",
+      "prompt": "The bar chart below compares employees by department. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2020 — Sales: 42, IT: 28, Finance: 33, Customer service: 50\n2024 — Sales: 51, IT: 46, Finance: 35, Customer service: 44",
+      "tip_uz": "Eng katta va eng kichik ko‘rsatkichlarni topib, guruhlar orasidagi farqni yozing."
+    },
+    {
+      "id": "t1_07",
+      "type": "Pie chart",
+      "title": "Sources of household energy",
+      "prompt": "The pie charts below show sources of household energy in two years or places. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2010 — Gas: 40%, Electricity: 35%, Solar: 10%, Coal: 10%, Other: 5%\n2020 — Gas: 32%, Electricity: 38%, Solar: 20%, Coal: 5%, Other: 5%",
+      "tip_uz": "Ulushlarni taqqoslab, eng katta o‘zgarishlarni umumlashtiring."
+    },
+    {
+      "id": "t1_08",
+      "type": "Pie chart",
+      "title": "How residents travelled to work",
+      "prompt": "The pie charts below show how residents travelled to work in two years or places. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "City A — Car: 50%, Bus: 25%, Train: 15%, Bicycle: 10%\nCity B — Car: 35%, Bus: 30%, Train: 20%, Bicycle: 15%",
+      "tip_uz": "Ulushlarni taqqoslab, eng katta o‘zgarishlarni umumlashtiring."
+    },
+    {
+      "id": "t1_09",
+      "type": "Table",
+      "title": "Courses chosen at a college",
+      "prompt": "The table below presents information about courses chosen at a college. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "2021 — Business: 120, Computing: 95, Design: 70, Languages: 55\n2023 — Business: 110, Computing: 130, Design: 85, Languages: 60",
+      "tip_uz": "Jadvaldagi asosiy farqlarni tanlab, raqamlarni aniq taqqoslang."
+    },
+    {
+      "id": "t1_10",
+      "type": "Table",
+      "title": "Water use in three sectors",
+      "prompt": "The table below presents information about water use in three sectors. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "Country A — Agriculture: 68%, Industry: 20%, Homes: 12%\nCountry B — Agriculture: 52%, Industry: 30%, Homes: 18%",
+      "tip_uz": "Jadvaldagi asosiy farqlarni tanlab, raqamlarni aniq taqqoslang."
+    },
+    {
+      "id": "t1_11",
+      "type": "Process",
+      "title": "Making recycled paper",
+      "prompt": "The diagram below illustrates making recycled paper. Summarise the information by describing the main stages in the process.",
+      "data": "1. Used paper is collected\n2. Paper is sorted and contaminants are removed\n3. It is mixed with water to form pulp\n4. The pulp is cleaned and pressed into sheets\n5. Sheets are dried and cut into rolls",
+      "tip_uz": "Bosqichlarni ketma-ket bayon qilib, jarayonning boshlanishi va yakunini ko‘rsating."
+    },
+    {
+      "id": "t1_12",
+      "type": "Process",
+      "title": "Producing bottled juice",
+      "prompt": "The diagram below illustrates producing bottled juice. Summarise the information by describing the main stages in the process.",
+      "data": "1. Fruit is delivered and inspected\n2. Fruit is washed and sorted\n3. It is pressed to extract juice\n4. Juice is filtered and pasteurised\n5. Bottles are filled, sealed and labelled",
+      "tip_uz": "Bosqichlarni ketma-ket bayon qilib, jarayonning boshlanishi va yakunini ko‘rsating."
+    },
+    {
+      "id": "t1_13",
+      "type": "Process",
+      "title": "Generating electricity from wind",
+      "prompt": "The diagram below illustrates generating electricity from wind. Summarise the information by describing the main stages in the process.",
+      "data": "1. Wind turns the turbine blades\n2. The rotor turns a shaft\n3. A gearbox increases rotational speed\n4. The generator converts motion into electricity\n5. Electricity is sent to the grid",
+      "tip_uz": "Bosqichlarni ketma-ket bayon qilib, jarayonning boshlanishi va yakunini ko‘rsating."
+    },
+    {
+      "id": "t1_14",
+      "type": "Map",
+      "title": "A town centre",
+      "prompt": "The maps below show changes to a town centre over time. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "Before — A market occupied the central square; a bus station stood to the west; houses lined the northern road.\nAfter — The market was replaced by a pedestrian plaza; the bus station became a car park; a café was built beside the square.",
+      "tip_uz": "Avval saqlanib qolgan joylarni, keyin qo‘shilgan yoki o‘zgargan qismlarni tasvirlang."
+    },
+    {
+      "id": "t1_15",
+      "type": "Map",
+      "title": "A public park",
+      "prompt": "The maps below show changes to a public park over time. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "Before — A pond was in the east; a playground was in the centre; woodland covered the south.\nAfter — The pond remains; the playground moved north; a sports court and café were added in the south; woodland was reduced.",
+      "tip_uz": "Avval saqlanib qolgan joylarni, keyin qo‘shilgan yoki o‘zgargan qismlarni tasvirlang."
+    },
+    {
+      "id": "t1_16",
+      "type": "Mixed",
+      "title": "Transport in two regions",
+      "prompt": "The charts below compare transport use in two regions and show changes over time. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "data": "Region A, 2010 — Car: 55%, Bus: 25%, Bicycle: 20%\nRegion A, 2020 — Car: 45%, Bus: 30%, Bicycle: 25%\nRegion B, 2010 — Car: 40%, Bus: 35%, Bicycle: 25%\nRegion B, 2020 — Car: 32%, Bus: 38%, Bicycle: 30%",
+      "tip_uz": "Grafik turlaridagi ma’lumotlarni birgalikda ko‘rib, umumiy tendensiyalarni ajrating."
+    }
+  ],
+  "writing_task2": [
+    {
+      "id": "t2_01",
+      "type": "Opinion",
+      "theme": "Education",
+      "prompt": "Some people believe that university education should be free for everyone. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_02",
+      "type": "Discussion",
+      "theme": "Education",
+      "prompt": "Some students prefer to study online, while others prefer to attend classes in person. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_03",
+      "type": "Advantages/Disadvantages",
+      "theme": "Technology",
+      "prompt": "More people are using artificial intelligence in their daily lives. Do the advantages outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_04",
+      "type": "Problem/Solution",
+      "theme": "Environment",
+      "prompt": "Plastic waste is increasing in many countries. What problems does this cause, and what measures can be taken to address them? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_05",
+      "type": "Two-part",
+      "theme": "Health",
+      "prompt": "Many people find it difficult to maintain a healthy lifestyle. Why is this, and what can individuals and governments do to improve the situation? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_06",
+      "type": "Opinion",
+      "theme": "Work",
+      "prompt": "Some people think employees should be allowed to work from home whenever possible. Do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_07",
+      "type": "Discussion",
+      "theme": "Crime",
+      "prompt": "Some believe that strict punishments are the best way to reduce crime, while others favour rehabilitation. Discuss both views and give your opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_08",
+      "type": "Advantages/Disadvantages",
+      "theme": "Globalisation",
+      "prompt": "International trade and cultural exchange have grown rapidly. Do the advantages outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_09",
+      "type": "Problem/Solution",
+      "theme": "Transport",
+      "prompt": "Traffic congestion is worsening in large cities. What are the main causes, and what solutions could be effective? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_10",
+      "type": "Two-part",
+      "theme": "Family",
+      "prompt": "Family members spend less time together than in the past. Why has this happened, and what effects might it have? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_11",
+      "type": "Opinion",
+      "theme": "Media",
+      "prompt": "News organisations should prioritise accurate reporting over attracting a large audience. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_12",
+      "type": "Discussion",
+      "theme": "Government",
+      "prompt": "Some people think governments should fund the arts, while others believe this money should be spent on essential services. Discuss both views and give your opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_13",
+      "type": "Advantages/Disadvantages",
+      "theme": "Tourism",
+      "prompt": "Tourism brings employment to many regions but can also affect local communities. Do the advantages outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_14",
+      "type": "Problem/Solution",
+      "theme": "Cities",
+      "prompt": "Many cities are becoming increasingly expensive places to live. What problems does this create, and how might they be solved? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_15",
+      "type": "Two-part",
+      "theme": "Science",
+      "prompt": "Scientific research is often funded by governments or private companies. Who should decide which research is prioritised, and why? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_16",
+      "type": "Opinion",
+      "theme": "Education",
+      "prompt": "Schools should teach practical skills such as budgeting alongside academic subjects. Do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_17",
+      "type": "Discussion",
+      "theme": "Technology",
+      "prompt": "Some people prefer digital communication, whereas others value face-to-face conversation. Discuss both views and give your opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_18",
+      "type": "Advantages/Disadvantages",
+      "theme": "Transport",
+      "prompt": "Electric vehicles are becoming more common. Do the advantages of this development outweigh its disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_19",
+      "type": "Problem/Solution",
+      "theme": "Health",
+      "prompt": "Rates of stress-related illness are rising among workers. What factors contribute to this, and what could employers do? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_20",
+      "type": "Two-part",
+      "theme": "Crime",
+      "prompt": "Why do some people believe that community service is more effective than prison for minor offences? Should it be used more widely? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_21",
+      "type": "Opinion",
+      "theme": "Culture",
+      "prompt": "Globalisation has made cultures more similar. Is this a positive or negative development? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_22",
+      "type": "Discussion",
+      "theme": "Transport",
+      "prompt": "Some argue that public transport should be free, while others say passengers should pay. Discuss both views and give your opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_23",
+      "type": "Advantages/Disadvantages",
+      "theme": "Technology",
+      "prompt": "Children increasingly use social media. Do the benefits outweigh the risks? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_24",
+      "type": "Problem/Solution",
+      "theme": "Cities",
+      "prompt": "Historic buildings in cities are being replaced by modern developments. Why does this happen, and how can heritage be protected? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_25",
+      "type": "Two-part",
+      "theme": "Health",
+      "prompt": "People are living longer than before. What challenges does an ageing population create, and how should society respond? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_26",
+      "type": "Opinion",
+      "theme": "Health",
+      "prompt": "Governments should spend more on preventing illness than on treating it. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_27",
+      "type": "Discussion",
+      "theme": "Culture",
+      "prompt": "Some people think children should learn about their local culture, while others support a broader international curriculum. Discuss both views and give your opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_28",
+      "type": "Advantages/Disadvantages",
+      "theme": "Work",
+      "prompt": "Working for a large international company offers both opportunities and challenges. Do the advantages outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_29",
+      "type": "Problem/Solution",
+      "theme": "Cities",
+      "prompt": "Some rural areas are losing young residents to cities. What problems does this cause, and what can be done? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    },
+    {
+      "id": "t2_30",
+      "type": "Two-part",
+      "theme": "Health",
+      "prompt": "Many people rely on online sources for health information. Why is this popular, and how can users judge whether the information is reliable? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "tip_uz": "Kirishda pozitsiyangizni bildiring, har bir asosiy fikrni misol bilan rivojlantirib, xulosada javobni jamlang."
+    }
+  ],
+  "speaking_part1": [
+    {
+      "topic": "Work or studies",
+      "questions": [
+        "Do you work or are you a student?",
+        "Why did you choose that job or subject?",
+        "What is the most interesting part of your work or studies?",
+        "What would you like to do after you finish your studies?"
+      ]
+    },
+    {
+      "topic": "Hometown",
+      "questions": [
+        "Where is your hometown?",
+        "What do you like most about your hometown?",
+        "Has your hometown changed much in recent years?",
+        "Would you like to live there in the future? Why?"
+      ]
+    },
+    {
+      "topic": "Home / accommodation",
+      "questions": [
+        "Do you live in a house or an apartment?",
+        "Which room in your home do you like best? Why?",
+        "How long have you lived there?",
+        "What would you like to change about your home?"
+      ]
+    },
+    {
+      "topic": "Weekends",
+      "questions": [
+        "What do you usually do at weekends?",
+        "Did you do different things at weekends when you were a child?",
+        "Do you prefer busy or relaxing weekends?",
+        "What did you do last weekend?"
+      ]
+    },
+    {
+      "topic": "Music",
+      "questions": [
+        "What kind of music do you like?",
+        "Do you listen to music while you study or work?",
+        "Have you ever learned to play a musical instrument?",
+        "Is traditional music popular in your country?"
+      ]
+    },
+    {
+      "topic": "Reading",
+      "questions": [
+        "Do you like reading? What do you usually read?",
+        "Do you prefer paper books or e-books?",
+        "Did you read a lot when you were a child?",
+        "Is there a book you would like to read again?"
+      ]
+    },
+    {
+      "topic": "Sport and exercise",
+      "questions": [
+        "Do you play any sports?",
+        "What sport is most popular in your country?",
+        "How often do you do exercise?",
+        "Did you do more sport when you were younger?"
+      ]
+    },
+    {
+      "topic": "Food and cooking",
+      "questions": [
+        "What is your favourite food?",
+        "Can you cook? Who cooks in your family?",
+        "Do you prefer eating at home or in restaurants?",
+        "Has your diet changed since you were a child?"
+      ]
+    },
+    {
+      "topic": "Weather and seasons",
+      "questions": [
+        "What is the weather usually like in your country?",
+        "Which season do you like best? Why?",
+        "Does the weather affect your mood?",
+        "Do you check the weather forecast every day?"
+      ]
+    },
+    {
+      "topic": "Travel and holidays",
+      "questions": [
+        "Do you like travelling?",
+        "Where did you go on your last holiday?",
+        "Do you prefer travelling alone or with others?",
+        "Which country would you most like to visit?"
+      ]
+    },
+    {
+      "topic": "Friends",
+      "questions": [
+        "How often do you meet your friends?",
+        "What do you usually do together?",
+        "Do you prefer having a few close friends or many friends?",
+        "Is it easy to make new friends where you live?"
+      ]
+    },
+    {
+      "topic": "Shopping",
+      "questions": [
+        "Do you enjoy shopping?",
+        "Do you prefer shopping online or in shops?",
+        "What was the last thing you bought?",
+        "Are there any markets near your home?"
+      ]
+    },
+    {
+      "topic": "Mobile phones and technology",
+      "questions": [
+        "How often do you use your mobile phone?",
+        "What apps do you use most?",
+        "Could you live without your phone for a week?",
+        "How has technology changed the way you study?"
+      ]
+    },
+    {
+      "topic": "Transport",
+      "questions": [
+        "How do you usually travel to work or school?",
+        "Is public transport good in your city?",
+        "Do you prefer travelling by bus or by car?",
+        "How will transport change in the future?"
+      ]
+    },
+    {
+      "topic": "Free time and hobbies",
+      "questions": [
+        "What do you like doing in your free time?",
+        "Do you have any hobbies?",
+        "Is there a new hobby you would like to start?",
+        "Did you have the same hobbies when you were a child?"
+      ]
+    },
+    {
+      "topic": "TV and films",
+      "questions": [
+        "Do you watch TV often?",
+        "What kind of films do you like?",
+        "Do you prefer watching films at home or at the cinema?",
+        "Is there a film you have watched many times?"
+      ]
+    },
+    {
+      "topic": "Clothes",
+      "questions": [
+        "What kind of clothes do you usually wear?",
+        "Do you wear different clothes at weekends?",
+        "Do you think fashion is important?",
+        "Are traditional clothes still worn in your country?"
+      ]
+    },
+    {
+      "topic": "Birthdays and celebrations",
+      "questions": [
+        "How do you usually celebrate your birthday?",
+        "Which birthday do you remember best?",
+        "What is the most important festival in your country?",
+        "Do you prefer big parties or small celebrations?"
+      ]
+    },
+    {
+      "topic": "Sleep",
+      "questions": [
+        "How many hours do you usually sleep?",
+        "Do you ever sleep during the day?",
+        "What do you do if you can’t fall asleep?",
+        "Do you think people sleep less than in the past?"
+      ]
+    },
+    {
+      "topic": "Learning English",
+      "questions": [
+        "How long have you been learning English?",
+        "What is the most difficult part of learning English?",
+        "How do you practise English outside class?",
+        "Do you think English will still be important in the future?"
+      ]
+    }
+  ],
+  "speaking_part2": [
+    {
+      "id": "p2_01",
+      "topic": "Describe a person who has taught you something important.",
+      "bullets": [
+        "who this person is",
+        "how you know them",
+        "what they taught you",
+        "and explain why it was important to you"
+      ],
+      "part3": [
+        "What qualities make a good teacher?",
+        "Do people learn more from family or from school?",
+        "Is it better to learn from experience or from other people?",
+        "How has the role of teachers changed in recent years?"
+      ]
+    },
+    {
+      "id": "p2_02",
+      "topic": "Describe a person you admire.",
+      "bullets": [
+        "who this person is",
+        "how you know about them",
+        "what this person has done",
+        "and explain why you admire them"
+      ],
+      "part3": [
+        "What kind of people do young people admire today?",
+        "Should famous people be role models?",
+        "Do you think people admire different people as they get older?",
+        "How do the media influence who we admire?"
+      ]
+    },
+    {
+      "id": "p2_03",
+      "topic": "Describe a friend you have known for a long time.",
+      "bullets": [
+        "who this friend is",
+        "how and when you met",
+        "what you usually do together",
+        "and explain why your friendship has lasted"
+      ],
+      "part3": [
+        "What makes a good friend?",
+        "Is it easier to make friends as a child or as an adult?",
+        "Can online friendships be as strong as real-life ones?",
+        "Why do some friendships end?"
+      ]
+    },
+    {
+      "id": "p2_04",
+      "topic": "Describe an elderly person you know well.",
+      "bullets": [
+        "who this person is",
+        "how you know them",
+        "what they are like",
+        "and explain what you have learned from them"
+      ],
+      "part3": [
+        "What can young people learn from older people?",
+        "How are older people cared for in your country?",
+        "Is it a good idea for grandparents to live with their family?",
+        "How will an ageing population affect society?"
+      ]
+    },
+    {
+      "id": "p2_05",
+      "topic": "Describe a place in your country you would recommend to visitors.",
+      "bullets": [
+        "where it is",
+        "what visitors can see and do there",
+        "when is the best time to go",
+        "and explain why you would recommend it"
+      ],
+      "part3": [
+        "Why do people like visiting historical places?",
+        "What are the advantages and disadvantages of tourism for a city?",
+        "Should governments spend money on protecting old buildings?",
+        "How has the way people travel changed?"
+      ]
+    },
+    {
+      "id": "p2_06",
+      "topic": "Describe a quiet place where you like to relax.",
+      "bullets": [
+        "where it is",
+        "how often you go there",
+        "what you do there",
+        "and explain why you find it relaxing"
+      ],
+      "part3": [
+        "Why do people need quiet places?",
+        "Is it harder to find quiet places in cities today?",
+        "Do young people and old people relax in different ways?",
+        "Should cities have more parks and green spaces?"
+      ]
+    },
+    {
+      "id": "p2_07",
+      "topic": "Describe a city you would like to visit.",
+      "bullets": [
+        "which city it is",
+        "how you know about it",
+        "what you would do there",
+        "and explain why you would like to visit it"
+      ],
+      "part3": [
+        "What makes a city attractive to tourists?",
+        "Would you prefer to live in a big city or a small town?",
+        "What problems do large cities have?",
+        "How can cities become better places to live?"
+      ]
+    },
+    {
+      "id": "p2_08",
+      "topic": "Describe a building in your town that you like.",
+      "bullets": [
+        "where it is",
+        "what it looks like",
+        "what it is used for",
+        "and explain why you like it"
+      ],
+      "part3": [
+        "Should modern buildings match the style of old buildings?",
+        "What makes a building beautiful?",
+        "Who should decide how a city looks: architects or citizens?",
+        "Is it better to repair old buildings or build new ones?"
+      ]
+    },
+    {
+      "id": "p2_09",
+      "topic": "Describe a useful object you use every day.",
+      "bullets": [
+        "what it is",
+        "when you got it",
+        "how you use it",
+        "and explain why it is useful to you"
+      ],
+      "part3": [
+        "What household objects have changed people’s lives most?",
+        "Do people buy too many things nowadays?",
+        "Are older people slower to accept new products?",
+        "How might everyday objects change in the future?"
+      ]
+    },
+    {
+      "id": "p2_10",
+      "topic": "Describe a gift that was special to you.",
+      "bullets": [
+        "what the gift was",
+        "who gave it to you",
+        "when you received it",
+        "and explain why it was special"
+      ],
+      "part3": [
+        "Why do people give gifts?",
+        "Is it better to give money or a present?",
+        "Do people spend too much on gifts at celebrations?",
+        "Are handmade gifts more valuable than bought ones?"
+      ]
+    },
+    {
+      "id": "p2_11",
+      "topic": "Describe a piece of technology you find very useful.",
+      "bullets": [
+        "what it is",
+        "when you started using it",
+        "what you use it for",
+        "and explain how it has made your life easier"
+      ],
+      "part3": [
+        "Has technology made people’s lives better or worse?",
+        "Should children be allowed to use smartphones?",
+        "Do older people find technology difficult? Why?",
+        "What technology will be most important in the future?"
+      ]
+    },
+    {
+      "id": "p2_12",
+      "topic": "Describe a photo that you like.",
+      "bullets": [
+        "what is in the photo",
+        "when and where it was taken",
+        "who took it",
+        "and explain why you like it"
+      ],
+      "part3": [
+        "Why do people take so many photos today?",
+        "Are printed photos still important?",
+        "Should people be allowed to take photos everywhere?",
+        "How has social media changed the way we share photos?"
+      ]
+    },
+    {
+      "id": "p2_13",
+      "topic": "Describe a celebration or festival you enjoyed.",
+      "bullets": [
+        "what the celebration was",
+        "where and when it took place",
+        "what people did",
+        "and explain why you enjoyed it"
+      ],
+      "part3": [
+        "Why are traditional festivals important?",
+        "Are festivals becoming too commercial?",
+        "How do young people celebrate differently from older people?",
+        "Should schools teach children about festivals from other cultures?"
+      ]
+    },
+    {
+      "id": "p2_14",
+      "topic": "Describe a time when you received good news.",
+      "bullets": [
+        "what the news was",
+        "when you received it",
+        "how you heard about it",
+        "and explain how you felt"
+      ],
+      "part3": [
+        "How do people usually share good news today?",
+        "Why do the news media report so much bad news?",
+        "Is it better to hear important news in person?",
+        "Do people trust news on social media?"
+      ]
+    },
+    {
+      "id": "p2_15",
+      "topic": "Describe a memorable meal you had with other people.",
+      "bullets": [
+        "where you had it",
+        "who you were with",
+        "what you ate",
+        "and explain why it was memorable"
+      ],
+      "part3": [
+        "Why do families eat together less than before?",
+        "Is fast food a problem in your country?",
+        "Should schools teach children how to cook?",
+        "How has the way people eat changed in recent years?"
+      ]
+    },
+    {
+      "id": "p2_16",
+      "topic": "Describe a wedding or family event you attended.",
+      "bullets": [
+        "whose event it was",
+        "where it took place",
+        "what happened",
+        "and explain how you felt about it"
+      ],
+      "part3": [
+        "Why are family events important?",
+        "Are weddings too expensive nowadays?",
+        "How have family traditions changed in your country?",
+        "Should couples follow traditions or create their own style?"
+      ]
+    },
+    {
+      "id": "p2_17",
+      "topic": "Describe a time when you solved a difficult problem.",
+      "bullets": [
+        "what the problem was",
+        "when it happened",
+        "how you solved it",
+        "and explain how you felt afterwards"
+      ],
+      "part3": [
+        "What problems do young people often face?",
+        "Is it better to solve problems alone or with others?",
+        "Should schools teach problem-solving skills?",
+        "What kinds of problems will the world face in the future?"
+      ]
+    },
+    {
+      "id": "p2_18",
+      "topic": "Describe a journey you remember well.",
+      "bullets": [
+        "where you went",
+        "who you travelled with",
+        "how you travelled",
+        "and explain why you remember it"
+      ],
+      "part3": [
+        "Why do people like to travel?",
+        "Is air travel bad for the environment?",
+        "What are the benefits of travelling alone?",
+        "How will travel change in the future?"
+      ]
+    },
+    {
+      "id": "p2_19",
+      "topic": "Describe a time when you learned a new skill.",
+      "bullets": [
+        "what the skill was",
+        "when and how you learned it",
+        "who helped you",
+        "and explain how this skill has helped you"
+      ],
+      "part3": [
+        "What skills are most important for young people today?",
+        "Is it better to learn skills online or face to face?",
+        "Is it harder for adults to learn new skills?",
+        "Should schools focus on practical skills or academic subjects?"
+      ]
+    },
+    {
+      "id": "p2_20",
+      "topic": "Describe a time when you had to wait for something.",
+      "bullets": [
+        "what you waited for",
+        "where you waited",
+        "how long you waited",
+        "and explain how you felt"
+      ],
+      "part3": [
+        "Are people less patient today than in the past?",
+        "In what situations do people have to wait in your country?",
+        "How can businesses reduce waiting times?",
+        "Is patience an important quality for children to learn?"
+      ]
+    },
+    {
+      "id": "p2_21",
+      "topic": "Describe an outdoor activity you enjoy or would like to try.",
+      "bullets": [
+        "what the activity is",
+        "where you can do it",
+        "who you would do it with",
+        "and explain why you enjoy it or want to try it"
+      ],
+      "part3": [
+        "Do children spend enough time outdoors today?",
+        "What are the benefits of outdoor activities?",
+        "Should cities build more sports facilities?",
+        "Are dangerous sports worth the risk?"
+      ]
+    },
+    {
+      "id": "p2_22",
+      "topic": "Describe a hobby you would like to take up.",
+      "bullets": [
+        "what the hobby is",
+        "how you would learn it",
+        "how much time you would spend on it",
+        "and explain why you want to start it"
+      ],
+      "part3": [
+        "Why do people have hobbies?",
+        "Are hobbies more popular now than in the past?",
+        "Should parents choose hobbies for their children?",
+        "Can a hobby become a career?"
+      ]
+    },
+    {
+      "id": "p2_23",
+      "topic": "Describe a book you enjoyed reading.",
+      "bullets": [
+        "what the book was",
+        "when you read it",
+        "what it was about",
+        "and explain why you enjoyed it"
+      ],
+      "part3": [
+        "Do young people read less than in the past?",
+        "Are e-books better than paper books?",
+        "Should parents read to their children?",
+        "Will libraries still exist in the future?"
+      ]
+    },
+    {
+      "id": "p2_24",
+      "topic": "Describe a film or TV programme that made you think.",
+      "bullets": [
+        "what it was",
+        "when you watched it",
+        "what it was about",
+        "and explain why it made you think"
+      ],
+      "part3": [
+        "Can films teach people about important issues?",
+        "Do you prefer watching films at home or at the cinema?",
+        "Should there be age limits for films?",
+        "How has streaming changed the film industry?"
+      ]
+    }
+  ]
+}
