@@ -18,6 +18,7 @@ declare
   v_expected numeric;
   v_actual numeric;
   v_delta_sum numeric;
+  v_rating_snapshot jsonb;
 begin
   if auth.uid() is null then raise exception 'Sign in required'; end if;
 
@@ -49,6 +50,13 @@ begin
 
   if v_player_count < 2 then raise exception 'At least two players are required'; end if;
 
+  select coalesce(jsonb_object_agg(rp.user_id::text, coalesce(br.rating, 1000)), '{}'::jsonb)
+  into v_rating_snapshot
+  from public.battle_room_players rp
+  left join public.battle_ratings br
+    on br.user_id = rp.user_id and br.rating_scope = rp.rating_scope
+  where rp.room_id = p_room_id;
+
   -- Each participant is compared with every other participant.
   -- K is divided across opponents so the room's total rating movement
   -- remains comparable as group size changes.
@@ -58,21 +66,14 @@ begin
     where rp.room_id = p_room_id
     order by rp.user_id
   loop
-    select coalesce(br.rating, 1000)
-    into v_before
-    from public.battle_ratings br
-    where br.user_id = p.user_id
-      and br.rating_scope = p.rating_scope
-    for update;
+    v_before := coalesce((v_rating_snapshot ->> p.user_id::text)::integer, 1000);
 
     v_delta_sum := 0;
 
     for o in
-      select rp.user_id, rp.score, coalesce(br.rating, 1000) as rating
+      select rp.user_id, rp.score,
+             coalesce((v_rating_snapshot ->> rp.user_id::text)::integer, 1000) as rating
       from public.battle_room_players rp
-      left join public.battle_ratings br
-        on br.user_id = rp.user_id
-       and br.rating_scope = rp.rating_scope
       where rp.room_id = p_room_id
         and rp.user_id <> p.user_id
     loop
