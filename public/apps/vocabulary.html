@@ -99,9 +99,10 @@ function seed(){seedPtg();save()}
 function load(){try{S=JSON.parse(localStorage.getItem("lq1")||"null")}catch(e){S=null}if(!S||!Array.isArray(S.units))S=fresh();seedPtg()}
 function merge(){seedPtg()}
 function seedPtg(){
- let words=[],phrases=[];
+ let words=[],phrases=[],battleWords=[];
  try{words=JSON.parse(localStorage.getItem("ptg-vocabulary-seed")||"[]")}catch(e){}
  try{phrases=JSON.parse(localStorage.getItem("ptg-vocabulary-phrases")||"[]")}catch(e){}
+ try{battleWords=JSON.parse(localStorage.getItem("ptg-battlelab-vocabulary")||"[]")}catch(e){}
  const imported=new Set(S.ptgImportedIds||[]),levels=["A1","A2","B1","B2","C1","C2"];
  const names={A1:"Beginner",A2:"Elementary",B1:"Intermediate",B2:"Upper-intermediate",C1:"Advanced",C2:"Proficiency"};
  const unit=(id,n,title,kind,level,sourceName)=>{let u=S.units.find(x=>x.id===id);if(!u){u={id,n,t:title,w:[],kind,level,sourceName};S.units.push(u)}return u};
@@ -115,7 +116,30 @@ function seedPtg(){
   const category=String(p.category||"Personal phrases"),slug=category.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,36)||"personal";
   unit("ptg_phrase_"+slug,201+S.units.filter(x=>x.kind==="additional").length,category,"additional",null,"V2 IELTS / Speaking / Writing").w.push(nw(en,uz,{ex:p.example||"",syn:p.usage||"",source:"ptg-phrase"}));imported.add(key)
  }
- S.ptgImportedIds=[...imported];S.units.sort((a,b)=>a.n-b.n);save()
+ const battleImported=new Set(S.ptgBattleLabImportedIds||[]);
+ const bookNames={inuse_b1:"Battle Lab · In Use B1",cefr_words:"Battle Lab · CEFR Words",ielts:"Battle Lab · IELTS Vocabulary",extra:"Battle Lab · 400 Essential / Extra"};
+ const bookOrder=["inuse_b1","cefr_words","ielts","extra"];
+ const mergeList=(a,b)=>[...new Set([...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])])];
+ for(const e of battleWords){
+  const en=String(e.word||"").trim(),uz=String(e.translationUz||"").trim();if(!en||!uz)continue;
+  const key="battle:"+String(e.id||en.toLowerCase());if(battleImported.has(key))continue;
+  let found=null;for(const u of S.units){found=u.w.find(w=>w.en.toLowerCase()===en.toLowerCase());if(found)break;}
+  if(found){
+   const meanings=String(found.uz||"").split(";").map(x=>x.trim()).filter(Boolean);
+   for(const meaning of uz.split(";").map(x=>x.trim()).filter(Boolean))if(!meanings.some(x=>x.toLowerCase()===meaning.toLowerCase()))meanings.push(meaning);
+   found.uz=meanings.join("; ");
+   found.syn=mergeList(String(found.syn||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean),e.synonyms||[]).join(", ");
+   found.sourceBooks=mergeList(found.sourceBooks,e.bookSources||[]);
+   found.sourceUnits=[...(found.sourceUnits||[]),...(e.sourceUnits||[])].filter((x,i,a)=>a.findIndex(y=>y.book===x.book&&y.unit===x.unit)===i);
+  }else{
+   const book=(e.bookSources||[]).find(x=>bookOrder.includes(x))||"extra";
+   const title=bookNames[book]||"Battle Lab · Vocabulary";
+   const u=unit("ptg_battlelab_"+book,301+bookOrder.indexOf(book),title,"additional",null,"Battle Lab · "+(e.bookSources||[]).join(", "));
+   u.w.push(nw(en,uz,{syn:(e.synonyms||[]).join(", "),level:e.level||"",source:"battle-lab",sourceBooks:e.bookSources||[],sourceUnits:e.sourceUnits||[]}));
+  }
+  battleImported.add(key);
+ }
+ S.ptgImportedIds=[...imported];S.ptgBattleLabImportedIds=[...battleImported];S.units.sort((a,b)=>a.n-b.n);save()
 }
 const INUSE_PDF_WORDS=[];
 const INUSE_UNIT_TITLES={};
