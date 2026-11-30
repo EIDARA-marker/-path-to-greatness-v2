@@ -24,10 +24,15 @@ Updated: 2026-11-30
 - V2 already has Battle, Admin, Vocabulary Academy, Grammar content, Reading/Speaking practice, Writing practice, Shop, Supabase auth and progress.
 - QuestLingo Battle Lab uses a different application stack (TanStack Start/Router, React 19, Vite 8, server routes, Drizzle and Lovable Cloud auth). V2 uses React 18, Vite 6 and Supabase client-side modules. Its source cannot safely be copied wholesale without adapting routing, auth, database access, server functions and dependencies.
 - Battle Lab README describes its battle, AI, DTM and admin requirements, but does not define a standalone review scheduler. The new review scheduler therefore needs to be developed as a unified feature; V2's review UI/content can be retained as data/UI inputs, not as the governing algorithm.
+- Both projects use Supabase Auth and have overlapping profiles, roles, chat and battle concepts, but their SQL models differ. V2 already has its own secure battle room/player/question/answer/rating tables and RPC flow; Battle Lab's `battle_players`/`question_index` model must not be layered on top as a duplicate schema. Reuse selected pure rules and port only missing behavior after checking the existing V2 RPC contracts.
+- Battle Lab's `drizzle/schema.ts` is intentionally blank; its actual database contract is expressed in `drizzle/migrations/*.sql`. Its DTM tables (`dtm_questions`, `dtm_attempts`) are distinct from V2's current migrations and are a viable next feature to port, but the DTM server functions and UI still need a V2-compatible implementation.
+- Battle Lab chat migrations overlap V2 Messenger's existing conversation system. Do not create a second parallel chat schema; adapt UI/UX and missing behavior to V2's existing tables instead.
 - Battle Lab has a committed root .env file according to its repository tree. It was deliberately not fetched or copied. Treat any committed credentials as potentially exposed and rotate them; exclude .env and secrets from integration.
 
 ## Not yet completed
-- Full source-level merge of Battle Lab battle functions, DTM screens/server functions, admin, AI/server functions and UI components. The portable battle/DTM rules are not a substitute for these integrations.
+- V2-compatible DTM schema, secure server/RPC workflow, screens and admin question management.
+- Full source-level merge/adaptation of Battle Lab battle functions, admin and AI/server functions. The portable rules module is not a substitute for wiring and verifying the existing V2 battle RPC flow.
+- Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
 - Consolidation of both vocabulary and grammar datasets with deduplication and validation.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
