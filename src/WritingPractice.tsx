@@ -28,6 +28,8 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
  const tasks=useMemo(()=>track==="CEFR"?cefrTasks.filter((t:any)=>level==="All"||t.level===level):ieltsTasks,[track,level]);
  const task=tasks.find((t:any)=>String(t.id)===taskId)??tasks[0];
  const count=answer.trim()?answer.trim().split(/\s+/).filter(Boolean).length:0;
+ const guideKey=track==="CEFR"?"cefr":(String(task?.kind??"").toLowerCase().includes("letter")||String(task?.title??"").toLowerCase().includes("letter"))?"letter":String(task?.kind??"").toLowerCase().includes("task 1")?"task1":"task2";
+ const guide=(writingGuides as any)[guideKey];
  const changeTrack=(next:Track)=>{setTrack(next);setLevel("All");setTaskId(next==="CEFR"?String(cefrTasks[0]?.id??"write-a2-01"):ieltsTasks[0].id);setAnswer("");setFeedback("");setNotice("");setSubmitted(false);};
  const chooseTask=(id:string)=>{setTaskId(id);setAnswer("");setFeedback("");setNotice("");setSubmitted(false);};
  const submit=async()=>{
