@@ -50,6 +50,14 @@ begin
 
   if v_player_count < 2 then raise exception 'At least two players are required'; end if;
 
+  perform 1
+  from public.battle_ratings br
+  join public.battle_room_players rp
+    on rp.user_id = br.user_id and rp.rating_scope = br.rating_scope
+  where rp.room_id = p_room_id
+  order by br.user_id
+  for update of br;
+
   select coalesce(jsonb_object_agg(rp.user_id::text, coalesce(br.rating, 1000)), '{}'::jsonb)
   into v_rating_snapshot
   from public.battle_room_players rp
