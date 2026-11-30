@@ -308,6 +308,16 @@ header{height:62px;padding:0 15px}
 .mobileNav{width:100%;border-radius:17px 17px 0 0}
 }
 
+/* Clear, high-contrast task navigation for Reading and Speaking */
+.task-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 18px;padding:10px 12px;border:1px solid #4b4380;border-radius:14px;background:#15112d}
+.task-navigation button{min-height:42px;padding:9px 13px;border:1px solid #6558a8;border-radius:10px;background:#292052;color:#fff;font-weight:700}
+.task-navigation button:disabled{opacity:.38;cursor:not-allowed}
+.task-navigation span{color:#e9e4ff;font-size:13px;font-weight:800;white-space:nowrap}
+.skills-task-card h3{color:#fff;line-height:1.4}
+.skills-task-card p{color:#d0cbe2}
+.reading-passage>p{color:#f0edfa}
+.reading-question h3{color:#f5f2ff}
+@media(max-width:560px){.task-navigation{gap:6px;padding:8px}.task-navigation button{font-size:11px;padding:8px 9px}.task-navigation span{font-size:11px}}
 /* Dedicated Reading and Speaking practice */
 .skills-practice{max-width:980px;margin:0 auto;padding-bottom:120px}
 .skills-heading{margin:20px 0 24px}
