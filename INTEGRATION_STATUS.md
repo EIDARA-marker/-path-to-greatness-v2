@@ -44,7 +44,7 @@ Updated: 2026-11-30
 - Import of Battle Lab book-derived vocabulary/question banks remains on hold until provenance and reuse rights are verified. The current port intentionally uses V2's existing word/phrase content.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
-- Build, lint and automated test execution. The GitHub connector can edit repository files but this session has no checked-out Node workspace to run the project test commands.
+- GitHub Actions now syntax-checks the embedded Vocabulary JavaScript successfully. The full `npm run build` remains blocked by an existing TypeScript error in `src/Messenger.tsx:71` (`supabaseClient` may be null); no Vocabulary file errors were reported. Lint and automated tests are still pending.
 - Production Supabase migration review and end-to-end verification.
 - Repository visibility change to Private. The available GitHub actions expose repository metadata but not a visibility-update operation.
 
