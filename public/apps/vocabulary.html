@@ -153,7 +153,7 @@ function vHome(){
   ${vStats()}<button class="btn big" onclick="goRev('due')">⏰ Vaqti kelgan so‘zlar: ${dn} ta</button>
   <div class="card"><div class="row"><b>Bugun yod olganlarim (${lw.length})</b><button class="btn s" onclick="goRev('today')">Takrorlash</button></div>${lw.map(x=>rw(x.w)).join("")||'<p class="m">Hali yo‘q. «O‘rganish» bo‘limidan boshlang.</p>'}</div>`}
 function vLearn(){
- const us=S.units.filter(u=>R.lsrc==="cefr"?u.kind==="cefr":R.lsrc==="additional"?u.kind==="additional":u.kind==="cefr");
+ const us=S.units.filter(u=>R.lsrc==="cefr"?u.kind==="cefr":R.lsrc==="additional"?u.kind==="additional":u.kind!=="additional");
  if(R.lsrc==="additional"){
   return `<h1>🧩 Additional Vocabulary</h1><div class="chips"><button class="chip" onclick="R.lsrc='inuse';R.unit=null;render()">📘 Core Vocabulary</button><button class="chip" onclick="R.lsrc='cefr';R.unit=null;R.cefrLevel=null;render()">🌍 CEFR · A1–C2</button><button class="chip on">🧩 Additional Vocabulary</button></div><p class="m">Yangi manbalar alohida saqlanadi. Har bir manbani ochib, so‘zlarni o‘rganish, ovozini eshitish va takrorlash mumkin.</p><div class="grid">${us.map(u=>`<div class="card unit" onclick="R.unit='${u.id}';render()"><small>${u.w.length} ta lug‘at birligi</small><b>${esc(u.t)}</b><small>${esc(u.sourceName||'Qo‘shimcha manba')}</small><div class="bar"><i style="width:${u.w.length?100:0}%"></i></div></div>`).join('')}</div><p class="m">Shaxsiy qo‘shilgan so‘zlar va iboralar asosiy lug‘atdan alohida saqlanadi.</p>`;
  }
