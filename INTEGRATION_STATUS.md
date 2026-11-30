@@ -7,7 +7,7 @@ Updated: 2026-11-30
 - Approved integration decisions documented in INTEGRATION_DECISIONS.md.
 - Dedicated branch created: integration/battlelab-merge.
 - Battle Lab multiplayer Elo rating port added in `supabase/migrations/20261130133000_battle_multiplayer_elo.sql`: room participants are compared pairwise using pre-match rating snapshots, with K-factor normalized by opponent count. The existing `battle_finish_room` RPC and UI contract are preserved.
-- Added V2-native quick 1v1 matchmaking in `supabase/migrations/20261130143000_battle_quick_match.sql` and a “Tezkor raqib topish” entry point in `src/Battle.tsx`. Queue matching requires identical mode, selected units/topics, question count and match duration; abandoned queue entries expire after 60 seconds. When both players are ready, the room host starts the match automatically.
+- Added V2-native quick 1v1 matchmaking in `supabase/migrations/20261130143000_battle_quick_match.sql` and a “Tezkor raqib topish” entry point in `src/Battle.tsx`. Queue matching requires identical mode, selected units/topics, question count and match duration; abandoned queue entries expire after 5 minutes. When both players are ready, the room host starts the match automatically.
 - Portable Battle Lab rules added in src/lib/battleLabRules.ts:
   - answer scoring and Elo/rating calculations;
   - CEFR estimation and deterministic question shuffling;
