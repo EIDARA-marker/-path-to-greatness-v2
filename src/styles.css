@@ -629,3 +629,9 @@ header{height:62px;padding:0 15px}
 .progression-xp span,.progression-note{font-size:12px;color:#aaa3c1}
 .progression-ranks{display:flex;justify-content:space-between;gap:4px;color:#8f86aa;font-size:9px;margin-top:8px}
 .progression-note{display:flex;align-items:center;gap:6px;margin-top:12px}
+
+/* Admin-managed tournament cards */
+.tournament-list{display:grid;gap:14px;margin-top:14px}
+.tournament-card h2{margin:12px 0 6px}
+.tournament-meta{display:grid;gap:8px;margin:14px 0;color:#aaa3c1;font-size:12px}
+.tournament-meta span{display:flex;align-items:center;gap:8px}
