@@ -1,4 +1,4 @@
-# LVLUP — English learning app
+# QUESTHUBE — English learning platform
 
 Mobile-first English-learning app built with Vite, React, and TypeScript. Dark navy/purple interface with lime accents.
 
