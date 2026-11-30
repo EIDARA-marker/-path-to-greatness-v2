@@ -1,0 +1,86 @@
+{
+  "letter": {
+    "title": "Letter yozish bo‘yicha qo‘llanma",
+    "sections": [
+      {
+        "heading": "1. Avval xat turini aniqlang",
+        "body": "Formal — tashkilot, direktor yoki siz tanimaydigan odamga. Semi-formal — tanish, lekin rasmiy munosabatdagi kishiga. Informal — do‘st yoki yaqin tanishga."
+      },
+      {
+        "heading": "2. Formal letter tuzilishi",
+        "body": "Dear Sir or Madam, → sabab va maqsadni ayting → kerakli tafsilotlarni 2–3 paragrafda tushuntiring → so‘rov yoki taklifni aniq yozing → Yours faithfully, + ism."
+      },
+      {
+        "heading": "3. Informal letter tuzilishi",
+        "body": "Hi/Dear [Name], → hol-ahvol so‘rang → xat sababini ayting → yangilik yoki tafsilotlarni yozing → iliq yakun → Best wishes, + ism."
+      },
+      {
+        "heading": "4. Nimalarga e’tibor berish kerak?",
+        "body": "Barcha bullet pointlarga javob bering. Ohangni vaziyatga moslang. Har paragraf bitta asosiy vazifani bajarsin. So‘z sonini tekshiring. IELTS General Training Task 1 uchun kamida 150 so‘z yozing."
+      }
+    ],
+    "sampleTitle": "Namuna: kurs direktori uchun formal letter",
+    "sample": "Dear Course Director,\\n\\nI am writing to thank you for the business communication course I recently completed at your college.\\n\\nThe course was particularly useful because the lessons included practical activities, such as writing professional emails and taking part in presentations. I also appreciated the clear explanations provided by the instructor.\\n\\nOne improvement would be to provide students with additional practice materials after each lesson. This would help us review the topics and develop our skills independently.\\n\\nThank you for organising such a valuable course.\\n\\nYours faithfully,\\nAlex",
+    "note": "Bu o‘rganish uchun original namuna. Imtihonda uni yodlab ko‘chirmang; topshiriqdagi vaziyat va ma’lumotlarga mos yozing."
+  },
+  "task1": {
+    "title": "IELTS Academic Task 1",
+    "sections": [
+      {
+        "heading": "1. Grafikni tahlil qiling",
+        "body": "Eng muhim o‘sish, pasayish, eng yuqori va eng past qiymatlarni belgilang. Har bir raqamni tasvirlash shart emas."
+      },
+      {
+        "heading": "2. Tuzilishi",
+        "body": "Kirish — savolni o‘z so‘zlaringiz bilan qayta ifodalang. Overview — 2 ta asosiy xususiyat. Body 1 va Body 2 — muhim raqamlar va taqqoslashlar."
+      },
+      {
+        "heading": "3. Muhim qoida",
+        "body": "Shaxsiy fikr yoki sabab qo‘shmang. Faqat grafikda berilgan ma’lumotni tasvirlang. Kamida 150 so‘z."
+      }
+    ],
+    "sampleTitle": "Qisqa namunaviy boshlanish",
+    "sample": "The table compares the proportions of commuters who used four different forms of transport in a city in 2000 and 2025.\\n\\nOverall, car use declined, while the proportion of people travelling by train increased noticeably.",
+    "note": "Bu faqat kirish va overview namunasi; to‘liq javob emas."
+  },
+  "task2": {
+    "title": "IELTS Task 2 Essay",
+    "sections": [
+      {
+        "heading": "1. Savol turini aniqlang",
+        "body": "Agree/disagree, discuss both views, advantages/disadvantages, causes/solutions yoki two-part question ekanini aniqlang."
+      },
+      {
+        "heading": "2. Tuzilishi",
+        "body": "Introduction — mavzuni qayta ifodalang va pozitsiyangizni bildiring. Body 1 — birinchi asosiy fikr, izoh va misol. Body 2 — ikkinchi fikr va dalil. Conclusion — pozitsiyani qisqa jamlang."
+      },
+      {
+        "heading": "3. Sifat mezonlari",
+        "body": "Savolning barcha qismlariga javob bering. Har bir paragrafda bitta aniq asosiy fikr bo‘lsin. Misollar mavzuga mos bo‘lsin. Kamida 250 so‘z."
+      }
+    ],
+    "sampleTitle": "Namunaviy thesis statement",
+    "sample": "Although online education offers greater flexibility, I believe that traditional classrooms will remain important because they provide direct interaction and immediate support from teachers.",
+    "note": "Thesis statement — kirish qismidagi asosiy pozitsiya; bu to‘liq essay emas."
+  },
+  "cefr": {
+    "title": "CEFR Writing: reja va tekshiruv",
+    "sections": [
+      {
+        "heading": "1. Vazifani tushuning",
+        "body": "Kimga yozyapsiz, nima maqsadda va qaysi ma’lumotlarni kiritishingiz kerakligini belgilang."
+      },
+      {
+        "heading": "2. Paragraflar",
+        "body": "Kirish, asosiy fikrlar va yakunni ajrating. Har bir paragrafni mantiqiy bog‘lovchilar bilan ulang."
+      },
+      {
+        "heading": "3. Yuborishdan oldin",
+        "body": "Zamonlar, artikllar, ko‘plik, imlo, tinish belgilari va so‘z sonini tekshiring."
+      }
+    ],
+    "sampleTitle": "Namunaviy foydali iboralar",
+    "sample": "I am writing to…\\nOne of the main reasons is…\\nFor example,…\\nIn addition,…\\nTo sum up,…",
+    "note": "Iboralarni mazmunga mos ishlating; har bir javobda sun’iy ravishda ko‘p bog‘lovchi qo‘shmang."
+  }
+}
