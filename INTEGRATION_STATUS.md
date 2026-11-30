@@ -7,6 +7,7 @@ Updated: 2026-11-30
 - Approved integration decisions documented in INTEGRATION_DECISIONS.md.
 - Dedicated branch created: integration/battlelab-merge.
 - Battle Lab multiplayer Elo rating port added in `supabase/migrations/20261130133000_battle_multiplayer_elo.sql`: room participants are compared pairwise using pre-match rating snapshots, with K-factor normalized by opponent count. The existing `battle_finish_room` RPC and UI contract are preserved.
+- Added V2-native quick 1v1 matchmaking in `supabase/migrations/20261130143000_battle_quick_match.sql` and a “Tezkor raqib topish” entry point in `src/Battle.tsx`. Queue matching requires identical mode, selected units/topics, question count and match duration; abandoned queue entries expire after 60 seconds. When both players are ready, the room host starts the match automatically.
 - Portable Battle Lab rules added in src/lib/battleLabRules.ts:
   - answer scoring and Elo/rating calculations;
   - CEFR estimation and deterministic question shuffling;
@@ -34,7 +35,7 @@ Updated: 2026-11-30
 
 ## Not yet completed
 - DTM frontend screens, result review/history, and admin question-management UI are still pending. The new database migration provides secure start/load/save/finish RPCs, but it has not yet been applied to the production Supabase project.
-- Full source-level merge/adaptation of Battle Lab quick matchmaking, solo mode, question-bank filters/catalog, admin and AI/server functions. The portable rules module and Elo migration do not yet port those server workflows.
+- Full source-level merge/adaptation of Battle Lab solo mode, advanced question-bank filters/catalog, admin and AI/server functions. Quick matchmaking is now ported, but needs runtime verification.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
 - Final merge of rights-cleared vocabulary/grammar learning content and question banks; the audit is complete, but no content has been imported yet.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
