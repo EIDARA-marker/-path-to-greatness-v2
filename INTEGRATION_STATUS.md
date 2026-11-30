@@ -43,7 +43,7 @@ Updated: 2026-11-30
 - Vocabulary progress, custom units/words and review scheduling currently persist in browser localStorage within the embedded module; they still need per-user Supabase persistence and cross-device sync.
 - Imported Battle Lab's complete vocabulary-only dataset from `data/battle-bank/bank_01.json` through `bank_06.json`: 4,306 translation questions plus 75 synonym questions were normalized into 2,309 unique English headwords/expressions with Uzbek meanings, CEFR labels, source-book/unit references and synonyms. Existing V2 headwords are merged rather than duplicated. The original multiple-choice question wording/options and book text are not copied; only compact vocabulary entries and metadata are imported. The data is available in `src/data/battleLabVocabulary.json` and is loaded by the Vocabulary Academy.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
-- Unified XP/rank/wallet/reward data model and database migrations.
+- Unified XP/rank event ledger is now implemented for Grammar, Review, Writing, Speaking, Battle and DTM with idempotent server-side awards and a Home dashboard overview. Shop QC wallet remains a separate existing system; linking QC rewards and inventory progression is still pending.
 - Latest full build for the Battle Lab vocabulary import passed on commit `2eb677231d79b048aa1f589d93c9005dbff8337e` (GitHub Actions run `46372937490`); embedded Vocabulary JavaScript syntax validation also passed. The integration branch is tracked by PR #2; check the live compare view for current ahead/behind counts. Lint, automated tests and end-to-end Android verification remain pending.
 - Production Supabase migration review and end-to-end verification.
 - Repository visibility change to Private. The available GitHub actions expose repository metadata but not a visibility-update operation.
@@ -58,3 +58,9 @@ Do not merge this branch to main or mark the project production-ready until the 
 - Added DTM question-bank CRUD to the protected Admin panel using the existing `dtm_questions` RLS policy.
 - Added responsive DTM exam styling in `src/styles.css`.
 - The DTM migration still must be applied to Supabase, and administrators must seed enough approved questions for each selected subject/block before an exam can start. No production data or `main` branch was changed.
+
+## Latest continuation — shared progression
+- Added `user_progression` and `user_progression_events` with per-user RLS and unique source-event keys to prevent duplicate XP awards.
+- XP awards are server-verified against completed lesson records, owned writing/speaking submissions and reviewed queue items; Battle and DTM completion use database triggers.
+- Added `src/ProgressOverview.tsx` to display total XP and rank on Home.
+- Shop QC wallet and inventory still use their existing tables/RPCs; a unified QC-to-XP reward economy has not yet been implemented.
