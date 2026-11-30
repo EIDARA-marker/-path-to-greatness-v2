@@ -20,12 +20,14 @@ Updated: 2026-11-30
   - one-year interval cap;
   - authenticated-user ownership check before updating a review row;
   - uses existing review_queue columns (no schema change required).
+- Ported the Battle Lab standalone Vocabulary learning flow into `public/apps/vocabulary.html` and wired it into V2's Vocabulary Academy. It now includes CEFR level/unit browsing, flashcard learning, tests, typing/listening review, spaced repetition filters, learned/difficult words, vocabulary games (matching, memory, timed blitz, letter scramble), daily goal/XP/streak/statistics, word/unit CRUD, search, and JSON/text import/export.
+- Imported V2's 1,000 vocabulary entries with Uzbek translations, definitions, examples and pronunciation into the ported module, plus the existing IELTS/Speaking/Writing phrase collection. Book/PDF-derived Battle Lab seed banks and question-bank rows were not copied because their reuse rights remain unverified.
 - Audited current V2 Messenger, Battle, Admin, vocabulary, grammar, Reading/Speaking, Writing, Shop, Auth and progress modules.
 - Content audit added in CONTENT_MERGE_AUDIT.md: Battle Lab has 4,381 vocabulary-question rows and 432 grammar-question rows; V2 has 1,000 vocabulary cards and 141 grammar topics. The audit found 2,305 distinct normalized Battle Lab vocabulary word forms, 399 exact headword overlaps with V2, and 357 distinct Battle Lab grammar prompts after exact prompt deduplication. No content was copied; book-derived material is held pending provenance/rights review.
 
 ## Findings that affect the merge
 - V2 already contains a substantial Messenger module: direct/group/channel conversations, search, unread counts, message editing, replies, reactions, attachments, stories, online/typing state and profile views. Telegram-like UI refinement should extend this implementation rather than replace it.
-- V2 already has Battle, Admin, Vocabulary Academy, Grammar content, Reading/Speaking practice, Writing practice, Shop, Supabase auth and progress.
+- V2 already has Battle, Admin, Grammar content, Reading/Speaking practice, Writing practice, Shop, Supabase auth and progress. Vocabulary now opens the ported Battle Lab learning experience, populated from V2's vocabulary and IELTS phrase data.
 - QuestLingo Battle Lab uses a different application stack (TanStack Start/Router, React 19, Vite 8, server routes, Drizzle and Lovable Cloud auth). V2 uses React 18, Vite 6 and Supabase client-side modules. Its source cannot safely be copied wholesale without adapting routing, auth, database access, server functions and dependencies.
 - Battle Lab README describes its battle, AI, DTM and admin requirements, but does not define a standalone review scheduler. The new review scheduler therefore needs to be developed as a unified feature; V2's review UI/content can be retained as data/UI inputs, not as the governing algorithm.
 - Both projects use Supabase Auth and have overlapping profiles, roles, chat and battle concepts, but their SQL models differ. V2 already has its own secure battle room/player/question/answer/rating tables and RPC flow; Battle Lab's `battle_players`/`question_index` model must not be layered on top as a duplicate schema. Reuse selected pure rules and port only missing behavior after checking the existing V2 RPC contracts.
@@ -38,7 +40,8 @@ Updated: 2026-11-30
 - DTM frontend screens, result review/history, and admin question-management UI are still pending. The new database migration provides secure start/load/save/finish RPCs, but it has not yet been applied to the production Supabase project.
 - Full source-level merge/adaptation of Battle Lab solo mode, advanced question-bank filters/catalog, admin and AI/server functions. Quick matchmaking is now ported, but needs runtime verification.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
-- Final merge of rights-cleared vocabulary/grammar learning content and question banks; the audit is complete, but no content has been imported yet.
+- Vocabulary progress, custom units/words and review scheduling currently persist in browser localStorage within the embedded module; they still need per-user Supabase persistence and cross-device sync.
+- Import of Battle Lab book-derived vocabulary/question banks remains on hold until provenance and reuse rights are verified. The current port intentionally uses V2's existing word/phrase content.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
 - Build, lint and automated test execution. The GitHub connector can edit repository files but this session has no checked-out Node workspace to run the project test commands.
