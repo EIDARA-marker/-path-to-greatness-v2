@@ -64,3 +64,8 @@ Do not merge this branch to main or mark the project production-ready until the 
 - XP awards are server-verified against completed lesson records, owned writing/speaking submissions and reviewed queue items; Battle and DTM completion use database triggers.
 - Added `src/ProgressOverview.tsx` to display total XP and rank on Home.
 - Shop QC wallet and inventory still use their existing tables/RPCs; a unified QC-to-XP reward economy has not yet been implemented.
+
+## Latest continuation — admin-managed competitions
+- Added `battle_tournaments` and `battle_tournament_participants` with RLS. Only admins can create, edit, publish or cancel competitions; signed-in users can register or leave during the allowed window through RPCs.
+- Added `src/Tournaments.tsx` and connected it to the Challenge hub. Added a Tournaments section to AdminPanel.
+- Tournament SQL migration must be applied to Supabase before the registration screen can load real events.
