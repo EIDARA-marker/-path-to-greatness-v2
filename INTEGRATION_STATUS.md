@@ -37,14 +37,14 @@ Updated: 2026-11-30
 
 ## Not yet completed
 - Hardened the DTM finish RPC: direct final-answer payloads now receive the same strict index/type/range validation as autosaves before scoring. Also repaired the DTM migration's function delimiters and removed duplicated/truncated SQL introduced during the previous edit. SQL has been structurally inspected but still needs execution against a disposable Supabase database.
-- DTM frontend screens, result review/history, and admin question-management UI are still pending. The new database migration provides secure start/load/save/finish RPCs, but it has not yet been applied to the production Supabase project.
+- DTM user interface, attempt resume/history summary, server-side result display, and protected admin question-bank CRUD are now wired. The migration has not yet been applied to Supabase, and the question bank still needs approved content.
 - Full source-level merge/adaptation of Battle Lab solo mode, advanced question-bank filters/catalog, admin and AI/server functions. Quick matchmaking is now ported, but needs runtime verification.
 - Telegram-like Messenger UI refinement on top of V2's existing conversation schema.
 - Vocabulary progress, custom units/words and review scheduling currently persist in browser localStorage within the embedded module; they still need per-user Supabase persistence and cross-device sync.
 - Imported Battle Lab's complete vocabulary-only dataset from `data/battle-bank/bank_01.json` through `bank_06.json`: 4,306 translation questions plus 75 synonym questions were normalized into 2,309 unique English headwords/expressions with Uzbek meanings, CEFR labels, source-book/unit references and synonyms. Existing V2 headwords are merged rather than duplicated. The original multiple-choice question wording/options and book text are not copied; only compact vocabulary entries and metadata are imported. The data is available in `src/data/battleLabVocabulary.json` and is loaded by the Vocabulary Academy.
 - Telegram-like Messenger UI refinement and end-to-end realtime verification.
 - Unified XP/rank/wallet/reward data model and database migrations.
-- Latest full build for the Battle Lab vocabulary import passed on commit `2eb677231d79b048aa1f589d93c9005dbff8337e` (GitHub Actions run `46372937490`); embedded Vocabulary JavaScript syntax validation also passed. The integration branch is 47 commits ahead of `main` and 0 behind. Lint, automated tests and end-to-end Android verification remain pending.
+- Latest full build for the Battle Lab vocabulary import passed on commit `2eb677231d79b048aa1f589d93c9005dbff8337e` (GitHub Actions run `46372937490`); embedded Vocabulary JavaScript syntax validation also passed. The integration branch is tracked by PR #2; check the live compare view for current ahead/behind counts. Lint, automated tests and end-to-end Android verification remain pending.
 - Production Supabase migration review and end-to-end verification.
 - Repository visibility change to Private. The available GitHub actions expose repository metadata but not a visibility-update operation.
 
