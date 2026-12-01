@@ -829,3 +829,5 @@ header{height:62px;padding:0 15px}
 .knowledge-card-level{display:flex;justify-content:space-between;gap:6px;padding-top:9px;border-top:1px solid #ffffff1c;color:#d9ffad;font-size:9px;font-weight:900}
 .knowledge-card-level span{color:#a9bad1}
 @media(max-width:420px){.knowledge-card-grid{gap:8px}.knowledge-card{padding:10px}.knowledge-card h3{font-size:12px}.knowledge-card p{font-size:9px;min-height:54px}.collection-heading h1{font-size:25px}}
+
+.shop-achievement-note{margin:10px 0 14px;padding:11px 13px;border:1px solid #c89c4a55;border-radius:12px;background:#c89c4a12;color:#f0d49a;font-size:11px;line-height:1.45}
