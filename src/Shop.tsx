@@ -33,8 +33,9 @@ export default function Shop(){
  const ownedIds=useMemo(()=>new Set(owned.map(x=>x.item_id)),[owned]);
  const equippedItems=useMemo(()=>owned.filter(x=>x.is_equipped).map(x=>items.find(i=>i.id===x.item_id)).filter(Boolean) as Item[],[owned,items]);
  const equippedByCategory=useMemo(()=>Object.fromEntries(equippedItems.map(item=>[item.category,item])),[equippedItems]);
- const categories=useMemo(()=>[...new Set(items.map(x=>x.category))],[items]);
- const filtered=useMemo(()=>items.filter(x=>(category==="all"||x.category===category)&&(!search.trim()||(`${x.name} ${x.description_uz}`).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))),[items,category,search]);
+ const shopItems=useMemo(()=>items.filter(x=>x.category!=="titles"),[items]);
+ const categories=useMemo(()=>[...new Set(shopItems.map(x=>x.category))],[shopItems]);
+ const filtered=useMemo(()=>shopItems.filter(x=>(category==="all"||x.category===category)&&(!search.trim()||(`${x.name} ${x.description_uz}`).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))),[shopItems,category,search]);
  async function buy(item:Item){
   if(!supabaseClient)return;setBusy(true);setNotice("");
   const {error}=await supabaseClient.rpc("shop_purchase_item",{p_item_id:item.id});
@@ -59,7 +60,7 @@ export default function Shop(){
   <div className="shop-wallet-row"><article><Wallet/><small>QC balans</small><b>{balance.toLocaleString()} QC</b></article><article><Coins/><small>DC balans</small><b>{dcBalance.toLocaleString()} DC</b></article><article><PackageCheck/><small>Inventaringiz</small><b>{owned.length} ta buyum</b></article><button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button></div>
   <section className="shop-profile-showcase"><div className="shop-profile-avatar">{equippedByCategory.avatars?<ItemArt item={equippedByCategory.avatars}/>:<span>👤</span>}{equippedByCategory.frames&&<div className="shop-profile-frame"><ItemArt item={equippedByCategory.frames}/></div>}</div><div className="shop-profile-details"><small>YOUR PLAYER CARD</small><h2>QuestHubE Player</h2><p>{equippedByCategory.profile_themes?.name??"Standart profil skin"}</p><div className="shop-equipped-chips">{equippedItems.map(item=><span key={item.id}>{item.name}</span>)}</div></div>{equippedByCategory.effects&&<div className="shop-profile-effect"><ItemArt item={equippedByCategory.effects}/></div>}</section>
   <div className="shop-toolbar"><div className="shop-tabs"><button className={view==="shop"?"active":""} onClick={()=>setView("shop")}>Barcha buyumlar</button><button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button></div><button className="shop-refresh" onClick={()=>void loadCatalog()} disabled={loading||busy} aria-label="Yangilash"><RefreshCw size={16}/></button></div>
-  {notice&&<div className="notice">{notice}</div>}
+  {notice&&<div className="notice">{notice}</div>}<div className="shop-achievement-note">🏅 Unvonlar do‘konda sotilmaydi — ular faqat yutuq va natijalar orqali ochiladi.</div>
   {view==="shop"?<>
    <div className="shop-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buyum qidirish..."/></div>
    <div className="shop-categories"><button className={category==="all"?"active":""} onClick={()=>setCategory("all")}>Barchasi <span>{items.length}</span></button>{categories.map(c=><button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{categoryNames[c]??c}</button>)}</div>
