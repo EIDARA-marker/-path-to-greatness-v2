@@ -3,7 +3,8 @@ import {supabaseClient} from "./lib/supabase";
 import coreGrammar from "./data/coreGrammarTopics.json";
 import {Swords,Users,Clock,Lock,Globe,MessageCircle,CheckCircle2,Play,RefreshCw,Send, Trophy,ChevronRight} from "lucide-react";
 
-type Mode="vocabulary"|"grammar"|"mixed";
+type Mode="vocabulary"|"grammar";
+type BattleFormat="rush"|"endurance";
 const asRows=(value:any)=>Array.isArray(value)?value:value?[value]:[];
 
 export default function Battle(){
@@ -19,6 +20,11 @@ export default function Battle(){
   const [messages,setMessages]=useState<any[]>([]);
   const [ratings,setRatings]=useState<any[]>([]);
   const [mode,setMode]=useState<Mode>("vocabulary");
+  const [battleFormat,setBattleFormat]=useState<BattleFormat>("rush");
+  const [seasonId,setSeasonId]=useState<string|null>(null);
+  const [season,setSeason]=useState<any>(null);
+  const [leaderboard,setLeaderboard]=useState<any[]>([]);
+  const [leaderboardScope,setLeaderboardScope]=useState("vocabulary_rush");
   const [visibility,setVisibility]=useState("public");
   const [selectedUnitIds,setSelectedUnitIds]=useState<string[]>([]);
   const [selectedTopicIds,setSelectedTopicIds]=useState<string[]>([]);
@@ -48,9 +54,9 @@ export default function Battle(){
     const local=(coreGrammar as any).topics.find((t:any)=>t.title===topic?.title);
     return total+(local?.quiz?.length??0);
   },0),[selectedTopicIds,topics]);
-  const requiredGrammarQuestions=mode==="mixed"?Math.floor(questionCount/2):questionCount;
+  const requiredGrammarQuestions=questionCount;
   const enoughGrammarQuestions=mode==="vocabulary"||availableGrammarQuestions>=requiredGrammarQuestions;
-  const canCreateRoom=enoughGrammarQuestions&&((mode==="grammar")||selectedUnitIds.length>0);
+  const canCreateRoom=enoughGrammarQuestions&&(mode==="grammar"?selectedTopicIds.length>0:selectedUnitIds.length>0);
 
   const loadLobby=useCallback(async()=>{
     if(!client||!user)return;
@@ -72,7 +78,7 @@ export default function Battle(){
     const {data:profileData}=ids.length?await client.from("profiles").select("id,username,display_name").in("id",ids):{data:[]};
     const profileMap=Object.fromEntries((profileData??[]).map((p:any)=>[p.id,p]));
     setRoom(roomData);setPlayers(playerData??[]);setMessages([...(chatData??[])].reverse());setProfiles(profileMap);
-    const {data:ratingData}=await client.from("battle_ratings").select("rating_scope,rating,wins,losses,draws").eq("user_id",user.id);
+    const {data:ratingData}=await client.from("battle_season_ratings").select("rating_scope,rating,wins,losses,draws").eq("season_id",roomData.season_id).eq("user_id",user.id);
     setRatings(ratingData??[]);
   },[client,roomId,user]);
 
@@ -87,7 +93,7 @@ export default function Battle(){
       const [{data:unitData},{data:topicData},{data:initialRatings}]=await Promise.all([
         client.from("vocab_units").select("id,title,cefr_level,unit_number,book_source").eq("is_published",true).order("unit_number"),
         client.from("grammar_topics").select("id,title,cefr_level").eq("is_published",true).order("sort_order"),
-        client.from("battle_ratings").select("rating_scope,rating,wins,losses,draws").eq("user_id",current.id)
+        client.from("battle_season_ratings").select("rating_scope,rating,wins,losses,draws").eq("user_id",current.id)
       ]);
       if(!active)return;
       setUnits(unitData??[]);setTopics(topicData??[]);setRatings(initialRatings??[]);
@@ -97,6 +103,28 @@ export default function Battle(){
     return()=>{active=false};
   },[client]);
 
+  useEffect(()=>{
+    if(!client||!user)return;
+    let active=true;
+    (async()=>{
+      const now=new Date().toISOString();
+      const {data:seasonRow}=await client.from("battle_seasons").select("id,season_code,starts_at,ends_at").lte("starts_at",now).gt("ends_at",now).maybeSingle();
+      if(!active||!seasonRow)return;
+      setSeason(seasonRow);setSeasonId(seasonRow.id);
+      const [{data:ratingRows},{data:myRows}]=await Promise.all([
+        client.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).order("rating",{ascending:false}).limit(100),
+        client.from("battle_season_ratings").select("rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).eq("user_id",user.id)
+      ]);
+      if(!active)return;
+      setRatings(myRows??[]);
+      const ids=[...new Set((ratingRows??[]).map((row:any)=>row.user_id))];
+      const {data:profileRows}=ids.length?await client.from("profiles").select("id,username,display_name").in("id",ids):{data:[]};
+      const map=Object.fromEntries((profileRows??[]).map((p:any)=>[p.id,p]));
+      setLeaderboard((ratingRows??[]).map((row:any)=>({...row,profile:map[row.user_id]})));
+    })();
+    return()=>{active=false};
+  },[client,user]);
+  useEffect(()=>{setLeaderboardScope(mode+"_"+battleFormat);},[mode,battleFormat]);
   useEffect(()=>{void loadLobby();const timer=setInterval(()=>void loadLobby(),7000);return()=>clearInterval(timer);},[loadLobby]);
 
   useEffect(()=>{
@@ -152,7 +180,7 @@ export default function Battle(){
     if(!client||!user)return;
     setBusy(true);setNotice("");
     const {data,error}=await client.rpc("battle_create_room",{
-      p_visibility:visibility,p_mode:mode,
+      p_visibility:visibility,p_mode:mode,p_battle_format:battleFormat,
       p_unit_ids:mode==="grammar"?[]:selectedUnitIds.map(Number),
       p_topic_ids:mode==="vocabulary"?[]:selectedTopicIds.map(Number),
       p_question_count:questionCount,p_time_limit_seconds:timeLimit,p_max_players:maxPlayers
@@ -227,19 +255,29 @@ export default function Battle(){
   return <section className="battle-page">
     <div className="battle-heading"><div><small>REAL-TIME MULTIPLAYER</small><h1><Swords/> Battle / Jang</h1><p>Tanlangan lug‘at yoki grammatika bo‘yicha bir xil savollar bilan bellashing.</p></div><div className="battle-heading-actions"><div className="battle-rating-strip">{ratings.length?ratings.map(r=><span key={r.rating_scope}>{r.rating_scope.toUpperCase()} · {r.rating}</span>):<span>FREE · 1000</span>}</div><button className="battle-refresh" onClick={()=>{void loadLobby();if(roomId)void loadRoom();}}><RefreshCw size={16}/> Yangilash</button></div></div>
     {notice&&<div className="battle-notice">{notice}</div>}
+    <section className="battle-panel" style={{marginBottom:18}}>
+      <div className="battle-room-top"><div><small>2 OYLIK MAVSUM</small><h2>{season?("Season "+season.season_code):"Reyting"}</h2><p className="battle-muted">{season?new Date(season.ends_at).toLocaleDateString()+" gacha":"Mavsum ma’lumoti yuklanmoqda..."}</p></div>
+      <div className="battle-rating-strip">{ratings.map((r:any)=><span key={r.rating_scope}>{r.rating_scope.replace("_"," ").toUpperCase()} · {r.rating}</span>)}</div></div>
+      <div className="battle-chip-grid" style={{margin:"12px 0"}}>
+        {["vocabulary_rush","vocabulary_endurance","grammar_rush","grammar_endurance"].map(scope=><button key={scope} className={leaderboardScope===scope?"selected":""} onClick={()=>setLeaderboardScope(scope)}>{scope.replace("vocabulary","Lug‘at").replace("grammar","Grammatika").replace("rush","Tezkor").replace("endurance","Chidamlilik")}</button>)}
+      </div>
+      <div className="battle-final-list">{leaderboard.filter(row=>row.rating_scope===leaderboardScope).slice(0,10).map((row:any,index:number)=><div key={row.user_id}><b>#{index+1} {row.profile?.username||row.profile?.display_name||"O‘quvchi"}</b><span>{row.rating} RP</span><small>{row.wins} g‘alaba · {row.losses} mag‘lubiyat</small></div>)}</div>
+      {!leaderboard.some(row=>row.rating_scope===leaderboardScope)&&<p className="battle-muted">Bu mavsumda reyting natijalari hali yo‘q. Birinchi bo‘lib jangni boshlang!</p>}
+    </section>
     {!roomId&&<div className="battle-home-grid">
       <div className="battle-panel">
         <h2><Swords size={19}/> Yangi xona yaratish</h2>
-        <label className="battle-label">Jang turi<select value={mode} onChange={e=>setMode(e.target.value as Mode)}><option value="vocabulary">Vocabulary / Lug‘at</option><option value="grammar">Grammar / Grammatika</option><option value="mixed">Mixed / Aralash</option></select></label>
-        {(mode==="vocabulary"||mode==="mixed")&&<div className="battle-select-group"><b>Lug‘at unitlari</b><div className="battle-chip-grid">{units.map(u=><button key={u.id} className={selectedUnitIds.includes(String(u.id))?"selected":""} onClick={()=>setSelectedUnitIds(old=>old.includes(String(u.id))?old.filter(x=>x!==String(u.id)):[...old,String(u.id)])}>Unit {u.unit_number} · {u.cefr_level}</button>)}</div></div>}
-        {(mode==="grammar"||mode==="mixed")&&<div className="battle-select-group"><b>Grammatika mavzulari</b><select value={topicLevel} onChange={e=>{const level=e.target.value;setTopicLevel(level);setSelectedTopicIds(topics.filter(t=>t.cefr_level===level).slice(0,2).map(t=>String(t.id)));}}>{["A1","A2","B1","B2","C1","C2"].map(l=><option key={l}>{l}</option>)}</select><div className="battle-topic-list">{visibleTopics.map(t=><label key={t.id}><input type="checkbox" checked={selectedTopicIds.includes(String(t.id))} onChange={e=>setSelectedTopicIds(old=>e.target.checked?[...old,String(t.id)]:old.filter(x=>x!==String(t.id)))}/><span>{t.title.replace(/^A[1-2]: |^B[1-2]: |^C[1-2]: /,"")}</span></label>)}</div><small className="battle-muted">Tanlangan mavzularda {availableGrammarQuestions} ta savol mavjud.</small></div>}
+        <label className="battle-label">Jang turi<select value={mode} onChange={e=>setMode(e.target.value as Mode)}><option value="vocabulary">Vocabulary / Lug‘at</option><option value="grammar">Grammar / Grammatika</option></select></label>
+        <label className="battle-label">Jang formati<select value={battleFormat} onChange={e=>{const next=e.target.value as BattleFormat;setBattleFormat(next);setQuestionCount(next==="rush"?5:15);setTimeLimit(next==="rush"?120:600);}}><option value="rush">RUSH · Tezkor jang</option><option value="endurance">ENDURANCE · Chidamlilik jangi</option></select><small className="battle-muted">{battleFormat==="rush"?"5–10 savol · 1–5 daqiqa":"15–30 savol · 10–30 daqiqa"}</small></label>
+        {(mode==="vocabulary")&&<div className="battle-select-group"><b>Lug‘at unitlari</b><div className="battle-chip-grid">{units.map(u=><button key={u.id} className={selectedUnitIds.includes(String(u.id))?"selected":""} onClick={()=>setSelectedUnitIds(old=>old.includes(String(u.id))?old.filter(x=>x!==String(u.id)):[...old,String(u.id)])}>Unit {u.unit_number} · {u.cefr_level}</button>)}</div></div>}
+        {(mode==="grammar")&&<div className="battle-select-group"><b>Grammatika mavzulari</b><select value={topicLevel} onChange={e=>{const level=e.target.value;setTopicLevel(level);setSelectedTopicIds(topics.filter(t=>t.cefr_level===level).slice(0,2).map(t=>String(t.id)));}}>{["A1","A2","B1","B2","C1","C2"].map(l=><option key={l}>{l}</option>)}</select><div className="battle-topic-list">{visibleTopics.map(t=><label key={t.id}><input type="checkbox" checked={selectedTopicIds.includes(String(t.id))} onChange={e=>setSelectedTopicIds(old=>e.target.checked?[...old,String(t.id)]:old.filter(x=>x!==String(t.id)))}/><span>{t.title.replace(/^A[1-2]: |^B[1-2]: |^C[1-2]: /,"")}</span></label>)}</div><small className="battle-muted">Tanlangan mavzularda {availableGrammarQuestions} ta savol mavjud.</small></div>}
         <div className="battle-settings-grid">
           <label className="battle-label">Savollar<select value={questionCount} onChange={e=>setQuestionCount(Number(e.target.value))}>{[5,10,15,20,25,30].map(n=><option key={n} value={n}>{n} ta</option>)}</select></label>
           <label className="battle-label">Vaqt<select value={timeLimit} onChange={e=>setTimeLimit(Number(e.target.value))}><option value={120}>2 daqiqa</option><option value={300}>5 daqiqa</option><option value={600}>10 daqiqa</option><option value={900}>15 daqiqa</option><option value={1800}>30 daqiqa</option></select></label>
           <label className="battle-label">Ishtirokchilar<select value={maxPlayers} onChange={e=>setMaxPlayers(Number(e.target.value))}>{[2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} kishi</option>)}</select></label>
           <label className="battle-label">Xona turi<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">Ochiq</option><option value="private">Yopiq</option></select></label>
         </div>
-        <button className="battle-primary" disabled={busy||!canCreateRoom||((mode==="grammar"||mode==="mixed")&&!selectedTopicIds.length)} onClick={()=>void createRoom()}>{busy?"Yaratilmoqda...":"Xona yaratish"}</button>
+        <button className="battle-primary" disabled={busy||!canCreateRoom||(mode==="grammar"&&!selectedTopicIds.length)} onClick={()=>void createRoom()}>{busy?"Yaratilmoqda...":"Xona yaratish"}</button>
       </div>
       <div className="battle-panel">
         <h2><Users size={19}/> Xonaga qo‘shilish</h2>
@@ -251,7 +289,7 @@ export default function Battle(){
     </div>}
     {roomId&&room&&<div className="battle-room-layout">
       <div className="battle-panel battle-main-panel">
-        <div className="battle-room-top"><div><small>ROOM CODE</small><h2>{room.room_code}</h2></div><div className="battle-room-meta"><span>{room.mode}</span><span><Clock size={14}/>{room.time_limit_seconds/60} min</span><span><Users size={14}/>{players.length}/{room.max_players}</span></div><button className="battle-ghost" onClick={leaveRoom}>Xonadan chiqish</button></div>
+        <div className="battle-room-top"><div><small>ROOM CODE</small><h2>{room.room_code}</h2></div><div className="battle-room-meta"><span>{room.mode} · {room.battle_format}</span><span><Clock size={14}/>{room.time_limit_seconds/60} min</span><span><Users size={14}/>{players.length}/{room.max_players}</span></div><button className="battle-ghost" onClick={leaveRoom}>Xonadan chiqish</button></div>
         {room.status==="waiting"&&<><h3>Ishtirokchilar</h3><div className="battle-player-list">{players.map(p=><div key={p.user_id}><span className="battle-avatar">{(profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"U").slice(0,1).toUpperCase()}</span><b>{profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}{p.user_id===room.host_id?" · Host":""}</b><span className={p.ready?"ready":"not-ready"}>{p.ready?"Tayyor":"Kutmoqda"}</span></div>)}</div><div className="battle-lobby-actions">{!isHost&&<button className="battle-primary" disabled={busy} onClick={()=>void setReady()}>{myPlayer?.ready?"Tayyor emasman":"Men tayyorman"}</button>}{isHost&&<button className="battle-primary" disabled={busy||!allReady} onClick={()=>void startMatch()}><Play size={16}/> Jangni boshlash</button>}{isHost&&!allReady&&<small>Barcha ishtirokchilar tayyor bo‘lishi kerak.</small>}</div></>}
         {room.status==="in_progress"&&<div className="battle-match-area">
           <div className="battle-progress-line"><span>Savol {Math.min(questionOrder,room.question_count)} / {room.question_count}</span><b className={remaining<30?"urgent":""}><Clock size={15}/>{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</b></div>
