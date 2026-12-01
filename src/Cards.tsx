@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
-import {Award,BookOpen,Flame,Lock,Star,Trophy,UserRound} from "lucide-react";
+import {Award,BookOpen,Lock,Star,Trophy,UserRound} from "lucide-react";
 
 type CatalogCard={id:string;name:string;subject:string;rarity:string;description_uz:string;unlock_kind:string;unlock_count:number;icon:string};
 type OwnedCard={card_id:string;level:number;xp:number;acquired_at:string};
