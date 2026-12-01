@@ -21,7 +21,6 @@ export default function Battle(){
   const [ratings,setRatings]=useState<any[]>([]);
   const [mode,setMode]=useState<Mode>("vocabulary");
   const [battleFormat,setBattleFormat]=useState<BattleFormat>("rush");
-  const [seasonId,setSeasonId]=useState<string|null>(null);
   const [season,setSeason]=useState<any>(null);
   const [leaderboard,setLeaderboard]=useState<any[]>([]);
   const [leaderboardScope,setLeaderboardScope]=useState("vocabulary_rush");
@@ -61,7 +60,7 @@ export default function Battle(){
   const loadLobby=useCallback(async()=>{
     if(!client||!user)return;
     const {data,error}=await client.from("battle_rooms")
-      .select("id,room_code,mode,question_count,time_limit_seconds,max_players,created_at,host_id")
+      .select("id,room_code,mode,battle_format,question_count,time_limit_seconds,max_players,created_at,host_id")
       .eq("status","waiting").eq("visibility","public").order("created_at",{ascending:false}).limit(20);
     if(!error)setLobby(data??[]);
   },[client,user]);
@@ -110,7 +109,7 @@ export default function Battle(){
       const now=new Date().toISOString();
       const {data:seasonRow}=await client.from("battle_seasons").select("id,season_code,starts_at,ends_at").lte("starts_at",now).gt("ends_at",now).maybeSingle();
       if(!active||!seasonRow)return;
-      setSeason(seasonRow);setSeasonId(seasonRow.id);
+      setSeason(seasonRow);
       const [{data:ratingRows},{data:myRows}]=await Promise.all([
         client.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).order("rating",{ascending:false}).limit(100),
         client.from("battle_season_ratings").select("rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).eq("user_id",user.id)
