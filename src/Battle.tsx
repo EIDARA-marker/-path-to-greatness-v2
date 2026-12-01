@@ -79,6 +79,13 @@ export default function Battle(){
     setRoom(roomData);setPlayers(playerData??[]);setMessages([...(chatData??[])].reverse());setProfiles(profileMap);
     const {data:ratingData}=await client.from("battle_season_ratings").select("rating_scope,rating,wins,losses,draws").eq("season_id",roomData.season_id).eq("user_id",user.id);
     setRatings(ratingData??[]);
+    if(roomData.season_id){
+      const {data:rankRows}=await client.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",roomData.season_id).order("rating",{ascending:false}).limit(500);
+      const rankIds=[...new Set((rankRows??[]).map((row:any)=>row.user_id))];
+      const {data:rankProfiles}=rankIds.length?await client.from("profiles").select("id,username,display_name").in("id",rankIds):{data:[]};
+      const rankMap=Object.fromEntries((rankProfiles??[]).map((p:any)=>[p.id,p]));
+      setLeaderboard((rankRows??[]).map((row:any)=>({...row,profile:rankMap[row.user_id]})));
+    }
   },[client,roomId,user]);
 
   useEffect(()=>{
@@ -111,7 +118,7 @@ export default function Battle(){
       if(!active||!seasonRow)return;
       setSeason(seasonRow);
       const [{data:ratingRows},{data:myRows}]=await Promise.all([
-        client.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).order("rating",{ascending:false}).limit(100),
+        client.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).order("rating",{ascending:false}).limit(500),
         client.from("battle_season_ratings").select("rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).eq("user_id",user.id)
       ]);
       if(!active)return;
@@ -271,8 +278,8 @@ export default function Battle(){
         {(mode==="vocabulary")&&<div className="battle-select-group"><b>Lug‘at unitlari</b><div className="battle-chip-grid">{units.map(u=><button key={u.id} className={selectedUnitIds.includes(String(u.id))?"selected":""} onClick={()=>setSelectedUnitIds(old=>old.includes(String(u.id))?old.filter(x=>x!==String(u.id)):[...old,String(u.id)])}>Unit {u.unit_number} · {u.cefr_level}</button>)}</div></div>}
         {(mode==="grammar")&&<div className="battle-select-group"><b>Grammatika mavzulari</b><select value={topicLevel} onChange={e=>{const level=e.target.value;setTopicLevel(level);setSelectedTopicIds(topics.filter(t=>t.cefr_level===level).slice(0,2).map(t=>String(t.id)));}}>{["A1","A2","B1","B2","C1","C2"].map(l=><option key={l}>{l}</option>)}</select><div className="battle-topic-list">{visibleTopics.map(t=><label key={t.id}><input type="checkbox" checked={selectedTopicIds.includes(String(t.id))} onChange={e=>setSelectedTopicIds(old=>e.target.checked?[...old,String(t.id)]:old.filter(x=>x!==String(t.id)))}/><span>{t.title.replace(/^A[1-2]: |^B[1-2]: |^C[1-2]: /,"")}</span></label>)}</div><small className="battle-muted">Tanlangan mavzularda {availableGrammarQuestions} ta savol mavjud.</small></div>}
         <div className="battle-settings-grid">
-          <label className="battle-label">Savollar<select value={questionCount} onChange={e=>setQuestionCount(Number(e.target.value))}>{[5,10,15,20,25,30].map(n=><option key={n} value={n}>{n} ta</option>)}</select></label>
-          <label className="battle-label">Vaqt<select value={timeLimit} onChange={e=>setTimeLimit(Number(e.target.value))}><option value={120}>2 daqiqa</option><option value={300}>5 daqiqa</option><option value={600}>10 daqiqa</option><option value={900}>15 daqiqa</option><option value={1800}>30 daqiqa</option></select></label>
+          <label className="battle-label">Savollar<select value={questionCount} onChange={e=>setQuestionCount(Number(e.target.value))}>{(battleFormat==="rush"?[5,10]:[15,20,25,30]).map(n=><option key={n} value={n}>{n} ta</option>)}</select></label>
+          <label className="battle-label">Vaqt<select value={timeLimit} onChange={e=>setTimeLimit(Number(e.target.value))}>{(battleFormat==="rush"?[{v:120,t:"2 daqiqa"},{v:300,t:"5 daqiqa"}]:[{v:600,t:"10 daqiqa"},{v:900,t:"15 daqiqa"},{v:1800,t:"30 daqiqa"}]).map(x=><option key={x.v} value={x.v}>{x.t}</option>)}</select></label>
           <label className="battle-label">Ishtirokchilar<select value={maxPlayers} onChange={e=>setMaxPlayers(Number(e.target.value))}>{[2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} kishi</option>)}</select></label>
           <label className="battle-label">Xona turi<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">Ochiq</option><option value="private">Yopiq</option></select></label>
         </div>
