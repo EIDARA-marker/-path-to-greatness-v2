@@ -927,3 +927,5 @@ header{height:62px;padding:0 15px}
 .achievement-note{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:12px;border:1px solid #6d573466;border-radius:12px;background:#d3a74b12;color:#ead4a7;font-size:10px;line-height:1.5}
 .achievement-note svg{flex:none;color:#ffd67b}
 @media(max-width:400px){.achievement-grid{gap:8px}.achievement-card{padding:9px}.achievement-card h3{font-size:12px}.achievement-card p{font-size:8px;min-height:48px}.achievements-heading h1{font-size:25px}}
+
+.profile-battle-scope{margin-top:14px;padding-top:10px;border-top:1px solid #2c3a55}.profile-battle-scope h4{margin:0 0 5px;color:#c9d8ef;font-size:11px}
