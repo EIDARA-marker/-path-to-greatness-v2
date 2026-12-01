@@ -19,7 +19,7 @@ export default function WorldMap({onNavigate}:Props){
     supabaseClient.from("writing_submissions").select("id",{count:"exact",head:true}).eq("user_id",user.id),
     supabaseClient.from("speaking_submissions").select("id",{count:"exact",head:true}).eq("user_id",user.id)
    ]);
-   if(lessons.error)throw lessons.error;
+   if(lessons.error)setNotice("Progress ma’lumotlari vaqtincha yuklanmadi; xarita hududlari baribir ko‘rsatiladi.");
    const counts:Record<string,Set<string>>={vocabulary:new Set(),grammar:new Set()};
    for(const row of lessons.data??[])if(counts[row.lesson_kind])counts[row.lesson_kind].add(String(row.lesson_id));
    const vocab=counts.vocabulary.size,grammar=counts.grammar.size,read=reading.data?.length??0,write=writing.count??0,speak=speaking.count??0,level=stats.data?.level??1;
