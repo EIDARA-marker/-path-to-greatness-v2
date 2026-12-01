@@ -61,6 +61,8 @@ export async function saveLessonProgress(
       const { error: insertError } = await supabaseClient.from("review_queue").insert(reviewPayload);
       if (insertError) throw insertError;
     }
+    const {error:xpError}=await supabaseClient.rpc("award_learning_xp",{p_source_type:lessonKind+"_lesson",p_source_id:String(numericLessonId)});
+    if(xpError)console.warn("Learning XP could not be awarded; the idempotent award can be retried.",xpError);
   }
 }
 
@@ -79,7 +81,10 @@ export async function saveWritingSubmission(taskId: number, responseText: string
     word_count: wordCount,
   }).select("id").single();
   if (error) throw error;
-  return Number(data.id);
+  const submissionId=Number(data.id);
+  const {error:xpError}=await supabaseClient.rpc("award_learning_xp",{p_source_type:"writing_submission",p_source_id:String(submissionId)});
+  if(xpError)console.warn("Writing XP could not be awarded.",xpError);
+  return submissionId;
 }
 
 export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string):Promise<number>{
@@ -91,7 +96,10 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
   if(!cleanText)throw new Error("Avval javobingizni yozing.");
   const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,response_text:cleanText}).select("id").single();
   if(error)throw error;
-  return Number(data.id);
+  const submissionId=Number(data.id);
+  const {error:xpError}=await supabaseClient.rpc("award_learning_xp",{p_source_type:"speaking_submission",p_source_id:String(submissionId)});
+  if(xpError)console.warn("Speaking XP could not be awarded.",xpError);
+  return submissionId;
 }
 
 export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string):Promise<string>{
@@ -112,9 +120,15 @@ ${responseText}`}});
 
 export async function requestSpeakingFeedback(submissionId:number,prompt:string,responseText:string):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, coherence and fluency as inferred from text only. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.\n\nSpeaking prompt: ${prompt}\n\nLearner transcript:\n${responseText}` }});
+  const isIelts=/IELTS/i.test(prompt);
+  const instruction=isIelts
+    ? "Assess this IELTS Speaking transcript cautiously. Give evidence-based estimates for Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy, each as a tentative IELTS band from 0-9 with reasons. Mark Pronunciation as NOT ASSESSED because only a transcript is available; do not invent a pronunciation band. Give an overall indicative range only if evidence is sufficient, clearly state it is not an official IELTS score, quote errors and corrections, and give 3 priority improvements."
+    : "Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, coherence and idea development as inferred from text only. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.";
+  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`${instruction}\n\nSpeaking prompt: ${prompt}\n\nLearner transcript:\n${responseText}` }});
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI Speaking tekshiruvi javob qaytarmadi.");
+  const {error:updateError}=await supabaseClient.from("speaking_submissions").update({feedback:{text:feedback,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+  if(updateError)throw updateError;
   return feedback;
 }

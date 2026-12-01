@@ -1,0 +1,248 @@
+{
+  "items": [
+    {
+      "type": "reading",
+      "id": "questhube-reading-a2-01",
+      "level": "A2",
+      "title": "A New Community Library",
+      "formatSet": [
+        "multiple_choice",
+        "sentence_completion",
+        "true_false_not_given"
+      ],
+      "passage": "Last spring, the town opened a small community library inside an old railway building. Local volunteers cleaned the rooms and painted the walls before the opening day. The library is open from Tuesday to Saturday. Visitors can borrow up to three books for two weeks. There is also a quiet room where students can study after school. On Thursday afternoons, a volunteer reads stories to younger children. The library does not have a café, but people can bring a bottle of water. The town plans to add more computers next year if it receives enough funding.",
+      "instructions": "Choose the best answer or complete the sentence using the passage.",
+      "questions": [
+        {
+          "format": "multiple_choice",
+          "q": "Where is the new library?",
+          "choices": [
+            "Inside an old railway building",
+            "Next to the town hospital",
+            "In a shopping centre"
+          ],
+          "answer": "0",
+          "explanationUz": "Kutubxona eski temiryo‘l binosida ochilgan."
+        },
+        {
+          "format": "sentence_completion",
+          "q": "Visitors can borrow up to three books for ______ weeks.",
+          "acceptedAnswers": [
+            "two",
+            "2"
+          ],
+          "wordLimit": 1,
+          "explanationUz": "Kitoblar ikki haftaga beriladi."
+        },
+        {
+          "format": "true_false_not_given",
+          "q": "The library is open every day of the week.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "explanationUz": "Kutubxona seshanbadan shanbagacha ochiq."
+        },
+        {
+          "format": "multiple_choice",
+          "q": "What happens on Thursday afternoons?",
+          "choices": [
+            "Students use computers",
+            "A volunteer reads stories to children",
+            "The library closes early"
+          ],
+          "answer": "1",
+          "explanationUz": "Payshanba kuni ko‘ngilli bolalarga hikoya o‘qib beradi."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "questhube-reading-b1-02",
+      "level": "B1",
+      "title": "Why Some People Choose to Cycle to Work",
+      "formatSet": [
+        "matching_headings",
+        "multi_select",
+        "short_answer"
+      ],
+      "passage": "Cycling to work has become more common in many towns. For some employees, it is a practical way to include physical activity in a busy day. It can also be less expensive than driving, especially when parking fees are high. However, the decision depends on more than distance. Safe cycle lanes, secure places to leave bicycles and access to showers can influence whether people feel comfortable cycling. Weather is another factor: some workers cycle in summer but use public transport during cold or rainy periods. Employers can support cycling by providing covered bicycle parking and flexible arrival times. Transport planners say that a connected network of safe routes is more useful than a few isolated cycle lanes. When routes link homes with workplaces, schools and public transport stations, cycling becomes a realistic option for more residents.",
+      "instructions": "Use the passage to answer. For multiple select, choose TWO options.",
+      "questions": [
+        {
+          "format": "matching_headings",
+          "q": "Choose the best heading for the final two sentences.",
+          "options": [
+            "A. The value of connected cycling routes",
+            "B. The history of bicycle design",
+            "C. Why cars are always faster"
+          ],
+          "items": [
+            {
+              "label": "Final part of the passage",
+              "answer": "A. The value of connected cycling routes"
+            }
+          ]
+        },
+        {
+          "format": "multi_select",
+          "q": "Which TWO facilities can encourage people to cycle to work?",
+          "options": [
+            "Secure bicycle parking",
+            "Free office lunches",
+            "Showers at work",
+            "Longer car parks"
+          ],
+          "answers": [
+            "0",
+            "2"
+          ],
+          "explanationUz": "Xavfsiz velosiped turargohi va dush xonalari odamlarni velosipedda kelishga undashi mumkin."
+        },
+        {
+          "format": "short_answer",
+          "q": "What can employers offer to make cycling easier?",
+          "acceptedAnswers": [
+            "flexible arrival times",
+            "covered bicycle parking",
+            "covered bicycle parking and flexible arrival times"
+          ],
+          "wordLimit": 6,
+          "explanationUz": "Ish beruvchilar yopiq velosiped turargohi va moslashuvchan kelish vaqtini taklif qilishi mumkin."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "questhube-reading-b2-02",
+      "level": "B2",
+      "title": "The Hidden Work Behind Reliable Weather Forecasts",
+      "formatSet": [
+        "true_false_not_given",
+        "matching_information",
+        "summary_completion"
+      ],
+      "passage": "A modern weather forecast is the result of cooperation between instruments, computer models and human expertise. Satellites observe cloud systems over large areas, while weather stations record conditions close to the ground. Ships and aircraft can provide additional measurements in places where fixed stations are rare. These observations are checked before they are entered into forecasting systems, because an incorrect measurement can affect later calculations. Computer models use mathematical equations to estimate how the atmosphere may change. Yet the models do not produce a single certain future. Small differences in the starting data can lead to different outcomes, particularly several days ahead. Forecasters compare several model runs and consider local knowledge before preparing a public forecast. This is why forecasts often describe a probability of rain rather than promising that rain will definitely occur. Researchers continue to improve the models, but they also emphasise the importance of communicating uncertainty clearly. A forecast is most useful when people understand both the likely conditions and the confidence attached to them.",
+      "instructions": "Distinguish information stated in the passage from information that is not mentioned.",
+      "questions": [
+        {
+          "format": "true_false_not_given",
+          "q": "Aircraft can collect weather measurements in areas with few fixed stations.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "explanationUz": "Matnda kemalar va samolyotlar qo‘shimcha o‘lchovlar berishi mumkinligi aytilgan."
+        },
+        {
+          "format": "true_false_not_given",
+          "q": "Computer models always predict exactly the same weather outcome.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "explanationUz": "Boshlang‘ich ma’lumotdagi kichik farqlar turli natijalarga olib kelishi mumkin."
+        },
+        {
+          "format": "matching_information",
+          "q": "Which part mentions checking observations before using them in forecasting systems?",
+          "options": [
+            "Paragraph 1",
+            "Paragraph 2",
+            "Paragraph 3"
+          ],
+          "items": [
+            {
+              "label": "Quality checking of measurements",
+              "answer": "Paragraph 1"
+            }
+          ]
+        },
+        {
+          "format": "summary_completion",
+          "q": "Forecasters compare several model runs and consider ______ knowledge.",
+          "acceptedAnswers": [
+            "local"
+          ],
+          "wordLimit": 1,
+          "explanationUz": "Matnda 'local knowledge' birikmasi ishlatilgan."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "questhube-reading-c1-01",
+      "level": "C1",
+      "title": "When More Information Makes Decisions Harder",
+      "formatSet": [
+        "yes_no_not_given",
+        "matching_features",
+        "summary_completion"
+      ],
+      "passage": "Digital services have made it possible to collect and display information on an unprecedented scale. In principle, more information should help people make better decisions. In practice, however, the relationship is not always straightforward. When users are presented with too many indicators, comparisons and alerts, they may struggle to identify which details are genuinely relevant. Researchers sometimes describe this as a problem of cognitive overload: the amount of information exceeds the attention available to process it. The solution is not simply to remove complexity. In fields such as medicine, transport and public policy, important decisions often require several kinds of evidence, and oversimplification can conceal meaningful trade-offs. Instead, designers can organise information around the decision a person needs to make, distinguish essential signals from background detail and explain uncertainty. Institutions also need to consider whose priorities shape the presentation. A dashboard that highlights efficiency, for example, may give less attention to fairness or long-term effects. Good information design therefore involves judgement and accountability, not merely attractive charts. The aim is to make evidence easier to interpret without pretending that difficult choices have become simple.",
+      "instructions": "Answer based only on the writer's claims and the passage.",
+      "questions": [
+        {
+          "format": "yes_no_not_given",
+          "q": "The writer believes that removing all complexity is the best way to prevent information overload.",
+          "options": [
+            "Yes",
+            "No",
+            "Not Given"
+          ],
+          "answer": "No",
+          "explanationUz": "Muallif murakkablikni shunchaki olib tashlash yechim emasligini ta’kidlaydi."
+        },
+        {
+          "format": "yes_no_not_given",
+          "q": "The priorities shown by a dashboard can influence which issues receive attention.",
+          "options": [
+            "Yes",
+            "No",
+            "Not Given"
+          ],
+          "answer": "Yes",
+          "explanationUz": "Dashboard nimani ko‘rsatishi tashkilotning ustuvorliklariga bog‘liq bo‘lishi mumkin."
+        },
+        {
+          "format": "matching_features",
+          "q": "Match the concept with the explanation.",
+          "options": [
+            "A. Cognitive overload",
+            "B. Information accountability",
+            "C. Oversimplification"
+          ],
+          "items": [
+            {
+              "label": "Information exceeds the attention available to process it",
+              "answer": "A. Cognitive overload"
+            },
+            {
+              "label": "Removing detail may hide important trade-offs",
+              "answer": "C. Oversimplification"
+            },
+            {
+              "label": "Taking responsibility for which priorities are emphasised",
+              "answer": "B. Information accountability"
+            }
+          ]
+        },
+        {
+          "format": "summary_completion",
+          "q": "Good information design should make evidence easier to interpret without pretending difficult choices have become ______.",
+          "acceptedAnswers": [
+            "simple"
+          ],
+          "wordLimit": 1,
+          "explanationUz": "Matn oxirida difficult choices have become simple deb emasligi aytiladi."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Verify app build
+
+on:
+  push:
+    branches:
+      - integration/battlelab-merge
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Validate embedded Vocabulary script
+        run: |
+          node -e "const fs=require('node:fs');const h=fs.readFileSync('public/apps/vocabulary.html','utf8');const m=h.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)throw new Error('Vocabulary inline script not found');fs.writeFileSync('/tmp/vocabulary-inline.js',m[1]);"
+          node --check /tmp/vocabulary-inline.js
+      - name: Type-check and build
+        run: npm run build

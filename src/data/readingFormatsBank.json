@@ -1,0 +1,218 @@
+{
+  "note": "Original supplementary IELTS-style Reading practice created for QUESTHUBE. These are not Battle Lab source materials.",
+  "items": [
+    {
+      "type": "reading",
+      "id": "questhube-reading-b1-formats-01",
+      "level": "B1",
+      "title": "Why Cities Need Urban Trees",
+      "formatSet": [
+        "true_false_not_given",
+        "matching_headings",
+        "multi_select",
+        "sentence_completion",
+        "short_answer"
+      ],
+      "passage": "Urban trees do much more than make streets look attractive. During hot weather, their leaves provide shade and help cool the air. This can make walking more comfortable and reduce the amount of energy used by nearby buildings for air conditioning. Trees also absorb some rainwater, which may lower the pressure on drainage systems during heavy storms. However, planting trees in a city requires careful planning. Some species need more water than others, while their roots may damage pavements if they are planted in unsuitable locations. City planners therefore consider the local climate, available space and the needs of residents before choosing what to plant. In several neighborhoods, volunteers help care for young trees during their first years. Their work does not replace professional maintenance, but it can help newly planted trees survive. Researchers are also studying which species are likely to cope with warmer temperatures in the future. They caution that no single type of tree is suitable for every city. A successful urban tree programme combines scientific advice, long-term funding and public participation.",
+      "instructions": "Answer the questions using information from the passage. For True / False / Not Given, decide whether the statement agrees with the text.",
+      "questions": [
+        {
+          "format": "true_false_not_given",
+          "q": "Urban trees can help reduce the energy buildings use for cooling.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "explanationUz": "Matnda daraxtlar soyasi binolarning konditsioner uchun sarflaydigan energiyasini kamaytirishi mumkinligi aytilgan."
+        },
+        {
+          "format": "true_false_not_given",
+          "q": "All tree species need the same amount of water.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "explanationUz": "Matnda ayrim daraxt turlari boshqalariga qaraganda ko‘proq suv talab qilishi aytiladi."
+        },
+        {
+          "format": "true_false_not_given",
+          "q": "Volunteers are responsible for all professional tree maintenance.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "explanationUz": "Ko‘ngillilar yordami professional parvarishning o‘rnini bosmaydi."
+        },
+        {
+          "format": "matching_headings",
+          "q": "Choose the best heading for the paragraph about planning and choosing tree species.",
+          "options": [
+            "A. The importance of choosing suitable trees",
+            "B. A history of city parks",
+            "C. Why trees grow faster indoors",
+            "D. The cost of public transport"
+          ],
+          "items": [
+            {
+              "label": "Planning and species selection",
+              "answer": "A. The importance of choosing suitable trees"
+            }
+          ]
+        },
+        {
+          "format": "multi_select",
+          "q": "Choose TWO benefits of urban trees mentioned in the passage.",
+          "options": [
+            "They provide shade and cool the air",
+            "They remove the need for drainage systems",
+            "They can absorb some rainwater",
+            "They guarantee that storms will not happen",
+            "They make every building energy-free"
+          ],
+          "answers": [
+            "0",
+            "2"
+          ],
+          "explanationUz": "Daraxtlar havoni salqinlashtiradi va yomg‘ir suvining bir qismini shimadi."
+        },
+        {
+          "format": "sentence_completion",
+          "q": "Volunteers often help care for young trees during their first ______.",
+          "acceptedAnswers": [
+            "years",
+            "few years",
+            "first years"
+          ],
+          "wordLimit": 2,
+          "explanationUz": "Matnda 'during their first years' deb yozilgan."
+        },
+        {
+          "format": "short_answer",
+          "q": "Name TWO things city planners consider before selecting trees.",
+          "acceptedAnswers": [
+            "local climate available space",
+            "available space local climate",
+            "the local climate and available space",
+            "local climate and available space",
+            "the needs of residents and local climate",
+            "local climate and needs of residents"
+          ],
+          "wordLimit": 5,
+          "explanationUz": "Rejalashtiruvchilar iqlim, joy va aholining ehtiyojlarini hisobga oladi."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "questhube-reading-b2-formats-01",
+      "level": "B2",
+      "title": "The Rise of the Repair Economy",
+      "formatSet": [
+        "yes_no_not_given",
+        "matching_features",
+        "summary_completion",
+        "table_completion",
+        "matching_information"
+      ],
+      "passage": "For much of the twentieth century, many household products were designed to be replaced rather than repaired. In recent years, however, repair cafés, community workshops and independent technicians have attracted renewed interest. Supporters argue that repairing an item can extend its useful life and reduce the amount of waste sent to landfill. It may also help people develop practical skills and understand how everyday objects work. The movement faces several obstacles. Some modern devices are difficult to open without specialist tools, and replacement parts may be unavailable or expensive. Manufacturers differ in how much technical information they provide to independent repairers. A few companies have introduced programmes that make spare parts and instructions easier to obtain, while others say that safety and quality-control concerns limit what they can share. Researchers studying consumer behavior have found that convenience matters greatly. Even people who support repair in principle may choose a new product if repair takes too long or costs nearly as much as replacement. As a result, campaigners say that access to parts alone is not enough. They also call for clear information about repair costs, designs that can be opened without damage and local services that people can reach easily. The future of the repair economy is therefore likely to depend on cooperation between consumers, businesses and policymakers rather than on individual enthusiasm alone.",
+      "instructions": "Read the passage carefully. Use the exact information in the text; do not add outside assumptions.",
+      "questions": [
+        {
+          "format": "yes_no_not_given",
+          "q": "The writer suggests that convenience influences whether people choose to repair products.",
+          "options": [
+            "Yes",
+            "No",
+            "Not Given"
+          ],
+          "answer": "Yes",
+          "explanationUz": "Muallif qulaylik iste’molchi qaroriga katta ta’sir qilishini aytadi."
+        },
+        {
+          "format": "yes_no_not_given",
+          "q": "Every manufacturer refuses to provide technical information to independent repairers.",
+          "options": [
+            "Yes",
+            "No",
+            "Not Given"
+          ],
+          "answer": "No",
+          "explanationUz": "Kompaniyalarning yondashuvi turlicha: ayrimlari ma’lumot va ehtiyot qismlarni taqdim etadi."
+        },
+        {
+          "format": "matching_features",
+          "q": "Match each group with the view or action described in the passage.",
+          "options": [
+            "A. Provides spare parts and instructions more easily",
+            "B. Calls for accessible local repair services",
+            "C. Says safety and quality control limit information sharing"
+          ],
+          "items": [
+            {
+              "label": "Some manufacturers",
+              "answer": "A. Provides spare parts and instructions more easily"
+            },
+            {
+              "label": "Other manufacturers",
+              "answer": "C. Says safety and quality control limit information sharing"
+            },
+            {
+              "label": "Campaigners",
+              "answer": "B. Calls for accessible local repair services"
+            }
+          ]
+        },
+        {
+          "format": "summary_completion",
+          "q": "Repairing products can extend their useful life and reduce the amount of ______ sent to landfill.",
+          "acceptedAnswers": [
+            "waste"
+          ],
+          "wordLimit": 1,
+          "explanationUz": "Matnda 'reduce the amount of waste sent to landfill' deyiladi."
+        },
+        {
+          "format": "table_completion",
+          "q": "Complete the table: One obstacle to repair is that replacement parts may be unavailable or ______.",
+          "acceptedAnswers": [
+            "expensive"
+          ],
+          "wordLimit": 1,
+          "explanationUz": "Ehtiyot qismlar mavjud bo‘lmasligi yoki qimmat bo‘lishi mumkin."
+        },
+        {
+          "format": "matching_information",
+          "q": "Which part of the passage mentions the need for cooperation among different groups?",
+          "options": [
+            "Paragraph 1",
+            "Paragraph 2",
+            "Paragraph 3"
+          ],
+          "items": [
+            {
+              "label": "The concluding point about the future of repair",
+              "answer": "Paragraph 3"
+            }
+          ]
+        },
+        {
+          "format": "short_answer",
+          "q": "According to campaigners, name ONE design feature that can make repair easier.",
+          "acceptedAnswers": [
+            "designs that can be opened without damage",
+            "can be opened without damage",
+            "easy to open without damage"
+          ],
+          "wordLimit": 7,
+          "explanationUz": "Kampaniya tarafdorlari buyumlarni shikastlamasdan ochish mumkin bo‘lgan dizaynni taklif qiladi."
+        }
+      ]
+    }
+  ]
+}

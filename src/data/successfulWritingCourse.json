@@ -1,0 +1,294 @@
+{
+  "sourceTitle": "Successful Writing B2-C1",
+  "author": "Virginia Evans",
+  "publisher": "Express Publishing",
+  "sourcePages": 138,
+  "note": "Kurs tuzilishi foydalanuvchi taqdim etgan kitob mundarijasidagi 19 mavzuga asoslangan. Quyidagi izohlar, rejalar va mashq topshiriqlari QuestHubE uchun yangidan yozilgan; kitob matni yoki namunaviy javoblari ko‘chirilmagan.",
+  "units": [
+    {
+      "id": "sw-01",
+      "title": "Describing People",
+      "category": "Description",
+      "focus": "Odamning tashqi ko‘rinishi, xarakteri, odatlari va qiziqishlarini mantiqiy paragraflarda tasvirlash.",
+      "structure": [
+        "Introduction: kim haqida yozayotganingiz va uni qayerdan bilishingiz",
+        "Appearance: umumiy ko‘rinishdan aniq belgilarga o‘tish",
+        "Personality and behaviour: sifatlarni misol bilan asoslash",
+        "Hobbies and conclusion: qiziqishlar hamda shaxsiy taassurot"
+      ],
+      "task": "Describe a person who has had a positive influence on you. Include their appearance, personality, interests and the reasons they are important to you.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-02",
+      "title": "Describing Places / Buildings",
+      "category": "Description",
+      "focus": "Joy yoki binoning joylashuvi, umumiy ko‘rinishi, muhim tafsilotlari, muhiti va taassurotini tasvirlash.",
+      "structure": [
+        "Introduction: joy nomi, joylashuvi va tashrif sababi",
+        "Overall impression: umumiy ko‘rinish va muhit",
+        "Specific details: asosiy qismlar, qulayliklar va faoliyatlar",
+        "Conclusion: his-tuyg‘u va tavsiya"
+      ],
+      "task": "Describe a place in your country that visitors should explore. Explain what makes it special and what people can do there.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-03",
+      "title": "Describing Objects",
+      "category": "Description",
+      "focus": "Buyumning o‘lchami, shakli, materiali, rangi, kelib chiqishi, vazifasi va alohida xususiyatlarini aniq bayon qilish.",
+      "structure": [
+        "Introduction: buyumni tanishtirish va uning ahamiyati",
+        "Physical description: size, shape, colour and material",
+        "Use and special features: vazifasi, sifati va o‘ziga xos jihatlari",
+        "Conclusion: nima uchun muhimligi yoki tavsiya"
+      ],
+      "task": "Describe an object that you use regularly and would find difficult to replace. Explain its features and importance.",
+      "min": 160,
+      "max": 200
+    },
+    {
+      "id": "sw-04",
+      "title": "Describing Festivals / Ceremonies / Celebrations",
+      "category": "Description",
+      "focus": "Tadbirning sababi, vaqti, joyi, tayyorgarligi, jarayoni va ishtirokchilarning kayfiyatini tasvirlash.",
+      "structure": [
+        "Introduction: tadbir nomi, vaqti, joyi va sababi",
+        "Preparations: bezaklar, tayyorgarlik va ishtirokchilar",
+        "Main event: asosiy faoliyatlar va muhit",
+        "Conclusion: odamlarning taassurotlari"
+      ],
+      "task": "Describe a traditional celebration in your community. Explain how people prepare for it and what usually happens.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-05",
+      "title": "Instructions / Directions / Processes",
+      "category": "Functional writing",
+      "focus": "Ko‘rsatma, yo‘l-yo‘riq yoki jarayonni ketma-ket, tushunarli va noaniqliksiz tushuntirish.",
+      "structure": [
+        "Purpose: nima qilish yoki qayerga borish kerakligini aytish",
+        "Materials or starting point: zarur narsalar yoki boshlang‘ich joy",
+        "Ordered steps: first, next, after that, finally",
+        "Result and cautions: yakuniy natija va muhim eslatmalar"
+      ],
+      "task": "Write clear instructions for a new student explaining how to register for a course at your school or learning centre.",
+      "min": 160,
+      "max": 200
+    },
+    {
+      "id": "sw-06",
+      "title": "Narratives — Stories",
+      "category": "Narrative",
+      "focus": "Voqealarni vaqt tartibida bayon qilish, muhit yaratish, kutilmagan burilish va yakunni shakllantirish.",
+      "structure": [
+        "Opening: vaqt, joy va vaziyatni tanishtirish",
+        "Build-up: qahramonlar va muammoni kiritish",
+        "Main event: muhim voqea yoki burilish",
+        "Ending: natija va qisqa fikr"
+      ],
+      "task": "Write a story beginning with: 'I was certain that the day would be ordinary, but everything changed after one unexpected phone call.'",
+      "min": 200,
+      "max": 250
+    },
+    {
+      "id": "sw-07",
+      "title": "Witness Statements",
+      "category": "Formal / factual writing",
+      "focus": "Ko‘rilgan voqeani xolis, aniq va izchil tarzda, taxminlarni faktlardan ajratib bayon qilish.",
+      "structure": [
+        "Statement purpose: voqea va guvoh haqida qisqa ma’lumot",
+        "Chronology: vaqt bo‘yicha kuzatilgan holatlar",
+        "Specific observations: joy, odamlar va aniq tafsilotlar",
+        "Closing: faqat bevosita ma’lum bo‘lgan ma’lumot"
+      ],
+      "task": "Write a factual witness statement about a lost bag you noticed at a busy public place. Clearly separate what you saw from what you do not know.",
+      "min": 160,
+      "max": 200
+    },
+    {
+      "id": "sw-08",
+      "title": "Formal and Informal Letters",
+      "category": "Letters",
+      "focus": "Xat oluvchiga mos ohang, murojaat, maqsad, paragraf tuzilishi va yakuniy iboralarni tanlash.",
+      "structure": [
+        "Greeting and opening: Dear... va yozish maqsadi",
+        "Main paragraphs: zarur ma’lumotlar va tafsilotlar",
+        "Request / response: savol, taklif yoki munosabat",
+        "Closing: Yours faithfully / sincerely yoki Best wishes"
+      ],
+      "task": "Write two short versions of a letter about a cancelled event: one to the event organiser and one to a close friend. Adapt the tone to each reader.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-09",
+      "title": "Transactional Letters",
+      "category": "Letters",
+      "focus": "Shikoyat, so‘rov, ariza, taklif yoki minnatdorchilik kabi amaliy maqsadli xatlarni yozish.",
+      "structure": [
+        "Opening: xat sababi va maqsadi",
+        "Details: vaziyatni aniq tushuntirish",
+        "Action: so‘rov, yechim yoki kutilayotgan javob",
+        "Closing: muloyim va mos yakun"
+      ],
+      "task": "Write a formal letter to a training centre asking for information about its advanced English course, including schedule, fees and entry requirements.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-10",
+      "title": "For and Against Essays",
+      "category": "Essays",
+      "focus": "Mavzuning ijobiy va salbiy tomonlarini teng va asosli ko‘rib chiqish.",
+      "structure": [
+        "Introduction: mavzuni betaraf tanishtirish",
+        "Body 1: advantages with explanation and example",
+        "Body 2: disadvantages with explanation and example",
+        "Conclusion: asosiy tomonlarni jamlash"
+      ],
+      "task": "Some people believe that studying abroad is the best way to learn a language. Discuss the advantages and disadvantages.",
+      "min": 220,
+      "max": 260
+    },
+    {
+      "id": "sw-11",
+      "title": "Opinion Essays",
+      "category": "Essays",
+      "focus": "Aniq pozitsiyani bildirish, fikrni dalillar va misollar bilan rivojlantirish.",
+      "structure": [
+        "Introduction: mavzuni qayta ifodalash va pozitsiya",
+        "Body 1: birinchi asosiy sabab va dalil",
+        "Body 2: ikkinchi sabab yoki qarshi fikrga javob",
+        "Conclusion: pozitsiyani jamlash"
+      ],
+      "task": "Do you agree or disagree that schools should teach practical life skills alongside academic subjects?",
+      "min": 220,
+      "max": 260
+    },
+    {
+      "id": "sw-12",
+      "title": "Providing Solutions to Problems Essays",
+      "category": "Essays",
+      "focus": "Muammoning sabablarini aniqlash va amalga oshirish mumkin bo‘lgan yechimlarni taklif qilish.",
+      "structure": [
+        "Introduction: muammoni belgilash",
+        "Body 1: asosiy sabablar va oqibatlar",
+        "Body 2: aniq yechimlar va ularning foydasi",
+        "Conclusion: eng muhim choralarni jamlash"
+      ],
+      "task": "Many cities are experiencing increasing traffic congestion. What are the main causes, and what measures could help solve this problem?",
+      "min": 220,
+      "max": 260
+    },
+    {
+      "id": "sw-13",
+      "title": "Discursive Essays",
+      "category": "Essays",
+      "focus": "Murakkab masalani bir nechta nuqtayi nazardan tahlil qilish va muvozanatli xulosa chiqarish.",
+      "structure": [
+        "Introduction: masalani va muhokama doirasini tanishtirish",
+        "Body 1: birinchi nuqtayi nazar va dalillar",
+        "Body 2: muqobil nuqtayi nazar va dalillar",
+        "Conclusion: tahlilga asoslangan yakuniy qarash"
+      ],
+      "task": "Some people prefer working from home, while others believe that offices create better working conditions. Discuss both views and give your opinion.",
+      "min": 230,
+      "max": 270
+    },
+    {
+      "id": "sw-14",
+      "title": "News Reports",
+      "category": "Reports",
+      "focus": "Yangilikni muhim faktlardan boshlab, keyin tafsilotlar, bayonotlar va kontekst bilan yoritish.",
+      "structure": [
+        "Headline: qisqa va mazmunli sarlavha",
+        "Lead: who, what, when, where and why",
+        "Details: voqea tafsilotlari va ishonchli bayonotlar",
+        "Background: kontekst va keyingi rivojlanish"
+      ],
+      "task": "Write a news report about a community project that has recently improved a public space in your town.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-15",
+      "title": "Assessing Good and Bad Points",
+      "category": "Evaluation",
+      "focus": "Biror reja, xizmat yoki tajribaning kuchli va zaif tomonlarini mezonlar asosida baholash.",
+      "structure": [
+        "Introduction: baholanayotgan narsa va kontekst",
+        "Positive points: afzalliklar va dalillar",
+        "Negative points: kamchiliklar va ularning ta’siri",
+        "Overall assessment: asoslangan umumiy baho"
+      ],
+      "task": "Evaluate the advantages and disadvantages of using a mobile application to study a foreign language.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-16",
+      "title": "Survey Reports",
+      "category": "Reports",
+      "focus": "So‘rov ma’lumotlarini guruhlash, asosiy tendensiyalarni ko‘rsatish va natijalarni xolis sharhlash.",
+      "structure": [
+        "Introduction: survey maqsadi va ishtirokchilar",
+        "Findings: asosiy natijalar va taqqoslashlar",
+        "Interpretation: kuzatilgan tendensiyalar",
+        "Conclusion / recommendations: qisqa xulosa va tavsiyalar"
+      ],
+      "task": "Write a report for your school describing the results of a survey about students' preferred ways of learning English. Include findings and two recommendations.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-17",
+      "title": "Reporting Experiences",
+      "category": "Narrative / report",
+      "focus": "Shaxsiy tajribani voqealar ketma-ketligi, muhim tafsilotlar va o‘rganilgan saboq bilan bayon qilish.",
+      "structure": [
+        "Introduction: tajriba qachon va nima sababdan yuz bergani",
+        "Sequence: asosiy bosqichlar va voqealar",
+        "Reflection: qiyinchiliklar va kutilmagan holatlar",
+        "Conclusion: natija va olingan saboq"
+      ],
+      "task": "Report on a learning experience that challenged you. Describe what happened, how you responded and what you learned.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-18",
+      "title": "Articles",
+      "category": "Articles",
+      "focus": "Maqolani qiziqarli sarlavha va kirish bilan boshlash, o‘quvchiga bevosita murojaat qilish va fikrlarni ravon rivojlantirish.",
+      "structure": [
+        "Title and hook: diqqatni tortuvchi sarlavha va kirish",
+        "Main points: kichik mavzular va misollar",
+        "Reader engagement: savol, murojaat yoki tavsiya",
+        "Conclusion: esda qoladigan yakun"
+      ],
+      "task": "Write an article for a youth magazine titled 'Small Habits That Make Learning More Effective'. Give practical examples.",
+      "min": 180,
+      "max": 220
+    },
+    {
+      "id": "sw-19",
+      "title": "Reviews",
+      "category": "Reviews",
+      "focus": "Kitob, film, joy yoki xizmatni qisqacha tanishtirish, muhim jihatlarini baholash va tavsiya berish.",
+      "structure": [
+        "Introduction: nima haqida review yozilayotganini aytish",
+        "Description: mazmun yoki asosiy xususiyatlar",
+        "Evaluation: kuchli va zaif tomonlar",
+        "Recommendation: kimga tavsiya etishingiz va nima uchun"
+      ],
+      "task": "Write a review of a film, book or educational service that you would recommend to other students. Support your opinion with specific reasons.",
+      "min": 180,
+      "max": 220
+    }
+  ]
+}

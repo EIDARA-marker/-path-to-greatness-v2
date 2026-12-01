@@ -36,6 +36,8 @@ export default function Battle(){
   const [remaining,setRemaining]=useState(0);
   const [restoredRoomId,setRestoredRoomId]=useState<string|null>(null);
   const [busy,setBusy]=useState(false);
+  const [quickSearching,setQuickSearching]=useState(false);
+  const [autoStartRequested,setAutoStartRequested]=useState<string|null>(null);
   const [notice,setNotice]=useState("");
 
   const isHost=!!user&&room?.host_id===user.id;
@@ -187,6 +189,34 @@ export default function Battle(){
     setQuestionOrder(1);setQuestion(null);setAnswerResult(null);setDone(false);setRestoredRoomId(null);await loadRoom();
   };
 
+  const quickMatch=async()=>{
+    if(!client||!user)return;
+    setQuickSearching(true);setNotice("Sizga mos raqib qidirilmoqda...");
+    const {data,error}=await client.rpc("battle_quick_match",{
+      p_mode:mode,
+      p_unit_ids:mode==="grammar"?[]:selectedUnitIds.map(Number),
+      p_topic_ids:mode==="vocabulary"?[]:selectedTopicIds.map(Number),
+      p_question_count:questionCount,
+      p_time_limit_seconds:timeLimit
+    });
+    setQuickSearching(false);
+    if(error){setNotice(error.message||"Tezkor raqib topilmadi.");return;}
+    const result=asRows(data)[0]??data;
+    if(result?.room_id){
+      setRoomId(result.room_id);
+      setRoomCode("");
+      setQuestion(null);setAnswerResult(null);setDone(false);
+      setQuestionOrder(1);setRestoredRoomId(null);
+      setNotice(result.matched?"Raqib topildi! Jang boshlanishga tayyor.":"Raqib qidirilmoqda. Oyna ochiq tursin.");
+    }
+  };
+
+  useEffect(()=>{
+    if(!client||!roomId||!room||room.status!=="waiting"||!room.is_quick||!isHost||!allReady||busy||autoStartRequested===roomId)return;
+    setAutoStartRequested(roomId);
+    void startMatch();
+  },[client,roomId,room?.status,room?.is_quick,isHost,allReady,busy,autoStartRequested,startMatch]);
+
   const submitAnswer=async(value:string)=>{
     if(!client||!roomId||!question||answerResult)return;
     setAnswer(value);setBusy(true);
@@ -240,6 +270,7 @@ export default function Battle(){
           <label className="battle-label">Xona turi<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">Ochiq</option><option value="private">Yopiq</option></select></label>
         </div>
         <button className="battle-primary" disabled={busy||!canCreateRoom||((mode==="grammar"||mode==="mixed")&&!selectedTopicIds.length)} onClick={()=>void createRoom()}>{busy?"Yaratilmoqda...":"Xona yaratish"}</button>
+        <button className="battle-ghost" disabled={busy||quickSearching||!canCreateRoom||((mode==="grammar"||mode==="mixed")&&!selectedTopicIds.length)} onClick={()=>void quickMatch()}>{quickSearching?"Raqib qidirilmoqda...":"⚡ Tezkor raqib topish"}</button>
       </div>
       <div className="battle-panel">
         <h2><Users size={19}/> Xonaga qo‘shilish</h2>

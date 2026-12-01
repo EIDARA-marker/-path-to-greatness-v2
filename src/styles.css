@@ -308,6 +308,16 @@ header{height:62px;padding:0 15px}
 .mobileNav{width:100%;border-radius:17px 17px 0 0}
 }
 
+/* Clear, high-contrast task navigation for Reading and Speaking */
+.task-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 18px;padding:10px 12px;border:1px solid #4b4380;border-radius:14px;background:#15112d}
+.task-navigation button{min-height:42px;padding:9px 13px;border:1px solid #6558a8;border-radius:10px;background:#292052;color:#fff;font-weight:700}
+.task-navigation button:disabled{opacity:.38;cursor:not-allowed}
+.task-navigation span{color:#e9e4ff;font-size:13px;font-weight:800;white-space:nowrap}
+.skills-task-card h3{color:#fff;line-height:1.4}
+.skills-task-card p{color:#d0cbe2}
+.reading-passage>p{color:#f0edfa}
+.reading-question h3{color:#f5f2ff}
+@media(max-width:560px){.task-navigation{gap:6px;padding:8px}.task-navigation button{font-size:11px;padding:8px 9px}.task-navigation span{font-size:11px}}
 /* Dedicated Reading and Speaking practice */
 .skills-practice{max-width:980px;margin:0 auto;padding-bottom:120px}
 .skills-heading{margin:20px 0 24px}
@@ -600,3 +610,51 @@ header{height:62px;padding:0 15px}
 .messenger-chat-preview .messenger-preview{padding-right:3px}
 
 .messenger-read-status{font-size:11px;letter-spacing:-1px;color:#7293ac;margin-left:4px}.messenger-bubble.mine .messenger-read-status{color:#3485dc}
+
+/* DTM exam module */
+.dtm-exam,.dtm-home{max-width:760px}
+.dtm-clock{display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #594b7e;border-radius:12px;background:#17122c;color:#c8ff72;font-variant-numeric:tabular-nums}
+.dtm-prompt{font-size:17px;line-height:1.65;white-space:pre-wrap;margin:18px 0}
+.dtm-options{display:grid;gap:10px;margin:18px 0}
+.dtm-options button{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:14px;border:1px solid #39304f;border-radius:12px;background:#17132a;line-height:1.5}
+.dtm-options button b{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:#30264a;color:#c7ff69}
+.dtm-options button.selected{border-color:#a5ff32;background:#202b20}
+.dtm-question-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.dtm-question-nav button{display:flex;align-items:center;gap:7px;padding:11px 14px;border-radius:10px;background:#29213e}
+.dtm-question-nav button:disabled{opacity:.35;cursor:not-allowed}
+.dtm-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:14px 0}
+.dtm-grid button{padding:9px 0;border:1px solid #3a3151;border-radius:8px;background:#17132a;font-size:12px}
+.dtm-grid button.answered{background:#2c4322;border-color:#83c93e;color:#d8ffb0}
+.dtm-grid button.current{outline:2px solid #a5ff32;outline-offset:1px}
+.progress-track{height:6px;overflow:hidden;border-radius:9px;background:#332a48;margin:10px 0 16px}
+.progress-fill{height:100%;background:#a5ff32;transition:width .2s}
+.dtm-home .field-label{display:grid;gap:7px;margin:14px 0}
+.dtm-home select{width:100%;padding:12px;border-radius:10px;background:#17132a;color:#f5f0ff;border:1px solid #403653}
+@media(max-width:420px){.dtm-grid{grid-template-columns:repeat(9,minmax(0,1fr))}.dtm-grid button{padding:8px 0;font-size:11px}.dtm-clock{padding:8px 10px}}
+
+/* Unified XP / rank overview */
+.progression-card{margin:16px auto 24px;max-width:760px}
+.progression-xp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 6px}
+.progression-xp b{font-size:23px;color:#c8ff72}
+.progression-xp span,.progression-note{font-size:12px;color:#aaa3c1}
+.progression-ranks{display:flex;justify-content:space-between;gap:4px;color:#8f86aa;font-size:9px;margin-top:8px}
+.progression-note{display:flex;align-items:center;gap:6px;margin-top:12px}
+
+/* Admin-managed tournament cards */
+.tournament-list{display:grid;gap:14px;margin-top:14px}
+.tournament-card h2{margin:12px 0 6px}
+.tournament-meta{display:grid;gap:8px;margin:14px 0;color:#aaa3c1;font-size:12px}
+.tournament-meta span{display:flex;align-items:center;gap:8px}
+
+
+/* QUESTHUBE winter backdrop for Reading only.
+   Keep Battle Lab-style task cards, buttons, sizes and positions unchanged. */
+.skills-practice{
+ background:
+  radial-gradient(ellipse 620px 360px at 8% 0%,#b9eaff24,transparent 72%),
+  radial-gradient(ellipse 520px 420px at 96% 12%,#5e9acb20,transparent 70%),
+  radial-gradient(circle at 14% 22%,#e9f8ff20 0 1px,transparent 2px),
+  radial-gradient(circle at 82% 38%,#e9f8ff18 0 1px,transparent 2px),
+  linear-gradient(180deg,#0d2035 0%,#091727 55%,#071321 100%);
+ border-radius:22px;
+}
