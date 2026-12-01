@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LugatQuest</title>
+<style>
+:root{--bg:#0b0d1a;--p:#141833;--p2:#1c2145;--t:#eef0ff;--m:#8f95c4;--a:#7c5cff;--b:#00e5ff;--g:#39ff88;--r:#ff4d79;--y:#ffd24d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(900px 500px at 10% -10%,#2a1b6e66,transparent),radial-gradient(700px 500px at 100% 0,#00e5ff22,transparent),var(--bg);min-height:100vh}
+h1{font-size:26px;margin:8px 0 12px;background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:6px 0}
+#app{max-width:640px;margin:auto;padding:12px 14px 96px}
+.card{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid #ffffff14;border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 8px 30px #0006}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--a),#4f8cff);box-shadow:0 0 18px #7c5cff55;font-size:15px;cursor:pointer}
+.btn.s{background:var(--p2);box-shadow:none;border:1px solid #ffffff22}
+.btn.big{width:100%;margin:6px 0}
+.btn.opt{display:block;width:100%;margin:8px 0;text-align:left;background:var(--p2);box-shadow:none;border:1px solid #ffffff22}
+.btn.good{background:linear-gradient(135deg,#12c46a,var(--g));color:#04210f}
+.btn.bad{background:linear-gradient(135deg,#d6285a,var(--r))}
+.btn:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid #ffffff2a;background:var(--p);color:var(--t);border-radius:99px;padding:8px 13px;font-size:14px}
+.chip.on{background:linear-gradient(135deg,var(--a),var(--b));color:#06081a;font-weight:700;border-color:transparent}
+.bar{height:10px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:8px 0;flex:1}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--g));box-shadow:0 0 12px var(--b);border-radius:9px;transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.unit{cursor:pointer;margin:0}.unit b{display:block;margin:4px 0;font-size:14px}
+.lvl{background:linear-gradient(135deg,var(--y),#ff9a3d);color:#2a1700;font-weight:800;padding:4px 10px;border-radius:10px}
+.m,small{color:var(--m)}
+.wr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid #ffffff10}
+.ic{background:none;border:0;font-size:20px;color:var(--t)}
+.c{text-align:center}
+.fc{text-align:center;min-height:240px;cursor:pointer;animation:pop .3s}
+.fc h2{font-size:32px}
+@keyframes pop{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}
+.top{display:flex;align-items:center;gap:10px}
+input,textarea{width:100%;background:var(--bg);border:1px solid #ffffff2a;border-radius:12px;color:var(--t);padding:11px;font-size:16px;margin-top:4px}
+label{display:block;font-size:13px;color:var(--m);margin:8px 0}
+.big-in{font-size:20px;text-align:center;margin:8px 0}
+.fb{text-align:center;font-weight:700;margin-top:10px}.fb.good{border-color:var(--g);color:var(--g)}.fb.bad{border-color:var(--r);color:var(--r)}
+.xp{color:var(--y);font-size:22px;font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0b0d1af2;backdrop-filter:blur(10px);border-top:1px solid #ffffff1a;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--m);padding:8px 0;font-size:11px}
+nav button b{display:block;font-size:20px}nav button.on{color:var(--b)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--p2);border:1px solid var(--b);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:40}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.gc{min-height:70px;border-radius:14px;border:1px solid #ffffff2a;background:var(--p2);color:var(--t);font-size:14px;padding:6px;font-weight:600}.gc.on{border-color:var(--b);box-shadow:0 0 12px var(--b)}.gc.dn{background:#12c46a33;border-color:var(--g);color:var(--g)}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.ch{display:flex;gap:6px;align-items:flex-end;height:84px;margin:8px 0}.ch div{flex:1;text-align:center}.ch i{display:block;background:linear-gradient(var(--b),var(--a));border-radius:5px 5px 0 0}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.mc{width:100%;max-width:420px;max-height:90vh;overflow:auto;margin:0}
+
+body{transition:background .4s}
+body[data-s=test]{--a:#ff9a3d;--b:#ffd24d;--g:#ffd24d;--bg:#140f08;--p:#221808;--p2:#2e2010;background:radial-gradient(800px 500px at 90% -10%,#ff9a3d33,transparent),var(--bg)}
+body[data-s=test] .card{border-radius:6px;border:1px solid #ff9a3d44;border-left:5px solid #ff9a3d}
+body[data-s=test] h1,body[data-s=test] h2{font-family:Georgia,serif;letter-spacing:.5px}
+body[data-s=build]{--a:#12c46a;--b:#b6ff3d;--g:#b6ff3d;--bg:#07140e;--p:#0d2018;--p2:#133023;background:radial-gradient(700px 500px at 0 -10%,#12c46a33,transparent),var(--bg)}
+body[data-s=build] .card{border-radius:28px;border:1px dashed #b6ff3d55}
+body[data-s=build] .chip{border-style:dashed;border-radius:10px;font-size:17px;padding:11px 15px}
+body[data-s=read]{color-scheme:light;--bg:#f6efe0;--p:#fffaf0;--p2:#efe4cc;--t:#2b2418;--m:#7a6a4f;--a:#b5651d;--b:#8a4b12;--g:#8a4b12;background:var(--bg)}
+body[data-s=read] nav{background:#fffaf0f2;border-top:1px solid #0002}
+body[data-s=read] .card{border:1px solid #8a4b1233;box-shadow:0 4px 16px #8a4b1218}
+body[data-s=read] .rd p,body[data-s=read] .rd h3{font-family:Georgia,"Times New Roman",serif}
+body[data-s=read] .rd p{font-size:17px;line-height:1.9}
+body[data-s=read] .btn.opt,body[data-s=read] .chip{color:var(--t)}
+body[data-s=game],body[data-s=play]{--a:#ff2fd0;--b:#00f0ff;--g:#c6ff00;--bg:#08030f;--p:#150a24;--p2:#1f1036;background:radial-gradient(700px 500px at 100% -10%,#ff2fd044,transparent),radial-gradient(600px 500px at 0 100%,#00f0ff22,transparent),var(--bg)}
+body[data-s=game] .card,body[data-s=play] .card{border:1px solid #ff2fd088;box-shadow:0 0 22px #ff2fd033}
+body[data-s=game] h1,body[data-s=play] h1,body[data-s=game] h2,body[data-s=play] h2{font-family:"Courier New",monospace;text-transform:uppercase;text-shadow:0 0 12px #00f0ff88}
+body[data-s=speak]{--a:#ff4d6d;--b:#ffb3c1;--g:#ff758f;--bg:#12060b;--p:#2a0e18;--p2:#3a1522;background:radial-gradient(700px 500px at 50% -10%,#ff4d6d44,transparent),var(--bg)}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 #ff4d6d77}50%{box-shadow:0 0 0 14px #ff4d6d00}}
+body[data-s=speak] .btn.big{border-radius:50px;padding:16px;animation:pl 2s infinite}
+body[data-s=home]{--a:#14b8a6;--b:#5eead4;--g:#a7f3d0;--bg:#041512;--p:#0a2723;--p2:#0f3631;background:radial-gradient(900px 600px at 20% -10%,#14b8a655,transparent),radial-gradient(600px 500px at 100% 20%,#a7f3d022,transparent),var(--bg)}
+body[data-s=home] .card{border-radius:26px;border:1px solid #5eead433}
+body[data-s=learn]{--a:#3b82f6;--b:#fbbf24;--g:#fbbf24;--bg:#08101f;--p:#0e1b35;--p2:#14284d;background:linear-gradient(180deg,#0e1b35,var(--bg) 400px)}
+body[data-s=learn] .card{border-radius:8px;border:1px solid #fbbf2433;border-top:3px solid #fbbf24}
+body[data-s=learn] h1{font-family:Georgia,serif}
+body[data-s=review]{--a:#8b5cf6;--b:#c4b5fd;--g:#a78bfa;--bg:#0d0a1f;--p:#171233;--p2:#201a46;background:radial-gradient(800px 600px at 50% 0,#8b5cf633,transparent),var(--bg)}
+body[data-s=review] .card{border-radius:30px;backdrop-filter:blur(8px);border:1px solid #c4b5fd33}
+body[data-s=set]{--a:#94a3b8;--b:#cbd5e1;--g:#94a3b8;--bg:#101215;--p:#1a1d22;--p2:#23272e;background:var(--bg)}
+body[data-s=set] .card{border-radius:10px;box-shadow:none}
+</style></head><body>
+<div id="app"></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
+<script>
+const SEED=`70|Prefixes: changing meaning
+unhappy=baxtsiz, xafa
+dishonest=insofsiz, yolg‘onchi
+impossible=imkonsiz
+incorrect=noto‘g‘ri
+irregular=tartibsiz
+illegal=noqonuniy
+uncomfortable=noqulay
+unnecessary=keraksiz
+unusual=g‘ayrioddiy
+unexpected=kutilmagan
+unbelievable=ishonib bo‘lmaydigan
+unable to=qila olmaydigan
+unfit=sog‘lom holatda bo‘lmagan
+unlucky=omadsiz
+unlikely=ehtimoli kam
+unfair=adolatsiz
+disagree=fikriga qo‘shilmaslik
+disappear=yo‘qolmoq
+unlock=qulfini ochmoq
+get undressed=kiyimlarini yechmoq
+get dressed=kiyinmoq
+unpack=yukni ochmoq
+overcharge=ortiqcha haq olmoq
+misunderstand=noto‘g‘ri tushunmoq
+mishear=noto‘g‘ri eshitmoq
+rewrite=qayta yozmoq
+71|Suffixes: forming nouns
+invention=ixtiro
+discussion=muhokama
+translation=tarjima
+relaxation=dam olish, bo‘shashish
+improvement=yaxshilanish
+government=hukumat
+management=boshqaruv
+development=rivojlanish
+weakness=zaiflik
+happiness=baxt
+illness=kasallik
+fitness=jismoniy chiniqqanlik
+stupidity=ahmoqlik
+popularity=mashhurlik
+similarity=o‘xshashlik
+ability=qobiliyat
+inability=qobiliyatsizlik
+dancer=raqqos
+director=rejissyor, direktor
+artist=rassom
+singer=qo‘shiqchi
+translator=tarjimon
+economist=iqtisodchi
+footballer=futbolchi
+actor=aktyor
+scientist=olim
+72|Suffixes: forming adjectives
+musical=musiqiy
+political=siyosiy
+electrical=elektrga oid
+personal=shaxsiy
+annual=yillik
+national=milliy
+cultural=madaniy
+traditional=an’anaviy
+normal=odatiy
+enjoyable=yoqimli
+comfortable=qulay
+suitable=mos
+reliable=ishonchli
+fashionable=zamonaviy
+reasonable=oqilona
+sociable=kirishimli
+unforgettable=unutilmas
+colourful=rang-barang
+helpful=yordam beradigan
+peaceful=tinch
+useful=foydali
+useless=foydasiz
+painful=og‘riqli
+painless=og‘riqsiz
+careful=ehtiyotkor
+careless=beparvo
+73|Compound nouns
+ice hockey=muz ustida xokkey
+public transport=jamoat transporti
+campsite=kemping joyi
+babysitter=bolaga qarovchi
+income tax=daromad solig‘i
+mother tongue=ona tili
+travel agent=sayohat agenti
+full stop=nuqta
+haircut=soch oldirish
+crossroads=chorraha
+hairdresser=sartarosh
+sunglasses=quyosh ko‘zoynagi
+hairdryer=fen
+wheelchair=nogironlar aravachasi
+cashpoint=bankomat
+traffic lights=svetofor
+toothpaste=tish pastasi
+chest of drawers=tortmali shkaf
+toothbrush=tish cho‘tkasi
+earrings=zirak
+airport=aeroport
+airline=aviakompaniya
+bus driver=avtobus haydovchisi
+ID card=shaxsni tasdiqlovchi guvohnoma
+bus stop=avtobus bekati
+credit card=kredit karta
+bus station=avtovokzal
+birthday card=tug‘ilgan kun tabriknomasi
+74|Word partners
+spend time=vaqt o‘tkazmoq
+miss the bus=avtobusga kechikmoq
+make a serious injury=jiddiy jarohat yetkazmoq
+serious illness=jiddiy kasallik
+quite likely=ehtimoli ancha yuqori
+depend on=bog‘liq bo‘lmoq
+tell a joke=hazil aytmoq
+lose weight=vazn yo‘qotmoq
+put on weight=vazn orttirmoq
+go on a diet=parhez qilmoq
+predict the future=kelajakni bashorat qilmoq
+score a goal=gol urmoq
+alarm goes off=budilnik jiringlamoq
+fall in love=sevib qolmoq
+expect a baby=farzand kutmoq
+large number=katta son
+limited choice=cheklangan tanlov
+small amount=oz miqdor
+large amount=katta miqdor
+wide choice=keng tanlov
+wide vocabulary=keng lug‘at boyligi
+limited vocabulary=cheklangan lug‘at boyligi
+loud noise=baland shovqin
+great importance=katta ahamiyat
+great fun=katta zavq
+heavy traffic=tirband transport oqimi
+light traffic=transport qatnovi kam
+terribly sorry=juda afsusda
+well aware=yaxshi xabardor
+vitally important=nihoyatda muhim
+fast asleep=qattiq uxlayotgan
+wide awake=butunlay uyg‘oq
+75|Fixed phrases
+out of the blue=kutilmaganda
+ring a bell=tanish tuyulmoq
+make up your mind=bir qarorga kelmoq
+get rid of=qutulmoq
+just about to=hozir ... qilmoqchi bo‘lmoq
+burst into tears=yig‘lab yubormoq
+apart from=...dan tashqari
+in four days’ time=to‘rt kundan keyin
+the week before last=o‘tgan haftadan oldingi hafta
+so far=hozirgacha
+at once=darhol
+right away=shu zahoti
+straight away=darhol
+night after night=kechadan kechaga
+day after day=kundan kunga
+now and again=vaqti-vaqti bilan
+now and then=ba’zan
+one or two=bir-ikki
+peace and quiet=tinchlik va osoyishtalik
+up and down=yuqoriga va pastga
+once or twice=bir-ikki marta
+sooner or later=ertami-kechmi
+If I were you=men sizning o‘rningizda bo‘lsam
+in general=umuman olganda
+on the whole=umuman olganda
+for instance=masalan
+by the way=aytgancha
+to be honest=rostini aytsam
+76|Fixed phrases in conversation
+I’ve no idea=hech qanday fikrim yo‘q
+That depends=bu vaziyatga bog‘liq
+Why not?=nega endi?
+Not really=unchalik emas
+What for?=nima maqsadda?
+No way=aslo mumkin emas
+no chance=imkon yo‘q
+I suppose so=shunday bo‘lsa kerak
+I couldn’t believe my eyes!=ko‘zlarimga ishonmadim!
+You must be joking=hazillashayotgan bo‘lsangiz kerak
+I don’t believe it=bunga ishonmayman
+You’re kidding=hazillashyapsiz
+have a word with=...bilan gaplashib olmoq
+you know=bilasizmi
+pay attention=e’tibor bermoq
+that sort of thing=shunga o‘xshash narsalar
+in that case=unday bo‘lsa
+feel bad about=...dan o‘zini yomon his qilmoq
+can’t help it=o‘zini tiya olmaslik
+wait and see=kutib ko‘rmoq
+what if=agar ... bo‘lsa-chi
+change your mind=fikrini o‘zgartirmoq
+sort of=qandaydir, go‘yo
+kind of=biroz, qandaydir
+77|Verb or adjective + preposition
+agree with=...ga qo‘shilmoq
+worry about=...dan xavotir olmoq
+be satisfied with=...dan mamnun bo‘lmoq
+spend money on=...ga pul sarflamoq
+think of=...haqida o‘ylamoq
+belong to=...ga tegishli bo‘lmoq
+translate into=...ga tarjima qilmoq
+complain to someone about=biror kishiga ... haqida shikoyat qilmoq
+concentrate on=...ga diqqatni jamlamoq
+rely on=...ga tayanmoq
+shout to=...ga ovozini yetkazish uchun baqirmoq
+shout at=...ga jahli bilan baqirmoq
+throw to=...ga otib bermoq
+throw at=...ga qarata otmoq
+good at=...da yaxshi
+bad at=...da yomon
+afraid of=...dan qo‘rqadigan
+fond of=...ni yoqtiradigan
+similar to=...ga o‘xshash
+different from=...dan farqli
+interested in=...ga qiziqqan
+aware of=...dan xabardor
+tired of=...dan charchagan, bezgan
+mad about=...ga juda qiziqqan
+short of=...yetishmayotgan
+something wrong with=...da nimadir noto‘g‘ri
+78|Prepositional phrases
+by mistake=adashib
+by hand=qo‘lda
+by chance=tasodifan
+by accident=bilmasdan
+on purpose=ataylab
+on the phone=telefonda
+on strike=ish tashlashda
+on display=namoyishda
+on fire=yonayotgan
+on board=transport ichida, bortda
+in a hurry=shoshilib
+in detail=batafsil
+in future=kelajakda
+in tears=ko‘z yosh to‘kib
+on time=o‘z vaqtida
+in time=ulgurib, vaqtida
+in the end=oxir-oqibat
+at the end=oxirida
+in business=biznesda
+on business=ish yuzasidan
+out-of-date=eskirgan
+up-to-date=zamonaviy, eng so‘nggi
+in a moment=bir lahzadan keyin
+in a minute=bir daqiqadan keyin
+at the moment=hozirda
+right now=ayni hozir
+79|Phrasal verbs 1: form and meaning
+fall over=yiqilib tushmoq
+find out=aniqlamoq, bilib olmoq
+give away=tekinga bermoq, sirni oshkor qilmoq
+look up=lug‘atdan qidirmoq
+sort out=hal qilmoq, tartibga solmoq
+get on with=...bilan yaxshi chiqishmoq
+wake up=uyg‘onmoq
+save up=pul yig‘moq
+hurry up=shoshilmoq
+lie down=yotmoq
+take back=qaytarib olmoq
+put back=joyiga qaytarmoq
+go back=qaytib bormoq
+give up=taslim bo‘lmoq, tashlamoq
+carry on=davom ettirmoq
+put up=joylashtirmoq, ko‘tarmoq
+take on=zimmasiga olmoq
+go away=ketmoq
+pick up=olib ketmoq, ko‘tarib olmoq
+put something on=kiymoq, yoqmoq
+switch something on=yoqmoq
+80|Phrasal verbs 2: grammar and style
+get in=kirmoq
+hold on=kutib turmoq
+break down=buzilib qolmoq
+call for=talab qilmoq
+set off=yo‘lga chiqmoq
+put on=kiymoq
+turn on=yoqmoq
+take off=yechmoq, uchib ketmoq
+turn off=o‘chirmoq
+look after=g‘amxo‘rlik qilmoq
+break into=buzib kirmoq
+leave something out=tushirib qoldirmoq
+omit=tushirib qoldirmoq
+make something up=to‘qib chiqarmoq
+invent=ixtiro qilmoq
+put something off=kechiktirmoq
+postpone=kechiktirmoq
+turn someone/something down=rad etmoq
+reject=rad etmoq
+hang around=bekor yurmoq
+hand something out=tarqatmoq
+get over something=yengib o‘tmoq, tuzalmoq
+81|Make, do and take: uses and phrases
+make a mistake=xato qilmoq
+do homework=uy vazifasini bajarmoq
+take a photo=suratga olmoq
+do housework=uy ishlarini qilmoq
+make an effort=harakat qilmoq
+make noise=shovqin qilmoq
+take a shower=dush qabul qilmoq
+do a course=kursda o‘qimoq
+take a course=kursda qatnashmoq
+take/have a look=qarab ko‘rmoq
+do exercise=mashq qilmoq
+make a decision=qaror qabul qilmoq
+make friends with=...bilan do‘stlashmoq
+do your hair=sochni turmaklamoq
+do your best=qo‘lingizdan kelganicha harakat qilmoq
+take out=tashqariga olib chiqmoq
+take it easy=xotirjam bo‘lmoq
+take things easy=o‘zini qiynamaslik
+take a break=tanaffus qilmoq
+82|Key verbs: give, keep and miss
+give someone a headache=birovning boshini og‘ritmoq
+give someone an appetite=ishtahasini ochmoq
+give someone an idea=fikr bermoq
+give advice=maslahat bermoq
+give a shock=hayratga solmoq
+give a speech=nutq so‘zlamoq
+give a lecture=ma’ruza o‘qimoq
+give someone a ring=qo‘ng‘iroq qilmoq
+give someone a hand=yordam bermoq
+give someone a hug=quchoqlamoq
+give someone a push=turtki bermoq
+keep right=o‘ng tomondan yurmoq
+keep quiet=jim turmoq
+keep someone warm=kimnidir issiq tutmoq
+keep fit=jismoniy formani saqlamoq
+keep on doing something=biror ishni davom ettiravermoq
+keep losing=yo‘qotavermoq
+keep getting=olavermoq
+keep interrupting=gapni bo‘lavermoq
+keep in touch=aloqada bo‘lmoq
+keep a secret=sir saqlamoq
+keep something up=davom ettirmoq
+keep it up=shu zaylda davom etmoq
+miss someone=kimnidir sog‘inmoq
+miss a chance=imkoniyatni qo‘ldan boy bermoq
+miss an opportunity=imkoniyatni boy bermoq
+miss the rush hour=tig‘iz vaqtni o‘tkazib yubormoq
+83|Get: uses, phrases and phrasal verbs
+get=olmoq; yetib bormoq; bo‘lmoq; tushunmoq
+get to sleep=uxlab qolmoq
+get together=uchrashmoq, yig‘ilmoq
+get something wrong=biror narsani noto‘g‘ri tushunmoq
+get worse=yomonlashmoq
+get better=yaxshilanmoq
+get rid of=qutulmoq
+get to know=tanishib olmoq
+get out=tashqariga chiqmoq
+get back=qaytmoq
+get in=kirmoq
+get up=o‘rindan turmoq
+84|Go: meanings and expressions
+go shopping=xarid qilgani bormoq
+go sightseeing=diqqatga sazovor joylarni tomosha qilmoq
+go swimming=suzishga bormoq
+go clubbing=klublarga bormoq
+go out for a walk=sayrga chiqmoq
+go out for a drive=mashinada aylanib kelmoq
+go out for a drink=ichimlik ichgani chiqmoq
+go out for a meal=ovqatlanishga chiqmoq
+go out for a picnic=piknikka chiqmoq
+go grey=sochi oqarib bormoq
+go bald=sochi to‘kilib kal bo‘lib qolmoq
+go deaf=kar bo‘lib qolmoq
+go blind=ko‘r bo‘lib qolmoq
+go mad=aqldan ozmoq
+go on=davom etmoq, sodir bo‘lmoq
+go out=tashqariga chiqmoq
+go on to=keyin ...ga o‘tmoq
+go well=yaxshi ketmoq
+go badly=yomon ketmoq
+go wrong=noto‘g‘ri ketmoq
+go for=tanlamoq, intilmoq
+How’s it going?=ishlar qalay?
+go and get=borib olib kelmoq
+85|The senses
+sight=ko‘rish
+hearing=eshitish
+taste=ta’m bilish
+smell=hid bilish
+touch=teginish, sezish
+look=ko‘rinmoq
+sound=eshitilmoq
+feel=his qilmoq, sezilmoq
+look like=...ga o‘xshamoq
+sound like=...dek eshitilmoq
+smell of=... hidi kelmoq
+feel like=...dek tuyulmoq
+seem=tuyulmoq
+appear=ko‘rinmoq
+see=ko‘rmoq
+watch=tomosha qilmoq
+hear=eshitmoq
+listen=tinglamoq
+86|Uncountable nouns
+rubbish=axlat
+news=yangiliklar
+advice=maslahat
+pocket money=cho‘ntak puli
+equipment=jihozlar
+furniture=mebel
+scenery=manzara
+knowledge of=...haqidagi bilim
+make progress=rivojlanmoq
+room=joy, bo‘sh joy
+toast=qovurilgan non
+behaviour=xulq-atvor
+bin=axlat qutisi
+tent=chodir
+sleeping bag=uxlash qopi
+torch=fonar
+experience=tajriba
+experiences=boshdan kechirilgan voqealar
+chance=imkoniyat
+chances=ehtimollar
+a piece of=bir bo‘lak, dona
+a bit of=ozgina
+87|Verb constructions 1
+enjoy doing=biror ish qilishdan zavqlanmoq
+avoid doing=biror ish qilishdan qochmoq
+finish doing=biror ishni tugatmoq
+suggest doing=biror ishni taklif qilmoq
+mind doing=biror ish qilishga qarshi bo‘lmoq
+hope to do=qilishga umid qilmoq
+agree to do=qilishga rozi bo‘lmoq
+intend to do=qilishni niyat qilmoq
+offer to do=qilishni taklif qilmoq
+attempt to do=qilishga urinmoq
+promise to do=qilishga va’da bermoq
+demand to do=qilishni talab qilmoq
+ask for=so‘ramoq
+think of doing=qilishni o‘ylamoq
+blame someone for=kimnidir ... uchun ayblamoq
+insist on doing=qilishni talab qilmoq
+88|Verb constructions 2
+advise someone to do=birovga ... qilishni maslahat bermoq
+persuade someone to do=birovni ... qilishga ko‘ndirmoq
+warn someone that=birovni ... deb ogohlantirmoq
+remind someone that=birovga ...ligini eslatmoq
+realise that=...ligini anglamoq
+promise someone that=birovga ... deb va’da bermoq
+suggest that=...ni taklif qilmoq
+mention that=...ni aytib o‘tmoq
+notice=payqamoq
+recommend=tavsiya qilmoq
+expect=kutmoq
+tell=aytmoq, xabar bermoq
+convince someone=birovni ishontirmoq
+ask someone to do=birovdan ... qilishni so‘ramoq
+want someone to do=birovning ... qilishini xohlamoq
+remind someone to do=birovga ... qilishni eslatmoq
+help someone to do=birovga ... qilishda yordam bermoq
+encourage someone to do=birovni ... qilishga undamoq
+89|Adjectives
+marvellous=ajoyib
+terrific=juda zo‘r
+wonderful=ajoyib
+amazing=hayratlanarli
+awful=juda yomon
+dreadful=dahshatli
+delighted=juda xursand
+tiny=juda kichkina
+huge=ulkan
+enormous=nihoyatda katta
+fascinating=juda qiziqarli
+exhausted=nihoyatda charchagan
+terrifying=juda qo‘rqinchli
+essential=juda zarur
+delicious=juda mazali
+bored=zerikkan
+boring=zerikarli
+depressing=tushkunlikka soladigan
+depressed=tushkun
+tiring=charchatadigan
+amazed=hayratlangan
+disappointing=hafsalani pir qiladigan
+annoyed=jahli chiqqan
+embarrassed=xijolat bo‘lgan
+confusing=chalkashtiradigan
+shocked=hayratda qolgan
+90|Prepositions: place and movement
+beyond=narida, ortida
+by=yonida
+beside=yonida
+above=yuqorisida
+below=pastida
+before=oldida
+after=orqasida, keyin
+against=...ga qarshi, tiralgan
+beneath=tagida
+underneath=ostida
+among=orasida
+out of=...dan tashqariga
+into=...ichiga
+towards=...tomon
+down=pastga
+over=ustidan
+under=ostidan
+through=orqali, ichidan
+round=atrofidan
+past=yonidan o‘tib
+91|Adverbs
+frequently=tez-tez
+quite often=ancha tez-tez
+occasionally=ba’zan
+hardly ever=deyarli hech qachon
+rarely=kamdan-kam
+seldom=kamdan-kam
+never=hech qachon
+a bit=biroz
+a little=ozgina
+slightly=biroz
+quite=ancha, juda
+fairly=yetarlicha
+rather=ancha, biroz
+pretty=ancha
+completely=butunlay
+totally=to‘liq
+extremely=nihoyatda
+incredibly=ishonib bo‘lmas darajada
+secretly=yashirincha
+quietly=jimgina
+suddenly=to‘satdan
+urgently=shoshilinch ravishda
+briefly=qisqacha
+politely=odob bilan
+angrily=jahl bilan
+92|Time and sequence
+as soon as=bilanoq
+when=qachonki, ...ganda
+while=... paytida
+as=... paytida
+just as=xuddi ... paytda
+then=keyin
+after that=shundan keyin
+afterwards=undan so‘ng
+after=keyin
+before=oldin
+first of all=eng avvalo
+first=birinchi
+finally=nihoyat
+at first=dastlab
+eventually=oxir-oqibat
+to begin with=avvaliga
+in the end=oxirida
+firstly=birinchidan
+for one thing=birinchidan
+for a start=avvalo
+secondly=ikkinchidan
+besides=bundan tashqari
+anyway=har holda
+93|Addition and contrast
+as well as=... bilan bir qatorda
+what’s more=bundan tashqari
+in addition=qo‘shimcha ravishda
+in addition to=...ga qo‘shimcha ravishda
+besides=bundan tashqari
+also=ham
+as well=ham
+too=ham
+although=garchi
+even though=... bo‘lsa ham
+despite=...ga qaramay
+in spite of=...ga qaramay
+despite the fact that=...ligiga qaramay
+still=shunga qaramay
+however=biroq
+yet=ammo, hali
+though=garchi, shunday bo‘lsa-da
+while=holbuki
+whereas=vaholanki
+94|Reason, purpose, result, condition
+because=chunki
+as=sababli
+since=...gani uchun
+the reason was that=sababi shunda ediki
+because of=... sababli
+due to=... tufayli
+purpose=maqsad
+purpose of=...ning maqsadi
+so that=... uchun
+in order to=... maqsadida
+therefore=shuning uchun
+as a result=natijada
+so=shu sababli
+whether=... yoki yo‘qligi
+unless=agar ...masa
+otherwise=aks holda
+as long as=... ekan, sharti bilan
+in case=... ehtimoliga qarshi
+95|Formal and informal English
+purchase=sotib olmoq
+on the premises=shu binoning hududida
+regret to inform you=sizga ...ni ma’lum qilishdan afsusdaman
+require=talab qilmoq
+further assistance=qo‘shimcha yordam
+grant=taqdim etmoq
+regarding=...ga oid
+commence=boshlanmoq
+depart=jo‘nab ketmoq
+proceed to=...ga o‘tmoq
+mate=do‘st, o‘rtoq
+quite a bit=anchagina
+bloke=erkak, yigit
+make it=yetib bormoq, uddalamoq
+the thing is=gap shundaki
+kids=bolalar
+or so=taxminan
+Cheers=rahmat, salomat bo‘ling
+I bet=ishonchim komil
+I’m dying for=juda xohlayapman
+stuff=narsalar
+what are you up to?=nima bilan bandsiz?
+great=zo‘r
+terrific=juda ajoyib
+a load of rubbish=bir uyum bema’nilik
+96|Completing forms and CVs
+registration form=ro‘yxatdan o‘tish shakli
+enrolment form=o‘qishga qabul arizasi
+entry form=ishtirok etish arizasi
+landing card=kirish kartasi
+visa application form=viza uchun ariza shakli
+fill in=to‘ldirmoq
+date of birth=tug‘ilgan sana
+place of birth=tug‘ilgan joy
+country of origin=kelib chiqish mamlakati
+marital status=oilaviy holat
+date of arrival=kelgan sana
+date of departure=ketish sanasi
+signature=imzo
+apply for=...ga ariza topshirmoq
+CV / curriculum vitae=tarjimayi hol, rezyume
+résumé=rezyume
+personal details=shaxsiy ma’lumotlar
+education=ta’lim
+qualifications=malaka va diplomlar
+work experience=ish tajribasi
+interests=qiziqishlar
+skills=ko‘nikmalar
+career aims=kasbiy maqsadlar
+reference=tavsiyanoma
+apply to=...ga murojaat qilmoq
+personal statement=shaxsiy bayonot
+handwriting=qo‘l yozuvi
+complicated=murakkab
+relevant=tegishli, aloqador
+on your own=mustaqil ravishda
+in a team=jamoada
+97|Writing an essay
+point of view=nuqtayi nazar
+both sides of an argument=bahsning ikkala tomoni
+for=tarafdor
+against=qarshi
+Some people believe=ba’zi odamlar ... deb hisoblaydi
+an argument=dalil, bahs
+I believe=men ishonamanki
+I think that=menimcha
+It seems to me that=mening fikrimcha
+one of the advantages of=...ning afzalliklaridan biri
+on the one hand=bir tomondan
+on the other hand=boshqa tomondan
+make comparisons=taqqoslash
+compared with=... bilan solishtirganda
+in the past=o‘tmishda
+nowadays=hozirgi kunda
+in contrast=aksincha
+make a generalisation=umumlashtirish
+tend to=odatda ...ga moyil bo‘lmoq
+causes of=...ning sabablari
+result of=...ning natijasi
+consequently=natijada
+effect on=...ga ta’sir
+affect=ta’sir qilmoq
+have an effect on=...ga ta’sir ko‘rsatmoq
+98|Formal letters and emails
+Dear Sir or Madam=Hurmatli janob yoki xonim
+I am writing=men ... haqida yozmoqdaman
+in response to=...ga javoban
+I would be grateful if you could=agar ... qila olsangiz, minnatdor bo‘lardim
+details=tafsilotlar
+available=mavjud
+I look forward to hearing from you=javobingizni kutaman
+Yours faithfully=hurmat bilan
+Please could you=iltimos, ... qila olasizmi
+Yours sincerely=samimiy hurmat bilan
+Kind regards=ezgu tilaklar bilan
+I regret to inform you=sizga ...ni ma’lum qilishdan afsusdaman
+application=ariza
+I am pleased to inform you=sizga ...ni mamnuniyat bilan ma’lum qilaman
+enquire about=... haqida so‘ramoq
+confirm=tasdiqlamoq
+in writing=yozma ravishda
+thank you for=... uchun rahmat
+support=qo‘llab-quvvatlash
+apologise for=... uchun uzr so‘ramoq
+delay=kechikish
+Please accept our apologies for=... uchun uzrimizni qabul qiling
+enclose=ilova qilmoq
+99|Informal emails and messages
+Hi=salom
+Dear=aziz, hurmatli
+send my regards to=...ga salomimni yetkazing
+give my love to=...ga mehrimni yetkazing
+send my love to=...ga salom va mehrimni yetkazing
+Love=mehr bilan
+Lots of love=ko‘p mehr bilan
+Best wishes=eng yaxshi tilaklar bilan
+All the best=barcha ezgu tilaklar bilan
+ages=juda uzoq vaqt
+since=...dan beri
+let you know=sizga xabar bermoq
+in two weeks’ time=ikki haftadan keyin
+actually=aslida
+together=birgalikda
+join us=bizga qo‘shiling
+in fact=aslida
+currently=hozirda
+100|Abbreviations
+EU=Yevropa Ittifoqi
+UN=Birlashgan Millatlar Tashkiloti
+PM=bosh vazir
+MP=parlament a’zosi
+BBC=Britaniya radioeshittirish korporatsiyasi
+ID=shaxsni tasdiqlovchi hujjat
+PC=shaxsiy kompyuter
+CV=tarjimayi hol, rezyume
+ISP=internet xizmatlari provayderi
+AIDS=OITS
+PIN=shaxsiy identifikatsiya raqami
+stand for=... ma’nosini anglatmoq
+Mr=janob
+St=avliyo, ko‘cha
+Mrs=xonim
+Dr=doktor
+et cetera (etc.)=va hokazo
+exempli gratia (e.g.)=masalan
+id est (i.e.)=ya’ni
+and so on=va hokazo
+for example=masalan
+that’s to say=boshqacha aytganda
+in other words=boshqa so‘z bilan aytganda
+phone=telefon
+fridge=muzlatkich
+maths=matematika
+exam=imtihon
+board=doska
+plane=samolyot
+case=chamadon
+photo=surat
+ad / advert=reklama
+flu=gripp
+gym=sport zal
+lab=laboratoriya
+bike=velosiped
+sales rep=savdo vakili
+salesperson=sotuvchi
+TV / telly=televizor
+vet=veterinar
+paper=gazeta`;
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dstr(new Date());
+const add=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return dstr(d)};
+const INT=[1,3,7,14,30],uid=()=>Math.random().toString(36).slice(2,9);
+const shuffle=a=>[...a].sort(()=>Math.random()-.5),pick=a=>a[Math.random()*a.length|0];
+const NAV=[["home","🏠","Bugun"],["learn","📚","O‘rganish"],["review","⚡","Takrorlash"],["play","🎮","O‘yin"],["set","⚙️","Sozlama"]];
+let G=null,S,R={tab:"home",unit:null,sess:null,rs:"due",rm:"mix",rd:today(),ru:[],lsrc:"inuse"};
+const nw=(en,uz,o)=>Object.assign({id:uid(),en,uz,ex:"",syn:"",ant:"",l:null,b:0,d:null},o||{});
+const fresh=()=>({units:[],xp:0,goal:10,log:{},streak:0,last:""});
+function save(){try{localStorage.setItem("lq1",JSON.stringify(S))}catch(e){}}
+function seed(){SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");S.units.push({id:"u"+p[0],n:+p[0],t:p[1],w:[]})}else if(l.includes("=")){const p=l.split("=");S.units[S.units.length-1].w.push(nw(p[0],p[1]))}});seedInUsePdf();seedCefr();seedAdditional();save()}
+function load(){try{S=JSON.parse(localStorage.getItem("lq1")||"null")}catch(e){S=null}if(!S||!Array.isArray(S.units)){S=fresh();seed()}else merge();seedInUsePdf();seedCefr();seedAdditional()}
+function merge(){let cu=null,ok=false;SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");cu=S.units.find(u=>u.id==="u"+p[0]);if(!cu){cu={id:"u"+p[0],n:+p[0],t:p[1],w:[]};S.units.push(cu);ok=true}else ok=cu.w.length===0}else if(l.includes("=")&&cu&&ok){const p=l.split("=");cu.w.push(nw(p[0],p[1]))}});S.units.sort((a,b)=>a.n-b.n);save()}
+const INUSE_PDF_WORDS=[{"en":"learn vocabulary","uz":"lug‘at o‘rganmoq","unit":1},{"en":"revise","uz":"takrorlamoq","unit":1},{"en":"remember","uz":"eslab qolmoq","unit":1},{"en":"forget","uz":"unutmoq","unit":1},{"en":"make a note","uz":"qayd yozmoq","unit":1},{"en":"notebook","uz":"daftar","unit":2},{"en":"write down","uz":"yozib olmoq","unit":2},{"en":"translation","uz":"tarjima","unit":2},{"en":"explanation","uz":"izoh","unit":2},{"en":"by topic","uz":"mavzu bo‘yicha","unit":2},{"en":"dictionary","uz":"lug‘at","unit":3},{"en":"definition","uz":"ta’rif","unit":3},{"en":"amount","uz":"miqdor","unit":3},{"en":"official","uz":"rasmiy","unit":3},{"en":"behave","uz":"o‘zini tutmoq","unit":3},{"en":"noun","uz":"ot","unit":4},{"en":"verb","uz":"fe’l","unit":4},{"en":"adjective","uz":"sifat","unit":4},{"en":"adverb","uz":"ravish","unit":4},{"en":"preposition","uz":"predlog","unit":4},{"en":"country","uz":"mamlakat","unit":5},{"en":"nationality","uz":"millat / fuqarolik","unit":5},{"en":"language","uz":"til","unit":5},{"en":"capital","uz":"poytaxt","unit":5},{"en":"continent","uz":"qit’a","unit":5},{"en":"surface","uz":"yuza","unit":6},{"en":"ground","uz":"yer","unit":6},{"en":"mountain range","uz":"tog‘ tizmasi","unit":6},{"en":"rainforest","uz":"yomg‘ir o‘rmoni","unit":6},{"en":"temperature","uz":"harorat","unit":6},{"en":"sunny","uz":"quyoshli","unit":7},{"en":"foggy","uz":"tumanli","unit":7},{"en":"humid","uz":"nam","unit":7},{"en":"freezing","uz":"juda sovuq","unit":7},{"en":"heavy rain","uz":"kuchli yomg‘ir","unit":7},{"en":"wild animal","uz":"yovvoyi hayvon","unit":8},{"en":"pet","uz":"uy hayvoni","unit":8},{"en":"insect","uz":"hasharot","unit":8},{"en":"endangered","uz":"yo‘qolib ketish xavfidagi","unit":8},{"en":"protect","uz":"himoya qilmoq","unit":8},{"en":"shoulder","uz":"yelka","unit":9},{"en":"elbow","uz":"tirsak","unit":9},{"en":"knee","uz":"tizza","unit":9},{"en":"move","uz":"harakatlanmoq","unit":9},{"en":"bend","uz":"egmoq","unit":9},{"en":"appearance","uz":"tashqi ko‘rinish","unit":10},{"en":"tall","uz":"baland bo‘yli","unit":10},{"en":"slim","uz":"ozg‘in","unit":10},{"en":"curly hair","uz":"jingalak soch","unit":10},{"en":"beard","uz":"soqol","unit":10},{"en":"kind","uz":"mehribon","unit":11},{"en":"honest","uz":"halol","unit":11},{"en":"selfish","uz":"xudbin","unit":11},{"en":"talented","uz":"iqtidorli","unit":11},{"en":"friendly","uz":"do‘stona","unit":11},{"en":"happy","uz":"xursand","unit":12},{"en":"upset","uz":"xafa","unit":12},{"en":"worried","uz":"xavotirlangan","unit":12},{"en":"excited","uz":"hayajonlangan","unit":12},{"en":"disappointed","uz":"hafsalasi pir bo‘lgan","unit":12},{"en":"relative","uz":"qarindosh","unit":13},{"en":"neighbour","uz":"qo‘shni","unit":13},{"en":"close friend","uz":"yaqin do‘st","unit":13},{"en":"get on with","uz":"bilan yaxshi chiqishmoq","unit":13},{"en":"make friends","uz":"do‘stlashmoq","unit":13},{"en":"childhood","uz":"bolalik","unit":14},{"en":"teenager","uz":"o‘smir","unit":14},{"en":"adult","uz":"voyaga yetgan odam","unit":14},{"en":"grow up","uz":"ulg‘aymoq","unit":14},{"en":"age","uz":"yosh","unit":14},{"en":"fall in love","uz":"sevib qolmoq","unit":15},{"en":"get married","uz":"turmush qurmoq","unit":15},{"en":"husband","uz":"er","unit":15},{"en":"wife","uz":"xotin","unit":15},{"en":"divorce","uz":"ajrashmoq","unit":15},{"en":"wake up","uz":"uyg‘onmoq","unit":16},{"en":"get dressed","uz":"kiyinmoq","unit":16},{"en":"have breakfast","uz":"nonushta qilmoq","unit":16},{"en":"go to bed","uz":"uxlashga yotmoq","unit":16},{"en":"make the bed","uz":"o‘rinni yig‘moq","unit":16},{"en":"neighbourhood","uz":"mahalla / yashash hududi","unit":17},{"en":"block of flats","uz":"ko‘p qavatli uy","unit":17},{"en":"rent","uz":"ijara haqi","unit":17},{"en":"landlord","uz":"uy egasi","unit":17},{"en":"move house","uz":"uyini almashtirmoq","unit":17},{"en":"kitchen","uz":"oshxona","unit":18},{"en":"bedroom","uz":"yotoqxona","unit":18},{"en":"bathroom","uz":"hammom","unit":18},{"en":"tap","uz":"kran","unit":18},{"en":"shelf","uz":"tokcha","unit":18},{"en":"cash","uz":"naqd pul","unit":19},{"en":"coin","uz":"tanga","unit":19},{"en":"bank account","uz":"bank hisobi","unit":19},{"en":"borrow","uz":"qarz olmoq","unit":19},{"en":"lend","uz":"qarz bermoq","unit":19},{"en":"illness","uz":"kasallik","unit":20},{"en":"pain","uz":"og‘riq","unit":20},{"en":"headache","uz":"bosh og‘rig‘i","unit":20},{"en":"medicine","uz":"dori","unit":20},{"en":"appointment","uz":"qabul vaqti","unit":20},{"en":"shirt","uz":"ko‘ylak","unit":21},{"en":"trousers","uz":"shim","unit":21},{"en":"skirt","uz":"yubka","unit":21},{"en":"jacket","uz":"kurtka","unit":21},{"en":"put on","uz":"kiymoq","unit":21},{"en":"fashionable","uz":"modadagi","unit":22},{"en":"size","uz":"o‘lcham","unit":22},{"en":"fit","uz":"mos kelmoq","unit":22},{"en":"try on","uz":"kiyib ko‘rmoq","unit":22},{"en":"match","uz":"mos tushmoq","unit":22},{"en":"shop assistant","uz":"sotuvchi","unit":23},{"en":"price","uz":"narx","unit":23},{"en":"discount","uz":"chegirma","unit":23},{"en":"receipt","uz":"chek","unit":23},{"en":"refund","uz":"pulni qaytarish","unit":23},{"en":"meal","uz":"taom","unit":24},{"en":"ingredient","uz":"masalliq","unit":24},{"en":"bread","uz":"non","unit":24},{"en":"vegetables","uz":"sabzavotlar","unit":24},{"en":"dessert","uz":"shirinlik","unit":24},{"en":"boil","uz":"qaynatmoq","unit":25},{"en":"fry","uz":"qovurmoq","unit":25},{"en":"bake","uz":"pechda pishirmoq","unit":25},{"en":"chop","uz":"to‘g‘ramoq","unit":25},{"en":"raw","uz":"xom","unit":25},{"en":"city centre","uz":"shahar markazi","unit":26},{"en":"traffic","uz":"yo‘l harakati","unit":26},{"en":"crowded","uz":"gavjum","unit":26},{"en":"building","uz":"bino","unit":26},{"en":"public transport","uz":"jamoat transporti","unit":26},{"en":"countryside","uz":"qishloq joy","unit":27},{"en":"farm","uz":"ferma","unit":27},{"en":"field","uz":"dala","unit":27},{"en":"village","uz":"qishloq","unit":27},{"en":"peaceful","uz":"tinch","unit":27},{"en":"bus","uz":"avtobus","unit":28},{"en":"train","uz":"poyezd","unit":28},{"en":"underground","uz":"metro","unit":28},{"en":"platform","uz":"perron","unit":28},{"en":"journey","uz":"safar","unit":28},{"en":"road sign","uz":"yo‘l belgisi","unit":29},{"en":"speed limit","uz":"tezlik cheklovi","unit":29},{"en":"overtake","uz":"quvib o‘tmoq","unit":29},{"en":"turning","uz":"burilish","unit":29},{"en":"traffic jam","uz":"tirbandlik","unit":29},{"en":"notice","uz":"e’lon / ogohlantirish","unit":30},{"en":"warning","uz":"ogohlantirish","unit":30},{"en":"danger","uz":"xavf","unit":30},{"en":"keep out","uz":"kirmang","unit":30},{"en":"no smoking","uz":"chekish taqiqlanadi","unit":30},{"en":"teacher","uz":"o‘qituvchi","unit":31},{"en":"student","uz":"o‘quvchi / talaba","unit":31},{"en":"lesson","uz":"dars","unit":31},{"en":"worksheet","uz":"mashq varaqasi","unit":31},{"en":"underline","uz":"tagiga chizmoq","unit":31},{"en":"subject","uz":"fan","unit":32},{"en":"primary school","uz":"boshlang‘ich maktab","unit":32},{"en":"secondary school","uz":"o‘rta maktab","unit":32},{"en":"classmate","uz":"sinfdosh","unit":32},{"en":"school uniform","uz":"maktab formasi","unit":32},{"en":"exam","uz":"imtihon","unit":33},{"en":"mark","uz":"baho / ball","unit":33},{"en":"pass an exam","uz":"imtihondan o‘tmoq","unit":33},{"en":"fail","uz":"yiqilmoq","unit":33},{"en":"revise","uz":"imtihonga tayyorlanib takrorlamoq","unit":33},{"en":"university","uz":"universitet","unit":34},{"en":"degree","uz":"daraja / diplom","unit":34},{"en":"course","uz":"kurs","unit":34},{"en":"lecture","uz":"ma’ruza","unit":34},{"en":"graduate","uz":"bitirmoq / bitiruvchi","unit":34},{"en":"job","uz":"ish","unit":35},{"en":"salary","uz":"maosh","unit":35},{"en":"employer","uz":"ish beruvchi","unit":35},{"en":"employee","uz":"xodim","unit":35},{"en":"part-time","uz":"yarim stavkali","unit":35},{"en":"work experience","uz":"ish tajribasi","unit":36},{"en":"colleague","uz":"hamkasb","unit":36},{"en":"department","uz":"bo‘lim","unit":36},{"en":"responsibility","uz":"mas’uliyat","unit":36},{"en":"work overtime","uz":"qo‘shimcha vaqt ishlamoq","unit":36},{"en":"career","uz":"martaba / kasbiy faoliyat","unit":37},{"en":"promotion","uz":"lavozim ko‘tarilishi","unit":37},{"en":"qualify","uz":"malaka olmoq","unit":37},{"en":"apply for","uz":"ariza bermoq","unit":37},{"en":"skill","uz":"ko‘nikma","unit":37},{"en":"office","uz":"ofis","unit":38},{"en":"meeting","uz":"yig‘ilish","unit":38},{"en":"email","uz":"elektron pochta","unit":38},{"en":"file","uz":"fayl / hujjatlar","unit":38},{"en":"printer","uz":"printer","unit":38},{"en":"company","uz":"kompaniya","unit":39},{"en":"manager","uz":"menejer","unit":39},{"en":"staff","uz":"xodimlar","unit":39},{"en":"customer","uz":"mijoz","unit":39},{"en":"take over","uz":"nazoratni o‘z qo‘liga olmoq","unit":39},{"en":"profit","uz":"foyda","unit":40},{"en":"loss","uz":"zarar","unit":40},{"en":"tax","uz":"soliq","unit":40},{"en":"investment","uz":"sarmoya","unit":40},{"en":"market","uz":"bozor","unit":40},{"en":"sport","uz":"sport","unit":41},{"en":"hobby","uz":"sevimli mashg‘ulot","unit":41},{"en":"exercise","uz":"mashq","unit":41},{"en":"team","uz":"jamoa","unit":41},{"en":"take part","uz":"qatnashmoq","unit":41},{"en":"competition","uz":"musobaqa","unit":42},{"en":"match","uz":"o‘yin / musobaqa","unit":42},{"en":"player","uz":"o‘yinchi","unit":42},{"en":"win","uz":"yutmoq","unit":42},{"en":"lose","uz":"yutqazmoq","unit":42},{"en":"novel","uz":"roman","unit":43},{"en":"author","uz":"muallif","unit":43},{"en":"plot","uz":"syujet","unit":43},{"en":"character","uz":"qahramon","unit":43},{"en":"director","uz":"rejissyor","unit":43},{"en":"song","uz":"qo‘shiq","unit":44},{"en":"band","uz":"musiqiy guruh","unit":44},{"en":"singer","uz":"xonanda","unit":44},{"en":"concert","uz":"konsert","unit":44},{"en":"instrument","uz":"musiqa asbobi","unit":44},{"en":"event","uz":"tadbir","unit":45},{"en":"festival","uz":"festival","unit":45},{"en":"celebration","uz":"bayram / nishonlash","unit":45},{"en":"ceremony","uz":"marosim","unit":45},{"en":"invitation","uz":"taklifnoma","unit":45},{"en":"booking","uz":"bron qilish","unit":46},{"en":"single room","uz":"bir kishilik xona","unit":46},{"en":"return ticket","uz":"borib-kelish chiptasi","unit":46},{"en":"departure","uz":"jo‘nab ketish","unit":46},{"en":"arrival","uz":"yetib kelish","unit":46},{"en":"flight","uz":"aviareys","unit":47},{"en":"airport","uz":"aeroport","unit":47},{"en":"check-in","uz":"ro‘yxatdan o‘tish","unit":47},{"en":"boarding pass","uz":"chiqish taloni","unit":47},{"en":"take-off","uz":"samolyotning havoga ko‘tarilishi","unit":47},{"en":"hotel","uz":"mehmonxona","unit":48},{"en":"reception","uz":"qabulxona","unit":48},{"en":"room service","uz":"xona xizmati","unit":48},{"en":"menu","uz":"menyu","unit":48},{"en":"bill","uz":"hisob","unit":48},{"en":"café","uz":"kafe","unit":49},{"en":"coffee","uz":"qahva","unit":49},{"en":"tea","uz":"choy","unit":49},{"en":"snack","uz":"yengil tamaddi","unit":49},{"en":"takeaway","uz":"olib ketiladigan ovqat","unit":49},{"en":"sightseeing","uz":"diqqatga sazovor joylarni tomosha qilish","unit":50},{"en":"guidebook","uz":"yo‘lko‘rsatkich kitob","unit":50},{"en":"museum","uz":"muzey","unit":50},{"en":"cathedral","uz":"sobor","unit":50},{"en":"palace","uz":"saroy","unit":50},{"en":"beach","uz":"plyaj","unit":51},{"en":"seaside","uz":"dengiz bo‘yi","unit":51},{"en":"sunbathe","uz":"quyoshda toblanmoq","unit":51},{"en":"swim","uz":"suzmoq","unit":51},{"en":"cliff","uz":"qoya","unit":51},{"en":"newspaper","uz":"gazeta","unit":52},{"en":"headline","uz":"sarlavha","unit":52},{"en":"news","uz":"yangiliklar","unit":52},{"en":"article","uz":"maqola","unit":52},{"en":"programme","uz":"teledastur","unit":52},{"en":"phone call","uz":"telefon qo‘ng‘irog‘i","unit":53},{"en":"text message","uz":"SMS xabar","unit":53},{"en":"mobile","uz":"mobil telefon","unit":53},{"en":"ring","uz":"qo‘ng‘iroq qilmoq","unit":53},{"en":"answer","uz":"javob bermoq","unit":53},{"en":"keyboard","uz":"klaviatura","unit":54},{"en":"screen","uz":"ekran","unit":54},{"en":"mouse","uz":"sichqoncha","unit":54},{"en":"download","uz":"yuklab olmoq","unit":54},{"en":"save","uz":"saqlamoq","unit":54},{"en":"email","uz":"elektron pochta","unit":55},{"en":"attachment","uz":"ilova fayl","unit":55},{"en":"website","uz":"veb-sayt","unit":55},{"en":"password","uz":"parol","unit":55},{"en":"search engine","uz":"qidiruv tizimi","unit":55},{"en":"crime","uz":"jinoyat","unit":56},{"en":"thief","uz":"o‘g‘ri","unit":56},{"en":"steal","uz":"o‘g‘irlamoq","unit":56},{"en":"police","uz":"politsiya","unit":56},{"en":"prison","uz":"qamoqxona","unit":56},{"en":"politics","uz":"siyosat","unit":57},{"en":"government","uz":"hukumat","unit":57},{"en":"election","uz":"saylov","unit":57},{"en":"vote","uz":"ovoz bermoq","unit":57},{"en":"president","uz":"prezident","unit":57},{"en":"climate","uz":"iqlim","unit":58},{"en":"climate change","uz":"iqlim o‘zgarishi","unit":58},{"en":"global warming","uz":"global isish","unit":58},{"en":"carbon dioxide","uz":"karbonat angidrid","unit":58},{"en":"reduce","uz":"kamaytirmoq","unit":58},{"en":"war","uz":"urush","unit":59},{"en":"peace","uz":"tinchlik","unit":59},{"en":"violence","uz":"zo‘ravonlik","unit":59},{"en":"army","uz":"armiya","unit":59},{"en":"attack","uz":"hujum","unit":59},{"en":"past","uz":"o‘tgan vaqt","unit":60},{"en":"present","uz":"hozirgi vaqt","unit":60},{"en":"future","uz":"kelajak","unit":60},{"en":"deadline","uz":"oxirgi muddat","unit":60},{"en":"on time","uz":"o‘z vaqtida","unit":60},{"en":"number","uz":"son / raqam","unit":61},{"en":"percentage","uz":"foiz","unit":61},{"en":"half","uz":"yarmi","unit":61},{"en":"quarter","uz":"choragi","unit":61},{"en":"decimal","uz":"o‘nli kasr","unit":61},{"en":"distance","uz":"masofa","unit":62},{"en":"length","uz":"uzunlik","unit":62},{"en":"width","uz":"eni","unit":62},{"en":"height","uz":"balandlik","unit":62},{"en":"tall","uz":"baland bo‘yli","unit":62},{"en":"material","uz":"material","unit":63},{"en":"wooden","uz":"yog‘ochdan yasalgan","unit":63},{"en":"metal","uz":"metall","unit":63},{"en":"round","uz":"dumaloq","unit":63},{"en":"square","uz":"kvadrat / to‘rtburchak","unit":63},{"en":"bottle","uz":"butilka","unit":64},{"en":"packet","uz":"paket","unit":64},{"en":"piece","uz":"bo‘lak / dona","unit":64},{"en":"kilo","uz":"kilogramm","unit":64},{"en":"amount","uz":"miqdor","unit":64},{"en":"apologise","uz":"uzr so‘ramoq","unit":65},{"en":"excuse","uz":"bahona","unit":65},{"en":"sorry","uz":"kechirasiz / uzr","unit":65},{"en":"thank","uz":"rahmat aytmoq","unit":65},{"en":"forgive","uz":"kechirmoq","unit":65},{"en":"request","uz":"iltimos / so‘rov","unit":66},{"en":"permission","uz":"ruxsat","unit":66},{"en":"allow","uz":"ruxsat bermoq","unit":66},{"en":"suggest","uz":"taklif qilmoq","unit":66},{"en":"could you...?","uz":"...qila olasizmi?","unit":66},{"en":"opinion","uz":"fikr","unit":67},{"en":"agree","uz":"rozi bo‘lmoq","unit":67},{"en":"disagree","uz":"rozi bo‘lmaslik","unit":67},{"en":"I think so","uz":"menimcha shunday","unit":67},{"en":"in my opinion","uz":"mening fikrimcha","unit":67},{"en":"like","uz":"yoqtirmoq","unit":68},{"en":"dislike","uz":"yoqtirmaslik","unit":68},{"en":"prefer","uz":"afzal ko‘rmoq","unit":68},{"en":"favourite","uz":"sevimli","unit":68},{"en":"hate","uz":"nafratlanmoq / juda yomon ko‘rmoq","unit":68},{"en":"hello","uz":"salom","unit":69},{"en":"good morning","uz":"xayrli tong","unit":69},{"en":"see you","uz":"ko‘rishguncha","unit":69},{"en":"take care","uz":"o‘zingizni ehtiyot qiling","unit":69},{"en":"congratulations","uz":"tabriklayman","unit":69},{"en":"un-","uz":"inkor ma’noli old qo‘shimcha","unit":70},{"en":"dis-","uz":"inkor / qarama-qarshi ma’no","unit":70},{"en":"re-","uz":"qayta-","unit":70},{"en":"im-","uz":"inkor ma’noli old qo‘shimcha","unit":70},{"en":"mis-","uz":"noto‘g‘ri-","unit":70},{"en":"-er","uz":"ish bajaruvchi shaxs qo‘shimchasi","unit":71},{"en":"-ness","uz":"holat/xususiyat otini yasaydi","unit":71},{"en":"-tion","uz":"ot yasovchi qo‘shimcha","unit":71},{"en":"-ment","uz":"ot yasovchi qo‘shimcha","unit":71},{"en":"-ity","uz":"xususiyat otini yasaydi","unit":71},{"en":"-ful","uz":"...li","unit":72},{"en":"-less","uz":"...siz","unit":72},{"en":"-able","uz":"... mumkin / ...ga yaroqli","unit":72},{"en":"-ive","uz":"xususiyat bildiruvchi","unit":72},{"en":"-al","uz":"...ga oid","unit":72},{"en":"post office","uz":"pochta bo‘limi","unit":73},{"en":"credit card","uz":"kredit karta","unit":73},{"en":"bus stop","uz":"avtobus bekati","unit":73},{"en":"raincoat","uz":"yomg‘irpo‘sh","unit":73},{"en":"toothbrush","uz":"tish cho‘tkasi","unit":73},{"en":"make a decision","uz":"qaror qabul qilmoq","unit":74},{"en":"take a break","uz":"tanaffus qilmoq","unit":74},{"en":"heavy rain","uz":"kuchli yomg‘ir","unit":74},{"en":"strong coffee","uz":"achchiq / kuchli qahva","unit":74},{"en":"fast asleep","uz":"qattiq uxlab yotgan","unit":74},{"en":"by the way","uz":"aytgancha","unit":75},{"en":"in fact","uz":"aslida","unit":75},{"en":"at first","uz":"avvaliga","unit":75},{"en":"on purpose","uz":"ataylab","unit":75},{"en":"in a hurry","uz":"shoshilinchda","unit":75},{"en":"of course","uz":"albatta","unit":76},{"en":"never mind","uz":"hechqisi yo‘q","unit":76},{"en":"not at all","uz":"arzimaydi / umuman emas","unit":76},{"en":"I suppose so","uz":"menimcha shunday","unit":76},{"en":"guess what","uz":"top-chi","unit":76},{"en":"depend on","uz":"...ga bog‘liq bo‘lmoq","unit":77},{"en":"listen to","uz":"...ni tinglamoq","unit":77},{"en":"interested in","uz":"...ga qiziqqan","unit":77},{"en":"good at","uz":"...da yaxshi","unit":77},{"en":"afraid of","uz":"...dan qo‘rqadigan","unit":77},{"en":"in front of","uz":"oldida","unit":78},{"en":"next to","uz":"yonida","unit":78},{"en":"because of","uz":"sababli","unit":78},{"en":"instead of","uz":"o‘rniga","unit":78},{"en":"according to","uz":"...ga ko‘ra","unit":78},{"en":"find out","uz":"bilib olmoq","unit":79},{"en":"give up","uz":"taslim bo‘lmoq / tashlamoq","unit":79},{"en":"look after","uz":"g‘amxo‘rlik qilmoq","unit":79},{"en":"put off","uz":"kechiktirmoq","unit":79},{"en":"turn on","uz":"yoqmoq","unit":79},{"en":"pick up","uz":"olib ketmoq / ko‘tarib olmoq","unit":80},{"en":"take off","uz":"yechmoq / havoga ko‘tarilmoq","unit":80},{"en":"bring back","uz":"qaytarib olib kelmoq","unit":80},{"en":"work out","uz":"yechimini topmoq","unit":80},{"en":"carry on","uz":"davom ettirmoq","unit":80},{"en":"make a decision","uz":"qaror qabul qilmoq","unit":81},{"en":"make a mistake","uz":"xato qilmoq","unit":81},{"en":"make friends","uz":"do‘stlashmoq","unit":81},{"en":"do homework","uz":"uy vazifasini qilmoq","unit":81},{"en":"take a photo","uz":"rasmga olmoq","unit":81},{"en":"give advice","uz":"maslahat bermoq","unit":82},{"en":"give up","uz":"taslim bo‘lmoq","unit":82},{"en":"keep a promise","uz":"va’dada turmoq","unit":82},{"en":"keep in touch","uz":"aloqada bo‘lmoq","unit":82},{"en":"miss a train","uz":"poyezdni o‘tkazib yubormoq","unit":82},{"en":"get ready","uz":"tayyorlanmoq","unit":83},{"en":"get married","uz":"turmush qurmoq","unit":83},{"en":"get better","uz":"yaxshilanmoq","unit":83},{"en":"get on","uz":"transportga chiqmoq","unit":83},{"en":"get rid of","uz":"qutulmoq","unit":83},{"en":"go shopping","uz":"xarid qilgani bormoq","unit":84},{"en":"go abroad","uz":"chet elga bormoq","unit":84},{"en":"go wrong","uz":"noto‘g‘ri ketmoq","unit":84},{"en":"go ahead","uz":"davom etmoq","unit":84},{"en":"go back","uz":"qaytmoq","unit":84},{"en":"see","uz":"ko‘rmoq","unit":85},{"en":"hear","uz":"eshitmoq","unit":85},{"en":"smell","uz":"hidini sezmoq","unit":85},{"en":"taste","uz":"ta’mini tatib ko‘rmoq","unit":85},{"en":"feel","uz":"his qilmoq","unit":85},{"en":"information","uz":"ma’lumot","unit":86},{"en":"advice","uz":"maslahat","unit":86},{"en":"furniture","uz":"mebel","unit":86},{"en":"luggage","uz":"yuk / bagaj","unit":86},{"en":"news","uz":"yangiliklar","unit":86},{"en":"want to do","uz":"qilishni xohlamoq","unit":87},{"en":"decide to do","uz":"qilishga qaror qilmoq","unit":87},{"en":"enjoy doing","uz":"qilishdan zavqlanmoq","unit":87},{"en":"avoid doing","uz":"qilishdan qochmoq","unit":87},{"en":"help someone do","uz":"kimgadir qilishga yordam bermoq","unit":87},{"en":"tell someone that","uz":"kimgadir ... deb aytmoq","unit":88},{"en":"ask someone to do","uz":"kimdandir qilishni so‘ramoq","unit":88},{"en":"make someone do","uz":"kimnidir qilishga majbur qilmoq","unit":88},{"en":"let someone do","uz":"kimningdir qilishiga ruxsat bermoq","unit":88},{"en":"suggest doing","uz":"qilishni taklif qilmoq","unit":88},{"en":"marvellous","uz":"ajoyib","unit":89},{"en":"careless","uz":"ehtiyotsiz","unit":89},{"en":"useful","uz":"foydali","unit":89},{"en":"crowded","uz":"gavjum","unit":89},{"en":"comfortable","uz":"qulay","unit":89},{"en":"above","uz":"ustida / yuqorisida","unit":90},{"en":"below","uz":"pastida","unit":90},{"en":"through","uz":"orqali","unit":90},{"en":"across","uz":"narigi tomoniga / bo‘ylab","unit":90},{"en":"towards","uz":"tomon","unit":90},{"en":"quickly","uz":"tezda","unit":91},{"en":"carefully","uz":"ehtiyotkorlik bilan","unit":91},{"en":"usually","uz":"odatda","unit":91},{"en":"probably","uz":"ehtimol","unit":91},{"en":"especially","uz":"ayniqsa","unit":91},{"en":"first","uz":"birinchi navbatda","unit":92},{"en":"then","uz":"keyin","unit":92},{"en":"after that","uz":"shundan keyin","unit":92},{"en":"finally","uz":"nihoyat","unit":92},{"en":"meanwhile","uz":"shu orada","unit":92},{"en":"also","uz":"ham / shuningdek","unit":93},{"en":"too","uz":"ham","unit":93},{"en":"as well","uz":"ham","unit":93},{"en":"however","uz":"biroq","unit":93},{"en":"although","uz":"garchi","unit":93},{"en":"because","uz":"chunki","unit":94},{"en":"because of","uz":"sababli","unit":94},{"en":"in order to","uz":"... uchun","unit":94},{"en":"so that","uz":"... uchun / shundayki","unit":94},{"en":"as a result","uz":"natijada","unit":94},{"en":"formal","uz":"rasmiy","unit":95},{"en":"informal","uz":"norasmiy","unit":95},{"en":"polite","uz":"odobli / muloyim","unit":95},{"en":"request","uz":"rasmiy iltimos","unit":95},{"en":"informally","uz":"norasmiy tarzda","unit":95},{"en":"application form","uz":"ariza shakli","unit":96},{"en":"CV","uz":"tarjimai hol / rezyume","unit":96},{"en":"marital status","uz":"oilaviy holat","unit":96},{"en":"qualification","uz":"malaka / diplom","unit":96},{"en":"reference","uz":"tavsiyanoma / ma’lumotnoma","unit":96},{"en":"introduction","uz":"kirish","unit":97},{"en":"paragraph","uz":"xatboshi","unit":97},{"en":"argument","uz":"dalil / fikr","unit":97},{"en":"comparison","uz":"taqqoslash","unit":97},{"en":"conclusion","uz":"xulosa","unit":97},{"en":"Dear Sir or Madam","uz":"Hurmatli janob yoki xonim","unit":98},{"en":"Yours faithfully","uz":"Hurmat bilan","unit":98},{"en":"I am writing to","uz":"Men ... uchun yozyapman","unit":98},{"en":"enquiry","uz":"so‘rov","unit":98},{"en":"complaint","uz":"shikoyat","unit":98},{"en":"Hi","uz":"Salom","unit":99},{"en":"Thanks","uz":"Rahmat","unit":99},{"en":"See you soon","uz":"Tez orada ko‘rishamiz","unit":99},{"en":"Take care","uz":"O‘zingni ehtiyot qil","unit":99},{"en":"Cheers","uz":"Rahmat / salom (norasmiy)","unit":99},{"en":"CV","uz":"curriculum vitae - tarjimai hol","unit":100},{"en":"ASAP","uz":"iloji boricha tezroq","unit":100},{"en":"RSVP","uz":"javob berishingizni so‘raymiz","unit":100},{"en":"PS","uz":"qo‘shimcha yozuv","unit":100},{"en":"DOB","uz":"tug‘ilgan sana","unit":100},{"en":"acquire","uz":"egallamoq","unit":1},{"en":"recognise","uz":"tanib olmoq","unit":1},{"en":"memorise","uz":"yodlamoq","unit":1},{"en":"recall","uz":"esga tushirmoq","unit":1},{"en":"organise","uz":"tartibga solmoq","unit":2},{"en":"category","uz":"toifa","unit":2},{"en":"alphabetical order","uz":"alifbo tartibi","unit":2},{"en":"definition","uz":"ta’rif","unit":2},{"en":"look up","uz":"lug‘atdan qidirmoq","unit":3},{"en":"entry","uz":"lug‘at maqolasi","unit":3},{"en":"pronunciation","uz":"talaffuz","unit":3},{"en":"abbreviation","uz":"qisqartma","unit":3},{"en":"expression","uz":"ifoda","unit":4},{"en":"phrase","uz":"ibora","unit":4},{"en":"meaning","uz":"ma’no","unit":4},{"en":"syllable","uz":"bo‘g‘in","unit":4},{"en":"border","uz":"chegara","unit":5},{"en":"capital city","uz":"poytaxt","unit":5},{"en":"citizen","uz":"fuqaro","unit":5},{"en":"native language","uz":"ona tili","unit":5},{"en":"valley","uz":"vodiy","unit":6},{"en":"waterfall","uz":"sharshara","unit":6},{"en":"coast","uz":"sohil","unit":6},{"en":"cave","uz":"g‘or","unit":6},{"en":"forecast","uz":"ob-havo ma’lumoti","unit":7},{"en":"drizzle","uz":"mayda yomg‘ir","unit":7},{"en":"wildlife","uz":"yovvoyi tabiat","unit":8},{"en":"species","uz":"tur","unit":8},{"en":"feather","uz":"pat","unit":8},{"en":"habitat","uz":"yashash muhiti","unit":8},{"en":"wrist","uz":"bilak","unit":9},{"en":"ankle","uz":"to‘piq","unit":9},{"en":"kneel","uz":"tiz cho‘kmoq","unit":9},{"en":"stretch","uz":"cho‘zilmoq","unit":9},{"en":"freckle","uz":"sepkil","unit":10},{"en":"bald","uz":"kal","unit":10},{"en":"complexion","uz":"yuz terisi rangi","unit":10},{"en":"generous","uz":"saxiy","unit":11},{"en":"stubborn","uz":"qaysar","unit":11},{"en":"patient","uz":"sabrli","unit":11},{"en":"ambitious","uz":"intiluvchan","unit":11},{"en":"relieved","uz":"yengil tortgan","unit":12},{"en":"anxious","uz":"xavotirlangan","unit":12},{"en":"delighted","uz":"juda xursand","unit":12},{"en":"sibling","uz":"aka-uka yoki opa-singil","unit":13},{"en":"colleague","uz":"hamkasb","unit":13},{"en":"acquaintance","uz":"tanish","unit":13},{"en":"retire","uz":"nafaqaga chiqmoq","unit":14},{"en":"engaged","uz":"unashtirilgan","unit":15},{"en":"wedding","uz":"to‘y","unit":15},{"en":"bride","uz":"kelin","unit":15},{"en":"groom","uz":"kuyov","unit":15},{"en":"get up","uz":"uyg‘onib turmoq","unit":16},{"en":"commute","uz":"qatnab ishlamoq yoki o‘qimoq","unit":16},{"en":"take a nap","uz":"mizg‘ib olmoq","unit":16},{"en":"do chores","uz":"uy yumushlarini bajarmoq","unit":16},{"en":"suburb","uz":"shahar chekkasi","unit":17},{"en":"residential area","uz":"turar joy hududi","unit":17},{"en":"drawer","uz":"tortma","unit":18},{"en":"curtain","uz":"parda","unit":18},{"en":"household appliance","uz":"maishiy texnika","unit":18},{"en":"savings","uz":"jamg‘arma","unit":19},{"en":"receipt","uz":"kvitansiya","unit":19},{"en":"debt","uz":"qarz","unit":19},{"en":"budget","uz":"byudjet","unit":19},{"en":"symptom","uz":"alomat","unit":20},{"en":"treatment","uz":"davolash","unit":20},{"en":"prescription","uz":"shifokor retsepti","unit":20},{"en":"recovery","uz":"sog‘ayish","unit":20},{"en":"sleeve","uz":"yeng","unit":21},{"en":"collar","uz":"yoqa","unit":21},{"en":"button","uz":"tugma","unit":21},{"en":"woollen","uz":"junli","unit":21},{"en":"trend","uz":"urf","unit":22},{"en":"outfit","uz":"kiyim to‘plami","unit":22},{"en":"brand","uz":"brend","unit":22},{"en":"exchange","uz":"almashtirish","unit":23},{"en":"cashier","uz":"kassir","unit":23},{"en":"ripe","uz":"pishgan","unit":24},{"en":"frozen","uz":"muzlatilgan","unit":24},{"en":"dairy product","uz":"sut mahsuloti","unit":24},{"en":"recipe","uz":"retsept","unit":25},{"en":"pedestrian","uz":"piyoda","unit":26},{"en":"pavement","uz":"trotuar","unit":26},{"en":"traffic jam","uz":"tirbandlik","unit":26},{"en":"crossroads","uz":"chorraha","unit":26},{"en":"harvest","uz":"hosil","unit":27},{"en":"farmhouse","uz":"fermer uyi","unit":27},{"en":"fare","uz":"yo‘l haqi","unit":28},{"en":"route","uz":"yo‘nalish","unit":28},{"en":"vehicle","uz":"transport vositasi","unit":28},{"en":"junction","uz":"yo‘l kesishmasi","unit":29},{"en":"break down","uz":"buzilib qolmoq","unit":29},{"en":"prohibited","uz":"taqiqlangan","unit":30},{"en":"caution","uz":"ehtiyot bo‘ling","unit":30},{"en":"emergency exit","uz":"favqulodda chiqish","unit":30},{"en":"queue here","uz":"bu yerda navbatda turing","unit":30},{"en":"assignment","uz":"topshiriq","unit":31},{"en":"hand in","uz":"topshirmoq","unit":31},{"en":"timetable","uz":"dars jadvali","unit":32},{"en":"headteacher","uz":"maktab direktori","unit":32},{"en":"term","uz":"o‘quv choragi","unit":32},{"en":"compulsory","uz":"majburiy","unit":32},{"en":"fluency","uz":"ravonlik","unit":33},{"en":"revise for an exam","uz":"imtihonga tayyorlanmoq","unit":33},{"en":"assessment","uz":"baholash","unit":33},{"en":"pass mark","uz":"o‘tish bali","unit":33},{"en":"campus","uz":"universitet hududi","unit":34},{"en":"scholarship","uz":"stipendiya","unit":34},{"en":"occupation","uz":"kasb","unit":35},{"en":"applicant","uz":"nomzod","unit":35},{"en":"vacancy","uz":"bo‘sh ish o‘rni","unit":35},{"en":"shift","uz":"smena","unit":36},{"en":"workload","uz":"ish hajmi","unit":36},{"en":"deadline","uz":"oxirgi muddat","unit":36},{"en":"qualification","uz":"malaka","unit":37},{"en":"experience","uz":"tajriba","unit":37},{"en":"career path","uz":"kasbiy yo‘l","unit":37},{"en":"file a document","uz":"hujjatni papkaga joylamoq","unit":38},{"en":"meeting room","uz":"majlis xonasi","unit":38},{"en":"schedule a meeting","uz":"uchrashuv belgilamoq","unit":38},{"en":"employee","uz":"xodim","unit":39},{"en":"department","uz":"bo‘lim","unit":39},{"en":"headquarters","uz":"bosh ofis","unit":39},{"en":"customer service","uz":"mijozlarga xizmat","unit":39},{"en":"invoice","uz":"hisob-faktura","unit":40},{"en":"pastime","uz":"bo‘sh vaqt mashg‘uloti","unit":41},{"en":"membership","uz":"a’zolik","unit":41},{"en":"equipment","uz":"jihoz","unit":41},{"en":"indoor","uz":"yopiq joydagi","unit":41},{"en":"opponent","uz":"raqib","unit":42},{"en":"referee","uz":"hakam","unit":42},{"en":"tournament","uz":"musobaqa","unit":42},{"en":"score a goal","uz":"gol urmoq","unit":42},{"en":"review","uz":"taqriz","unit":43},{"en":"fiction","uz":"badiiy to‘qima","unit":43},{"en":"lyrics","uz":"qo‘shiq matni","unit":44},{"en":"live performance","uz":"jonli ijro","unit":44},{"en":"melody","uz":"kuy","unit":44},{"en":"anniversary","uz":"yillik sana","unit":45},{"en":"booking reference","uz":"bron raqami","unit":46},{"en":"itinerary","uz":"sayohat rejasi","unit":46},{"en":"luggage allowance","uz":"bagaj me’yori","unit":47},{"en":"departure gate","uz":"jo‘nash darvozasi","unit":47},{"en":"aisle seat","uz":"yo‘lak yonidagi o‘rindiq","unit":47},{"en":"reservation","uz":"oldindan band qilish","unit":48},{"en":"starter","uz":"gazak","unit":48},{"en":"service charge","uz":"xizmat haqi","unit":48},{"en":"barista","uz":"barista","unit":49},{"en":"tip","uz":"choychaqa","unit":49},{"en":"landmark","uz":"mashhur diqqatga sazovor joy","unit":50},{"en":"guided tour","uz":"gid bilan sayohat","unit":50},{"en":"entrance fee","uz":"kirish haqi","unit":50},{"en":"souvenir","uz":"esdalik sovg‘a","unit":50},{"en":"shore","uz":"qirg‘oq","unit":51},{"en":"lifeguard","uz":"qutqaruvchi","unit":51},{"en":"seaside resort","uz":"dengiz bo‘yidagi kurort","unit":51},{"en":"broadcast","uz":"efirga uzatmoq","unit":52},{"en":"journalist","uz":"jurnalist","unit":52},{"en":"breaking news","uz":"tezkor yangilik","unit":52},{"en":"voicemail","uz":"ovozli xabar","unit":53},{"en":"missed call","uz":"javobsiz qo‘ng‘iroq","unit":53},{"en":"signal","uz":"aloqa signali","unit":53},{"en":"software","uz":"dasturiy ta’minot","unit":54},{"en":"password","uz":"parol","unit":54},{"en":"inbox","uz":"kiruvchi xatlar qutisi","unit":55},{"en":"witness","uz":"guvoh","unit":56},{"en":"evidence","uz":"dalil","unit":56},{"en":"suspect","uz":"gumonlanuvchi","unit":56},{"en":"investigation","uz":"tergov","unit":56},{"en":"policy","uz":"siyosat yoki qoida","unit":57},{"en":"parliament","uz":"parlament","unit":57},{"en":"renewable energy","uz":"qayta tiklanuvchi energiya","unit":58},{"en":"drought","uz":"qurg‘oqchilik","unit":58},{"en":"pollution","uz":"ifloslanish","unit":58},{"en":"conservation","uz":"tabiatni muhofaza qilish","unit":58},{"en":"conflict","uz":"mojaro","unit":59},{"en":"peaceful","uz":"tinchliksevar","unit":59},{"en":"displacement","uz":"majburiy ko‘chish","unit":59},{"en":"ceasefire","uz":"o‘t ochishni to‘xtatish","unit":59},{"en":"duration","uz":"davomiylik","unit":60},{"en":"meanwhile","uz":"shu orada","unit":60},{"en":"eventually","uz":"oxir-oqibat","unit":60},{"en":"fraction","uz":"kasr","unit":61},{"en":"approximately","uz":"taxminan","unit":61},{"en":"double","uz":"ikki baravar","unit":61},{"en":"depth","uz":"chuqurlik","unit":62},{"en":"measurement","uz":"o‘lchov","unit":62},{"en":"surface","uz":"sirt","unit":63},{"en":"metallic","uz":"metallga oid","unit":63},{"en":"circular","uz":"doira shaklidagi","unit":63},{"en":"transparent","uz":"shaffof","unit":63},{"en":"a handful of","uz":"bir hovuch","unit":64},{"en":"a slice of","uz":"bir tilim","unit":64},{"en":"a carton of","uz":"bir quti","unit":64},{"en":"a bunch of","uz":"bir bog‘","unit":64},{"en":"appreciate","uz":"qadrlamoq","unit":65},{"en":"grateful","uz":"minnatdor","unit":65},{"en":"Would you mind…?","uz":"…qarshi emasmisiz?","unit":66},{"en":"recommend","uz":"tavsiya qilmoq","unit":66},{"en":"suggestion","uz":"taklif","unit":66},{"en":"point of view","uz":"nuqtayi nazar","unit":67},{"en":"convince","uz":"ishontirmoq","unit":67},{"en":"object to","uz":"qarshi chiqmoq","unit":67},{"en":"agree completely","uz":"to‘liq qo‘shilmoq","unit":67},{"en":"keen on","uz":"juda qiziqadigan","unit":68},{"en":"be fond of","uz":"xush ko‘rmoq","unit":68},{"en":"pleased to meet you","uz":"tanishganimdan xursandman","unit":69},{"en":"by the way","uz":"aytgancha","unit":69},{"en":"long time no see","uz":"ko‘rishmaganimizga ancha bo‘ldi","unit":69},{"en":"overestimate","uz":"ortiqcha baholamoq","unit":70},{"en":"underestimate","uz":"kam baholamoq","unit":70},{"en":"misplace","uz":"narsani noto‘g‘ri joyga qo‘ymoq","unit":70},{"en":"reconsider","uz":"qayta ko‘rib chiqmoq","unit":70}];
+const INUSE_UNIT_TITLES={"1":"Learning vocabulary","2":"Keeping a vocabulary notebook","3":"Using a dictionary","4":"English language words","5":"Country, nationality and language","6":"The physical world","7":"Weather","8":"Animals and insects","9":"The body and movement","10":"Describing appearance","11":"Describing character","12":"Feelings","13":"Family and friends","14":"Growing up","15":"Romance, marriage and divorce","16":"Daily routines","17":"The place where you live","18":"Around the home","19":"Money","20":"Health","21":"Clothes","22":"Fashion and buying clothes","23":"Shopping","24":"Food","25":"Cooking","26":"City life","27":"Life in the country","28":"Transport","29":"On the road","30":"Notices and warnings","31":"Classroom language","32":"School education","33":"Studying English and taking exams","34":"University education","35":"Jobs","36":"Talking about your work","37":"Making a career","38":"Working in an office","39":"Running a company","40":"Business and finance","41":"Sport and leisure","42":"Competitive sport","43":"Books and films","44":"Music","45":"Special events","46":"Travel bookings","47":"Air travel","48":"Hotels and restaurants","49":"Cafés","50":"Sightseeing holidays","51":"Holidays by the sea","52":"Newspapers and television","53":"Phoning and texting","54":"Computers","55":"Email and the Internet","56":"Crime","57":"Politics","58":"Climate change","59":"War and violence","60":"Time","61":"Numbers","62":"Distance, dimensions and size","63":"Objects, materials, shapes and colour","64":"Containers and quantities","65":"Apologies, excuses and thanks","66":"Requests, permission and suggestions","67":"Opinions, agreeing and disagreeing","68":"Likes, dislikes, attitudes and preferences","69":"Greetings, farewells and special expressions","70":"Prefixes: changing meaning","71":"Suffixes: forming nouns","72":"Suffixes: forming adjectives","73":"Compound nouns","74":"Word partners","75":"Fixed phrases","76":"Fixed phrases in conversation","77":"Verb or adjective + preposition","78":"Prepositional phrases","79":"Phrasal verbs 1: form and meaning","80":"Phrasal verbs 2: grammar and style","81":"Make, do and take","82":"Key verbs: give, keep and miss","83":"Get: uses, phrases and phrasal verbs","84":"Go: meanings and expressions","85":"The senses","86":"Uncountable nouns","87":"Verb constructions 1","88":"Verb constructions 2","89":"Adjectives","90":"Prepositions: place and movement","91":"Adverbs","92":"Time and sequence","93":"Addition and contrast","94":"Reason, purpose, result, condition","95":"Formal and informal English","96":"Completing forms and CVs","97":"Writing an essay","98":"Formal letters and emails","99":"Informal emails and messages","100":"Abbreviations"};
+const INUSE_1_70_WORDS=[{"unit":1,"words":[["vocabulary","lug‘at boyligi"],["meaning","ma’no"],["definition","ta’rif"],["example sentence","namuna gap"],["synonym","sinonim"],["antonym","antonim"],["pronunciation","talaffuz"],["context","kontekst, matn mazmuni"]]},{"unit":2,"words":[["entry","lug‘atdagi yozuv"],["headword","asosiy so‘z"],["word family","bir o‘zakdan yasalgan so‘zlar"],["collocation","so‘z birikmasi"],["phrase","ibora"],["review","takrorlash"],["record","qayd etmoq"],["revision","takrorlash"]]},{"unit":3,"words":[["dictionary entry","lug‘at maqolasi"],["guide word","yo‘naltiruvchi so‘z"],["part of speech","so‘z turkumi"],["countable","sanaladigan"],["uncountable","sanalmaydigan"],["irregular verb","noto‘g‘ri fe’l"],["phonetic symbol","fonetik belgi"],["abbreviation","qisqartma"]]},{"unit":4,"words":[["noun","ot"],["verb","fe’l"],["adjective","sifat"],["adverb","ravish"],["pronoun","olmosh"],["preposition","predlog"],["conjunction","bog‘lovchi"],["article","artikl"]]},{"unit":5,"words":[["country","mamlakat"],["nationality","millat, fuqarolik"],["native speaker","ona tili shu til bo‘lgan kishi"],["mother tongue","ona tili"],["official language","rasmiy til"],["border","chegara"],["capital city","poytaxt"],["foreign language","chet tili"]]},{"unit":6,"words":[["landscape","tabiat manzarasi"],["coast","sohil"],["valley","vodiy"],["mountain range","tog‘ tizmasi"],["plain","tekislik"],["waterfall","sharshara"],["desert","cho‘l"],["island","orol"]]},{"unit":7,"words":[["forecast","ob-havo prognozi"],["temperature","harorat"],["thunderstorm","momaqaldiroqli bo‘ron"],["lightning","chaqmoq"],["drizzle","mayda yomg‘ir"],["hail","do‘l"],["heatwave","jazirama issiq"],["freezing","juda sovuq, muzlaydigan"]]},{"unit":8,"words":[["mammal","sutemizuvchi"],["reptile","sudralib yuruvchi"],["wildlife","yovvoyi tabiat"],["predator","yirtqich"],["prey","o‘lja"],["species","tur"],["feather","pat"],["wing","qanot"]]},{"unit":9,"words":[["shoulder","yelka"],["elbow","tirsak"],["wrist","bilak bo‘g‘imi"],["ankle","to‘piq"],["muscle","mushak"],["posture","gavda holati"],["stretch","cho‘zilmoq"],["bend","egilmoq"]]},{"unit":10,"words":[["build","gavda tuzilishi"],["slim","ozg‘in, ixcham"],["broad-shouldered","yelkasi keng"],["curly-haired","jingalak sochli"],["bald","kal"],["freckle","sepkil"],["complexion","yuz terisi rangi"],["neatly dressed","ozoda kiyingan"]]},{"unit":11,"words":[["reliable","ishonchli"],["generous","saxiy"],["ambitious","maqsadga intiluvchan"],["patient","sabrli"],["stubborn","o‘jar"],["modest","kamtar"],["sensible","mulohazali"],["sociable","kirishimli"]]},{"unit":12,"words":[["delighted","juda xursand"],["disappointed","hafsalasi pir bo‘lgan"],["anxious","xavotirlangan"],["relieved","yengil tortgan"],["embarrassed","xijolat bo‘lgan"],["frustrated","hafsalasi to‘lmagan"],["proud","faxrlangan"],["confused","gangib qolgan"]]},{"unit":13,"words":[["relative","qarindosh"],["sibling","aka-uka yoki opa-singil"],["only child","yolg‘iz farzand"],["close friend","yaqin do‘st"],["get along with","bilan yaxshi chiqishmoq"],["look up to","hurmat qilmoq"],["keep in touch","aloqada bo‘lmoq"],["bring up","tarbiyalamoq"]]},{"unit":14,"words":[["childhood","bolalik"],["teenager","o‘smir"],["adult","voyaga yetgan kishi"],["age","yosh"],["bring up a child","bolani tarbiyalamoq"],["mature","ulg‘aymoq, yetilmoq"],["independent","mustaqil"],["generation","avlod"]]},{"unit":15,"words":[["relationship","munosabat"],["engaged","unashtirilgan"],["wedding ceremony","nikoh to‘yi"],["bride","kelin"],["groom","kuyov"],["married couple","er-xotin"],["separate","ayriliq qilmoq"],["divorce","ajrashmoq"]]},{"unit":16,"words":[["wake up","uyg‘onmoq"],["get dressed","kiyinmoq"],["commute","ishga yoki o‘qishga qatnamoq"],["have breakfast","nonushta qilmoq"],["do the chores","uy yumushlarini bajarmoq"],["take a nap","mizg‘ib olmoq"],["go to bed","uxlashga yotmoq"],["oversleep","ko‘p uxlab qolmoq"]]},{"unit":17,"words":[["neighbourhood","mahalla, yashash hududi"],["residential area","turar joy hududi"],["suburb","shahar chekkasi"],["block of flats","ko‘p qavatli uy"],["detached house","alohida hovlili uy"],["rent","ijara"],["landlord","uy egasi"],["local facilities","mahalliy qulayliklar"]]},{"unit":18,"words":[["hallway","yo‘lak"],["landing","zina maydonchasi"],["attic","chordoq"],["basement","erto‘la"],["shelf","tokcha"],["drawer","tortma"],["curtain","parda"],["household appliance","maishiy texnika"]]},{"unit":19,"words":[["income","daromad"],["wages","ish haqi"],["salary","oylik maosh"],["savings","jamg‘arma"],["borrow","qarz olmoq"],["lend","qarz bermoq"],["afford","qurbi yetmoq"],["receipt","chek"]]},{"unit":20,"words":[["symptom","alomat"],["appointment","qabul vaqti"],["prescription","shifokor retsepti"],["recover","sog‘aymoq"],["sore throat","tomoq og‘rig‘i"],["cough","yo‘tal"],["dizzy","boshi aylangan"],["balanced diet","muvozanatli ovqatlanish"]]},{"unit":21,"words":[["sleeve","yeng"],["collar","yoqa"],["waistband","belbog‘ qismi"],["zip","molniya"],["button","tugma"],["pocket","cho‘ntak"],["woollen","junli"],["cotton","paxtali"]]},{"unit":22,"words":[["fashionable","modadagi"],["trend","urf"],["outfit","kiyimlar to‘plami"],["fit","mos kelmoq"],["try on","kiyib ko‘rmoq"],["loose-fitting","keng turadigan"],["tight-fitting","tor turadigan"],["second-hand","ishlatilgan"]]},{"unit":23,"words":[["shop assistant","sotuvchi-maslahatchi"],["checkout","kassa"],["bargain","arzon va foydali xarid"],["discount","chegirma"],["refund","pulni qaytarish"],["exchange","almashtirish"],["queue","navbat"],["out of stock","omborda qolmagan"]]},{"unit":24,"words":[["ingredient","masalliq"],["portion","porsiya"],["snack","yengil tamaddi"],["main course","asosiy taom"],["dessert","shirinlik"],["dairy product","sut mahsuloti"],["frozen food","muzlatilgan oziq-ovqat"],["ripe","pishgan"]]},{"unit":25,"words":[["chop","maydalab to‘g‘ramoq"],["slice","tilimlamoq"],["peel","po‘stini archmoq"],["boil","qaynatmoq"],["fry","qovurmoq"],["bake","pechda pishirmoq"],["stir","aralashtirmoq"],["seasoning","ziravor"]]},{"unit":26,"words":[["pedestrian","piyoda"],["pavement","trotuar"],["traffic jam","tirbandlik"],["city centre","shahar markazi"],["department store","universal do‘kon"],["public square","maydon"],["rush hour","tig‘iz vaqt"],["street market","ko‘cha bozori"]]},{"unit":27,"words":[["farmhouse","fermer uyi"],["countryside","qishloq joylari"],["crop","ekin"],["harvest","hosil"],["livestock","chorva mollari"],["orchard","mevali bog‘"],["rural","qishloqqa oid"],["peaceful","osoyishta"]]},{"unit":28,"words":[["commuter train","qatnovchi poyezd"],["fare","yo‘l haqi"],["platform","perron"],["route","yo‘nalish"],["passenger","yo‘lovchi"],["traffic","transport oqimi"],["vehicle","transport vositasi"],["delay","kechikish"]]},{"unit":29,"words":[["junction","yo‘l kesishmasi"],["roundabout","aylanma yo‘l"],["pedestrian crossing","piyodalar o‘tish joyi"],["speed limit","tezlik cheklovi"],["overtake","quvib o‘tmoq"],["brake","tormoz"],["pavement","trotuar"],["roadworks","yo‘l ta’mirlash ishlari"]]},{"unit":30,"words":[["warning","ogohlantirish"],["prohibited","taqiqlangan"],["caution","ehtiyot bo‘ling"],["keep out","kirmang"],["no entry","kirish taqiqlanadi"],["beware of","...dan ehtiyot bo‘ling"],["emergency exit","favqulodda chiqish"],["under construction","ta’mirlanmoqda"]]},{"unit":31,"words":[["assignment","topshiriq"],["handout","tarqatma material"],["whiteboard","markerli doska"],["underline","tagiga chizmoq"],["highlight","ajratib ko‘rsatmoq"],["hand in","topshirmoq"],["work in pairs","juftlikda ishlamoq"],["deadline","oxirgi muddat"]]},{"unit":32,"words":[["timetable","dars jadvali"],["subject","fan"],["term","o‘quv choragi"],["headteacher","maktab direktori"],["school uniform","maktab formasi"],["compulsory","majburiy"],["school-leaver","maktab bitiruvchisi"],["report","o‘zlashtirish hisoboti"]]},{"unit":33,"words":[["fluency","ravonlik"],["accuracy","aniqlik"],["essay","insho"],["multiple-choice","ko‘p variantli"],["oral exam","og‘zaki imtihon"],["revise","takrorlamoq"],["take an exam","imtihon topshirmoq"],["pass with distinction","a’lo natija bilan o‘tmoq"]]},{"unit":34,"words":[["degree","oliy ma’lumot darajasi"],["lecture","ma’ruza"],["seminar","seminar mashg‘uloti"],["coursework","kurs ishi"],["tuition fees","o‘qish to‘lovi"],["scholarship","stipendiya"],["campus","universitet hududi"],["graduate","bitirmoq"]]},{"unit":35,"words":[["occupation","kasb"],["employee","xodim"],["employer","ish beruvchi"],["colleague","hamkasb"],["salary","maosh"],["shift","smena"],["full-time","to‘liq stavkali"],["part-time","yarim stavkali"]]},{"unit":36,"words":[["workload","ish hajmi"],["responsibility","mas’uliyat"],["overtime","ish vaqtidan tashqari ish"],["colleague","hamkasb"],["workplace","ish joyi"],["on duty","navbatchilikda"],["take a day off","bir kun dam olmoq"],["work remotely","masofadan ishlamoq"]]},{"unit":37,"words":[["career path","kasbiy yo‘l"],["promotion","lavozim ko‘tarilishi"],["qualification","malaka"],["apply for a job","ishga ariza bermoq"],["interview","suhbat"],["resign","ishdan ketmoq"],["retire","nafaqaga chiqmoq"],["experience","tajriba"]]},{"unit":38,"words":[["filing cabinet","hujjatlar shkafi"],["stationery","kanselyariya buyumlari"],["printer","printer"],["photocopy","nusxa ko‘chirmoq"],["meeting room","majlis xonasi"],["schedule a meeting","uchrashuv belgilamoq"],["conference call","telefon konferensiyasi"],["memo","xizmat yozishmasi"]]},{"unit":39,"words":[["headquarters","bosh ofis"],["branch","filial"],["staff","xodimlar"],["manager","menejer"],["recruit","ishga qabul qilmoq"],["budget","budjet"],["target","maqsadli ko‘rsatkich"],["profit","foyda"]]},{"unit":40,"words":[["investment","sarmoya"],["shareholder","aksiyador"],["revenue","tushum"],["expense","xarajat"],["loan","qarz, kredit"],["interest rate","foiz stavkasi"],["bank account","bank hisobvarag‘i"],["financial report","moliyaviy hisobot"]]},{"unit":41,"words":[["hobby","sevimli mashg‘ulot"],["leisure time","bo‘sh vaqt"],["take up a sport","sport bilan shug‘ullanishni boshlamoq"],["team-mate","jamoadosh"],["coach","murabbiy"],["equipment","jihoz"],["indoor","yopiq joydagi"],["outdoor","ochiq havodagi"]]},{"unit":42,"words":[["opponent","raqib"],["championship","chempionat"],["tournament","turnir"],["referee","hakam"],["score a point","ochko olmoq"],["draw","durang"],["defeat","mag‘lub etmoq"],["final","final bosqichi"]]},{"unit":43,"words":[["plot","syujet"],["character","qahramon"],["setting","voqealar joyi va vaqti"],["chapter","bob"],["author","muallif"],["review","taqriz"],["documentary","hujjatli film"],["subtitles","subtitrlar"]]},{"unit":44,"words":[["lyrics","qo‘shiq matni"],["melody","ohang"],["rhythm","ritm"],["instrument","musiqa asbobi"],["live performance","jonli ijro"],["album","albom"],["composer","bastakor"],["audience","tomoshabinlar"]]},{"unit":45,"words":[["celebration","bayram tantanasi"],["anniversary","yillik sana"],["ceremony","marosim"],["invitation","taklifnoma"],["guest","mehmon"],["host","mezbon"],["decorate","bezatmoq"],["fireworks","mushakbozlik"]]},{"unit":46,"words":[["reservation","bron"],["booking reference","bron raqami"],["departure date","jo‘nab ketish sanasi"],["return ticket","borish-qaytish chiptasi"],["availability","bo‘sh joy mavjudligi"],["cancel","bekor qilmoq"],["journey","sayohat"],["confirmation email","tasdiqlovchi elektron xat"]]},{"unit":47,"words":[["boarding pass","samolyotga chiqish taloni"],["check-in desk","ro‘yxatdan o‘tish peshtaxtasi"],["departure lounge","kutish zali"],["baggage allowance","bagaj me’yori"],["hand luggage","qo‘l yuki"],["take off","havoga ko‘tarilmoq"],["land","qo‘nmoq"],["connecting flight","ulanish reysi"]]},{"unit":48,"words":[["reception","qabulxona"],["vacancy","bo‘sh xona"],["single room","bir kishilik xona"],["double room","ikki kishilik xona"],["room service","xonaga xizmat"],["menu","menyu"],["waiter","ofitsiant"],["bill","hisob"]]},{"unit":49,"words":[["counter","peshtaxta"],["barista","qahva tayyorlovchi"],["takeaway","olib ketiladigan taom"],["refill","qayta to‘ldirish"],["mug","katta piyola"],["pastry","pishiriq"],["tip","choychaqa"],["order","buyurtma"]]},{"unit":50,"words":[["landmark","mashhur diqqatga sazovor joy"],["guided tour","gid bilan sayohat"],["entrance fee","kirish to‘lovi"],["museum","muzey"],["heritage site","tarixiy meros maskani"],["souvenir","esdalik sovg‘a"],["экскурсия","ekskursiya"],["sightseeing","diqqatga sazovor joylarni tomosha qilish"]]},{"unit":51,"words":[["seaside resort","dengiz bo‘yidagi kurort"],["beach","sohil"],["coastline","qirg‘oq chizig‘i"],["sunbathe","quyoshda toblanmoq"],["lifeguard","qutqaruvchi"],["tide","suv qalqishi va qaytishi"],["water sports","suv sportlari"],["sunscreen","quyoshdan himoya kremi"]]},{"unit":52,"words":[["headline","sarlavha"],["reporter","muxbir"],["broadcast","efirga uzatmoq"],["channel","telekanal"],["current affairs","dolzarb voqealar"],["documentary","hujjatli ko‘rsatuv"],["advertisement","reklama"],["breaking news","tezkor xabar"]]},{"unit":53,"words":[["voicemail","ovozli xabar"],["missed call","javobsiz qo‘ng‘iroq"],["dial","raqam termoq"],["hang up","telefonni qo‘ymoq"],["call back","qayta qo‘ng‘iroq qilmoq"],["text message","matnli xabar"],["signal","aloqa signali"],["contact","aloqa"]]},{"unit":54,"words":[["keyboard","klaviatura"],["screen","ekran"],["file","fayl"],["folder","papka"],["download","yuklab olmoq"],["upload","yuklamoq"],["software","dasturiy ta’minot"],["password","maxfiy so‘z"]]},{"unit":55,"words":[["attachment","ilova qilingan fayl"],["inbox","kiruvchi xatlar qutisi"],["spam","keraksiz xabar"],["link","havola"],["website","veb-sayt"],["search engine","qidiruv tizimi"],["log in","tizimga kirmoq"],["browse","internetni ko‘zdan kechirmoq"]]},{"unit":56,"words":[["theft","o‘g‘irlik"],["burglary","uyga buzib kirib o‘g‘rilik qilish"],["robbery","talonchilik"],["fraud","firibgarlik"],["witness","guvoh"],["suspect","gumondor"],["evidence","dalil"],["police investigation","politsiya tergovi"]]},{"unit":57,"words":[["election","saylov"],["candidate","nomzod"],["voter","saylovchi"],["parliament","parlament"],["government","hukumat"],["policy","siyosat, siyosiy yo‘nalish"],["debate","munozara"],["law","qonun"]]},{"unit":58,"words":[["global warming","global isish"],["greenhouse gas","issiqxona gazi"],["carbon footprint","uglerod izi"],["renewable energy","qayta tiklanuvchi energiya"],["drought","qurg‘oqchilik"],["flood","suv toshqini"],["emissions","chiqindi gazlar"],["conservation","tabiatni muhofaza qilish"]]},{"unit":59,"words":[["conflict","mojaro"],["ceasefire","o‘t ochishni to‘xtatish"],["peace treaty","tinchlik shartnomasi"],["civilian","tinch aholi vakili"],["refugee","qochoq"],["armed forces","qurolli kuchlar"],["peacekeeping","tinchlikni saqlash"],["humanitarian aid","gumanitar yordam"]]},{"unit":60,"words":[["deadline","oxirgi muddat"],["duration","davomiylik"],["period","davr"],["decade","o‘n yillik"],["century","asr"],["punctual","vaqtida keladigan"],["in advance","oldindan"],["at present","hozirgi paytda"]]},{"unit":61,"words":[["approximately","taxminan"],["fraction","kasr"],["percentage","foiz"],["double","ikki baravar"],["triple","uch baravar"],["majority","ko‘pchilik"],["minority","ozchilik"],["average","o‘rtacha"]]},{"unit":62,"words":[["length","uzunlik"],["width","kenglik"],["height","balandlik"],["depth","chuqurlik"],["diameter","diametr"],["measurement","o‘lchov"],["vast","juda katta"],["narrow","tor"]]},{"unit":63,"words":[["wooden","yog‘ochdan yasalgan"],["metal","metall"],["plastic","plastmassa"],["fabric","mato"],["circular","doira shaklidagi"],["rectangular","to‘g‘ri to‘rtburchak shaklidagi"],["transparent","shaffof"],["pale","och rangli"]]},{"unit":64,"words":[["packet","paket"],["carton","karton quti"],["jar","shisha banka"],["tin","konserva bankasi"],["bottle","shisha idish"],["handful","bir hovuch"],["a litre of","bir litr"],["a dozen","o‘n ikki dona"]]},{"unit":65,"words":[["apologise","uzr so‘ramoq"],["apology","uzr"],["excuse","bahona"],["forgive","kechirmoq"],["I’m sorry for the delay","kechikkanim uchun uzr"],["I appreciate it","buni qadrlayman"],["thanks a lot","katta rahmat"],["make an excuse","bahona qilmoq"]]},{"unit":66,"words":[["request","iltimos, so‘rov"],["permission","ruxsat"],["Would you mind...?","Qarshi emasmisiz...?"],["Could you possibly...?","Iloji bo‘lsa ... qila olasizmi?"],["allow","ruxsat bermoq"],["suggest","taklif qilmoq"],["recommend","tavsiya qilmoq"],["insist","qat’iy turib olmoq"]]},{"unit":67,"words":[["point of view","nuqtayi nazar"],["opinion","fikr"],["agree","fikriga qo‘shilmoq"],["disagree","fikriga qo‘shilmaslik"],["I see your point","fikringizni tushundim"],["partly agree","qisman qo‘shilmoq"],["in my opinion","mening fikrimcha"],["convince","ishontirmoq"]]},{"unit":68,"words":[["prefer","afzal ko‘rmoq"],["fancy","xohlamoq, ko‘ngli tusamoq"],["keen on","juda qiziqadigan"],["be fond of","yoqtirmoq"],["can't stand","chiday olmaslik"],["admire","qoyil qolmoq"],["dislike","yoqtirmaslik"],["preference","afzallik, tanlov"]]},{"unit":69,"words":[["How do you do?","Tanishganimdan xursandman"],["pleased to meet you","tanishganimdan xursandman"],["See you around","Yana ko‘rishguncha"],["Take care","O‘zingizni ehtiyot qiling"],["Congratulations","Tabriklayman"],["Good luck","Omad"],["Never mind","Hechqisi yo‘q"],["What a pity","Afsus"]]},{"unit":70,"words":[["un-","inkor yoki teskarilik ma’nosini beradi"],["dis-","qarama-qarshi yoki inkor ma’nosi"],["im-","inkor prefiksi"],["il-","inkor prefiksi"],["ir-","inkor prefiksi"],["mis-","noto‘g‘ri bajarish"],["re-","qayta bajarish"],["over-","haddan tashqari"]]}];
+function seedInUsePdf(){let changed=false;for(let n=1;n<=100;n++){let u=S.units.find(x=>x.id==="u"+n);if(!u){u={id:"u"+n,n,t:INUSE_UNIT_TITLES[n]||("Unit "+n),w:[]};S.units.push(u);changed=true}else if(!u.kind){u.t=INUSE_UNIT_TITLES[n]||u.t}}for(const x of INUSE_PDF_WORDS){const u=S.units.find(z=>z.id==="u"+x.unit);if(!u.w.some(w=>w.en.toLowerCase()===x.en.toLowerCase()&&w.uz.toLowerCase()===x.uz.toLowerCase())){u.w.push(nw(x.en,x.uz,{source:"inuse"}));changed=true}}for(const group of INUSE_1_70_WORDS){const u=S.units.find(z=>z.id==="u"+group.unit);for(const pair of group.words){if(!u.w.some(w=>w.en.toLowerCase()===pair[0].toLowerCase())){u.w.push(nw(pair[0],pair[1],{source:"inuse_1_70"}));changed=true}}}if(changed){S.units.sort((a,b)=>a.n-b.n);save()}}
+const CEFR_WORDS=[{"en":"hello","uz":"salom","level":"A1","cat":"c01"},{"en":"usually","uz":"odatda","level":"A1","cat":"c01"},{"en":"borrow","uz":"qarzga olmoq","level":"A2","cat":"c01"},{"en":"appointment","uz":"uchrashuv / qabul vaqti","level":"A2","cat":"c01"},{"en":"convenient","uz":"qulay","level":"B1","cat":"c01"},{"en":"occasionally","uz":"ba’zan","level":"B1","cat":"c01"},{"en":"commitment","uz":"majburiyat","level":"B2","cat":"c01"},{"en":"inevitable","uz":"muqarrar","level":"B2","cat":"c01"},{"en":"meticulous","uz":"sinchkov","level":"C1","cat":"c01"},{"en":"ubiquitous","uz":"hamma joyda uchraydigan","level":"C2","cat":"c01"},{"en":"friendly","uz":"do‘stona","level":"A1","cat":"c02"},{"en":"parent","uz":"ota-ona","level":"A1","cat":"c02"},{"en":"neighbour","uz":"qo‘shni","level":"A2","cat":"c02"},{"en":"relationship","uz":"munosabat","level":"A2","cat":"c02"},{"en":"reliable","uz":"ishonchli","level":"B1","cat":"c02"},{"en":"supportive","uz":"qo‘llab-quvvatlovchi","level":"B1","cat":"c02"},{"en":"empathetic","uz":"hamdardlik qila oladigan","level":"B2","cat":"c02"},{"en":"resentment","uz":"xafagarchilik","level":"B2","cat":"c02"},{"en":"altruistic","uz":"fidokorona","level":"C1","cat":"c02"},{"en":"acrimonious","uz":"keskin va achchiq","level":"C2","cat":"c02"},{"en":"kitchen","uz":"oshxona","level":"A1","cat":"c03"},{"en":"comfortable","uz":"qulay","level":"A1","cat":"c03"},{"en":"furniture","uz":"mebel","level":"A2","cat":"c03"},{"en":"household","uz":"uy-ro‘zg‘orga oid","level":"A2","cat":"c03"},{"en":"spacious","uz":"keng","level":"B1","cat":"c03"},{"en":"maintenance","uz":"texnik xizmat / ta’mirlash","level":"B1","cat":"c03"},{"en":"sustainable","uz":"barqaror","level":"B2","cat":"c03"},{"en":"expenditure","uz":"xarajat","level":"B2","cat":"c03"},{"en":"minimalist","uz":"soddalik tarafdori","level":"C1","cat":"c03"},{"en":"ostentatious","uz":"ko‘z-ko‘z qilinadigan","level":"C2","cat":"c03"},{"en":"hungry","uz":"och","level":"A1","cat":"c04"},{"en":"medicine","uz":"dori","level":"A1","cat":"c04"},{"en":"ingredient","uz":"masalliq","level":"A2","cat":"c04"},{"en":"balanced diet","uz":"muvozanatli ovqatlanish","level":"A2","cat":"c04"},{"en":"symptom","uz":"alomat","level":"B1","cat":"c04"},{"en":"nutrition","uz":"ovqatlanish / oziqlanish","level":"B1","cat":"c04"},{"en":"diagnosis","uz":"tashxis","level":"B2","cat":"c04"},{"en":"deficiency","uz":"yetishmovchilik","level":"B2","cat":"c04"},{"en":"chronic","uz":"surunkali","level":"C1","cat":"c04"},{"en":"comorbidity","uz":"birga kechuvchi kasallik","level":"C2","cat":"c04"},{"en":"forest","uz":"o‘rmon","level":"A1","cat":"c05"},{"en":"river","uz":"daryo","level":"A1","cat":"c05"},{"en":"pollution","uz":"ifloslanish","level":"A2","cat":"c05"},{"en":"wildlife","uz":"yovvoyi tabiat","level":"A2","cat":"c05"},{"en":"habitat","uz":"yashash muhiti","level":"B1","cat":"c05"},{"en":"renewable","uz":"qayta tiklanadigan","level":"B1","cat":"c05"},{"en":"biodiversity","uz":"biologik xilma-xillik","level":"B2","cat":"c05"},{"en":"conservation","uz":"muhofaza qilish","level":"B2","cat":"c05"},{"en":"degradation","uz":"yemirilish / yomonlashish","level":"C1","cat":"c05"},{"en":"anthropogenic","uz":"inson faoliyati bilan bog‘liq","level":"C2","cat":"c05"},{"en":"ticket","uz":"chipta","level":"A1","cat":"c06"},{"en":"journey","uz":"sayohat / yo‘l","level":"A1","cat":"c06"},{"en":"platform","uz":"platforma","level":"A2","cat":"c06"},{"en":"departure","uz":"jo‘nab ketish","level":"A2","cat":"c06"},{"en":"destination","uz":"manzil","level":"B1","cat":"c06"},{"en":"commute","uz":"qatnab ishlamoq / o‘qimoq","level":"B1","cat":"c06"},{"en":"itinerary","uz":"sayohat rejasi","level":"B2","cat":"c06"},{"en":"transit","uz":"tranzit / o‘tish","level":"B2","cat":"c06"},{"en":"exhilarating","uz":"hayajonli","level":"C1","cat":"c06"},{"en":"circumnavigate","uz":"atrofini aylanib chiqmoq","level":"C2","cat":"c06"},{"en":"lesson","uz":"dars","level":"A1","cat":"c07"},{"en":"homework","uz":"uy vazifasi","level":"A1","cat":"c07"},{"en":"degree","uz":"daraja / diplom","level":"A2","cat":"c07"},{"en":"colleague","uz":"hamkasb","level":"A2","cat":"c07"},{"en":"assignment","uz":"topshiriq","level":"B1","cat":"c07"},{"en":"qualification","uz":"malaka","level":"B1","cat":"c07"},{"en":"curriculum","uz":"o‘quv dasturi","level":"B2","cat":"c07"},{"en":"evaluate","uz":"baholamoq","level":"B2","cat":"c07"},{"en":"pedagogy","uz":"ta’lim metodikasi","level":"C1","cat":"c07"},{"en":"epistemology","uz":"bilish nazariyasi","level":"C2","cat":"c07"},{"en":"rule","uz":"qoida","level":"A1","cat":"c08"},{"en":"festival","uz":"bayram / festival","level":"A1","cat":"c08"},{"en":"community","uz":"hamjamiyat","level":"A2","cat":"c08"},{"en":"tradition","uz":"an’ana","level":"A2","cat":"c08"},{"en":"inequality","uz":"tengsizlik","level":"B1","cat":"c08"},{"en":"participation","uz":"ishtirok","level":"B1","cat":"c08"},{"en":"legislation","uz":"qonunchilik","level":"B2","cat":"c08"},{"en":"marginalised","uz":"jamiyat chetiga surilgan","level":"B2","cat":"c08"},{"en":"pluralism","uz":"plyuralizm / fikrlar xilma-xilligi","level":"C1","cat":"c08"},{"en":"hegemony","uz":"ustun hukmronlik","level":"C2","cat":"c08"},{"en":"computer","uz":"kompyuter","level":"A1","cat":"c09"},{"en":"machine","uz":"mashina / uskuna","level":"A1","cat":"c09"},{"en":"device","uz":"qurilma","level":"A2","cat":"c09"},{"en":"software","uz":"dasturiy ta’minot","level":"A2","cat":"c09"},{"en":"data","uz":"ma’lumotlar","level":"B1","cat":"c09"},{"en":"innovation","uz":"yangilik / innovatsiya","level":"B1","cat":"c09"},{"en":"algorithm","uz":"algoritm","level":"B2","cat":"c09"},{"en":"automation","uz":"avtomatlashtirish","level":"B2","cat":"c09"},{"en":"quantifiable","uz":"miqdoriy o‘lchash mumkin bo‘lgan","level":"C1","cat":"c09"},{"en":"interoperability","uz":"tizimlarning o‘zaro ishlay olishi","level":"C2","cat":"c09"},{"en":"price","uz":"narx","level":"A1","cat":"c10"},{"en":"customer","uz":"mijoz","level":"A1","cat":"c10"},{"en":"budget","uz":"budjet","level":"A2","cat":"c10"},{"en":"profit","uz":"foyda","level":"A2","cat":"c10"},{"en":"consumer","uz":"iste’molchi","level":"B1","cat":"c10"},{"en":"investment","uz":"sarmoya","level":"B1","cat":"c10"},{"en":"revenue","uz":"daromad tushumi","level":"B2","cat":"c10"},{"en":"inflation","uz":"inflyatsiya","level":"B2","cat":"c10"},{"en":"liquidity","uz":"likvidlik","level":"C1","cat":"c10"},{"en":"macroeconomic","uz":"makroiqtisodiy","level":"C2","cat":"c10"},{"en":"result","uz":"natija","level":"A1","cat":"c11"},{"en":"reason","uz":"sabab","level":"A1","cat":"c11"},{"en":"method","uz":"usul","level":"A2","cat":"c11"},{"en":"research","uz":"tadqiqot","level":"A2","cat":"c11"},{"en":"analyse","uz":"tahlil qilmoq","level":"B1","cat":"c11"},{"en":"factor","uz":"omil","level":"B1","cat":"c11"},{"en":"approach","uz":"yondashuv","level":"B2","cat":"c11"},{"en":"evidence","uz":"dalil","level":"B2","cat":"c11"},{"en":"hypothesis","uz":"gipoteza / ilmiy faraz","level":"C1","cat":"c11"},{"en":"paradigm","uz":"ilmiy qarashlar tizimi","level":"C2","cat":"c11"},{"en":"message","uz":"xabar","level":"A1","cat":"c12"},{"en":"story","uz":"hikoya","level":"A1","cat":"c12"},{"en":"advertisement","uz":"reklama","level":"A2","cat":"c12"},{"en":"conversation","uz":"suhbat","level":"A2","cat":"c12"},{"en":"persuade","uz":"ishontirmoq","level":"B1","cat":"c12"},{"en":"misleading","uz":"chalg‘ituvchi","level":"B1","cat":"c12"},{"en":"controversial","uz":"bahsli","level":"B2","cat":"c12"},{"en":"interpretation","uz":"talqin","level":"B2","cat":"c12"},{"en":"disseminate","uz":"keng tarqatmoq","level":"C1","cat":"c12"},{"en":"obfuscate","uz":"ataylab noaniq qilmoq","level":"C2","cat":"c12"},{"en":"important","uz":"muhim","level":"A1","cat":"c13"},{"en":"different","uz":"turli / farqli","level":"A1","cat":"c13"},{"en":"benefit","uz":"foyda","level":"A2","cat":"c13"},{"en":"challenge","uz":"qiyinchilik / sinov","level":"A2","cat":"c13"},{"en":"significant","uz":"sezilarli / muhim","level":"B1","cat":"c13"},{"en":"consequence","uz":"oqibat","level":"B1","cat":"c13"},{"en":"ambiguous","uz":"ikki ma’noli / noaniq","level":"B2","cat":"c13"},{"en":"substantial","uz":"salmoqli / katta","level":"B2","cat":"c13"},{"en":"nuanced","uz":"nozik farqlarga ega","level":"C1","cat":"c13"},{"en":"incommensurable","uz":"o‘zaro o‘lchab taqqoslab bo‘lmaydigan","level":"C2","cat":"c13"},{"en":"quiet","uz":"sokin","level":"A1","cat":"c01"},{"en":"daily","uz":"kundalik","level":"A1","cat":"c01"},{"en":"thirsty","uz":"chanqagan","level":"A1","cat":"c04"},{"en":"cloudy","uz":"bulutli","level":"A1","cat":"c05"},{"en":"classmate","uz":"sinfdosh","level":"A1","cat":"c07"},{"en":"phone","uz":"telefon","level":"A1","cat":"c09"},{"en":"neighbourhood","uz":"mahalla","level":"A2","cat":"c03"},{"en":"qualification","uz":"malaka","level":"A2","cat":"c07"},{"en":"customer","uz":"mijoz","level":"A2","cat":"c10"},{"en":"message","uz":"xabar","level":"A2","cat":"c12"},{"en":"household","uz":"xonadonga oid","level":"B1","cat":"c03"},{"en":"balanced diet","uz":"muvozanatli ovqatlanish","level":"B1","cat":"c04"},{"en":"endangered","uz":"yo‘qolib ketish xavfidagi","level":"B1","cat":"c05"},{"en":"accommodation","uz":"turar joy","level":"B1","cat":"c06"},{"en":"cultural heritage","uz":"madaniy meros","level":"B1","cat":"c08"},{"en":"update","uz":"yangilamoq","level":"B1","cat":"c09"},{"en":"income","uz":"daromad","level":"B1","cat":"c10"},{"en":"considerate","uz":"e’tiborli","level":"B2","cat":"c02"},{"en":"spacious","uz":"keng","level":"B2","cat":"c03"},{"en":"nutritional value","uz":"ozuqaviy qiymat","level":"B2","cat":"c04"},{"en":"departure lounge","uz":"jo‘nash kutish zali","level":"B2","cat":"c06"},{"en":"assessment","uz":"baholash","level":"B2","cat":"c07"},{"en":"innovative","uz":"yangicha","level":"B2","cat":"c09"},{"en":"compassionate","uz":"rahmdil","level":"C1","cat":"c02"},{"en":"substantial","uz":"salmoqli","level":"C1","cat":"c03"},{"en":"ailment","uz":"yengil kasallik","level":"C1","cat":"c04"},{"en":"biodiversity","uz":"biologik xilma-xillik","level":"C1","cat":"c05"},{"en":"itinerary","uz":"sayohat yo‘nalishi","level":"C1","cat":"c06"},{"en":"proficiency","uz":"yuqori malaka","level":"C1","cat":"c07"},{"en":"coexistence","uz":"birga mavjud bo‘lish","level":"C1","cat":"c08"},{"en":"breakthrough","uz":"muhim kashfiyot","level":"C1","cat":"c09"},{"en":"entrepreneurial","uz":"tadbirkorlikka oid","level":"C1","cat":"c10"},{"en":"inconspicuous","uz":"ko‘zga tashlanmaydigan","level":"C2","cat":"c02"},{"en":"idiosyncratic","uz":"o‘ziga xos","level":"C2","cat":"c03"},{"en":"ameliorate","uz":"yaxshilamoq","level":"C2","cat":"c04"},{"en":"degradation","uz":"yemirilish yoki yomonlashish","level":"C2","cat":"c05"},{"en":"expeditious","uz":"tezkor va samarali","level":"C2","cat":"c06"},{"en":"erudite","uz":"bilimdon","level":"C2","cat":"c07"},{"en":"juxtaposition","uz":"yonma-yon qo‘yish","level":"C2","cat":"c08"},{"en":"disbursement","uz":"mablag‘ ajratish","level":"C2","cat":"c10"},{"en":"achieve","uz":"erishmoq","level":"B1","cat":"c11","source":"400-essential"},{"en":"acquire","uz":"egallamoq, o‘zlashtirmoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"adapt","uz":"moslashmoq","level":"A2","cat":"c11","source":"400-essential"},{"en":"adequate","uz":"yetarli","level":"B1","cat":"c11","source":"400-essential"},{"en":"alter","uz":"o‘zgartirmoq","level":"B1","cat":"c11","source":"400-essential"},{"en":"analyse","uz":"tahlil qilmoq","level":"B1","cat":"c11","source":"400-essential"},{"en":"approach","uz":"yondashuv","level":"B2","cat":"c11","source":"400-essential"},{"en":"assess","uz":"baholamoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"assume","uz":"taxmin qilmoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"attempt","uz":"urinmoq","level":"B1","cat":"c11","source":"400-essential"},{"en":"aware","uz":"xabardor","level":"A2","cat":"c11","source":"400-essential"},{"en":"benefit","uz":"foyda","level":"B1","cat":"c11","source":"400-essential"},{"en":"challenge","uz":"qiyinchilik","level":"B1","cat":"c11","source":"400-essential"},{"en":"consequence","uz":"oqibat","level":"B2","cat":"c11","source":"400-essential"},{"en":"contribute","uz":"hissa qo‘shmoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"convince","uz":"ishontirmoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"crucial","uz":"juda muhim","level":"B2","cat":"c11","source":"400-essential"},{"en":"decline","uz":"pasaymoq, kamaymoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"demonstrate","uz":"namoyish qilmoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"enable","uz":"imkon bermoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"encounter","uz":"duch kelmoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"establish","uz":"tashkil qilmoq, o‘rnatmoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"evaluate","uz":"baholamoq","level":"B2","cat":"c11","source":"400-essential"},{"en":"eventually","uz":"oxir-oqibat","level":"B2","cat":"c11","source":"400-essential"},{"en":"expand","uz":"kengaytirmoq","level":"B1","cat":"c11","source":"400-essential"},{"en":"mother","uz":"ona","level":"A1","cat":"c02"},{"en":"father","uz":"ota","level":"A1","cat":"c02"},{"en":"grandmother","uz":"buvi","level":"A1","cat":"c02"},{"en":"grandfather","uz":"bobo","level":"A1","cat":"c02"},{"en":"baby","uz":"chaqaloq","level":"A1","cat":"c02"},{"en":"friend","uz":"do‘st","level":"A1","cat":"c02"},{"en":"neighbour","uz":"qo‘shni","level":"A1","cat":"c02"},{"en":"husband","uz":"er","level":"A1","cat":"c02"},{"en":"wife","uz":"xotin","level":"A1","cat":"c02"},{"en":"child","uz":"bola","level":"A1","cat":"c02"},{"en":"man","uz":"erkak","level":"A1","cat":"c02"},{"en":"woman","uz":"ayol","level":"A1","cat":"c02"},{"en":"parents","uz":"ota-ona","level":"A1","cat":"c02"},{"en":"family","uz":"oila","level":"A1","cat":"c02"},{"en":"people","uz":"odamlar","level":"A1","cat":"c02"},{"en":"guest","uz":"mehmon","level":"A1","cat":"c02"},{"en":"son","uz":"o‘g‘il","level":"A1","cat":"c02"},{"en":"boy","uz":"o‘g‘il bola","level":"A1","cat":"c02"},{"en":"girl","uz":"qiz bola","level":"A1","cat":"c02"},{"en":"twin","uz":"egizak","level":"A2","cat":"c02"},{"en":"relative","uz":"qarindosh","level":"A2","cat":"c02"},{"en":"stranger","uz":"begona","level":"A2","cat":"c02"},{"en":"teenager","uz":"o‘smir","level":"A2","cat":"c02"},{"en":"couple","uz":"er-xotin","level":"A2","cat":"c02"},{"en":"adult","uz":"katta yoshli","level":"A2","cat":"c02"},{"en":"citizen","uz":"fuqaro","level":"A2","cat":"c02"},{"en":"member","uz":"a’zo","level":"A2","cat":"c02"},{"en":"partner","uz":"sherik","level":"A2","cat":"c02"},{"en":"generation","uz":"avlod","level":"A2","cat":"c02"},{"en":"ancestor","uz":"ajdod","level":"A2","cat":"c02"},{"en":"orphan","uz":"yetim","level":"A2","cat":"c02"},{"en":"widow","uz":"beva","level":"A2","cat":"c02"},{"en":"bride","uz":"kelin","level":"A2","cat":"c02"},{"en":"groom","uz":"kuyov","level":"A2","cat":"c02"},{"en":"bread","uz":"non","level":"A1","cat":"c11"},{"en":"water","uz":"suv","level":"A1","cat":"c11"},{"en":"milk","uz":"sut","level":"A1","cat":"c11"},{"en":"rice","uz":"guruch","level":"A1","cat":"c11"},{"en":"meat","uz":"go‘sht","level":"A1","cat":"c11"},{"en":"egg","uz":"tuxum","level":"A1","cat":"c11"},{"en":"fish","uz":"baliq","level":"A1","cat":"c11"},{"en":"apple","uz":"olma","level":"A1","cat":"c11"},{"en":"banana","uz":"banan","level":"A1","cat":"c11"},{"en":"orange","uz":"apelsin","level":"A1","cat":"c11"},{"en":"grape","uz":"uzum","level":"A1","cat":"c11"},{"en":"tomato","uz":"pomidor","level":"A1","cat":"c11"},{"en":"potato","uz":"kartoshka","level":"A1","cat":"c11"},{"en":"onion","uz":"piyoz","level":"A1","cat":"c11"},{"en":"carrot","uz":"sabzi","level":"A1","cat":"c11"},{"en":"cheese","uz":"pishloq","level":"A1","cat":"c11"},{"en":"butter","uz":"sariyog‘","level":"A1","cat":"c11"},{"en":"sugar","uz":"shakar","level":"A1","cat":"c11"},{"en":"salt","uz":"tuz","level":"A1","cat":"c11"},{"en":"tea","uz":"choy","level":"A1","cat":"c11"},{"en":"coffee","uz":"qahva","level":"A1","cat":"c11"},{"en":"juice","uz":"sharbat","level":"A1","cat":"c11"},{"en":"soup","uz":"sho‘rva","level":"A1","cat":"c11"},{"en":"cake","uz":"tort","level":"A1","cat":"c11"},{"en":"breakfast","uz":"nonushta","level":"A1","cat":"c11"},{"en":"lunch","uz":"tushlik","level":"A1","cat":"c11"},{"en":"dinner","uz":"kechki ovqat","level":"A1","cat":"c11"},{"en":"fork","uz":"sanchqi","level":"A2","cat":"c11"},{"en":"knife","uz":"pichoq","level":"A2","cat":"c11"},{"en":"spoon","uz":"qoshiq","level":"A2","cat":"c11"},{"en":"plate","uz":"likopcha","level":"A2","cat":"c11"},{"en":"cup","uz":"piyola","level":"A2","cat":"c11"},{"en":"honey","uz":"asal","level":"A2","cat":"c11"},{"en":"cucumber","uz":"bodring","level":"A2","cat":"c11"},{"en":"cherry","uz":"olcha","level":"A2","cat":"c11"},{"en":"lemon","uz":"limon","level":"A2","cat":"c11"},{"en":"peach","uz":"shaftoli","level":"A2","cat":"c11"},{"en":"watermelon","uz":"tarvuz","level":"A2","cat":"c11"},{"en":"melon","uz":"qovun","level":"A2","cat":"c11"},{"en":"garlic","uz":"sarimsoq","level":"A2","cat":"c11"},{"en":"pepper","uz":"qalampir","level":"A2","cat":"c11"},{"en":"flour","uz":"un","level":"A2","cat":"c11"},{"en":"vegetable","uz":"sabzavot","level":"A2","cat":"c11"},{"en":"fruit","uz":"meva","level":"A2","cat":"c11"},{"en":"hungry","uz":"och","level":"A2","cat":"c11"},{"en":"thirsty","uz":"chanqoq","level":"A2","cat":"c11"},{"en":"delicious","uz":"mazali","level":"A2","cat":"c11"},{"en":"recipe","uz":"retsept","level":"B1","cat":"c11"},{"en":"ingredient","uz":"tarkibiy qism","level":"B1","cat":"c11"},{"en":"appetite","uz":"ishtaha","level":"B1","cat":"c11"},{"en":"beverage","uz":"ichimlik","level":"B1","cat":"c11"},{"en":"snack","uz":"yengil taom","level":"B1","cat":"c11"},{"en":"dessert","uz":"shirinlik","level":"B1","cat":"c11"},{"en":"spicy","uz":"achchiq","level":"B1","cat":"c11"},{"en":"sour","uz":"nordon","level":"B1","cat":"c11"},{"en":"bitter","uz":"taxir","level":"B1","cat":"c11"},{"en":"house","uz":"uy","level":"A1","cat":"c03"},{"en":"room","uz":"xona","level":"A1","cat":"c03"},{"en":"bathroom","uz":"hammom","level":"A1","cat":"c03"},{"en":"bedroom","uz":"yotoqxona","level":"A1","cat":"c03"},{"en":"garden","uz":"bog‘","level":"A1","cat":"c03"},{"en":"door","uz":"eshik","level":"A1","cat":"c03"},{"en":"window","uz":"oyna","level":"A1","cat":"c03"},{"en":"wall","uz":"devor","level":"A1","cat":"c03"},{"en":"floor","uz":"pol","level":"A1","cat":"c03"},{"en":"roof","uz":"tom","level":"A1","cat":"c03"},{"en":"table","uz":"stol","level":"A1","cat":"c03"},{"en":"chair","uz":"stul","level":"A1","cat":"c03"},{"en":"bed","uz":"karavot","level":"A1","cat":"c03"},{"en":"lamp","uz":"chiroq","level":"A1","cat":"c03"},{"en":"mirror","uz":"ko‘zgu","level":"A1","cat":"c03"},{"en":"key","uz":"kalit","level":"A1","cat":"c03"},{"en":"clock","uz":"devor soati","level":"A1","cat":"c03"},{"en":"watch","uz":"qo‘l soati","level":"A1","cat":"c03"},{"en":"bag","uz":"sumka","level":"A1","cat":"c03"},{"en":"box","uz":"quti","level":"A1","cat":"c03"},{"en":"picture","uz":"rasm","level":"A1","cat":"c03"},{"en":"television","uz":"televizor","level":"A1","cat":"c03"},{"en":"stairs","uz":"zina","level":"A2","cat":"c03"},{"en":"sofa","uz":"divan","level":"A2","cat":"c03"},{"en":"carpet","uz":"gilam","level":"A2","cat":"c03"},{"en":"curtain","uz":"parda","level":"A2","cat":"c03"},{"en":"pillow","uz":"yostiq","level":"A2","cat":"c03"},{"en":"blanket","uz":"ko‘rpa","level":"A2","cat":"c03"},{"en":"fridge","uz":"muzlatkich","level":"A2","cat":"c03"},{"en":"oven","uz":"duxovka","level":"A2","cat":"c03"},{"en":"umbrella","uz":"soyabon","level":"A2","cat":"c03"},{"en":"shelf","uz":"javon","level":"A2","cat":"c03"},{"en":"ladder","uz":"narvon","level":"A2","cat":"c03"},{"en":"fence","uz":"to‘siq","level":"A2","cat":"c03"},{"en":"balcony","uz":"balkon","level":"A2","cat":"c03"},{"en":"basement","uz":"yerto‘la","level":"A2","cat":"c03"},{"en":"bottle","uz":"butilka","level":"A2","cat":"c03"},{"en":"furniture","uz":"mebel","level":"B1","cat":"c03"},{"en":"appliance","uz":"maishiy texnika","level":"B1","cat":"c03"},{"en":"apartment","uz":"kvartira","level":"B1","cat":"c03"},{"en":"neighbourhood","uz":"mahalla","level":"B1","cat":"c03"},{"en":"rent","uz":"ijara","level":"B1","cat":"c03"},{"en":"mortgage","uz":"ipoteka","level":"B1","cat":"c03"},{"en":"landlord","uz":"uy egasi","level":"B1","cat":"c03"},{"en":"lawn","uz":"maysazor","level":"B1","cat":"c03"},{"en":"chimney","uz":"mo‘ri","level":"B1","cat":"c03"},{"en":"attic","uz":"cherdak","level":"B1","cat":"c03"},{"en":"head","uz":"bosh","level":"A1","cat":"c04"},{"en":"hair","uz":"soch","level":"A1","cat":"c04"},{"en":"eye","uz":"ko‘z","level":"A1","cat":"c04"},{"en":"ear","uz":"quloq","level":"A1","cat":"c04"},{"en":"nose","uz":"burun","level":"A1","cat":"c04"},{"en":"mouth","uz":"og‘iz","level":"A1","cat":"c04"},{"en":"tooth","uz":"tish","level":"A1","cat":"c04"},{"en":"neck","uz":"bo‘yin","level":"A1","cat":"c04"},{"en":"hand","uz":"qo‘l","level":"A1","cat":"c04"},{"en":"finger","uz":"barmoq","level":"A1","cat":"c04"},{"en":"foot","uz":"oyoq","level":"A1","cat":"c04"},{"en":"knee","uz":"tizza","level":"A1","cat":"c04"},{"en":"back","uz":"orqa","level":"A1","cat":"c04"},{"en":"heart","uz":"yurak","level":"A1","cat":"c04"},{"en":"sick","uz":"kasal","level":"A1","cat":"c04"},{"en":"healthy","uz":"sog‘lom","level":"A1","cat":"c04"},{"en":"doctor","uz":"shifokor","level":"A1","cat":"c04"},{"en":"shoulder","uz":"yelka","level":"A2","cat":"c04"},{"en":"stomach","uz":"oshqozon","level":"A2","cat":"c04"},{"en":"brain","uz":"miya","level":"A2","cat":"c04"},{"en":"skin","uz":"teri","level":"A2","cat":"c04"},{"en":"bone","uz":"suyak","level":"A2","cat":"c04"},{"en":"blood","uz":"qon","level":"A2","cat":"c04"},{"en":"lip","uz":"lab","level":"A2","cat":"c04"},{"en":"headache","uz":"bosh og‘riq","level":"A2","cat":"c04"},{"en":"fever","uz":"isitma","level":"A2","cat":"c04"},{"en":"cough","uz":"yo‘tal","level":"A2","cat":"c04"},{"en":"medicine","uz":"dori","level":"A2","cat":"c04"},{"en":"hospital","uz":"kasalxona","level":"A2","cat":"c04"},{"en":"pharmacy","uz":"dorixona","level":"A2","cat":"c04"},{"en":"nurse","uz":"hamshira","level":"A2","cat":"c04"},{"en":"patient","uz":"bemor","level":"A2","cat":"c04"},{"en":"pain","uz":"og‘riq","level":"A2","cat":"c04"},{"en":"injury","uz":"jarohat","level":"B1","cat":"c04"},{"en":"bandage","uz":"bint","level":"B1","cat":"c04"},{"en":"allergy","uz":"allergiya","level":"B1","cat":"c04"},{"en":"vitamin","uz":"vitamin","level":"B1","cat":"c04"},{"en":"exercise","uz":"mashq","level":"B1","cat":"c04"},{"en":"diet","uz":"parhez","level":"B1","cat":"c04"},{"en":"treatment","uz":"davolash","level":"B1","cat":"c04"},{"en":"surgery","uz":"jarrohlik","level":"B1","cat":"c04"},{"en":"prescription","uz":"dori retsepti","level":"B1","cat":"c04"},{"en":"book","uz":"kitob","level":"A1","cat":"c11"},{"en":"pen","uz":"ruchka","level":"A1","cat":"c11"},{"en":"pencil","uz":"qalam","level":"A1","cat":"c11"},{"en":"notebook","uz":"daftar","level":"A1","cat":"c11"},{"en":"exam","uz":"imtihon","level":"A1","cat":"c11"},{"en":"question","uz":"savol","level":"A1","cat":"c11"},{"en":"answer","uz":"javob","level":"A1","cat":"c11"},{"en":"teacher","uz":"o‘qituvchi","level":"A1","cat":"c11"},{"en":"student","uz":"talaba","level":"A1","cat":"c11"},{"en":"class","uz":"sinf","level":"A1","cat":"c11"},{"en":"school","uz":"maktab","level":"A1","cat":"c11"},{"en":"library","uz":"kutubxona","level":"A1","cat":"c11"},{"en":"dictionary","uz":"lug‘at","level":"A1","cat":"c11"},{"en":"language","uz":"til","level":"A1","cat":"c11"},{"en":"mistake","uz":"xato","level":"A1","cat":"c11"},{"en":"desk","uz":"parta","level":"A1","cat":"c11"},{"en":"university","uz":"universitet","level":"A2","cat":"c11"},{"en":"grammar","uz":"grammatika","level":"A2","cat":"c11"},{"en":"subject","uz":"fan","level":"A2","cat":"c11"},{"en":"lecture","uz":"ma’ruza","level":"A2","cat":"c11"},{"en":"certificate","uz":"sertifikat","level":"A2","cat":"c11"},{"en":"scholarship","uz":"stipendiya","level":"A2","cat":"c11"},{"en":"knowledge","uz":"bilim","level":"A2","cat":"c11"},{"en":"skill","uz":"ko‘nikma","level":"A2","cat":"c11"},{"en":"grade","uz":"baho","level":"A2","cat":"c11"},{"en":"blackboard","uz":"doska","level":"A2","cat":"c11"},{"en":"schedule","uz":"jadval","level":"A2","cat":"c11"},{"en":"pupil","uz":"o‘quvchi","level":"A2","cat":"c11"},{"en":"textbook","uz":"darslik","level":"A2","cat":"c11"},{"en":"essay","uz":"insho","level":"B1","cat":"c11"},{"en":"topic","uz":"mavzu","level":"B1","cat":"c11"},{"en":"research","uz":"tadqiqot","level":"B1","cat":"c11"},{"en":"degree","uz":"ilmiy daraja","level":"B1","cat":"c11"},{"en":"graduate","uz":"bitiruvchi","level":"B1","cat":"c11"},{"en":"curriculum","uz":"o‘quv dasturi","level":"B1","cat":"c11"},{"en":"revision","uz":"takrorlash","level":"B1","cat":"c11"},{"en":"job","uz":"ish","level":"A2","cat":"c11"},{"en":"office","uz":"ofis","level":"A2","cat":"c11"},{"en":"boss","uz":"boshliq","level":"A2","cat":"c11"},{"en":"worker","uz":"ishchi","level":"A2","cat":"c11"},{"en":"salary","uz":"maosh","level":"A2","cat":"c11"},{"en":"meeting","uz":"yig‘ilish","level":"A2","cat":"c11"},{"en":"manager","uz":"menejer","level":"A2","cat":"c11"},{"en":"engineer","uz":"muhandis","level":"A2","cat":"c11"},{"en":"driver","uz":"haydovchi","level":"A2","cat":"c11"},{"en":"farmer","uz":"fermer","level":"A2","cat":"c11"},{"en":"lawyer","uz":"advokat","level":"A2","cat":"c11"},{"en":"cook","uz":"oshpaz","level":"A2","cat":"c11"},{"en":"builder","uz":"quruvchi","level":"A2","cat":"c11"},{"en":"police","uz":"politsiya","level":"A2","cat":"c11"},{"en":"pilot","uz":"uchuvchi","level":"A2","cat":"c11"},{"en":"singer","uz":"qo‘shiqchi","level":"A2","cat":"c11"},{"en":"artist","uz":"rassom","level":"A2","cat":"c11"},{"en":"actor","uz":"aktyor","level":"A2","cat":"c11"},{"en":"waiter","uz":"ofitsiant","level":"A2","cat":"c11"},{"en":"shop","uz":"do‘kon","level":"A2","cat":"c11"},{"en":"company","uz":"kompaniya","level":"A2","cat":"c11"},{"en":"market","uz":"bozor","level":"A2","cat":"c11"},{"en":"factory","uz":"zavod","level":"A2","cat":"c11"},{"en":"employee","uz":"xodim","level":"B1","cat":"c11"},{"en":"interview","uz":"suhbat","level":"B1","cat":"c11"},{"en":"career","uz":"karyera","level":"B1","cat":"c11"},{"en":"experience","uz":"tajriba","level":"B1","cat":"c11"},{"en":"profession","uz":"kasb","level":"B1","cat":"c11"},{"en":"project","uz":"loyiha","level":"B1","cat":"c11"},{"en":"deadline","uz":"oxirgi muddat","level":"B1","cat":"c11"},{"en":"contract","uz":"shartnoma","level":"B1","cat":"c11"},{"en":"business","uz":"biznes","level":"B1","cat":"c11"},{"en":"retire","uz":"nafaqaga chiqmoq","level":"B1","cat":"c11"},{"en":"unemployed","uz":"ishsiz","level":"B1","cat":"c11"},{"en":"application","uz":"ariza","level":"B1","cat":"c11"},{"en":"promotion","uz":"lavozim ko‘tarilishi","level":"B1","cat":"c11"},{"en":"resign","uz":"iste’foga chiqmoq","level":"B1","cat":"c11"},{"en":"airport","uz":"aeroport","level":"A1","cat":"c11"},{"en":"station","uz":"vokzal","level":"A1","cat":"c11"},{"en":"passport","uz":"pasport","level":"A1","cat":"c11"},{"en":"hotel","uz":"mehmonxona","level":"A1","cat":"c11"},{"en":"map","uz":"xarita","level":"A1","cat":"c11"},{"en":"road","uz":"yo‘l","level":"A1","cat":"c11"},{"en":"street","uz":"ko‘cha","level":"A1","cat":"c11"},{"en":"bridge","uz":"ko‘prik","level":"A1","cat":"c11"},{"en":"city","uz":"shahar","level":"A1","cat":"c11"},{"en":"village","uz":"qishloq","level":"A1","cat":"c11"},{"en":"country","uz":"mamlakat","level":"A1","cat":"c11"},{"en":"museum","uz":"muzey","level":"A1","cat":"c11"},{"en":"beach","uz":"plyaj","level":"A1","cat":"c11"},{"en":"island","uz":"orol","level":"A1","cat":"c11"},{"en":"mountain","uz":"tog‘","level":"A1","cat":"c11"},{"en":"lake","uz":"ko‘l","level":"A1","cat":"c11"},{"en":"bus","uz":"avtobus","level":"A1","cat":"c11"},{"en":"train","uz":"poyezd","level":"A1","cat":"c11"},{"en":"plane","uz":"samolyot","level":"A1","cat":"c11"},{"en":"ship","uz":"kema","level":"A1","cat":"c11"},{"en":"bicycle","uz":"velosiped","level":"A1","cat":"c11"},{"en":"taxi","uz":"taksi","level":"A1","cat":"c11"},{"en":"capital","uz":"poytaxt","level":"A2","cat":"c11"},{"en":"desert","uz":"cho‘l","level":"A2","cat":"c11"},{"en":"tourist","uz":"sayyoh","level":"A2","cat":"c11"},{"en":"journey","uz":"sayohat","level":"A2","cat":"c11"},{"en":"guide","uz":"yo‘lboshchi","level":"A2","cat":"c11"},{"en":"visa","uz":"viza","level":"A2","cat":"c11"},{"en":"border","uz":"chegara","level":"A2","cat":"c11"},{"en":"suitcase","uz":"chamadon","level":"A2","cat":"c11"},{"en":"reservation","uz":"bron","level":"A2","cat":"c11"},{"en":"crossroads","uz":"chorraha","level":"A2","cat":"c11"},{"en":"harbour","uz":"port","level":"A2","cat":"c11"},{"en":"luggage","uz":"bagaj","level":"A2","cat":"c11"},{"en":"transport","uz":"transport","level":"B1","cat":"c11"},{"en":"itinerary","uz":"marshrut","level":"B1","cat":"c11"},{"en":"departure","uz":"jo‘nash","level":"B1","cat":"c11"},{"en":"arrival","uz":"yetib kelish","level":"B1","cat":"c11"},{"en":"customs","uz":"bojxona","level":"B1","cat":"c11"},{"en":"souvenir","uz":"esdalik","level":"B1","cat":"c11"},{"en":"abroad","uz":"chet el","level":"B1","cat":"c11"},{"en":"sun","uz":"quyosh","level":"A1","cat":"c11"},{"en":"star","uz":"yulduz","level":"A1","cat":"c11"},{"en":"sky","uz":"osmon","level":"A1","cat":"c11"},{"en":"cloud","uz":"bulut","level":"A1","cat":"c11"},{"en":"rain","uz":"yomg‘ir","level":"A1","cat":"c11"},{"en":"snow","uz":"qor","level":"A1","cat":"c11"},{"en":"wind","uz":"shamol","level":"A1","cat":"c11"},{"en":"hot","uz":"issiq","level":"A1","cat":"c11"},{"en":"cold","uz":"sovuq","level":"A1","cat":"c11"},{"en":"warm","uz":"iliq","level":"A1","cat":"c11"},{"en":"tree","uz":"daraxt","level":"A1","cat":"c11"},{"en":"flower","uz":"gul","level":"A1","cat":"c11"},{"en":"grass","uz":"o‘t","level":"A1","cat":"c11"},{"en":"leaf","uz":"barg","level":"A1","cat":"c11"},{"en":"animal","uz":"hayvon","level":"A1","cat":"c11"},{"en":"bird","uz":"qush","level":"A1","cat":"c11"},{"en":"dog","uz":"it","level":"A1","cat":"c11"},{"en":"cat","uz":"mushuk","level":"A1","cat":"c11"},{"en":"horse","uz":"ot","level":"A1","cat":"c11"},{"en":"cow","uz":"sigir","level":"A1","cat":"c11"},{"en":"sheep","uz":"qo‘y","level":"A1","cat":"c11"},{"en":"lion","uz":"sher","level":"A1","cat":"c11"},{"en":"bear","uz":"ayiq","level":"A1","cat":"c11"},{"en":"storm","uz":"bo‘ron","level":"A2","cat":"c11"},{"en":"fog","uz":"tuman","level":"A2","cat":"c11"},{"en":"thunder","uz":"momaqaldiroq","level":"A2","cat":"c11"},{"en":"lightning","uz":"chaqmoq","level":"A2","cat":"c11"},{"en":"rainbow","uz":"kamalak","level":"A2","cat":"c11"},{"en":"temperature","uz":"harorat","level":"A2","cat":"c11"},{"en":"cool","uz":"salqin","level":"A2","cat":"c11"},{"en":"seed","uz":"urug‘","level":"A2","cat":"c11"},{"en":"wolf","uz":"bo‘ri","level":"A2","cat":"c11"},{"en":"fox","uz":"tulki","level":"A2","cat":"c11"},{"en":"rabbit","uz":"quyon","level":"A2","cat":"c11"},{"en":"snake","uz":"ilon","level":"A2","cat":"c11"},{"en":"insect","uz":"hasharot","level":"A2","cat":"c11"},{"en":"bee","uz":"asalari","level":"A2","cat":"c11"},{"en":"spider","uz":"o‘rgimchak","level":"A2","cat":"c11"},{"en":"earth","uz":"yer","level":"A2","cat":"c11"},{"en":"ocean","uz":"okean","level":"A2","cat":"c11"},{"en":"wave","uz":"to‘lqin","level":"A2","cat":"c11"},{"en":"stone","uz":"tosh","level":"A2","cat":"c11"},{"en":"earthquake","uz":"zilzila","level":"B1","cat":"c11"},{"en":"flood","uz":"toshqin","level":"B1","cat":"c11"},{"en":"drought","uz":"qurg‘oqchilik","level":"B1","cat":"c11"},{"en":"pollution","uz":"ifloslanish","level":"B1","cat":"c11"},{"en":"environment","uz":"atrof-muhit","level":"B1","cat":"c11"},{"en":"climate","uz":"iqlim","level":"B1","cat":"c11"},{"en":"rock","uz":"qoya","level":"B1","cat":"c11"},{"en":"volcano","uz":"vulqon","level":"B1","cat":"c11"},{"en":"glacier","uz":"muzlik","level":"B1","cat":"c11"},{"en":"waterfall","uz":"sharshara","level":"B1","cat":"c11"},{"en":"happy","uz":"xursand","level":"A2","cat":"c11"},{"en":"sad","uz":"xafa","level":"A2","cat":"c11"},{"en":"angry","uz":"g‘azablangan","level":"A2","cat":"c11"},{"en":"afraid","uz":"qo‘rqqan","level":"A2","cat":"c11"},{"en":"excited","uz":"hayajonlangan","level":"A2","cat":"c11"},{"en":"bored","uz":"zerikkan","level":"A2","cat":"c11"},{"en":"surprised","uz":"hayratlangan","level":"A2","cat":"c11"},{"en":"proud","uz":"g‘ururli","level":"A2","cat":"c11"},{"en":"shy","uz":"uyatchan","level":"A2","cat":"c11"},{"en":"kind","uz":"mehribon","level":"A2","cat":"c11"},{"en":"polite","uz":"xushmuomala","level":"A2","cat":"c11"},{"en":"honest","uz":"halol","level":"A2","cat":"c11"},{"en":"brave","uz":"jasur","level":"A2","cat":"c11"},{"en":"lazy","uz":"dangasa","level":"A2","cat":"c11"},{"en":"clever","uz":"aqlli","level":"A2","cat":"c11"},{"en":"funny","uz":"kulgili","level":"A2","cat":"c11"},{"en":"generous","uz":"saxiy","level":"A2","cat":"c11"},{"en":"lonely","uz":"yolg‘iz","level":"A2","cat":"c11"},{"en":"nervous","uz":"asabiy","level":"A2","cat":"c11"},{"en":"selfish","uz":"xudbin","level":"B1","cat":"c11"},{"en":"jealous","uz":"hasadgo‘y","level":"B1","cat":"c11"},{"en":"relaxed","uz":"xotirjam","level":"B1","cat":"c11"},{"en":"curious","uz":"qiziquvchan","level":"B1","cat":"c11"},{"en":"confident","uz":"o‘ziga ishongan","level":"B1","cat":"c11"},{"en":"stubborn","uz":"o‘jar","level":"B1","cat":"c11"},{"en":"creative","uz":"ijodkor","level":"B1","cat":"c11"},{"en":"responsible","uz":"mas’uliyatli","level":"B1","cat":"c11"},{"en":"cheerful","uz":"quvnoq","level":"B1","cat":"c11"},{"en":"grateful","uz":"minnatdor","level":"B1","cat":"c11"},{"en":"anxious","uz":"xavotirli","level":"B1","cat":"c11"},{"en":"ambitious","uz":"intiluvchan","level":"B2","cat":"c11"},{"en":"disappointed","uz":"hafsalasi pir bo‘lgan","level":"B2","cat":"c11"},{"en":"embarrassed","uz":"xijolat bo‘lgan","level":"B2","cat":"c11"},{"en":"sensitive","uz":"sezgir","level":"B2","cat":"c11"},{"en":"arrogant","uz":"takabbur","level":"B2","cat":"c11"},{"en":"modest","uz":"kamtar","level":"B2","cat":"c11"},{"en":"sincere","uz":"samimiy","level":"B2","cat":"c11"},{"en":"ruthless","uz":"shafqatsiz","level":"B2","cat":"c11"},{"en":"eat","uz":"yemoq","level":"A1","cat":"c11"},{"en":"drink","uz":"ichmoq","level":"A1","cat":"c11"},{"en":"sleep","uz":"uxlamoq","level":"A1","cat":"c11"},{"en":"work","uz":"ishlamoq","level":"A1","cat":"c11"},{"en":"read","uz":"o‘qimoq","level":"A1","cat":"c11"},{"en":"write","uz":"yozmoq","level":"A1","cat":"c11"},{"en":"speak","uz":"gapirmoq","level":"A1","cat":"c11"},{"en":"listen","uz":"tinglamoq","level":"A1","cat":"c11"},{"en":"walk","uz":"yurmoq","level":"A1","cat":"c11"},{"en":"run","uz":"yugurmoq","level":"A1","cat":"c11"},{"en":"jump","uz":"sakramoq","level":"A1","cat":"c11"},{"en":"sit","uz":"o‘tirmoq","level":"A1","cat":"c11"},{"en":"open","uz":"ochmoq","level":"A1","cat":"c11"},{"en":"close","uz":"yopmoq","level":"A1","cat":"c11"},{"en":"buy","uz":"sotib olmoq","level":"A1","cat":"c11"},{"en":"sell","uz":"sotmoq","level":"A1","cat":"c11"},{"en":"give","uz":"bermoq","level":"A1","cat":"c11"},{"en":"take","uz":"olmoq","level":"A1","cat":"c11"},{"en":"clean","uz":"tozalamoq","level":"A1","cat":"c11"},{"en":"wait","uz":"kutmoq","level":"A1","cat":"c11"},{"en":"help","uz":"yordam bermoq","level":"A1","cat":"c11"},{"en":"find","uz":"topmoq","level":"A1","cat":"c11"},{"en":"think","uz":"o‘ylamoq","level":"A1","cat":"c11"},{"en":"know","uz":"bilmoq","level":"A1","cat":"c11"},{"en":"laugh","uz":"kulmoq","level":"A1","cat":"c11"},{"en":"cry","uz":"yig‘lamoq","level":"A1","cat":"c11"},{"en":"play","uz":"o‘ynamoq","level":"A1","cat":"c11"},{"en":"swim","uz":"suzmoq","level":"A1","cat":"c11"},{"en":"fly","uz":"uchmoq","level":"A1","cat":"c11"},{"en":"sing","uz":"kuylamoq","level":"A1","cat":"c11"},{"en":"wake up","uz":"uyg‘onmoq","level":"A2","cat":"c11"},{"en":"get up","uz":"o‘rnidan turmoq","level":"A2","cat":"c11"},{"en":"wash","uz":"yuvmoq","level":"A2","cat":"c11"},{"en":"carry","uz":"ko‘tarib yurmoq","level":"A2","cat":"c11"},{"en":"lose","uz":"yo‘qotmoq","level":"A2","cat":"c11"},{"en":"forget","uz":"unutmoq","level":"A2","cat":"c11"},{"en":"remember","uz":"esda saqlamoq","level":"A2","cat":"c11"},{"en":"understand","uz":"tushunmoq","level":"A2","cat":"c11"},{"en":"learn","uz":"o‘rganmoq","level":"A2","cat":"c11"},{"en":"teach","uz":"o‘rgatmoq","level":"A2","cat":"c11"},{"en":"ask","uz":"so‘ramoq","level":"A2","cat":"c11"},{"en":"call","uz":"chaqirmoq","level":"A2","cat":"c11"},{"en":"smile","uz":"tabassum qilmoq","level":"A2","cat":"c11"},{"en":"love","uz":"sevmoq","level":"A2","cat":"c11"},{"en":"hate","uz":"yomon ko‘rmoq","level":"A2","cat":"c11"},{"en":"want","uz":"xohlamoq","level":"A2","cat":"c11"},{"en":"begin","uz":"boshlamoq","level":"A2","cat":"c11"},{"en":"finish","uz":"tugatmoq","level":"A2","cat":"c11"},{"en":"drive","uz":"haydamoq","level":"A2","cat":"c11"},{"en":"build","uz":"qurmoq","level":"A2","cat":"c11"},{"en":"break","uz":"sindirmoq","level":"A2","cat":"c11"},{"en":"draw","uz":"chizmoq","level":"A2","cat":"c11"},{"en":"dance","uz":"raqsga tushmoq","level":"A2","cat":"c11"},{"en":"pay","uz":"to‘lamoq","level":"A2","cat":"c11"},{"en":"send","uz":"yubormoq","level":"A2","cat":"c11"},{"en":"choose","uz":"tanlamoq","level":"A2","cat":"c11"},{"en":"push","uz":"itarmoq","level":"A2","cat":"c11"},{"en":"pull","uz":"tortmoq","level":"A2","cat":"c11"},{"en":"throw","uz":"otmoq","level":"A2","cat":"c11"},{"en":"catch","uz":"ushlamoq","level":"A2","cat":"c11"},{"en":"hide","uz":"yashirmoq","level":"A2","cat":"c11"},{"en":"decide","uz":"qaror qilmoq","level":"B1","cat":"c11"},{"en":"change","uz":"o‘zgartirmoq","level":"B1","cat":"c11"},{"en":"visit","uz":"tashrif buyurmoq","level":"B1","cat":"c11"},{"en":"paint","uz":"bo‘yamoq","level":"B1","cat":"c11"},{"en":"win","uz":"g‘alaba qozonmoq","level":"B1","cat":"c11"},{"en":"need","uz":"muhtoj bo‘lmoq","level":"B1","cat":"c11"},{"en":"try","uz":"urinib ko‘rmoq","level":"B1","cat":"c11"},{"en":"wear","uz":"kiyib yurmoq","level":"B1","cat":"c11"},{"en":"save","uz":"tejamoq","level":"B1","cat":"c11"},{"en":"day","uz":"kun","level":"A1","cat":"c11"},{"en":"night","uz":"tun","level":"A1","cat":"c11"},{"en":"morning","uz":"ertalab","level":"A1","cat":"c11"},{"en":"evening","uz":"oqshom","level":"A1","cat":"c11"},{"en":"week","uz":"hafta","level":"A1","cat":"c11"},{"en":"month","uz":"oy","level":"A1","cat":"c11"},{"en":"year","uz":"yil","level":"A1","cat":"c11"},{"en":"hour","uz":"soat","level":"A1","cat":"c11"},{"en":"minute","uz":"daqiqa","level":"A1","cat":"c11"},{"en":"second","uz":"soniya","level":"A1","cat":"c11"},{"en":"today","uz":"bugun","level":"A1","cat":"c11"},{"en":"tomorrow","uz":"ertaga","level":"A1","cat":"c11"},{"en":"yesterday","uz":"kecha","level":"A1","cat":"c11"},{"en":"always","uz":"doim","level":"A1","cat":"c11"},{"en":"never","uz":"hech qachon","level":"A1","cat":"c11"},{"en":"often","uz":"tez-tez","level":"A1","cat":"c11"},{"en":"sometimes","uz":"ba’zan","level":"A1","cat":"c11"},{"en":"now","uz":"hozir","level":"A1","cat":"c11"},{"en":"soon","uz":"tez orada","level":"A1","cat":"c11"},{"en":"one","uz":"bir","level":"A1","cat":"c11"},{"en":"two","uz":"ikki","level":"A1","cat":"c11"},{"en":"three","uz":"uch","level":"A1","cat":"c11"},{"en":"four","uz":"to‘rt","level":"A1","cat":"c11"},{"en":"five","uz":"besh","level":"A1","cat":"c11"},{"en":"six","uz":"olti","level":"A1","cat":"c11"},{"en":"seven","uz":"yetti","level":"A1","cat":"c11"},{"en":"eight","uz":"sakkiz","level":"A1","cat":"c11"},{"en":"nine","uz":"to‘qqiz","level":"A1","cat":"c11"},{"en":"ten","uz":"o‘n","level":"A1","cat":"c11"},{"en":"hundred","uz":"yuz","level":"A1","cat":"c11"},{"en":"thousand","uz":"ming","level":"A1","cat":"c11"},{"en":"Monday","uz":"dushanba","level":"A1","cat":"c11"},{"en":"Tuesday","uz":"seshanba","level":"A1","cat":"c11"},{"en":"Wednesday","uz":"chorshanba","level":"A1","cat":"c11"},{"en":"Thursday","uz":"payshanba","level":"A1","cat":"c11"},{"en":"Friday","uz":"juma","level":"A1","cat":"c11"},{"en":"Saturday","uz":"shanba","level":"A1","cat":"c11"},{"en":"Sunday","uz":"yakshanba","level":"A1","cat":"c11"},{"en":"afternoon","uz":"tushdan keyin","level":"A2","cat":"c11"},{"en":"usually","uz":"odatda","level":"A2","cat":"c11"},{"en":"early","uz":"erta","level":"A2","cat":"c11"},{"en":"late","uz":"kech","level":"A2","cat":"c11"},{"en":"already","uz":"allaqachon","level":"A2","cat":"c11"},{"en":"million","uz":"million","level":"A2","cat":"c11"},{"en":"half","uz":"yarim","level":"A2","cat":"c11"},{"en":"century","uz":"asr","level":"A2","cat":"c11"},{"en":"calendar","uz":"taqvim","level":"A2","cat":"c11"},{"en":"January","uz":"yanvar","level":"A2","cat":"c11"},{"en":"February","uz":"fevral","level":"A2","cat":"c11"},{"en":"March","uz":"mart","level":"A2","cat":"c11"},{"en":"April","uz":"aprel","level":"A2","cat":"c11"},{"en":"June","uz":"iyun","level":"A2","cat":"c11"},{"en":"July","uz":"iyul","level":"A2","cat":"c11"},{"en":"August","uz":"avgust","level":"A2","cat":"c11"},{"en":"September","uz":"sentabr","level":"A2","cat":"c11"},{"en":"October","uz":"oktabr","level":"A2","cat":"c11"},{"en":"November","uz":"noyabr","level":"A2","cat":"c11"},{"en":"December","uz":"dekabr","level":"A2","cat":"c11"},{"en":"decade","uz":"o‘n yillik","level":"B1","cat":"c11"},{"en":"weekend","uz":"dam olish kunlari","level":"B1","cat":"c11"},{"en":"midnight","uz":"yarim tun","level":"B1","cat":"c11"},{"en":"big","uz":"katta","level":"A1","cat":"c13"},{"en":"small","uz":"kichik","level":"A1","cat":"c13"},{"en":"long","uz":"uzun","level":"A1","cat":"c13"},{"en":"short","uz":"qisqa","level":"A1","cat":"c13"},{"en":"tall","uz":"baland bo‘yli","level":"A1","cat":"c13"},{"en":"fast","uz":"tez","level":"A1","cat":"c13"},{"en":"slow","uz":"sekin","level":"A1","cat":"c13"},{"en":"new","uz":"yangi","level":"A1","cat":"c13"},{"en":"old","uz":"eski","level":"A1","cat":"c13"},{"en":"young","uz":"yosh","level":"A1","cat":"c13"},{"en":"good","uz":"yaxshi","level":"A1","cat":"c13"},{"en":"bad","uz":"yomon","level":"A1","cat":"c13"},{"en":"easy","uz":"oson","level":"A1","cat":"c13"},{"en":"difficult","uz":"qiyin","level":"A1","cat":"c13"},{"en":"cheap","uz":"arzon","level":"A1","cat":"c13"},{"en":"expensive","uz":"qimmat","level":"A1","cat":"c13"},{"en":"heavy","uz":"og‘ir","level":"A1","cat":"c13"},{"en":"dirty","uz":"iflos","level":"A1","cat":"c13"},{"en":"full","uz":"to‘la","level":"A1","cat":"c13"},{"en":"empty","uz":"bo‘sh","level":"A1","cat":"c13"},{"en":"rich","uz":"boy","level":"A1","cat":"c13"},{"en":"poor","uz":"kambag‘al","level":"A1","cat":"c13"},{"en":"strong","uz":"kuchli","level":"A1","cat":"c13"},{"en":"weak","uz":"zaif","level":"A1","cat":"c13"},{"en":"beautiful","uz":"chiroyli","level":"A1","cat":"c13"},{"en":"ugly","uz":"xunuk","level":"A1","cat":"c13"},{"en":"dark","uz":"qorong‘i","level":"A2","cat":"c13"},{"en":"bright","uz":"yorqin","level":"A2","cat":"c13"},{"en":"wide","uz":"keng","level":"A2","cat":"c13"},{"en":"narrow","uz":"tor","level":"A2","cat":"c13"},{"en":"deep","uz":"chuqur","level":"A2","cat":"c13"},{"en":"high","uz":"baland","level":"A2","cat":"c13"},{"en":"low","uz":"past","level":"A2","cat":"c13"},{"en":"hard","uz":"qattiq","level":"A2","cat":"c13"},{"en":"soft","uz":"yumshoq","level":"A2","cat":"c13"},{"en":"thin","uz":"ingichka","level":"A2","cat":"c13"},{"en":"thick","uz":"qalin","level":"A2","cat":"c13"},{"en":"quiet","uz":"tinch","level":"A2","cat":"c13"},{"en":"noisy","uz":"shovqinli","level":"A2","cat":"c13"},{"en":"busy","uz":"band","level":"A2","cat":"c13"},{"en":"safe","uz":"xavfsiz","level":"A2","cat":"c13"},{"en":"dangerous","uz":"xavfli","level":"A2","cat":"c13"},{"en":"famous","uz":"mashhur","level":"A2","cat":"c13"},{"en":"important","uz":"muhim","level":"A2","cat":"c13"},{"en":"interesting","uz":"qiziqarli","level":"A2","cat":"c13"},{"en":"boring","uz":"zerikarli","level":"A2","cat":"c13"},{"en":"modern","uz":"zamonaviy","level":"A2","cat":"c13"},{"en":"popular","uz":"ommabop","level":"A2","cat":"c13"},{"en":"useful","uz":"foydali","level":"A2","cat":"c13"},{"en":"advantage","uz":"afzallik","level":"B1","cat":"c11"},{"en":"disadvantage","uz":"kamchilik","level":"B1","cat":"c11"},{"en":"choice","uz":"tanlov","level":"B1","cat":"c11"},{"en":"damage","uz":"zarar","level":"B1","cat":"c11"},{"en":"development","uz":"rivojlanish","level":"B1","cat":"c11"},{"en":"effort","uz":"sa’y-harakat","level":"B1","cat":"c11"},{"en":"evidence","uz":"dalil","level":"B1","cat":"c11"},{"en":"goal","uz":"maqsad","level":"B1","cat":"c11"},{"en":"opinion","uz":"fikr","level":"B1","cat":"c11"},{"en":"opportunity","uz":"imkoniyat","level":"B1","cat":"c11"},{"en":"option","uz":"variant","level":"B1","cat":"c11"},{"en":"outcome","uz":"natija","level":"B1","cat":"c11"},{"en":"reason","uz":"sabab","level":"B1","cat":"c11"},{"en":"risk","uz":"xavf","level":"B1","cat":"c11"},{"en":"role","uz":"rol","level":"B1","cat":"c11"},{"en":"solution","uz":"yechim","level":"B1","cat":"c11"},{"en":"source","uz":"manba","level":"B1","cat":"c11"},{"en":"success","uz":"muvaffaqiyat","level":"B1","cat":"c11"},{"en":"tradition","uz":"an’ana","level":"B1","cat":"c11"},{"en":"value","uz":"qiymat","level":"B1","cat":"c11"},{"en":"avoid","uz":"qochmoq","level":"B1","cat":"c11"},{"en":"compare","uz":"solishtirmoq","level":"B1","cat":"c11"},{"en":"create","uz":"yaratmoq","level":"B1","cat":"c11"},{"en":"describe","uz":"ta’riflamoq","level":"B1","cat":"c11"},{"en":"discuss","uz":"muhokama qilmoq","level":"B1","cat":"c11"},{"en":"explain","uz":"tushuntirmoq","level":"B1","cat":"c11"},{"en":"improve","uz":"yaxshilamoq","level":"B1","cat":"c11"},{"en":"include","uz":"o‘z ichiga olmoq","level":"B1","cat":"c11"},{"en":"reduce","uz":"kamaytirmoq","level":"B1","cat":"c11"},{"en":"suggest","uz":"taklif qilmoq","level":"B1","cat":"c11"},{"en":"achievement","uz":"yutuq","level":"B2","cat":"c11"},{"en":"factor","uz":"omil","level":"B2","cat":"c11"},{"en":"influence","uz":"ta’sir","level":"B2","cat":"c11"},{"en":"pattern","uz":"andoza","level":"B2","cat":"c11"},{"en":"policy","uz":"siyosat","level":"B2","cat":"c11"},{"en":"priority","uz":"ustuvorlik","level":"B2","cat":"c11"},{"en":"process","uz":"jarayon","level":"B2","cat":"c11"},{"en":"requirement","uz":"talab","level":"B2","cat":"c11"},{"en":"resource","uz":"resurs","level":"B2","cat":"c11"},{"en":"standard","uz":"standart","level":"B2","cat":"c11"},{"en":"strategy","uz":"strategiya","level":"B2","cat":"c11"},{"en":"structure","uz":"tuzilma","level":"B2","cat":"c11"},{"en":"theory","uz":"nazariya","level":"B2","cat":"c11"},{"en":"trend","uz":"tendensiya","level":"B2","cat":"c11"},{"en":"analyse","uz":"tahlil qilmoq","level":"B2","cat":"c11"},{"en":"approve","uz":"ma’qullamoq","level":"B2","cat":"c11"},{"en":"consider","uz":"hisobga olmoq","level":"B2","cat":"c11"},{"en":"develop","uz":"rivojlantirmoq","level":"B2","cat":"c11"},{"en":"encourage","uz":"ruhlantirmoq","level":"B2","cat":"c11"},{"en":"ensure","uz":"ta’minlamoq","level":"B2","cat":"c11"},{"en":"estimate","uz":"baholamoq","level":"B2","cat":"c11"},{"en":"require","uz":"talab qilmoq","level":"B2","cat":"c11"},{"en":"support","uz":"qo‘llab-quvvatlamoq","level":"B2","cat":"c11"},{"en":"enormous","uz":"ulkan","level":"B2","cat":"c11"},{"en":"essential","uz":"zarur","level":"B2","cat":"c11"},{"en":"significant","uz":"sezilarli","level":"B2","cat":"c11"},{"en":"efficient","uz":"samarali","level":"B2","cat":"c11"},{"en":"flexible","uz":"moslashuvchan","level":"B2","cat":"c11"},{"en":"vague","uz":"noaniq","level":"B2","cat":"c11"},{"en":"obvious","uz":"ravshan","level":"B2","cat":"c11"},{"en":"current","uz":"hozirgi","level":"B2","cat":"c11"},{"en":"ancient","uz":"qadimiy","level":"B2","cat":"c11"},{"en":"sufficient","uz":"yetarli","level":"B2","cat":"c11"},{"en":"relevant","uz":"dolzarb","level":"B2","cat":"c11"},{"en":"complex","uz":"murakkab","level":"B2","cat":"c11"},{"en":"various","uz":"turli","level":"B2","cat":"c11"},{"en":"temporary","uz":"vaqtinchalik","level":"B2","cat":"c11"},{"en":"permanent","uz":"doimiy","level":"B2","cat":"c11"},{"en":"ambiguous","uz":"ikki ma’noli; noaniq","level":"C1","cat":"c11"},{"en":"assess","uz":"baholamoq","level":"C1","cat":"c11"},{"en":"coherent","uz":"izchil; mantiqan bog‘langan","level":"C1","cat":"c11"},{"en":"comprehensive","uz":"keng qamrovli","level":"C1","cat":"c11"},{"en":"consequently","uz":"natijada","level":"C1","cat":"c11"},{"en":"controversial","uz":"bahsli","level":"C1","cat":"c11"},{"en":"derive","uz":"kelib chiqmoq; hosil qilmoq","level":"C1","cat":"c11"},{"en":"empirical","uz":"tajribaga asoslangan","level":"C1","cat":"c11"},{"en":"enhance","uz":"kuchaytirmoq; yaxshilamoq","level":"C1","cat":"c11"},{"en":"evaluate","uz":"baholamoq; tahlil qilmoq","level":"C1","cat":"c11"},{"en":"explicit","uz":"aniq ifodalangan","level":"C1","cat":"c11"},{"en":"framework","uz":"asosiy tuzilma; tizim","level":"C1","cat":"c11"},{"en":"implement","uz":"amalga oshirmoq","level":"C1","cat":"c11"},{"en":"inherent","uz":"ajralmas; o‘ziga xos","level":"C1","cat":"c11"},{"en":"integrate","uz":"birlashtirmoq","level":"C1","cat":"c11"},{"en":"interpret","uz":"talqin qilmoq","level":"C1","cat":"c11"},{"en":"justify","uz":"asoslab bermoq","level":"C1","cat":"c11"},{"en":"mechanism","uz":"mexanizm; ishlash usuli","level":"C1","cat":"c11"},{"en":"nevertheless","uz":"shunga qaramay","level":"C1","cat":"c11"},{"en":"preliminary","uz":"dastlabki","level":"C1","cat":"c11"},{"en":"subsequent","uz":"keyingi; undan so‘nggi","level":"C1","cat":"c11"},{"en":"undermine","uz":"zaiflashtirmoq; putur yetkazmoq","level":"C1","cat":"c11"},{"en":"validity","uz":"haqiqiylik; asoslanganlik","level":"C1","cat":"c11"},{"en":"allocate","uz":"taqsimlamoq; ajratmoq","level":"C1","cat":"c11"},{"en":"constrain","uz":"cheklamoq","level":"C1","cat":"c11"},{"en":"facilitate","uz":"osonlashtirmoq","level":"C1","cat":"c11"},{"en":"inevitable","uz":"muqarrar","level":"C1","cat":"c11"},{"en":"mutual","uz":"o‘zaro","level":"C1","cat":"c11"},{"en":"albeit","uz":"garchi; ... bo‘lsa-da","level":"C2","cat":"c11"},{"en":"anomaly","uz":"me’yordan chetga chiqish","level":"C2","cat":"c11"},{"en":"arbitrary","uz":"o‘zboshimchalik bilan tanlangan","level":"C2","cat":"c11"},{"en":"conjecture","uz":"taxmin; faraz","level":"C2","cat":"c11"},{"en":"conundrum","uz":"murakkab jumboq","level":"C2","cat":"c11"},{"en":"corroborate","uz":"tasdiqlovchi dalil keltirmoq","level":"C2","cat":"c11"},{"en":"discrepancy","uz":"tafovut; nomuvofiqlik","level":"C2","cat":"c11"},{"en":"elusive","uz":"tutqich bermas; topish qiyin","level":"C2","cat":"c11"},{"en":"exacerbate","uz":"yanada og‘irlashtirmoq","level":"C2","cat":"c11"},{"en":"fastidious","uz":"o‘ta sinchkov","level":"C2","cat":"c11"},{"en":"futile","uz":"befoyda; natijasiz","level":"C2","cat":"c11"},{"en":"gregarious","uz":"kirishimli; odamovi emas","level":"C2","cat":"c11"},{"en":"idiosyncrasy","uz":"o‘ziga xos xususiyat","level":"C2","cat":"c11"},{"en":"incongruous","uz":"nomuvofiq; mos kelmaydigan","level":"C2","cat":"c11"},{"en":"inference","uz":"mantiqiy xulosa","level":"C2","cat":"c11"},{"en":"meticulous","uz":"nihoyatda sinchkov","level":"C2","cat":"c11"},{"en":"nuance","uz":"nozik ma’no farqi","level":"C2","cat":"c11"},{"en":"ostensibly","uz":"tashqi ko‘rinishidan; go‘yoki","level":"C2","cat":"c11"},{"en":"pervasive","uz":"keng tarqalgan","level":"C2","cat":"c11"},{"en":"plausible","uz":"ishonarli; haqiqatga yaqin","level":"C2","cat":"c11"},{"en":"proponent","uz":"tarafdor","level":"C2","cat":"c11"},{"en":"reconcile","uz":"murosaga keltirmoq","level":"C2","cat":"c11"},{"en":"scrutinise","uz":"sinchiklab tekshirmoq","level":"C2","cat":"c11"},{"en":"unequivocal","uz":"shubhasiz; aniq-ravshan","level":"C2","cat":"c11"},{"en":"vindicate","uz":"haqligini isbotlamoq","level":"C2","cat":"c11"},{"en":"volatile","uz":"tez o‘zgaruvchan","level":"C2","cat":"c11"},{"en":"withstand","uz":"bardosh bermoq","level":"C2","cat":"c11"},{"en":"warrant","uz":"asos bo‘lmoq; oqlamoq","level":"C2","cat":"c11"}];
+const CEFR_TOPICS=[{"id":"c01","n":101,"t":"Everyday life"},{"id":"c02","n":102,"t":"People & relationships"},{"id":"c03","n":103,"t":"Home & lifestyle"},{"id":"c04","n":104,"t":"Food & health"},{"id":"c05","n":105,"t":"Nature & environment"},{"id":"c06","n":106,"t":"Travel & transport"},{"id":"c07","n":107,"t":"Education & work"},{"id":"c08","n":108,"t":"Society & culture"},{"id":"c09","n":109,"t":"Science & technology"},{"id":"c10","n":110,"t":"Business & economy"},{"id":"c11","n":111,"t":"Academic vocabulary"},{"id":"c12","n":112,"t":"Communication & media"},{"id":"c13","n":113,"t":"Advanced concepts"}];
+function seedCefr(){let changed=false;for(const t of CEFR_TOPICS){let u=S.units.find(x=>x.id===t.id);if(!u){u={id:t.id,n:t.n,t:t.t,w:[],kind:"cefr"};S.units.push(u);changed=true}else u.kind="cefr";for(const x of CEFR_WORDS.filter(z=>z.cat===t.id))if(!u.w.some(w=>w.en.toLowerCase()===x.en.toLowerCase())){u.w.push(nw(x.en,x.uz,{level:x.level,source:"cefr"}));changed=true}}if(changed){S.units.sort((a,b)=>a.n-b.n);save()}}
+
+const ADDITIONAL_SETS = [{"id":"extra_400","n":1,"title":"400 Essential Words","source":"Vocabulary 400 Words.pdf","words":[["achieve","erishmoq","accomplish, attain"],["acquire","egallamoq, o‘zlashtirmoq","obtain, gain"],["adapt","moslashmoq","adjust"],["adequate","yetarli","sufficient"],["alter","o‘zgartirmoq","change, modify"],["analyse","tahlil qilmoq","examine"],["approach","yondashuv","method, way"],["assess","baholamoq","evaluate"],["assume","taxmin qilmoq","suppose"],["attempt","urinmoq","try"],["aware","xabardor","conscious"],["benefit","foyda","advantage"],["challenge","qiyinchilik","difficulty"],["consequence","oqibat","result"],["contribute","hissa qo‘shmoq","add, support"]]},{"id":"extra_ielts","n":2,"title":"IELTS Vocabulary by Topics","source":"vocabulary-by-topics_220718235110.pdf","words":[["crime rate","jinoyatchilik darajasi","level of crime"],["prison sentence","qamoq jazosi","custodial sentence"],["rehabilitation","qayta moslashtirish","reform"],["verdict","sud hukmi","judgement"],["evidence","dalil","proof"],["news coverage","yangiliklarning yoritilishi","media reporting"],["breaking news","tezkor yangilik","latest report"],["advertising campaign","reklama kampaniyasi","promotion campaign"],["climate change","iqlim o‘zgarishi","global climate shift"],["renewable energy","qayta tiklanuvchi energiya","sustainable energy"],["public transport","jamoat transporti","mass transit"],["economic growth","iqtisodiy o‘sish","economic development"],["consumer demand","iste’molchilar talabi","market demand"],["government policy","hukumat siyosati","official policy"],["physical activity","jismoniy faollik","exercise"]]},{"id":"extra_idioms","n":3,"title":"Idioms","source":"Idioms.pdf","words":[["against the clock","vaqt bilan poyga qilib","under time pressure"],["ahead of time","oldindan, muddatidan avval","in advance"],["all ears","butun diqqat bilan tinglayapman","listening carefully"],["around the corner","yaqin orada","very soon"],["at the drop of a hat","darhol, ikkilanmasdan","immediately"],["back to basics","asosiy narsalarga qaytish","return to fundamentals"],["back to the drawing board","boshidan qayta boshlash","start again"],["beat around the bush","gapni aylantirmoq","avoid the main point"],["better late than never","hechdan ko‘ra kech yaxshi","late is better than never"],["bite off more than you can chew","kuchidan ortiq ishni zimmasiga olmoq","take on too much"],["by the skin of your teeth","arang, zo‘rg‘a","just barely"],["call it a day","bugungi ishni tugatmoq","stop working for today"],["crack of dawn","tong otishi","very early morning"],["cut to the chase","gapning asosiy joyiga o‘tmoq","get to the point"],["every cloud has a silver lining","har qiyinchilikning yaxshi tomoni bor","something good in difficulty"]]},{"id":"extra_syn","n":4,"title":"Synonyms with Vocabulary","source":"Synonyms_with_Vocabs.pdf","words":[["important","muhim","significant, essential, vital"],["begin","boshlamoq","start, commence, initiate"],["help","yordam bermoq","assist, aid, support"],["show","ko‘rsatmoq","demonstrate, reveal, display"],["improve","yaxshilamoq","enhance, refine, upgrade"],["difficult","qiyin","challenging, demanding, hard"],["fast","tez","rapid, quick, swift"],["beautiful","chiroyli","attractive, lovely, appealing"],["think","o‘ylamoq","consider, reflect, contemplate"],["choose","tanlamoq","select, pick, opt for"],["end","tugatmoq","finish, conclude, terminate"],["need","kerak bo‘lmoq","require, demand, necessitate"],["use","foydalanmoq","utilise, employ, apply"],["clear","aniq, ravshan","obvious, evident, transparent"],["result","natija","outcome, consequence, effect"]]},{"id":"extra_top1000","n":5,"title":"Top 1000 Words and Their Synonyms","source":"Top 1000 Words and Their Synonyms.pdf","words":[["business","biznes","trade, commerce, enterprise"],["cite","keltirmoq","quote, mention, refer"],["explore","o‘rganmoq","investigate, examine, discover"],["extend","uzaytirmoq, kengaytirmoq","expand, broaden, lengthen"],["facilitate","osonlashtirmoq","assist, enable, ease"],["factor","omil","element, component, aspect"],["fail","muvaffaqiyatsiz bo‘lmoq","collapse, fall short"],["decline","pasaymoq","decrease, drop, diminish"],["familiar","tanish","known, recognisable, usual"],["feature","xususiyat","characteristic, attribute, trait"],["feedback","fikr-mulohaza","response, comment, evaluation"],["finance","moliya","funding, investment, money"],["focus","diqqat qaratmoq","concentrate, emphasise, target"],["foundation","asos","base, core, groundwork"],["framework","tuzilma","structure, system, outline"]]}, {"id":"extra_A","n":6,"title":"A harfi bilan boshlanadigan so‘zlar","source":"A_harfi_lugat.pdf","words":[["abandon","tark etmoq; voz kechmoq",""],["ability","qobiliyat; layoqat",""],["able","qodir; qila oladigan",""],["abroad","chet elda; xorijga",""],["absence","yo‘qlik; qatnashmaslik",""],["absent","yo‘q; qatnashmayotgan",""],["absolute","mutlaq; to‘liq",""],["absolutely","mutlaqo; albatta",""],["academic","akademik; o‘quv-ilmiy",""],["accept","qabul qilmoq",""],["acceptable","maqbul; qabul qilsa bo‘ladigan",""],["access","kirish imkoniyati; foydalanish",""],["accident","baxtsiz hodisa; tasodif",""],["accommodation","turar joy; yashash joyi",""],["accompany","hamrohlik qilmoq",""],["according to","…ga ko‘ra",""],["account","hisob; hisob qaydnomasi",""],["accurate","aniq; xatosiz",""],["achieve","erishmoq; amalga oshirmoq",""],["achievement","yutuq; muvaffaqiyat",""],["acknowledge","tan olmoq; e’tirof etmoq",""],["acquire","egallamoq; qo‘lga kiritmoq",""],["act","harakat qilmoq; rol ijro etmoq",""],["action","harakat; chora",""],["active","faol",""],["activity","faoliyat; mashg‘ulot",""],["actually","aslida; haqiqatda",""],["adapt","moslashmoq; moslashtirmoq",""],["add","qo‘shmoq",""],["addition","qo‘shimcha; qo‘shish",""],["additional","qo‘shimcha",""],["address","manzil; murojaat qilmoq",""],["admire","qoyil qolmoq; hurmat qilmoq",""],["admit","tan olmoq; ruxsat bermoq",""],["adopt","qabul qilmoq; farzandlikka olmoq",""],["adult","katta yoshli; voyaga yetgan",""],["advance","oldinga siljish; rivojlanish",""],["advanced","ilg‘or; yuqori darajadagi",""],["advantage","afzallik; ustunlik",""],["adventure","sarguzasht",""],["advertise","reklama qilmoq",""],["advertisement","reklama; e’lon",""],["advice","maslahat",""],["advise","maslahat bermoq",""],["affect","ta’sir qilmoq",""],["afford","qurbi yetmoq; imkoniyati bo‘lmoq",""],["afraid","qo‘rqqan; xavotirlangan",""],["against","qarshi; …ga zid",""],["agency","agentlik; idora",""],["agree","rozi bo‘lmoq; fikriga qo‘shilmoq",""],["agreement","kelishuv; rozilik",""],["aim","maqsad; maqsad qilmoq",""],["allow","ruxsat bermoq; imkon bermoq",""],["almost","deyarli",""],["alone","yolg‘iz",""],["along","bo‘ylab; birga",""],["already","allaqachon",""],["alternative","muqobil; boshqa variant",""],["although","garchi; …ga qaramay",""],["amaze","hayratda qoldirmoq",""],["ambition","intilish; maqsad",""],["among","orasida",""],["amount","miqdor; summa",""],["ancient","qadimiy",""],["announce","e’lon qilmoq",""],["announcement","e’lon; xabar",""],["annual","yillik",""],["another","yana bir; boshqa",""],["anxious","xavotirlangan; bezovta",""],["apologise","uzr so‘ramoq",""],["apology","uzr; kechirim",""],["appear","paydo bo‘lmoq; ko‘rinmoq",""],["appearance","tashqi ko‘rinish; paydo bo‘lish",""],["apply","ariza bermoq; qo‘llamoq",""],["appointment","uchrashuv; belgilangan vaqt",""],["appreciate","qadrlamoq; minnatdor bo‘lmoq",""],["approach","yondashuv; yaqinlashmoq",""],["appropriate","mos; munosib",""],["approval","ma’qullash; rozilik",""],["approve","ma’qullamoq; tasdiqlamoq",""],["argue","bahslashmoq; tortishmoq",""],["argument","bahs; dalil",""],["arrange","tashkil qilmoq; tartibga solmoq",""],["arrangement","kelishuv; tartib",""],["arrive","yetib kelmoq",""],["article","maqola; artikl",""],["artificial","sun’iy",""],["artist","rassom; san’atkor",""],["artistic","badiiy; san’atga oid",""],["as a result","natijada",""],["ashamed","uyalgan",""],["aspect","jihat; tomon",""],["assist","yordam bermoq",""],["assistant","yordamchi; assistent",""],["assume","taxmin qilmoq; deb hisoblamoq",""],["atmosphere","muhit; atmosfera",""],["attach","biriktirmoq; ilova qilmoq",""],["attempt","urinish; urinmoq",""],["attend","qatnashmoq; ishtirok etmoq",""],["attention","diqqat; e’tibor",""],["attitude","munosabat; qarash",""],["attract","jalb qilmoq; o‘ziga tortmoq",""],["attractive","jozibali; ko‘rkam",""],["audience","tomoshabinlar; tinglovchilar",""],["available","mavjud; foydalanish mumkin",""],["average","o‘rtacha",""],["avoid","chetlab o‘tmoq; saqlanmoq",""],["aware","xabardor; anglagan",""],["awareness","xabardorlik; anglash",""]]}];
+function seedAdditional(){
+ let changed=false;
+ for(const src of ADDITIONAL_SETS){
+  let u=S.units.find(x=>x.id===src.id);
+  if(!u){u={id:src.id,n:src.n,t:src.title,w:[],kind:"additional",sourceName:src.source};S.units.push(u);changed=true;}
+  u.kind="additional";u.sourceName=src.source;u.t=src.title;
+  for(const item of src.words){
+   const [en,uz,syn]=item;
+   if(!u.w.some(w=>w.en.toLowerCase()===en.toLowerCase())){u.w.push(nw(en,uz,{syn:syn||"",source:"additional",sourceId:src.id}));changed=true;}
+  }
+ }
+ if(changed){S.units.sort((a,b)=>a.n-b.n);save();}
+}
+
+const all=()=>S.units.flatMap(u=>u.w.map(w=>({w,u:u.id})));
+const U=()=>S.units.find(u=>u.id===R.unit);
+function gain(xp,n){const t=today(),L=S.log[t]=S.log[t]||{xp:0,n:0};L.xp+=xp;L.n+=n;S.xp+=xp;if(S.last!==t){S.streak=S.last===add(t,-1)?S.streak+1:1;S.last=t}save()}
+function speak(t){if(!window.speechSynthesis)return toast("Bu brauzerda ovoz yo‘q. Chrome’da oching");try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t),v=ss.getVoices().find(v=>/^en[-_]/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:"en-US";u.rate=.9;u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")toast("Ovoz chiqmadi. Telefon sozlamalarida Google TTS va ingliz tilini o‘rnating")};if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),200)}else ss.speak(u)}catch(e){toast("Ovoz ishlamadi")}}
+try{speechSynthesis.getVoices()}catch(e){}
+function sp(id){const x=all().find(x=>x.w.id===id);if(x)speak(x.w.en)}
+function toast(m){const t=$("#toast");t.textContent=m;t.className="show";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",2300)}
+function modal(h){$("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="card mc">${h}</div></div>`}
+function closeM(){$("#modal").innerHTML=""}
+function ask(m,f){window._a=f;modal(`<p>${esc(m)}</p><div class="row"><button class="btn s" onclick="closeM()">Yo‘q</button><button class="btn bad" onclick="closeM();_a()">Ha</button></div>`)}
+function go(t){if(G)clearInterval(G.iv);G=null;R.tab=t;R.unit=null;R.cefrLevel=null;R.sess=null;render()}
+function goRev(s){go("review");R.rs=s;render()}
+function render(){
+  $("#app").innerHTML=R.sess?vSess():(R.tab==="learn"&&R.lsrc==="cefr"&&R.cefrLevel?vCefrLevel():({home:vHome,learn:R.unit?vUnit:vLearn,review:vReview,play:vPlay,set:vSet})[R.tab]());
+  $("#nav").innerHTML=NAV.map(n=>`<button class="${R.tab===n[0]?"on":""}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join("");
+  const s=R.sess;if(s&&!s.done&&s.t==="listen"&&!s.fb&&!s.spoken){s.spoken=1;speak(cur().en)}
+}
+const rw=w=>`<div class="wr"><div><b>${esc(w.en)}</b><br><small>${esc(w.uz)}</small></div><button class="ic" onclick="sp('${w.id}')">🔊</button></div>`;
+function vHome(){
+  const t=today(),L=S.log[t]||{xp:0,n:0},lw=all().filter(x=>x.w.l===t),dn=all().filter(x=>x.w.l&&x.w.d<=t).length;
+  const lvl=Math.floor(S.xp/100)+1,p=S.xp%100,gp=Math.min(100,L.n/S.goal*100),st=(S.last===t||S.last===add(t,-1))?S.streak:0;
+  return `<h1>🎮 LugatQuest</h1>
+  <div class="card"><div class="row"><span class="lvl">LVL ${lvl}</span><b>${S.xp} XP</b><b>🔥 ${st} kun</b></div><div class="bar"><i style="width:${p}%"></i></div><small>Keyingi darajagacha ${100-p} XP</small></div>
+  <div class="card"><div class="row"><b>🎯 Kunlik maqsad</b><b>${L.n}/${S.goal}</b></div><div class="bar"><i style="width:${gp}%"></i></div><small>Bugun: +${L.xp} XP</small></div>
+  ${vStats()}<button class="btn big" onclick="goRev('due')">⏰ Vaqti kelgan so‘zlar: ${dn} ta</button>
+  <div class="card"><div class="row"><b>Bugun yod olganlarim (${lw.length})</b><button class="btn s" onclick="goRev('today')">Takrorlash</button></div>${lw.map(x=>rw(x.w)).join("")||'<p class="m">Hali yo‘q. «O‘rganish» bo‘limidan boshlang.</p>'}</div>`}
+function vLearn(){
+ const us=S.units.filter(u=>R.lsrc==="cefr"?u.kind==="cefr":R.lsrc==="additional"?u.kind==="additional":u.kind!=="cefr"&&u.kind!=="additional");
+ if(R.lsrc==="additional"){
+  return `<h1>🧩 Additional Vocabulary</h1><div class="chips"><button class="chip" onclick="R.lsrc='inuse';R.unit=null;render()">📘 In Use · 1–100</button><button class="chip" onclick="R.lsrc='cefr';R.unit=null;R.cefrLevel=null;render()">🌍 CEFR · A1–C2</button><button class="chip on">🧩 Additional Vocabulary</button></div><p class="m">Yangi manbalar alohida saqlanadi. Har bir manbani ochib, so‘zlarni o‘rganish, ovozini eshitish va takrorlash mumkin.</p><div class="grid">${us.map(u=>`<div class="card unit" onclick="R.unit='${u.id}';render()"><small>${u.w.length} ta lug‘at birligi</small><b>${esc(u.t)}</b><small>${esc(u.sourceName||'Qo‘shimcha manba')}</small><div class="bar"><i style="width:${u.w.length?100:0}%"></i></div></div>`).join('')}</div><p class="m">Qo‘shimcha manbalar va A harfi lug‘ati alohida saqlanadi. Units 1–70 dagi yangi so‘zlar esa o‘z unitlariga biriktirilgan.</p>`;
+ }
+ if(R.lsrc==="cefr"){
+  const levels=[['A1','Beginner','Boshlang‘ich'],['A2','Elementary','Elementar'],['B1','Intermediate','O‘rta'],['B2','Upper-intermediate','O‘rta-yuqori'],['C1','Advanced','Yuqori'],['C2','Proficiency','Mukammal']];
+  return `<h1>🌍 CEFR lug‘ati</h1><div class="chips"><button class="chip" onclick="R.lsrc='inuse';R.cefrLevel=null;R.unit=null;render()">📘 In Use · 1–100</button><button class="chip on">🌍 CEFR · A1–C2</button><button class="chip" onclick="R.lsrc='additional';R.cefrLevel=null;R.unit=null;render()">🧩 Additional Vocabulary</button></div><p class="m">Har bir daraja alohida sahifada. Darajani tanlang — shu darajadagi so‘zlar chiqadi.</p><div class="grid">${levels.map(([lv,en,uz])=>{const n=all().filter(x=>x.u&&S.units.find(u=>u.id===x.u)?.kind==='cefr'&&x.w.level===lv).length;return `<div class="card unit" onclick="openCefrLevel('${lv}')"><small>CEFR ${lv}</small><b>${en}</b><small>${uz}</small><div class="bar"><i style="width:${n?100:0}%"></i></div><small>${n} ta so‘z</small></div>`}).join('')}</div><p class="m">Jami: ${all().filter(x=>S.units.find(u=>u.id===x.u)?.kind==='cefr').length} ta CEFR so‘zi.</p>`;
+ }
+ return `<h1>📚 Lug‘at</h1><div class="chips"><button class="chip on">📘 In Use · 1–100</button><button class="chip" onclick="R.lsrc='cefr';R.cefrLevel=null;R.unit=null;render()">🌍 CEFR · A1–C2</button><button class="chip" onclick="R.lsrc='additional';R.unit=null;render()">🧩 Additional Vocabulary</button></div><input id="q" placeholder="🔍 So‘z qidirish..." oninput="srch(this.value)"><div id="sr"></div><div class="grid">${us.map(u=>{const k=u.w.filter(w=>w.l).length,n=u.w.length;return `<div class="card unit" onclick="R.unit='${u.id}';render()"><small>UNIT ${u.n}</small><b>${esc(u.t)}</b><div class="bar"><i style="width:${n?k/n*100:0}%"></i></div><small>${k}/${n} so‘z</small></div>`}).join("")}</div><button class="btn big" onclick="unitForm()">＋ Yangi Unit</button>`
+}
+function openCefrLevel(level){R.cefrLevel=level;R.unit=null;render()}
+function vCefrLevel(){
+ const level=R.cefrLevel;
+ const names={A1:'Beginner · Boshlang‘ich',A2:'Elementary · Elementar',B1:'Intermediate · O‘rta',B2:'Upper-intermediate · O‘rta-yuqori',C1:'Advanced · Yuqori',C2:'Proficiency · Mukammal'};
+ const words=all().filter(x=>S.units.find(u=>u.id===x.u)?.kind==='cefr'&&x.w.level===level).sort((a,b)=>a.w.en.localeCompare(b.w.en));
+ return `<button class="btn s" onclick="R.cefrLevel=null;render()">← CEFR darajalari</button><h1>CEFR ${level}</h1><p class="m">${names[level]||''} · ${words.length} ta so‘z</p><input id="cefrq" placeholder="🔍 ${level} so‘zlarini qidirish..." oninput="filterCefrWords(this.value)"><div id="cefrlist">${words.map(x=>`<div class="wr"><div><b>${esc(x.w.en)}</b><br><small>${esc(x.w.uz)}</small></div><div><button class="ic" onclick="sp('${x.w.id}')">🔊</button><button class="ic" onclick="tl('${x.w.id}')">${x.w.l?'✅':'✓'}</button></div></div>`).join('')||'<p class="m">Bu darajada hozircha so‘z yo‘q.</p>'}</div>`
+}
+function filterCefrWords(value){const q=value.trim().toLowerCase();const level=R.cefrLevel;const words=all().filter(x=>S.units.find(u=>u.id===x.u)?.kind==='cefr'&&x.w.level===level&&(x.w.en.toLowerCase().includes(q)||x.w.uz.toLowerCase().includes(q))).sort((a,b)=>a.w.en.localeCompare(b.w.en));$('#cefrlist').innerHTML=words.map(x=>`<div class="wr"><div><b>${esc(x.w.en)}</b><br><small>${esc(x.w.uz)}</small></div><div><button class="ic" onclick="sp('${x.w.id}')">🔊</button><button class="ic" onclick="tl('${x.w.id}')">${x.w.l?'✅':'✓'}</button></div></div>`).join('')||'<p class="m">Mos so‘z topilmadi.</p>'}
+
+function vUnit(){
+  const u=U(),nn=u.w.filter(w=>!w.l).length;
+  return `<button class="btn s" onclick="R.unit=null;render()">← Orqaga</button><h1>${u.kind==='cefr'?'CEFR · '+esc(u.t):u.kind==='additional'?'🧩 '+esc(u.t):'Unit '+u.n}</h1><p class="m">${u.kind==='cefr'?'A1–C2 darajalari bo‘yicha mavzuli lug‘at':u.kind==='additional'?esc(u.sourceName||'Qo‘shimcha manba')+' · '+u.w.length+' ta birlik':esc(u.t)}</p>
+  <div class="row"><button class="btn" ${nn?"":"disabled"} onclick="startLearn()">▶ O‘rganish (${nn})</button><button class="btn s" onclick="wordForm()">＋ So‘z</button><button class="btn s" onclick="unitForm('${u.id}')">✎</button><button class="btn s" onclick="delUnit()">🗑</button></div>
+  ${u.w.length?u.w.map(w=>`<div class="wr"><div><b>${esc(w.en)}</b> ${w.level?`<span class="lvl">${w.level}</span>`:""} ${w.l?"✅":""}<br><small>${esc(w.uz)}</small>${w.syn?`<br><small>Sinonimlar: ${esc(w.syn)}</small>`:""}</div><div>${w.l?`<button class="ic" onclick="tl('${w.id}')">✅</button>`:`<button class="chip on" onclick="tl('${w.id}')">✓ Yod oldim</button>`}<button class="ic" onclick="sp('${w.id}')">🔊</button><button class="ic" onclick="wordForm('${w.id}')">✎</button><button class="ic" onclick="delWord('${w.id}')">🗑</button></div></div>`).join(""):'<div class="card"><p>Bu Unitda so‘z yo‘q. Qo‘lda qo‘shing yoki «Sozlama» orqali matn import qiling.</p></div>'}`}
+function wordForm(id){
+  const w=id?U().w.find(x=>x.id===id):{};
+  modal(`<h2>${id?"Tahrirlash":"Yangi so‘z"}</h2>`+[["en","Inglizcha"],["uz","O‘zbekcha"],["ex","Misol gap"],["syn","Sinonim"],["ant","Antonim"]].map(f=>`<label>${f[1]}<input id="f_${f[0]}" value="${esc(w[f[0]]||"")}"></label>`).join("")+`<div class="row"><button class="btn s" onclick="closeM()">Bekor</button><button class="btn" onclick="saveWord('${id||""}')">Saqlash</button></div>`)}
+function saveWord(id){
+  const g=k=>$("#f_"+k).value.trim();if(!g("en")||!g("uz"))return toast("Inglizcha va o‘zbekcha kerak");
+  const u=U(),o={en:g("en"),uz:g("uz"),ex:g("ex"),syn:g("syn"),ant:g("ant")};
+  if(id)Object.assign(u.w.find(x=>x.id===id),o);else u.w.push(nw(o.en,o.uz,o));
+  save();closeM();render()}
+function delWord(id){ask("So‘z o‘chirilsinmi?",()=>{const u=U();u.w=u.w.filter(x=>x.id!==id);save();render()})}
+function unitForm(id){
+  const u=id?S.units.find(x=>x.id===id):null;
+  modal(`<h2>${u?"Unitni tahrirlash":"Yangi Unit"}</h2><label>Raqam<input id="f_n" type="number" value="${u?u.n:Math.max(0,...S.units.map(x=>x.n))+1}"></label><label>Nomi<input id="f_t" value="${esc(u?u.t:"")}"></label><div class="row"><button class="btn s" onclick="closeM()">Bekor</button><button class="btn" onclick="saveUnit('${id||""}')">Saqlash</button></div>`)}
+function saveUnit(id){
+  const n=+$("#f_n").value,t=$("#f_t").value.trim();if(!t)return toast("Nom kiriting");
+  if(id){const u=S.units.find(x=>x.id===id);u.n=n;u.t=t}else S.units.push({id:"u"+uid(),n,t,w:[]});
+  S.units.sort((a,b)=>a.n-b.n);save();closeM();render()}
+function delUnit(){ask("Butun Unit o‘chirilsinmi?",()=>{S.units=S.units.filter(u=>u.id!==R.unit);R.unit=null;save();render()})}
+function pw(){const l=all().filter(x=>x.w.l).map(x=>x.w);return l.length>=6?l:all().map(x=>x.w)}
+function srch(v){const q=v.trim().toLowerCase();$("#sr").innerHTML=q?all().filter(x=>x.w.en.toLowerCase().includes(q)||x.w.uz.toLowerCase().includes(q)).slice(0,40).map(x=>rw(x.w)).join(""):""}
+function vStats(){const t=today(),ds=[6,5,4,3,2,1,0].map(i=>add(t,-i)),v=ds.map(d=>(S.log[d]||{n:0}).n),mx=Math.max(1,...v),lw=all().filter(x=>x.w.l).length,st=(S.last===t||S.last===add(t,-1))?S.streak:0;
+const B=[["🌱","1 so‘z",lw>=1],["📘","50 so‘z",lw>=50],["📚","200 so‘z",lw>=200],["🏆","500 so‘z",lw>=500],["🔥","3 kun",st>=3],["⚡","7 kun",st>=7],["👑","30 kun",st>=30],["⭐","1000 XP",S.xp>=1000]];
+return `<div class="card"><b>📊 Oxirgi 7 kun</b><div class="ch">${v.map((n,i)=>`<div><i style="height:${n/mx*60+4}px"></i><small>${ds[i].slice(8)}</small></div>`).join("")}</div><small>Jami yod olingan: ${lw} ta</small><div class="chips">${B.map(b=>`<span class="chip ${b[2]?"on":""}" style="${b[2]?"":"opacity:.35"}">${b[0]} ${b[1]}</span>`).join("")}</div></div>`}
+function pairs(m){const ws=shuffle(pw()).slice(0,6);if(ws.length<3)return toast("Avval so‘z qo‘shing");G={g:"grid",mode:m,cards:shuffle(ws.flatMap(w=>[{k:w.id,t:"e",x:w.en},{k:w.id,t:"u",x:w.uz}])),sel:[],moves:0};render()}
+function cg(i){const g=G;if(g.lock||g.cards[i].d||g.sel.includes(i))return;g.sel.push(i);if(g.sel.length===2){g.moves++;const a=g.cards[g.sel[0]],b=g.cards[g.sel[1]];if(a.k===b.k&&a.t!==b.t){a.d=b.d=1;g.sel=[];if(g.cards.every(c=>c.d)){g.fin=1;gain(12,6)}}else{g.lock=1;setTimeout(()=>{g.sel=[];g.lock=0;render()},g.mode==="mem"?800:500)}}render()}
+function blitz(){if(G)clearInterval(G.iv);G={g:"blitz",s:0,t:45};bq();G.iv=setInterval(()=>{G.t--;const e=$("#tm");if(e)e.textContent=G.t;if(G.t<=0){clearInterval(G.iv);G.over=1;gain(G.s*2,0);render()}},1000)}
+function bq(){const w=pick(pw()),ds=shuffle([...new Set(all().map(x=>x.w.uz).filter(z=>z!==w.uz))]).slice(0,3);G.w=w;G.o=shuffle([w.uz,...ds]);G.fl=-1;render()}
+function ba(i){if(G.over||G.fl>=0)return;if(G.o[i]===G.w.uz)G.s++;else G.t=Math.max(0,G.t-3);G.fl=i;render();setTimeout(()=>{if(!G.over)bq()},350)}
+function scr(){if(!pw().some(w=>/^[a-z]{4,10}$/i.test(w.en)))return toast("Mos so‘z topilmadi");G={g:"scr",s:0};sn()}
+function sn(){const w=pick(pw().filter(w=>/^[a-z]{4,10}$/i.test(w.en)));let a=w.en.toLowerCase().split("");for(let i=0;i<9&&a.join("")===w.en.toLowerCase();i++)a=shuffle(a);G.w=w;G.a=a;G.fb=0;render()}
+function sc(){const v=$("#in").value.trim().toLowerCase();if(v===G.w.en.toLowerCase()){G.s++;gain(5,1);G.fb=1;render()}else toast("Qaytadan urining")}
+function vPlay(){
+if(!G)return `<h1>🎮 O‘yinlar</h1>`+[["🧩","Juftlashtirish","inglizcha va o‘zbekchani ulang","pairs('match')"],["🧠","Xotira","kartalarni ochib juftini toping","pairs('mem')"],["⚡","Tez javob","45 soniyada ko‘proq javob bering","blitz()"],["🔤","Harf terish","aralash harflardan so‘z tuzing","scr()"]].map(g=>`<div class="card unit" onclick="${g[3]}"><h2>${g[0]} ${g[1]}</h2><small>${g[2]}</small></div>`).join("")+`<p class="m"><small>O‘yinlar yod olgan so‘zlaringizdan tuziladi va XP beradi.</small></p>`;
+if(G.g==="grid")return `<div class="row"><button class="btn s" onclick="go('play')">←</button><b>Yurish: ${G.moves}</b></div>${G.fin?`<div class="card c"><h2>🎉 Ajoyib!</h2><p class="xp">+12 XP</p></div>`:""}<div class="g">${G.cards.map((c,i)=>{const v=c.d||G.sel.includes(i)||G.mode==="match";return `<button class="gc ${c.d?"dn":G.sel.includes(i)?"on":""}" onclick="cg(${i})">${v?esc(c.x):"❓"}</button>`}).join("")}</div>`;
+if(G.g==="blitz"){if(G.over)return `<div class="card c"><h2>⏱ Tugadi!</h2><p class="xp">${G.s} ta to‘g‘ri · +${G.s*2} XP</p></div><button class="btn big" onclick="blitz()">Yana</button><button class="btn s big" onclick="go('play')">Menyu</button>`;
+return `<div class="row"><b>⏱ <span id="tm">${G.t}</span> s</b><b>✅ ${G.s}</b></div><div class="card c"><h2>${esc(G.w.en)}</h2></div>`+G.o.map((o,i)=>`<button class="btn opt ${G.fl<0?"":o===G.w.uz?"good":i===G.fl?"bad":""}" onclick="ba(${i})">${esc(o)}</button>`).join("")}
+return `<div class="row"><button class="btn s" onclick="go('play')">←</button><b>✅ ${G.s}</b></div><div class="card c"><small>HARFLARDAN SO‘Z TUZING</small><h2 style="letter-spacing:6px">${G.a.join(" ").toUpperCase()}</h2><p class="m">${esc(G.w.uz)}</p></div>`+(G.fb===1?`<div class="card fb good">✓ ${esc(G.w.en)} · +5 XP</div><button class="btn big" onclick="sn()">Keyingisi →</button>`:`<input id="in" class="big-in" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')sc()"><button class="btn big" onclick="sc()">Tekshirish</button><button class="btn s big" onclick="sn()">O‘tkazish</button>`)}
+function tl(id){const w=U().w.find(x=>x.id===id);if(w.l){w.l=null;w.d=null;w.b=0}else{w.l=today();w.b=0;w.d=add(today(),1);gain(10,1)}save();render()}
+function startLearn(){const id=R.unit;R.sess={kind:"learn",q:U().w.filter(w=>!w.l).map(w=>({w,u:id})),i:0,ok:0,xp:0,rev:false};render()}
+function pool(){
+  const t=today(),s=R.rs;
+  return all().filter(x=>{const w=x.w;return w.l&&(s==="due"?w.d<=t:s==="hard"?(w.x||0)>=2:s==="today"?w.l===t:s==="yest"?w.l===add(t,-1):s==="week"?w.l>=add(t,-6):s==="date"?w.l===R.rd:R.ru.includes(x.u))})}
+function vReview(){
+  const cnt=k=>{const o=R.rs;R.rs=k;const c=pool().length;R.rs=o;return c};
+  const src=[["due","⏰ Vaqti kelgan"],["hard","🔥 Qiyin"],["today","📅 Bugun"],["yest","🕘 Kecha"],["week","🗓 7 kun"],["date","📆 Sana"],["units","📚 Unitlar"]];
+  const met=[["mix","🎲 Aralash"],["flash","🃏 Flashcard"],["test","✅ Test"],["type","⌨️ Yozish"],["listen","🎧 Eshitib yozish"]];
+  const us=S.units.filter(u=>u.w.some(w=>w.l));
+  return `<h1>⚡ Takrorlash</h1>
+  <div class="card"><b>1. Nimani takrorlaymiz?</b><div class="chips">${src.map(s=>`<button class="chip ${R.rs===s[0]?"on":""}" onclick="R.rs='${s[0]}';render()">${s[1]}${s[0]==="units"||s[0]==="date"?"":" ("+cnt(s[0])+")"}</button>`).join("")}</div>
+  ${R.rs==="date"?`<input type="date" value="${R.rd}" onchange="R.rd=this.value;render()">`:""}
+  ${R.rs==="units"?`<div class="chips">${us.map(u=>`<button class="chip ${R.ru.includes(u.id)?"on":""}" onclick="tu('${u.id}')">Unit ${u.n}</button>`).join("")||"<small>Hali yod olingan Unit yo‘q</small>"}</div>`:""}</div>
+  <div class="card"><b>2. Qaysi usulda?</b><div class="chips">${met.map(m=>`<button class="chip ${R.rm===m[0]?"on":""}" onclick="R.rm='${m[0]}';render()">${m[1]}</button>`).join("")}</div></div>
+  <button class="btn big" onclick="startRev()">▶ Boshlash (${pool().length} so‘z)</button>`}
+function tu(id){const i=R.ru.indexOf(id);i<0?R.ru.push(id):R.ru.splice(i,1);render()}
+function startRev(){
+  const p=pool();if(!p.length)return toast("Bu tanlovda takrorlanadigan so‘z yo‘q");
+  R.sess={kind:"rev",q:shuffle(p).slice(0,20),i:0,ok:0,xp:0,m:R.rm};prep();render()}
+const cur=()=>R.sess.q[R.sess.i].w,norm=s=>s.toLowerCase().trim().replace(/\s+/g," ");
+function prep(){
+  const s=R.sess;s.t=s.m==="mix"?pick(["flash","test","type","listen"]):s.m;s.rev=false;s.fb=null;s.val="";s.spoken=0;
+  if(s.t==="test"){const w=cur(),ds=shuffle([...new Set(all().map(x=>x.w.uz).filter(z=>z!==w.uz))]).slice(0,3);s.o=shuffle([w.uz,...ds])}}
+function grade(ok){
+  const w=cur(),s=R.sess;if(ok){w.b=Math.min(w.b+1,4);s.ok++;s.xp+=5;w.x=Math.max(0,(w.x||0)-1)}else{w.b=0;s.xp+=1;w.x=(w.x||0)+1}
+  w.d=add(today(),INT[w.b]);gain(ok?5:1,1)}
+function fa(ok){grade(ok);nx()}
+function mark(ok){const s=R.sess;if(s.fb)return;grade(ok);s.fb={ok};render()}
+function nx(){const s=R.sess;s.i++;if(s.i>=s.q.length)s.done=true;else prep();render()}
+function pickA(i){R.sess.pk=i;mark(R.sess.o[i]===cur().uz)}
+function chk(){const v=$("#in").value;R.sess.val=v;mark(norm(v)===norm(cur().en))}
+function learned(){const w=cur(),s=R.sess;w.l=today();w.b=0;w.d=add(today(),1);s.ok++;s.xp+=10;gain(10,1);nextL()}
+function nextL(){const s=R.sess;s.i++;s.rev=false;if(s.i>=s.q.length)s.done=true;render()}
+const fbk=(s,w)=>s.fb?`<div class="card fb ${s.fb.ok?"good":"bad"}">${s.fb.ok?"✓ To‘g‘ri! +5 XP":"✗ To‘g‘ri javob: "+esc(w.en+" — "+w.uz)}</div><button class="btn big" onclick="nx()">Keyingisi →</button>`:"";
+function vSess(){
+  const s=R.sess,L=s.kind==="learn";
+  if(s.done)return `<div class="card c"><h2>${L?"Ajoyib!":"Tugadi!"}</h2><p>${L?s.ok+" ta so‘z yod olindi":s.ok+"/"+s.q.length+" ta to‘g‘ri"}</p><p class="xp">+${s.xp} XP</p><button class="btn big" onclick="${L?"R.sess=null;render()":"go('review')"}">Davom etish</button></div>`;
+  const w=s.q[s.i].w,top=`<div class="top"><button class="btn s" onclick="R.sess=null;render()">✕</button><div class="bar"><i style="width:${s.i/s.q.length*100}%"></i></div><small>${s.i+1}/${s.q.length}</small></div>`;
+  const spk=`<button class="ic" onclick="event.stopPropagation();speak(cur().en)">🔊</button>`;
+  if(L||s.t==="flash"){
+    const det=(w.ex?`<p class="m">“${esc(w.ex)}”</p>`:"")+(w.syn?`<p><small>Sinonim: ${esc(w.syn)}</small></p>`:"")+(w.ant?`<p><small>Antonim: ${esc(w.ant)}</small></p>`:"");
+    return top+`<div class="card fc" onclick="R.sess.rev=true;render()"><small>${L?"YANGI SO‘Z":"FLASHCARD"}</small><h2>${esc(w.en)}</h2>${spk}${s.rev?`<hr><h3>${esc(w.uz)}</h3>${det}`:'<p class="m">Javobni ko‘rish uchun bosing</p>'}</div>`+(s.rev||L?`<div class="row"><button class="btn bad" onclick="${L?"nextL()":"fa(false)"}">${L?"Keyinroq":"✗ Bilmadim"}</button><button class="btn good" onclick="${L?"learned()":"fa(true)"}">${L?"✓ Yod oldim":"✓ Bildim"}</button></div>`:"")}
+  if(s.t==="test")return top+`<div class="card c"><small>TO‘G‘RI JAVOBNI TANLANG</small><h2>${esc(w.en)}</h2>${spk}</div>`+s.o.map((o,i)=>`<button class="btn opt ${s.fb?(o===w.uz?"good":i===s.pk?"bad":""):""}" ${s.fb?"disabled":""} onclick="pickA(${i})">${esc(o)}</button>`).join("")+fbk(s,w);
+  return top+`<div class="card c"><small>${s.t==="listen"?"ESHITIB YOZING":"INGLIZCHASINI YOZING"}</small>${s.t==="listen"?"<h2>🎧</h2>"+spk:`<h2>${esc(w.uz)}</h2>`}</div><input id="in" class="big-in" autocomplete="off" autocapitalize="off" placeholder="Javob..." value="${esc(s.val)}" ${s.fb?"disabled":""} onkeydown="if(event.key==='Enter')chk()">`+(s.fb?"":'<button class="btn big" onclick="chk()">Tekshirish</button>')+fbk(s,w)}
+function vSet(){
+  return `<h1>⚙️ Sozlama</h1>
+  <div class="card"><label>Kunlik maqsad (so‘z soni)<input type="number" min="1" value="${S.goal}" onchange="S.goal=Math.max(1,+this.value||10);save();toast('Saqlandi')"></label></div>
+  <div class="card"><b>Zaxira nusxa (JSON)</b><div class="row"><button class="btn s" onclick="expo()">Eksport</button><button class="btn s" onclick="impo()">Import</button></div><label>Fayldan yuklash<input type="file" accept=".json,.txt" onchange="rf(this)"></label><textarea id="ta" rows="5" placeholder="JSON shu yerda"></textarea></div>
+  <div class="card"><b>Matn import (PDF formati)</b><p class="m"><small>«70. Sarlavha» va «inglizcha — o‘zbekcha» qatorlarini shu yerga joylang.</small></p><textarea id="tt" rows="6"></textarea><button class="btn big" onclick="imt()">Qo‘shish</button></div>
+  <div class="card"><button class="btn bad" onclick="rst()">Barcha ma’lumotni tozalash</button></div>
+  <p class="m"><small>Ma’lumot shu qurilmada saqlanadi, internet shart emas. Har bir foydalanuvchi o‘z natijasini ko‘radi.</small></p>`}
+function expo(){
+  const ta=$("#ta");ta.value=JSON.stringify(S);ta.select();
+  try{document.execCommand("copy");toast("Nusxalandi")}catch(e){}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ta.value],{type:"application/json"}));a.download="lugatquest.json";a.click()}catch(e){}}
+function impo(){
+  try{const d=JSON.parse($("#ta").value);if(!Array.isArray(d.units))throw 0;
+  ask("Joriy ma’lumot almashtiriladi. Davom etasizmi?",()=>{S=Object.assign(fresh(),d);save();render();toast("Import qilindi")})}catch(e){toast("JSON noto‘g‘ri")}}
+function rf(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#ta").value=r.result;impo()};r.readAsText(f)}
+function imt(){
+  let cu=null,nu=0,nwd=0;
+  $("#tt").value.split(/\r?\n/).forEach(l=>{
+    l=l.replace(/Unit 70.*$/,"").trim();if(!l)return;
+    const m=l.match(/^(\d{1,3})\.\s+(.+)$/);
+    if(m){cu=S.units.find(u=>u.n===+m[1]);if(!cu){cu={id:"u"+m[1],n:+m[1],t:m[2],w:[]};S.units.push(cu);nu++}return}
+    if(/^[A-Z]\.\s/.test(l)||/^(ENGLISH|Har bir)/.test(l))return;
+    const p=l.split(/\s+[—–-]\s+/);
+    if(p.length>=2&&cu){const en=p[0].trim(),uz=p.slice(1).join(" — ").trim();if(!cu.w.some(w=>w.en===en)){cu.w.push(nw(en,uz));nwd++}}});
+  S.units.sort((a,b)=>a.n-b.n);save();render();toast(nu+" ta Unit, "+nwd+" ta so‘z qo‘shildi")}
+function rst(){ask("Hamma narsa o‘chiriladi. Ishonchingiz komilmi?",()=>{S=fresh();seed();render()})}
+{const _rr=render;render=function(){document.body.dataset.s=R.tab;_rr()}}
+load();render();
+</script><script>
+/* QuestHubE bridge: connects this learning app to the QuestHubE account (server progress + Lovable AI). */
+(function(){
+  var P = window.parent && window.parent !== window ? window.parent : null;
+  var E = function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  window.qheRenderAI = function(r){
+    if(!r) return "";
+    if(r.error) return '<div class="card" style="border-color:#ff4d79"><b>🤖 AI</b><p>'+E(r.error)+'</p></div>';
+    var o=r.output||{}, h='<div class="card" style="border-color:#7c5cff"><b>🤖 AI tahlili</b> <small>'+(r.plan==="pro"?"PRO":"Free")+' · qolgan: '+E(r.remaining)+'</small>';
+    function list(t,a){ if(!a||!a.length) return ""; return '<h3>'+t+'</h3>'+a.map(function(x){return '<p>• '+E(x)+'</p>'}).join(""); }
+    if(o.why_wrong) h+='<p><b>Nega noto‘g‘ri:</b> '+E(o.why_wrong)+'</p>';
+    if(o.correct_answer) h+='<p><b>To‘g‘ri javob:</b> '+E(o.correct_answer)+'</p>';
+    if(o.rule) h+='<p><b>Qoida:</b> '+E(o.rule)+'</p>';
+    if(o.overall) h+='<p><b>Umumiy baho:</b> '+E(o.overall)+'</p>';
+    if(o.summary) h+='<p>'+E(o.summary)+'</p>';
+    if(o.criteria&&o.criteria.length) h+='<h3>Mezonlar</h3>'+o.criteria.map(function(c){return '<div class="ex"><b>'+E(c.name)+': '+E(c.score)+'</b><small>'+E(c.comment)+'</small></div>'}).join("");
+    if(o.errors&&o.errors.length) h+='<h3>Xatolar</h3>'+o.errors.map(function(c){return '<div class="ex">❌ '+E(c.original)+' → ✅ '+E(c.correction)+'<small>'+E(c.explanation)+'</small></div>'}).join("");
+    h+=list("Misollar",o.examples)+list("Kuchli tomonlar",o.strengths)+list("Yaxshilash uchun",o.improvements)+list("Maslahatlar",o.tips);
+    if(o.tip) h+='<p>💡 '+E(o.tip)+'</p>';
+    if(o.improved_version) h+='<h3>✨ Yaxshilangan variant</h3><p>'+E(o.improved_version)+'</p>';
+    if(o.next_question) h+='<div class="ex"><b>Keyingi savol:</b> '+E(o.next_question)+'</div>';
+    return h+'</div>';
+  };
+  async function ask(payload){
+    if(!P||typeof P.QHE_AI!=="function") return {error:"AI tahlili uchun QuestHubE hisobingizga kiring."};
+    try{ return await P.QHE_AI(payload); }catch(e){ return {error:(e&&e.message)||"AI xatoligi"}; }
+  }
+  // ---- Grammar quiz: report answers + AI explanation for wrong answers ----
+  if(typeof qa==="function" && typeof vQ==="function"){
+    window.QHE_EX={};
+    var _qa=qa;
+    qa=function(i){
+      var pre=Q&&Q.fb==null, k=Q&&Q.items&&Q.items[Q.i];
+      _qa(i);
+      if(pre&&k&&P&&typeof P.QHE_REPORT==="function"){
+        try{P.QHE_REPORT({source:"grammar_app",topic:Q.title,prompt:k.q,chosen:k.o[i],correct_answer:k.o[k.a],is_correct:i===k.a});}catch(e){}
+      }
+    };
+    var _vQ=vQ;
+    vQ=function(){
+      var h=_vQ();
+      try{
+        if(Q&&!Q.done&&Q.fb!=null){
+          var k=Q.items[Q.i], key=Q.title+"|"+Q.i;
+          if(Q.fb!==k.a){
+            var r=window.QHE_EX[key];
+            h+= r==="loading" ? '<div class="card"><b>🤖 AI tushuntirmoqda...</b></div>' : r ? window.qheRenderAI(r) : '<button class="btn s big" onclick="qheExplain()">🤖 AI: nega xato? (o‘zbekcha tushuntirish)</button>';
+          }
+        }
+      }catch(e){}
+      return h;
+    };
+    window.qheExplain=async function(){
+      var k=Q.items[Q.i], key=Q.title+"|"+Q.i;
+      window.QHE_EX[key]="loading"; render();
+      var r=await ask({kind:"explain",topic:Q.title,question:k.q,options:k.o,chosen:k.o[Q.fb],correct:k.o[k.a]});
+      window.QHE_EX[key]=r; render();
+    };
+  }
+  // ---- Writing: AI analysis (IELTS / CEFR) ----
+  if(typeof writingAI==="function"){
+    writingAI=async function(id){
+      var e=document.getElementById("wa_"+id); if(!e||!e.value.trim()){alert("Avval javobingizni yozing.");return;}
+      var card=e.closest(".card"), task=card&&card.querySelector(".cta p")?card.querySelector(".cta p").textContent:"", lvl=card&&card.querySelector(".pill")?card.querySelector(".pill").textContent:"";
+      var box=document.getElementById("qhw_"+id); if(!box){box=document.createElement("div");box.id="qhw_"+id;card.appendChild(box);}
+      box.innerHTML='<div class="card"><b>🤖 AI tahlil qilmoqda...</b></div>';
+      var r=await ask({kind:"writing",task:task,level:lvl,answer:e.value,task_id:id});
+      box.innerHTML=window.qheRenderAI(r);
+    };
+  }
+  // ---- Speaking (written answer): AI analysis + adaptive next question ----
+  if(typeof spAn==="function"){
+    var _spAn=spAn;
+    spAn=function(){
+      _spAn();
+      try{
+        var r=SPS.run; if(r&&r.fb&&r.fb.indexOf("qheSpk")<0&&r.txt&&r.txt.trim().split(/\s+/).length>=5){
+          r.fb+='<button class="btn big" onclick="qheSpeak()">🤖 AI tahlil (mazmun, grammatika, lug‘at, ravonlik)</button><div id="qheSpk"></div>';
+          render();
+        }
+      }catch(e){}
+    };
+    window.qheSpeak=async function(){
+      var r=SPS.run, el=document.getElementById("qheSpk"); if(el) el.innerHTML='<div class="card"><b>🤖 AI tahlil qilmoqda...</b></div>';
+      var res=await ask({kind:"speaking",question:(r.it&&r.it.q)||"",part:(r.it&&r.it.p)||"",answer:r.txt});
+      var html=window.qheRenderAI(res);
+      r.fb=r.fb.replace(/<div id="qheSpk">[\s\S]*$/,'<div id="qheSpk">'+html+'</div>');
+      el=document.getElementById("qheSpk"); if(el) el.innerHTML=html;
+    };
+  }
+})();
+</script>
+</body></html>
