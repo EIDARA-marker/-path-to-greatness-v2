@@ -9,7 +9,6 @@ const rarityNames:Record<string,string>={common:"COMMON",rare:"RARE",epic:"EPIC"
 const tier=(level:number)=>level>=50?{name:"LEGEND",icon:"👑",cls:"legend"}:level>=30?{name:"MYTHIC",icon:"🔥",cls:"mythic"}:level>=20?{name:"GOLD",icon:"🏆",cls:"gold"}:level>=10?{name:"SILVER",icon:"🛡️",cls:"silver"}:{name:"ROOKIE",icon:"✦",cls:"rookie"};
 export default function Cards(){
  const [tab,setTab]=useState<"player"|"knowledge">("player");
- const [user,setUser]=useState<any>(null);
  const [profile,setProfile]=useState<any>(null);
  const [stats,setStats]=useState<any>({level:1,xp:0,streak_days:0});
  const [catalog,setCatalog]=useState<CatalogCard[]>([]);
@@ -41,7 +40,7 @@ export default function Cards(){
    const seen:Record<string,Set<string>>={};
    for(const row of l.data??[]){if(!seen[row.lesson_kind])seen[row.lesson_kind]=new Set();seen[row.lesson_kind].add(String(row.lesson_id));}
    for(const key of ["vocabulary","grammar","reading"])counts[key]=seen[key]?.size??0;
-   if(live){setUser(current);setProfile(p.data);setStats(s.data??{level:1,xp:0,streak_days:0});setCatalog(c.data??[]);setOwned(o.data??[]);setProgress(counts);setBattleRating(rating);}
+   if(live){setProfile(p.data);setStats(s.data??{level:1,xp:0,streak_days:0});setCatalog(c.data??[]);setOwned(o.data??[]);setProgress(counts);setBattleRating(rating);}
   }catch(error:any){if(live)setNotice(error?.message||"Kartalarni yuklashda xatolik.");}
   finally{if(live)setLoading(false);}
  })();return()=>{live=false};},[]);
