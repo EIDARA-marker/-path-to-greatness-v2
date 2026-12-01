@@ -7,6 +7,8 @@ type Config={key:string;label:string;table:string;order:string;fields:Field[];ti
 const configs:Config[]=[
  {key:"season",label:"Global Season",table:"global_season_settings",order:"id",titleField:"season",fields:[{key:"id",label:"Settings ID (1)",kind:"number",required:true},{key:"season",label:"Season (spring/summer/autumn/winter)",required:true,placeholder:"winter"}]},
 
+ {key:"competitions",label:"Musobaqalar",table:"competitions",order:"created_at",titleField:"title",fields:[
+  {key:"title",label:"Musobaqa nomi",required:true},{key:"description",label:"Tavsif",kind:"textarea"},{key:"competition_type",label:"Turi (battle/vocabulary/grammar/reading/speaking/writing/mixed)",required:true,placeholder:"battle"},{key:"status",label:"Holati (draft/published/finished/cancelled)",required:true,placeholder:"draft"},{key:"starts_at",label:"Boshlanish vaqti (ISO 8601)"},{key:"ends_at",label:"Tugash vaqti (ISO 8601)"},{key:"rules",label:"Qoidalar (JSON)",kind:"json"}]},
  {key:"units",label:"Vocabulary · Units",table:"vocab_units",order:"unit_number",titleField:"title",fields:[
   {key:"title",label:"Unit nomi",required:true},{key:"description",label:"Tavsif",kind:"textarea"},{key:"cefr_level",label:"CEFR",required:true,placeholder:"A1–C2"},{key:"book_source",label:"Manba"},{key:"unit_number",label:"Unit raqami",kind:"number",required:true},{key:"is_published",label:"Nashr qilingan",kind:"boolean"}]},
  {key:"words",label:"Vocabulary · Words",table:"vocab_words",order:"sort_order",titleField:"word",fields:[
