@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import coreGrammar from "./data/coreGrammarTopics.json";
+import BattleRankRewards from "./BattleRankRewards";
 import {Swords,Users,Clock,Lock,Globe,MessageCircle,CheckCircle2,Play,RefreshCw,Send, Trophy,ChevronRight} from "lucide-react";
 
 type Mode="vocabulary"|"grammar";
@@ -269,6 +270,7 @@ export default function Battle(){
       </div>
       <div className="battle-final-list">{leaderboard.filter(row=>row.rating_scope===leaderboardScope).slice(0,10).map((row:any,index:number)=><div key={row.user_id}><b>#{index+1} {row.profile?.username||row.profile?.display_name||"O‘quvchi"}</b><span>{row.rating} RP</span><small>{row.wins} g‘alaba · {row.losses} mag‘lubiyat</small></div>)}</div>
       {!leaderboard.some(row=>row.rating_scope===leaderboardScope)&&<p className="battle-muted">Bu mavsumda reyting natijalari hali yo‘q. Birinchi bo‘lib jangni boshlang!</p>}
+      <BattleRankRewards seasonId={season?.id??null} scope={leaderboardScope} rating={ratings.find((r:any)=>r.rating_scope===leaderboardScope)?.rating??1000}/>
     </section>
     {!roomId&&<div className="battle-home-grid">
       <div className="battle-panel">
