@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
-import {BookOpen,Castle,Compass,Flame,Globe,Lock,Mic,PenLine,TreePine} from "lucide-react";
+import {BookOpen,Castle,Compass,Flame,Globe,Lock,Mic,TreePine} from "lucide-react";
 type Props={onNavigate:(tab:"Vocabulary"|"Grammar"|"Reading"|"Speaking"|"Writing"|"Battle")=>void};
 type Zone={id:string;name:string;subtitle:string;icon:any;target:string;progress:number;unlocked:boolean;tab:"Vocabulary"|"Grammar"|"Reading"|"Speaking"|"Writing"|"Battle";color:string};
 export default function WorldMap({onNavigate}:Props){
