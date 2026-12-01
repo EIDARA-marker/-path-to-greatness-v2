@@ -600,3 +600,20 @@ header{height:62px;padding:0 15px}
 .messenger-chat-preview .messenger-preview{padding-right:3px}
 
 .messenger-read-status{font-size:11px;letter-spacing:-1px;color:#7293ac;margin-left:4px}.messenger-bubble.mine .messenger-read-status{color:#3485dc}
+
+/* Battle Lab vocabulary iframe */
+.battlelab-vocab-shell{width:100%;min-height:calc(100vh - 150px);padding:0;margin:0 auto;overflow:hidden;border-radius:18px}
+.battlelab-vocab-frame{display:block;width:100%;height:calc(100vh - 145px);min-height:720px;border:0;border-radius:18px;background:#08111f}
+@media(max-width:700px){.battlelab-vocab-frame{height:calc(100dvh - 132px);min-height:620px}.battlelab-vocab-shell{border-radius:14px}}
+/* Real falling snow particles and settled snowbanks */
+.layout{position:relative;isolation:isolate}
+.layout>main{position:relative;z-index:2}
+.snow-layer{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.snow-layer span{position:absolute;top:-16px;width:5px;height:5px;border-radius:50%;background:rgba(244,251,255,.94);box-shadow:0 0 8px rgba(216,242,255,.75);animation-name:qh-snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.snow-layer span:nth-child(3n){width:3px;height:3px;filter:blur(.25px)}
+.snow-layer span:nth-child(4n){width:7px;height:7px;filter:blur(.45px)}
+@keyframes qh-snow-fall{0%{transform:translate3d(0,-3vh,0) rotate(0)}25%{transform:translate3d(18px,25vh,0) rotate(80deg)}50%{transform:translate3d(-12px,52vh,0) rotate(170deg)}75%{transform:translate3d(20px,77vh,0) rotate(260deg)}100%{transform:translate3d(-5px,108vh,0) rotate(360deg)}}
+.snowdrift{position:fixed;bottom:0;z-index:1;pointer-events:none;height:54px;width:34vw;opacity:.9;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(230,245,255,.8) 52%,rgba(205,229,245,.92) 100%);filter:drop-shadow(0 -5px 12px rgba(200,229,247,.12))}
+.snowdrift-left{left:-4vw;border-radius:55% 75% 0 0 / 55% 70% 0 0}
+.snowdrift-right{right:-4vw;width:28vw;height:38px;border-radius:70% 45% 0 0 / 65% 55% 0 0}
+@media(prefers-reduced-motion:reduce){.snow-layer span{animation:none;top:12%;opacity:.35}}
