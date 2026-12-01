@@ -867,3 +867,34 @@ header{height:62px;padding:0 15px}
 .quest-pass-foot{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:12px;border:1px solid #5c4b85;border-radius:12px;background:#8d67d815;color:#cbbce8;font-size:10px;line-height:1.5}
 .quest-pass-foot svg{flex:none;color:#c3a5ff}
 @media(max-width:400px){.quest-reward{grid-template-columns:35px 40px minmax(0,1fr);gap:7px;padding:8px}.quest-reward-icon{width:36px;height:36px;font-size:20px}.quest-reward-action{grid-column:3;justify-content:flex-start}.quest-reward-action button{padding:6px 9px}.quest-pass-heading h1{font-size:25px}}
+
+
+/* English World progression map */
+.world-page{padding-bottom:40px}
+.world-heading{display:flex;align-items:center;justify-content:space-between;margin:12px 0 20px}
+.world-heading h1{font-size:29px;margin:6px 0}
+.world-heading>svg{color:#9eeeff;filter:drop-shadow(0 0 13px #54cfff88)}
+.world-map-board{position:relative;display:grid;gap:13px;padding:16px 12px;border:1px solid #2b4561;border-radius:22px;background:radial-gradient(ellipse at 12% 10%,#5aab8d20,transparent 35%),radial-gradient(ellipse at 90% 80%,#8161b622,transparent 38%),linear-gradient(155deg,#0e2030,#121a2d 55%,#171c34);overflow:hidden}
+.world-map-path{position:absolute;left:35px;top:54px;bottom:70px;width:3px;border-left:3px dashed #84d6ba55;pointer-events:none}
+.world-zone{position:relative;display:grid;grid-template-columns:27px 58px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid #41526a;border-radius:17px;background:linear-gradient(115deg,#1a2a3d,#121b2d 70%);z-index:1}
+.world-zone.unlocked{border-color:#8fcf9a88;box-shadow:0 0 16px #7ef0a014}
+.world-zone.locked{opacity:.78;filter:saturate(.65)}
+.world-zone-number{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#ffffff10;color:#a8bad0;font-size:9px;font-weight:900}
+.world-zone-icon{position:relative;display:grid;place-items:center;width:52px;height:52px;border:1px solid #ffffff28;border-radius:15px;background:#ffffff0b;color:#d9f6e6}
+.world-zone-icon>span{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:20px;height:20px;border:1px solid #46546c;border-radius:50%;background:#172238;color:#b6c5dc}
+.world-zone-copy{min-width:0}
+.world-zone-copy>small{font-size:9px;letter-spacing:1px;color:#9fb8c9}
+.world-zone-copy h2{font-size:13px;margin:3px 0 4px;color:#f0f6ff}
+.world-zone-copy p{margin:0 0 8px;color:#aebed1;font-size:9px;line-height:1.35}
+.world-zone-copy>b{font-size:8px;letter-spacing:.6px;color:#b8d8c4}
+.world-zone-progress{height:5px;margin-bottom:5px;border-radius:10px;background:#070d19;overflow:hidden}
+.world-zone-progress i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#4ac9a3,#c2ff70)}
+.world-zone.purple .world-zone-icon{color:#d5b9ff;background:#8761c51b;border-color:#a17add55}
+.world-zone.green .world-zone-icon{color:#b6f5bb;background:#4fbd6719;border-color:#6ec58b55}
+.world-zone.orange .world-zone-icon{color:#ffd0a2;background:#d98b3819;border-color:#e9a45a55}
+.world-zone.blue .world-zone-icon{color:#a9e3ff;background:#4d9fce19;border-color:#65b6df55}
+.world-zone button{padding:8px 10px;border:1px solid #91d69b77;border-radius:9px;background:#8ce49b16;color:#c8ffd0;font-size:9px;font-weight:900;white-space:nowrap}
+.world-zone.locked button{border-color:#55647a;background:#ffffff08;color:#9baac0}
+.world-map-footer{display:flex;align-items:flex-start;gap:8px;padding:12px;border:1px solid #496e6b66;border-radius:12px;background:#50c8a010;color:#b8d9d2;font-size:10px;line-height:1.45}
+.world-map-footer svg{flex:none;color:#a5ffad}
+@media(max-width:420px){.world-map-board{padding:11px 8px}.world-zone{grid-template-columns:22px 46px minmax(0,1fr);gap:7px;padding:9px}.world-zone-icon{width:43px;height:43px}.world-zone button{grid-column:3;justify-self:start;padding:6px 9px}.world-map-path{left:25px}.world-heading h1{font-size:25px}}
