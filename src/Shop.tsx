@@ -11,15 +11,15 @@ function ItemArt({item}:{item:Item}) {
 }
 const canEquip=(item?:Item)=>Boolean(item&&["avatars","frames","profile_themes","badges","titles","effects"].includes(item.category));
 export default function Shop(){
- const [items,setItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[balance,setBalance]=useState(0);
+ const [items,setItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[balance,setBalance]=useState(0),[dcBalance,setDcBalance]=useState(0);
  const [category,setCategory]=useState("all"),[view,setView]=useState<"shop"|"inventory">("shop"),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[search,setSearch]=useState("");
  const refreshAccount=useCallback(async()=>{
   if(!supabaseClient)return;
   const [wallet,inventory]=await Promise.all([
-   supabaseClient.from("user_wallets").select("qc_balance").maybeSingle(),
+   supabaseClient.from("user_wallets").select("qc_balance,dc_balance").maybeSingle(),
    supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity")
   ]);
-  if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else setBalance(wallet.data?.qc_balance??0);
+  if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else {setBalance(wallet.data?.qc_balance??0);setDcBalance(wallet.data?.dc_balance??0);}
   if(inventory.error)setNotice("Inventarni yuklashda xatolik: "+inventory.error.message);else setOwned(inventory.data??[]);
  },[]);
  const loadCatalog=useCallback(async()=>{
@@ -56,7 +56,7 @@ export default function Shop(){
  }
  return <div className="content narrow shop-page">
   <div className="shop-heading"><div><small className="limeText">QUESTHUBE · MARKET</small><h1>Shop</h1><p className="sub">Profilingizni o‘zingizga xos qiling. Avval ko‘ring, keyin xarid qiling.</p></div><div className="shop-heading-mark"><ShoppingBag size={27}/><Sparkles size={15}/></div></div>
-  <div className="shop-wallet-row"><article><Wallet/><small>QC balans</small><b>{balance.toLocaleString()} QC</b></article><article><PackageCheck/><small>Inventaringiz</small><b>{owned.length} ta buyum</b></article><button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button></div>
+  <div className="shop-wallet-row"><article><Wallet/><small>QC balans</small><b>{balance.toLocaleString()} QC</b></article><article><Coins/><small>DC balans</small><b>{dcBalance.toLocaleString()} DC</b></article><article><PackageCheck/><small>Inventaringiz</small><b>{owned.length} ta buyum</b></article><button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button></div>
   <section className="shop-profile-showcase"><div className="shop-profile-avatar">{equippedByCategory.avatars?<ItemArt item={equippedByCategory.avatars}/>:<span>👤</span>}{equippedByCategory.frames&&<div className="shop-profile-frame"><ItemArt item={equippedByCategory.frames}/></div>}</div><div className="shop-profile-details"><small>YOUR PLAYER CARD</small><h2>QuestHubE Player</h2><p>{equippedByCategory.profile_themes?.name??"Standart profil skin"}</p><div className="shop-equipped-chips">{equippedItems.map(item=><span key={item.id}>{item.name}</span>)}</div></div>{equippedByCategory.effects&&<div className="shop-profile-effect"><ItemArt item={equippedByCategory.effects}/></div>}</section>
   <div className="shop-toolbar"><div className="shop-tabs"><button className={view==="shop"?"active":""} onClick={()=>setView("shop")}>Barcha buyumlar</button><button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button></div><button className="shop-refresh" onClick={()=>void loadCatalog()} disabled={loading||busy} aria-label="Yangilash"><RefreshCw size={16}/></button></div>
   {notice&&<div className="notice">{notice}</div>}
