@@ -34,7 +34,7 @@ export default function Cards(){
     supabaseClient.from("reading_attempts").select("task_id").eq("user_id",current.id),
     supabaseClient.from("battle_seasons").select("id").lte("starts_at",now).gt("ends_at",now).maybeSingle()
    ]);
-   if(p.error)throw p.error;if(c.error)throw c.error;if(o.error)throw o.error;
+   if(p.error)setNotice("Profil ma’lumotlari yuklanmadi: "+p.error.message);if(c.error)setNotice("Bilim kartalari katalogi yuklanmadi: "+c.error.message);if(o.error)setNotice("Kolleksiya ma’lumotlari yuklanmadi: "+o.error.message);
    let rating=1000;
    if(season.data?.id){const {data:ranks}=await supabaseClient.from("battle_season_ratings").select("rating").eq("season_id",season.data.id).eq("user_id",current.id).order("rating",{ascending:false}).limit(1);if(ranks?.[0])rating=ranks[0].rating;}
    const counts:Record<string,number>={vocabulary:0,grammar:0,reading:0,writing:w.count??0,speaking:sp.count??0};
