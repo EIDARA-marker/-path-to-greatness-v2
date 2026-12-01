@@ -23,7 +23,7 @@ export default function Cards(){
    const {data:{user:current}}=await supabaseClient.auth.getUser();
    if(!current){if(live){setNotice("Kartalarni ko‘rish uchun tizimga kiring.");setLoading(false);}return;}
    const now=new Date().toISOString();
-   const [p,s,c,o,l,w,sp,season]=await Promise.all([
+   const [p,s,c,o,l,w,sp,ra,season]=await Promise.all([
     supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_title_id").eq("id",current.id).maybeSingle(),
     supabaseClient.from("learner_stats").select("level,xp,streak_days").eq("user_id",current.id).maybeSingle(),
     supabaseClient.from("knowledge_cards").select("id,name,subject,rarity,description_uz,unlock_kind,unlock_count,icon").eq("is_active",true).order("sort_order"),
@@ -31,6 +31,7 @@ export default function Cards(){
     supabaseClient.from("lesson_progress").select("lesson_kind,lesson_id").eq("user_id",current.id).eq("status","completed"),
     supabaseClient.from("writing_submissions").select("id",{count:"exact",head:true}).eq("user_id",current.id),
     supabaseClient.from("speaking_submissions").select("id",{count:"exact",head:true}).eq("user_id",current.id),
+    supabaseClient.from("reading_attempts").select("task_id").eq("user_id",current.id),
     supabaseClient.from("battle_seasons").select("id").lte("starts_at",now).gt("ends_at",now).maybeSingle()
    ]);
    if(p.error)throw p.error;if(c.error)throw c.error;if(o.error)throw o.error;
@@ -39,7 +40,7 @@ export default function Cards(){
    const counts:Record<string,number>={vocabulary:0,grammar:0,reading:0,writing:w.count??0,speaking:sp.count??0};
    const seen:Record<string,Set<string>>={};
    for(const row of l.data??[]){if(!seen[row.lesson_kind])seen[row.lesson_kind]=new Set();seen[row.lesson_kind].add(String(row.lesson_id));}
-   for(const key of ["vocabulary","grammar","reading"])counts[key]=seen[key]?.size??0;
+   for(const key of ["vocabulary","grammar"])counts[key]=seen[key]?.size??0;counts.reading=(ra.data??[]).length;
    if(live){setProfile(p.data);setStats(s.data??{level:1,xp:0,streak_days:0});setCatalog(c.data??[]);setOwned(o.data??[]);setProgress(counts);setBattleRating(rating);}
   }catch(error:any){if(live)setNotice(error?.message||"Kartalarni yuklashda xatolik.");}
   finally{if(live)setLoading(false);}
