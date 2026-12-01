@@ -1,17 +1,17 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import {ShoppingBag,Wallet,RefreshCw,CheckCircle,Coins,PackageCheck} from "lucide-react";
-type Item={id:string;category:string;name:string;description_uz:string;price_qc:number;is_active:boolean};
+type Item={id:string;category:string;name:string;description_uz:string;price_qc:number;is_active:boolean;image_url?:string|null};
 type Owned={item_id:string;is_equipped:boolean;quantity:number};
 const categoryNames:Record<string,string>={avatars:"Avatarlar",frames:"Ramkalar",profile_themes:"Profil mavzulari",badges:"Belgilar",titles:"Unvonlar",boosters:"Bonuslar",profile_customization:"Profil sozlamalari",bundles:"Jamlanmalar"};
 export default function Shop(){
  const [items,setItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[balance,setBalance]=useState(0);
- const [category,setCategory]=useState("all"),[view,setView]=useState<"shop"|"inventory">("shop"),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
+ const [category,setCategory]=useState("all"),[view,setView]=useState<"shop"|"inventory">("shop"),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null);
  const load=useCallback(async()=>{
   if(!supabaseClient)return;
   setBusy(true);
   const [catalog,wallet,inventory]=await Promise.all([
-   supabaseClient.from("shop_items").select("id,category,name,description_uz,price_qc,is_active").eq("is_active",true).order("category").order("price_qc"),
+   supabaseClient.from("shop_items").select("id,category,name,description_uz,price_qc,is_active,image_url").eq("is_active",true).order("category").order("price_qc"),
    supabaseClient.from("user_wallets").select("qc_balance").maybeSingle(),
    supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity")
   ]);
