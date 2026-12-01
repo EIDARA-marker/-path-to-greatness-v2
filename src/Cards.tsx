@@ -6,7 +6,7 @@ type CatalogCard={id:string;name:string;subject:string;rarity:string;description
 type OwnedCard={card_id:string;level:number;xp:number;acquired_at:string};
 const subjectNames:Record<string,string>={vocabulary:"Vocabulary",grammar:"Grammar",reading:"Reading",writing:"Writing",speaking:"Speaking"};
 const rarityNames:Record<string,string>={common:"COMMON",rare:"RARE",epic:"EPIC",legendary:"LEGENDARY"};
-const tier=(level:number)=>level>=50?{name:"LEGEND",icon:"👑",cls:"legend"}:level>=30?{name:"MYTHIC",icon:"🔥",cls:"mythic"}:level>=20?{name:"GOLD",icon:"🏆",cls:"gold"}:level>=10?{name:"SILVER",icon:"🛡️",cls:"silver"}:{name:"ROOKIE",icon:"✦",cls:"rookie"};
+const fallbackCatalog:CatalogCard[]=[{id:"local-vocab",name:"Word Explorer",subject:"vocabulary",rarity:"common",description_uz:"Lug‘at darslarini bajarib so‘z kartasini oching.",unlock_kind:"vocabulary",unlock_count:5,icon:"📚"},{id:"local-grammar",name:"Grammar Guardian",subject:"grammar",rarity:"rare",description_uz:"Grammatika mavzularini o‘rganib kartani oching.",unlock_kind:"grammar",unlock_count:5,icon:"🛡️"},{id:"local-reading",name:"Reading Scout",subject:"reading",rarity:"common",description_uz:"Reading mashqlarida qatnashib bilim kartasini oching.",unlock_kind:"reading",unlock_count:3,icon:"🌲"},{id:"local-writing",name:"Writing Creator",subject:"writing",rarity:"epic",description_uz:"Writing topshiriqlarini bajaring.",unlock_kind:"writing",unlock_count:3,icon:"✍️"},{id:"local-speaking",name:"Speaking Star",subject:"speaking",rarity:"rare",description_uz:"Speaking topshiriqlarini bajaring.",unlock_kind:"speaking",unlock_count:3,icon:"🎙️"},{id:"local-battle",name:"Battle Champion",subject:"grammar",rarity:"legendary",description_uz:"Battle rating orqali kartani oching.",unlock_kind:"grammar",unlock_count:10,icon:"⚔️"}];\nconst tier=(level:number)=>level>=50?{name:"LEGEND",icon:"👑",cls:"legend"}:level>=30?{name:"MYTHIC",icon:"🔥",cls:"mythic"}:level>=20?{name:"GOLD",icon:"🏆",cls:"gold"}:level>=10?{name:"SILVER",icon:"🛡️",cls:"silver"}:{name:"ROOKIE",icon:"✦",cls:"rookie"};
 export default function Cards(){
  const [tab,setTab]=useState<"player"|"knowledge">("player");
  const [profile,setProfile]=useState<any>(null);
@@ -41,7 +41,7 @@ export default function Cards(){
    const seen:Record<string,Set<string>>={};
    for(const row of l.data??[]){if(!seen[row.lesson_kind])seen[row.lesson_kind]=new Set();seen[row.lesson_kind].add(String(row.lesson_id));}
    for(const key of ["vocabulary","grammar"])counts[key]=seen[key]?.size??0;counts.reading=(ra.data??[]).length;
-   if(live){setProfile(p.data);setStats(s.data??{level:1,xp:0,streak_days:0});setCatalog(c.data??[]);setOwned(o.data??[]);setProgress(counts);setBattleRating(rating);}
+   if(live){setProfile(p.data);setStats(s.data??{level:1,xp:0,streak_days:0});setCatalog(c.data?.length?c.data:fallbackCatalog);setOwned(o.data??[]);setProgress(counts);setBattleRating(rating);}
   }catch(error:any){if(live)setNotice(error?.message||"Kartalarni yuklashda xatolik.");}
   finally{if(live)setLoading(false);}
  })();return()=>{live=false};},[]);
