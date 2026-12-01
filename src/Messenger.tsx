@@ -48,19 +48,19 @@ export default function Messenger(){
  const loadChats=useCallback(async(uid:string)=>{
   const client=supabaseClient;
   if(!client)return;
-  const {data:members,error}=await supabaseClient.from("conversation_members").select("conversation_id,role,last_read_at").eq("user_id",uid).eq("archived",false);
+  const {data:members,error}=await client.from("conversation_members").select("conversation_id,role,last_read_at").eq("user_id",uid).eq("archived",false);
   if(error)throw error;
   const ids=(members??[]).map(x=>x.conversation_id);
   if(!ids.length){setChats([]);return;}
   const [{data:rows,error:chatError},{data:allMembers,error:memberError}]=await Promise.all([
-   supabaseClient.from("conversations").select("id,type,title,last_message_at,created_at").in("id",ids).order("last_message_at",{ascending:false,nullsFirst:false}),
-   supabaseClient.from("conversation_members").select("conversation_id,user_id,role,last_read_at").in("conversation_id",ids)
+   client.from("conversations").select("id,type,title,last_message_at,created_at").in("id",ids).order("last_message_at",{ascending:false,nullsFirst:false}),
+   client.from("conversation_members").select("conversation_id,user_id,role,last_read_at").in("conversation_id",ids)
   ]);
   if(chatError)throw chatError;if(memberError)throw memberError;
   const userIds=Array.from(new Set((allMembers??[]).map(x=>x.user_id)));
-  const {data:peopleRows}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").in("id",userIds);
+  const {data:peopleRows}=await client.from("profiles").select("id,username,display_name,avatar_url,bio").in("id",userIds);
   const map=new Map((peopleRows??[]).map(p=>[p.id,p as Profile]));
-  const {data:recentMessages}=await supabaseClient.from("messages").select("conversation_id,body,sender_id,created_at,deleted_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(300);
+  const {data:recentMessages}=await client.from("messages").select("conversation_id,body,sender_id,created_at,deleted_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(300);
   const latestByChat=new Map<string,any>();
   for(const msg of recentMessages??[]){if(!latestByChat.has(msg.conversation_id))latestByChat.set(msg.conversation_id,msg);}
   const next=await Promise.all((rows??[]).map(async row=>{
