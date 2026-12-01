@@ -634,3 +634,28 @@ header{height:62px;padding:0 15px}
 .shop-preview-demo small{color:#9db1ca}
 .shop-preview-equipped{padding:7px 12px;border-radius:999px;background:#243b57;color:#dcecff;font-size:12px}
 .shop-preview-dialog .full{width:100%;margin-top:14px}
+
+.shop-pack-avatars{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:240px}
+.shop-pack-avatars span{width:48px;height:48px;display:grid;place-items:center;border:1px solid #52708f;border-radius:15px;background:linear-gradient(145deg,#294765,#15263b);font-size:28px;box-shadow:0 5px 12px #0005}
+.shop-frame-demo{width:92px;height:92px;display:grid;place-items:center;border:5px solid #9bdc54;border-radius:50%;box-shadow:0 0 18px #8bdc5470}
+.shop-frame-demo span{font-size:42px}
+.shop-frame-demo.neon{border-color:#bc70ff;box-shadow:0 0 22px #bc70ff99}
+.shop-frame-demo.crystal{border-color:#b9f5ff;box-shadow:0 0 22px #b9f5ff99}
+.shop-frame-demo.champion{border-color:#ffd46b;box-shadow:0 0 22px #ffd46b99}
+.shop-badge-demo{width:96px;height:96px;display:grid;place-items:center;border-radius:28px;border:1px solid #6a82a4;background:radial-gradient(circle,#365879,#15243a);font-size:56px}
+.shop-theme-demo{width:190px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;padding:14px;border:1px solid #607c9d;border-radius:16px;background:linear-gradient(135deg,#111827,#273d5d)}
+.shop-theme-demo small{font-size:9px;letter-spacing:2px;opacity:.75}
+.shop-theme-demo span{font-size:11px;font-weight:800;color:#b8e7ff}
+.shop-theme-demo.aurora{background:linear-gradient(135deg,#163e54,#4b3477,#102b4d)}
+.shop-theme-demo.cyber{background:linear-gradient(135deg,#15102e,#403071,#0c3b46)}
+.shop-bundle-demo{display:flex;align-items:center;justify-content:center;gap:4px}
+.shop-bundle-demo span{font-size:42px;filter:drop-shadow(0 6px 8px #0008)}
+.shop-title-demo{display:flex;align-items:center;gap:10px;padding:18px;border:1px solid #a58b56;border-radius:14px;background:#2b2b3d;color:#ffe6a0}
+.shop-preview-avatar .shop-pack-avatars{gap:4px;max-width:160px}
+.shop-preview-avatar .shop-pack-avatars span{width:35px;height:35px;font-size:20px;border-radius:11px}
+.shop-preview-avatar .shop-frame-demo{width:90px;height:90px}
+.shop-preview-avatar .shop-frame-demo span{font-size:38px}
+.shop-preview-avatar .shop-badge-demo{width:84px;height:84px;font-size:48px}
+.shop-preview-avatar .shop-theme-demo{width:140px;min-height:80px;font-size:12px;padding:9px}
+.shop-preview-avatar .shop-bundle-demo span{font-size:26px}
+.shop-preview-avatar .shop-title-demo{font-size:11px;padding:9px}
