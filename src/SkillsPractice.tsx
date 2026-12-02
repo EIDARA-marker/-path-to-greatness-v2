@@ -3,14 +3,14 @@ import bank from "./data/examSkillsBank.json";
 import {saveSpeakingSubmission,requestSpeakingFeedback} from "./lib/progress";
 import {supabaseClient} from "./lib/supabase";
 import {ArrowLeft,Mic,Square,Volume2,CheckCircle2,RotateCcw,Send,BookOpen,Clock,ChevronRight} from "lucide-react";
-type Props={mode:"Reading"|"Speaking";onBack:()=>void};
+type Props={mode:"Reading"|"Speaking";items?:any[];onBack:()=>void};
 const all=(bank as any).items as any[];
 const clean=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ");
-export default function SkillsPractice({mode,onBack}:Props){
+export default function SkillsPractice({mode,items:providedItems,onBack}:Props){
  const [level,setLevel]=useState("All"),[task,setTask]=useState<any>(null),[answers,setAnswers]=useState<Record<number,string>>({}),[done,setDone]=useState(false);
  const [transcript,setTranscript]=useState(""),[recording,setRecording]=useState(false),[audioUrl,setAudioUrl]=useState(""),[seconds,setSeconds]=useState(0),[notice,setNotice]=useState(""),[feedback,setFeedback]=useState(""),[busy,setBusy]=useState(false);
  const recorder=useRef<MediaRecorder|null>(null),stream=useRef<MediaStream|null>(null),chunks=useRef<Blob[]>([]),recognition=useRef<any>(null),timer=useRef<any>(null);
- const items=useMemo(()=>all.filter(x=>x.type===mode.toLowerCase()&&(level==="All"||x.level===level)),[mode,level]);
+ const items=useMemo(()=>{const source=providedItems?.length?providedItems:all.filter(x=>x.type===mode.toLowerCase());return source.filter(x=>level==="All"||x.level===level);},[mode,level,providedItems]);
  useEffect(()=>()=>{if(timer.current)clearInterval(timer.current);stream.current?.getTracks().forEach(t=>t.stop());recognition.current?.stop();if(audioUrl)URL.revokeObjectURL(audioUrl);},[audioUrl]);
  const reset=()=>{if(recording&&recorder.current?.state==="recording")recorder.current.stop();recognition.current?.stop();if(timer.current)clearInterval(timer.current);setTask(null);setAnswers({});setDone(false);setTranscript("");setNotice("");setFeedback("");setAudioUrl("");setSeconds(0);setRecording(false);};
  const start=async()=>{try{setNotice("");setTranscript("");chunks.current=[];const s=await navigator.mediaDevices.getUserMedia({audio:true});stream.current=s;const r=new MediaRecorder(s);recorder.current=r;r.ondataavailable=e=>{if(e.data.size)chunks.current.push(e.data)};r.onstop=()=>{const blob=new Blob(chunks.current,{type:r.mimeType||"audio/webm"});if(blob.size)setAudioUrl(URL.createObjectURL(blob));s.getTracks().forEach(t=>t.stop());stream.current=null};const SR=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;if(SR){const sr=new SR();sr.lang="en-US";sr.continuous=true;sr.interimResults=true;sr.onresult=(e:any)=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";setTranscript(t.trim())};sr.onerror=()=>setNotice("Avtomatik transkripsiya ishlamadi. Ovozni tinglab, matnni o‘zingiz yozing.");recognition.current=sr;try{sr.start()}catch{}}r.start();setRecording(true);setSeconds(0);timer.current=setInterval(()=>setSeconds(v=>v+1),1000)}catch(e:any){setNotice(e?.name==="NotAllowedError"?"Mikrofon ruxsati berilmadi. Matn orqali javob berishingiz mumkin.":"Mikrofonni ishga tushirib bo‘lmadi. Matn orqali javob bering.")}};
