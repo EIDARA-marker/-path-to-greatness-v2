@@ -1,6 +1,5 @@
 import {useEffect, useState} from "react";
 import WinterScene from "./WinterScene";
-import NewYearMusic from "./NewYearMusic";
 
 /**
  * Qish qatlami — butun ilova uchun umumiy (login sahifasi ham, ichki sahifalar ham).
@@ -43,10 +42,5 @@ export default function WinterExperience() {
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <>
-      <WinterScene season={season} />
-      <NewYearMusic />
-    </>
-  );
+  return <WinterScene season={season} />;
 }
