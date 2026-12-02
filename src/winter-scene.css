@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Qish manzarasi — LVLUP / PATH TO GREATNESS 2
+   Faqat "winter" faslida ko'rinadi. Kontentni to'smaydi (pointer-events: none).
+   ========================================================================== */
+
+.winter-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.winter-scene *{box-sizing:border-box}
+
+@keyframes ws-twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ws-pulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes ws-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
+/* ---------- yorug'lik girlandasi (tepada) ---------- */
+.ws-garland{position:absolute;left:0;right:0;top:0;height:44px}
+.ws-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ws-wire path{fill:none;stroke:#2c3f57;stroke-width:1.4;opacity:.8;vector-effect:non-scaling-stroke}
+.ws-bulb{position:absolute;width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px 3px currentColor;transform:translate(-50%,-50%);animation:ws-twinkle 3.6s ease-in-out infinite}
+.ws-bulb::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:currentColor;opacity:.3;filter:blur(7px)}
+.ws-bauble{position:absolute;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffffb0,var(--c) 46%,#00000055);box-shadow:0 0 14px 3px var(--c);transform-origin:top center;animation:ws-sway 6s ease-in-out infinite}
+.ws-bauble::before{content:"";position:absolute;left:50%;top:-13px;width:1px;height:13px;background:#2c3f57}
+
+/* ---------- ko'cha chirog'i ---------- */
+.ws-lamp{position:absolute;bottom:74px;width:90px;height:262px}
+.ws-lamp-left{left:252px;transform:scale(.55);transform-origin:bottom left}
+.ws-lamp-right{right:236px;transform:scale(.72);transform-origin:bottom center}
+.ws-lamp-glow{position:absolute;left:50%;bottom:118px;width:236px;height:236px;margin-left:-118px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.34) 0%,rgba(255,172,80,.14) 38%,rgba(255,160,70,0) 66%);animation:ws-pulse 6s ease-in-out infinite}
+.ws-base{position:absolute;left:50%;bottom:0;width:32px;height:14px;margin-left:-16px;border-radius:5px;background:linear-gradient(180deg,#33465e,#16222f)}
+.ws-post{position:absolute;left:50%;bottom:6px;width:8px;height:186px;margin-left:-4px;border-radius:4px;background:linear-gradient(90deg,#1a2735,#3d5471,#1a2735)}
+.ws-head{position:absolute;left:50%;bottom:186px;width:46px;height:44px;margin-left:-23px;border-radius:6px;background:linear-gradient(180deg,#2d3e52,#1b2836);box-shadow:inset 0 0 0 1px #465a72}
+.ws-glass{position:absolute;inset:6px 8px;border-radius:3px;background:linear-gradient(180deg,#fff6d8,#ffbe63);box-shadow:0 0 22px 8px rgba(255,198,112,.6);animation:ws-pulse 5s ease-in-out infinite}
+.ws-cap{position:absolute;left:50%;bottom:228px;width:58px;height:15px;margin-left:-29px;background:linear-gradient(180deg,#f2f9ff,#c4dbee);clip-path:polygon(6% 100%,94% 100%,78% 0,22% 0)}
+
+/* ---------- qor boba ---------- */
+.ws-snowman{position:absolute;left:306px;bottom:74px;width:74px;height:110px;transform:scale(.82);transform-origin:bottom left}
+.ws-sm-body,.ws-sm-mid,.ws-sm-head{position:absolute;left:50%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff,#d3e4f4 62%,#b6cde3);box-shadow:inset -4px -6px 10px #9db8d0a0,0 0 18px #cfe8ff40}
+.ws-sm-body{bottom:0;width:66px;height:66px;margin-left:-33px}
+.ws-sm-mid{bottom:46px;width:48px;height:48px;margin-left:-24px}
+.ws-sm-head{bottom:84px;width:34px;height:34px;margin-left:-17px}
+.ws-sm-head::before{content:"";position:absolute;left:7px;top:11px;width:4px;height:4px;border-radius:50%;background:#22303f;box-shadow:16px 0 0 #22303f}
+.ws-sm-hat{position:absolute;left:50%;bottom:108px;width:42px;height:9px;margin-left:-21px;border-radius:3px;background:linear-gradient(180deg,#31435a,#1d2a39)}
+.ws-sm-hat::before{content:"";position:absolute;left:8px;bottom:6px;width:26px;height:22px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#31435a,#22303f)}
+
+/* ---------- bezatilgan archa ---------- */
+.ws-pine{position:absolute;right:10px;bottom:74px;width:108px;height:150px;transform:scale(.95);transform-origin:bottom right}
+.ws-trunk{position:absolute;left:50%;bottom:0;width:18px;height:26px;margin-left:-9px;border-radius:3px;background:linear-gradient(90deg,#2a1e18,#4a3327,#2a1e18)}
+.ws-tier{position:absolute;left:50%;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,#17694a,#0d4230)}
+.ws-tier-3{bottom:20px;width:104px;height:64px}
+.ws-tier-2{bottom:56px;width:82px;height:58px;background:linear-gradient(180deg,#1a7a56,#0f4b36)}
+.ws-tier-1{bottom:92px;width:58px;height:52px}
+.ws-star{position:absolute;left:50%;bottom:138px;transform:translateX(-50%);font-size:17px;line-height:1;color:#ffd75e;text-shadow:0 0 12px #ffd75e,0 0 22px #ffb03c80;animation:ws-pulse 3s ease-in-out infinite}
+.ws-orn{position:absolute;width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px 2px currentColor;background:currentColor;animation:ws-twinkle 3.2s ease-in-out infinite}
+
+/* ---------- sovg'alar ---------- */
+.ws-gifts{position:absolute;right:330px;bottom:74px;width:96px;height:56px}
+.ws-gift{position:absolute;bottom:0;border-radius:3px;box-shadow:0 6px 14px #0a1420a0}
+.ws-gift::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,transparent 42%,#ffe6a0 42%,#ffe6a0 58%,transparent 58%),linear-gradient(180deg,transparent 40%,#ffe6a0 40%,#ffe6a0 54%,transparent 54%)}
+.ws-gift-1{left:0;width:40px;height:34px;background:#c0392b}
+.ws-gift-2{left:34px;width:46px;height:48px;background:#1f7a5a}
+.ws-gift-3{left:76px;width:30px;height:26px;background:#2f6fa8}
+
+/* ==========================================================================
+   Tugmalar va kartochkalar ustidagi qor
+   ========================================================================== */
+
+.ptg-winter .content{padding-bottom:240px}
+
+.ptg-winter .hero::before,
+.ptg-winter .home-group-card::before,
+.ptg-winter .home-sub-card::before,
+.ptg-winter .skills-task-card::before,
+.ptg-winter .mobileNav::before,
+.ptg-winter .auth-panel::before,
+.ptg-winter .reading-passage::before,
+.ptg-winter .recorder-panel::before{
+  content:"";
+  position:absolute;
+  left:-1px;
+  right:-1px;
+  top:-1px;
+  height:13px;
+  pointer-events:none;
+  border-radius:0 0 45% 55% / 0 0 100% 100%;
+  background:linear-gradient(180deg,#ffffff,#eaf7ff 68%,#eaf7ff00);
+  box-shadow:0 3px 9px #a8d8ff4d;
+  opacity:.92;
+  z-index:2;
+}
+
+.ptg-winter .home-sub-card,
+.ptg-winter .skills-task-card,
+.ptg-winter .reading-passage,
+.ptg-winter .auth-panel,
+.ptg-winter .recorder-panel{position:relative}
+
+.ptg-winter .lime{position:relative;overflow:hidden}
+.ptg-winter .lime::after{
+  content:"";
+  position:absolute;
+  left:4%;
+  right:4%;
+  top:0;
+  height:4px;
+  border-radius:0 0 60% 40% / 0 0 100% 100%;
+  background:#ffffffd9;
+  pointer-events:none;
+}
+
+/* ==========================================================================
+   Yangi yil musiqasi tugmasi
+   ========================================================================== */
+
+.ynew-music{
+  position:fixed;
+  left:16px;
+  bottom:84px;
+  z-index:82;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 13px;
+  border-radius:999px;
+  border:1px solid #2f4a7a;
+  background:#0d1633e6;
+  color:#dff4ff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.2px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 24px #050a1a66;
+  cursor:pointer;
+  transition:border-color .2s,color .2s,opacity .2s;
+}
+.ynew-music:hover{border-color:#4d79c4;color:#fff}
+.ynew-music svg{width:15px;height:15px}
+.ynew-music.off{opacity:.62;color:#a9b6cf}
+.ynew-music .ynew-dot{width:6px;height:6px;border-radius:50%;background:#9cf3a2;box-shadow:0 0 7px #9cf3a2;animation:ws-pulse 2.4s ease-in-out infinite}
+.ynew-music.off .ynew-dot{background:#5a6b8c;box-shadow:none;animation:none}
+
+/* ==========================================================================
+   Kichik va o'rta ekranlar (telefon / planshet)
+   ========================================================================== */
+
+@media (max-width:1100px){
+  .ws-lamp-left{left:14px;transform:scale(.44)}
+  .ws-lamp-right{right:96px;transform:scale(.6)}
+  .ws-snowman{left:110px;transform:scale(.66)}
+  .ws-pine{right:4px;transform:scale(.8)}
+  .ws-gifts{left:220px;right:auto;bottom:80px;transform:scale(.85);transform-origin:bottom left}
+}
+
+@media (max-width:900px){
+  .ws-gift,.ws-gifts{display:none}
+  .ws-pine{right:-4px;transform:scale(.62)}
+  .ws-snowman{left:70px;transform:scale(.56)}
+  .ws-lamp-left{left:8px;transform:scale(.4)}
+  .ws-lamp-right{right:78px;transform:scale(.5)}
+  .ws-garland{height:32px}
+  .ws-bauble{display:none}
+  .ptg-winter .content{padding-bottom:210px}
+}
+
+@media (max-width:640px){
+  .ws-pine,.ws-lamp-right{display:none}
+  .ws-snowman{left:198px;right:auto;bottom:76px;transform:scale(.44);transform-origin:bottom left}
+  .ws-lamp-left{left:6px;bottom:76px;transform:scale(.42)}
+  .ws-garland{height:22px}
+  .ws-bulb{width:6px;height:6px}
+  .ws-bulb::after{inset:-4px;filter:blur(5px)}
+  .ptg-winter .content{padding-bottom:200px}
+  .ptg-winter .hero::before,
+  .ptg-winter .auth-panel::before,
+  .ptg-winter .home-group-card::before,
+  .ptg-winter .home-sub-card::before,
+  .ptg-winter .skills-task-card::before,
+  .ptg-winter .mobileNav::before{height:10px}
+  .ynew-music{left:10px;bottom:calc(84px + env(safe-area-inset-bottom));padding:9px 11px;font-size:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .winter-scene *{animation:none!important}
+}
