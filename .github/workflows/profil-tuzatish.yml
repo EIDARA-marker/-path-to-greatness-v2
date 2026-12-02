@@ -1,0 +1,45 @@
+name: Profil va bolimlar tuzatish
+
+on:
+  push:
+    branches:
+      - profil-tuzatish
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: App.tsx ni tuzatish
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/App.tsx')
+          s = p.read_text(encoding='utf-8')
+          if '</div>}{tab==="Profile"&&' in s:
+              print('allaqachon tuzatilgan')
+              raise SystemExit(0)
+          a = '{tab==="Shop"&&<Shop/>}{tab==="Profile"&&'
+          b = '<AdminPanel/></div>}</div>}'
+          if a not in s or b not in s:
+              raise SystemExit('kerakli joy topilmadi')
+          s = s.replace(a, '</div>}{tab==="Profile"&&', 1)
+          s = s.replace(b, '<AdminPanel/></div>}', 1)
+          p.write_text(s, encoding='utf-8')
+          print('tuzatildi')
+          PY
+      - name: Commit va push
+        run: |
+          if git diff --quiet; then
+            echo "ozgarish yoq"
+            exit 0
+          fi
+          rm -f .github/workflows/profil-tuzatish.yml
+          git config user.name "EIDARA-marker"
+          git config user.email "asilaxon9010@gmail.com"
+          git add -A
+          git commit -m "Profil va boshqa bolimlar ochilishi tuzatildi"
+          git push
