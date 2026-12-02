@@ -59,82 +59,16 @@
 .ws-gift-3{left:76px;width:30px;height:26px;background:#2f6fa8}
 
 /* ==========================================================================
-   Tugmalar va kartochkalar ustidagi qor
+   Panellar tepasidagi oq qor qatlamlari olib tashlandi.
+   Ilgari ular katta oq dog' bo'lib ko'rinardi (kartochkalar, pastki menyu,
+   login kartochkasi). Endi panellar toza, faqat qish manzarasi qoladi.
    ========================================================================== */
 
 .ptg-winter .content{padding-bottom:240px}
 
-.ptg-winter .hero::before,
-.ptg-winter .home-group-card::before,
-.ptg-winter .home-sub-card::before,
-.ptg-winter .skills-task-card::before,
-.ptg-winter .mobileNav::before,
-.ptg-winter .auth-panel::before,
-.ptg-winter .reading-passage::before,
-.ptg-winter .recorder-panel::before{
-  content:"";
-  position:absolute;
-  left:-1px;
-  right:-1px;
-  top:-1px;
-  height:13px;
-  pointer-events:none;
-  border-radius:0 0 45% 55% / 0 0 100% 100%;
-  background:linear-gradient(180deg,#ffffff,#eaf7ff 68%,#eaf7ff00);
-  box-shadow:0 3px 9px #a8d8ff4d;
-  opacity:.92;
-  z-index:2;
-}
-
-.ptg-winter .home-sub-card,
-.ptg-winter .skills-task-card,
-.ptg-winter .reading-passage,
-.ptg-winter .auth-panel,
-.ptg-winter .recorder-panel{position:relative}
-
-.ptg-winter .lime{position:relative;overflow:hidden}
-.ptg-winter .lime::after{
-  content:"";
-  position:absolute;
-  left:4%;
-  right:4%;
-  top:0;
-  height:4px;
-  border-radius:0 0 60% 40% / 0 0 100% 100%;
-  background:#ffffffd9;
-  pointer-events:none;
-}
-
-/* ==========================================================================
-   Yangi yil musiqasi tugmasi
-   ========================================================================== */
-
-.ynew-music{
-  position:fixed;
-  left:16px;
-  bottom:84px;
-  z-index:82;
-  display:flex;
-  align-items:center;
-  gap:7px;
-  padding:10px 13px;
-  border-radius:999px;
-  border:1px solid #2f4a7a;
-  background:#0d1633e6;
-  color:#dff4ff;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.2px;
-  backdrop-filter:blur(12px);
-  box-shadow:0 8px 24px #050a1a66;
-  cursor:pointer;
-  transition:border-color .2s,color .2s,opacity .2s;
-}
-.ynew-music:hover{border-color:#4d79c4;color:#fff}
-.ynew-music svg{width:15px;height:15px}
-.ynew-music.off{opacity:.62;color:#a9b6cf}
-.ynew-music .ynew-dot{width:6px;height:6px;border-radius:50%;background:#9cf3a2;box-shadow:0 0 7px #9cf3a2;animation:ws-pulse 2.4s ease-in-out infinite}
-.ynew-music.off .ynew-dot{background:#5a6b8c;box-shadow:none;animation:none}
+/* Tepa sarlavhadagi blur girlandani sutdek oq pardaga aylantirardi.
+   Blur olib tashlandi — chiroqlar tiniq va rang-barang ko'rinadi. */
+.ptg-winter header{backdrop-filter:none}
 
 /* ==========================================================================
    Kichik va o'rta ekranlar (telefon / planshet)
@@ -167,13 +101,6 @@
   .ws-bulb{width:6px;height:6px}
   .ws-bulb::after{inset:-4px;filter:blur(5px)}
   .ptg-winter .content{padding-bottom:200px}
-  .ptg-winter .hero::before,
-  .ptg-winter .auth-panel::before,
-  .ptg-winter .home-group-card::before,
-  .ptg-winter .home-sub-card::before,
-  .ptg-winter .skills-task-card::before,
-  .ptg-winter .mobileNav::before{height:10px}
-  .ynew-music{left:10px;bottom:calc(84px + env(safe-area-inset-bottom));padding:9px 11px;font-size:10px}
 }
 
 @media (prefers-reduced-motion:reduce){
