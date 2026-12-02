@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - fix/shop-collection-world-light-ai-gemini
+      - feat/battlelab-pro-system
 
 permissions:
   contents: read
