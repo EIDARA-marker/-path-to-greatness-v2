@@ -1,4 +1,5 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
+import ProAdmin from "./ProAdmin";
 import {supabaseClient} from "./lib/supabase";
 import {Plus,Save,Trash2,RefreshCw,ShieldCheck,Lock} from "lucide-react";
 
@@ -68,6 +69,7 @@ export default function AdminPanel(){
  if(!allowed)return <div className="word"><Lock/><h2>Ruxsat yo‘q</h2><p>Bu bo‘lim faqat tasdiqlangan Super Admin va administratorlar uchun.</p>{notice&&<div className="notice">{notice}</div>}</div>;
  return <div className="word admin-panel">
   <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Kontentni xavfsiz boshqarish · RLS orqali himoyalangan</small></div></div>
+  <ProAdmin/>
   <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>
   <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"16px 0"}}><b>{config.label}</b><span>{rows.length} ta yozuv (150 tagacha ko‘rsatiladi)</span><button onClick={beginNew}><Plus size={16}/> Yangi qo‘shish</button><button onClick={()=>void load()} disabled={busy}><RefreshCw size={16}/> Yangilash</button></div>
   {notice&&<div className="notice">{notice}</div>}
