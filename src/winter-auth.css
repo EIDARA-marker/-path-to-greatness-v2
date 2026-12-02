@@ -1,0 +1,4 @@
+/* Login sahifasida qish dekoratsiyasi (girlanda, chiroqlar, archa) ko'rinishi uchun */
+body:has(.auth-wrap) .winter-scene{z-index:1}
+body:has(.auth-wrap) .auth-panel{position:relative;z-index:2}
+body:has(.auth-wrap) .auth-wrap .lime{position:relative;z-index:3}
