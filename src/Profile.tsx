@@ -9,14 +9,48 @@ const displayName=(p?:Player)=>p?.display_name||p?.username||"Player";
 const titleNames:Record<string,string>={"title-speaking-king":"Speaking King","title-word-master":"Word Master","title-grammar-guardian":"Grammar Guardian","title-reading-legend":"Reading Legend","title-battle-champion":"Battle Champion","title-ielts-ace":"IELTS Ace"};
 const badgeNames:Record<string,string>={"badge-speaking-crown":"Speaking Crown","badge-word-flame":"Word Flame","badge-grammar-shield":"Grammar Shield","badge-reading-eye":"Reading Eye","badge-battle-star":"Battle Star","badge-ielts-diamond":"IELTS Diamond"};
 function PlayerMark({level}:{level:number}){const t=tier(level);return <span className={"player-mark "+t.className} title={t.label}><span>{t.icon}</span><b>LVL {level}</b></span>}
-export default function Profile(){
+export default function Profile({onSignOut}:{onSignOut?:()=>void}){
  const [userId,setUserId]=useState("");const [stats,setStats]=useState<Stat>({user_id:"",xp:0,level:1,streak_days:0});const [profile,setProfile]=useState<Player|null>(null);const [leaders,setLeaders]=useState<any[]>([]);const [battleLeaders,setBattleLeaders]=useState<any[]>([]);const [battleSeason,setBattleSeason]=useState("");const [busy,setBusy]=useState(true);const [notice,setNotice]=useState("");
- useEffect(()=>{let live=true;async function load(){if(!supabaseClient){setBusy(false);return;}try{const {data:{user}}=await supabaseClient.auth.getUser();if(!user){if(live){setNotice("Profilni ko‘rish uchun tizimga kiring.");setBusy(false);}return;}const now=new Date().toISOString();const {data:seasonRow}=await supabaseClient.from("battle_seasons").select("id,season_code").lte("starts_at",now).gt("ends_at",now).maybeSingle();const [statRes,profileRes,leaderRes,battleRes]=await Promise.all([supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").eq("user_id",user.id).maybeSingle(),supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id").eq("id",user.id).maybeSingle(),supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").order("xp",{ascending:false}).limit(50),supabaseClient.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow?.id??"").order("rating",{ascending:false}).limit(200)]);if(statRes.error)throw statRes.error;if(leaderRes.error)throw leaderRes.error;if(battleRes.error)throw battleRes.error;const ids=[...new Set([...(leaderRes.data??[]).map(x=>x.user_id),...(battleRes.data??[]).map(x=>x.user_id),user.id])];const {data:profiles,error:profilesError}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id").in("id",ids);if(profilesError)throw profilesError;const byId=Object.fromEntries((profiles??[]).map(p=>[p.id,p]));if(live){setUserId(user.id);setStats(statRes.data??{user_id:user.id,xp:0,level:1,streak_days:0});setProfile(byId[user.id]??null);setLeaders((leaderRes.data??[]).map((x:any)=>({...x,profile:byId[x.user_id]})));setBattleLeaders((battleRes.data??[]).map((x:any)=>({...x,profile:byId[x.user_id]})));setBattleSeason(seasonRow?.season_code??"");}}catch(e:any){if(live)setNotice(e?.message||"Profil ma’lumotlarini yuklashda xatolik.");}finally{if(live)setBusy(false);}}void load();return()=>{live=false};},[]);
+ useEffect(()=>{let live=true;async function load(){
+  if(!supabaseClient){if(live){setNotice("Supabase ulanishi sozlanmagan.");setBusy(false);}return;}
+  try{
+   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+   if(userError)throw userError;
+   if(!user){if(live){setNotice("Profilni ko‘rish uchun tizimga kiring.");setBusy(false);}return;}
+   const fallback:Player={id:user.id,username:user.email?.split("@")[0]??null,display_name:String(user.user_metadata?.display_name||user.user_metadata?.full_name||user.email?.split("@")[0]||"Learner")};
+   if(live){setUserId(user.id);setProfile(fallback);}
+   const [statRes,profileRes,leaderRes]=await Promise.all([
+    supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").eq("user_id",user.id).maybeSingle(),
+    supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id").eq("id",user.id).maybeSingle(),
+    supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").order("xp",{ascending:false}).limit(50)
+   ]);
+   if(!live)return;
+   if(statRes.data)setStats(statRes.data);else setStats({user_id:user.id,xp:0,level:1,streak_days:0});
+   if(profileRes.data)setProfile({...fallback,...profileRes.data});
+   if(leaderRes.error){setLeaders([]);setNotice("Profil ochildi. Global reyting hozircha yuklanmadi.");}
+   else{
+    const leaderRows=leaderRes.data??[];
+    const ids=[...new Set([...leaderRows.map((x:any)=>x.user_id),user.id])];
+    const {data:profiles}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id").in("id",ids);
+    if(!live)return;
+    const byId=Object.fromEntries((profiles??[]).map((p:any)=>[p.id,p]));
+    setProfile({...fallback,...(byId[user.id]??profileRes.data??{})});
+    setLeaders(leaderRows.map((x:any)=>({...x,profile:byId[x.user_id]})));
+   }
+   const now=new Date().toISOString();
+   const {data:seasonRow}=await supabaseClient.from("battle_seasons").select("id,season_code").lte("starts_at",now).gt("ends_at",now).maybeSingle();
+   if(seasonRow){
+    const {data:battleRows,error:battleError}=await supabaseClient.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",seasonRow.id).order("rating",{ascending:false}).limit(200);
+    if(live){setBattleSeason(seasonRow.season_code??"");if(!battleError){const ids=[...new Set((battleRows??[]).map((x:any)=>x.user_id))];if(ids.length){const {data:bp}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url").in("id",ids);const bm=Object.fromEntries((bp??[]).map((p:any)=>[p.id,p]));setBattleLeaders((battleRows??[]).map((x:any)=>({...x,profile:bm[x.user_id]})));}else setBattleLeaders([]);}}
+   }else if(live){setBattleSeason("");setBattleLeaders([]);}
+  }catch(e:any){if(live){setNotice(e?.message||"Profil ma’lumotlarini yuklashda xatolik.");}}
+  finally{if(live)setBusy(false);}
+ }void load();return()=>{live=false};},[]);
  const currentLevel=Math.max(1,stats.level||1);const t=tier(currentLevel);const floor=xpFloor(currentLevel);const ceiling=currentLevel>=50?floor+100:(t.next?currentLevel*100:floor+100);const progress=Math.max(0,Math.min(100,((stats.xp-floor)/Math.max(1,ceiling-floor))*100));
  const myRank=useMemo(()=>leaders.findIndex(x=>x.user_id===userId)+1,[leaders,userId]);
  const avatarSrc=profile?.equipped_avatar_id?"/shop/items/"+profile.equipped_avatar_id+".svg":profile?.avatar_url;
  return <div className="content narrow player-profile-page">
-  <div className="profile-title"><div><small className="limeText">QUESTHUBE · PLAYER IDENTITY</small><h1>Mening profilim</h1><p className="sub">Har bir dars, g‘alaba va XP sizning darajangizni oshiradi.</p></div><Trophy size={30}/></div>
+  <div className="profile-title"><div><small className="limeText">QUESTHUBE · PLAYER IDENTITY</small><h1>Mening profilim</h1><p className="sub">Har bir dars, g‘alaba va XP sizning darajangizni oshiradi.</p></div><div className="profile-actions"><Trophy size={30}/>{onSignOut&&<button className="profile-signout" onClick={onSignOut}>Log out</button>}</div></div>
   {notice&&<div className="notice">{notice}</div>}
   {busy?<div className="profile-loading">Profil yuklanmoqda…</div>:<><section className={"profile-hero "+t.className}><div className="profile-aura"/><div className="profile-avatar-wrap">{avatarSrc?<img src={avatarSrc} alt="Avatar"/>:<span>✦</span>}<PlayerMark level={currentLevel}/></div><div className="profile-main-info"><small>{t.name} RANK</small><h2>{displayName(profile??undefined)}</h2><p>{titleNames[profile?.equipped_title_id||""]||profile?.equipped_title_id||t.label}</p>{profile?.equipped_badge_id&&<div className="profile-equipped-badge">✦ {badgeNames[profile.equipped_badge_id]||profile.equipped_badge_id}</div>}<div className="profile-level-line"><b>LEVEL {currentLevel}</b><strong>{stats.xp.toLocaleString()} XP</strong></div><div className="profile-xp-track"><i style={{width:progress+"%"}}/></div><small>{Math.max(0,ceiling-stats.xp)} XP keyingi levelgacha</small></div><div className="profile-stats"><div><Flame/><b>{stats.streak_days}</b><small>Kunlik streak</small></div><div><Medal/><b>#{myRank||"—"}</b><small>XP reytingi</small></div></div></section>
   <div className="profile-tier-guide"><h3>Daraja rivojlanishi</h3><div className="profile-tier-grid">{[{level:"1–9",name:"Rookie",cls:"rookie",icon:"✦"},{level:"10–19",name:"Silver",cls:"silver",icon:"🛡️"},{level:"20–29",name:"Gold",cls:"gold",icon:"🏆"},{level:"30–49",name:"Mythic",cls:"mythic",icon:"🔥"},{level:"50+",name:"Legend",cls:"legend",icon:"👑"}].map((x:any)=><div key={x.name} className={"profile-tier "+x.cls+(currentLevel>=Number(x.level.split(/[–+]/)[0])?" unlocked":"")}><span>{x.icon}</span><b>{x.name}</b><small>LVL {x.level}</small></div>)}</div></div>
