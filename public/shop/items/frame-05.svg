@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Neon rank frame">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16283c"/><stop offset="0.55" stop-color="#0d1726"/><stop offset="1" stop-color="#070c15"/></linearGradient>
+<linearGradient id="ac" x1="0.1" y1="0" x2="0.8" y2="1"><stop stop-color="#7cf6ff"/><stop offset="0.5" stop-color="#4f8bff"/><stop offset="1" stop-color="#b56bff"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.4" r="0.62"><stop stop-color="#5fc8ff" stop-opacity="0.38"/><stop offset="1" stop-color="#5fc8ff" stop-opacity="0"/></radialGradient>
+<filter id="glowf" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<rect width="512" height="512" rx="56" fill="url(#bg)"/>
+<rect width="512" height="512" rx="56" fill="url(#glow)"/>
+<circle cx="256" cy="256" r="160" fill="none" stroke="url(#ac)" stroke-width="14" opacity="0.35" filter="url(#glowf)"/>
+<circle cx="256" cy="256" r="150" fill="none" stroke="url(#ac)" stroke-width="12"/>
+<circle cx="256" cy="256" r="118" fill="#0f1c2c" stroke="#7cf6ff" stroke-opacity="0.35" stroke-width="6"/>
+<g fill="#e9fbff"><path d="M256 148l26 44-26-12-26 12z"/><path d="M364 256l-44 26 12-26-12-26z"/><path d="M256 364l-26-44 26 12 26-12z"/><path d="M148 256l44-26-12 26 12 26z"/></g>
+<g fill="none" stroke="#7cf6ff" stroke-width="9" stroke-linecap="round" opacity="0.85"><path d="M218 268l38-38 38 38"/></g>
+<circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+<g fill="#ffffff" opacity="0.5"><circle cx="96" cy="120" r="3"/><circle cx="420" cy="150" r="2.4"/><circle cx="112" cy="400" r="2.4"/><circle cx="404" cy="392" r="3"/></g>
+<rect x="6" y="6" width="500" height="500" rx="52" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+</svg>
