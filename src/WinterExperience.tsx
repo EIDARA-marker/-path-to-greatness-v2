@@ -2,12 +2,13 @@ import {useEffect, useState} from "react";
 import {createPortal} from "react-dom";
 import WinterScene from "./WinterScene";
 import NewYearBanner from "./NewYearBanner";
+import WinterMusic from "./WinterMusic";
 
 /**
  * Qish qatlami — butun ilova uchun umumiy (login sahifasi ham, ichki sahifalar ham).
- * Fasl `layout season-<season>` klassidan o'qiladi; standart holat — winter.
- * Bosh sahifa kontenti paydo bo'lganda Yangi yil banneri eng tepasiga qo'yiladi.
- * Speaking topshirig'i ochilganda mikrofon o'zi avtomatik yoqiladi (bir marta).
+ * Fasl `layout season-<season>` lassidan o'qiladi; standart holat — winter.
+ * Bosh sahifa kontenti paydo b'lganda Yangi yil banneri eng tepasiga qo'yiladi.
+ * Speaking topshirigi i ochilganda mikrofon o'zi avtomatik yoqiladi (bir marta).
  */
 export default function WinterExperience() {
   const [season, setSeason] = useState("winter");
@@ -59,7 +60,7 @@ export default function WinterExperience() {
     };
   }, []);
 
-  // Speaking: topshiriq ochilganda "Yozishni boshlash" o'zi bosiladi (bir marta).
+  // Speaking: topshiriq ochilganda "Yozishzni boshlash" o'zi bosiladi (bir marta).
   useEffect(() => {
     const started = new WeakSet<Element>();
     const autoStart = () => {
@@ -79,6 +80,7 @@ export default function WinterExperience() {
     <>
       <WinterScene season={season} />
       {bannerSlot && createPortal(<NewYearBanner />, bannerSlot)}
+      <WinterMusic />
     </>
   );
 }
