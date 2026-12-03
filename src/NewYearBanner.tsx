@@ -14,13 +14,33 @@ function remaining() {
   };
 }
 
+const todayKey = () => "ptg-ny-banner-hidden-" + new Date().toISOString().slice(0, 10);
+
 export default function NewYearBanner() {
   const [left, setLeft] = useState(remaining);
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return localStorage.getItem(todayKey()) === "1";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const id = setInterval(() => setLeft(remaining()), 1000);
     return () => clearInterval(id);
   }, []);
+
+  const close = () => {
+    try {
+      localStorage.setItem(todayKey(), "1");
+    } catch {
+      /* xotira yopiq bo'lsa ham banner shu sessiyada yopiladi */
+    }
+    setHidden(true);
+  };
+
+  if (hidden) return null;
 
   const units = [
     {label: "kun", value: left.days},
@@ -32,6 +52,9 @@ export default function NewYearBanner() {
   return (
     <section className="ny-banner" aria-label="Yangi yil 2027">
       <span className="ny-banner-glow" aria-hidden="true" />
+      <button className="ny-close" onClick={close} aria-label="Banneri yopish" title="Yopish">
+        ×
+      </button>
       <div className="ny-banner-text">
         <small className="ny-tag">
           <Snowflake size={12} /> YANGI YIL 2027 · BAYRAM MAVSUMI
