@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Legendary loot chest bundle">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b2312"/><stop offset="0.55" stop-color="#171208"/><stop offset="1" stop-color="#0a0810"/></linearGradient>
+<linearGradient id="ac" x1="0.1" y1="0" x2="0.7" y2="1"><stop stop-color="#ffe066"/><stop offset="0.6" stop-color="#ffb020"/><stop offset="1" stop-color="#c47b16"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.4" r="0.62"><stop stop-color="#ffcf5a" stop-opacity="0.42"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+<filter id="glowf" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="512" height="512" rx="56" fill="url(#bg)"/>
+<rect width="512" height="512" rx="56" fill="url(#glow)"/>
+<g stroke="#ffe066" stroke-width="9" stroke-linecap="round" opacity="0.6"><path d="M256 60v46M148 88l24 36M364 88l-24 36"/></g>
+<circle cx="256" cy="240" r="130" fill="#ffcf5a" opacity="0.20" filter="url(#glowf)"/>
+<rect x="108" y="252" width="296" height="128" rx="14" fill="#2a1c0c" stroke="url(#ac)" stroke-width="9"/>
+<rect x="108" y="252" width="296" height="34" rx="14" fill="#3b2710"/>
+<path d="M96 220c0-26 22-46 50-46h220c28 0 50 20 50 46v40H96z" fill="#3b2710" stroke="url(#ac)" stroke-width="9"/>
+<rect x="232" y="234" width="48" height="88" rx="8" fill="url(#ac)" stroke="#7a4a08" stroke-width="4"/>
+<circle cx="256" cy="274" r="13" fill="#2a1c0c" stroke="#ffe066" stroke-width="4"/>
+<g fill="#ffe9a3" opacity="0.9"><path d="M150 200l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/><path d="M372 186l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></g>
+<rect x="6" y="6" width="500" height="500" rx="52" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+</svg>
