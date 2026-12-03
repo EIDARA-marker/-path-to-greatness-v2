@@ -71,3 +71,84 @@ body:not(.ptg-winter) .ny-banner{display:none}
 @media (prefers-reduced-motion:reduce){
   .ny-art-tree,.ny-art-gift,.ny-art-spark,.ws-window,.ws-star-dot{animation:none!important}
 }
+
+/* ==========================================================================
+   Haqiqiy qor parchalari — yulduzsimon, turli o'lchamda
+   ========================================================================== */
+body.ptg-winter .snow-layer span{
+  background-color:transparent;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  box-shadow:none;
+  width:15px;
+  height:15px;
+}
+
+body.ptg-winter .snow-layer span:nth-child(4n){
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23eaf7ff' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.4 7l17.2 10M20.6 7L3.4 17'/%3E%3Cpath d='M12 6.5L9.4 3.9M12 6.5l2.6-2.6M12 17.5l-2.6 2.6M12 17.5l2.6 2.6M6.2 10.4L2.9 9.6M6.2 13.6l-3.3.8M17.8 10.4l3.3-.8M17.8 13.6l3.3.8'/%3E%3C/g%3E%3C/svg%3E");
+  width:17px;
+  height:17px;
+  filter:drop-shadow(0 0 5px rgba(214,240,255,.6));
+}
+
+body.ptg-winter .snow-layer span:nth-child(4n+1){
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23f4fcff' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5'/%3E%3C/g%3E%3C/svg%3E");
+  width:10px;
+  height:10px;
+  opacity:.7;
+}
+
+body.ptg-winter .snow-layer span:nth-child(4n+2){
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23e6f6ff' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M12 1.5v21M3.2 6.8l17.6 10.4M20.8 6.8L3.2 17.2'/%3E%3Cpath d='M12 5.2L9 2.2M12 5.2l3-3M12 18.8L9 21.8M12 18.8l3 3M7 9l-3-1M7 15l-3 1M17 9l3-1M17 15l3 1'/%3E%3C/g%3E%3C/svg%3E");
+  width:24px;
+  height:24px;
+  opacity:.75;
+  filter:blur(.3px) drop-shadow(0 0 7px rgba(214,240,255,.5));
+}
+
+body.ptg-winter .snow-layer span:nth-child(4n+3){
+  background-color:#f4fcff;
+  border-radius:50%;
+  width:4px;
+  height:4px;
+  box-shadow:0 0 6px rgba(207,234,255,.9);
+  opacity:.6;
+}
+
+/* Tepa panel ostidagi yangi yil chiroqlari — har bir sahifada ko'rinadi */
+.ptg-winter header{position:relative}
+.ptg-winter header::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-3px;
+  height:9px;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle 3.2px at 6px 4px,#ffd479 0 58%,transparent 62%),
+    radial-gradient(circle 3.2px at 22px 4px,#8fe3c4 0 58%,transparent 62%),
+    radial-gradient(circle 3.2px at 38px 4px,#ff8f6b 0 58%,transparent 62%),
+    radial-gradient(circle 3.2px at 54px 4px,#9ad0ff 0 58%,transparent 62%);
+  background-size:64px 9px;
+  background-repeat:repeat-x;
+  filter:drop-shadow(0 0 5px rgba(255,214,150,.5));
+  animation:ws-twinkle 4.4s ease-in-out infinite;
+}
+
+/* Banner ixchamroq — sahifani to'sib qo'ymasin */
+.ny-banner{padding:18px 22px;gap:20px}
+.ny-banner h2{font-size:23px;margin:9px 0 6px}
+.ny-art{width:142px;height:132px}
+.ny-art-tree{font-size:54px}
+.ny-count{margin:12px 0 8px}
+.ny-count div{min-width:50px;padding:7px 8px}
+.ny-count b{font-size:18px}
+.ny-close{position:absolute;right:12px;top:12px;z-index:2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#cfe6d8;font-size:15px;line-height:1;cursor:pointer}
+.ny-close:hover{background:rgba(255,255,255,.16);color:#fff}
+
+@media (max-width:760px){
+  .ny-banner{padding:16px 16px 14px}
+  .ny-close{right:8px;top:8px}
+}

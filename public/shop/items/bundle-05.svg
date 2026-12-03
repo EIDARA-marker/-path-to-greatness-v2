@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Snow loot chest bundle">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14243f"/><stop offset="0.55" stop-color="#0d1726"/><stop offset="1" stop-color="#070c15"/></linearGradient>
+<linearGradient id="ac" x1="0.1" y1="0" x2="0.8" y2="1"><stop stop-color="#bfe9ff"/><stop offset="0.5" stop-color="#7cc8ff"/><stop offset="1" stop-color="#4a7dff"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.35" r="0.62"><stop stop-color="#9fd8ff" stop-opacity="0.4"/><stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/></radialGradient>
+<filter id="glowf" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="512" height="512" rx="56" fill="url(#bg)"/>
+<rect width="512" height="512" rx="56" fill="url(#glow)"/>
+<circle cx="256" cy="250" r="140" fill="#bfe9ff" opacity="0.16" filter="url(#glowf)"/>
+<rect x="120" y="250" width="272" height="130" rx="14" fill="#1a2a44" stroke="url(#ac)" stroke-width="9"/>
+<rect x="120" y="250" width="272" height="32" rx="14" fill="#22385a"/>
+<path d="M108 222c0-24 20-42 46-42h204c26 0 46 18 46 42v36H108z" fill="#22385a" stroke="url(#ac)" stroke-width="9"/>
+<rect x="236" y="232" width="40" height="86" rx="8" fill="url(#ac)" stroke="#3d6ad0" stroke-width="4"/>
+<circle cx="256" cy="272" r="12" fill="#12203a" stroke="#bfe9ff" stroke-width="4"/>
+<g stroke="#e8f7ff" stroke-width="7" stroke-linecap="round" opacity="0.9"><path d="M256 74v40M256 414v-40M120 226h40M352 226h40M152 120l28 28M332 120l-28 28"/></g>
+<g fill="#f2fbff"><path d="M256 60l9 20 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z"/><path d="M406 300l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" opacity="0.8"/><path d="M106 306l5 11 12 2-9 8 2 12-10-6-11 6 3-12-8-8 11-2z" opacity="0.7"/></g>
+<rect x="6" y="6" width="500" height="500" rx="52" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+</svg>
