@@ -1,0 +1,189 @@
+/* Kun so‘zi — AI Tutor tugmasi ustidagi kichik suzuvchi karta. */
+.wod-dock{
+  position:fixed;
+  right:16px;
+  bottom:148px;
+  z-index:79;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+  font-family:inherit;
+}
+
+.wod-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 15px;
+  border-radius:999px;
+  border:1px solid rgba(199,243,106,.45);
+  background:rgba(23,26,33,.94);
+  color:#c7f36a;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,0,0,.35);
+  transition:transform .15s ease,background .15s ease;
+}
+
+.wod-pill:hover,.wod-pill:focus-visible{
+  transform:translateY(-1px);
+  background:rgba(35,40,50,.98);
+}
+
+.wod-card{
+  width:min(300px,calc(100vw - 32px));
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:14px 16px 15px;
+  border-radius:18px;
+  background:linear-gradient(150deg,rgba(31,36,45,.98),rgba(23,26,33,.98));
+  border:1px solid rgba(199,243,106,.35);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+  color:#f4f6ef;
+}
+
+.wod-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.wod-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.13em;
+  color:#c7f36a;
+}
+
+.wod-head-right{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.wod-level{
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(199,243,106,.15);
+  border:1px solid rgba(199,243,106,.38);
+  color:#c7f36a;
+  font-size:10px;
+  font-weight:700;
+}
+
+.wod-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.14);
+  background:transparent;
+  color:rgba(244,246,239,.75);
+  cursor:pointer;
+}
+
+.wod-close:hover,.wod-close:focus-visible{
+  background:rgba(255,255,255,.1);
+  color:#fff;
+}
+
+.wod-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.wod-title h2{
+  margin:0;
+  font-size:24px;
+  line-height:1.15;
+  letter-spacing:-.01em;
+}
+
+.wod-sound{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:1px solid rgba(199,243,106,.4);
+  background:rgba(199,243,106,.12);
+  color:#c7f36a;
+  cursor:pointer;
+}
+
+.wod-sound:hover,.wod-sound:focus-visible{
+  background:rgba(199,243,106,.24);
+}
+
+.wod-uz{
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+  color:#e7ffc0;
+  line-height:1.4;
+}
+
+.wod-def{
+  margin:0;
+  font-size:12.5px;
+  line-height:1.5;
+  color:rgba(244,246,239,.75);
+}
+
+.wod-example{
+  display:flex;
+  gap:8px;
+  padding:9px 11px;
+  border-radius:12px;
+  background:rgba(0,0,0,.26);
+  border:1px solid rgba(255,255,255,.07);
+}
+
+.wod-example p{
+  margin:0;
+  font-size:12.5px;
+  line-height:1.45;
+}
+
+.wod-example small{
+  display:block;
+  margin-top:3px;
+  font-size:11.5px;
+  color:rgba(244,246,239,.55);
+}
+
+.wod-next{
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 13px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);
+  color:#f4f6ef;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.wod-next:hover,.wod-next:focus-visible{
+  background:rgba(255,255,255,.14);
+}
+
+@media (max-width:600px){
+  .wod-dock{right:12px;bottom:150px}
+  .wod-card{width:min(280px,calc(100vw - 24px))}
+  .wod-title h2{font-size:22px}
+}
