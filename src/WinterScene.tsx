@@ -1,6 +1,7 @@
 import {useMemo} from "react";
 import type {CSSProperties} from "react";
 import "./winter-scene.css";
+import "./winter-newyear.css";
 
 const BULB_COLORS = ["#ffd479", "#ffe9b0", "#ff8f6b", "#8fe3c4", "#9ad0ff"];
 const BAUBLE_COLORS = ["#e2463f", "#f0b429", "#4aa3df"];
@@ -60,6 +61,71 @@ function Garland({count = 22, height = 44}: {count?: number; height?: number}) {
           }
         />
       ))}
+    </div>
+  );
+}
+
+function Moon() {
+  return (
+    <div className="ws-moon" aria-hidden="true">
+      <span className="ws-crater ws-crater-1" />
+      <span className="ws-crater ws-crater-2" />
+      <span className="ws-crater ws-crater-3" />
+    </div>
+  );
+}
+
+const STARS = Array.from({length: 12}, (_, i) => ({
+  left: 58 + ((i * 37) % 38),
+  top: 12 + ((i * 23) % 34),
+  size: i % 4 === 0 ? 3 : 2,
+  delay: (i % 6) * 0.55,
+}));
+
+function Stars() {
+  return (
+    <div className="ws-stars" aria-hidden="true">
+      {STARS.map((s, i) => (
+        <i
+          key={i}
+          className="ws-star-dot"
+          style={{
+            left: `${s.left}%`,
+            top: `${s.top}%`,
+            width: s.size,
+            height: s.size,
+            animationDelay: `${s.delay}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function House({side, offset, width, height, lit = 4}: {side: "left" | "right"; offset: number; width: number; height: number; lit?: number}) {
+  return (
+    <div className="ws-house" style={{[side]: offset, width, height}}>
+      <span className="ws-house-body" />
+      <span className="ws-house-chimney" />
+      <span className="ws-house-roof" />
+      <span className="ws-house-windows">
+        {Array.from({length: 4}, (_, i) => (
+          <i key={i} className={"ws-window" + (i < lit ? "" : " ws-window-off")} style={{animationDelay: `${(i % 3) * 0.9}s`}} />
+        ))}
+      </span>
+    </div>
+  );
+}
+
+function Village() {
+  return (
+    <div className="ws-village" aria-hidden="true">
+      <House side="left" offset={22} width={132} height={104} lit={3} />
+      <House side="left" offset={142} width={96} height={78} lit={4} />
+      <House side="left" offset={226} width={66} height={56} lit={2} />
+      <House side="right" offset={26} width={124} height={98} lit={4} />
+      <House side="right" offset={138} width={86} height={70} lit={3} />
+      <House side="right" offset={214} width={58} height={50} lit={2} />
     </div>
   );
 }
@@ -134,7 +200,11 @@ export default function WinterScene({season = "winter"}: {season?: string}) {
 
   return (
     <div className="winter-scene" aria-hidden="true">
+      <span className="ws-ground" />
+      <Moon />
+      <Stars />
       <Garland />
+      <Village />
       <Gifts />
       <Snowman />
       <Lamp side="left" />
