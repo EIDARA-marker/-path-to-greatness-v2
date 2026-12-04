@@ -1,7 +1,6 @@
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useState} from "react";
 import {Volume2,Repeat2,Sparkles,BookOpen,X} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
-import coreVocab from "./data/coreVocabulary.json";
 import "./word-of-day.css";
 
 type Word={
@@ -13,10 +12,14 @@ type Word={
   exampleUz?:string;
 };
 
-/* Ba’zi yozuvlar artikl yoki qisqa bo‘lak bo‘lgani uchun ularni chiqarib tashlaymiz. */
-const pool=(coreVocab.entries as Word[]).filter(
-  (entry)=>Boolean(entry.word)&&entry.word.length>2&&Boolean(entry.translationUz)&&!entry.translationUz.startsWith("(")
-);
+/* So'zlar bazasi 420 KB — birinchi ekranni kutdirmaslik uchun keyinroq yuklanadi. */
+let cachedPool:Word[]|null=null;
+
+function buildPool(entries:Word[]):Word[]{
+  return entries.filter(
+    (entry)=>Boolean(entry.word)&&entry.word.length>2&&Boolean(entry.translationUz)&&!entry.translationUz.startsWith("(")
+  );
+}
 
 function daySeed(){
   const now=new Date();
@@ -28,7 +31,20 @@ export default function WordOfDay(){
   const [signedIn,setSignedIn]=useState(false);
   const [open,setOpen]=useState(false);
   const [offset,setOffset]=useState(0);
-  const entry=useMemo(()=>pool[(daySeed()+offset)%pool.length],[offset]);
+  const [pool,setPool]=useState<Word[]>(cachedPool??[]);
+  const entry=pool.length?pool[(daySeed()+offset)%pool.length]:null;
+  useEffect(()=>{
+    if(cachedPool)return;
+    let alive=true;
+    import("./data/coreVocabulary.json")
+      .then((module)=>{
+        const built=buildPool((module.default.entries??[]) as Word[]);
+        cachedPool=built;
+        if(alive)setPool(built);
+      })
+      .catch(()=>{/* So'zlar yuklanmasa karta ko'rinmaydi, ilova ishlashda davom etadi. */});
+    return ()=>{alive=false;};
+  },[]);
   useEffect(()=>{
     if(!supabaseClient)return;
     let alive=true;
@@ -37,6 +53,7 @@ export default function WordOfDay(){
     return ()=>{alive=false;subscription.unsubscribe();};
   },[]);
   const speak=()=>{
+    if(!entry)return;
     try{
       const utter=new SpeechSynthesisUtterance(entry.word);
       utter.lang="en-US";
@@ -44,22 +61,22 @@ export default function WordOfDay(){
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
     }catch{
-      /* Brauzer ovozni qo‘llamasa ham karta ishlashda davom etadi. */
+      /* Brauzer ovozni qo'llamasa ham karta ishlashda davom etadi. */
     }
   };
-  if(!signedIn)return null;
+  if(!signedIn||!entry)return null;
   return <div className="wod-dock">
-    {open?<section className="wod-card" aria-label="Kun so‘zi kartasi">
+    {open?<section className="wod-card" aria-label="Kun so'zi kartasi">
       <header className="wod-head">
-        <span className="wod-badge"><Sparkles size={13}/> KUN SO‘ZI</span>
+        <span className="wod-badge"><Sparkles size={13}/> KUN SO'ZI</span>
         <div className="wod-head-right">
           <small className="wod-level">{entry.level}</small>
-          <button className="wod-close" onClick={()=>setOpen(false)} aria-label="Kun so‘zi kartasini yopish" type="button"><X size={15}/></button>
+          <button className="wod-close" onClick={()=>setOpen(false)} aria-label="Kun so'zi kartasini yopish" type="button"><X size={15}/></button>
         </div>
       </header>
       <div className="wod-title">
         <h2>{entry.word}</h2>
-        <button className="wod-sound" onClick={speak} aria-label={entry.word+" so‘zini tinglash"} type="button"><Volume2 size={16}/></button>
+        <button className="wod-sound" onClick={speak} aria-label={entry.word+" so'zini tinglash"} type="button"><Volume2 size={16}/></button>
       </div>
       <p className="wod-uz">{entry.translationUz}</p>
       <p className="wod-def">{entry.definitionEn}</p>
@@ -71,10 +88,10 @@ export default function WordOfDay(){
         </div>
       </div>
       <button className="wod-next" onClick={()=>setOffset(value=>value+1)} type="button">
-        <Repeat2 size={14}/> Boshqa so‘z
+        <Repeat2 size={14}/> Boshqa so'z
       </button>
-    </section>:<button className="wod-pill" onClick={()=>setOpen(true)} aria-label="Kun so‘zini ko‘rish" type="button">
-      <Sparkles size={15}/> Kun so‘zi
+    </section>:<button className="wod-pill" onClick={()=>setOpen(true)} aria-label="Kun so'zini ko'rish" type="button">
+      <Sparkles size={15}/> Kun so'zi
     </button>}
   </div>;
 }
