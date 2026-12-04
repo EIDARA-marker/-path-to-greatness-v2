@@ -1,0 +1,24 @@
+/* Yuklanish ko'rsatkichi — bo'lim bo'laklab yuklanganda ko'rinadi. */
+.route-loading{display:flex;align-items:center;justify-content:center;gap:9px;padding:80px 20px;color:#a19ab9;font-size:12px}
+.route-loading .lugat-spinner{width:15px;height:15px;border:2px solid rgba(165,255,50,.25);border-top-color:#a5ff32;border-radius:50%;animation:spin .8s linear infinite}
+
+/* Yengil rejim: sekin telefonlar va "kam harakat" sozlamasi uchun.
+   Bezak animatsiyalari to'xtaydi, lekin hamma narsa joyida ko'rinadi. */
+.ptg-lite .snow-layer,
+.ptg-lite body::before,
+.ptg-lite body::after,
+.ptg-lite .snowdrift{display:none!important}
+.ptg-lite .winter-scene *,
+.ptg-lite .ny-banner *{animation:none!important}
+.ptg-lite .ws-bulb::after{filter:none}
+.ptg-lite .sidebar,
+.ptg-lite header,
+.ptg-lite .mobileNav,
+.ptg-lite .vocab-modebar,
+.ptg-lite .shop-preview-backdrop{backdrop-filter:none!important}
+
+/* Barcha qurilmalarda "kam harakat" sozlamasi hurmat qilinadi. */
+@media (prefers-reduced-motion: reduce){
+  .winter-scene *,
+  .ny-banner *{animation:none!important}
+}
