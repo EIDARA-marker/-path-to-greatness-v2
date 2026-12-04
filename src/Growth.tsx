@@ -10,10 +10,10 @@ type Friend={name:string};
 type Referral={code:string;invited:number;qc:number;friends:Friend[]};
 type Streak={streak:number;best:number;freezes:number;today_done:boolean};
 type Advent={year:number;today:number;claimed:number[]};
-type Prefs={reminder_enabled:boolean;reminder_time:string;telegram_username:string|null};
+type Prefs={reminder_enabled:boolean;reminder_time:string;telegram_username:string|null;telegram_chat_id:number|null;reminder_tz_offset:number};
 type Section="daily"|"referral"|"rating"|"gifts"|"certificate";
 
-const DEFAULT_PREFS:Prefs={reminder_enabled:false,reminder_time:"19:00",telegram_username:""};
+const DEFAULT_PREFS:Prefs={reminder_enabled:false,reminder_time:"19:00",telegram_username:"",telegram_chat_id:null,reminder_tz_offset:new Date().getTimezoneOffset()};
 
 async function rpc<T>(name:string,args?:Record<string,unknown>):Promise<T>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
@@ -52,6 +52,7 @@ export default function Growth({guest,onSignIn}:{guest?:boolean;onSignIn?:()=>vo
   const [placeKind,setPlaceKind]=useState<"city"|"school">("city");
   const [advent,setAdvent]=useState<Advent>({year:new Date().getFullYear(),today:0,claimed:[]});
   const [prefs,setPrefs]=useState<Prefs>(DEFAULT_PREFS);
+  const [userId,setUserId]=useState("");
   const [city,setCity]=useState("");
   const [school,setSchool]=useState("");
   const [displayName,setDisplayName]=useState("O‘quvchi");
@@ -71,6 +72,7 @@ export default function Growth({guest,onSignIn}:{guest?:boolean;onSignIn?:()=>vo
     try{
       const {data:{user}}=await supabaseClient.auth.getUser();
       if(!user){setLoading(false);return;}
+      setUserId(user.id);
       await rpc<any>("ptg_touch_streak").catch(()=>null);
       const [daily,streakRes,referralRes,weeklyRes,adventRes]=await Promise.all([
         rpc<any>("ptg_daily_status"),
@@ -88,7 +90,7 @@ export default function Growth({guest,onSignIn}:{guest?:boolean;onSignIn?:()=>vo
         supabaseClient.from("profiles").select("display_name,city,school").eq("id",user.id).maybeSingle(),
         supabaseClient.from("learner_stats").select("xp,level").eq("user_id",user.id).maybeSingle(),
         supabaseClient.from("lesson_progress").select("id").eq("user_id",user.id).eq("status","completed").limit(500),
-        supabaseClient.from("user_preferences").select("reminder_enabled,reminder_time,telegram_username").eq("user_id",user.id).maybeSingle(),
+        supabaseClient.from("user_preferences").select("reminder_enabled,reminder_time,telegram_username,telegram_chat_id,reminder_tz_offset").eq("user_id",user.id).maybeSingle(),
       ]);
       if(profileRes.data){
         setDisplayName(profileRes.data.display_name||"O‘quvchi");
@@ -97,7 +99,7 @@ export default function Growth({guest,onSignIn}:{guest?:boolean;onSignIn?:()=>vo
       }
       setStats({xp:Number(statsRes.data?.xp??0),level:Number(statsRes.data?.level??1)});
       setLessons((lessonRes.data??[]).length);
-      if(prefRes.data)setPrefs({reminder_enabled:!!prefRes.data.reminder_enabled,reminder_time:prefRes.data.reminder_time||"19:00",telegram_username:prefRes.data.telegram_username??""});
+      if(prefRes.data)setPrefs({reminder_enabled:!!prefRes.data.reminder_enabled,reminder_time:prefRes.data.reminder_time||"19:00",telegram_username:prefRes.data.telegram_username??"",telegram_chat_id:prefRes.data.telegram_chat_id??null,reminder_tz_offset:prefRes.data.reminder_tz_offset??new Date().getTimezoneOffset()});
       await loadPlaces(placeKind);
     }catch(error:any){
       setNotice(error?.message||"Ma’lumotlarni yuklab bo‘lmadi.");
@@ -190,7 +192,7 @@ export default function Growth({guest,onSignIn}:{guest?:boolean;onSignIn?:()=>vo
     try{
       const {data:{user}}=await supabaseClient.auth.getUser();
       if(!user)throw new Error("Avval tizimga kiring.");
-      const {error}=await supabaseClient.from("user_preferences").upsert({user_id:user.id,reminder_enabled:merged.reminder_enabled,reminder_time:merged.reminder_time,telegram_username:merged.telegram_username||null,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+      const {error}=await supabaseClient.from("user_preferences").upsert({user_id:user.id,reminder_enabled:merged.reminder_enabled,reminder_time:merged.reminder_time,telegram_username:merged.telegram_username||null,reminder_tz_offset:merged.reminder_tz_offset??new Date().getTimezoneOffset(),updated_at:new Date().toISOString()},{onConflict:"user_id"});
       if(error)throw error;
       setNotice("Eslatma sozlamalari saqlandi.");
     }catch(error:any){setNotice(error?.message||"Saqlashda xatolik.");}
@@ -277,6 +279,10 @@ export default function Growth({guest,onSignIn}:{guest?:boolean;onSignIn?:()=>vo
             <label>Vaqt<input type="time" value={prefs.reminder_time} onChange={event=>setPrefs(current=>({...current,reminder_time:event.target.value}))} onBlur={()=>void savePrefs({})}/></label>
             <label>Telegram username<input value={prefs.telegram_username??""} placeholder="@username" onChange={event=>setPrefs(current=>({...current,telegram_username:event.target.value}))} onBlur={()=>void savePrefs({})}/></label>
           </div>
+          {userId&&<div className="growth-actions" style={{marginTop:8}}>
+            <a className="growth-primary" href={"https://t.me/N1teacher_ai_bot?start="+userId} target="_blank" rel="noreferrer" style={{textDecoration:"none",display:"inline-flex",alignItems:"center"}}>Botga o‘tish</a>
+            {prefs.telegram_chat_id?<small className="growth-hint" style={{marginLeft:10}}>Telegram ulangan ✓</small>:<small className="growth-hint" style={{marginLeft:10}}>Botga Start bosganingizdan keyin ulanadi</small>}
+          </div>}
           <div className="growth-actions"><button className="growth-primary" onClick={()=>void enableReminder()}>{prefs.reminder_enabled?"Eslatma yoqilgan ✓":"Eslatmani yoqish"}</button>{prefs.reminder_enabled&&<button className="growth-ghost" onClick={()=>void savePrefs({reminder_enabled:false})}>O‘chirish</button>}</div>
           <small className="growth-hint">Eslatma faqat shu brauzerda va sayt ochiq yoki o‘rnatilgan holatda ishlaydi.</small>
         </section>
@@ -300,7 +306,7 @@ export default function Growth({guest,onSignIn}:{guest?:boolean;onSignIn?:()=>vo
         <section className="growth-card">
           <div className="growth-card-head"><div><small>HAR HAFTA</small><h2><Trophy size={18}/> Haftalik reyting</h2></div></div>
           <p className="sub">Dushanbadan boshlab darslar, o‘qish, yozish, gapirish va janglar uchun yig‘ilgan ballar.</p>
-          {weekly.length?<div className="growth-rows">{weekly.map(row=><div className="growth-row" key={row.user_id+row.position}><b>#{row.position}</b><span className="growth-avatar">{row.avatar?<img src={row.avatar} alt=""/>:"✦"}</span><div><b>{row.name}</b><small>{row.week_xp.toLocaleString()} ball</small></div></div>)}</div>:<p className="sub">Bu hafta hali natija yo‘q — birinchi bo‘lib mashq qiling.</p>}
+          {weekly.length?<div className="growth-rows">{weekly.map(row=><div className={"growth-row"+(row.user_id===undefined?"":"")} key={row.user_id+row.position}><b>#{row.position}</b><span className="growth-avatar">{row.avatar?<img src={row.avatar} alt=""/>:"✦"}</span><div><b>{row.name}</b><small>{row.week_xp.toLocaleString()} ball</small></div></div>)}</div>:<p className="sub">Bu hafta hali natija yo‘q — birinchi bo‘lib mashq qiling.</p>}
         </section>
         <section className="growth-card">
           <div className="growth-card-head"><div><small>MAKTAB VA SHAHAR</small><h2><MapPin size={18}/> Hudud reytingi</h2></div></div>
