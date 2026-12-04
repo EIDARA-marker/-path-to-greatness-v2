@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useMemo,useState} from "react";
+import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import coreGrammar from "./data/coreGrammarTopics.json";
 import BattleRankRewards from "./BattleRankRewards";
@@ -36,6 +36,8 @@ export default function Battle(){
   const [chatText,setChatText]=useState("");
   const [questionOrder,setQuestionOrder]=useState(1);
   const [question,setQuestion]=useState<any>(null);
+  const [prefetched,setPrefetched]=useState<{order:number;question:any}|null>(null);
+  const viewRef=useRef<PromiseLike<unknown>|null>(null);
   const [answer,setAnswer]=useState("");
   const [answerResult,setAnswerResult]=useState<any>(null);
   const [done,setDone]=useState(false);
@@ -43,6 +45,8 @@ export default function Battle(){
   const [restoredRoomId,setRestoredRoomId]=useState<string|null>(null);
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
+  const [aiQuestions,setAiQuestions]=useState(true);
+  const [aiStatus,setAiStatus]=useState("");
 
   const isHost=!!user&&room?.host_id===user.id;
   const myPlayer=players.find(p=>p.user_id===user?.id);
@@ -151,15 +155,32 @@ export default function Battle(){
     update();const timer=setInterval(update,1000);return()=>clearInterval(timer);
   },[room?.status,room?.started_at,room?.time_limit_seconds]);
 
+  const peekQuestion=useCallback(async(order:number)=>{
+    if(!client||!roomId||order<1)return;
+    const count=Number(room?.question_count??0);
+    if(count&&order>count)return;
+    const {data,error}=await client.rpc("battle_peek_question",{p_room_id:roomId,p_question_order:order});
+    if(error)return;
+    const row=asRows(data)[0]??null;
+    if(row)setPrefetched({order,question:row});
+  },[client,roomId,room?.question_count]);
+
+  const showQuestion=useCallback((row:any,order:number)=>{
+    setQuestion(row);setAnswer("");setAnswerResult(null);
+    viewRef.current=client&&roomId?client.rpc("battle_get_question",{p_room_id:roomId,p_question_order:order}):null;
+    void peekQuestion(order+1);
+  },[client,roomId,peekQuestion]);
+
   const loadQuestion=useCallback(async(order:number)=>{
     if(!client||!roomId||!room)return;
     if(order>room.question_count){setDone(true);return;}
+    if(prefetched&&prefetched.order===order){showQuestion(prefetched.question,order);setPrefetched(null);return;}
     setBusy(true);
     const {data,error}=await client.rpc("battle_get_question",{p_room_id:roomId,p_question_order:order});
     setBusy(false);
     if(error){setNotice(error.message||"Savolni yuklab bo‘lmadi.");return;}
-    setQuestion(asRows(data)[0]??null);setAnswer("");setAnswerResult(null);
-  },[client,roomId,room]);
+    showQuestion(asRows(data)[0]??null,order);
+  },[client,roomId,room,prefetched,showQuestion]);
 
   useEffect(()=>{
     if(!client||!roomId||!user||room?.status!=="in_progress"||restoredRoomId===roomId)return;
@@ -174,8 +195,19 @@ export default function Battle(){
   },[client,roomId,user,room?.status,room?.question_count,restoredRoomId]);
 
   useEffect(()=>{
+    if(roomId&&!room&&user&&client)void loadRoom();
+  },[roomId,room,user,client,loadRoom]);
+
+  useEffect(()=>{
     if(room?.status==="in_progress"&&restoredRoomId===roomId&&!question&&!answerResult&&!done&&!busy)void loadQuestion(questionOrder);
   },[room?.status,roomId,restoredRoomId,questionOrder,question,answerResult,done,busy,loadQuestion]);
+
+  useEffect(()=>{
+    if(room?.status!=="in_progress"||done)return;
+    const next=questionOrder+1;
+    if(next>Number(room.question_count))return;
+    if(!prefetched||prefetched.order!==next)void peekQuestion(next);
+  },[room?.status,room?.question_count,questionOrder,done,prefetched,peekQuestion]);
 
   useEffect(()=>{
     if(room?.status==="in_progress"&&room.started_at&&Date.now()>=new Date(room.started_at).getTime()+room.time_limit_seconds*1000){
@@ -183,9 +215,46 @@ export default function Battle(){
     }
   },[room?.status,room?.started_at,room?.time_limit_seconds,remaining]);
 
+  const generateAiQuestions=async(targetRoomId:string,count:number)=>{
+    if(!client)return;
+    setAiStatus("AI savollarni tuzmoqda…");
+    try{
+      const {data:recentData}=await client.rpc("battle_ai_recent_prompts",{p_mode:mode,p_limit:40});
+      const previous=asRows(recentData).slice(0,12);
+      const context=mode==="grammar"
+        ? selectedTopicIds.map(id=>topics.find(t=>String(t.id)===id)?.title).filter(Boolean).slice(0,4).join("; ")||topicLevel+" grammar"
+        : units.filter(u=>selectedUnitIds.includes(String(u.id))).map(u=>"Unit "+u.unit_number+" ("+u.cefr_level+")").slice(0,4).join("; ")||"general English vocabulary";
+      const request=[
+        "You are an English teacher writing questions for a live battle game.",
+        "Create "+count+" multiple-choice questions for "+(mode==="grammar"?"grammar topic(s)":"vocabulary unit(s)")+": "+context+".",
+        mode==="grammar"
+          ? "Each question tests one grammar point. Prompt is a short English sentence with a gap (___) or a clear instruction."
+          : "Each question asks for the Uzbek meaning of one English word. Prompt: What is the Uzbek meaning of \"word\"?",
+        "Every question needs exactly 4 short options, only one correct, no duplicate options.",
+        "Reply ONLY with a JSON array, no markdown, no explanation outside JSON:",
+        '[{"prompt":"...","choices":["a","b","c","d"],"answer":"exact correct option text","explanation_uz":"short Uzbek explanation"}]',
+        previous.length?"Do not repeat or paraphrase these already used questions: "+previous.map((item:any)=>String(item).slice(0,90)).join(" | "):""
+      ].filter(Boolean).join("\n");
+      const {data,error}=await client.functions.invoke("path-to-greatness-ai",{body:{task:"Battle questions",prompt:request}});
+      if(error)throw error;
+      const text=String(data?.answer??"");
+      const start=text.indexOf("[");
+      const end=text.lastIndexOf("]");
+      if(start<0||end<=start)throw new Error("AI javobi savol formatida emas");
+      const parsed=JSON.parse(text.slice(start,end+1));
+      if(!Array.isArray(parsed)||!parsed.length)throw new Error("AI savol tuzmadi");
+      const {data:attached,error:attachError}=await client.rpc("battle_attach_ai_questions",{p_room_id:targetRoomId,p_questions:parsed});
+      if(attachError)throw attachError;
+      const inserted=Number(attached?.inserted??0);
+      setAiStatus(inserted>=count?"AI "+inserted+" ta yangi savol tuzdi. Boshlashda kutish bo‘lmaydi.":"AI "+inserted+" ta yangi savol qo‘shdi, qolganini baza to‘ldiradi.");
+    }catch(error:any){
+      setAiStatus("AI savol tuzmadi — bazadagi savollar ishlatiladi.");
+    }
+  };
+
   const createRoom=async()=>{
     if(!client||!user)return;
-    setBusy(true);setNotice("");
+    setBusy(true);setNotice("");setAiStatus("");
     const {data,error}=await client.rpc("battle_create_room",{
       p_visibility:visibility,p_mode:mode,p_battle_format:battleFormat,
       p_unit_ids:mode==="grammar"?[]:selectedUnitIds.map(Number),
@@ -195,7 +264,7 @@ export default function Battle(){
     setBusy(false);
     if(error){setNotice(error.message||"Xona yaratilmadi.");return;}
     const created=asRows(data)[0];
-    if(created?.room_id){setRoomId(created.room_id);setRoomCode(created.room_code);setNotice("Xona yaratildi. Raqamni raqibingizga yuboring.");}
+    if(created?.room_id){setRoomId(created.room_id);setRoomCode(created.room_code);setNotice("Xona yaratildi. Raqamni raqibingizga yuboring.");if(aiQuestions)void generateAiQuestions(created.room_id,questionCount);}
   };
 
   const joinRoom=async(code:string)=>{
@@ -204,7 +273,7 @@ export default function Battle(){
     const {data,error}=await client.rpc("battle_join_room",{p_room_code:code.trim()});
     setBusy(false);
     if(error){setNotice(error.message||"Xonaga qo‘shilib bo‘lmadi.");return;}
-    setRoomId(data);setRoomCode(code.trim());setQuestion(null);setAnswerResult(null);setDone(false);setQuestionOrder(1);
+    setRoomId(data);setRoomCode(code.trim());setQuestion(null);setAnswerResult(null);setPrefetched(null);setDone(false);setQuestionOrder(1);
   };
 
   const setReady=async()=>{
@@ -219,12 +288,13 @@ export default function Battle(){
     setBusy(true);setNotice("");
     const {error}=await client.rpc("battle_start_room",{p_room_id:roomId});setBusy(false);
     if(error){setNotice(error.message||"Jangni boshlash imkoni bo‘lmadi.");return;}
-    setQuestionOrder(1);setQuestion(null);setAnswerResult(null);setDone(false);setRestoredRoomId(null);await loadRoom();
+    setQuestionOrder(1);setQuestion(null);setAnswerResult(null);setDone(false);setRestoredRoomId(null);setPrefetched(null);await loadRoom();
   };
 
   const submitAnswer=async(value:string)=>{
     if(!client||!roomId||!question||answerResult)return;
     setAnswer(value);setBusy(true);
+    if(viewRef.current)await viewRef.current;
     const {data,error}=await client.rpc("battle_submit_answer",{p_room_id:roomId,p_question_id:question.question_id,p_answer:value});
     setBusy(false);
     if(error){setNotice(error.message||"Javob yuborilmadi.");return;}
@@ -232,8 +302,11 @@ export default function Battle(){
   };
 
   const nextQuestion=()=>{
-    setQuestion(null);setAnswerResult(null);setAnswer("");setQuestionOrder(n=>n+1);
-    if(questionOrder>=Number(room?.question_count))setDone(true);
+    const next=questionOrder+1;
+    setAnswerResult(null);setAnswer("");setQuestionOrder(next);
+    if(next>Number(room?.question_count)){setQuestion(null);setDone(true);return;}
+    if(prefetched&&prefetched.order===next){showQuestion(prefetched.question,next);setPrefetched(null);return;}
+    setQuestion(null);
   };
 
   const finishMatch=async()=>{
@@ -253,7 +326,7 @@ export default function Battle(){
 
   const leaveRoom=async()=>{
     if(client&&roomId){const {error}=await client.rpc("battle_leave_room",{p_room_id:roomId});if(error){setNotice(error.message||"Xonadan chiqib bo‘lmadi.");return;}}
-    setRoomId(null);setRestoredRoomId(null);setRoom(null);setPlayers([]);setMessages([]);setQuestion(null);setAnswerResult(null);setDone(false);setQuestionOrder(1);setRoomCode("");setNotice("");void loadLobby();
+    setRoomId(null);setRestoredRoomId(null);setRoom(null);setPlayers([]);setMessages([]);setQuestion(null);setAnswerResult(null);setPrefetched(null);setDone(false);setQuestionOrder(1);setRoomCode("");setNotice("");void loadLobby();
   };
 
   if(!client)return <section className="battle-page"><h1>Battle / Jang</h1><p>Supabase ulanmagan.</p></section>;
@@ -285,7 +358,9 @@ export default function Battle(){
           <label className="battle-label">Ishtirokchilar<select value={maxPlayers} onChange={e=>setMaxPlayers(Number(e.target.value))}>{[2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} kishi</option>)}</select></label>
           <label className="battle-label">Xona turi<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">Ochiq</option><option value="private">Yopiq</option></select></label>
         </div>
+        <label className="battle-label battle-ai-toggle"><input type="checkbox" checked={aiQuestions} onChange={e=>setAiQuestions(e.target.checked)}/><span>AI savollar tuzsin (takrorlanmaydi)</span></label>
         <button className="battle-primary" disabled={busy||!canCreateRoom||(mode==="grammar"&&!selectedTopicIds.length)} onClick={()=>void createRoom()}>{busy?"Yaratilmoqda...":"Xona yaratish"}</button>
+        {aiStatus&&<p className="battle-muted">{aiStatus}</p>}
       </div>
       <div className="battle-panel">
         <h2><Users size={19}/> Xonaga qo‘shilish</h2>
@@ -298,7 +373,7 @@ export default function Battle(){
     {roomId&&room&&<div className="battle-room-layout">
       <div className="battle-panel battle-main-panel">
         <div className="battle-room-top"><div><small>ROOM CODE</small><h2>{room.room_code}</h2></div><div className="battle-room-meta"><span>{room.mode} · {room.battle_format}</span><span><Clock size={14}/>{room.time_limit_seconds/60} min</span><span><Users size={14}/>{players.length}/{room.max_players}</span></div><button className="battle-ghost" onClick={leaveRoom}>Xonadan chiqish</button></div>
-        {room.status==="waiting"&&<><h3>Ishtirokchilar</h3><div className="battle-player-list">{players.map(p=><div key={p.user_id}><span className="battle-avatar">{(profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"U").slice(0,1).toUpperCase()}</span><b>{profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}{p.user_id===room.host_id?" · Host":""}</b><span className={p.ready?"ready":"not-ready"}>{p.ready?"Tayyor":"Kutmoqda"}</span></div>)}</div><div className="battle-lobby-actions">{!isHost&&<button className="battle-primary" disabled={busy} onClick={()=>void setReady()}>{myPlayer?.ready?"Tayyor emasman":"Men tayyorman"}</button>}{isHost&&<button className="battle-primary" disabled={busy||!allReady} onClick={()=>void startMatch()}><Play size={16}/> Jangni boshlash</button>}{isHost&&!allReady&&<small>Barcha ishtirokchilar tayyor bo‘lishi kerak.</small>}</div></>}
+        {room.status==="waiting"&&<>{aiStatus&&<p className="battle-muted">{aiStatus}</p>}<h3>Ishtirokchilar</h3><div className="battle-player-list">{players.map(p=><div key={p.user_id}><span className="battle-avatar">{(profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"U").slice(0,1).toUpperCase()}</span><b>{profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}{p.user_id===room.host_id?" · Host":""}</b><span className={p.ready?"ready":"not-ready"}>{p.ready?"Tayyor":"Kutmoqda"}</span></div>)}</div><div className="battle-lobby-actions">{!isHost&&<button className="battle-primary" disabled={busy} onClick={()=>void setReady()}>{myPlayer?.ready?"Tayyor emasman":"Men tayyorman"}</button>}{isHost&&<button className="battle-primary" disabled={busy||!allReady} onClick={()=>void startMatch()}><Play size={16}/> Jangni boshlash</button>}{isHost&&!allReady&&<small>Barcha ishtirokchilar tayyor bo‘lishi kerak.</small>}</div></>}
         {room.status==="in_progress"&&<div className="battle-match-area">
           <div className="battle-progress-line"><span>Savol {Math.min(questionOrder,room.question_count)} / {room.question_count}</span><b className={remaining<30?"urgent":""}><Clock size={15}/>{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</b></div>
           {!done&&question&&!answerResult&&<><h2 className="battle-question">{question.prompt}</h2><div className="battle-answer-options">{(question.choices??[]).map((choice:string,i:number)=><button key={i} disabled={busy} onClick={()=>void submitAnswer(choice)}>{choice}</button>)}</div></>}
