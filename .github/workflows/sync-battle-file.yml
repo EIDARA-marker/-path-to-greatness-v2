@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch Battle.tsx
-        run: curl -fsSL -o src/Battle.tsx "https://jcifzfxlxsuxsjdfgqau.supabase.co/storage/v1/object/public/deploy-tmp/Battle.tsx"
+        run: curl -fsSL -o src/Battle.tsx "https://jcifzfxlxsuxsjdfgqau.supabase.co/storage/v1/object/public/deploy-tmp/Battle.tsx?v=3"
       - name: Verify file
-        run: head -1 src/Battle.tsx && wc -c src/Battle.tsx
+        run: head -1 src/Battle.tsx && wc -c src/Battle.tsx && grep -c battle_peek_question src/Battle.tsx
       - name: Commit
         run: |
           git config user.name "lvlup-bot"
@@ -22,4 +22,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "feat(battle): AI savollar, takrorlanmaslik va keyingi savolni oldindan yuklash"
           git push
-# trigger 2
+# trigger 3
