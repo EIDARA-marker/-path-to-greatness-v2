@@ -22,3 +22,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "feat(battle): AI savollar, takrorlanmaslik va keyingi savolni oldindan yuklash"
           git push
+# trigger 2
