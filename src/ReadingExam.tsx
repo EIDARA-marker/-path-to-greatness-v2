@@ -19,6 +19,16 @@ const isCorrect=(item:ExamItem,value:string|undefined)=>{
 };
 const totalItems=(mock:ExamMock)=>mock.parts.reduce((sum,part)=>sum+part.items.length,0);
 
+const CEFR_BANDS=[
+ {level:"A1",min:0,label:"Eng boshlang‘ich",note:"Qisqa va sodda matnlardagi asosiy ma’noni topasiz."},
+ {level:"A2",min:40,label:"Boshlang‘ich",note:"Kundalik mavzudagi oddiy matnlarni tushunasiz."},
+ {level:"B1",min:55,label:"O‘rta",note:"Ko‘p uchraydigan mavzulardagi matnlarni yaxshi tushunasiz."},
+ {level:"B2",min:70,label:"Yuqori o‘rta",note:"Murakkabroq matnlarda asosiy fikr va tafsilotlarni ilg‘aysiz."},
+ {level:"C1",min:85,label:"Erkin foydalanuvchi",note:"Uzun va murakkab matnlarni bemalol tushunasiz."}
+];
+const cefrOf=(percent:number)=>[...CEFR_BANDS].reverse().find(band=>percent>=band.min)??CEFR_BANDS[0];
+const nextBandOf=(percent:number)=>CEFR_BANDS.find(band=>band.min>percent);
+
 type Props={onBack?:()=>void};
 
 export default function ReadingExam({onBack}:Props){
@@ -88,6 +98,18 @@ export default function ReadingExam({onBack}:Props){
    <Trophy size={22}/>
    <div><small>{active.title}</small><h1>Natija: {score.correct}/{score.total} ({score.percent}%)</h1></div>
   </div>
+  {(()=>{const band=cefrOf(score.percent);const next=nextBandOf(score.percent);const need=next?Math.max(0,Math.ceil(next.min/100*score.total)-score.correct):0;return <>
+   <div className="rex-cefr">
+    <div className="rex-cefr-badge">{band.level}</div>
+    <div className="rex-cefr-info">
+     <small>CEFR DARAJASI · TAXMINIY</small>
+     <h2>{band.level} — {band.label}</h2>
+     <p>{band.note}</p>
+     {next?<p className="rex-cefr-next">Keyingi <b>{next.level}</b> darajaga {need} ta to‘g‘ri javob yetmayapti.</p>:<p className="rex-cefr-next">Eng yuqori darajaga yetdingiz 🎉</p>}
+    </div>
+   </div>
+   <div className="rex-scale">{CEFR_BANDS.map(item=><span key={item.level} className={item.level===band.level?"on":""} style={{flexGrow:item.level===band.level?1.6:1}}>{item.level}</span>)}</div>
+  </>;})()}
   <div className="rex-part-scores">{score.perPart.map(row=><div key={row.part}><b>Part {row.part}</b><span>{row.correct}/{row.total}</span></div>)}</div>
   <div className="rex-review">
    {active.parts.map(partItem=><div key={partItem.number}>
