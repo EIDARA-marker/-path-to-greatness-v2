@@ -1,0 +1,115 @@
+{
+ "id": "mock6",
+ "title": "Reading full mock test 6",
+ "durationMin": 60,
+ "parts": [
+  {
+   "number": 1,
+   "title": "Bo‘shliqlarni to‘ldirish",
+   "instruction": "Read the text. Fill in each gap with ONE word. You must use a word which is somewhere in the rest of the text.",
+   "passage": "Mosquitoes\nMosquitoes like some people more than others. Scientists in the USA found that different body smells attract (1) ______. This includes our natural body odour and smells from soaps. Some of these smells could reduce the number of bites we get in the summer. The researchers said mosquitoes preferred soap with a flowery smell. More than 60 per cent of the (2) ______ coming from our body come from soap. Changing the soap we use could stop us being attractive to mosquitoes. (3) ______ with no smell could make us less tasty to mosquitoes. The (4) ______ tested four popular brands of soap on mosquitoes. They also tested the smell of people when they did not wash themselves. The researchers put the soapy and unwashed smells in two different cups in a cage full of mosquitoes. The insects preferred the soapy smells. Mosquitoes are like humans because they like (5) ______ and fruity smells. One researcher said coconut-scented soap is best to keep mosquitoes away. Mosquitoes are the world's deadliest creatures. The diseases they carry kill 725,000 (6) ______ a year.",
+   "items": [
+    { "n": 1, "kind": "gap", "text": "Scientists in the USA found that different body smells attract ______.", "answer": "mosquitoes|mosquitos" },
+    { "n": 2, "kind": "gap", "text": "More than 60 per cent of the ______ coming from our body come from soap.", "answer": "smells" },
+    { "n": 3, "kind": "gap", "text": "______ with no smell could make us less tasty to mosquitoes.", "answer": "soap" },
+    { "n": 4, "kind": "gap", "text": "The ______ tested four popular brands of soap on mosquitoes.", "answer": "researchers" },
+    { "n": 5, "kind": "gap", "text": "Mosquitoes are like humans because they like ______ and fruity smells.", "answer": "flowery" },
+    { "n": 6, "kind": "gap", "text": "The diseases they carry kill 725,000 ______ a year.", "answer": "people" }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Matn va holatlarni moslashtirish",
+   "instruction": "Read the texts 7–14 and the statements A–J. Decide which text matches the situation described in the statements. Each statement can be used only ONCE. There are TWO extra statements you do not need to use.",
+   "optionsTitle": "Statements A–J",
+   "options": [
+    { "key": "A", "text": "You want to take part in cleaning up your local area." },
+    { "key": "B", "text": "You are interested in learning how to cook international food." },
+    { "key": "C", "text": "You enjoy working with children and want to help them learn." },
+    { "key": "D", "text": "You want to try drawing and painting for the first time." },
+    { "key": "E", "text": "You are looking for a group that organizes weekend bike rides." },
+    { "key": "F", "text": "You want to act in plays and improve your confidence." },
+    { "key": "G", "text": "You enjoy fixing things and want to learn more about DIY." },
+    { "key": "H", "text": "You want to improve your public speaking skills." },
+    { "key": "I", "text": "You love animals and want to volunteer at a shelter." },
+    { "key": "J", "text": "You want to join a music band or learn to play an instrument." }
+   ],
+   "texts": [
+    { "key": "7", "title": "Nature Heroes Club", "body": "This club brings together people who care about the planet. Every month, we organize park and street clean-ups to keep our town green and clean. Everyone is welcome to join and help." },
+    { "key": "8", "title": "Global Kitchen Club", "body": "Explore the tastes of the world! In this group, members learn to cook dishes from countries like Italy, Japan, and Morocco. No experience needed — just a love for food!" },
+    { "key": "9", "title": "Kids Learning Buddies", "body": "Help young children with reading and homework after school. If you enjoy spending time with kids and want to support their learning, this is the place for you." },
+    { "key": "10", "title": "Beginner Artists Group", "body": "Never painted before? No problem! This group is for complete beginners who want to try drawing, sketching, and watercolors in a fun, friendly environment." },
+    { "key": "11", "title": "Weekend Riders", "body": "Every Saturday and Sunday, this group meets for bike rides around the countryside. A great way to stay fit, enjoy nature, and meet new people!" },
+    { "key": "12", "title": "Community Theatre Group", "body": "Step onto the stage with us! We welcome new actors and offer weekly drama workshops to build acting and confidence skills." },
+    { "key": "13", "title": "Animal Care Volunteers", "body": "Our team supports the local animal shelter by feeding, cleaning, and playing with the animals. Join us if you want to make a difference for pets in need." },
+    { "key": "14", "title": "Fix-It Club", "body": "Interested in tools, home repairs, or building simple furniture? This club is for people who like to learn practical DIY skills while having fun." }
+   ],
+   "items": [
+    { "n": 7, "kind": "letter", "text": "Which statement matches text 7 (Nature Heroes Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+    { "n": 8, "kind": "letter", "text": "Which statement matches text 8 (Global Kitchen Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" },
+    { "n": 9, "kind": "letter", "text": "Which statement matches text 9 (Kids Learning Buddies)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "C" },
+    { "n": 10, "kind": "letter", "text": "Which statement matches text 10 (Beginner Artists Group)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+    { "n": 11, "kind": "letter", "text": "Which statement matches text 11 (Weekend Riders)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+    { "n": 12, "kind": "letter", "text": "Which statement matches text 12 (Community Theatre Group)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "F" },
+    { "n": 13, "kind": "letter", "text": "Which statement matches text 13 (Animal Care Volunteers)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "I" },
+    { "n": 14, "kind": "letter", "text": "Which statement matches text 14 (Fix-It Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Sarlavhalarni tanlash",
+   "instruction": "Read the text and choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs, so you will not use all of them.",
+   "optionsTitle": "List of Headings",
+   "options": [
+    { "key": "A", "text": "British chemists' achievement (example)" },
+    { "key": "B", "text": "The creation of six-membered rings" },
+    { "key": "C", "text": "Products produced by Diels-Alder reactions" },
+    { "key": "D", "text": "The large receptor molecule designed by British chemists" },
+    { "key": "E", "text": "The drawback of the receptor" },
+    { "key": "F", "text": "The Diels-Alder reaction" },
+    { "key": "G", "text": "Fast reactions due to the receptor" },
+    { "key": "H", "text": "Further efforts to be made on the receptor" }
+   ],
+   "passage": "MOLECULAR REACTION VESSEL\n15. Jeremy Sanders and his colleagues at the University of Cambridge have designed and synthesized a large cyclic \"receptor\" molecule, which makes one such reaction proceed almost 60,000 times as fast as usual. The receptor is similar to another built last year by the same team. It consists of a ring of three porphyrin molecules linked by bridging chemical groups. Each porphyrin molecule contains a zinc ion at its centre. The central cavity of the new receptor is slightly smaller than before, and the researchers have also anchored pyridine groups to two of the zinc ions to act as bonding sites.\n16. Sanders and his colleagues have used their receptor to speed up and control the products of the so-called Diels-Alder reaction, a mainstay of chemical synthesis. The reaction occurs between two molecules - a \"diene\", which has two carbon-carbon bonds separated by a single bond, and a diene-seeking molecule, or \"dienophile\". In the right conditions, these two molecules transfer the electrons involved in their double bonds from atom to atom to form new bonds that complete a ring of six carbon atoms with a single double bond. The creation of such six-membered rings is the crucial first step in making many pharmaceuticals and agrochemical.\n17. Some Diels-Alder reactions are too slow to be useful industrially. The researchers, therefore, designed their receptor so that it would hold the diene and dienophile, via the pyridine (Py) groups, in the right positions to react quickly. According to Sanders, the receptor acts like a \"molecular reaction vessel in which the effective concentration of reactants can be increased dramatically, so allowing a fast reaction\".\n18. Normally, Diels-Alder reactions produce a mixture of two products. But because in the receptor the reactants are forced into a specific orientation relative to each other, only one of the two possible products can form.\n19. Sanders hopes to modify the receptor to bring together in the cavity two molecules that do not normally react. This could lead to the synthesis of compounds which everyday synthetic chemistry cannot make.\n20. The receptor differs from an enzyme or other catalyst in one important respect. Only a tiny amount of an enzyme is needed to make a reaction thousands of times faster, but large quantities of the receptor are needed to make a significant difference to the speed of a reaction. However, Sanders is confident that in the future his team will be able to increase the turnover of reactants by designing new features into the receptor. This would reduce the amount of receptor needed to speed up a reaction by a given amount.",
+   "items": [
+    { "n": 15, "kind": "letter", "text": "Choose the correct heading for paragraph 15.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "D" },
+    { "n": 16, "kind": "letter", "text": "Choose the correct heading for paragraph 16.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "F" },
+    { "n": 17, "kind": "letter", "text": "Choose the correct heading for paragraph 17.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "G" },
+    { "n": 18, "kind": "letter", "text": "Choose the correct heading for paragraph 18.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "C" },
+    { "n": 19, "kind": "letter", "text": "Choose the correct heading for paragraph 19.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "H" },
+    { "n": 20, "kind": "letter", "text": "Choose the correct heading for paragraph 20.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "E" }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Matnni tushunish",
+   "instruction": "Read the following text for questions 21–29. For 21–24 choose the correct answer A, B, C or D. For 25–29 decide if the statement is True, False or No Information.",
+   "passage": "A MAN OF SCIENCE AND IMAGINATION\nSir Christopher Wren was one of the most remarkable figures of 17th-century England — a scientist, mathematician, astronomer, inventor, and ultimately, one of the country's greatest architects. Born in 1632 into a wealthy and educated family, he was a rather fragile child who received private lessons from tutors and his father at home. Wren's early education remains somewhat uncertain, as there are no records confirming whether he attended any formal school. However, historical sources show that in 1650 he entered Oxford University, where he studied mathematics and natural philosophy — what we now call science.\nAfter completing his studies, Wren became a Professor of Astronomy at Gresham College in London. He was responsible for delivering weekly speeches in both Latin and English, which were open to anyone free of charge. His lectures attracted great attention and led to the creation of the Royal Society — the first official scientific organization in England. Later, he also taught at Oxford, where he continued his research in many areas, including optics, mechanics, medicine, and meteorology. Always curious, Wren designed and improved various devices and machines, experimenting with submarine construction, telescope design, and road paving techniques.\nDuring this period, Wren's interests gradually expanded from science to architecture. In the 17th century, the job of \"architect\" was not yet recognized as a formal profession. Important buildings were usually designed according to the patron's wishes and executed by skilled craftsmen such as carpenters and masons. For well-educated gentlemen like Wren, architecture was considered more of a refined hobby than a career. Nevertheless, his extraordinary talent quickly gained recognition.\nAfter the Great Fire of London in 1666 destroyed much of the city, Wren was entrusted with the massive task of rebuilding many of its churches. In total, he designed 51 London churches — including his masterpiece, St Paul's Cathedral — each one distinctive yet sharing a classical elegance. His attention to detail and insistence on high-quality materials set new standards for English architecture. Wren was knighted in 1673 in recognition of his exceptional contributions.\nThe construction of St Paul's Cathedral began in 1675 when Wren was 43 years old. Blending elements of Medieval, Classical, and Baroque design, it remains a symbol of London's resilience and beauty. Its enormous dome and breathtaking interior demonstrate both scientific precision and artistic vision. The project took 35 years to complete, and fittingly, the final stone was laid by Wren's son. Today, St Paul's Cathedral remains an active place of worship as well as a national landmark. Over the centuries, it has hosted numerous significant events — from the funerals of Lord Nelson and Sir Winston Churchill to services marking the end of both World Wars.\nSir Christopher Wren passed away on February 25th, 1723, at the age of 90. He was buried in St Paul's Cathedral, the very building he had created. His gravestone bears a Latin inscription that translates: \"If you seek his monument, look around you.\" It reminds visitors that his true memorial is not a statue or a plaque — but the magnificent work that still stands above London today.",
+   "items": [
+    { "n": 21, "kind": "mcq", "text": "What is known about Christopher Wren's childhood education?", "choices": ["He attended a famous public school.", "He was taught privately due to poor health.", "He was educated abroad with other noble families.", "He learned mostly through self-study and books."], "answer": "B" },
+    { "n": 22, "kind": "mcq", "text": "As Professor of Astronomy at Gresham College, Wren…", "choices": ["had to give public lectures in two languages.", "was required to teach only to university students.", "charged a small fee for his lessons.", "focused mainly on architecture and mechanics."], "answer": "A" },
+    { "n": 23, "kind": "mcq", "text": "Which of the following was not part of Wren's scientific work?", "choices": ["Telescope design", "Weather studies", "Plant breeding", "Submarine experiments"], "answer": "C" },
+    { "n": 24, "kind": "mcq", "text": "Why was Wren considered unusual for his time as an architect?", "choices": ["He was not a trained craftsman but a learned scientist.", "He mostly built wooden houses instead of stone buildings.", "He designed buildings only outside of London.", "He refused to work for wealthy patrons."], "answer": "A" },
+    { "n": 25, "kind": "tfng", "text": "Wren's lectures at Gresham College were open only to scientists.", "choices": ["True", "False", "No Information"], "answer": "False" },
+    { "n": 26, "kind": "tfng", "text": "Christopher Wren became famous only after the Great Fire of London.", "choices": ["True", "False", "No Information"], "answer": "True" },
+    { "n": 27, "kind": "tfng", "text": "St Paul's Cathedral was completed entirely during Wren's lifetime.", "choices": ["True", "False", "No Information"], "answer": "False" },
+    { "n": 28, "kind": "tfng", "text": "St Paul's Cathedral was originally built in the 18th century to commemorate the end of the First World War.", "choices": ["True", "False", "No Information"], "answer": "No Information" },
+    { "n": 29, "kind": "tfng", "text": "Wren's gravestone expresses that his architectural work is his real legacy.", "choices": ["True", "False", "No Information"], "answer": "True" }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Bo‘shliqlar va tanlov",
+   "instruction": "Read the following text for questions 30–35. For 30–33 fill in the missing information (no more than ONE WORD and/or A NUMBER). For 34–35 choose the correct answer A, B, C or D.",
+   "passage": "The Gig Economy\nThe gig economy is a labor market characterized by the prevalence of short-term contracts or freelance work as opposed to permanent jobs. This type of economy has grown rapidly with the advent of digital platforms that connect freelancers with clients. Companies like Uber, TaskRabbit, and Upwork have revolutionized the way people work, offering flexibility and new opportunities for earning income.\nOne of the primary advantages of the gig economy is flexibility. Workers can choose when, where, and how much they work. This is particularly beneficial for individuals who need to balance work with other commitments, such as students, caregivers, or those pursuing creative projects. Additionally, the gig economy allows workers to diversify their income streams, reducing dependence on a single employer and potentially increasing overall earnings.\nHowever, the gig economy also presents significant challenges. Job security is a major concern as gig workers are often classified as independent contractors rather than employees. This classification means they typically do not receive paid leave, or retirement contributions. Furthermore, income in the gig economy can be unpredictable and inconsistent, making financial planning difficult.\nThe legal status of gig workers has been a contentious issue. Many argue that gig workers should be entitled to the same protections and benefits as traditional employees. Some countries and states have begun to address this issue. For example, California passed Assembly Bill 5 (AB5), which aimed to reclassify many gig workers as employees. While the law has faced challenges and pushback, it represents a significant step toward redefining the rights of gig workers.\nThe gig economy also impacts the traditional job market. On one hand, it creates new opportunities for employment and entrepreneurship. On the other hand, it can lead to increased competition and downward pressure on wages. Companies benefit from lower labor costs and increased flexibility, but this can come at the expense of workers' rights and job stability.\nAnother critical aspect of the gig economy is the role of technology. Digital platforms facilitate the connection between workers and clients, making it easier to find and complete gigs. However, these platforms often charge fees and commissions, which can reduce the overall earnings of gig workers. Additionally, there is a growing concern about the data privacy and security of gig workers, as these platforms collect extensive personal information.\nThe COVID-19 pandemic has further highlighted the vulnerabilities and potential of the gig economy. During the pandemic, many people turned to gig work as traditional jobs were lost or furloughed. Gig workers played a crucial role in delivering essential services, such as food delivery and transportation. However, the lack of benefits and protections for gig workers became more apparent, prompting calls for reform and better support for this workforce.\nLooking forward, the gig economy is expected to continue growing, driven by technological advancements and changing work preferences. However, it will be essential to address the challenges associated with this type of work. Policies and regulations need to evolve to ensure that gig workers receive fair treatment and adequate protections.",
+   "items": [
+    { "n": 30, "kind": "gap", "text": "The gig economy offers significant ______ in terms of when and where individuals can work.", "answer": "flexibility" },
+    { "n": 31, "kind": "gap", "text": "Gig workers typically do not receive benefits such as health insurance or ______ leave.", "answer": "paid" },
+    { "n": 32, "kind": "gap", "text": "The classification of gig workers has been a ______ issue.", "answer": "contentious" },
+    { "n": 33, "kind": "gap", "text": "Digital platforms often charge ______ and commissions, which can reduce gig workers' earnings.", "answer": "fees" },
+    { "n": 34, "kind": "mcq", "text": "What is a significant challenge faced by gig workers due to their classification as independent contractors?", "choices": ["Lack of flexibility", "Unpredictable work hours", "Absence of benefits", "Increased job security"], "answer": "C" },
+    { "n": 35, "kind": "mcq", "text": "How did the COVID-19 pandemic highlight the vulnerabilities of gig workers?", "choices": ["By reducing the availability of gig work", "By increasing the demand for traditional jobs", "By emphasizing the lack of benefits and protections", "By providing more stable income opportunity"], "answer": "C" }
+   ]
+  }
+ ]
+}

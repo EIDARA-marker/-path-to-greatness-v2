@@ -1,0 +1,115 @@
+{
+ "id": "mock5",
+ "title": "Reading full mock test 5",
+ "durationMin": 60,
+ "parts": [
+  {
+   "number": 1,
+   "title": "Bo‘shliqlarni to‘ldirish",
+   "instruction": "Read the text. Fill in the missing information in the numbered space. Use only a word from the rest of the text.",
+   "passage": "Future cities\nIn the future, cities will be different. These 1) ______ will be even more amazing. There will be many buildings and these 2) ______ will be ever amazing and taller. There will be self-driving cars. These 3) ______ will run on sustainable energy. There will also be spaces like parks and gardens. These 4) ______ will help to keep the air clean. We will use holograms to talk instead of computers. You can 5) ______ to a person from another part of the world as if he's in front of you. Future cities will be safer. There will be robots patrolling around and these 6) ______ will not need sleep or rest and work unstoppably.",
+   "items": [
+    { "n": 1, "kind": "gap", "text": "These ______ will be even more amazing.", "answer": "cities" },
+    { "n": 2, "kind": "gap", "text": "There will be many buildings and these ______ will be ever amazing and taller.", "answer": "buildings" },
+    { "n": 3, "kind": "gap", "text": "These ______ will run on sustainable energy.", "answer": "cars" },
+    { "n": 4, "kind": "gap", "text": "These ______ will help to keep the air clean.", "answer": "spaces" },
+    { "n": 5, "kind": "gap", "text": "You can ______ to a person from another part of the world as if he's in front of you.", "answer": "talk" },
+    { "n": 6, "kind": "gap", "text": "There will be robots patrolling around and these ______ will not need sleep or rest.", "answer": "robots" }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Matn va holatlarni moslashtirish",
+   "instruction": "Read the texts 1–8 and the statements A–J. Decide which text matches the situation described in the statements. Each statement can be used only once.",
+   "optionsTitle": "Statements A–J",
+   "options": [
+    { "key": "A", "text": "You have a passion for digital creativity and enjoy working on visual projects." },
+    { "key": "B", "text": "This group is for those who wish to practice a new language with other learners." },
+    { "key": "C", "text": "This club is perfect if you enjoy reading mystery books and want to create your own." },
+    { "key": "D", "text": "This club focuses on helping stray animals find homes in your area." },
+    { "key": "E", "text": "You want to improve your physical health while making friends." },
+    { "key": "F", "text": "You would like to volunteer your time to help elderly residents in your community." },
+    { "key": "G", "text": "You are interested in activities that protect nature and promote environmental health." },
+    { "key": "H", "text": "This club offers classes for people who want to learn different types of dances." },
+    { "key": "I", "text": "This group is for those who love discussing novels and sharing their reading experiences." },
+    { "key": "J", "text": "You are keen on organizing outdoor sports competitions for children." }
+   ],
+   "texts": [
+    { "key": "1", "title": "Story Lovers Club", "body": "If you're a fan of books and enjoy discussing your favorite stories, the Story Lovers Club is perfect for you. Whether you like mysteries, romances, or fantasy, you'll find like-minded readers to share your thoughts and recommendations." },
+    { "key": "2", "title": "Fit & Fun Group", "body": "Looking to stay active while making new friends? The Fit & Fun Group organizes regular fitness events, including jogging in the park, yoga classes, and weekend hiking trips. It's a great way to stay healthy while enjoying the company of others." },
+    { "key": "3", "title": "Mystery Novel Collective", "body": "For those who love a good mystery, the Mystery Novel Collective is the club to join. Here, you'll discuss the latest mystery novels, solve book-based riddles, and even get a chance to write your own short mysteries." },
+    { "key": "4", "title": "Green Action Group", "body": "Want to make your neighborhood a cleaner and greener place? The Green Action Group is committed to environmental projects like community gardening, park clean-ups, and recycling drives. Join if you care about the environment!" },
+    { "key": "5", "title": "Creating Spark – Digital Art Group", "body": "If you're into digital art and design, Creating Spark offers a space to explore your creativity. From graphic design to digital painting, you'll meet other digital art enthusiasts and work on collaborative projects." },
+    { "key": "6", "title": "Dance Lovers Club", "body": "Do you love dancing and want to join a local club? The Dance Lovers Club hosts weekly dance classes in various styles, including salsa, ballroom, and hip-hop. It's a fun way to get moving and socialize." },
+    { "key": "7", "title": "Helping Hands", "body": "If you have a heart for helping others, Helping Hands might be for you. This group focuses on assisting elderly people in the community with everyday tasks, like grocery shopping and household chores. Your support can make a big difference." },
+    { "key": "8", "title": "Language Learners Group", "body": "Want to learn a new language for your future travels? The Language Learners Group is the ideal choice. Practice speaking a new language with other learners, and prepare for your next trip abroad!" }
+   ],
+   "items": [
+    { "n": 7, "kind": "letter", "text": "Which statement matches text 1 (Story Lovers Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "I" },
+    { "n": 8, "kind": "letter", "text": "Which statement matches text 2 (Fit & Fun Group)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+    { "n": 9, "kind": "letter", "text": "Which statement matches text 3 (Mystery Novel Collective)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "C" },
+    { "n": 10, "kind": "letter", "text": "Which statement matches text 4 (Green Action Group)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" },
+    { "n": 11, "kind": "letter", "text": "Which statement matches text 5 (Creating Spark)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+    { "n": 12, "kind": "letter", "text": "Which statement matches text 6 (Dance Lovers Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+    { "n": 13, "kind": "letter", "text": "Which statement matches text 7 (Helping Hands)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "F" },
+    { "n": 14, "kind": "letter", "text": "Which statement matches text 8 (Language Learners Group)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Sarlavhalarni tanlash",
+   "instruction": "Read the text and choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs, so you will not use all of them.",
+   "optionsTitle": "List of Headings",
+   "options": [
+    { "key": "A", "text": "One product — many dishes" },
+    { "key": "B", "text": "Simple to prepare" },
+    { "key": "C", "text": "Once local — now global" },
+    { "key": "D", "text": "Good for everyone" },
+    { "key": "E", "text": "More than food" },
+    { "key": "F", "text": "Impossible to grow" },
+    { "key": "G", "text": "Synonymous to food" },
+    { "key": "H", "text": "Different table manners" }
+   ],
+   "passage": "RICE\n15. Over the centuries, rice has become a part of the traditions of many cultures. In some societies, it is traditional to throw a handful of rice on newlywed couples, symbolizing the wish for a large family and prosperity. In India, rice is traditionally the first food that bride offers her new husband. It is typical for people to leave offerings of rice in Buddhist temples. In Thailand, the annual Royal Plowing Ceremony has taken place in front of the Grand Palace in Bangkok for seven centuries.\n16. The basic recipe for cooking rice is easy. First you need to bring 2 cups of water to boil. When the water is boiling, add 1 cup of rice. Cover the pot. As soon as the water boils again, reduce the heat. Let the rice cook for 15 to 20 minutes. The rice is ready when all the water is absorbed. It's now possible to buy rice cooking machines that cook perfect rice every time, especially in large quantities. This is particularly helpful in Asian cultures, where families often eat rice with every meal. In these countries, rice is also used to make pancakes, sweets and wine — indeed almost anything!\n17. Rice is the primary source of nutrition for more than half of the world's population. Countries as different as Japan, India, Nigeria and Mexico use rice in their national cuisine. In Chinese, the word for rice is the same as the word for food. And in Thailand, when you call your family to a meal, you say \"eat rice.\" So it's easy to understand why the 2008 global rice shortage was a real crisis for billions of people. In some countries the shortage led to big price increases. Some governments had to control the sale of rice.\n18. Many people consider rice to be one of the healthiest of possible food choices. It has no sodium or cholesterol, and almost no fat. One half cup of rice has approximately 100 calories, and those calories are rich in important vitamins and minerals, including folic acid, iron and zinc. Many athletes eat rice because as a carbohydrate it is a great source of energy. Rice even has certain chemicals in it that are supposed to improve your mood. Brown rice is the healthiest of all because it is 100% grain.\n19. Archeologists believe that rice has been grown as a source of food for at least 4000 years. It was first grown in China, and then introduced to India. Over the centuries the practice of growing rice has spread literally across the globe. Today rice is grown in Peru, Egypt, and even the United States, but over 90% of the world's rice is still grown in Asian countries. Rice is best grown in wet, subtropical climates, and in many countries, it is still cultivated using intensive human and animal labor. For this reason, large families are still typical, and the water buffalo is a valued possession.\n20. One of the amazing things about rice is how adaptable it is. It is an essential ingredient in cuisines all around the world — cuisines as different as Japanese, Mexican, and West African. The Japanese combine sticky rice with raw fish to create numerous varieties of sushi. Mexican rice, flavored with cumin and tomatoes, is a colorful side dish. Every country in West Africa has its own version of a regional rice dish called jollof, often served with fried plantain, a kind of banana.",
+   "items": [
+    { "n": 15, "kind": "letter", "text": "Choose the correct heading for paragraph 15.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "E" },
+    { "n": 16, "kind": "letter", "text": "Choose the correct heading for paragraph 16.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "B" },
+    { "n": 17, "kind": "letter", "text": "Choose the correct heading for paragraph 17.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "G" },
+    { "n": 18, "kind": "letter", "text": "Choose the correct heading for paragraph 18.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "D" },
+    { "n": 19, "kind": "letter", "text": "Choose the correct heading for paragraph 19.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "C" },
+    { "n": 20, "kind": "letter", "text": "Choose the correct heading for paragraph 20.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H"], "answer": "A" }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Matnni tushunish",
+   "instruction": "Read the text for questions 21–29. For 21–24 choose the correct answer A, B, C or D. For 25–29 decide if the statement is true, false or not given.",
+   "passage": "The Future of Urban Farming\nAs cities around the world continue to expand, one of the biggest challenges they face is how to feed their growing populations in a sustainable way. Traditional farming requires large areas of land, clean water, and suitable weather conditions, all of which are becoming limited in many regions. To solve this, scientists and entrepreneurs are turning to urban farming — the practice of growing food inside cities, often using modern technology.\nUrban farming comes in many forms. Some people grow vegetables on rooftops or in small community gardens, while others use vertical farms — buildings filled with plants growing in stacked layers. These farms use artificial light and computer-controlled systems to manage temperature, humidity, and nutrients. Because of this, crops can grow all year round, without being affected by weather changes or seasons.\nOne of the biggest advantages of urban farming is its efficiency. It requires much less water than traditional farming and produces more food in a smaller space. It also reduces the distance that food needs to travel before reaching consumers, which helps cut down carbon emissions from transport. For example, a salad grown in a vertical farm can be delivered to local supermarkets within a few hours of being harvested.\nHowever, there are still challenges that prevent urban farming from replacing traditional agriculture completely. The initial cost of building vertical farms is high, and the systems need a constant supply of electricity. Although solar panels can provide part of the energy, running the lights and climate-control systems 24 hours a day remains expensive. In addition, some crops — such as wheat and rice — are not yet suitable for indoor growth on a large scale.\nDespite these difficulties, experts are optimistic. As technology becomes cheaper and more efficient, urban farms may play a key role in future food production. In some cities like Singapore and Tokyo, government programs are already supporting local companies to develop large-scale vertical farms. The goal is not to replace rural farming completely but to create a balance — where cities can produce a part of their own food while reducing pressure on the environment. Many believe that urban farming could become as common in the future as supermarkets are today.",
+   "items": [
+    { "n": 21, "kind": "mcq", "text": "What is the main reason cities are interested in urban farming?", "choices": ["To make cities more beautiful", "To reduce the cost of food transportation", "To feed growing populations sustainably", "To replace all traditional farms"], "answer": "C" },
+    { "n": 22, "kind": "mcq", "text": "How does vertical farming differ from traditional farming?", "choices": ["It depends on natural sunlight", "It uses stacked layers and artificial light", "It requires more land and water", "It grows only one type of crop"], "answer": "B" },
+    { "n": 23, "kind": "mcq", "text": "What is one environmental benefit of urban farming?", "choices": ["It increases plastic waste", "It reduces food transport pollution", "It uses more fuel and resources", "It produces less food"], "answer": "B" },
+    { "n": 24, "kind": "mcq", "text": "According to the text, what is the main difficulty with vertical farms?", "choices": ["Finding enough workers", "Controlling temperature and humidity", "High setup and energy costs", "Poor quality of vegetables"], "answer": "C" },
+    { "n": 25, "kind": "tfng", "text": "Urban farming completely replaces traditional agriculture.", "answer": "False" },
+    { "n": 26, "kind": "tfng", "text": "Vertical farms can grow crops all year round.", "answer": "True" },
+    { "n": 27, "kind": "tfng", "text": "Some crops like wheat are difficult to grow indoors.", "answer": "True" },
+    { "n": 28, "kind": "tfng", "text": "Governments in some cities are supporting urban farming projects.", "answer": "True" },
+    { "n": 29, "kind": "tfng", "text": "Urban farming currently provides most of the world's food supply.", "answer": "False" }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Bo‘shliqlar va tanlov",
+   "instruction": "Read the text for questions 30–35. For 30–33 fill in the missing information (ONE word). For 34–35 choose the best option A, B, C or D.",
+   "passage": "How animals keep fit\nNo one would dream of running a marathon without first making a serious effort to train for it. But no matter how well they have stuck to their training regime, contestants will find that running non-stop for 42 kilometres is going to hurt. Now consider the barnacle goose. Every year this bird carries out a 3000-kilometre migration. So how do the birds prepare for this? Do they spend months gradually building up fitness? That's not really the barnacle goose's style. Instead, says environmental physiologist Lewis Halsey, \"They just basically sit on the water and eat a lot.\"\nUntil recently, nobody had really asked whether exercise is as tightly connected to fitness in the rest of the animal kingdom as it is for us. The question is tied up in a broader assumption: that animals maintain fitness because of the exercise they get finding food and escaping predators. Halsey points out that this may not necessarily be the case. Take the house cat. Most domestic cats spend much of the day lounging around, apparently doing nothing, rather than hunting for food. But over short distances, even the laziest can move incredibly fast when they want to. Similarly, black and brown bears manage to come out of several months' hibernation with their muscle mass intact — without having to lift so much as a paw during this time.\nBarnacle geese go one better. In the process of sitting around, they don't just maintain their fitness. They also develop stronger hearts and bigger flight muscles, enabling them to fly for thousands of kilometres in a migration that may last as little as two days. So, if exercise isn't necessarily the key to physical strength, then what is? One clue comes from a broader view of the meaning of physical fitness. Biologically speaking, all it means is that the body has undergone changes that make it stronger and more efficient. In animals such as bears, these changes appear to be triggered by cues such as falling temperatures or insufficient food.\nIn the months of hibernation, these factors seem to prompt the release of muscle-protecting compounds which are then carried to the bears' muscles in their blood and prevent muscle loss. Barnacle geese, Halsey suggests, may be responding to an environmental change such as temperature, which helps their bodies somehow 'know' that a big physical challenge is looming. In other bird species, that cue may be something different. Chris Guglielmo, a physiological ecologist, has studied the effect of subjecting migratory songbirds known as yellow-rumped warblers to changing hours of daylight.",
+   "items": [
+    { "n": 30, "kind": "gap", "text": "In biological terms, when an animal is physically fit, its body changes, becoming more powerful and ______.", "answer": "efficient" },
+    { "n": 31, "kind": "gap", "text": "For bears, this change may be initially caused by colder weather or a lack of ______.", "answer": "food" },
+    { "n": 32, "kind": "gap", "text": "... which during ______ causes certain compounds to be released into their body.", "answer": "hibernation" },
+    { "n": 33, "kind": "gap", "text": "These compounds travel around the body in their ______.", "answer": "blood" },
+    { "n": 34, "kind": "mcq", "text": "The writer discusses marathon runners and barnacle geese to introduce the idea that", "choices": ["marathon runners may be using inefficient training methods.", "the role of diet in achieving fitness has been underestimated.", "barnacle geese spend much longer preparing to face a challenge.", "serious training is not always necessary for physical achievement."], "answer": "D" },
+    { "n": 35, "kind": "mcq", "text": "The writer says that human muscles", "choices": ["use up a lot of energy even when resting.", "are heavier than other types of body tissue.", "were more efficiently used by our ancestors.", "have become weaker than they were in the past."], "answer": "A" }
+   ]
+  }
+ ]
+}

@@ -45,7 +45,7 @@ export default function AITutor() {
   }
 
   return (
-    <div style={{ position: "fixed", right: 16, bottom: 84, zIndex: 80, fontFamily: "inherit" }}>
+    <div style={{ position: "fixed", left: 16, bottom: 172, zIndex: 80, fontFamily: "inherit", maxWidth: "calc(100vw - 32px)" }}>
       {!open ? (
         <button onClick={() => setOpen(true)} aria-label="Open AI tutor" style={{ border: 0, borderRadius: 999, padding: "12px 16px", display: "flex", gap: 8, alignItems: "center", background: "#c7f36a", color: "#111", fontWeight: 700, boxShadow: "0 6px 24px #0004", cursor: "pointer" }}>
           <Sparkles size={18} /> AI Tutor

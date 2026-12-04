@@ -1,10 +1,12 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import {Plus,Save,Trash2,RefreshCw,ShieldCheck,Lock} from "lucide-react";
+import AdminUsers from "./AdminUsers";
 
 type Field={key:string;label:string;kind?:"text"|"number"|"textarea"|"json"|"boolean";required?:boolean;placeholder?:string};
-type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string};
+type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string;userPanel?:boolean};
 const configs:Config[]=[
+ {key:"users",label:"Foydalanuvchilar · sovg‘a",table:"",order:"id",titleField:"email",fields:[],userPanel:true},
  {key:"season",label:"Global Season",table:"global_season_settings",order:"id",titleField:"season",fields:[{key:"id",label:"Settings ID (1)",kind:"number",required:true},{key:"season",label:"Season (spring/summer/autumn/winter)",required:true,placeholder:"winter"}]},
 
  {key:"competitions",label:"Musobaqalar",table:"competitions",order:"created_at",titleField:"title",fields:[
@@ -33,7 +35,7 @@ export default function AdminPanel(){
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  const config=useMemo(()=>configs.find(x=>x.key===section)??configs[0],[section]);
  const load=useCallback(async()=>{
-  if(!supabaseClient)return;
+  if(!supabaseClient||config.userPanel)return;
   setBusy(true);
   const {data,error}=await supabaseClient.from(config.table).select("*").order(config.order,{ascending:true}).limit(150);
   if(error)setNotice(error.message);else setRows(data??[]);
@@ -66,6 +68,11 @@ export default function AdminPanel(){
  const remove=async(id:string|number)=>{if(!supabaseClient||!window.confirm("Ushbu yozuvni o‘chirishni tasdiqlaysizmi?"))return;setBusy(true);const {error}=await supabaseClient.from(config.table).delete().eq("id",id);setNotice(error?"O‘chirish xatosi: "+error.message:"Yozuv o‘chirildi.");await load();setBusy(false);};
  if(checking)return <div className="word"><p>Admin huquqi tekshirilmoqda…</p></div>;
  if(!allowed)return <div className="word"><Lock/><h2>Ruxsat yo‘q</h2><p>Bu bo‘lim faqat tasdiqlangan Super Admin va administratorlar uchun.</p>{notice&&<div className="notice">{notice}</div>}</div>;
+ if(config.userPanel)return <div className="word admin-panel">
+  <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Foydalanuvchilarga Pro, QC, XP va admin huquqi berish</small></div></div>
+  <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>
+  <div style={{marginTop:16}}><AdminUsers/></div>
+ </div>;
  return <div className="word admin-panel">
   <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Kontentni xavfsiz boshqarish · RLS orqali himoyalangan</small></div></div>
   <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>

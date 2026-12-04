@@ -1,0 +1,117 @@
+{
+ "id": "mock7",
+ "title": "Reading full mock test 7",
+ "durationMin": 60,
+ "parts": [
+  {
+   "number": 1,
+   "title": "Bo‘shliqlarni to‘ldirish",
+   "instruction": "Read the text. Fill in each gap with ONE word. You must use a word which is somewhere in the rest of the text.",
+   "passage": "Beetles\nScientists may have found one answer to water shortages. It is a material that collects (1) ______ from the air. They got the idea from an African desert beetle. This (2) ______ is an expert at surviving in dry conditions. Its shell is covered in small bumps. These (3) ______ collect drops of water from the air to keep the beetle alive. (4) ______ studied the shape and material of the bumps. They will make their own (5) ______ to collect water from the air. The scientists say the new technology is very promising. This (6) ______ can help people who live in very dry areas.",
+   "items": [
+    { "n": 1, "kind": "gap", "text": "It is a material that collects ______ from the air.", "answer": "water" },
+    { "n": 2, "kind": "gap", "text": "This ______ is an expert at surviving in dry conditions.", "answer": "beetle" },
+    { "n": 3, "kind": "gap", "text": "These ______ collect drops of water from the air to keep the beetle alive.", "answer": "bumps" },
+    { "n": 4, "kind": "gap", "text": "______ studied the shape and material of the bumps.", "answer": "scientists" },
+    { "n": 5, "kind": "gap", "text": "They will make their own ______ to collect water from the air.", "answer": "material" },
+    { "n": 6, "kind": "gap", "text": "This ______ can help people who live in very dry areas.", "answer": "technology" }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Matn va holatlarni moslashtirish",
+   "instruction": "Read the texts 7–14 and the statements A–J. Decide which text matches the situation described in the statements. Each statement can be used only ONCE. There are TWO extra statements you do not need to use.",
+   "optionsTitle": "Statements A–J",
+   "options": [
+    { "key": "A", "text": "You enjoy talking about your favorite novels with others." },
+    { "key": "B", "text": "You would like to help plan children's weekend sports events." },
+    { "key": "C", "text": "You are interested in taking professional cooking classes." },
+    { "key": "D", "text": "You want to improve your fitness in an outdoor setting." },
+    { "key": "E", "text": "You love taking photos and want to share your creative work." },
+    { "key": "F", "text": "You're looking for a chance to support older members of your neighborhood." },
+    { "key": "G", "text": "You want to meet people who share your interest in history." },
+    { "key": "H", "text": "You hope to help make your community more environmentally friendly." },
+    { "key": "I", "text": "You want to learn a new language through group conversation." },
+    { "key": "J", "text": "You're interested in learning how to design digital art." }
+   ],
+   "texts": [
+    { "key": "7", "title": "Local History Circle", "body": "If you're interested in the past, especially the history of our town, this group is for you. We meet monthly to share research, visit historical sites, and invite guest speakers." },
+    { "key": "8", "title": "Active Kids Club", "body": "This group organizes outdoor sports competitions and fun physical challenges for children on weekends. Volunteers help plan events, manage teams, and support kids during activities." },
+    { "key": "9", "title": "Culture Chat Club", "body": "Want to practice speaking a new language in a relaxed environment? Our group offers weekly conversation sessions with fellow learners. All languages and levels welcome!" },
+    { "key": "10", "title": "Wellness Walkers", "body": "Looking to stay fit while enjoying fresh air? We arrange weekly walking groups through local parks and trails. It's a great way to meet new people and improve your health." },
+    { "key": "11", "title": "Silver Support Team", "body": "If you enjoy giving back to the community, join this group to support elderly neighbors. We assist with light chores, friendly visits, and errands to help them feel connected." },
+    { "key": "12", "title": "Eco Action Network", "body": "This club brings together people who care about protecting the planet. We run recycling campaigns, tree planting events, and clean-up days in parks and neighborhoods." },
+    { "key": "13", "title": "Creative Lens – Photography Group", "body": "For those with a passion for visual creativity, this group offers a space to explore photography. Join workshops, go on photo walks, and share your work with other photographers." },
+    { "key": "14", "title": "Page Turners Club", "body": "Do you love reading novels and chatting about your favorite characters and plot twists? Join our book club and enjoy lively discussions with fellow book lovers each week." }
+   ],
+   "items": [
+    { "n": 7, "kind": "letter", "text": "Which statement matches text 7 (Local History Circle)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" },
+    { "n": 8, "kind": "letter", "text": "Which statement matches text 8 (Active Kids Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" },
+    { "n": 9, "kind": "letter", "text": "Which statement matches text 9 (Culture Chat Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "I" },
+    { "n": 10, "kind": "letter", "text": "Which statement matches text 10 (Wellness Walkers)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+    { "n": 11, "kind": "letter", "text": "Which statement matches text 11 (Silver Support Team)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "F" },
+    { "n": 12, "kind": "letter", "text": "Which statement matches text 12 (Eco Action Network)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+    { "n": 13, "kind": "letter", "text": "Which statement matches text 13 (Creative Lens)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+    { "n": 14, "kind": "letter", "text": "Which statement matches text 14 (Page Turners Club)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Sarlavhalarni tanlash",
+   "instruction": "Read the text and choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs, so you will not use all of them.",
+   "optionsTitle": "List of Headings",
+   "options": [
+    { "key": "A", "text": "Common objections" },
+    { "key": "B", "text": "Who's planning what" },
+    { "key": "C", "text": "This type sells best in shops" },
+    { "key": "D", "text": "The figures say it all" },
+    { "key": "E", "text": "Early trials" },
+    { "key": "F", "text": "They can't get in without these" },
+    { "key": "G", "text": "How does it work?" },
+    { "key": "H", "text": "Fighting fraud" },
+    { "key": "I", "text": "Systems to avoid" },
+    { "key": "J", "text": "Accepting the inevitable" }
+   ],
+   "passage": "THE KEYLESS SOCIETY\n15. Students who want to enter the University of Montreal's Athletic Complex need more than just a conventional ID card - their identities must be authenticated by an electronic hand scanner. In some California housing estates, a key alone is insufficient to get someone in the door; his or her voice print must also be verified. And soon, customers at some Japanese banks will have to present their faces for scanning before they can enter the building and withdraw their money.\n16. All of these are applications of biometrics, a little-known but fast growing technology that involves the use of physical or biological characteristics to identify individuals. In use for more than a decade at some high-security government institutions in the United States and Canada, biometrics are now rapidly popping up in the everyday world. Already, more than 10,000 facilities, from prisons to day-care centres, monitor people's fingerprints or other physical parts to ensure that they are who they claim to be. Some 60 biometric companies around the world pulled in at least $22 million last year and that grand total is expected to mushroom to at least $50 million by 1999.\n17. Biometric security systems operate by storing a digitised record of some unique human feature. When an authorised user wishes to enter or use the facility, the system scans the person's corresponding characteristics and attempts to match them against those on record. Systems using fingerprints, hands, voices, irises, retinas and faces are already on the market. Others using typing patterns and even body odours are in various stages of development.\n18. Fingerprint scanners are currently the most widely deployed type of biometric application, thanks to their growing use over the last 20 years by law-enforcement agencies. Sixteen American states now use biometric fingerprint verification systems to check that people claiming welfare payments are genuine. In June, politicians in Toronto voted to do the same, with a pilot project beginning next year.\n19. To date, the most widely used commercial biometric system is the handkey, a type of hand scanner which reads the unique shape, size and irregularities of people's hands. Originally developed for nuclear powerplants, the handkey received its big break when it was used to control access to the Olympic Village in Atlanta by more than 65,000 athletes, trainers and support staff. Now there are scores of other applications.\n20. Around the world, the market is growing rapidly. Malaysia, for example, is preparing to equip all of its airports with biometric face scanners to match passengers with luggage. And Japan's largest maker of cash dispensers is developing new machines that incorporate iris scanners. The first commercial biometric, a hand reader used by an American firm to monitor employee attendance, was introduced in 1974. But only in the past few years has the technology improved enough for the prices to drop sufficiently to make them commercially viable.",
+   "items": [
+    { "n": 15, "kind": "letter", "text": "Choose the correct heading for paragraph 15.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "F" },
+    { "n": 16, "kind": "letter", "text": "Choose the correct heading for paragraph 16.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+    { "n": 17, "kind": "letter", "text": "Choose the correct heading for paragraph 17.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" },
+    { "n": 18, "kind": "letter", "text": "Choose the correct heading for paragraph 18.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+    { "n": 19, "kind": "letter", "text": "Choose the correct heading for paragraph 19.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "C" },
+    { "n": 20, "kind": "letter", "text": "Choose the correct heading for paragraph 20.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Matnni tushunish",
+   "instruction": "Read the following text for questions 21–29. For 21–24 choose the correct answer A, B, C or D. For 25–29 decide if the statement is True, False or No Information.",
+   "passage": "Emily\nEmily woke up before her alarm went off and knew instantly something wasn't quite right in the house. Bailey, her chocolate-coloured pet Labrador, should have been there at the bedroom door demanding food but there was no sound of him. She decided to get up and go and see where he was. It felt cold in the hall but she knew she had left the heating on last night. As she walked down the stairs she heard a noise in the kitchen; the strange feeling that something was wrong was getting stronger.\nShe got to the bottom of the stairs and opened the door to the living room, which led to the kitchen. Why was the door closed? She always left it open. Bailey was nowhere to be seen and his toys, which were usually all over the living room floor, were in a neat pile in the corner next to his basket. Had they been there when she had gone to bed last night? She couldn't remember. She walked into the kitchen and turned the light on, it didn't work, nothing happened. She stood very still and listened, nothing. There wasn't a sound. That was really strange; she lived in the middle of a busy city, there were always people around. She woke up to the sound of traffic, car horns, police cars, her neighbours shouting in the house next door, how could there be silence at 8 o'clock on a Friday morning?\nShe went back into the living room and turned the TV on, but again nothing happened. She went back into the kitchen and looked out of the window; it was a bright clear day. The back door was shut but when she tried the handle she realised it was unlocked. She walked out into the tiny back garden and opened the back gate; still nothing, not a sound and no sign of Bailey. She called him but he didn't come. She went back into the house and what she realised she should have done as soon as she got up and called her mother. But there was no answer.\nShe called her boyfriend but his mobile was switched off and she got the answer phone message. She tried a couple of other numbers but with equal success. She sat down on the sofa and thought about what she could do. She couldn't decide if she should stay at home or go out and find someone. Just as she decided the best thing would be to stay at home and wait, there was a loud banging on the front door. She jumped up and ran to the door. \"Who is it?\" she shouted through the door. \"It's me,\" came the reply. But she had no idea who \"me\" was.\nShe didn't want to open the door until she was sure she knew who it was, so she walked back into the living room and tried to look through the front window to see who was standing at the front door. It was a man but she couldn't make out who he was; he didn't look familiar. He was tall and was wearing a big coat with a hood over his head. Just as she was thinking of running out the back door she saw that the man had Bailey with him, and Bailey seemed quite happy, which meant that the man had to be someone he knew and liked. She still wasn't taking any chances though; she put the safety latch on the door and opened it just enough to see who was there. She was instantly relieved; it was her brother, who lived just a few streets away. As he walked through the door he was almost knocked over by Bailey jumping up and looking more pleased than ever to see her. \"So what's going on?\" she asked her brother. He looked at her as if she was stupid. \"Haven't you heard?\"",
+   "items": [
+    { "n": 21, "kind": "mcq", "text": "What was Emily's first clue that something was unusual that morning?", "choices": ["The living room door was wide open.", "Bailey wasn't at her bedroom door demanding food.", "She heard loud music in the kitchen.", "The central heating had stopped working."], "answer": "B" },
+    { "n": 22, "kind": "mcq", "text": "Which detail in the text shows Emily is surprised by the total silence?", "choices": ["She lives in a remote countryside area.", "She expected more noise in a busy city on a Friday morning.", "There were normally no cars or people around at that time.", "She woke up much earlier than usual."], "answer": "B" },
+    { "n": 23, "kind": "mcq", "text": "How did Emily discover there was probably no electricity?", "choices": ["She tried to put the heating on and it didn't work.", "The lights wouldn't turn on in the kitchen.", "She turned on the TV and only got static.", "She tried using the house phone and it went dead."], "answer": "B" },
+    { "n": 24, "kind": "mcq", "text": "Why did Emily decide to open the front door in the end?", "choices": ["She heard her brother's voice clearly when he called.", "She realized Bailey was calmly standing next to the man.", "The man at the door threatened to break it down.", "She remembered she had invited someone to visit."], "answer": "B" },
+    { "n": 25, "kind": "tfng", "text": "Emily finds Bailey's toys lying scattered around the living room floor.", "choices": ["True", "False", "No Information"], "answer": "False" },
+    { "n": 26, "kind": "tfng", "text": "Emily attempts several phone calls but cannot get through to anyone.", "choices": ["True", "False", "No Information"], "answer": "True" },
+    { "n": 27, "kind": "tfng", "text": "The text states that Emily's mother left her a message on the voicemail.", "choices": ["True", "False", "No Information"], "answer": "No Information" },
+    { "n": 28, "kind": "tfng", "text": "The stranger at the door turns out to be Emily's brother.", "choices": ["True", "False", "No Information"], "answer": "True" },
+    { "n": 29, "kind": "tfng", "text": "Emily had locked the back door before going to bed.", "choices": ["True", "False", "No Information"], "answer": "No Information" }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Bo‘shliqlar va tanlov",
+   "instruction": "Read the text for questions 30–35. For 30–33 fill in the missing information (no more than ONE WORD and/or A NUMBER). For 34–35 choose the best option A, B, C or D.",
+   "passage": "THE SCIENCE OF HAPPINESS\nHappiness is something that every culture values, yet it remains one of life's biggest mysteries. Around the world, people pursue success, wealth, and love in their search for lasting joy — but scientific research suggests that true happiness depends not only on what we achieve, but also on how we think, behave, and connect with others.\nScientists describe happiness as a blend of joy, calmness, and life satisfaction. It can originate from simple pleasures — like sharing a meal with friends, watching a sunset, or laughing at a funny story — as well as from greater accomplishments. However, happiness is not just a short-lived feeling; it's also a state of mind. Some people naturally focus on the positive aspects of life, while others find it harder to maintain that emotional balance.\nPsychologists and neuroscientists have found that our brains play a crucial role in how happy we feel. When people experience positive emotions, their brains unleash chemicals like dopamine and serotonin, which are linked to delight, motivation, and eased pressure. Activities such as exercise, laughter, listening to music, or even spending time in nature can increase these chemicals, improving our overall mood and mental well-being.\nIt is fascinating that happiness is not determined solely by external circumstances or the possessions we own. Our mindset and everyday behaviors also play a crucial role in shaping it. Individuals who make gratitude a consistent part of their lives—by acknowledging what they value or noting down the positives—often experience greater overall well-being. Likewise, people who cultivate optimistic thoughts and treat themselves with kindness tend to handle stress more effectively and maintain stronger emotional balance.\nResearch indicates that individuals who maintain strong bonds—whether with loved ones, friends, or even animals—tend to enjoy better health, greater life satisfaction, and increased longevity. Kindness also has a remarkable influence. Engaging in helpful acts, volunteering, or showing generosity triggers the release of chemicals in the brain that elevate mood, a reaction often referred to as the helper's high. Even simple actions, such as a smile or a thoughtful word, can leave a surprisingly positive and lasting effect.\nMoney, too, affects happiness — but only to a certain extent. Financial security and the ability to meet basic needs such as food, housing, and safety are essential for peace of mind. However, once those needs are met, earning more money brings only a small increase in long-term satisfaction. In fact, people who focus too much on wealth or possessions often end up feeling less fulfilled. Experiences — like travelling, learning something new, or spending time with loved ones — usually bring deeper and more lasting happiness than material things.\nFinally, happiness doesn't mean being cheerful every moment of the day. Everyone experiences sadness, anger, or stress from time to time. What matters is how we deal with those emotions. Practices such as mindfulness — paying attention to the present moment — along with good sleep, healthy eating, and regular exercise can all help us maintain a positive outlook and a sense of balance in our lives.",
+   "items": [
+    { "n": 30, "kind": "gap", "text": "Happiness can come from both everyday moments and from reaching important ______.", "answer": "accomplishments" },
+    { "n": 31, "kind": "gap", "text": "Dopamine and serotonin are chemicals released in the ______ that help people feel pleasure and reduce stress.", "answer": "brain" },
+    { "n": 32, "kind": "gap", "text": "Practicing ______ by appreciating life's good things often leads to greater life satisfaction.", "answer": "gratitude" },
+    { "n": 33, "kind": "gap", "text": "People with close and caring ______ usually enjoy better health, live longer, and feel happier.", "answer": "bonds" },
+    { "n": 34, "kind": "mcq", "text": "What does the text suggest about the link between money and happiness?", "choices": ["Earning more money always results in a happier life.", "People can only be happy once they are completely wealthy.", "Once basic needs are covered, extra income has limited impact on happiness.", "Money is the most reliable source of long-term satisfaction."], "answer": "C" },
+    { "n": 35, "kind": "mcq", "text": "Which idea best summarizes the overall message of the passage?", "choices": ["Happiness means avoiding sadness at all costs.", "Emotional health is influenced more by gratitude, positive relationships, and attitude than by financial status.", "Happiness comes entirely from chemical reactions in the brain.", "Only people who achieve great success can truly be happy."], "answer": "B" }
+   ]
+  }
+ ]
+}

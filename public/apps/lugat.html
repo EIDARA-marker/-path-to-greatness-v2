@@ -10,7 +10,7 @@ html,body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-ap
 body{background:radial-gradient(900px 500px at 10% -10%,#2a1b6e66,transparent),radial-gradient(700px 500px at 100% 0,#00e5ff22,transparent),var(--bg);min-height:100vh}
 h1{font-size:26px;margin:8px 0 12px;background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{margin:6px 0}
-#app{max-width:640px;margin:auto;padding:12px 14px 96px}
+#app{max-width:640px;margin:auto;padding:12px 14px 28px}
 .card{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid #ffffff14;border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 8px 30px #0006}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0}
 .btn{border:0;border-radius:14px;padding:12px 16px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--a),#4f8cff);box-shadow:0 0 18px #7c5cff55;font-size:15px;cursor:pointer}
@@ -41,7 +41,7 @@ label{display:block;font-size:13px;color:var(--m);margin:8px 0}
 .big-in{font-size:20px;text-align:center;margin:8px 0}
 .fb{text-align:center;font-weight:700;margin-top:10px}.fb.good{border-color:var(--g);color:var(--g)}.fb.bad{border-color:var(--r);color:var(--r)}
 .xp{color:var(--y);font-size:22px;font-weight:800}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0b0d1af2;backdrop-filter:blur(10px);border-top:1px solid #ffffff1a;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:sticky;top:0;left:0;right:0;bottom:auto;z-index:20;display:flex;background:#0b0d1af2;backdrop-filter:blur(10px);border-top:0;border-bottom:1px solid #ffffff1a;padding-top:env(safe-area-inset-top,0px)}
 nav button{flex:1;background:none;border:0;color:var(--m);padding:8px 0;font-size:11px}
 nav button b{display:block;font-size:20px}nav button.on{color:var(--b)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--p2);border:1px solid var(--b);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:40}
@@ -59,7 +59,7 @@ body[data-s=build]{--a:#12c46a;--b:#b6ff3d;--g:#b6ff3d;--bg:#07140e;--p:#0d2018;
 body[data-s=build] .card{border-radius:28px;border:1px dashed #b6ff3d55}
 body[data-s=build] .chip{border-style:dashed;border-radius:10px;font-size:17px;padding:11px 15px}
 body[data-s=read]{color-scheme:light;--bg:#f6efe0;--p:#fffaf0;--p2:#efe4cc;--t:#2b2418;--m:#7a6a4f;--a:#b5651d;--b:#8a4b12;--g:#8a4b12;background:var(--bg)}
-body[data-s=read] nav{background:#fffaf0f2;border-top:1px solid #0002}
+body[data-s=read] nav{background:#fffaf0f2;border-top:0;border-bottom:1px solid #0002}
 body[data-s=read] .card{border:1px solid #8a4b1233;box-shadow:0 4px 16px #8a4b1218}
 body[data-s=read] .rd p,body[data-s=read] .rd h3{font-family:Georgia,"Times New Roman",serif}
 body[data-s=read] .rd p{font-size:17px;line-height:1.9}
@@ -80,7 +80,7 @@ body[data-s=review] .card{border-radius:30px;backdrop-filter:blur(8px);border:1p
 body[data-s=set]{--a:#94a3b8;--b:#cbd5e1;--g:#94a3b8;--bg:#101215;--p:#1a1d22;--p2:#23272e;background:var(--bg)}
 body[data-s=set] .card{border-radius:10px;box-shadow:none}
 </style></head><body>
-<div id="app"></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
+<nav id="nav"></nav><div id="app"></div><div id="toast"></div><div id="modal"></div>
 <script>
 const SEED=`70|Prefixes: changing meaning
 unhappy=baxtsiz, xafa
