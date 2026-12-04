@@ -61,22 +61,22 @@ export default function WordOfDay(){
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
     }catch{
-      /* Brauzer ovozni qo'llamasa ham karta ishlashda davom etadi. */
+      /* Brauzer ovozni qo‘llamasa ham karta ishlashda davom etadi. */
     }
   };
   if(!signedIn||!entry)return null;
   return <div className="wod-dock">
-    {open?<section className="wod-card" aria-label="Kun so'zi kartasi">
+    {open?<section className="wod-card" aria-label="Kun so‘zi kartasi">
       <header className="wod-head">
-        <span className="wod-badge"><Sparkles size={13}/> KUN SO'ZI</span>
+        <span className="wod-badge"><Sparkles size={13}/> KUN SO‘ZI</span>
         <div className="wod-head-right">
           <small className="wod-level">{entry.level}</small>
-          <button className="wod-close" onClick={()=>setOpen(false)} aria-label="Kun so'zi kartasini yopish" type="button"><X size={15}/></button>
+          <button className="wod-close" onClick={()=>setOpen(false)} aria-label="Kun so‘zi kartasini yopish" type="button"><X size={15}/></button>
         </div>
       </header>
       <div className="wod-title">
         <h2>{entry.word}</h2>
-        <button className="wod-sound" onClick={speak} aria-label={entry.word+" so'zini tinglash"} type="button"><Volume2 size={16}/></button>
+        <button className="wod-sound" onClick={speak} aria-label={entry.word+" so‘zini tinglash"} type="button"><Volume2 size={16}/></button>
       </div>
       <p className="wod-uz">{entry.translationUz}</p>
       <p className="wod-def">{entry.definitionEn}</p>
@@ -88,10 +88,10 @@ export default function WordOfDay(){
         </div>
       </div>
       <button className="wod-next" onClick={()=>setOffset(value=>value+1)} type="button">
-        <Repeat2 size={14}/> Boshqa so'z
+        <Repeat2 size={14}/> Boshqa so‘z
       </button>
-    </section>:<button className="wod-pill" onClick={()=>setOpen(true)} aria-label="Kun so'zini ko'rish" type="button">
-      <Sparkles size={15}/> Kun so'zi
+    </section>:<button className="wod-pill" onClick={()=>setOpen(true)} aria-label="Kun so‘zini ko‘rish" type="button">
+      <Sparkles size={15}/> Kun so‘zi
     </button>}
   </div>;
 }
