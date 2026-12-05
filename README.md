@@ -1,6 +1,23 @@
-# LVLUP — English learning app
+# QuestHubE — English learning and competitive growth platform
 
-Mobile-first English-learning app built with Vite, React, and TypeScript. Dark navy/purple interface with lime accents.
+Mobile-first English-learning and competition platform built with Vite, React, and TypeScript. Dark navy/purple interface with lime accents.
+
+## Product mission: champion culture and long-term engagement
+
+QuestHubE's goal is to build a genuine champion culture and give people meaningful reasons to keep learning, competing, improving, and returning over the long term. It is more than an English-learning app: it is a progression-based community where effort, skill, fair competition, achievement, and sportsmanship are recognized.
+
+### Product principles
+- **Earned achievement:** ranks, titles, badges, frames, and champion status must reflect real progress or verified results—not empty participation.
+- **Meaningful seasons:** each season has its own identity, goals, competitions, and rewards. Previous-season achievements remain part of a user's permanent history.
+- **A champion legacy:** tournament winners should be celebrated in a Hall of Fame / champion history and be able to display verified achievements on their profiles.
+- **A reason to return:** daily and weekly missions, learning streaks, practice/review cycles, scheduled competitions, and season milestones create a healthy long-term rhythm.
+- **Fair competition:** clear rules, transparent scoring, reliable results, and anti-abuse protections matter more than flashy rewards.
+- **Progress beyond winning:** learners who do not win should still see their improvement, personal records, and next achievable milestones.
+- **Useful rewards:** digital rewards and real-world rewards should recognize effort and achievement without making learning progress pay-to-win.
+- **Community and sportsmanship:** celebrate champions while respecting every participant; encourage rematches, teamwork, and continuous improvement.
+
+### Long-term experience
+A user should be able to learn, practice, enter competitions, improve their standing, earn season rewards, build a visible achievement history, and begin the next season with fresh goals. Seasonal cosmetics and titles can change, but verified past achievements should remain preserved.
 
 ## Run locally
 - Node.js 20+
