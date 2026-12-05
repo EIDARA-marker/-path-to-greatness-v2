@@ -19,7 +19,8 @@ const norm=(value:string)=>String(value??"").toLowerCase().replace(/[’‘ʻ`´
 const isCorrect=(item:ExamItem,value:string|undefined)=>{
   if(!value)return false;
   const accepted=String(item.answer).split("|").map(norm);
-  return accepted.includes(norm(value));
+  const picked=item.choices&&/^[A-J]$/.test(value)?(item.choices[value.charCodeAt(0)-65]??value):value;
+  return accepted.includes(norm(value))||accepted.includes(norm(picked));
 };
 const totalItems=(mock:ExamMock)=>mock.parts.reduce((sum,part)=>sum+part.items.length,0);
 
