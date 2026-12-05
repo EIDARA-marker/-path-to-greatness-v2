@@ -3,13 +3,14 @@ import {ArrowLeft,Clock,CheckCircle2,XCircle,Trophy,FileText,ChevronRight,Chevro
 import mock5 from "./data/readingMocks5.json";
 import mock6 from "./data/readingMocks6.json";
 import mock7 from "./data/readingMocks7.json";
+import mock8 from "./data/readingMocks8.json";
 import "./reading-exam.css";
 
 export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];answer:string};
 export type ExamPart={number:number;title:string;instruction:string;passage?:string;optionsTitle?:string;options?:{key:string;text:string}[];texts?:{key:string;title:string;body:string}[];items:ExamItem[]};
 export type ExamMock={id:string;title:string;durationMin:number;parts:ExamPart[]};
 
-const mocks=[mock5,mock6,mock7] as unknown as ExamMock[];
+const mocks=[mock5,mock6,mock7,mock8] as unknown as ExamMock[];
 const SkillsPractice=lazy(()=>import("./SkillsPractice"));
 const norm=(value:string)=>String(value??"").toLowerCase().replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
 const isCorrect=(item:ExamItem,value:string|undefined)=>{
@@ -73,7 +74,7 @@ export default function ReadingExam({onBack}:Props){
   <div className="rex-hub-head">
    <small>MULTILEVEL · READING</small>
    <h1>To‘liq reading imtihoni</h1>
-   <p>Rasmiy Multilevel formatidagi 3 ta to‘liq mock test. Har birida 5 qism va 35 savol bor. Imtihon kabi ishlang: vaqt hisoblanadi, javoblar varag‘i alohida.</p>
+   <p>Rasmiy Multilevel formatidagi {mocks.length} ta to‘liq mock test. Har birida 5 qism va 35 savol bor. Imtihon kabi ishlang: vaqt hisoblanadi, javoblar varag‘i alohida.</p>
   </div>
   <div className="rex-mock-grid">
    {mocks.map(mock=><div className="rex-mock-card" key={mock.id}>
