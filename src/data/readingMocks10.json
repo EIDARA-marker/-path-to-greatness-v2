@@ -1,0 +1,117 @@
+{
+  "id": "mock10",
+  "title": "Reading full mock test 10 — Science and environment",
+  "durationMin": 60,
+  "parts": [
+    {
+      "number": 1,
+      "title": "Bo‘shliqlarni to‘ldirish",
+      "instruction": "Read the text below and fill in the gaps (1–6) with ONE WORD from the passage.",
+      "passage": "URBAN BEES\n\n\nHoney bees are increasingly kept in cities. Rooftops, balconies and small gardens now hold thousands of hives, and in some cities beekeeping has become a popular hobby. Supporters say that city bees often produce more honey than countryside bees, because the flowers in parks and gardens are not sprayed with chemicals. Cities are also warmer than the surrounding land, which helps bees in early spring. Critics warn that too many hives in one area can harm wild bees, which compete for the same flowers. Researchers therefore advise new beekeepers to plant more flowers before they buy a hive.",
+      "items": [
+        { "n": 1, "kind": "gap", "text": "Honey bees are increasingly kept in ______.", "answer": "cities" },
+        { "n": 2, "kind": "gap", "text": "Rooftops, balconies and small ______ now hold thousands of hives.", "answer": "gardens" },
+        { "n": 3, "kind": "gap", "text": "City bees often produce more ______ than countryside bees.", "answer": "honey" },
+        { "n": 4, "kind": "gap", "text": "Flowers in parks are not sprayed with ______.", "answer": "chemicals" },
+        { "n": 5, "kind": "gap", "text": "Too many hives can harm ______ bees.", "answer": "wild" },
+        { "n": 6, "kind": "gap", "text": "New beekeepers should plant more ______ before buying a hive.", "answer": "flowers" }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Matn va holatlarni moslashtirish",
+      "instruction": "Read the eight short texts about inventions (7–14) and choose the statement A–J that matches each one. There are more statements than texts.",
+      "optionsTitle": "Statements A–J",
+      "options": [
+        { "key": "A", "text": "You want to know how books became cheaper to produce." },
+        { "key": "B", "text": "You are interested in measuring temperature accurately." },
+        { "key": "C", "text": "You want to read about a machine that saves time at home." },
+        { "key": "D", "text": "You are interested in seeing distant objects in the sky." },
+        { "key": "E", "text": "You want to know how paper can be made from old material." },
+        { "key": "F", "text": "You are looking for a way to travel without fuel." },
+        { "key": "G", "text": "You want to learn how a disease can be prevented." },
+        { "key": "H", "text": "You are interested in falling safely from a great height." },
+        { "key": "I", "text": "You want to know how money was invented." },
+        { "key": "J", "text": "You are looking for information about deep-sea animals." }
+      ],
+      "texts": [
+        { "key": "7", "title": "The dishwasher", "body": "In the 1880s a wealthy American woman was tired of the servants breaking her china. She designed a machine that sprayed hot water over the plates, and hotels soon ordered it for their kitchens." },
+        { "key": "8", "title": "Paper from old cloth", "body": "Before wood pulp was used, paper was made from rags. Collectors bought old clothes from families, and the fibres were boiled, beaten and pressed into new sheets, so nothing was wasted." },
+        { "key": "9", "title": "The thermometer", "body": "Early scientists could only say that something was hot or cold. The sealed glass tube with liquid inside made it possible to put a number on temperature and to compare measurements between laboratories." },
+        { "key": "10", "title": "The parachute", "body": "The idea is older than the aeroplane: a person hanging under a wide cloth can slow down and land without injury. Modern versions open automatically and are used to drop supplies as well as people." },
+        { "key": "11", "title": "The printing press", "body": "Before the press, every book was copied by hand, so a single volume could cost as much as a house. Movable metal letters allowed hundreds of copies to be printed in the time it once took to write one." },
+        { "key": "12", "title": "The bicycle", "body": "Two wheels, a frame and a chain made personal transport cheap. For the first time, workers could live further from the factory, and women found a freedom of movement that had been impossible before." },
+        { "key": "13", "title": "The telescope", "body": "By bending light through curved glass, a small tube made distant objects appear close. Within a year of its invention, astronomers had discovered moons around another planet." },
+        { "key": "14", "title": "Vaccination", "body": "Doctors noticed that people who had survived a mild animal disease did not catch the dangerous human one. Injecting a safe form of the germ trains the body to defend itself before the real infection arrives." }
+      ],
+      "items": [
+        { "n": 7, "kind": "letter", "text": "Which statement matches text 7 (The dishwasher)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "C" },
+        { "n": 8, "kind": "letter", "text": "Which statement matches text 8 (Paper from old cloth)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+        { "n": 9, "kind": "letter", "text": "Which statement matches text 9 (The thermometer)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" },
+        { "n": 10, "kind": "letter", "text": "Which statement matches text 10 (The parachute)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+        { "n": 11, "kind": "letter", "text": "Which statement matches text 11 (The printing press)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+        { "n": 12, "kind": "letter", "text": "Which statement matches text 12 (The bicycle)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "F" },
+        { "n": 13, "kind": "letter", "text": "Which statement matches text 13 (The telescope)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+        { "n": 14, "kind": "letter", "text": "Which statement matches text 14 (Vaccination)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Sarlavhalarni tanlash",
+      "instruction": "Read the text about memory and choose the correct heading for each paragraph (15–20) from the list of headings below. There are more headings than paragraphs.",
+      "optionsTitle": "Headings A–J",
+      "options": [
+        { "key": "A", "text": "Why sleep matters for memory" },
+        { "key": "B", "text": "A system with limited space" },
+        { "key": "C", "text": "Remembering through stories" },
+        { "key": "D", "text": "The effect of stress on the brain" },
+        { "key": "E", "text": "Two kinds of memory" },
+        { "key": "F", "text": "How smells bring back the past" },
+        { "key": "G", "text": "Forgetting as a useful process" },
+        { "key": "H", "text": "Testing yourself instead of rereading" },
+        { "key": "I", "text": "The role of music in learning" },
+        { "key": "J", "text": "Why memories change over time" }
+      ],
+      "passage": "HOW MEMORY WORKS\n\n15. Psychologists divide memory into two broad types. Short-term memory holds a small amount of information for a few seconds, while long-term memory can store facts and experiences for years. The two systems work together whenever we read or listen.\n16. Short-term memory is surprisingly small. Most people can keep only about seven items in mind at once, and without repetition the information disappears in less than half a minute.\n17. Sleep is not a passive state. During deep sleep the brain replays the events of the day and moves important information into long-term storage, which is why students who sleep well remember more.\n18. Stress can help or harm memory. A little pressure improves attention, but very high levels of the hormone cortisol make it hard to concentrate and to recall what we have learned.\n19. One of the most effective study methods is to test yourself. Reading a chapter again feels easy, but the effort of answering questions without looking creates much stronger memories.\n20. Forgetting is not always a failure. The brain removes details that are no longer useful, which helps us focus on what matters and adapt to new situations.",
+      "items": [
+        { "n": 15, "kind": "letter", "text": "Choose the correct heading for paragraph 15.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+        { "n": 16, "kind": "letter", "text": "Choose the correct heading for paragraph 16.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" },
+        { "n": 17, "kind": "letter", "text": "Choose the correct heading for paragraph 17.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+        { "n": 18, "kind": "letter", "text": "Choose the correct heading for paragraph 18.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+        { "n": 19, "kind": "letter", "text": "Choose the correct heading for paragraph 19.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+        { "n": 20, "kind": "letter", "text": "Choose the correct heading for paragraph 20.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Matnni tushunish",
+      "instruction": "Read the text for questions 21–29. For 21–24 choose the correct answer A, B, C or D. For 25–29 decide if the statement is True, False or No Information.",
+      "passage": "PLASTIC IN THE OCEAN\n\n\nEvery year millions of tonnes of plastic reach the sea. Some of it floats on the surface, but most sinks or breaks into tiny pieces called microplastics. These particles are eaten by fish and can enter the food chain.\n\nCleaning the ocean is difficult and expensive: a single boat can collect only a small part of the waste, and plastic continues to arrive from rivers. Scientists therefore argue that the most effective solution is to stop plastic at its source. They suggest better recycling, fewer single-use products and improved waste systems in cities.\n\nSome countries have banned thin plastic bags, and others charge a small fee for them, which has reduced their use by more than half.",
+      "items": [
+        { "n": 21, "kind": "mcq", "text": "Where does most plastic in the sea end up?", "choices": ["On the surface", "Inside seabirds only", "It sinks or breaks into microplastics", "On beaches"], "answer": "It sinks or breaks into microplastics" },
+        { "n": 22, "kind": "mcq", "text": "Why is cleaning the ocean difficult?", "choices": ["It is illegal", "It is difficult and expensive", "Fish eat the boats", "There is no plastic"], "answer": "It is difficult and expensive" },
+        { "n": 23, "kind": "mcq", "text": "What do scientists say is the most effective solution?", "choices": ["Collecting plastic with boats", "Stopping plastic at its source", "Feeding fish less", "Building walls"], "answer": "Stopping plastic at its source" },
+        { "n": 24, "kind": "mcq", "text": "What happened when some countries charged for plastic bags?", "choices": ["Use increased", "Use fell by more than half", "Nothing changed", "Bags were banned everywhere"], "answer": "Use fell by more than half" },
+        { "n": 25, "kind": "tfng", "text": "Most plastic in the ocean floats on the surface.", "choices": ["True", "False", "No Information"], "answer": "False" },
+        { "n": 26, "kind": "tfng", "text": "Microplastics can enter the food chain.", "choices": ["True", "False", "No Information"], "answer": "True" },
+        { "n": 27, "kind": "tfng", "text": "One boat can collect most of the ocean’s plastic.", "choices": ["True", "False", "No Information"], "answer": "False" },
+        { "n": 28, "kind": "tfng", "text": "Some countries have banned thin plastic bags.", "choices": ["True", "False", "No Information"], "answer": "True" },
+        { "n": 29, "kind": "tfng", "text": "Plastic bags cause more damage than plastic bottles.", "choices": ["True", "False", "No Information"], "answer": "No Information" }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Bo‘shliqlar va tanlov",
+      "instruction": "Read the text for questions 30–35. For 30–33 fill in the missing information (no more than ONE WORD). For 34–35 choose the best option A, B, C or D.",
+      "passage": "SLEEP AND STUDY\n\n\nStudents often reduce their sleep before exams, believing that more hours of study will improve their results. Research suggests the opposite. Memory is strengthened during sleep, so information learned late at night may not be stored properly. In one experiment, students who slept for eight hours after learning a list of words remembered far more than those who stayed awake. Short naps of twenty minutes can also help, especially in the afternoon. Experts recommend a regular routine: going to bed at the same time, avoiding screens for an hour before sleep and keeping the bedroom cool and dark.",
+      "items": [
+        { "n": 30, "kind": "gap", "text": "Memory is strengthened during ______.", "answer": "sleep" },
+        { "n": 31, "kind": "gap", "text": "Students who slept for eight ______ remembered more words.", "answer": "hours" },
+        { "n": 32, "kind": "gap", "text": "Short ______ of twenty minutes can also help.", "answer": "naps" },
+        { "n": 33, "kind": "gap", "text": "Experts recommend keeping the bedroom cool and ______.", "answer": "dark" },
+        { "n": 34, "kind": "mcq", "text": "What do many students believe before exams?", "choices": ["That sleep is more important", "That less sleep means better results", "That naps are harmful", "That screens help memory"], "answer": "That less sleep means better results" },
+        { "n": 35, "kind": "mcq", "text": "What should students avoid for an hour before sleep?", "choices": ["Books", "Screens", "Water", "Exercise"], "answer": "Screens" }
+      ]
+    }
+  ]
+}
