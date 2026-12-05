@@ -1024,3 +1024,13 @@ header{height:62px;padding:0 15px}
 .newyear-verse.chorus{border-color:#604b8b;background:linear-gradient(110deg,#26184a,#17132e)}
 .newyear-footer{margin:18px 0 0;color:#c6b5e8;font-size:11px;line-height:1.7}
 @media(max-width:600px){.newyear-hero{padding:22px}.newyear-player{gap:10px;padding:12px}.newyear-disc{width:45px;height:45px}.newyear-track b{font-size:11px}.champion-record{gap:8px;padding:10px}.champion-record-frame{display:none}.champion-record-stats b{font-size:9px}}
+
+
+.profile-champion-board{margin-top:20px}
+.profile-champion-record{display:flex;align-items:center;gap:12px;padding:13px;margin-top:10px;border:1px solid #4a3673;border-radius:13px;background:linear-gradient(110deg,#21163e,#131027)}
+.profile-champion-icon{width:40px;height:40px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:#3a285e;font-size:21px}
+.profile-champion-info{display:grid;gap:4px;min-width:0}
+.profile-champion-info>b{font-size:12px;color:#fff}
+.profile-champion-info>small{font-size:9px;color:#c4a9f2;text-transform:uppercase;letter-spacing:.7px}
+.profile-champion-info>span{font-size:10px;color:#b1ff52}
+.profile-champion-info>em{font-size:9px;color:#c9b5e8;font-style:normal;line-height:1.5}
