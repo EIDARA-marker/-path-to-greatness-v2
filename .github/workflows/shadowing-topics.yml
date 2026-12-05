@@ -1,0 +1,158 @@
+name: shadowing-topics
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  topics:
+    if: ${{ !contains(github.event.head_commit.message, '[lvlup-bot]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("src/Shadowing.tsx")
+          text = path.read_text(encoding="utf-8")
+
+
+          def sub(old, new):
+              global text
+              count = text.count(old)
+              if count != 1:
+                  raise SystemExit("anchor %d: %s" % (count, old[:70]))
+              text = text.replace(old, new)
+
+
+          sub(
+              'import { logMistake } from "./lib/mistakes";\nimport "./shadowing.css";',
+              'import { logMistake } from "./lib/mistakes";\nimport { LINES, TOPICS, type Topic } from "./data/shadowing";\nimport "./shadowing.css";',
+          )
+
+          start = text.index("type Line = { text:")
+          end = text.index("type TalkTurn")
+          text = text[:start] + text[end:]
+
+          sub(
+              '  const [index, setIndex] = useState(0);\n  const [checked,',
+              '  const [index, setIndex] = useState(0);\n  const [topic, setTopic] = useState<Topic | "Barchasi">("Barchasi");\n  const [checked,',
+          )
+
+          sub(
+              "  const line = LINES[index];\n  const targetWords = useMemo(() => tokenize(line.text), [line]);",
+              '  const lines = useMemo(\n    () => (topic === "Barchasi" ? LINES : LINES.filter((item) => item.topic === topic)),\n    [topic]\n  );\n  const line = lines[index % lines.length];\n  const targetWords = useMemo(() => tokenize(line.text), [line]);',
+          )
+
+          sub(
+              """  const next = () => {
+                voice.reset();
+                setChecked(null);
+                setIndex((value) => (value + 1) % LINES.length);
+              };""",
+              """  const next = () => {
+                voice.reset();
+                setChecked(null);
+                setIndex((value) => (value + 1) % lines.length);
+              };
+
+              const changeTopic = (nextTopic: Topic | "Barchasi") => {
+                voice.reset();
+                setChecked(null);
+                setIndex(0);
+                setTopic(nextTopic);
+              };""",
+          )
+
+          sub(
+              """      <div className="sh-card">
+                    <div className="sh-accent-row">
+                      <small>AKSENT</small>""",
+              """      <div className="sh-topics">
+                    {(["Barchasi"] as Array<Topic | "Barchasi">).concat(TOPICS).map((item) => (
+                      <button key={item} className={topic === item ? "on" : ""} onClick={() => changeTopic(item)}>
+                        {item}
+                        <small>
+                          {item === "Barchasi" ? LINES.length : LINES.filter((lineItem) => lineItem.topic === item).length}
+                        </small>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="sh-card">
+                    <div className="sh-accent-row">
+                      <small>AKSENT</small>""",
+          )
+
+          sub(
+              """              <small>
+                            {line.level} · {line.focus}
+                          </small>
+                          <span className="sh-counter">
+                            {index + 1}/{LINES.length}
+                          </span>""",
+              """              <small>
+                            {line.level} · {line.topic} · {line.focus}
+                          </small>
+                          <span className="sh-counter">
+                            {index + 1}/{lines.length}
+                          </span>""",
+          )
+
+          path.write_text(text, encoding="utf-8")
+          print("patched")
+          PY
+      - name: Append styles
+        run: |
+          cat >> src/shadowing.css <<'CSS'
+
+          .sh-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 4px 0 14px;
+          }
+          .sh-topics button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            background: #150e28;
+            border: 1px solid #2a1d47;
+            color: #bdb6d4;
+            font-family: inherit;
+            font-size: 12.5px;
+            cursor: pointer;
+          }
+          .sh-topics button small {
+            font-size: 10px;
+            color: #8a82a8;
+            background: #241a3d;
+            border-radius: 999px;
+            padding: 1px 7px;
+          }
+          .sh-topics button.on {
+            background: #26311a;
+            border-color: #a5ff32;
+            color: #f2ffe0;
+            font-weight: 700;
+          }
+          .sh-topics button.on small {
+            background: #a5ff32;
+            color: #0e0a1c;
+          }
+          CSS
+      - name: Commit and clean up
+        run: |
+          git config user.name lvlup-bot
+          git config user.email lvlup-bot@users.noreply.github.com
+          git add src/Shadowing.tsx src/shadowing.css
+          git rm -q .github/workflows/shadowing-topics.yml
+          git commit -m "Add topic filters and sentence library to shadowing page [lvlup-bot]"
+          git push
