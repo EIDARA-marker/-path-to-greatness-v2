@@ -1,0 +1,22 @@
+name: lvlup-level
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  wire:
+    if: ${{ !contains(github.event.head_commit.message, '[lvlup-bot]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch App.tsx
+        run: python3 scripts/patch_level.py
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "lvlup-bot"
+          git config user.email "lvlup-bot@users.noreply.github.com"
+          git add src/App.tsx
+          git commit -m "auto: level test wiring [lvlup-bot]"
+          git push
