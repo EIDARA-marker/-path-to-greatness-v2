@@ -22,7 +22,6 @@ const loaders: Array<() => Promise<unknown>> = [
 ];
 
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
-
 const CACHE_NAME = "lvlup-shell-v2";
 
 async function cacheShell() {
@@ -72,8 +71,7 @@ export default function OfflinePack() {
   }, []);
 
   const download = async () => {
-    if (state === "working") return;
-    if (!online) return;
+    if (state === "working" || !online) return;
     setState("working");
     for (const load of loaders) {
       try {
@@ -83,11 +81,13 @@ export default function OfflinePack() {
     await cacheShell();
     if ("serviceWorker" in navigator) {
       try {
-        await navigator.serviceWorker.ready;
+        await Promise.race([
+          navigator.serviceWorker.ready,
+          new Promise((resolve) => setTimeout(resolve, 2500))
+        ]);
       } catch {}
     }
-    const total = await cacheCount();
-    setCount(total);
+    setCount(await cacheCount());
     try {
       localStorage.setItem("ptg-offline-pack", "1");
     } catch {}
@@ -110,7 +110,13 @@ export default function OfflinePack() {
       }}
     >
       <div style={{ display: "flex", gap: 10, alignItems: "flex-start", maxWidth: 520 }}>
-        {state === "done" ? <CheckCircle2 size={20} color="#a5ff32" /> : online ? <Download size={20} color="#a5ff32" /> : <WifiOff size={20} color="#ffb4b4" />}
+        {state === "done" ? (
+          <CheckCircle2 size={20} color="#a5ff32" />
+        ) : online ? (
+          <Download size={20} color="#a5ff32" />
+        ) : (
+          <WifiOff size={20} color="#ffb4b4" />
+        )}
         <div>
           <b style={{ fontSize: 14 }}>Oflayn rejim</b>
           <div style={{ fontSize: 12, color: "#bdb6d4", lineHeight: 1.5, marginTop: 2 }}>
@@ -118,7 +124,9 @@ export default function OfflinePack() {
               ? `Darslar va testlar telefonga yuklangan${count ? ` (${count} fayl)` : ""}. Internetsiz ham ochiladi.`
               : "Barcha darslar, daraja testi va mock imtihonlarni telefonga yuklab oling — keyin internetsiz ham ishlaydi."}
           </div>
-          <div style={{ fontSize: 11, color: "#8a82a8", marginTop: 4 }}>AI ustoz va yangi onlayn ma’lumotlar internet talab qiladi.</div>
+          <div style={{ fontSize: 11, color: "#8a82a8", marginTop: 4 }}>
+            AI ustoz va yangi onlayn ma’lumotlar internet talab qiladi.
+          </div>
         </div>
       </div>
       <button
@@ -131,13 +139,9 @@ export default function OfflinePack() {
           <>
             <Loader2 size={15} /> Yuklanmoqda…
           </>
-        ) : state === "done" ? (
-          <>
-            <Download size={15} /> Yangilash
-          </>
         ) : (
           <>
-            <Download size={15} /> Yuklab olish
+            <Download size={15} /> {state === "done" ? "Yangilash" : "Yuklab olish"}
           </>
         )}
       </button>
