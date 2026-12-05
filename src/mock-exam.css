@@ -1,0 +1,255 @@
+.mx-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+.mx-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.mx-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #160f2b;
+  border: 1px solid #33245a;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+}
+.mx-timer.low {
+  border-color: #ff6b6b;
+  color: #ffb4b4;
+}
+.mx-steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0 18px;
+}
+.mx-step {
+  flex: 1 1 74px;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: #150e28;
+  border: 1px solid #2a1d47;
+  color: #8a82a8;
+}
+.mx-step.on {
+  background: #a5ff32;
+  color: #0e0a1c;
+  border-color: #a5ff32;
+  font-weight: 700;
+}
+.mx-step.done {
+  color: #a5ff32;
+  border-color: #3f6a22;
+}
+.mx-card {
+  background: #160f2b;
+  border: 1px solid #33245a;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.mx-card h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.mx-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #bdb6d4;
+}
+.mx-q {
+  margin-top: 16px;
+}
+.mx-q b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.mx-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #1d1436;
+  border: 1px solid #3a2a63;
+  color: #eae6f6;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-family: inherit;
+}
+.mx-opt.sel {
+  background: #26311a;
+  border-color: #a5ff32;
+  color: #f2ffe0;
+}
+.mx-opt.ok {
+  background: #16301f;
+  border-color: #4ade80;
+  color: #d7ffe4;
+}
+.mx-opt.bad {
+  background: #33161c;
+  border-color: #ff6b6b;
+  color: #ffd9d9;
+}
+.mx-passage {
+  background: #120c22;
+  border: 1px solid #2c1f4c;
+  border-radius: 14px;
+  padding: 16px;
+  line-height: 1.8;
+  font-size: 14.5px;
+  color: #d8d2e8;
+  white-space: pre-wrap;
+  margin-top: 12px;
+}
+.mx-textarea {
+  width: 100%;
+  min-height: 240px;
+  background: #120c22;
+  border: 1px solid #2c1f4c;
+  border-radius: 14px;
+  padding: 14px;
+  color: #eee;
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.7;
+  resize: vertical;
+  margin-top: 12px;
+  box-sizing: border-box;
+}
+.mx-input {
+  width: 100%;
+  min-height: 74px;
+  background: #120c22;
+  border: 1px solid #2c1f4c;
+  border-radius: 12px;
+  padding: 12px;
+  color: #eee;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+.mx-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #9b93b8;
+  margin-top: 8px;
+}
+.mx-band {
+  font-size: 46px;
+  font-weight: 800;
+  color: #a5ff32;
+  line-height: 1;
+}
+.mx-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.mx-kpi {
+  background: #120c22;
+  border: 1px solid #2c1f4c;
+  border-radius: 12px;
+  padding: 12px;
+}
+.mx-kpi small {
+  display: block;
+  font-size: 10px;
+  color: #8a82a8;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.mx-kpi b {
+  font-size: 19px;
+}
+.mx-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.mx-list {
+  display: grid;
+  gap: 10px;
+}
+.mx-row {
+  border: 1px solid #33245a;
+  border-radius: 14px;
+  padding: 14px;
+  background: #160f2b;
+}
+.mx-row small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #9b93b8;
+  margin-bottom: 4px;
+}
+.mx-row.fixed {
+  opacity: 0.55;
+}
+.mx-empty {
+  padding: 26px;
+  text-align: center;
+  color: #9b93b8;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.mx-check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 6px 0;
+  color: #d8d2e8;
+}
+.mx-check span.dot {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+.mx-warn {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #ffe6a8;
+  background: #2a2210;
+  border: 1px solid #5a4a1e;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .mx-card {
+    padding: 14px;
+  }
+  .mx-band {
+    font-size: 34px;
+  }
+}
