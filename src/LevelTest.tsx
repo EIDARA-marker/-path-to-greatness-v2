@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { logMistake } from "./lib/mistakes";
 import { ArrowLeft, CheckCircle2, RotateCcw, Trophy, XCircle } from "lucide-react";
 
 type Q = { level: string; q: string; options: string[]; answer: number };
@@ -126,6 +127,23 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
     setAnswers({});
     setDone(false);
   };
+
+  useEffect(() => {
+    if (!done) return;
+    quiz.forEach((item, i) => {
+      const picked = answers[i];
+      if (picked === undefined || picked === item.answer) return;
+      logMistake({
+        source: "Daraja testi",
+        level: item.level,
+        question: item.q,
+        options: item.options,
+        answer: item.options[item.answer],
+        picked: item.options[picked],
+        explanationUz: "To‘g‘ri javob: " + item.options[item.answer]
+      });
+    });
+  }, [done, quiz, answers]);
 
   if (done) {
     return (

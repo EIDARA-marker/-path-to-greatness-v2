@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Headphones, Pause, Play, RotateCcw, Square, Volume2, CheckCircle2 } from "lucide-react";
+import { logMistake } from "./lib/mistakes";
 
 type Question = { q: string; choices: string[]; answer: number; explanationUz: string };
 type Task = { id: string; level: string; title: string; transcript: string; questions: Question[] };
@@ -170,6 +171,22 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
       </div>
     );
 
+  const check = () => {
+    setDone(true);
+    task.questions.forEach((question, i) => {
+      if (answers[i] === question.answer) return;
+      logMistake({
+        source: "Listening",
+        level: task.level,
+        question: question.q,
+        options: question.choices,
+        answer: question.choices[question.answer],
+        picked: typeof answers[i] === "number" ? question.choices[answers[i]] : undefined,
+        explanationUz: question.explanationUz
+      });
+    });
+  };
+
   const passed = score === task.questions.length;
   return (
     <div className="content narrow">
@@ -207,7 +224,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
           ))}
         </div>
         {!done ? (
-          <button className="lime full" disabled={Object.keys(answers).length !== task.questions.length} onClick={() => setDone(true)}>Javoblarni tekshirish</button>
+          <button className="lime full" disabled={Object.keys(answers).length !== task.questions.length} onClick={check}>Javoblarni tekshirish</button>
         ) : (
           <div className="notice" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <b>{passed ? "🎉 Ajoyib! Barcha javoblar to‘g‘ri." : `Natija: ${score}/${task.questions.length}`}</b>

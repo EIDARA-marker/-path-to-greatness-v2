@@ -5,6 +5,7 @@ import mock6 from "./data/readingMocks6.json";
 import mock7 from "./data/readingMocks7.json";
 import mock8 from "./data/readingMocks8.json";
 import "./reading-exam.css";
+import {logMistake} from "./lib/mistakes";
 
 export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];answer:string};
 export type ExamPart={number:number;title:string;instruction:string;passage?:string;optionsTitle?:string;options?:{key:string;text:string}[];texts?:{key:string;title:string;body:string}[];items:ExamItem[]};
@@ -69,6 +70,16 @@ export default function ReadingExam({onBack}:Props){
   });
   return {correct,total,percent:total?Math.round(correct/total*100):0,perPart};
  },[active,answers]);
+
+ useEffect(()=>{
+  if(!submitted||!active)return;
+  active.parts.forEach(part=>part.items.forEach(item=>{
+   const given=answers[item.n];
+   if(isCorrect(item,given))return;
+   const correctAnswer=String(item.answer).split("|")[0];
+   logMistake({source:"Reading imtihoni",level:"Multilevel",question:item.text,options:item.choices,answer:correctAnswer,picked:given,explanationUz:part.title+" · To‘g‘ri javob: "+correctAnswer});
+  }));
+ },[submitted,active,answers]);
 
  if(!active)return <div className="rex-hub">
   <div className="rex-hub-head">
