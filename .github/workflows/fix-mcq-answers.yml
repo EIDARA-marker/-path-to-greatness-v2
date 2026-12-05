@@ -1,0 +1,39 @@
+name: fix-mcq-answers
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    if: ${{ !contains(github.event.head_commit.message, '[lvlup-bot]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch answer checking
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("src/ReadingExam.tsx")
+          t = p.read_text(encoding="utf-8")
+          a = '  const accepted=String(item.answer).split("|").map(norm);'
+          b = '  return accepted.includes(norm(value));'
+          assert t.count(a) == 1, t.count(a)
+          assert t.count(b) == 1, t.count(b)
+          t = t.replace(a, a + '\n  const picked=item.choices&&/^[A-J]$/.test(value)?(item.choices[value.charCodeAt(0)-65]??value):value;')
+          t = t.replace(b, '  return accepted.includes(norm(value))||accepted.includes(norm(picked));')
+          p.write_text(t, encoding="utf-8")
+          print("ok")
+          PY
+      - name: Commit and clean up
+        run: |
+          git config user.name lvlup-bot
+          git config user.email lvlup-bot@users.noreply.github.com
+          git add src/ReadingExam.tsx
+          git rm -q .github/workflows/fix-mcq-answers.yml
+          git commit -m "Accept both letter and text answers in reading multiple choice [lvlup-bot]"
+          git push
