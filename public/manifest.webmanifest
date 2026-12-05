@@ -1,0 +1,12 @@
+{
+  "name": "LVLUP — Learn English. Level Up.",
+  "short_name": "LVLUP",
+  "description": "O‘zbek tilida ingliz tili: CEFR, IELTS, mock imtihonlar va AI ustoz.",
+  "lang": "uz",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080716",
+  "theme_color": "#080716"
+}
