@@ -18,6 +18,7 @@ const WritingPractice=lazy(()=>import("./WritingPractice"));
 const ListeningPractice=lazy(()=>import("./ListeningPractice"));
 const OutcomeHub=lazy(()=>import("./OutcomeHub"));
 const LevelTest=lazy(()=>import("./LevelTest"));
+const OfflinePack=lazy(()=>import("./OfflinePack"));
 const AdminPanel=lazy(()=>import("./AdminPanel"));
 import reviewData from "./data/reviewSystem.json";
 import examSkills from "./data/examSkillsBank.json";
@@ -32,7 +33,7 @@ const [isAdmin,setIsAdmin]=useState(false);useEffect(()=>{let live=true;(async()
 {!homeGroup?<><section className="hero home-hero"><div className="herotxt"><small>PATH TO GREATNESS 2 · ENGLISH LEARNING</small><h1>Learn English.<br/><em>One step at a time.</em></h1><p>Bilimingizni bosqichma-bosqich rivojlantiring. Kerakli yo‘nalishni tanlang.</p><button className="lime" onClick={()=>setHomeGroup("learning")}>O‘rganishni boshlash <ChevronRight/></button></div></section>
 <section className="home-summary"><div><span>✦</span><b>Shaxsiy o‘quv yo‘lingiz</b><small>O‘zingizga kerakli bo‘limni tanlang</small></div><div><b>Learning path</b><small>CEFR · IELTS · Daily practice</small></div></section>
 <section className="cefr-picker"><div className="cefr-picker-head"><small>MENING DARAJAM</small><h2>{grammarLevel==="All"?"Darajangizni aniqlang":"Sizning darajangiz: "+grammarLevel}</h2><p>Qisqa test o‘tib darajangizni aniqlang. Darslar shu darajagacha ochiladi, har safar boshqa savollar.</p></div><div className="cefr-picker-row"><button className="on" onClick={()=>go("LevelTest")}><b>Test</b><small>Daraja testi</small></button></div></section>
-<button className="outcome-entry" onClick={()=>go("Passport")}><span className="outcome-entry-icon">🛂</span><div><small>ENGLISH PASSPORT · NATIJA YO‘LI</small><h3>Darajangizni isbotlang — ish, grant va universitetga yo‘l</h3><p>Passport, natija yo‘li va sertifikat bir joyda.</p></div><ChevronRight/></button>
+<button className="outcome-entry" onClick={()=>go("Passport")}><span className="outcome-entry-icon">🛂</span><div><small>ENGLISH PASSPORT · NATIJA YO‘LI</small><h3>Darajangizni isbotlang — ish, grant va universitetga yo‘l</h3><p>Passport, natija yo‘li va sertifikat bir joyda.</p></div><ChevronRight/></button><OfflinePack/>
 <section className="home-group-grid">
 <button className="home-group-card learning" onClick={()=>setHomeGroup("learning")}><span className="group-icon">📚</span><small>01 · FOUNDATION</small><h2>O‘rganish</h2><p>Vocabulary va Grammar — bilim asoslari.</p><b>2 ta bo‘lim <ChevronRight/></b></button>
 <button className="home-group-card skills" onClick={()=>setHomeGroup("skills")}><span className="group-icon">✍️</span><small>02 · FOUR SKILLS</small><h2>Ko‘nikmalar</h2><p>Reading, Writing, Speaking va takrorlash.</p><b>4 ta bo‘lim <ChevronRight/></b></button>
