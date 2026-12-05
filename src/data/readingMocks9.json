@@ -1,0 +1,117 @@
+{
+  "id": "mock9",
+  "title": "Reading full mock test 9 — Travel and cities",
+  "durationMin": 60,
+  "parts": [
+    {
+      "number": 1,
+      "title": "Bo‘shliqlarni to‘ldirish",
+      "instruction": "Read the text below and fill in the gaps (1–6) with ONE WORD from the passage.",
+      "passage": "THE TRANS-SIBERIAN RAILWAY\n\n\nThe Trans-Siberian Railway is the longest railway in the world. It runs from Moscow to Vladivostok and crosses eight time zones. The journey takes about six days, and passengers can travel in first class, second class or a cheaper open carriage. The line was built between 1891 and 1916, and it changed the economy of Siberia by making it possible to move goods quickly. Today the train carries both tourists and local people, and many travellers say the best part of the trip is the view of Lake Baikal.",
+      "items": [
+        { "n": 1, "kind": "gap", "text": "The Trans-Siberian Railway is the ______ railway in the world.", "answer": "longest" },
+        { "n": 2, "kind": "gap", "text": "It runs from Moscow to ______.", "answer": "Vladivostok" },
+        { "n": 3, "kind": "gap", "text": "The journey takes about ______ days.", "answer": "six" },
+        { "n": 4, "kind": "gap", "text": "The railway crosses eight time ______.", "answer": "zones" },
+        { "n": 5, "kind": "gap", "text": "The line made it possible to move ______ quickly.", "answer": "goods" },
+        { "n": 6, "kind": "gap", "text": "Many travellers enjoy the view of Lake ______.", "answer": "Baikal" }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Matn va holatlarni moslashtirish",
+      "instruction": "Read the eight short texts about travel (7–14) and choose the statement A–J that matches each one. There are more statements than texts.",
+      "optionsTitle": "Statements A–J",
+      "options": [
+        { "key": "A", "text": "You want to learn how to prepare a local dish." },
+        { "key": "B", "text": "You enjoy walking in the mountains." },
+        { "key": "C", "text": "You are interested in a lake that has almost disappeared." },
+        { "key": "D", "text": "You want to see how fabric is produced by hand." },
+        { "key": "E", "text": "You would like to sleep in a traditional tent." },
+        { "key": "F", "text": "You want to buy fresh produce at a market." },
+        { "key": "G", "text": "You prefer to travel cheaply and meet local people." },
+        { "key": "H", "text": "You are interested in ancient architecture." },
+        { "key": "I", "text": "You want to see a famous collection of paintings." },
+        { "key": "J", "text": "You are looking for a beach holiday." }
+      ],
+      "texts": [
+        { "key": "7", "title": "The night train to Nukus", "body": "The cheapest way to cross the desert is the sleeper train. Tickets cost less than a bus fare, and passengers share tea and stories in the corridor. Nobody is in a hurry, and by morning everyone in the carriage knows each other’s names." },
+        { "key": "8", "title": "Walking in the Chimgan mountains", "body": "Paths leave the village and climb through juniper trees to a ridge with a wide view of the valley. The walk takes about four hours, and in winter the same slopes are used for skiing." },
+        { "key": "9", "title": "Bukhara’s old town", "body": "Narrow streets pass madrasahs, domed bazaars and a fortress that is more than a thousand years old. The buildings are made of baked brick, and their decoration has survived centuries of heat and wind." },
+        { "key": "10", "title": "A cooking class in Samarkand", "body": "In a small courtyard kitchen, a family shows visitors how to prepare plov. Guests chop carrots, measure rice and learn why the pot must never be stirred too often. At the end, everybody eats what they have made." },
+        { "key": "11", "title": "The Aral Sea tour", "body": "A day trip from Nukus leads to a shore that is now dry land. Rusting ships stand far from the water, and the guide explains how the lake shrank after the rivers were diverted for farming." },
+        { "key": "12", "title": "Silk workshop in Margilan", "body": "In this workshop the whole process is visible: threads are dyed, stretched and woven on wooden looms. The famous atlas pattern is made by hand, and no two pieces are exactly the same." },
+        { "key": "13", "title": "Desert camp near Ayaz Kala", "body": "Guests sleep in yurts under a sky full of stars. Dinner is cooked over a fire, and in the evening a local musician plays the dutar until the fire burns down." },
+        { "key": "14", "title": "Sunday bazaar in Tashkent", "body": "Farmers bring melons, grapes, tomatoes and spices from the surrounding villages. Traders offer small pieces to taste, and the busiest stalls are those with the sweetest fruit." }
+      ],
+      "items": [
+        { "n": 7, "kind": "letter", "text": "Which statement matches text 7 (The night train to Nukus)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" },
+        { "n": 8, "kind": "letter", "text": "Which statement matches text 8 (Walking in the Chimgan mountains)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" },
+        { "n": 9, "kind": "letter", "text": "Which statement matches text 9 (Bukhara’s old town)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+        { "n": 10, "kind": "letter", "text": "Which statement matches text 10 (A cooking class in Samarkand)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+        { "n": 11, "kind": "letter", "text": "Which statement matches text 11 (The Aral Sea tour)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "C" },
+        { "n": 12, "kind": "letter", "text": "Which statement matches text 12 (Silk workshop in Margilan)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+        { "n": 13, "kind": "letter", "text": "Which statement matches text 13 (Desert camp near Ayaz Kala)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+        { "n": 14, "kind": "letter", "text": "Which statement matches text 14 (Sunday bazaar in Tashkent)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "F" }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Sarlavhalarni tanlash",
+      "instruction": "Read the text about places along the old Silk Road and choose the correct heading for each paragraph (15–20) from the list of headings below. There are more headings than paragraphs.",
+      "optionsTitle": "Headings A–J",
+      "options": [
+        { "key": "A", "text": "A city that grew rich from trade" },
+        { "key": "B", "text": "A market that never closes" },
+        { "key": "C", "text": "A fortress built to protect travellers" },
+        { "key": "D", "text": "A centre of paper production" },
+        { "key": "E", "text": "A town famous for its pottery" },
+        { "key": "F", "text": "A mountain pass used by caravans" },
+        { "key": "G", "text": "A city destroyed by an earthquake" },
+        { "key": "H", "text": "A place where different faiths met" },
+        { "key": "I", "text": "A lake used for transport" },
+        { "key": "J", "text": "A modern capital with ancient roots" }
+      ],
+      "passage": "PLACES ALONG THE OLD SILK ROAD\n\n15. Kashgar was one of the busiest trading cities on the Silk Road. Caravans from China, Persia and India met there, and the markets sold silk, tea and horses. The taxes paid by merchants made the city wealthy, and its rulers built fine buildings with the money.\n16. The paper makers of Samarkand learned their skill from Chinese craftsmen. Their paper was famous across the Islamic world and gradually replaced expensive parchment in libraries and courts, so knowledge became cheaper to copy.\n17. High in the mountains, the Bedel Pass was used for centuries by caravans moving between China and Central Asia. The route was steep and dangerous, and many travellers did not survive the winter crossing.\n18. In the town of Rishton, families have shaped clay for generations. The blue patterns on their bowls and plates are made with a mixture of minerals found only in the surrounding hills.\n19. The city of Merv stood at the crossing of several trade routes, and its libraries attracted scholars from many countries. Muslims, Christians and Jews studied and argued there, and the city became known for its tolerance as much as for its wealth.\n20. Tashkent began as a small settlement near a river and slowly grew into a major city. Today it is the capital of Uzbekistan, and its old mosques stand beside modern towers and wide avenues.",
+      "items": [
+        { "n": 15, "kind": "letter", "text": "Choose the correct heading for paragraph 15.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+        { "n": 16, "kind": "letter", "text": "Choose the correct heading for paragraph 16.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+        { "n": 17, "kind": "letter", "text": "Choose the correct heading for paragraph 17.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "F" },
+        { "n": 18, "kind": "letter", "text": "Choose the correct heading for paragraph 18.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+        { "n": 19, "kind": "letter", "text": "Choose the correct heading for paragraph 19.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+        { "n": 20, "kind": "letter", "text": "Choose the correct heading for paragraph 20.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "J" }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Matnni tushunish",
+      "instruction": "Read the text for questions 21–29. For 21–24 choose the correct answer A, B, C or D. For 25–29 decide if the statement is True, False or No Information.",
+      "passage": "WHY WE TRAVEL\n\n\nFor most of history, travel was a necessity rather than a pleasure. People moved to find food, to trade or to escape danger. Only in the nineteenth century did tourism become common, when railways made it possible for ordinary families to visit the seaside for a day. Today millions of people travel for pleasure every year.\n\nResearchers say that the anticipation of a trip often makes people happier than the holiday itself, because planning gives us something to look forward to. However, the growth of tourism has also created problems. Popular cities suffer from traffic, rubbish and rising rents, and some residents now ask for limits on visitors.\n\nSome travellers are choosing slower trips by train, staying longer in one place and spending money with local families. These tourists often say they return home with better memories than those who visit five cities in a week.",
+      "items": [
+        { "n": 21, "kind": "mcq", "text": "How is travel described for most of history?", "choices": ["As a pleasure", "As a necessity", "As a hobby", "As a punishment"], "answer": "As a necessity" },
+        { "n": 22, "kind": "mcq", "text": "When did tourism become common?", "choices": ["In ancient times", "In the nineteenth century", "After 1950", "In the last ten years"], "answer": "In the nineteenth century" },
+        { "n": 23, "kind": "mcq", "text": "According to researchers, what makes people happy before a trip?", "choices": ["Packing bags", "The anticipation of the trip", "Buying souvenirs", "Reading maps"], "answer": "The anticipation of the trip" },
+        { "n": 24, "kind": "mcq", "text": "What problem does the text mention in popular cities?", "choices": ["Too many museums", "Traffic, rubbish and rising rents", "Cold weather", "Expensive restaurants"], "answer": "Traffic, rubbish and rising rents" },
+        { "n": 25, "kind": "tfng", "text": "In the past, most travel was for pleasure.", "choices": ["True", "False", "No Information"], "answer": "False" },
+        { "n": 26, "kind": "tfng", "text": "Railways helped ordinary families to travel.", "choices": ["True", "False", "No Information"], "answer": "True" },
+        { "n": 27, "kind": "tfng", "text": "Tourism has caused problems in some cities.", "choices": ["True", "False", "No Information"], "answer": "True" },
+        { "n": 28, "kind": "tfng", "text": "All travellers now prefer slow trips.", "choices": ["True", "False", "No Information"], "answer": "False" },
+        { "n": 29, "kind": "tfng", "text": "Slow travellers spend more money than fast travellers in local shops.", "choices": ["True", "False", "No Information"], "answer": "No Information" }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Bo‘shliqlar va tanlov",
+      "instruction": "Read the text for questions 30–35. For 30–33 fill in the missing information (no more than ONE WORD). For 34–35 choose the best option A, B, C or D.",
+      "passage": "AIRPORT DESIGN\n\n\nModern airports are designed to move large numbers of people quickly. Signs use simple pictures instead of long sentences, because passengers may not speak the local language. Gates are placed far apart so that several planes can be served at the same time, and moving walkways help travellers with heavy bags. Security checks are slow but necessary, and airports now use machines that scan luggage in seconds.\n\nSome designers believe that airports should also be pleasant places, with gardens, quiet rooms and good food, because passengers often wait for hours.",
+      "items": [
+        { "n": 30, "kind": "gap", "text": "Signs use simple ______ instead of long sentences.", "answer": "pictures" },
+        { "n": 31, "kind": "gap", "text": "Gates are placed far apart so that several ______ can be served.", "answer": "planes" },
+        { "n": 32, "kind": "gap", "text": "Moving walkways help travellers with heavy ______.", "answer": "bags" },
+        { "n": 33, "kind": "gap", "text": "Passengers often wait for ______.", "answer": "hours" },
+        { "n": 34, "kind": "mcq", "text": "Why do airports use pictures on signs?", "choices": ["Because they are cheaper", "Because passengers may not speak the local language", "Because text is difficult to print", "Because children like them"], "answer": "Because passengers may not speak the local language" },
+        { "n": 35, "kind": "mcq", "text": "What do some designers want airports to be like?", "choices": ["Only functional", "Pleasant places with gardens and quiet rooms", "Smaller", "Cheaper"], "answer": "Pleasant places with gardens and quiet rooms" }
+      ]
+    }
+  ]
+}
