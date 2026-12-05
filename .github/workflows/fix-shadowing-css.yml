@@ -1,0 +1,62 @@
+name: fix-shadowing-css
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  css:
+    if: ${{ !contains(github.event.head_commit.message, '[lvlup-bot]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append styles
+        run: |
+          cat >> src/shadowing.css <<'CSS'
+
+          .sh-heard textarea,
+          .sh-answer textarea {
+            display: block;
+            width: 100%;
+            min-height: 84px;
+            margin-top: 8px;
+            padding: 12px;
+            box-sizing: border-box;
+            background: #120c22;
+            border: 1px solid #2c1f4c;
+            border-radius: 12px;
+            color: #eee;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+          }
+          .sh-heard textarea:focus,
+          .sh-answer textarea:focus {
+            outline: none;
+            border-color: #a5ff32;
+          }
+          @media (max-width: 560px) {
+            .sh-wrap {
+              padding: 0 4px 96px;
+            }
+            .sh-actions {
+              gap: 8px;
+            }
+            .sh-actions button {
+              flex: 1 1 140px;
+              justify-content: center;
+            }
+          }
+          CSS
+      - name: Commit and clean up
+        run: |
+          git config user.name lvlup-bot
+          git config user.email lvlup-bot@users.noreply.github.com
+          git add src/shadowing.css
+          git rm -q .github/workflows/fix-shadowing-css.yml
+          git commit -m "Fix shadowing input styles on mobile [lvlup-bot]"
+          git push
