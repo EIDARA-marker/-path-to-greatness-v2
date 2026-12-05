@@ -1,0 +1,366 @@
+.sh-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+.sh-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 12px;
+}
+.sh-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #150e28;
+  border: 1px solid #2a1d47;
+  color: #bdb6d4;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sh-tabs button.on {
+  background: #a5ff32;
+  border-color: #a5ff32;
+  color: #0e0a1c;
+  font-weight: 700;
+}
+.sh-card {
+  background: #160f2b;
+  border: 1px solid #33245a;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.sh-card h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.sh-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #bdb6d4;
+}
+.sh-accent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.sh-accent-row > small {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #8a82a8;
+}
+.sh-accent-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sh-accent-buttons button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #1d1436;
+  border: 1px solid #3a2a63;
+  color: #eae6f6;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sh-accent-buttons button.on {
+  background: #26311a;
+  border-color: #a5ff32;
+  color: #f2ffe0;
+  font-weight: 700;
+}
+.sh-tip {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #d8d2e8;
+  background: #120c22;
+  border: 1px dashed #3a2a63;
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+.sh-tip b {
+  color: #a5ff32;
+}
+.sh-line-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.sh-line-head small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #9b93b8;
+}
+.sh-counter {
+  font-size: 11px;
+  color: #8a82a8;
+  border: 1px solid #33245a;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.sh-line {
+  font-size: 21px;
+  line-height: 1.55;
+  color: #f3f0fb;
+  margin: 12px 0 6px !important;
+  font-weight: 600;
+}
+.sh-word.ok {
+  color: #a5ff32;
+}
+.sh-word.bad {
+  color: #ffb4b4;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #ff6b6b;
+}
+.sh-uz {
+  font-size: 13px !important;
+  color: #9b93b8 !important;
+}
+.sh-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+.sh-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 11px;
+  background: #1d1436;
+  border: 1px solid #3a2a63;
+  color: #eae6f6;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sh-actions button.lime {
+  background: #a5ff32;
+  border-color: #a5ff32;
+  color: #0e0a1c;
+  font-weight: 700;
+}
+.sh-actions button.danger {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  color: #2a0b0b;
+  font-weight: 700;
+}
+.sh-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sh-mini {
+  font-size: 11px;
+  color: #8a82a8;
+}
+.sh-notice {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ffe6a8;
+  background: #2a2210;
+  border: 1px solid #5a4a1e;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.sh-heard {
+  margin-top: 14px;
+}
+.sh-heard > small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8a82a8;
+}
+.sh-result {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #120c22;
+  border: 1px solid #2c1f4c;
+}
+.sh-result.ok {
+  border-color: #3f6a22;
+}
+.sh-result.mid {
+  border-color: #6a5a22;
+}
+.sh-result.bad {
+  border-color: #6a2a2a;
+}
+.sh-score {
+  flex: 0 0 auto;
+  text-align: center;
+}
+.sh-score b {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+  color: #a5ff32;
+}
+.sh-result.mid .sh-score b {
+  color: #ffd166;
+}
+.sh-result.bad .sh-score b {
+  color: #ffb4b4;
+}
+.sh-score small {
+  font-size: 10px;
+  color: #8a82a8;
+  letter-spacing: 0.08em;
+}
+.sh-result-text b {
+  font-size: 14px;
+}
+.sh-result-text p {
+  font-size: 12.5px;
+  color: #bdb6d4;
+  margin-top: 4px !important;
+}
+.sh-missed {
+  color: #ffd9a8 !important;
+}
+.sh-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+.sh-stats > div {
+  background: #120c22;
+  border: 1px solid #2c1f4c;
+  border-radius: 12px;
+  padding: 12px;
+}
+.sh-stats small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8a82a8;
+  margin-bottom: 4px;
+}
+.sh-stats b {
+  font-size: 19px;
+}
+.sh-history {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.sh-history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #bdb6d4;
+  border-bottom: 1px solid #241a3d;
+  padding-bottom: 6px;
+}
+.sh-history-row span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-history-row b.ok {
+  color: #a5ff32;
+}
+.sh-history-row b.mid {
+  color: #ffd166;
+}
+.sh-history-row b.bad {
+  color: #ffb4b4;
+}
+.sh-history-row small {
+  color: #8a82a8;
+}
+.sh-chat {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+.sh-bubble {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 88%;
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.sh-bubble p {
+  font-size: 13.5px !important;
+  line-height: 1.6;
+  color: #eae6f6 !important;
+  margin: 0 !important;
+}
+.sh-bubble.ai {
+  background: #1d1436;
+  border: 1px solid #3a2a63;
+  border-bottom-left-radius: 4px;
+}
+.sh-bubble.me {
+  margin-left: auto;
+  background: #26311a;
+  border: 1px solid #3f6a22;
+  border-bottom-right-radius: 4px;
+  justify-content: flex-end;
+}
+.sh-avatar {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #a5ff32;
+  color: #0e0a1c;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sh-speak {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: #a5ff32;
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+}
+.sh-answer {
+  margin-top: 16px;
+  border-top: 1px solid #241a3d;
+  padding-top: 8px;
+}
+.sh-summary h2 {
+  margin: 0 0 10px;
+}
+.sh-summary p {
+  margin-top: 12px !important;
+}
+@media (max-width: 560px) {
+  .sh-card {
+    padding: 14px;
+  }
+  .sh-line {
+    font-size: 18px;
+  }
+  .sh-bubble {
+    max-width: 100%;
+  }
+}
