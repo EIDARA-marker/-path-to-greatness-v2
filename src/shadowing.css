@@ -399,3 +399,40 @@
     justify-content: center;
   }
 }
+
+.sh-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.sh-topics button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #150e28;
+  border: 1px solid #2a1d47;
+  color: #bdb6d4;
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.sh-topics button small {
+  font-size: 10px;
+  color: #8a82a8;
+  background: #241a3d;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.sh-topics button.on {
+  background: #26311a;
+  border-color: #a5ff32;
+  color: #f2ffe0;
+  font-weight: 700;
+}
+.sh-topics button.on small {
+  background: #a5ff32;
+  color: #0e0a1c;
+}

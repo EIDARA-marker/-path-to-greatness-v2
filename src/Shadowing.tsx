@@ -11,6 +11,7 @@ import {
   Volume2
 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
+import { LINES, TOPICS, type Topic } from "./data/shadowing";
 import "./shadowing.css";
 
 type Accent = { id: string; label: string; flag: string; tip: string };
@@ -33,109 +34,6 @@ const ACCENTS: Accent[] = [
     label: "Avstraliya",
     flag: "🇦🇺",
     tip: "Avstraliya talaffuzida “ay” tovushi “oy”ga yaqinlashadi: day → /dɔɪ/. Gaplar oxirida ohang ko‘tariladi."
-  }
-];
-
-type Line = { text: string; uz: string; focus: string; tip: string; level: string };
-
-const LINES: Line[] = [
-  {
-    text: "I think this weather is rather wonderful.",
-    uz: "Menimcha, bu ob-havo juda ajoyib.",
-    focus: "TH tovushi",
-    tip: "“th” da til uchlari tish orasidan biroz chiqadi. “t” yoki “s” demang — havo til ustidan chiqadi.",
-    level: "B1"
-  },
-  {
-    text: "The three brothers thanked their mother for the birthday cake.",
-    uz: "Uch aka onalariga tug‘ilgan kun torti uchun rahmat aytdi.",
-    focus: "TH · uchtasi ketma-ket",
-    tip: "Bir gapda bir nechta “th” bor. Sekin ayting: the — three — brothers — thanked — their — mother.",
-    level: "A2"
-  },
-  {
-    text: "We were very worried about the weather in the west.",
-    uz: "Biz g‘arbdagi ob-havodan juda xavotirda edik.",
-    focus: "V va W farqi",
-    tip: "“v” da yuqori tish pastki labga tegadi. “w” da lablar dumaloq, tish tegilmaydi: very ≠ worry.",
-    level: "B1"
-  },
-  {
-    text: "She watched the film, laughed a lot and talked about it all evening.",
-    uz: "U filmni ko‘rdi, ko‘p kuldi va butun oqshom bu haqda gapirdi.",
-    focus: "–ed oxirlari",
-    tip: "watched → /t/, laughed → /t/, talked → /t/. “watched”da oxirgi bo‘g‘in qo‘shilmaydi.",
-    level: "B1"
-  },
-  {
-    text: "I’d rather work harder than worry about the whole world.",
-    uz: "Men butun dunyo haqida xavotirlangandan ko‘ra ko‘proq ishlashni afzal ko‘raman.",
-    focus: "R va bog‘lanish",
-    tip: "Britan variantida “harder” oxiridagi “r” aytilmaydi. “I’d rather” bir nafasda, bog‘lab aytiladi.",
-    level: "B2"
-  },
-  {
-    text: "Could you pass me a bottle of water, please?",
-    uz: "Menga bir shisha suv uzata olasizmi?",
-    focus: "T · kundalik ohang",
-    tip: "Amerika variantida “water” → “wodder”. Savol oxirida ohang ko‘tariladi.",
-    level: "A2"
-  },
-  {
-    text: "He lives in a small village near the river.",
-    uz: "U daryo yaqinidagi kichik qishloqda yashaydi.",
-    focus: "V va W",
-    tip: "“village” — “v” bilan boshlanadi. “lives” oxirida ham “v” eshitiladi, “f” emas.",
-    level: "A2"
-  },
-  {
-    text: "Please sit on this seat and keep the sheet clean.",
-    uz: "Iltimos, shu o‘rindiqqa o‘tiring va choyshabni toza saqlang.",
-    focus: "Uzun va qisqa I",
-    tip: "seat — uzun /iː/, sit — qisqa /ɪ/. “sheet” va “seat”da lablar biroz yoyiladi.",
-    level: "A2"
-  },
-  {
-    text: "I would have finished it if I had had more time.",
-    uz: "Agar vaqtim ko‘proq bo‘lganida, buni tugatgan bo‘lardim.",
-    focus: "Qisqartmalar",
-    tip: "“I would have” → “I would’ve”. Tabiiy nutqda “have” deyarli “v” bo‘lib qoladi.",
-    level: "B2"
-  },
-  {
-    text: "Not everybody can understand the difference between these two sounds.",
-    uz: "Har kim ham bu ikki tovush orasidagi farqni tushuna olmaydi.",
-    focus: "Bog‘lanish (linking)",
-    tip: "“Not everybody” → “no-tevrybody”. So‘zlar orasida to‘xtamang, bir-biriga ulang.",
-    level: "B2"
-  },
-  {
-    text: "What are you going to do about it?",
-    uz: "Bu haqda nima qilmoqchisiz?",
-    focus: "Tabiiy tezlik",
-    tip: "Tabiiy nutqda “what are you” → “whatcha”, “going to” → “gonna”. Avval aniq, keyin tez ayting.",
-    level: "A2"
-  },
-  {
-    text: "The results were surprising, but the researchers were not surprised.",
-    uz: "Natijalar hayratlanarli edi, lekin tadqiqotchilar hayratlanmadi.",
-    focus: "Urg‘u (stress)",
-    tip: "“surprising”da urg‘u ikkinchi bo‘g‘inda: sur-PRI-sing. “surprised” qisqaroq aytiladi.",
-    level: "C1"
-  },
-  {
-    text: "I’m going to apply for a scholarship next autumn.",
-    uz: "Kelasi kuzda stipendiyaga hujjat topshiraman.",
-    focus: "Ohang (intonatsiya)",
-    tip: "“I’m going to” bir blok bo‘lib aytiladi. Gap oxirida ohang tushadi, chunki bu xabar.",
-    level: "B1"
-  },
-  {
-    text: "Honestly, I’d never thought about it in that way before.",
-    uz: "Rostini aytsam, avval bu haqda hech shunday o‘ylamagan edim.",
-    focus: "Ohang va pauza",
-    tip: "“Honestly”dan keyin qisqa pauza qiling. Qolgan gap bir tekis, oxiriga tomon pasayadi.",
-    level: "B2"
   }
 ];
 
@@ -374,11 +272,16 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
   });
   const [rate, setRate] = useState(0.9);
   const [index, setIndex] = useState(0);
+  const [topic, setTopic] = useState<Topic | "Barchasi">("Barchasi");
   const [checked, setChecked] = useState<{ score: number; ok: boolean[]; heard: string[] } | null>(null);
   const [history, setHistory] = useState<HistoryRow[]>(() => readHistory());
 
   const accent = ACCENTS.find((item) => item.id === accentId) || ACCENTS[0];
-  const line = LINES[index];
+  const lines = useMemo(
+    () => (topic === "Barchasi" ? LINES : LINES.filter((item) => item.topic === topic)),
+    [topic]
+  );
+  const line = lines[index % lines.length];
   const targetWords = useMemo(() => tokenize(line.text), [line]);
   const voice = useVoice(accent.id);
 
@@ -433,7 +336,14 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
   const next = () => {
     voice.reset();
     setChecked(null);
-    setIndex((value) => (value + 1) % LINES.length);
+    setIndex((value) => (value + 1) % lines.length);
+  };
+
+  const changeTopic = (nextTopic: Topic | "Barchasi") => {
+    voice.reset();
+    setChecked(null);
+    setIndex(0);
+    setTopic(nextTopic);
   };
 
   const switchAccent = (id: string) => {
@@ -531,6 +441,17 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
         </button>
       </div>
 
+      <div className="sh-topics">
+        {(["Barchasi"] as Array<Topic | "Barchasi">).concat(TOPICS).map((item) => (
+          <button key={item} className={topic === item ? "on" : ""} onClick={() => changeTopic(item)}>
+            {item}
+            <small>
+              {item === "Barchasi" ? LINES.length : LINES.filter((lineItem) => lineItem.topic === item).length}
+            </small>
+          </button>
+        ))}
+      </div>
+
       <div className="sh-card">
         <div className="sh-accent-row">
           <small>AKSENT</small>
@@ -562,10 +483,10 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
           <div className="sh-card">
             <div className="sh-line-head">
               <small>
-                {line.level} · {line.focus}
+                {line.level} · {line.topic} · {line.focus}
               </small>
               <span className="sh-counter">
-                {index + 1}/{LINES.length}
+                {index + 1}/{lines.length}
               </span>
             </div>
             <p className="sh-line">{renderWords()}</p>
