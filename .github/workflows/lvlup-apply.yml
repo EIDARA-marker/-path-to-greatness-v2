@@ -1,0 +1,23 @@
+name: lvlup-apply
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: ${{ !contains(github.event.head_commit.message, '[lvlup-bot]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch source
+        run: python3 .github/lvlup_patch.py
+      - name: Commit and push
+        run: |
+          git config user.name "lvlup-bot"
+          git config user.email "lvlup-bot@users.noreply.github.com"
+          git rm -q .github/lvlup_patch.py .github/workflows/lvlup-apply.yml
+          git add -A
+          git commit -m "[lvlup-bot] Wire mock exam and mistake notebook into the app"
+          git push
