@@ -19,6 +19,7 @@ const loaders: Array<() => Promise<unknown>> = [
   () => import("./LevelTest"),
   () => import("./MockExam"),
   () => import("./MistakeBook"),
+  () => import("./Shadowing"),
   () => import("./AdminPanel"),
   () => import("./AITutor")
 ];
