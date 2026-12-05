@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import {CheckCircle2,Gift,Lock,Sparkles,Trophy} from "lucide-react";
+import ChampionHall from "./ChampionHall";
 type Reward={level:number;reward_type:"qc"|"item";reward_value:number|null;item_id:string|null;reward_name:string;reward_description:string;icon:string};
 export default function QuestPass(){
  const [season,setSeason]=useState<any>(null);
@@ -40,6 +41,7 @@ export default function QuestPass(){
  };
  return <div className="content narrow quest-pass-page">
   <div className="quest-pass-heading"><div><small className="limeText">QUESTHUBE · SEASON REWARDS</small><h1>Quest Pass</h1><p className="sub">Darslar, mashqlar va janglar orqali XP yig‘ing. Har bir bosqichda bepul mukofot oling.</p></div><Gift size={30}/></div>
+  <ChampionHall/>
   {notice&&<div className="notice">{notice}</div>}
   {loading?<div className="profile-loading">Quest Pass yuklanmoqda…</div>:<>
    <section className="quest-pass-hero"><div className="quest-pass-hero-top"><div><small>FREE SEASON PASS</small><h2>{season?"SEASON "+season.season_code:"Mavsum"}</h2></div><div className="quest-pass-level"><b>{level}</b><small>/ 20</small></div></div><div className="quest-pass-progress"><i style={{width:progress+"%"}}/></div><div className="quest-pass-progress-label"><span>{xp} PASS XP</span><span>{level>=20?"Barcha bosqichlar ochildi":(next*100-xp)+" XP keyingi mukofotgacha"}</span></div><p>Har bir yakunlangan dars +25 XP · Reading +20 XP · Writing/Speaking +30 XP · Battle natijasi +20–40 XP.</p></section>
