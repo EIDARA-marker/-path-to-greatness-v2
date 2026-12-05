@@ -112,9 +112,18 @@ ${responseText}`}});
 
 export async function requestSpeakingFeedback(submissionId:number,prompt:string,responseText:string):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, coherence and fluency as inferred from text only. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.\n\nSpeaking prompt: ${prompt}\n\nLearner transcript:\n${responseText}` }});
+  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, coherence and fluency as inferred from text only. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.
+
+Speaking prompt: ${prompt}
+
+Learner transcript:
+${responseText}` }});
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI Speaking tekshiruvi javob qaytarmadi.");
+  const {error:updateError}=await supabaseClient.from("speaking_submissions")
+    .update({feedback:{text:feedback,checked_at:new Date().toISOString()}})
+    .eq("id",submissionId);
+  if(updateError)throw updateError;
   return feedback;
 }
