@@ -52,7 +52,7 @@ export default function Shop(){
  async function daily(){
   if(!supabaseClient)return;setBusy(true);setNotice("");
   const {data,error}=await supabaseClient.rpc("shop_claim_daily_qc");
-  if(error)setNotice(error.message);else setNotice(data?.claimed?"Kunlik mukofot: +20 QC!":"Bugungi 20 QC mukofotini oldingiz.");
+  if(error)setNotice(error.message);else setNotice(data?.claimed?"Kunlik mukofot: +20 QC!":"Bugungi 20 QC mukofotini oldin olgansiz. Balans o‘zgarmadi.");
   await refreshAccount();setBusy(false);
  }
  return <div className="content narrow shop-page">
