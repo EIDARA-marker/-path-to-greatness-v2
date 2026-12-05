@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Patch App.tsx
+      - name: Patch files
         run: python3 scripts/patch_app.py
       - name: Commit and push
         run: |
           if git diff --quiet; then echo "no changes"; exit 0; fi
           git config user.name "lvlup-bot"
           git config user.email "lvlup-bot@users.noreply.github.com"
-          git add src/App.tsx
-          git commit -m "auto: App.tsx wiring [lvlup-bot]"
+          git add src/App.tsx src/ReadingExam.tsx
+          git commit -m "auto: App + Reading wiring [lvlup-bot]"
           git push

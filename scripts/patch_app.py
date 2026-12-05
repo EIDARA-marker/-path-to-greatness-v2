@@ -1,11 +1,20 @@
-# One-time LVLUP wiring for src/App.tsx
-p = "src/App.tsx"
-s = open(p, encoding="utf-8").read()
-if "ListeningPractice" in s:
-    print("already wired")
-    raise SystemExit(0)
+# One-time LVLUP wiring
+import io
 
-reps = [
+def patch(path, reps):
+    s = open(path, encoding="utf-8").read()
+    for old, new in reps:
+        if old not in s:
+            if new in s:
+                continue
+            print("MISSING in %s:" % path, old[:70])
+            raise SystemExit(1)
+        s = s.replace(old, new, 1)
+    open(path, "w", encoding="utf-8").write(s)
+    print("patched", path)
+
+# --- App.tsx ---
+app_reps = [
     (
         'type Tab="Home"|"Vocabulary"|"Grammar"|"Battle"|"Messenger"|"Reading"|"Speaking"|"Writing"|"Review"|"Shop"|"Profile"|"Cards"|"Pass"|"World"|"Achievements"|"Admin";',
         'type Tab="Home"|"Vocabulary"|"Grammar"|"Battle"|"Messenger"|"Reading"|"Listening"|"Speaking"|"Writing"|"Review"|"Shop"|"Profile"|"Passport"|"Cards"|"Pass"|"World"|"Achievements"|"Admin";',
@@ -45,11 +54,27 @@ reps = [
     ),
 ]
 
-for old, new in reps:
-    if old not in s:
-        print("MISSING:", old[:70])
-        raise SystemExit(1)
-    s = s.replace(old, new, 1)
+s = open("src/App.tsx", encoding="utf-8").read()
+if "ListeningPractice" not in s:
+    patch("src/App.tsx", app_reps)
+else:
+    print("App.tsx already wired")
 
-open(p, "w", encoding="utf-8").write(s)
-print("patched")
+# --- ReadingExam.tsx ---
+patch(
+    "src/ReadingExam.tsx",
+    [
+        (
+            'import mock7 from "./data/readingMocks7.json";',
+            'import mock7 from "./data/readingMocks7.json";\nimport mock8 from "./data/readingMocks8.json";',
+        ),
+        (
+            "const mocks=[mock5,mock6,mock7] as unknown as ExamMock[];",
+            "const mocks=[mock5,mock6,mock7,mock8] as unknown as ExamMock[];",
+        ),
+        (
+            "formatidagi 3 ta to‘liq mock test",
+            "formatidagi {mocks.length} ta to‘liq mock test",
+        ),
+    ],
+)
