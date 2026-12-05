@@ -4,6 +4,8 @@ import mock5 from "./data/readingMocks5.json";
 import mock6 from "./data/readingMocks6.json";
 import mock7 from "./data/readingMocks7.json";
 import mock8 from "./data/readingMocks8.json";
+import mock9 from "./data/readingMocks9.json";
+import mock10 from "./data/readingMocks10.json";
 import "./reading-exam.css";
 import {logMistake} from "./lib/mistakes";
 
@@ -11,7 +13,7 @@ export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choi
 export type ExamPart={number:number;title:string;instruction:string;passage?:string;optionsTitle?:string;options?:{key:string;text:string}[];texts?:{key:string;title:string;body:string}[];items:ExamItem[]};
 export type ExamMock={id:string;title:string;durationMin:number;parts:ExamPart[]};
 
-const mocks=[mock5,mock6,mock7,mock8] as unknown as ExamMock[];
+const mocks=[mock5,mock6,mock7,mock8,mock9,mock10] as unknown as ExamMock[];
 const SkillsPractice=lazy(()=>import("./SkillsPractice"));
 const norm=(value:string)=>String(value??"").toLowerCase().replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
 const isCorrect=(item:ExamItem,value:string|undefined)=>{
