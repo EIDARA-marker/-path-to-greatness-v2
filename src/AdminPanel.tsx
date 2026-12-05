@@ -7,6 +7,8 @@ type Field={key:string;label:string;kind?:"text"|"number"|"textarea"|"json"|"boo
 type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string;userPanel?:boolean};
 const configs:Config[]=[
  {key:"users",label:"Foydalanuvchilar · sovg‘a",table:"",order:"id",titleField:"email",fields:[],userPanel:true},
+ {key:"champions",label:"Season Champions · Hall of Fame",table:"season_champion_records",order:"created_at",titleField:"username_snapshot",fields:[
+  {key:"season_id",label:"Season ID",required:true},{key:"season_code",label:"Season code",required:true},{key:"user_id",label:"Winner user UUID",required:true},{key:"username_snapshot",label:"Winner display name",required:true},{key:"rating_scope",label:"Competition category",required:true,placeholder:"overall"},{key:"final_rating",label:"Final rating",kind:"number"},{key:"wins",label:"Wins",kind:"number"},{key:"losses",label:"Losses",kind:"number"},{key:"champion_title",label:"Champion title",required:true,placeholder:"Season Champion"},{key:"frame_item_id",label:"Reward frame item ID"}]},
  {key:"season",label:"Global Season",table:"global_season_settings",order:"id",titleField:"season",fields:[{key:"id",label:"Settings ID (1)",kind:"number",required:true},{key:"season",label:"Season (spring/summer/autumn/winter)",required:true,placeholder:"winter"}]},
 
  {key:"competitions",label:"Musobaqalar",table:"competitions",order:"created_at",titleField:"title",fields:[
