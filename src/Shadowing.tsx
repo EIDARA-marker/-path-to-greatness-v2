@@ -267,6 +267,8 @@ function useVoice(lang: string) {
   }, []);
 
   const start = useCallback(async () => {
+    if (recorder.current && recorder.current.state === "recording") return;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     setNotice("");
     setTranscript("");
     chunks.current = [];
@@ -357,7 +359,7 @@ const pointOf = (ok: boolean[]) => (ok.length ? Math.round((ok.filter(Boolean).l
 const verdictOf = (score: number) => {
   if (score >= 90) return { title: "Ajoyib — aynan takrorladingiz", note: "Talaffuz aniq. Endi tezroq sur’atda urinib ko‘ring.", tone: "ok" };
   if (score >= 75) return { title: "Yaxshi natija", note: "Bir-ikki so‘z tushib qoldi. O‘sha so‘zlarni alohida takrorlang.", tone: "ok" };
-  if (score >= 50) return { title: "Yarim yo‘l", note: "Seksin eshitib, bo‘g‘inlarga bo‘lib aytib ko‘ring, keyin yana takrorlang.", tone: "mid" };
+  if (score >= 50) return { title: "Yarim yo‘l", note: "Sekin eshitib, bo‘g‘inlarga bo‘lib aytib ko‘ring, keyin yana takrorlang.", tone: "mid" };
   return { title: "Yana bir bor", note: "Avval “Sekin” bilan tinglang, keyin gapni ikki qismga bo‘lib ayting.", tone: "bad" };
 };
 
@@ -408,17 +410,18 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
     const ok = markWords(targetWords, heard);
     const score = pointOf(ok);
     setChecked({ score, ok, heard });
-    const misses = targetWords.filter((word, position) => !ok[position]).slice(0, 2);
-    misses.forEach((word) =>
-      logMistake({
-        source: "Soya gapirish · Talaffuz",
-        level: line.level,
-        question: `“${word}” so‘zini aniq talaffuz qiling`,
-        answer: word,
-        picked: heard.join(" ").slice(0, 60),
-        explanationUz: line.tip
-      })
-    );
+    if (score < 90) {
+      const misses = targetWords.filter((word, position) => !ok[position]).slice(0, 2);
+      misses.forEach((word) =>
+        logMistake({
+          source: "Soya gapirish · Talaffuz",
+          level: line.level,
+          question: `“${word}” so‘zini aniq talaffuz qiling`,
+          answer: word,
+          explanationUz: line.tip
+        })
+      );
+    }
     try {
       const row: HistoryRow = { at: Date.now(), text: line.text, score, accent: accent.label };
       const next = [row, ...readHistory()].slice(0, 24);
@@ -438,6 +441,14 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
     talkVoice.reset();
     setAccentId(id);
     setChecked(null);
+  };
+
+  const changeMode = (nextMode: "shadow" | "talk") => {
+    voice.reset();
+    talkVoice.reset();
+    setChecked(null);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    setMode(nextMode);
   };
 
   const startTalk = () => {
@@ -512,10 +523,10 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
       </p>
 
       <div className="sh-tabs">
-        <button className={mode === "shadow" ? "on" : ""} onClick={() => setMode("shadow")}>
+        <button className={mode === "shadow" ? "on" : ""} onClick={() => changeMode("shadow")}>
           <Sparkles size={15} /> Soya gapirish
         </button>
-        <button className={mode === "talk" ? "on" : ""} onClick={() => setMode("talk")}>
+        <button className={mode === "talk" ? "on" : ""} onClick={() => changeMode("talk")}>
           <MessageCircle size={15} /> Ovozli suhbat
         </button>
       </div>
@@ -527,6 +538,16 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
             {ACCENTS.map((item) => (
               <button key={item.id} className={item.id === accentId ? "on" : ""} onClick={() => switchAccent(item.id)}>
                 <span>{item.flag}</span> {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="sh-accent-row" style={{ marginTop: 12 }}>
+          <small>TEZLIK</small>
+          <div className="sh-accent-buttons">
+            {[{ value: 0.7, label: "Sekin" }, { value: 0.9, label: "Oddiy" }, { value: 1.1, label: "Tez" }].map((item) => (
+              <button key={item.value} className={rate === item.value ? "on" : ""} onClick={() => setRate(item.value)}>
+                {item.label}
               </button>
             ))}
           </div>
@@ -572,27 +593,23 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
 
             {voice.notice && <div className="sh-notice">{voice.notice}</div>}
 
-            {(voice.transcript || checked) && (
-              <div className="sh-heard">
-                <small>ESHITILGAN MATN (kerak bo‘lsa tuzating)</small>
-                <textarea
-                  className="mx-input"
-                  value={voice.transcript}
-                  onChange={(event) => {
-                    voice.setTranscript(event.target.value);
-                    setChecked(null);
-                  }}
-                  placeholder="Masalan: I think this weather is rather wonderful…"
-                />
-                {!checked && (
-                  <div className="sh-actions">
-                    <button className="lime" onClick={check}>
-                      Solishtirish
-                    </button>
-                  </div>
-                )}
+            <div className="sh-heard">
+              <small>AYTGANINGIZ (mikrofon ishlamasa, shu yerga yozing)</small>
+              <textarea
+                className="mx-input"
+                value={voice.transcript}
+                onChange={(event) => {
+                  voice.setTranscript(event.target.value);
+                  setChecked(null);
+                }}
+                placeholder="Masalan: I think this weather is rather wonderful…"
+              />
+              <div className="sh-actions">
+                <button className="lime" onClick={check} disabled={!voice.transcript.trim()}>
+                  Solishtirish
+                </button>
               </div>
-            )}
+            </div>
 
             {checked && (
               <div className={"sh-result " + verdictOf(checked.score).tone}>
