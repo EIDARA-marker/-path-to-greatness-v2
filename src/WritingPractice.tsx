@@ -32,7 +32,12 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   setBusy(true);setNotice("");setFeedback("");
   try{
    let submissionId:number|null=null;
-   if(track==="CEFR"&&/^\\d+$/.test(String(task.id))) submissionId=await saveWritingSubmission(Number(task.id),answer);
+   if(track==="CEFR"){
+    const {data:dbTask,error:taskError}=await supabaseClient.from("writing_tasks")
+     .select("id").eq("title",task.title).eq("published",true).maybeSingle();
+    if(taskError)throw taskError;
+    if(dbTask?.id)submissionId=await saveWritingSubmission(Number(dbTask.id),answer);
+   }
    if(!supabaseClient)throw new Error("AI tekshiruvi uchun Supabase ulanishi kerak.");
    const instruction=track==="IELTS"
     ? "Assess this IELTS Writing response using IELTS public band descriptors. Give an estimated overall band (0-9) and separate Task Achievement/Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy feedback. For Task 1, check overview and data selection; for Task 2, check position, argument development and examples. Do not pretend this is an official score."
@@ -41,7 +46,12 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    if(error)throw error;
    const result=String(data?.answer??"").trim();
    if(!result)throw new Error("AI tekshiruv javob qaytarmadi.");
-   if(submissionId!==null)await supabaseClient.from("writing_submissions").update({feedback:{text:result,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+   if(submissionId!==null){
+    const {error:feedbackError}=await supabaseClient.from("writing_submissions")
+     .update({feedback:{text:result,checked_at:new Date().toISOString()}})
+     .eq("id",submissionId);
+    if(feedbackError)throw feedbackError;
+   }
    setFeedback(result);setNotice("Javob tekshirildi.");setSubmitted(true);
   }catch(e:any){setNotice(e?.message??"Yuborishda xatolik yuz berdi.");}
   finally{setBusy(false);}
