@@ -1,0 +1,117 @@
+{
+  "id": "mock8",
+  "title": "Reading full mock test 8 — Uzbekistan",
+  "durationMin": 60,
+  "parts": [
+    {
+      "number": 1,
+      "title": "Bo‘shliqlarni to‘ldirish",
+      "instruction": "Read the text below and fill in the gaps (1–6) with ONE WORD from the passage.",
+      "passage": "THE SILK ROAD AND SAMARKAND\nSamarkand is one of the oldest cities in Central Asia. It was a key stop on the Silk Road, the ancient trade route that connected China with the Mediterranean. Merchants brought silk, spices and paper through the city, and in return it became rich and famous. The Registan, a square surrounded by three grand madrasahs, is its most famous sight. Its buildings are decorated with blue tiles that shine in the sun. Today, tourists from all over the world come to see them.",
+      "items": [
+        { "n": 1, "kind": "gap", "text": "Samarkand was an important city on the ______ Road.", "answer": "Silk" },
+        { "n": 2, "kind": "gap", "text": "The Silk Road connected China with the ______.", "answer": "Mediterranean" },
+        { "n": 3, "kind": "gap", "text": "Merchants traded silk, spices and ______.", "answer": "paper" },
+        { "n": 4, "kind": "gap", "text": "The ______ is a square surrounded by three madrasahs.", "answer": "Registan" },
+        { "n": 5, "kind": "gap", "text": "The buildings are decorated with blue ______.", "answer": "tiles" },
+        { "n": 6, "kind": "gap", "text": "Today, ______ come from all over the world to see the city.", "answer": "tourists" }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Matn va holatlarni moslashtirish",
+      "instruction": "Read the eight short texts about Uzbekistan (7–14) and choose the statement A–J that matches each one. There are more statements than texts.",
+      "optionsTitle": "Statements A–J",
+      "options": [
+        { "key": "A", "text": "You want to learn about a spring festival that celebrates renewal." },
+        { "key": "B", "text": "You are interested in a famous rice dish cooked in a large pot." },
+        { "key": "C", "text": "You enjoy exploring ancient cities with impressive buildings." },
+        { "key": "D", "text": "You would like to listen to traditional Central Asian music." },
+        { "key": "E", "text": "You want to read about a great ruler from the past." },
+        { "key": "F", "text": "You are looking for a place to buy fresh fruit and vegetables." },
+        { "key": "G", "text": "You are interested in handmade pottery and crafts." },
+        { "key": "H", "text": "You would like to try a traditional form of wrestling." },
+        { "key": "I", "text": "You want to learn about a large lake that has shrunk." },
+        { "key": "J", "text": "You are looking for a mountain resort for a holiday." }
+      ],
+      "texts": [
+        { "key": "7", "title": "The Registan", "body": "In the heart of Samarkand stands the Registan, a square surrounded by three magnificent madrasahs. Their walls are covered with blue and turquoise tiles, and their arches are among the most photographed in Central Asia. For centuries this square was the centre of trade, learning and public life in the city." },
+        { "key": "8", "title": "Navruz", "body": "Every year on 21 March, families across Uzbekistan welcome spring. They clean their homes, plant trees and cook special foods. Navruz marks the start of the new year and celebrates the return of life after winter." },
+        { "key": "9", "title": "Plov", "body": "Plov is the best-known dish in Uzbekistan. Rice, meat, carrots and onions are cooked together in a large pot called a kazan. It is served at weddings, family gatherings and celebrations, and a good cook is respected by the whole community." },
+        { "key": "10", "title": "Amir Temur", "body": "Amir Temur was a powerful ruler who lived in the fourteenth century. He built a vast empire and made Samarkand his capital. Many monuments in the city still remind visitors of his time." },
+        { "key": "11", "title": "Shashmaqom", "body": "Shashmaqom is a traditional form of music from Central Asia. It combines singing, instruments and poetry, and it is performed slowly and with great skill. UNESCO has recognised it as part of the world's cultural heritage." },
+        { "key": "12", "title": "Rishton ceramics", "body": "The town of Rishton is famous for its pottery. Local masters shape clay by hand and decorate it with beautiful blue patterns. Their plates and bowls are sold in markets across the country." },
+        { "key": "13", "title": "Kurash", "body": "Kurash is a traditional form of wrestling in Uzbekistan. Two opponents try to throw each other to the ground using balance and strength. It is practised in schools and has become an international sport." },
+        { "key": "14", "title": "The Aral Sea", "body": "The Aral Sea was once one of the largest lakes in the world. Because rivers were diverted for farming, it has shrunk dramatically over the last fifty years, leaving dry land and abandoned ships behind." }
+      ],
+      "items": [
+        { "n": 7, "kind": "letter", "text": "Which statement matches text 7 (The Registan)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "C" },
+        { "n": 8, "kind": "letter", "text": "Which statement matches text 8 (Navruz)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+        { "n": 9, "kind": "letter", "text": "Which statement matches text 9 (Plov)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" },
+        { "n": 10, "kind": "letter", "text": "Which statement matches text 10 (Amir Temur)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "E" },
+        { "n": 11, "kind": "letter", "text": "Which statement matches text 11 (Shashmaqom)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" },
+        { "n": 12, "kind": "letter", "text": "Which statement matches text 12 (Rishton ceramics)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" },
+        { "n": 13, "kind": "letter", "text": "Which statement matches text 13 (Kurash)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "H" },
+        { "n": 14, "kind": "letter", "text": "Which statement matches text 14 (The Aral Sea)?", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "I" }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Sarlavhalarni tanlash",
+      "instruction": "Read the text about cities of Uzbekistan and choose the correct heading for each paragraph (15–20) from the list of headings below. There are more headings than paragraphs.",
+      "optionsTitle": "Headings A–J",
+      "options": [
+        { "key": "A", "text": "A city famous for its blue domes" },
+        { "key": "B", "text": "A centre of silk production" },
+        { "key": "C", "text": "A city that grew around a fortress" },
+        { "key": "D", "text": "A city with a famous art collection" },
+        { "key": "E", "text": "A town known for its bazaars" },
+        { "key": "F", "text": "A city affected by a shrinking lake" },
+        { "key": "G", "text": "A capital with modern architecture" },
+        { "key": "H", "text": "A centre for traditional music" },
+        { "key": "I", "text": "A city on the old trade route" },
+        { "key": "J", "text": "A mountain resort" }
+      ],
+      "passage": "CITIES OF UZBEKISTAN\n15. For centuries, caravans stopped in Bukhara on their long journey between East and West. The city grew rich from trade and became a famous centre of learning, with libraries and schools that attracted scholars from many countries.\n16. Khiva is famous for its walled inner city, Ichan Qal’a. It began as a small settlement that grew around a fortress, and its narrow streets and ancient buildings now form an open-air museum.\n17. Samarkand is known above all for its blue domes and tiled madrasahs. The colour of its buildings has inspired poets and travellers for hundreds of years.\n18. Tashkent, the capital, is a modern city with wide avenues, large parks and an impressive underground metro. Its buildings mix the old and the new, and it is the busiest city in the country.\n19. In Margilan, families have produced silk for generations. The famous atlas fabric is made by hand, and visitors can watch the whole process from thread to cloth.\n20. Nukus is home to the Savitsky Museum, which holds one of the largest collections of Russian avant-garde paintings in the world. Few visitors expect to find such art in a small desert city.",
+      "items": [
+        { "n": 15, "kind": "letter", "text": "Choose the correct heading for paragraph 15.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "I" },
+        { "n": 16, "kind": "letter", "text": "Choose the correct heading for paragraph 16.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "C" },
+        { "n": 17, "kind": "letter", "text": "Choose the correct heading for paragraph 17.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "A" },
+        { "n": 18, "kind": "letter", "text": "Choose the correct heading for paragraph 18.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "G" },
+        { "n": 19, "kind": "letter", "text": "Choose the correct heading for paragraph 19.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "B" },
+        { "n": 20, "kind": "letter", "text": "Choose the correct heading for paragraph 20.", "choices": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": "D" }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Matnni tushunish",
+      "instruction": "Read the text for questions 21–29. For 21–24 choose the correct answer A, B, C or D. For 25–29 decide if the statement is True, False or No Information.",
+      "passage": "NAVRUZ: A CELEBRATION OF SPRING\nNavruz is celebrated on 21 March, the first day of spring, in Uzbekistan and many other countries. It marks the beginning of the new year in the Persian calendar and has been celebrated for thousands of years. Families clean their homes, plant trees and prepare special foods. One of the most important traditions is sumalak, a sweet dish made from wheat sprouts that takes many hours to cook. Neighbours gather around a large pot and take turns stirring it through the night. Another custom is the haft-sin table, which includes seven items whose names begin with the letter ‘s’. In Uzbekistan, people also wear traditional clothes, visit relatives and take part in outdoor festivals with music and dancing. Although Navruz is an ancient festival, it remains one of the most beloved holidays in the country.",
+      "items": [
+        { "n": 21, "kind": "mcq", "text": "When is Navruz celebrated?", "choices": ["On the first day of winter", "On 21 March", "On the last day of summer", "In the middle of autumn"], "answer": "On 21 March" },
+        { "n": 22, "kind": "mcq", "text": "What does Navruz mark?", "choices": ["The end of the harvest", "The beginning of the new year in the Persian calendar", "The start of the school year", "The birthday of a ruler"], "answer": "The beginning of the new year in the Persian calendar" },
+        { "n": 23, "kind": "mcq", "text": "What is sumalak made from?", "choices": ["Wheat sprouts", "Rice", "Milk", "Honey"], "answer": "Wheat sprouts" },
+        { "n": 24, "kind": "mcq", "text": "According to the text, what do neighbours do while making sumalak?", "choices": ["Cook it quickly in the morning", "Take turns stirring it through the night", "Eat it immediately", "Sell it at the market"], "answer": "Take turns stirring it through the night" },
+        { "n": 25, "kind": "tfng", "text": "Navruz has been celebrated for thousands of years.", "choices": ["True", "False", "No Information"], "answer": "True" },
+        { "n": 26, "kind": "tfng", "text": "Sumalak is quick and easy to prepare.", "choices": ["True", "False", "No Information"], "answer": "False" },
+        { "n": 27, "kind": "tfng", "text": "The haft-sin table includes seven items beginning with the letter ‘s’.", "choices": ["True", "False", "No Information"], "answer": "True" },
+        { "n": 28, "kind": "tfng", "text": "Only people in Uzbekistan celebrate Navruz.", "choices": ["True", "False", "No Information"], "answer": "False" },
+        { "n": 29, "kind": "tfng", "text": "Navruz is more popular among young people than old people.", "choices": ["True", "False", "No Information"], "answer": "No Information" }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Bo‘shliqlar va tanlov",
+      "instruction": "Read the text for questions 30–35. For 30–33 fill in the missing information (no more than ONE WORD). For 34–35 choose the best option A, B, C or D.",
+      "passage": "UZBEK CUISINE\nUzbek cuisine is famous for its rich flavours and generous portions. The national dish is plov, a rice dish cooked with meat, carrots and onions in a large pot called a kazan. It is usually prepared for weddings and family gatherings, where it can feed hundreds of guests. Another popular food is non, a round flat bread baked in a clay oven called a tandir. Meals are often served with green tea, and guests are always offered the best pieces of meat. Cooking is considered a sign of hospitality, and recipes are passed from parents to children.",
+      "items": [
+        { "n": 30, "kind": "gap", "text": "The national dish of Uzbekistan is ______.", "answer": "plov" },
+        { "n": 31, "kind": "gap", "text": "Plov is cooked in a large pot called a ______.", "answer": "kazan" },
+        { "n": 32, "kind": "gap", "text": "Non is a round flat ______ baked in a tandir.", "answer": "bread" },
+        { "n": 33, "kind": "gap", "text": "Meals are often served with green ______.", "answer": "tea" },
+        { "n": 34, "kind": "mcq", "text": "What is plov usually prepared for?", "choices": ["Quick breakfasts", "Weddings and family gatherings", "School lunches", "Evening snacks"], "answer": "Weddings and family gatherings" },
+        { "n": 35, "kind": "mcq", "text": "According to the text, how are recipes passed on?", "choices": ["Through restaurants", "From parents to children", "Through television", "Through schools"], "answer": "From parents to children" }
+      ]
+    }
+  ]
+}
