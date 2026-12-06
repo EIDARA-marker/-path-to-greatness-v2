@@ -93,7 +93,13 @@ function pickVoice(lang: string) {
   return voices.find((voice) => voice.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase())) || null;
 }
 
-function speak(text: string, lang: string, rate: number) {
+function setSpeakingFlag(value: boolean) {
+  try {
+    (window as any).__ptgSpeaking = value;
+  } catch {}
+}
+
+function speak(text: string, lang: string, rate: number, onEnd?: () => void) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
@@ -102,6 +108,13 @@ function speak(text: string, lang: string, rate: number) {
   utterance.pitch = 1;
   const voice = pickVoice(lang);
   if (voice) utterance.voice = voice;
+  const done = () => {
+    setSpeakingFlag(false);
+    onEnd?.();
+  };
+  utterance.onend = done;
+  utterance.onerror = done;
+  setSpeakingFlag(true);
   window.speechSynthesis.speak(utterance);
 }
 
@@ -200,6 +213,7 @@ function useVoice(lang: string) {
         sr.continuous = true;
         sr.interimResults = true;
         sr.onresult = (event: any) => {
+          if ((window as any).__ptgSpeaking) return;
           let text = "";
           for (let index = 0; index < event.results.length; index++) {
             text += event.results[index][0].transcript + " ";
@@ -207,14 +221,14 @@ function useVoice(lang: string) {
           setTranscript(text.trim());
         };
         sr.onerror = () => {
-          setNotice("Ovozni matnga aylantirish ishlamadi. Yozuvni tinglab, pastdagi maydonga o‘zingiz yozing.");
+          setNotice("Ovozni matnga aylantirish ishlamadi. “Takrorlashni yozish”ni qayta bosib ko‘ring.");
         };
         recognition.current = sr;
         try {
           sr.start();
         } catch {}
       } else {
-        setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Yozib oling, tinglang va matnni o‘zingiz yozing.");
+        setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Chrome yoki Edge brauzerida ochib ko‘ring.");
       }
       rec.start();
       setRecording(true);
@@ -429,7 +443,7 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
       <h1>Ovoz bilan mashq qiling</h1>
       <p className="sub">
         Gapni eshiting, orqasidan takrorlang va o‘z ovozingizni asl talaffuz bilan solishtiring. Mikrofon kerak — lekin
-        ruxsat bermasangiz ham matn orqali mashq qilish mumkin.
+        Natija faqat siz aytgan gap orqali hisoblanadi — qo‘lda yozish yo‘q.
       </p>
 
       <div className="sh-tabs">
@@ -492,10 +506,10 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
             <p className="sh-line">{renderWords()}</p>
             <p className="sh-uz">{line.uz}</p>
             <div className="sh-actions">
-              <button className="lime" onClick={() => listen(rate)}>
+              <button className="lime" onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(rate); }}>
                 <Volume2 size={15} /> Eshitish
               </button>
-              <button onClick={() => listen(0.7)}>
+              <button onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(0.7); }}>
                 <Play size={15} /> Sekin
               </button>
               <button
@@ -515,15 +529,15 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
             {voice.notice && <div className="sh-notice">{voice.notice}</div>}
 
             <div className="sh-heard">
-              <small>AYTGANINGIZ (mikrofon ishlamasa, shu yerga yozing)</small>
+              <small>AYTGANINGIZ · faqat mikrofon orqali</small>
               <textarea
                 className="mx-input"
                 value={voice.transcript}
-                onChange={(event) => {
-                  voice.setTranscript(event.target.value);
-                  setChecked(null);
-                }}
-                placeholder="Masalan: I think this weather is rather wonderful…"
+                readOnly
+                aria-readonly="true"
+                onKeyDown={(event) => event.preventDefault()}
+                className="mx-input sh-heard-only"
+                placeholder="“Takrorlashni yozish”ni bosing va gapni ayting…"
               />
               <div className="sh-actions">
                 <button className="lime" onClick={check} disabled={!voice.transcript.trim()}>

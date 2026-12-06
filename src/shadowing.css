@@ -436,3 +436,6 @@
   background: #a5ff32;
   color: #0e0a1c;
 }
+
+.sh-heard-only{cursor:default;caret-color:transparent;user-select:text}
+.sh-heard-only:focus{outline:none;border-color:#2b3240}
