@@ -15,9 +15,10 @@ export default function Shop(){
  const [category,setCategory]=useState("all"),[view,setView]=useState<"shop"|"inventory">("shop"),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[search,setSearch]=useState("");
  const refreshAccount=useCallback(async()=>{
   if(!supabaseClient)return;
+  const me=(await supabaseClient.auth.getUser()).data.user?.id??"";
   const [wallet,inventory]=await Promise.all([
-   supabaseClient.from("user_wallets").select("qc_balance,dc_balance").maybeSingle(),
-   supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity")
+   supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",me).maybeSingle(),
+   supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",me)
   ]);
   if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else {setBalance(wallet.data?.qc_balance??0);setDcBalance(wallet.data?.dc_balance??0);}
   if(inventory.error)setNotice("Inventarni yuklashda xatolik: "+inventory.error.message);else setOwned(inventory.data??[]);
