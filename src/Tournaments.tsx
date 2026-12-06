@@ -22,6 +22,22 @@ function timeLeft(iso?:string|null){
 }
 function shortResult(r?:string|null){return r?(resultLabel[r]??r):"";}
 
+const rulesText=[
+ "Format: 4 kishilik guruhlar → eng yaxshi 2 kishi pley-offga → yarim final → final.",
+ "Savollar: har o‘yinda 5 ta, ikkala o‘yinchiga bir xil. 4 variant, to‘g‘ri javob 100 ball.",
+ "Vaqt: har o‘yin 3 kun ochiq. 3 kun ichida kirmagan avtomatik yutqazadi.",
+ "Ro‘yxat: turnir boshlanishidan roppa-rosa 1 kun oldin yopiladi.",
+ "Ball: guruhda g‘alaba 3, durang 1. Teng bo‘lsa yuqori o‘rin (seed) o‘tadi.",
+ "Mukofot: chempion 1500 QC + 300 DC + 500 XP va sotilmaydigan «Grand Aura» ramkasi.",
+ "Kirish: bepul yoki QC bilan — har bir turnir kartochkasida ko‘rsatilgan."
+];
+function Rules(){
+ return <details className="turn-rules">
+  <summary>Turnir qanday ishlaydi? Qoidalar va imkoniyatlar</summary>
+  <ul>{rulesText.map(r=><li key={r}>{r}</li>)}</ul>
+ </details>;
+}
+
 export default function Tournaments(){
  const [list,setList]=useState<T[]>([]);
  const [openId,setOpenId]=useState<string|null>(null);
@@ -168,6 +184,7 @@ export default function Tournaments(){
    {tournament.champion_user_id&&detail?.champion&&<div className="turn-champion"><Crown size={22}/><div><small>TURNIR CHEMPIONI</small><b>{detail.champion.name}</b></div><span>{detail.tournament.rewards?.[0]?.qc?`${detail.tournament.rewards[0].qc} QC`:""}</span></div>}
    {canPlay&&<button className="lime full" onClick={()=>{const m=matches.find(x=>x.is_mine&&x.can_play);if(m)void openMatch(m.id);}}><Swords size={15}/> Navbatdagi o‘yinimni o‘ynash <ChevronRight size={15}/></button>}
    {tournament.status==="registration"&&<div className="turn-entry">
+    <Rules/>
     {detail?.my_entry?<p className="turn-inline-ok"><Check size={14}/> Siz ro‘yxatdasiz · o‘rningiz #{detail.my_entry.seed}. Turnir boshlanishidan 1 kun oldin ro‘yxat yopiladi.</p>
      :<><p className="sub">Ro‘yxat <b>{timeLeft(tournament.entry_closes_at)}</b> ichida yopiladi (boshlanishdan 1 kun oldin). Turnir {new Date(tournament.starts_at).toLocaleString()} da boshlanadi.</p>
       <button className="lime full" disabled={busy==="enter"} onClick={()=>void enter(tournament.id)}><LogIn size={15}/> {busy==="enter"?"Qo‘shilmoqda…":"Turnirga qo‘shilish"}</button></>}
@@ -202,6 +219,7 @@ export default function Tournaments(){
    <button className="turn-refresh" onClick={()=>void loadList()}><RefreshCw size={14}/> Yangilash</button>
   </div>
   {notice&&<div className="notice">{notice}</div>}
+  <Rules/>
   {loading?<div className="shop-loading"><div/><div/><div/><div/></div>
   :list.length===0?<p className="shop-empty">Hozircha turnir yo‘q. Yangi turnir e’lon qilinishi bilan shu yerda chiqadi.</p>
   :<div className="turn-list">{list.map(t=><article key={t.id} className={"turn-card st-"+t.status}>

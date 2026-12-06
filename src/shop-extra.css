@@ -456,3 +456,13 @@
  .turn-match-row small:first-child{display:none}
  .turn-review{max-height:260px}
 }
+
+
+/* Tournament rules ------------------------------------------------------- */
+.turn-rules{border-radius:12px;background:#0f1620;border:1px solid #1f2835;padding:10px 12px}
+.turn-rules summary{cursor:pointer;font-size:12px;font-weight:600;color:#c7f36a;list-style:none}
+.turn-rules summary::-webkit-details-marker{display:none}
+.turn-rules summary::before{content:"▸ ";color:#8b95a5}
+.turn-rules[open] summary::before{content:"▾ "}
+.turn-rules ul{margin:8px 0 0;padding-left:16px;display:grid;gap:4px}
+.turn-rules li{font-size:11.5px;line-height:1.5;color:#a9b4c2}
