@@ -166,3 +166,26 @@
   object-fit:fill;pointer-events:none;z-index:3;opacity:.95;
 }
 .shop-preview-avatar.mythic{background:radial-gradient(circle,rgba(255,106,213,.25),transparent 70%)}
+
+/* Tidy profile medallion layout ----------------------------------------- */
+.profile-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;position:relative;overflow:hidden}
+.profile-hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;overflow:hidden;border-radius:inherit}
+.profile-hero-bg .profile-theme-layer{position:absolute;inset:0;border-radius:inherit}
+.profile-medallion{position:relative;z-index:2;flex:0 0 auto;width:156px;height:156px;display:grid;place-items:center}
+.profile-medallion-circle{position:relative;width:96px;height:96px;display:grid;place-items:center}
+.profile-medallion .profile-avatar-wrap{width:96px;height:96px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#0f1420;position:relative;z-index:1}
+.profile-medallion .profile-avatar-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-medallion-ring{position:absolute;inset:-18%;width:136%;height:136%;object-fit:contain;pointer-events:none;z-index:2}
+.profile-medallion-rect{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:1;opacity:.95}
+.profile-medallion-circle.r-mythic .profile-medallion-ring{animation:frameHue 6s linear infinite}
+.profile-medallion-circle.r-legendary .profile-medallion-ring{filter:drop-shadow(0 0 12px rgba(255,181,69,.55))}
+.profile-medallion-circle.r-epic .profile-medallion-ring{filter:drop-shadow(0 0 10px rgba(181,123,255,.5))}
+.profile-medallion-circle.r-rare .profile-medallion-ring{filter:drop-shadow(0 0 8px rgba(99,179,255,.45))}
+.profile-name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.profile-main-info{flex:1 1 240px;min-width:0;position:relative;z-index:2}
+.profile-hero .profile-stats{position:relative;z-index:2}
+@media (max-width:560px){
+ .profile-hero{justify-content:center;text-align:center}
+ .profile-medallion{width:132px;height:132px}
+ .profile-name-row{justify-content:center}
+}

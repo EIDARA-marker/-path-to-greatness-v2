@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
-  <linearGradient id="gcommon" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#c9a37a"/><stop offset=".5" stop-color="#8d7a63"/><stop offset="1" stop-color="#c9a37a"/>
-  </linearGradient>
-  <radialGradient id="acommon" cx=".5" cy=".5" r=".5">
-    <stop offset=".62" stop-color="#00000000" stop-opacity="0"/><stop offset="1" stop-color="#00000000" stop-opacity=".55"/>
-  </radialGradient>
-  <filter id="bcommon" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-</defs>
-<g><circle cx="256" cy="256" r="212" fill="none" stroke="#8d7a63" stroke-width="9" opacity=".85"/><circle cx="256" cy="44" r="6" fill="#c9a37a"/><circle cx="256" cy="468" r="6" fill="#c9a37a"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b08a5e"/><stop offset="1" stop-color="#8a6b45"/></linearGradient></defs><g><circle cx="256" cy="256" r="204" fill="none" stroke="url(#band)" stroke-width="9"/><circle cx="256" cy="256" r="186" fill="none" stroke="#8a6b45" stroke-width="2" opacity=".55"/><circle cx="460.0" cy="256.0" r="5.5" fill="#d9b48a"/><circle cx="256.0" cy="460.0" r="5.5" fill="#d9b48a"/><circle cx="52.0" cy="256.0" r="5.5" fill="#d9b48a"/><circle cx="256.0" cy="52.0" r="5.5" fill="#d9b48a"/></g></svg>
