@@ -45,7 +45,7 @@ export default function ReadingExam({onBack}:Props){
  const [remaining,setRemaining]=useState(0);
  const [practice,setPractice]=useState(false);
 
- if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoada…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
+ if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
 
  useEffect(()=>{
   if(!active||submitted)return;
