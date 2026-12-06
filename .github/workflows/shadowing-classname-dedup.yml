@@ -1,0 +1,33 @@
+name: shadowing-classname-dedup
+on:
+  push:
+    paths:
+      - .github/workflows/shadowing-classname-dedup.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the duplicate className on the transcript field
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          p = Path('src/Shadowing.tsx')
+          s = p.read_text(encoding='utf-8')
+          s, n = re.subn(r'className="mx-input"\s*\n\s*value=\{voice\.transcript\}\s*\n\s*readOnly',
+                         'value={voice.transcript}\n                readOnly', s, count=1)
+          print('dedup', n)
+          p.write_text(s, encoding='utf-8')
+          PY
+          git config user.name lvlup-bot
+          git config user.email bot@lvlup.local
+          git add src/Shadowing.tsx
+          git diff --cached --quiet && exit 0
+          git commit -m "Remove the duplicated className on the shadowing transcript"
+          git pull --rebase origin main
+          git push
