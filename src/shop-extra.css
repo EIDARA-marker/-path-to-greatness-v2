@@ -264,3 +264,29 @@
  .champ-list{max-height:360px}
  .champ-season{text-align:left}
 }
+
+/* Shop hero + category tiles -------------------------------------------- */
+.shop-hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid #26303e;min-height:190px;display:flex;align-items:flex-end;margin:6px 0 16px}
+.shop-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.shop-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,15,.94) 0%,rgba(6,9,15,.72) 48%,rgba(6,9,15,.28) 100%)}
+.shop-hero-copy{position:relative;z-index:1;padding:22px;display:grid;gap:6px;max-width:520px}
+.shop-hero-copy small{font-size:10px;letter-spacing:.16em;color:#c7f36a}
+.shop-hero-copy h2{margin:0;font-size:26px;line-height:1.1}
+.shop-hero-copy p{margin:0;font-size:12.5px;color:#b7c2d0;max-width:420px}
+.shop-hero-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.shop-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin:0 0 16px}
+.shop-tile{display:grid;gap:0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #26303e;background:#111926;cursor:pointer;text-align:left;color:inherit;transition:transform .15s,border-color .15s}
+.shop-tile:hover{transform:translateY(-2px);border-color:#3d4a5c}
+.shop-tile-art{position:relative;display:block;aspect-ratio:16/10;background:#0b121c;overflow:hidden}
+.shop-tile-art img{width:100%;height:100%;object-fit:cover}
+.shop-tile-art .shop-name-demo{display:grid;place-items:center;height:100%;font-size:16px}
+.shop-tile-info{display:grid;gap:1px;padding:9px 11px 11px}
+.shop-tile-info b{font-size:12.5px}
+.shop-tile-info small{font-size:10px;color:#8b95a5}
+.shop-tile-info em{font-size:10.5px;color:#c7f36a;font-style:normal;font-weight:600}
+@media (max-width:640px){
+ .shop-hero{min-height:150px}
+ .shop-hero-copy{padding:15px}
+ .shop-hero-copy h2{font-size:20px}
+ .shop-tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+}

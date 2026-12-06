@@ -73,7 +73,16 @@ export default function Shop(){
  const ownedIds=useMemo(()=>new Set(owned.map(row=>row.item_id)),[owned]);
  const shopItems=useMemo(()=>allItems.filter(item=>item.is_active&&item.category!=="titles"),[allItems]);
  const categories=useMemo(()=>[...new Set(shopItems.map(item=>item.category))],[shopItems]);
- const filtered=useMemo(()=>shopItems.filter(item=>
+ const categoryTiles=useMemo(()=>{
+  const order=(r:string)=>RARITY_ORDER.indexOf(r as Rarity);
+  return [...new Set(shopItems.map(item=>item.category))].map(cat=>{
+    const list=shopItems.filter(item=>item.category===cat);
+    const best=[...list].sort((a,b)=>order(b.rarity??"common")-order(a.rarity??"common")||((a.price_dc||9999)-(b.price_dc||9999)))[0];
+    const priced=list.map(item=>item.price_dc).filter(value=>value>0);
+    return {cat,name:categoryNames[cat]??cat,count:list.length,art:best?itemArt(best):"",from:priced.length?Math.min(...priced):0};
+  });
+},[shopItems]);
+const filtered=useMemo(()=>shopItems.filter(item=>
   (category==="all"||item.category===category)&&
   (rarityFilter==="all"||item.rarity===rarityFilter)&&
   (!search.trim()||`${item.name} ${item.description_uz}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
@@ -190,6 +199,19 @@ export default function Shop(){
   {notice&&<div className="notice">{notice}</div>}
 
   {view==="shop"&&<>
+   <div className="shop-hero">
+    <img className="shop-hero-bg" src="/shop/art/shop-hero.jpg" alt=""/>
+    <div className="shop-hero-copy">
+     <small>KOLLEKSIYA</small>
+     <h2>O‘zingizni ko‘rsating</h2>
+     <p>{shopItems.length} ta buyum, 5 xil noyoblik darajasi. Har bir daraja o‘z rangi, nuri va animatsiyasi bilan ajralib turadi.</p>
+     <div className="shop-hero-legend">{RARITY_ORDER.map(rarity=><span key={rarity} className={"rarity-chip r-"+rarity}>{RARITY[rarity].short}</span>)}</div>
+    </div>
+   </div>
+   {category==="all"&&!search&&<div className="shop-tiles">{categoryTiles.map(tile=><button key={tile.cat} className="shop-tile" onClick={()=>setCategory(tile.cat)}>
+     <span className="shop-tile-art">{tile.cat==="name_styles"?<span className="shop-name-demo name-frost">QuestHubE</span>:<img src={tile.art} alt=""/>}</span>
+     <span className="shop-tile-info"><b>{tile.name}</b><small>{tile.count} ta buyum</small><em>{tile.from?`${tile.from} DC dan`:"Bepul"}</em></span>
+   </button>)}</div>}
    <div className="shop-search"><Search size={17}/><input value={search} onChange={event=>setSearch(event.target.value)} placeholder="Buyum qidirish..."/></div>
    <div className="shop-rarity-filters">
     <button className={"all "+(rarityFilter==="all"?"active":"")} onClick={()=>setRarityFilter("all")}>Barchasi <span>{shopItems.length}</span></button>
