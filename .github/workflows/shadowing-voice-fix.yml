@@ -1,0 +1,121 @@
+name: shadowing-voice-fix
+on:
+  push:
+    paths:
+      - .github/workflows/shadowing-voice-fix.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop the mic transcribing playback and disable hand typing
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/Shadowing.tsx')
+          s = p.read_text(encoding='utf-8')
+
+          def rep(old, new, label):
+              global s
+              if old not in s:
+                  raise SystemExit('MISSING ' + label)
+              s = s.replace(old, new, 1)
+
+          rep('''function speak(text: string, lang: string, rate: number) {
+            if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = rate;
+            utterance.pitch = 1;
+            const voice = pickVoice(lang);
+            if (voice) utterance.voice = voice;
+            window.speechSynthesis.speak(utterance);
+          }''', '''function setSpeakingFlag(value: boolean) {
+            try {
+              (window as any).__ptgSpeaking = value;
+            } catch {}
+          }
+
+          function speak(text: string, lang: string, rate: number, onEnd?: () => void) {
+            if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = rate;
+            utterance.pitch = 1;
+            const voice = pickVoice(lang);
+            if (voice) utterance.voice = voice;
+            const done = () => {
+              setSpeakingFlag(false);
+              onEnd?.();
+            };
+            utterance.onend = done;
+            utterance.onerror = done;
+            setSpeakingFlag(true);
+            window.speechSynthesis.speak(utterance);
+          }''', 'speak')
+
+          rep('''        sr.onresult = (event: any) => {
+                  let text = "";''', '''        sr.onresult = (event: any) => {
+                  if ((window as any).__ptgSpeaking) return;
+                  let text = "";''', 'onresult')
+
+          rep('setNotice("Ovozni matnga aylantirish ishlamadi. Yozuvni tinglab, pastdagi maydonga o‘zingiz yozing.");',
+              'setNotice("Ovozni matnga aylantirish ishlamadi. “Takrorlashni yozish”ni qayta bosib ko‘ring.");', 'notice1')
+          rep('setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Yozib oling, tinglang va matnni o‘zingiz yozing.");',
+              'setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Chrome yoki Edge brauzerida ochib ko‘ring.");', 'notice2')
+
+          rep('''              <button className="lime" onClick={() => listen(rate)}>
+                          <Volume2 size={15} /> Eshitish
+                        </button>
+                        <button onClick={() => listen(0.7)}>
+                          <Play size={15} /> Sekin
+                        </button>''', '''              <button className="lime" onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(rate); }}>
+                          <Volume2 size={15} /> Eshitish
+                        </button>
+                        <button onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(0.7); }}>
+                          <Play size={15} /> Sekin
+                        </button>''', 'listen')
+
+          rep('''              <small>AYTGANINGIZ (mikrofon ishlamasa, shu yerga yozing)</small>
+                        <textarea
+                          className="mx-input"
+                          value={voice.transcript}
+                          onChange={(event) => {
+                            voice.setTranscript(event.target.value);
+                            setChecked(null);
+                          }}
+                          placeholder="Masalan: I think this weather is rather wonderful…"
+                        />''', '''              <small>AYTGANINGIZ · faqat mikrofon orqali</small>
+                        <textarea
+                          className="mx-input sh-heard-only"
+                          value={voice.transcript}
+                          readOnly
+                          aria-readonly="true"
+                          onKeyDown={(event) => event.preventDefault()}
+                          placeholder="“Takrorlashni yozish”ni bosing va gapni ayting…"
+                        />''', 'textarea')
+
+          rep('Mikrofon kerak — lekin\n                ruxsat bermasangiz ham matn orqali mashq qilish mumkin.',
+              'Mikrofon kerak.\n                Natija faqat siz aytgan gap orqali hisoblanadi — qo‘lda yozish yo‘q.', 'intro')
+
+          p.write_text(s, encoding='utf-8')
+          print('CODE_PATCHED')
+          PY
+          cat >> src/shadowing.css <<'CSS'
+
+          /* Voice-only transcript field */
+          .sh-heard-only{cursor:default;caret-color:transparent;user-select:text}
+          .sh-heard-only:focus{outline:none;border-color:#2b3240}
+          CSS
+          git config user.name lvlup-bot
+          git config user.email bot@lvlup.local
+          git add src/Shadowing.tsx src/shadowing.css
+          git diff --cached --quiet && exit 0
+          git commit -m "Stop the shadowing mic from capturing playback and make the transcript voice-only"
+          git pull --rebase origin main
+          git push
