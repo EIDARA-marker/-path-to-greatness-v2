@@ -1,0 +1,93 @@
+name: Quest items, premium art and quests tab
+on:
+  push:
+    paths:
+      - .github/workflows/quests-art.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download premium art, patch the shop and add quest styles
+        run: |
+          set -e
+          cd public/shop/items
+          curl -fsSL -o avatar-moon-sorceress.jpg "https://www.codebuff.com/api/v1/generate-image/8214eb42-931d-4d2e-9f2b-4dcefd98cecd.jpg"
+          curl -fsSL -o avatar-crimson-knight.jpg "https://www.codebuff.com/api/v1/generate-image/68dfe493-5918-4e9c-ab23-78323a776710.jpg"
+          curl -fsSL -o theme-aurora-castle.jpg "https://www.codebuff.com/api/v1/generate-image/e31cca12-c4ee-4bd7-beea-b9ff2310c06b.jpg"
+          curl -fsSL -o effect-phoenix-wings.jpg "https://www.codebuff.com/api/v1/generate-image/ec1dee51-7f1d-4f73-a9fd-847e7ba8dfb9.jpg"
+          curl -fsSL -o badge-diamond-legend.jpg "https://www.codebuff.com/api/v1/generate-image/7aaf93b6-aeff-44ed-a88b-dabee496059e.jpg"
+          cat > badge-quest-starter.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".5" stop-color="#e09b3d"/><stop offset="1" stop-color="#8a5218"/></linearGradient>
+            <radialGradient id="h" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#ffcf7a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="256" cy="256" r="240" fill="url(#h)"/>
+          <circle cx="256" cy="256" r="196" fill="#1a1208" stroke="url(#b)" stroke-width="14"/>
+          <polygon points="256,112 288,196 378,196 306,248 332,332 256,282 180,332 206,248 134,196 224,196" fill="url(#b)"/>
+          <circle cx="256" cy="222" r="16" fill="#fff3cf"/>
+          <path d="M180 372 h152" stroke="url(#b)" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          SVG
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path('src/Shop.tsx')
+          s = p.read_text(encoding='utf-8')
+          pairs = [
+              ('import "./shop-extra.css";', 'import "./shop-extra.css";\nimport Quests from "./Quests";'),
+              ('useState<"shop"|"chests"|"inventory">("shop")', 'useState<"shop"|"chests"|"quests"|"inventory">("shop")'),
+              ('<button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button>',
+               '<button className={view==="quests"?"active":""} onClick={()=>setView("quests")}>Topshiriqlar</button><button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button>'),
+              ('{view==="inventory"&&<div className="shop-product-grid">', '{view==="quests"&&<Quests/>}\n\n  {view==="inventory"&&<div className="shop-product-grid">'),
+          ]
+          for old, new in pairs:
+              if old not in s:
+                  raise SystemExit('missing shop patch: ' + old[:60])
+              s = s.replace(old, new, 1)
+          p.write_text(s, encoding='utf-8')
+          print('SHOP_PATCHED')
+          PY
+          cat >> src/shop-extra.css <<'CSS'
+
+          /* Quests board ---------------------------------------------------------- */
+          .quests-board{display:grid;gap:14px}
+          .quests-head h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:17px}
+          .quests-head p{margin:0}
+          .quests-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+          .quest-card{
+            display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;
+            background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(0,0,0,.18)),#131a24;
+            border:1px solid color-mix(in srgb,var(--rarity) 55%,#222a36);
+            box-shadow:0 0 20px -10px var(--glow);
+          }
+          .quest-card header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+          .quest-card h4{margin:2px 0 0;font-size:16px}
+          .quest-card p{margin:0;font-size:12px;color:#93a0b1;min-height:32px}
+          .quest-state{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#8b95a5}
+          .quest-state.ready{color:#c7f36a}
+          .quest-state.done{color:#8fe3ff}
+          .quest-progress{height:8px;border-radius:99px;background:#1d2532;overflow:hidden}
+          .quest-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rarity),#c7f36a)}
+          .quest-meta{display:flex;justify-content:space-between;font-size:11px;color:#8b95a5}
+          .quest-rewards{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-radius:12px;background:#0f1620}
+          .quest-rewards small{color:#8b95a5;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+          .quest-reward-item{display:inline-flex;align-items:center;gap:6px}
+          .quest-reward-item img{width:26px;height:26px;border-radius:7px;object-fit:cover}
+          .quest-reward-item b{font-size:12px}
+          .quest-card.is-claimed{opacity:.78}
+          .quest-done-note{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#8fe3ff}
+          .quests-foot{margin:2px 0 0;font-size:12px;color:#8b95a5}
+          CSS
+          ls -la public/shop/items/*.jpg | awk '{print $5, $9}'
+          git config user.name lvlup-bot
+          git config user.email bot@lvlup.local
+          git add public/shop/items src/Shop.tsx src/shop-extra.css
+          git diff --cached --quiet && exit 0
+          git commit -m "Add premium quest and chest artwork plus the quests tab"
+          git pull --rebase origin main
+          git push
