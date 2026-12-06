@@ -3,6 +3,7 @@ import {supabaseClient} from "./lib/supabase";
 import "./shop-extra.css";
 import {Swords,Crown,Trophy,Users,Clock,Check,LogIn,RefreshCw,X,ChevronRight,Medal,Shield} from "lucide-react";
 import PlayerAvatar,{prettyItem,usePlayerLevels} from "./PlayerAvatar";
+import TournamentMatch from "./TournamentMatch";
 
 type T = {id:string;code:string;title:string;description:string;status:string;starts_at:string;entry_closes_at:string;ends_at:string|null;entry_count:number;question_count:number;group_size:number;match_deadline_days:number;entry_fee_qc:number;champion_user_id:string|null;rewards:any;can_enter:boolean;my_entry:any;server_now:string};
 type M = {id:string;stage:string;round_no:number;group_no:number|null;slot:number;status:string;player_a:string|null;player_b:string|null;name_a:string;name_b:string;score_a:number;score_b:number;winner_id:string|null;result:string|null;deadline_at:string;is_mine:boolean;can_play:boolean};
@@ -25,8 +26,9 @@ function shortResult(r?:string|null){return r?(resultLabel[r]??r):"";}
 
 const rulesText=[
  "Format: 4 kishilik guruhlar → eng yaxshi 2 kishi pley-offga → yarim final → final.",
- "Savollar: har o‘yinda 5 ta, ikkala o‘yinchiga bir xil. 4 variant, to‘g‘ri javob 100 ball.",
- "Vaqt: har o‘yin 3 kun ochiq. 3 kun ichida kirmagan avtomatik yutqazadi.",
+ "Savollar: 25 ta — 15 grammatika, 5 lug‘at, 5 reading. Ikkala o‘yinchiga bir xil savollar.",
+ "Vaqt: har bo‘limning alohida vaqti bor — grammatika 10 daqiqa, lug‘at 3 daqiqa, reading 12 daqiqa. Vaqt tugasa bo‘lim avtomatik yopiladi.",
+ "Har bir to‘g‘ri javob 4 ball, jami 100 ball. O‘yin ochilgandan keyin 3 kun ichida tugatilishi kerak.",
  "Ro‘yxat: turnir boshlanishidan roppa-rosa 1 kun oldin yopiladi.",
  "Ball: guruhda g‘alaba 3, durang 1. Teng bo‘lsa yuqori o‘rin (seed) o‘tadi.",
  "Mukofot: chempion 1500 QC + 300 DC + 500 XP va sotilmaydigan «Grand Aura» ramkasi.",
@@ -123,6 +125,13 @@ export default function Tournaments(){
   if(openId)await openTournament(openId);
  };
 
+ const submitSection=async()=>{
+  if(!supabaseClient||!matchId)return;
+  const {error}=await supabaseClient.rpc("tournament_section_advance",{p_match_id:matchId,p_action:"submit"});
+  if(error){setNotice(error.message);return;}
+  await openMatch(matchId);
+ };
+
  const tournament=detail?.tournament;
  const entries=detail?.entries??[];
  const matches=detail?.matches??[];
@@ -141,46 +150,7 @@ export default function Tournaments(){
 
  if(!supabaseClient)return <section className="turn-board"><p className="sub">Turnir uchun Supabase ulanishi kerak.</p></section>;
 
- if(match){
-  const questions=match.questions??[];
-  const current=questions.find((q:any)=>!q.my_answer);
-  const finished=!!match.match?.finished;
-  const opponent=match.opponent??{name:"Raqib"};
-  return <section className="turn-board">
-   <div className="turn-match-head">
-    <button className="turn-back" onClick={()=>void closeMatch()}><X size={14}/> Orqaga</button>
-    <div className="turn-vs"><b>{match.match?.i_won?"G‘alaba":finished?"Yakunlandi":"1v1 o‘yin"}</b><span>{opponent.name} ga qarshi</span></div>
-    <div className="turn-timer"><Clock size={13}/> {finished?"Yakunlangan":timeLeft(match.match?.deadline_at)+" qoldi"}</div>
-   </div>
-   {notice&&<div className="notice">{notice}</div>}
-   <div className="turn-score">
-    <div><small>SIZ</small><b>{match.match?.my_score??0}</b></div>
-    <span className="turn-score-mid">VS</span>
-    <div className="turn-score-side"><PlayerAvatar profile={oppProfile} level={oppLevels[match.opponent?.user_id??""]} size={42} fallback="R"/><small>{opponent.name?.toUpperCase?.()||"RAQIB"}</small><b>{match.match?.opponent_score??0}</b>{oppProfile?.equipped_title_id&&<em className="pa-title">{prettyItem(oppProfile.equipped_title_id)}</em>}</div>
-   </div>
-   <div className="turn-progress"><i style={{width:Math.round(((match.my_answered??0)/Math.max(1,match.total_questions??1))*100)+"%"}}/></div>
-   <p className="turn-hint">Siz {match.my_answered??0}/{match.total_questions??0} savolga javob berdingiz · raqib {match.opponent_answered??0}/{match.total_questions??0}{match.match?.deadline_days?` · muddat ${match.match.deadline_days} kun`:""}</p>
-
-   {finished?<div className="turn-finish">
-    <div className={"turn-verdict "+(match.match?.i_won?"win":"lose")}>{match.match?.i_won?<Crown size={26}/>:<Shield size={26}/>}<b>{match.match?.i_won?"Siz yutdingiz!":match.match?.winner_id?"Raqib yutdi":"G‘olib aniqlanmadi"}</b><small>{shortResult(match.match?.result)}</small></div>
-    <div className="turn-review">{questions.map((q:any,idx:number)=>{
-      const key=(match.revealed_answers??[]).find((r:any)=>r.question_id===q.id)?.answer;
-      return <div key={q.id} className={"turn-review-row "+((q.my_answer?.is_correct)?"ok":"bad")}><b>{idx+1}</b><div><span>{q.prompt}</span><small>To‘g‘ri javob: <b>{key??"—"}</b>{q.my_answer?` · siz: ${q.my_answer.answer}`:" · javob bermadingiz"}</small></div></div>;
-    })}</div>
-    <button className="lime full" onClick={()=>void closeMatch()}>Turnirga qaytish</button>
-   </div>:current?<div className="turn-question">
-    <small>SAVOL {(match.my_answered??0)+1} / {match.total_questions??0}</small>
-    <h4>{current.prompt}</h4>
-    <div className="turn-choices">{((current.choices??[]) as string[]).map((choice,idx)=><button key={choice+idx} disabled={answerBusy} className={current.my_answer?(choice===current.my_answer.answer?(current.my_result?"ok":"bad"):""):""} onClick={()=>void answer(current.id,choice)}><b>{String.fromCharCode(65+idx)}</b><span>{choice}</span></button>)}</div>
-    {current.my_answer&&<div className={"turn-answer-note "+(current.my_result?"ok":"bad")}>{current.my_result?<><Check size={14}/> To‘g‘ri! +{current.my_answer.points} ball</>:<><X size={14}/> Noto‘g‘ri. Keyingi savolga o‘ting.</>}</div>}
-   </div>:<div className="turn-wait">
-    <Clock size={22}/>
-    <b>Barcha savollarga javob berdingiz</b>
-    <p className="sub">Raqib javobini kutmoqdamiz. U {match.opponent_answered??0}/{match.total_questions??0} savolga javob bergan. O‘yin {match.match?.deadline_days??3} kun ichida yakunlanadi.</p>
-   </div>}
-  </section>;
- }
-
+ if(match)return <TournamentMatch match={match} notice={notice} answerBusy={!!answerBusy} oppProfile={oppProfile} oppLevel={oppLevels[match.opponent?.user_id??""]} onAnswer={answer} onClose={()=>void closeMatch()} onSubmitSection={()=>void submitSection()}/>;
  if(tournament){
   const canPlay=matches.some(m=>m.is_mine&&m.can_play);
   return <section className="turn-board">
