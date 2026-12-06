@@ -189,3 +189,32 @@
  .profile-medallion{width:132px;height:132px}
  .profile-name-row{justify-content:center}
 }
+
+/* Quests board ---------------------------------------------------------- */
+.quests-board{display:grid;gap:14px}
+.quests-head h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:17px}
+.quests-head p{margin:0}
+.quests-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.quest-card{
+  display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(0,0,0,.18)),#131a24;
+  border:1px solid color-mix(in srgb,var(--rarity) 55%,#222a36);
+  box-shadow:0 0 20px -10px var(--glow);
+}
+.quest-card header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quest-card h4{margin:2px 0 0;font-size:16px}
+.quest-card p{margin:0;font-size:12px;color:#93a0b1;min-height:32px}
+.quest-state{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#8b95a5}
+.quest-state.ready{color:#c7f36a}
+.quest-state.done{color:#8fe3ff}
+.quest-progress{height:8px;border-radius:99px;background:#1d2532;overflow:hidden}
+.quest-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rarity),#c7f36a)}
+.quest-meta{display:flex;justify-content:space-between;font-size:11px;color:#8b95a5}
+.quest-rewards{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-radius:12px;background:#0f1620}
+.quest-rewards small{color:#8b95a5;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+.quest-reward-item{display:inline-flex;align-items:center;gap:6px}
+.quest-reward-item img{width:26px;height:26px;border-radius:7px;object-fit:cover}
+.quest-reward-item b{font-size:12px}
+.quest-card.is-claimed{opacity:.78}
+.quest-done-note{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#8fe3ff}
+.quests-foot{margin:2px 0 0;font-size:12px;color:#8b95a5}

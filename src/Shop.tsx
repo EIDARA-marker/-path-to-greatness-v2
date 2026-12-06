@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import "./shop-extra.css";
+import Quests from "./Quests";
 import {Wallet,RefreshCw,CheckCircle,Coins,Gem,PackageCheck,Search,Sparkles,ShoppingBag,Lock} from "lucide-react";
 
 type Rarity="common"|"rare"|"epic"|"legendary"|"mythic";
@@ -33,7 +34,7 @@ function ItemArt({item}:{item:Item}){
 export default function Shop(){
  const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]);
  const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false);
- const [view,setView]=useState<"shop"|"chests"|"inventory">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
+ const [view,setView]=useState<"shop"|"chests"|"quests"|"inventory">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
  const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);
 
  const refreshAccount=useCallback(async()=>{
@@ -181,7 +182,7 @@ export default function Shop(){
    <div className="shop-tabs">
     <button className={view==="shop"?"active":""} onClick={()=>setView("shop")}>Barcha buyumlar</button>
     <button className={view==="chests"?"active":""} onClick={()=>setView("chests")}>Sandiqlar{unopened.length?` (${unopened.length})`:""}</button>
-    <button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button>
+    <button className={view==="quests"?"active":""} onClick={()=>setView("quests")}>Topshiriqlar</button><button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button>
    </div>
    <button className="shop-refresh" onClick={()=>void loadCatalog()} disabled={loading||busy} aria-label="Yangilash"><RefreshCw size={16}/></button>
   </div>
@@ -236,6 +237,8 @@ export default function Shop(){
      {row.opened_at?<span className={"rarity-chip ghost r-"+(chest?.rarity??"common")}>OCHILGAN</span>:<button className="lime" disabled={busy} onClick={()=>void openChest(row)}>Ochish</button>}
     </div>;})}</div>:<div className="shop-empty">Hali sandiq sotib olmadingiz. Sandiqni bir marta sotib olasiz, xohlagan paytda ochasiz — ochilgach yo‘qoladi.</div>}
   </>}
+
+  {view==="quests"&&<Quests/>}
 
   {view==="inventory"&&<div className="shop-product-grid">{owned.length?owned.map(row=>{
    const item=itemById[row.item_id];
