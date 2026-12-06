@@ -1,0 +1,30 @@
+name: Patch level source
+on:
+  push:
+    paths:
+      - ".github/workflows/patch-level-source.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: ${{ !contains(github.event.head_commit.message, 'Remove the one-off') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        run: python3 .github/scripts/patch_level_source.py
+      - name: Type check
+        run: |
+          npm install --no-audit --no-fund >/dev/null 2>&1 || true
+          npx tsc -b
+      - name: Commit
+        run: |
+          git config user.name lvlup-bot
+          git config user.email bot@lvlup.local
+          git add src/PlayerAvatar.tsx src/Tournaments.tsx
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Load opponent levels through the player_levels function"
+          git pull --rebase origin main
+          git push origin HEAD:main
