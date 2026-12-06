@@ -531,7 +531,6 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
             <div className="sh-heard">
               <small>AYTGANINGIZ · faqat mikrofon orqali</small>
               <textarea
-                className="mx-input"
                 value={voice.transcript}
                 readOnly
                 aria-readonly="true"
