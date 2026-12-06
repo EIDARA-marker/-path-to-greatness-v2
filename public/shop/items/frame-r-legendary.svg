@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
+  <linearGradient id="glegendary" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffd27a"/>
+  </linearGradient>
+  <radialGradient id="alegendary" cx=".5" cy=".5" r=".5">
+    <stop offset=".62" stop-color="#ffb545" stop-opacity="0"/><stop offset="1" stop-color="#ffb545" stop-opacity=".55"/>
+  </radialGradient>
+  <filter id="blegendary" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g><rect x="84" y="84" width="344" height="344" rx="42" fill="none" stroke="url(#glegendary)" stroke-width="16"/><rect x="102" y="102" width="308" height="308" rx="32" fill="none" stroke="#ffd27a" stroke-width="3" opacity=".85"/><path d="M80,80 l26 10 l-10 26 l-26 -10 Z" fill="#ff8a3d"/><path d="M406,80 l26 10 l-10 26 l-26 -10 Z" fill="#ff8a3d"/><path d="M80,406 l26 10 l-10 26 l-26 -10 Z" fill="#ff8a3d"/><path d="M406,406 l26 10 l-10 26 l-26 -10 Z" fill="#ff8a3d"/><path d="M256 46 L288 84 L256 72 L224 84 Z" fill="#ffd27a"/><rect x="74" y="74" width="364" height="364" rx="50" fill="url(#alegendary)"/></g></svg>

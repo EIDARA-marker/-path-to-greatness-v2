@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
+  <linearGradient id="gepic" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c79bff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#c79bff"/>
+  </linearGradient>
+  <radialGradient id="aepic" cx=".5" cy=".5" r=".5">
+    <stop offset=".62" stop-color="#b57bff" stop-opacity="0"/><stop offset="1" stop-color="#b57bff" stop-opacity=".55"/>
+  </radialGradient>
+  <filter id="bepic" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g><circle cx="256" cy="256" r="206" fill="none" stroke="url(#gepic)" stroke-width="10"/><circle cx="256" cy="256" r="228" fill="none" stroke="#c79bff" stroke-width="5" opacity=".5" filter="url(#bepic)"/><path d="M210 40 C238 92 274 92 302 40 C330 86 300 116 256 112 C212 116 182 86 210 40Z" fill="#7c3aed" opacity=".9" transform="rotate(0 256 256)"/><path d="M210 40 C238 92 274 92 302 40 C330 86 300 116 256 112 C212 116 182 86 210 40Z" fill="#7c3aed" opacity=".9" transform="rotate(90 256 256)"/><path d="M210 40 C238 92 274 92 302 40 C330 86 300 116 256 112 C212 116 182 86 210 40Z" fill="#7c3aed" opacity=".9" transform="rotate(180 256 256)"/><path d="M210 40 C238 92 274 92 302 40 C330 86 300 116 256 112 C212 116 182 86 210 40Z" fill="#7c3aed" opacity=".9" transform="rotate(270 256 256)"/><circle cx="256" cy="256" r="238" fill="url(#aepic)" opacity=".8"/></g></svg>

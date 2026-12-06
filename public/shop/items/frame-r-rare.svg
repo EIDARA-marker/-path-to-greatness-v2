@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
+  <linearGradient id="grare" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8fd3ff"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#8fd3ff"/>
+  </linearGradient>
+  <radialGradient id="arare" cx=".5" cy=".5" r=".5">
+    <stop offset=".62" stop-color="#63b3ff" stop-opacity="0"/><stop offset="1" stop-color="#63b3ff" stop-opacity=".55"/>
+  </radialGradient>
+  <filter id="brare" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g><rect x="86" y="86" width="340" height="340" rx="40" fill="none" stroke="url(#grare)" stroke-width="16" stroke-dasharray="42 16"/><rect x="108" y="108" width="296" height="296" rx="30" fill="none" stroke="#8fd3ff" stroke-width="3" opacity=".75"/><polygon points="86,86 104,104 86,122 68,104" fill="#8fd3ff"/><polygon points="426,86 444,104 426,122 408,104" fill="#8fd3ff"/><polygon points="86,426 104,444 86,462 68,444" fill="#8fd3ff"/><polygon points="426,426 444,444 426,462 408,444" fill="#8fd3ff"/></g></svg>
