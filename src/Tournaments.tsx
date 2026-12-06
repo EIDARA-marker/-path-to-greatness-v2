@@ -85,6 +85,7 @@ export default function Tournaments(){
    const answered=questions.filter((q:any)=>q.my_answer).length;
    return {...prev,questions,my_answered:answered,my_score:data?.score??prev.my_score};
   });
+  if(matchId&&match&&(match.my_answered??0)+1>=(match.total_questions??0)){void openMatch(matchId);return;}
   if(openId)void openTournament(openId);
  };
 
