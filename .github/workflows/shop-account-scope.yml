@@ -1,0 +1,41 @@
+name: Scope shop account reads to the signed-in user
+on:
+  push:
+    paths:
+      - .github/workflows/shop-account-scope.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scope wallet and inventory reads
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/Shop.tsx')
+          s = p.read_text(encoding='utf-8')
+          old = '''  if(!supabaseClient)return;
+            const [wallet,inventory]=await Promise.all([
+             supabaseClient.from("user_wallets").select("qc_balance,dc_balance").maybeSingle(),
+             supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity")
+            ]);'''.replace('            ', '  ').replace('             ', '   ')
+          new = '''  if(!supabaseClient)return;
+            const {data:{user}}=await supabaseClient.auth.getUser();
+            if(!user){setNotice("Hamyonni ko‘rish uchun tizimga kiring.");return;}
+            const [wallet,inventory]=await Promise.all([
+             supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",user.id).maybeSingle(),
+             supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",user.id)
+            ]);'''.replace('            ', '  ').replace('             ', '   ')
+          if old not in s:
+              raise SystemExit('Expected block not found in src/Shop.tsx')
+          p.write_text(s.replace(old, new, 1), encoding='utf-8')
+          PY
+          npx tsc -b
+          git config user.name "lvlup-bot"
+          git config user.email "bot@lvlup.local"
+          git add src/Shop.tsx
+          git diff --cached --quiet && exit 0
+          git commit -m "Scope shop wallet and inventory reads to the signed-in user"
+          git push
