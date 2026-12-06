@@ -22,14 +22,14 @@ export default function Profile({onSignOut}:{onSignOut?:()=>void}){
    const [statRes,profileRes,leaderRes]=await Promise.all([
     supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").eq("user_id",user.id).maybeSingle(),
     supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id").eq("id",user.id).maybeSingle(),
-    supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").order("xp",{ascending:false}).limit(50)
+    supabaseClient.rpc("ptg_global_leaderboard",{p_limit:50})
    ]);
    if(!live)return;
    if(statRes.data)setStats(statRes.data);else setStats({user_id:user.id,xp:0,level:1,streak_days:0});
    if(profileRes.data)setProfile({...fallback,...profileRes.data});
    if(leaderRes.error){setLeaders([]);setNotice("Profil ochildi. Global reyting hozircha yuklanmadi.");}
    else{
-    const leaderRows=leaderRes.data??[];
+    const leaderRows=Array.isArray(leaderRes.data?.rows)?leaderRes.data.rows:[];
     const ids=[...new Set([...leaderRows.map((x:any)=>x.user_id),user.id])];
     const {data:profiles}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id").in("id",ids);
     if(!live)return;
