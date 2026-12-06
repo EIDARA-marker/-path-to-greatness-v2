@@ -1,4 +1,4 @@
-name: Scope shop account reads to the signed-in user
+name: Scope shop account reads
 on:
   push:
     paths:
@@ -16,21 +16,19 @@ jobs:
           from pathlib import Path
           p = Path('src/Shop.tsx')
           s = p.read_text(encoding='utf-8')
-          old = '''  if(!supabaseClient)return;
-            const [wallet,inventory]=await Promise.all([
-             supabaseClient.from("user_wallets").select("qc_balance,dc_balance").maybeSingle(),
-             supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity")
-            ]);'''.replace('            ', '  ').replace('             ', '   ')
-          new = '''  if(!supabaseClient)return;
-            const {data:{user}}=await supabaseClient.auth.getUser();
-            if(!user){setNotice("Hamyonni ko‘rish uchun tizimga kiring.");return;}
-            const [wallet,inventory]=await Promise.all([
-             supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",user.id).maybeSingle(),
-             supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",user.id)
-            ]);'''.replace('            ', '  ').replace('             ', '   ')
-          if old not in s:
-              raise SystemExit('Expected block not found in src/Shop.tsx')
-          p.write_text(s.replace(old, new, 1), encoding='utf-8')
+          pairs = [
+              ('const [wallet,inventory]=await Promise.all([',
+               'const me=(await supabaseClient.auth.getUser()).data.user?.id??"";\n  const [wallet,inventory]=await Promise.all(['),
+              ('select("qc_balance,dc_balance").maybeSingle()',
+               'select("qc_balance,dc_balance").eq("user_id",me).maybeSingle()'),
+              ('select("item_id,is_equipped,quantity")',
+               'select("item_id,is_equipped,quantity").eq("user_id",me)'),
+          ]
+          for old, new in pairs:
+              if old not in s:
+                  raise SystemExit('missing: ' + old)
+              s = s.replace(old, new, 1)
+          p.write_text(s, encoding='utf-8')
           PY
           npx tsc -b
           git config user.name "lvlup-bot"
