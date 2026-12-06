@@ -10,8 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Patch App header and remove the music widget
         run: |
+          set -e
+          git config user.name "lvlup-bot"
+          git config user.email "bot@lvlup.local"
+          git fetch origin main
+          git reset --hard origin/main
           python3 - <<'PY'
           from pathlib import Path
 
@@ -40,9 +47,8 @@ jobs:
           ])
           print('PATCH_OK')
           PY
-          git config user.name "lvlup-bot"
-          git config user.email "bot@lvlup.local"
           git add src/App.tsx src/WinterExperience.tsx
           git diff --cached --quiet && exit 0
           git commit -m "Open the AI tutor from the header and remove the floating music widget"
+          git pull --rebase origin main
           git push
