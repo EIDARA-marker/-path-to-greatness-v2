@@ -35,7 +35,7 @@ export default function Shop(){
  const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]);
  const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false);
  const [view,setView]=useState<"shop"|"chests"|"quests"|"inventory">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
- const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);
+ const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);const [reel,setReel]=useState<Item[]>([]);const [reelIndex,setReelIndex]=useState(0);const [chestReel,setChestReel]=useState(false);
 
  const refreshAccount=useCallback(async()=>{
   if(!supabaseClient)return;
@@ -151,13 +151,35 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   await refreshAccount();setBusy(false);
  }
 
+ const spinReel=async(target:number,total=1300)=>{
+  const start=performance.now();
+  await new Promise<void>(resolve=>{
+   const step=()=>{
+    const t=Math.min(1,(performance.now()-start)/total);
+    const eased=1-Math.pow(1-t,3);
+    setReelIndex(Math.round(eased*target));
+    if(t<1)window.setTimeout(step,32);else resolve();
+   };
+   step();
+  });
+ };
  async function openChest(row:MyChest){
   if(!supabaseClient||busy)return;
   setBusy(true);setOpeningChest(row);setRewardResult(null);
+  const pool=shopItems.filter(item=>item.category!=="name_styles");
+  const strip=pool.length?Array.from({length:26},(_,i)=>pool[(i*7+i*i)%pool.length]).filter(Boolean):[];
+  setReel(strip);setReelIndex(0);setChestReel(strip.length>0);
   const [{data,error}]=await Promise.all([
    supabaseClient.rpc("shop_open_chest",{p_user_chest_id:row.id}),
-   new Promise(resolve=>setTimeout(resolve,900))
+   new Promise(resolve=>setTimeout(resolve,450))
   ]);
+  if(strip.length){
+   const rewardItem=data&&data.kind==="item"?itemById[data.item_id as string]:null;
+   const finalItem=rewardItem??pool[Math.floor(Math.random()*pool.length)];
+   setReel(prev=>{const next=[...prev];next[24]=finalItem;return next;});
+   await spinReel(24,1300);
+  }
+  setChestReel(false);
   if(error)setNotice("Sandiqni ochishda xatolik: "+error.message);
   else setRewardResult(data);
   await refreshAccount();setBusy(false);
@@ -300,13 +322,16 @@ const filtered=useMemo(()=>shopItems.filter(item=>
 
   {openingChest&&<div className="shop-preview-backdrop" role="presentation" onClick={()=>{if(!rewardResult)return;setOpeningChest(null);setRewardResult(null);}}>
    <section className="shop-preview-dialog" role="dialog" aria-modal="true" aria-label="Sandiq" onClick={event=>event.stopPropagation()}>
+    {chestReel&&!rewardResult&&<div className="chest-reel" aria-hidden="true">
+     {[-2,-1,0,1,2].map(off=>{const cell=reel[reelIndex+off];return <div key={off} className={"chest-reel-cell"+(off===0?" center":"")}>{cell?<img src={itemArt(cell)} alt=""/>:<span>✦</span>}</div>;})}
+    </div>}
     <div className={"chest-stage"+(rewardResult?"":" opening")}>
-     <img src={chestById[openingChest.chest_id]?.image_url??"/shop/items/chest-bronze.svg"} alt={chestById[openingChest.chest_id]?.name??"Sandiq"}/>
+     {!rewardResult&&<img src={chestById[openingChest.chest_id]?.image_url??"/shop/items/chest-bronze.svg"} alt={chestById[openingChest.chest_id]?.name??"Sandiq"}/>}
      {rewardResult?<div className={"chest-reward r-"+((rewardResult.kind==="item"?itemById[rewardResult.item_id]?.rarity:undefined)??"epic")}>
       <span className="rarity-chip">MUKOFOT</span>
       <strong>{rewardResult.label}</strong>
       <em>{rewardResult.kind==="duplicate"?`Sizda bor edi — ${rewardResult.amount} DC qaytarildi`:rewardResult.kind==="item"?"Inventarga qo‘shildi":"Hamyoningizga qo‘shildi"}</em>
-     </div>:<b>Ochilmoqda…</b>}
+     </div>:<b>{reel.length?"Aylanmoqda…":"Ochilmoqda…"}</b>}
     </div>
     {rewardResult&&<button className="lime full" onClick={()=>{setOpeningChest(null);setRewardResult(null);}}>Yopish</button>}
    </section>

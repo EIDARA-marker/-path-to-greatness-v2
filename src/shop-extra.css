@@ -297,3 +297,10 @@
 .profile-rank img{width:26px;height:26px}
 .profile-rank b{font-size:11.5px;display:block;line-height:1.1}
 .profile-rank small{font-size:9.5px;color:#8b95a5;display:block}
+
+/* Chest reel ------------------------------------------------------------- */
+.chest-reel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:center;width:100%;max-width:430px;margin:0 auto;padding:8px 0}
+.chest-reel-cell{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:#0e1622;border:1px solid #1d2632;overflow:hidden;opacity:.35;transform:scale(.82);transition:opacity .12s,transform .12s,border-color .12s}
+.chest-reel-cell img{width:100%;height:100%;object-fit:cover}
+.chest-reel-cell span{color:#3d4a5c;font-size:16px}
+.chest-reel-cell.center{opacity:1;transform:scale(1.06);border-color:#c7f36a;box-shadow:0 0 0 2px #c7f36a33,0 8px 26px #c7f36a22}
