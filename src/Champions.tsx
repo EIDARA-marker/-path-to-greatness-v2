@@ -1,7 +1,9 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import "./shop-extra.css";
-import {Crown,Trophy,Flame,Star,Users,Gem} from "lucide-react";
+import {Crown,Trophy,Flame,Star,Users,Gem,Swords,Target} from "lucide-react";
+import Tournaments from "./Tournaments";
+import Missions from "./Missions";
 
 type Board="knowledge"|"activity"|"collection";
 type Win="all"|"week"|"month";
@@ -33,6 +35,7 @@ export default function Champions(){
  const [rows,setRows]=useState<Row[]>([]),[seasonRows,setSeasonRows]=useState<Row[]>([]);
  const [season,setSeason]=useState<Season>(null),[me,setMe]=useState<Axe|null>(null),[awards,setAwards]=useState<Award[]>([]);
  const [loading,setLoading]=useState(true),[notice,setNotice]=useState("");
+ const [panel,setPanel]=useState<"board"|"tour"|"missions">("board");
 
  const load=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);return;}
@@ -78,6 +81,16 @@ export default function Champions(){
   </div>
 
   {notice&&<div className="notice">{notice}</div>}
+
+  <div className="champ-panels">
+   <button className={panel==="board"?"active":""} onClick={()=>setPanel("board")}><Trophy size={13}/> Reyting</button>
+   <button className={panel==="tour"?"active":""} onClick={()=>setPanel("tour")}><Swords size={13}/> 1v1 Turnir</button>
+   <button className={panel==="missions"?"active":""} onClick={()=>setPanel("missions")}><Target size={13}/> Topshiriqlar</button>
+  </div>
+
+  {panel==="tour"&&<Tournaments/>}
+  {panel==="missions"&&<Missions/>}
+  {panel==="board"&&<>
 
   <div className="champ-toolbar">
    <div className="shop-tabs">{boards.map(b=><button key={b.key} className={board===b.key?"active":""} onClick={()=>setBoard(b.key)}><b.icon size={13}/> {b.label}</button>)}</div>
@@ -125,5 +138,6 @@ export default function Champions(){
     </div>
    </aside>
   </div>
+  </>}
  </section>;
 }
