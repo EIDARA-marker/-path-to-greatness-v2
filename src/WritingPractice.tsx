@@ -29,25 +29,26 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
  const submit=async()=>{
   if(!task||!answer.trim()){setNotice("Avval javobingizni yozing.");return;}
   if(count<(task.min??50)){setNotice("Javob so‘zlari yetarli emas. Tavsiya etilgan minimum: "+(task.min??50));return;}
+  if(!supabaseClient){setNotice("AI tekshiruvi uchun Supabase ulanishi kerak.");return;}
+  const db=supabaseClient;
   setBusy(true);setNotice("");setFeedback("");
   try{
    let submissionId:number|null=null;
    if(track==="CEFR"){
-    const {data:dbTask,error:taskError}=await supabaseClient.from("writing_tasks")
+    const {data:dbTask,error:taskError}=await db.from("writing_tasks")
      .select("id").eq("title",task.title).eq("published",true).maybeSingle();
     if(taskError)throw taskError;
     if(dbTask?.id)submissionId=await saveWritingSubmission(Number(dbTask.id),answer);
    }
-   if(!supabaseClient)throw new Error("AI tekshiruvi uchun Supabase ulanishi kerak.");
    const instruction=track==="IELTS"
     ? "Assess this IELTS Writing response using IELTS public band descriptors. Give an estimated overall band (0-9) and separate Task Achievement/Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy feedback. For Task 1, check overview and data selection; for Task 2, check position, argument development and examples. Do not pretend this is an official score."
     : "Assess this CEFR writing response. Give a cautious CEFR level estimate (A1-C2), task completion, organisation, vocabulary, grammar, specific corrections and 3 actionable improvements. Do not pretend this is an official certificate.";
-   const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Writing feedback",prompt:instruction+"\n\nTask type: "+(task.kind??"CEFR writing")+"\nTask: "+task.prompt+"\n\nLearner response:\n"+answer}});
+   const {data,error}=await db.functions.invoke("path-to-greatness-ai",{body:{task:"Writing feedback",prompt:instruction+"\n\nTask type: "+(task.kind??"CEFR writing")+"\nTask: "+task.prompt+"\n\nLearner response:\n"+answer}});
    if(error)throw error;
    const result=String(data?.answer??"").trim();
    if(!result)throw new Error("AI tekshiruv javob qaytarmadi.");
    if(submissionId!==null){
-    const {error:feedbackError}=await supabaseClient.from("writing_submissions")
+    const {error:feedbackError}=await db.from("writing_submissions")
      .update({feedback:{text:result,checked_at:new Date().toISOString()}})
      .eq("id",submissionId);
     if(feedbackError)throw feedbackError;
