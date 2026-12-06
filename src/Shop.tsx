@@ -1,76 +1,290 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
-import {Wallet,RefreshCw,CheckCircle,Coins,PackageCheck,Search,Sparkles,ShoppingBag} from "lucide-react";
+import "./shop-extra.css";
+import {Wallet,RefreshCw,CheckCircle,Coins,Gem,PackageCheck,Search,Sparkles,ShoppingBag,Lock} from "lucide-react";
 
-type Item={id:string;category:string;name:string;description_uz:string;price_qc:number;is_active:boolean;image_url?:string|null;is_limited?:boolean;stock_remaining?:number|null};
+type Rarity="common"|"rare"|"epic"|"legendary"|"mythic";
+type Item={id:string;category:string;name:string;description_uz:string;price_qc:number;price_dc:number;is_active:boolean;image_url?:string|null;is_limited?:boolean;stock_remaining?:number|null;rarity?:Rarity|null;unlock_level?:number|null;frame_shape?:string|null};
 type Owned={item_id:string;is_equipped:boolean;quantity:number};
-const categoryNames:Record<string,string>={avatars:"Avatarlar",frames:"Ramkalar",profile_themes:"Profil dizaynlari",badges:"Nishonlar",titles:"Unvonlar",effects:"Profil effektlari",profile_customization:"Profil sozlamalari",bundles:"Maxsus jamlanmalar"};
-const itemSymbols:Record<string,string>={"avatar-pack-03":"🦊","avatar-pack-01":"🧭","avatar-pack-02":"👾","badge-02":"📚","badge-01":"🔥","badge-03":"🌍","boost-01":"⚡","boost-04":"💡","boost-03":"🛡️","boost-02":"🚀","bundle-01":"🎒","bundle-02":"🎓","bundle-03":"🏆","frame-01":"🟢","frame-02":"💜","frame-03":"💎","frame-04":"👑","profile-01":"🎨","profile-02":"✍️","theme-01":"🌑","theme-02":"🌌","theme-03":"🤖","title-01":"📖","title-02":"🧠","title-03":"📚"};
-function ItemArt({item}:{item:Item}) {
- return <img className="shop-item-image" loading="lazy" decoding="async" src={item.image_url||`/shop/items/${item.id}.svg`} alt={item.name} onError={event=>{event.currentTarget.style.display="none";}}/>;
+type Chest={id:string;name:string;description_uz:string|null;price_dc:number;image_url:string|null;rarity?:Rarity|null};
+type MyChest={id:number;chest_id:string;opened_at:string|null;reward:any};
+
+const RARITY:Record<Rarity,{label:string;short:string}>={common:{label:"Oddiy",short:"Common"},rare:{label:"Noyob",short:"Rare"},epic:{label:"Juda noyob",short:"Epic"},legendary:{label:"Afsonaviy",short:"Legendary"},mythic:{label:"Eng noyob",short:"Mythic"}};
+const RARITY_ORDER:Rarity[]=["common","rare","epic","legendary","mythic"];
+const categoryNames:Record<string,string>={avatars:"Avatarlar",frames:"Dumaloq ramkalar",rect_frames:"To‘rtburchak ramkalar",profile_themes:"Profil fonlari",name_styles:"Ism effektlari",badges:"Nishonlar",titles:"Unvonlar",effects:"Maxsus effektlar",profile_customization:"Profil sozlamalari",bundles:"Jamlanmalar",chests:"Sandiqlar"};
+const equipableCategories=["avatars","frames","rect_frames","profile_themes","name_styles","badges","titles","effects"];
+const slots=[
+ {category:"avatars",label:"Avatar"},
+ {category:"frames",label:"Dumaloq ramka"},
+ {category:"rect_frames",label:"To‘rtburchak ramka"},
+ {category:"profile_themes",label:"Profil foni"},
+ {category:"name_styles",label:"Ism effekti"},
+ {category:"badges",label:"Nishon"},
+ {category:"effects",label:"Effekt"}
+];
+
+const itemArt=(item?:Item|null)=>item?.image_url||(item?`/shop/items/${item.id}.svg`:"");
+
+function ItemArt({item}:{item:Item}){
+ if(item.category==="name_styles") return <div className={"shop-name-demo "+item.id}>QuestHubE</div>;
+ return <img className="shop-item-image" loading="lazy" decoding="async" src={itemArt(item)} alt={item.name} onError={event=>{event.currentTarget.style.display="none";}}/>;
 }
-const canEquip=(item?:Item)=>Boolean(item&&["avatars","frames","profile_themes","badges","titles","effects"].includes(item.category));
+
 export default function Shop(){
- const [items,setItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[balance,setBalance]=useState(0),[dcBalance,setDcBalance]=useState(0);
- const [category,setCategory]=useState("all"),[view,setView]=useState<"shop"|"inventory">("shop"),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[search,setSearch]=useState("");
+ const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]);
+ const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false);
+ const [view,setView]=useState<"shop"|"chests"|"inventory">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
+ const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);
+
  const refreshAccount=useCallback(async()=>{
   if(!supabaseClient)return;
-  const me=(await supabaseClient.auth.getUser()).data.user?.id??"";
-  const [wallet,inventory]=await Promise.all([
-   supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",me).maybeSingle(),
-   supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",me)
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user){setNotice("Hamyonni ko‘rish uchun tizimga kiring.");return;}
+  const [wallet,inventory,stats,admin,chestRows]=await Promise.all([
+   supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",user.id).maybeSingle(),
+   supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",user.id),
+   supabaseClient.from("learner_stats").select("level").eq("user_id",user.id).maybeSingle(),
+   supabaseClient.rpc("current_user_is_admin"),
+   supabaseClient.from("user_chests").select("id,chest_id,opened_at,reward").eq("user_id",user.id).order("id",{ascending:false}).limit(50)
   ]);
-  if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else {setBalance(wallet.data?.qc_balance??0);setDcBalance(wallet.data?.dc_balance??0);}
+  if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else{setQc(wallet.data?.qc_balance??0);setDc(wallet.data?.dc_balance??0);}
   if(inventory.error)setNotice("Inventarni yuklashda xatolik: "+inventory.error.message);else setOwned(inventory.data??[]);
+  if(!stats.error)setLevel(stats.data?.level??1);
+  if(!admin.error)setIsAdmin(admin.data===true);
+  if(!chestRows.error)setMyChests(chestRows.data??[]);
  },[]);
+
  const loadCatalog=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);return;}
   setLoading(true);setNotice("");
-  const {data,error}=await supabaseClient.from("shop_items").select("id,category,name,description_uz,price_qc,is_active,image_url,is_limited,stock_remaining").eq("is_active",true).order("category").order("price_qc");
-  if(error)setNotice("Do‘konni yuklashda xatolik: "+error.message);else setItems(data??[]);
+  const [items,chestRes]=await Promise.all([
+   supabaseClient.from("shop_items").select("id,category,name,description_uz,price_qc,price_dc,is_active,image_url,is_limited,stock_remaining,rarity,unlock_level,frame_shape"),
+   supabaseClient.from("shop_chests").select("id,name,description_uz,price_dc,image_url,rarity").eq("is_active",true).order("price_dc")
+  ]);
+  if(items.error)setNotice("Do‘konni yuklashda xatolik: "+items.error.message);else setAllItems(items.data??[]);
+  if(!chestRes.error)setChests(chestRes.data??[]);
   await refreshAccount();setLoading(false);
  },[refreshAccount]);
+
  useEffect(()=>{void loadCatalog()},[loadCatalog]);
- const ownedIds=useMemo(()=>new Set(owned.map(x=>x.item_id)),[owned]);
- const equippedItems=useMemo(()=>owned.filter(x=>x.is_equipped).map(x=>items.find(i=>i.id===x.item_id)).filter(Boolean) as Item[],[owned,items]);
- const equippedByCategory=useMemo(()=>Object.fromEntries(equippedItems.map(item=>[item.category,item])),[equippedItems]);
- const shopItems=useMemo(()=>items.filter(x=>x.category!=="titles"),[items]);
- const categories=useMemo(()=>[...new Set(shopItems.map(x=>x.category))],[shopItems]);
- const filtered=useMemo(()=>shopItems.filter(x=>(category==="all"||x.category===category)&&(!search.trim()||(`${x.name} ${x.description_uz}`).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))),[shopItems,category,search]);
+
+ const itemById=useMemo(()=>Object.fromEntries(allItems.map(item=>[item.id,item])) as Record<string,Item>,[allItems]);
+ const ownedIds=useMemo(()=>new Set(owned.map(row=>row.item_id)),[owned]);
+ const shopItems=useMemo(()=>allItems.filter(item=>item.is_active&&item.category!=="titles"),[allItems]);
+ const categories=useMemo(()=>[...new Set(shopItems.map(item=>item.category))],[shopItems]);
+ const filtered=useMemo(()=>shopItems.filter(item=>
+  (category==="all"||item.category===category)&&
+  (rarityFilter==="all"||item.rarity===rarityFilter)&&
+  (!search.trim()||`${item.name} ${item.description_uz}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
+ ),[shopItems,category,rarityFilter,search]);
+ const equippedByCategory=useMemo(()=>{
+  const map:Record<string,Item>={};
+  owned.filter(row=>row.is_equipped).forEach(row=>{const item=itemById[row.item_id];if(item)map[item.category]=item;});
+  return map;
+ },[owned,itemById]);
+ const unopened=useMemo(()=>myChests.filter(row=>!row.opened_at),[myChests]);
+ const chestById=useMemo(()=>Object.fromEntries(chests.map(chest=>[chest.id,chest])) as Record<string,Chest>,[chests]);
+ const canAfford=(item:Item)=>isAdmin||(item.price_dc>0?dc>=item.price_dc:qc>=item.price_qc);
+ const locked=(item:Item)=>!isAdmin&&!!item.unlock_level&&level<item.unlock_level;
+
  async function buy(item:Item){
-  if(!supabaseClient)return;setBusy(true);setNotice("");
+  if(!supabaseClient||busy)return;
+  setBusy(true);setNotice("");
   const {error}=await supabaseClient.rpc("shop_purchase_item",{p_item_id:item.id});
-  if(error)setNotice(error.message.includes("Not enough QC")?"QC yetarli emas. Kundalik mukofotni oling yoki keyinroq qayting.":error.message);
-  else {setNotice("Xarid muvaffaqiyatli! Buyum inventaringizga qo‘shildi.");setPreviewItem(null);}
+  if(error){
+   const message=error.message;
+   setNotice(message.includes("Not enough DC")?"DC yetarli emas. “QC → DC” tugmasi bilan almashtiring.":message.includes("Not enough QC")?"QC yetarli emas. Kundalik bonusni oling.":message.includes("Requires level")?`Bu buyum uchun ${item.unlock_level}-daraja kerak.`:message);
+  }else{setNotice(`“${item.name}” sotib olindi va inventarga qo‘shildi.`);setPreviewItem(null);}
   await refreshAccount();setBusy(false);
  }
+
  async function equip(itemId:string){
-  if(!supabaseClient)return;setBusy(true);setNotice("");
+  if(!supabaseClient||busy)return;
+  setBusy(true);setNotice("");
   const {error}=await supabaseClient.rpc("shop_equip_item",{p_item_id:itemId});
-  setNotice(error?"Jihozlashda xatolik: "+error.message:"Buyum profilingizga jihozlandi.");
+  const item=itemById[itemId];
+  setNotice(error?"Jihozlashda xatolik: "+error.message:`“${item?.name??itemId}” profilga qo‘llandi.`);
   await refreshAccount();setBusy(false);
  }
+
+ async function unequip(cat:string){
+  if(!supabaseClient||busy)return;
+  setBusy(true);
+  const {error}=await supabaseClient.rpc("shop_unequip_item",{p_category:cat});
+  setNotice(error?"Yechishda xatolik: "+error.message:`${categoryNames[cat]??cat} yechildi.`);
+  await refreshAccount();setBusy(false);
+ }
+
  async function daily(){
-  if(!supabaseClient)return;setBusy(true);setNotice("");
+  if(!supabaseClient||busy)return;
+  setBusy(true);setNotice("");
   const {data,error}=await supabaseClient.rpc("shop_claim_daily_qc");
   if(error)setNotice(error.message);else setNotice(data?.claimed?"Kunlik mukofot: +20 QC!":"Bugungi 20 QC mukofotini oldingiz.");
   await refreshAccount();setBusy(false);
  }
+
+ async function exchange(){
+  if(!supabaseClient||busy)return;
+  setBusy(true);setNotice("");
+  const {data,error}=await supabaseClient.rpc("shop_exchange_qc_for_dc",{p_qc:100});
+  if(error)setNotice(error.message.includes("Not enough QC")?"100 QC yetarli emas.":error.message);
+  else setNotice(`100 QC → ${data?.gained_dc??10} DC almashtirildi.`);
+  await refreshAccount();setBusy(false);
+ }
+
+ async function buyChest(chest:Chest){
+  if(!supabaseClient||busy)return;
+  setBusy(true);setNotice("");
+  const {error}=await supabaseClient.rpc("shop_buy_chest",{p_chest_id:chest.id});
+  if(error)setNotice(error.message.includes("Not enough DC")?"DC yetarli emas. “QC → DC” bilan almashtiring.":error.message);
+  else setNotice(`“${chest.name}” sotib olindi. Uni “Sandiqlar” bo‘limida ochishingiz mumkin.`);
+  await refreshAccount();setBusy(false);
+ }
+
+ async function openChest(row:MyChest){
+  if(!supabaseClient||busy)return;
+  setBusy(true);setOpeningChest(row);setRewardResult(null);
+  const [{data,error}]=await Promise.all([
+   supabaseClient.rpc("shop_open_chest",{p_user_chest_id:row.id}),
+   new Promise(resolve=>setTimeout(resolve,900))
+  ]);
+  if(error)setNotice("Sandiqni ochishda xatolik: "+error.message);
+  else setRewardResult(data);
+  await refreshAccount();setBusy(false);
+ }
+
+ const previewCanAfford=previewItem?canAfford(previewItem):false;
+
  return <div className="content narrow shop-page">
-  <div className="shop-heading"><div><small className="limeText">QUESTHUBE · MARKET</small><h1>Shop</h1><p className="sub">Profilingizni o‘zingizga xos qiling. Avval ko‘ring, keyin xarid qiling.</p></div><div className="shop-heading-mark"><ShoppingBag size={27}/><Sparkles size={15}/></div></div>
-  <div className="shop-wallet-row"><article><Wallet/><small>QC balans</small><b>{balance.toLocaleString()} QC</b></article><article><Coins/><small>DC balans</small><b>{dcBalance.toLocaleString()} DC</b></article><article><PackageCheck/><small>Inventaringiz</small><b>{owned.length} ta buyum</b></article><button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button></div>
-  <section className="shop-profile-showcase"><div className="shop-profile-avatar">{equippedByCategory.avatars?<ItemArt item={equippedByCategory.avatars}/>:<span>👤</span>}{equippedByCategory.frames&&<div className="shop-profile-frame"><ItemArt item={equippedByCategory.frames}/></div>}</div><div className="shop-profile-details"><small>YOUR PLAYER CARD</small><h2>QuestHubE Player</h2><p>{equippedByCategory.profile_themes?.name??"Standart profil skin"}</p><div className="shop-equipped-chips">{equippedItems.map(item=><span key={item.id}>{item.name}</span>)}</div></div>{equippedByCategory.effects&&<div className="shop-profile-effect"><ItemArt item={equippedByCategory.effects}/></div>}</section>
-  <div className="shop-toolbar"><div className="shop-tabs"><button className={view==="shop"?"active":""} onClick={()=>setView("shop")}>Barcha buyumlar</button><button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button></div><button className="shop-refresh" onClick={()=>void loadCatalog()} disabled={loading||busy} aria-label="Yangilash"><RefreshCw size={16}/></button></div>
-  {notice&&<div className="notice">{notice}</div>}<div className="shop-achievement-note">🏅 Unvonlar do‘konda sotilmaydi — ular faqat yutuq va natijalar orqali ochiladi.</div>
-  {view==="shop"?<>
-   <div className="shop-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buyum qidirish..."/></div>
-   <div className="shop-categories"><button className={category==="all"?"active":""} onClick={()=>setCategory("all")}>Barchasi <span>{items.length}</span></button>{categories.map(c=><button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{categoryNames[c]??c}</button>)}</div>
-   {loading?<div className="shop-loading"><div/><div/><div/><div/></div>:filtered.length?<div className="shop-product-grid">{filtered.map(item=><article className="shop-product-card" key={item.id}>
-    <div className="shop-product-art"><ItemArt item={item}/>{item.is_limited&&<span className="shop-limited">CHEKLANGAN</span>}{ownedIds.has(item.id)&&<span className="shop-owned"><CheckCircle size={13}/> SIZDA BOR</span>}</div>
-    <div className="shop-product-info"><small>{categoryNames[item.category]??item.category}</small><h3>{item.name}</h3><p>{item.description_uz}</p><div className="shop-product-bottom"><b><Coins size={15}/>{item.price_qc.toLocaleString()} QC</b><button onClick={()=>setPreviewItem(item)}>Ko‘rish</button></div>
+  <div className="shop-heading"><div><small className="limeText">QUESTHUBE · MARKET</small><h1>Shop</h1><p className="sub">Har bir buyum noyoblik darajasi bilan keladi: Oddiy → Noyob → Epic → Afsonaviy → Mythic.</p></div><div className="shop-heading-mark"><ShoppingBag size={27}/><Sparkles size={15}/></div></div>
+
+  <div className="shop-wallet-row">
+   <article><Wallet/><small>QC balans</small><b>{qc.toLocaleString()} QC</b></article>
+   <article><Gem/><small>DC balans</small><b>{dc.toLocaleString()} DC</b></article>
+   <article><PackageCheck/><small>Inventaringiz</small><b>{owned.length} ta buyum</b></article>
+   <span className="shop-inline-btns">
+    <button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button>
+    <button className="shop-daily" disabled={busy||qc<100} onClick={()=>void exchange()}><span>💱</span><b>100 QC → 10 DC</b><small>Almashtirish</small></button>
+   </span>
+  </div>
+
+  <section className="shop-slots">
+   {slots.map(slot=>{const item=equippedByCategory[slot.category];return <div key={slot.category} className={"shop-slot "+(item?"r-"+(item.rarity??"common"):"shop-slot-empty")}>
+    <small>{slot.label}</small>
+    <div className="shop-slot-art">{item?(item.category==="name_styles"?<div className={"shop-name-demo "+item.id}>QuestHubE</div>:<img src={itemArt(item)} alt={item.name}/>):<span className="sub">Bo‘sh</span>}</div>
+    <b>{item?.name??"—"}</b>
+    {item&&<button className="shop-slot-clear" title="Yechish" aria-label="Yechish" onClick={()=>void unequip(slot.category)}>×</button>}
+   </div>;})}
+  </section>
+
+  <div className="shop-toolbar">
+   <div className="shop-tabs">
+    <button className={view==="shop"?"active":""} onClick={()=>setView("shop")}>Barcha buyumlar</button>
+    <button className={view==="chests"?"active":""} onClick={()=>setView("chests")}>Sandiqlar{unopened.length?` (${unopened.length})`:""}</button>
+    <button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button>
+   </div>
+   <button className="shop-refresh" onClick={()=>void loadCatalog()} disabled={loading||busy} aria-label="Yangilash"><RefreshCw size={16}/></button>
+  </div>
+
+  {notice&&<div className="notice">{notice}</div>}
+
+  {view==="shop"&&<>
+   <div className="shop-search"><Search size={17}/><input value={search} onChange={event=>setSearch(event.target.value)} placeholder="Buyum qidirish..."/></div>
+   <div className="shop-rarity-filters">
+    <button className={"all "+(rarityFilter==="all"?"active":"")} onClick={()=>setRarityFilter("all")}>Barchasi <span>{shopItems.length}</span></button>
+    {RARITY_ORDER.map(rarity=><button key={rarity} className={"r-"+rarity+(rarityFilter===rarity?" active":"")} onClick={()=>setRarityFilter(rarity)}><i className="rarity-dot"/>{RARITY[rarity].short}</button>)}
+   </div>
+   <div className="shop-categories">
+    <button className={category==="all"?"active":""} onClick={()=>setCategory("all")}>Barcha bo‘limlar</button>
+    {categories.map(cat=><button key={cat} className={category===cat?"active":""} onClick={()=>setCategory(cat)}>{categoryNames[cat]??cat}</button>)}
+   </div>
+   {loading?<div className="shop-loading"><div/><div/><div/><div/></div>:filtered.length?<div className="shop-product-grid">{filtered.map(item=>{
+    const ownedRow=owned.find(row=>row.item_id===item.id);
+    const isLocked=locked(item);
+    return <article className={"shop-product-card r-"+(item.rarity??"common")} key={item.id}>
+     <div className="shop-product-art"><ItemArt item={item}/>{ownedRow?.is_equipped&&<span className="shop-owned"><CheckCircle size={13}/> JIHOZLANGAN</span>}{!ownedRow&&item.is_limited&&<span className="shop-limited">CHEKLANGAN</span>}</div>
+     <div className="shop-product-info">
+      <span className={"rarity-chip r-"+(item.rarity??"common")}>{RARITY[(item.rarity??"common") as Rarity].short}</span>
+      <h3>{item.name}</h3><p>{item.description_uz}</p>
+      <div className="shop-product-bottom">
+       <b className={"shop-price "+(item.price_dc>0?"dc":"")}>{item.price_dc>0?<><Gem size={15}/>{item.price_dc.toLocaleString()} DC</>:<><Coins size={15}/>{item.price_qc.toLocaleString()} QC</>}</b>
+       <button onClick={()=>setPreviewItem(item)}>{ownedIds.has(item.id)?"Batafsil":"Ko‘rish"}</button>
+      </div>
+      {isLocked&&<div className="shop-lock-note"><Lock size={12}/> {item.unlock_level}-daraja kerak
+       <span className="shop-progress"><i style={{width:Math.min(100,(level/(item.unlock_level||1))*100)+"%"}}/></span></div>}
+     </div>
+    </article>;})}</div>:<div className="shop-empty">Bu bo‘limda buyum yo‘q.</div>}
+  </>}
+
+  {view==="chests"&&<>
+   <div className="shop-chest-grid">
+    {chests.map(chest=><article className={"shop-chest-card r-"+(chest.rarity??"rare")} key={chest.id}>
+     <img src={chest.image_url??"/shop/items/chest-bronze.svg"} alt={chest.name}/>
+     <span className={"rarity-chip r-"+(chest.rarity??"rare")}>{RARITY[(chest.rarity??"rare") as Rarity].short}</span>
+     <h3>{chest.name}</h3><p>{chest.description_uz}</p>
+     <div className="shop-product-bottom">
+      <b className="shop-price dc"><Gem size={15}/>{chest.price_dc.toLocaleString()} DC</b>
+      <button disabled={busy||(!isAdmin&&dc<chest.price_dc)} onClick={()=>void buyChest(chest)}>{busy?"Kutilmoqda...":dc<chest.price_dc&&!isAdmin?"DC yetarli emas":"Sotib olish"}</button>
+     </div>
+    </article>)}
+   </div>
+   <h3 className="shop-subheading">Mening sandiqlarim {unopened.length?`(${unopened.length} ochilmagan)`:""}</h3>
+   {myChests.length?<div className="shop-my-chests">{myChests.map(row=>{
+    const chest=chestById[row.chest_id];
+    return <div key={row.id} className={"shop-my-chest r-"+(chest?.rarity??"common")+(row.opened_at?" opened":"")}>
+     <div><b>{chest?.name??row.chest_id}</b><div className="sub">{row.opened_at?`Ochilgan · ${row.reward?.label??"mukofot"}`:"Ochilmagan — istalgan vaqtda ochish mumkin"}</div></div>
+     {row.opened_at?<span className={"rarity-chip ghost r-"+(chest?.rarity??"common")}>OCHILGAN</span>:<button className="lime" disabled={busy} onClick={()=>void openChest(row)}>Ochish</button>}
+    </div>;})}</div>:<div className="shop-empty">Hali sandiq sotib olmadingiz. Sandiqni bir marta sotib olasiz, xohlagan paytda ochasiz — ochilgach yo‘qoladi.</div>}
+  </>}
+
+  {view==="inventory"&&<div className="shop-product-grid">{owned.length?owned.map(row=>{
+   const item=itemById[row.item_id];
+   const equipable=equipableCategories.includes(item?.category??"");
+   return <article className={"shop-product-card r-"+(item?.rarity??"common")} key={row.item_id}>
+    <div className="shop-product-art">{item?<ItemArt item={item}/>:<span>✦</span>}</div>
+    <div className="shop-product-info">
+     {item&&<span className={"rarity-chip r-"+(item.rarity??"common")}>{RARITY[(item.rarity??"common") as Rarity].short}</span>}
+     <small>{categoryNames[item?.category??""]??"Inventar"}</small>
+     <h3>{item?.name??row.item_id}</h3><p>{item?.description_uz??""}</p>
+     {row.is_equipped?<div className="shop-inline-btns"><span className="shop-equipped"><CheckCircle size={14}/> Jihozlangan</span><button className="shop-preview-secondary" disabled={busy||!item} onClick={()=>item&&void unequip(item.category)}>Yechish</button></div>
+      :equipable?<button className="shop-equip" disabled={busy||!item} onClick={()=>void equip(row.item_id)}>Profilga jihozlash</button>
+      :<span className="shop-bundle-note">Jamlanma tarkibidagi buyum</span>}
     </div>
-   </article>)}</div>:<div className="shop-empty">Bu bo‘limda hozircha buyum yo‘q.</div>}
-  </>:<div className="shop-product-grid">{owned.length?owned.map(inv=>{const item=items.find(x=>x.id===inv.item_id);return <article className="shop-product-card" key={inv.item_id}><div className="shop-product-art">{item?<ItemArt item={item}/>:<span>✦</span>}</div><div className="shop-product-info"><small>{categoryNames[item?.category??""]??"Inventar"}</small><h3>{item?.name??inv.item_id}</h3><p>{item?.description_uz??""}</p>{inv.is_equipped?<span className="shop-equipped"><CheckCircle size={14}/> Jihozlangan</span>:canEquip(item)?<button className="shop-equip" disabled={busy||!item} onClick={()=>void equip(inv.item_id)}>Profilga jihozlash</button>:<span className="shop-bundle-note">Jamlanma tarkibidagi buyumlar inventarda</span>}</div></article>}):<div className="shop-empty">Inventaringiz hozircha bo‘sh. Avval Shop’dan buyum tanlang.</div>}</div>}
-  {previewItem&&<div className="shop-preview-backdrop" role="presentation" onClick={()=>setPreviewItem(null)}><section className="shop-preview-dialog" role="dialog" aria-modal="true" aria-label={previewItem.name+" ko‘rinishi"} onClick={event=>event.stopPropagation()}><button className="shop-preview-close" onClick={()=>setPreviewItem(null)} aria-label="Yopish">×</button><small className="purpletag">BUYUMNI KO‘RISH</small><h2>{previewItem.name}</h2><div className="shop-preview-demo"><div className="shop-preview-avatar"><ItemArt item={previewItem}/></div><b>QuestHubE Player</b><small>{categoryNames[previewItem.category]??previewItem.category}</small><div className="shop-preview-equipped">{previewItem.name}</div></div><p>{previewItem.description_uz||"Buyum ko‘rinishini xariddan oldin tekshiring."}</p><b className="shop-preview-price"><Coins size={16}/>{previewItem.price_qc.toLocaleString()} QC</b>{ownedIds.has(previewItem.id)?<>{canEquip(previewItem)&&<button className="lime full" disabled={busy} onClick={()=>void equip(previewItem.id)}>{busy?"Kutilmoqda...":owned.find(x=>x.item_id===previewItem.id)?.is_equipped?"Profilga qo‘llangan":"Profilga qo‘llash"}</button>}<button className="shop-preview-secondary" onClick={()=>setPreviewItem(null)}>Inventarda mavjud</button></>:<button className="lime full" disabled={busy||balance<previewItem.price_qc} onClick={()=>void buy(previewItem)}>{busy?"Kutilmoqda...":balance<previewItem.price_qc?"QC yetarli emas":"Xarid qilish"}</button>}</section></div>}
+   </article>;}) :<div className="shop-empty">Inventaringiz bo‘sh. Avval Shop’dan buyum tanlang.</div>}</div>}
+
+  {previewItem&&<div className="shop-preview-backdrop" role="presentation" onClick={()=>setPreviewItem(null)}>
+   <section className={"shop-preview-dialog r-"+(previewItem.rarity??"common")} role="dialog" aria-modal="true" aria-label={previewItem.name+" ko‘rinishi"} onClick={event=>event.stopPropagation()}>
+    <button className="shop-preview-close" onClick={()=>setPreviewItem(null)} aria-label="Yopish">×</button>
+    <span className={"rarity-chip r-"+(previewItem.rarity??"common")}>{RARITY[(previewItem.rarity??"common") as Rarity].label}</span>
+    <h2>{previewItem.name}</h2>
+    <div className="shop-preview-demo">
+     <div className={"shop-preview-avatar"+(previewItem.rarity==="mythic"?" mythic":"")}>{previewItem.category==="name_styles"?<div className={"shop-name-demo "+previewItem.id}>QuestHubE</div>:<ItemArt item={previewItem}/>}</div>
+     <b>QuestHubE Player</b><small>{categoryNames[previewItem.category]??previewItem.category}</small>
+     <div className="shop-preview-equipped">{previewItem.name}</div>
+    </div>
+    <p>{previewItem.description_uz||"Buyum ko‘rinishini xariddan oldin tekshiring."}</p>
+    <b className={"shop-preview-price "+(previewItem.price_dc>0?"dc":"")}>{previewItem.price_dc>0?<><Gem size={16}/>{previewItem.price_dc.toLocaleString()} DC</>:<><Coins size={16}/>{previewItem.price_qc.toLocaleString()} QC</>}</b>
+    {ownedIds.has(previewItem.id)?<>
+     {equipableCategories.includes(previewItem.category)&&<button className="lime full" disabled={busy} onClick={()=>void equip(previewItem.id)}>{owned.find(row=>row.item_id===previewItem.id)?.is_equipped?"Allaqachon jihozlangan":"Profilga qo‘llash"}</button>}
+     <button className="shop-preview-secondary" onClick={()=>setPreviewItem(null)}>Yopish</button>
+    </>:locked(previewItem)?<div className="shop-lock-note"><Lock size={14}/> {previewItem.unlock_level}-daraja kerak — hozir {level}-darajadasiz
+     <span className="shop-progress"><i style={{width:Math.min(100,(level/(previewItem.unlock_level||1))*100)+"%"}}/></span></div>
+    :<button className="lime full" disabled={busy||!previewCanAfford} onClick={()=>void buy(previewItem)}>{busy?"Kutilmoqda...":previewCanAfford?"Xarid qilish":previewItem.price_dc>0?"DC yetarli emas":"QC yetarli emas"}</button>}
+   </section>
+  </div>}
+
+  {openingChest&&<div className="shop-preview-backdrop" role="presentation" onClick={()=>{if(!rewardResult)return;setOpeningChest(null);setRewardResult(null);}}>
+   <section className="shop-preview-dialog" role="dialog" aria-modal="true" aria-label="Sandiq" onClick={event=>event.stopPropagation()}>
+    <div className={"chest-stage"+(rewardResult?"":" opening")}>
+     <img src={chestById[openingChest.chest_id]?.image_url??"/shop/items/chest-bronze.svg"} alt={chestById[openingChest.chest_id]?.name??"Sandiq"}/>
+     {rewardResult?<div className={"chest-reward r-"+((rewardResult.kind==="item"?itemById[rewardResult.item_id]?.rarity:undefined)??"epic")}>
+      <span className="rarity-chip">MUKOFOT</span>
+      <strong>{rewardResult.label}</strong>
+      <em>{rewardResult.kind==="duplicate"?`Sizda bor edi — ${rewardResult.amount} DC qaytarildi`:rewardResult.kind==="item"?"Inventarga qo‘shildi":"Hamyoningizga qo‘shildi"}</em>
+     </div>:<b>Ochilmoqda…</b>}
+    </div>
+    {rewardResult&&<button className="lime full" onClick={()=>{setOpeningChest(null);setRewardResult(null);}}>Yopish</button>}
+   </section>
+  </div>}
  </div>;
 }
