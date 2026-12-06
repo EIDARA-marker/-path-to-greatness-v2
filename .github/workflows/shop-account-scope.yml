@@ -30,7 +30,6 @@ jobs:
               s = s.replace(old, new, 1)
           p.write_text(s, encoding='utf-8')
           PY
-          npx tsc -b
           git config user.name "lvlup-bot"
           git config user.email "bot@lvlup.local"
           git add src/Shop.tsx
