@@ -1,0 +1,101 @@
+name: chest-reel
+on:
+  push:
+    paths:
+      - .github/workflows/chest-reel.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the chest spinning reel
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/Shop.tsx')
+          s = p.read_text(encoding='utf-8')
+          old_state = '[rewardResult,setRewardResult]=useState<any|null>(null);'
+          if 'chestReel' not in s:
+              s = s.replace(old_state, old_state + 'const [reel,setReel]=useState<Item[]>([]);const [reelIndex,setReelIndex]=useState(0);const [chestReel,setChestReel]=useState(false);', 1)
+          old_open = ''' async function openChest(row:MyChest){
+            if(!supabaseClient||busy)return;
+            setBusy(true);setOpeningChest(row);setRewardResult(null);
+            const [{data,error}]=await Promise.all([
+             supabaseClient.rpc("shop_open_chest",{p_user_chest_id:row.id}),
+             new Promise(resolve=>setTimeout(resolve,900))
+            ]);
+            if(error)setNotice("Sandiqni ochishda xatolik: "+error.message);
+            else setRewardResult(data);
+            await refreshAccount();setBusy(false);
+           }'''
+          new_open = ''' const spinReel=async(target:number,total=1300)=>{
+            const start=performance.now();
+            await new Promise<void>(resolve=>{
+             const step=()=>{
+              const t=Math.min(1,(performance.now()-start)/total);
+              const eased=1-Math.pow(1-t,3);
+              setReelIndex(Math.round(eased*target));
+              if(t<1)window.setTimeout(step,32);else resolve();
+             };
+             step();
+            });
+           };
+           async function openChest(row:MyChest){
+            if(!supabaseClient||busy)return;
+            setBusy(true);setOpeningChest(row);setRewardResult(null);
+            const pool=shopItems.filter(item=>item.category!=="name_styles");
+            const strip=pool.length?Array.from({length:26},(_,i)=>pool[(i*7+i*i)%pool.length]).filter(Boolean):[];
+            setReel(strip);setReelIndex(0);setChestReel(strip.length>0);
+            const [{data,error}]=await Promise.all([
+             supabaseClient.rpc("shop_open_chest",{p_user_chest_id:row.id}),
+             new Promise(resolve=>setTimeout(resolve,450))
+            ]);
+            if(strip.length){
+             const rewardItem=data&&data.kind==="item"?itemById[data.item_id as string]:null;
+             const finalItem=rewardItem??pool[Math.floor(Math.random()*pool.length)];
+             setReel(prev=>{const next=[...prev];next[24]=finalItem;return next;});
+             await spinReel(24,1300);
+            }
+            setChestReel(false);
+            if(error)setNotice("Sandiqni ochishda xatolik: "+error.message);
+            else setRewardResult(data);
+            await refreshAccount();setBusy(false);
+           }'''
+          if 'spinReel' not in s:
+              if old_open not in s:
+                  raise SystemExit('openChest block missing')
+              s = s.replace(old_open, new_open, 1)
+          old_stage = '''    <div className={"chest-stage"+(rewardResult?"":" opening")}>
+               <img src={chestById[openingChest.chest_id]?.image_url??"/shop/items/chest-bronze.svg"} alt={chestById[openingChest.chest_id]?.name??"Sandiq"}/>'''
+          new_stage = '''    {chestReel&&!rewardResult&&<div className="chest-reel" aria-hidden="true">
+               {[-2,-1,0,1,2].map(off=>{const cell=reel[reelIndex+off];return <div key={off} className={"chest-reel-cell"+(off===0?" center":"")}>{cell?<img src={itemArt(cell)} alt=""/>:<span>✦</span>}</div>;})}
+              </div>}
+              <div className={"chest-stage"+(rewardResult?"":" opening")}>
+               {!rewardResult&&<img src={chestById[openingChest.chest_id]?.image_url??"/shop/items/chest-bronze.svg"} alt={chestById[openingChest.chest_id]?.name??"Sandiq"}/>}'''
+          if 'chest-reel' not in s:
+              if old_stage not in s:
+                  raise SystemExit('stage block missing')
+              s = s.replace(old_stage, new_stage, 1)
+          s = s.replace('<b>Ochilmoqda…</b>', '<b>{reel.length?"Aylanmoqda…":"Ochilmoqda…"}</b>')
+          p.write_text(s, encoding='utf-8')
+          print('CODE_PATCHED')
+          PY
+          cat >> src/shop-extra.css <<'CSS'
+
+          /* Chest reel ------------------------------------------------------------- */
+          .chest-reel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:center;width:100%;max-width:430px;margin:0 auto;padding:8px 0}
+          .chest-reel-cell{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:#0e1622;border:1px solid #1d2632;overflow:hidden;opacity:.35;transform:scale(.82);transition:opacity .12s,transform .12s,border-color .12s}
+          .chest-reel-cell img{width:100%;height:100%;object-fit:cover}
+          .chest-reel-cell span{color:#3d4a5c;font-size:16px}
+          .chest-reel-cell.center{opacity:1;transform:scale(1.06);border-color:#c7f36a;box-shadow:0 0 0 2px #c7f36a33,0 8px 26px #c7f36a22}
+          CSS
+          git config user.name lvlup-bot
+          git config user.email bot@lvlup.local
+          git add src/Shop.tsx src/shop-extra.css
+          git diff --cached --quiet && exit 0
+          git commit -m "Spin the chest contents before revealing the reward"
+          git pull --rebase origin main
+          git push
