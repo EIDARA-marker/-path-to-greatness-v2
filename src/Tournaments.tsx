@@ -77,8 +77,7 @@ export default function Tournaments(){
   let live=true;
   (async()=>{
    const {data}=await supabaseClient.from("profiles").select("id,display_name,username,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id").eq("id",oid).maybeSingle();
-   const {data:st}=await supabaseClient.from("learner_stats").select("level").eq("user_id",oid).maybeSingle();
-   if(live)setOppProfile({...((data??{}) as any),level:(st as any)?.level??null});
+   if(live)setOppProfile((data??{}) as any);
   })();
   return()=>{live=false};
  },[match?.opponent?.user_id]);
@@ -128,6 +127,7 @@ export default function Tournaments(){
  const entries=detail?.entries??[];
  const matches=detail?.matches??[];
  const entryLevels=usePlayerLevels(entries.map(e=>e.user_id));
+ const oppLevels=usePlayerLevels(match?.opponent?.user_id?[match.opponent.user_id]:[]);
  const groups=useMemo(()=>{
   const map=new Map<number,E[]>();
   entries.filter(e=>e.group_no!=null).forEach(e=>{const g=Number(e.group_no);if(!map.has(g))map.set(g,[]);map.get(g)!.push(e);});
@@ -156,7 +156,7 @@ export default function Tournaments(){
    <div className="turn-score">
     <div><small>SIZ</small><b>{match.match?.my_score??0}</b></div>
     <span className="turn-score-mid">VS</span>
-    <div className="turn-score-side"><PlayerAvatar profile={oppProfile} level={oppProfile?.level} size={42} fallback="R"/><small>{opponent.name?.toUpperCase?.()||"RAQIB"}</small><b>{match.match?.opponent_score??0}</b>{oppProfile?.equipped_title_id&&<em className="pa-title">{prettyItem(oppProfile.equipped_title_id)}</em>}</div>
+    <div className="turn-score-side"><PlayerAvatar profile={oppProfile} level={oppLevels[match.opponent?.user_id??""]} size={42} fallback="R"/><small>{opponent.name?.toUpperCase?.()||"RAQIB"}</small><b>{match.match?.opponent_score??0}</b>{oppProfile?.equipped_title_id&&<em className="pa-title">{prettyItem(oppProfile.equipped_title_id)}</em>}</div>
    </div>
    <div className="turn-progress"><i style={{width:Math.round(((match.my_answered??0)/Math.max(1,match.total_questions??1))*100)+"%"}}/></div>
    <p className="turn-hint">Siz {match.my_answered??0}/{match.total_questions??0} savolga javob berdingiz · raqib {match.opponent_answered??0}/{match.total_questions??0}{match.match?.deadline_days?` · muddat ${match.match.deadline_days} kun`:""}</p>

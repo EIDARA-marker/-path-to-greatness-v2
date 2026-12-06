@@ -27,7 +27,7 @@ export function usePlayerLevels(ids:string[]){
   let live=true;
   const list=key.split(",");
   (async()=>{
-   const {data}=await supabaseClient.from("learner_stats").select("user_id,level").in("user_id",list);
+   const {data}=await supabaseClient.rpc("player_levels",{p_ids:list});
    if(live&&data)setLevels(prev=>({...prev,...Object.fromEntries((data as any[]).map(r=>[r.user_id,r.level]))}));
   })();
   return()=>{live=false};
