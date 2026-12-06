@@ -64,6 +64,19 @@ export async function saveLessonProgress(
   }
 }
 
+export async function saveReadingAttempt(taskId: string, score: number): Promise<void> {
+  if (!supabaseClient) return;
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) return;
+  const { error } = await supabaseClient.from("reading_attempts").upsert({
+    user_id: user.id,
+    task_id: taskId,
+    score: Math.max(0, Math.min(100, Math.round(score))),
+  }, { onConflict: "user_id,task_id" });
+  if (error) throw error;
+}
+
 export async function saveWritingSubmission(taskId: number, responseText: string): Promise<number> {
   if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();

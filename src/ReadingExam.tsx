@@ -8,6 +8,7 @@ import mock9 from "./data/readingMocks9.json";
 import mock10 from "./data/readingMocks10.json";
 import "./reading-exam.css";
 import {logMistake} from "./lib/mistakes";
+import {saveReadingAttempt} from "./lib/progress";
 
 export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];answer:string};
 export type ExamPart={number:number;title:string;instruction:string;passage?:string;optionsTitle?:string;options?:{key:string;text:string}[];texts?:{key:string;title:string;body:string}[];items:ExamItem[]};
@@ -44,7 +45,7 @@ export default function ReadingExam({onBack}:Props){
  const [remaining,setRemaining]=useState(0);
  const [practice,setPractice]=useState(false);
 
- if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
+ if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoada…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
 
  useEffect(()=>{
   if(!active||submitted)return;
@@ -82,7 +83,8 @@ export default function ReadingExam({onBack}:Props){
    const correctAnswer=String(item.answer).split("|")[0];
    logMistake({source:"Reading imtihoni",level:"Multilevel",question:item.text,options:item.choices,answer:correctAnswer,picked:given,explanationUz:part.title+" · To‘g‘ri javob: "+correctAnswer});
   }));
- },[submitted,active,answers]);
+  void saveReadingAttempt(String(active.id),score.percent).catch(error=>console.warn("Reading natijasini saqlab bo‘lmadi",error));
+ },[submitted,active,answers,score.percent]);
 
  if(!active)return <div className="rex-hub">
   <div className="rex-hub-head">
