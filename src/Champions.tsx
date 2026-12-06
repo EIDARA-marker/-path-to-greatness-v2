@@ -4,6 +4,7 @@ import "./shop-extra.css";
 import {Crown,Trophy,Flame,Star,Users,Gem,Swords,Target} from "lucide-react";
 import Tournaments from "./Tournaments";
 import Missions from "./Missions";
+import PlayerAvatar from "./PlayerAvatar";
 
 type Board="knowledge"|"activity"|"collection";
 type Win="all"|"week"|"month";
@@ -103,7 +104,7 @@ export default function Champions(){
     {loading?<div className="shop-loading"><div/><div/><div/><div/></div>:rows.length?rows.map(row=>(
      <div key={row.user_id+row.rank_position} className={"champ-row"+(row.rank_position<=3?" top":"")}>
       <b className="champ-rank">{row.rank_position}</b>
-      <div className="champ-avatar">{row.avatar_id?<img src={`/shop/items/${row.avatar_id}.svg`} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>:<span>✦</span>}</div>
+      <div className="champ-avatar"><PlayerAvatar profile={{equipped_avatar_id:row.avatar_id,equipped_frame_id:row.frame_id}} level={row.level} size={40} fallback="✦"/></div>
       <div className="champ-name"><b>{row.display_name}</b><small>LVL {row.level}</small></div>
       <strong>{Number(row.score||0).toLocaleString()}</strong>
      </div>

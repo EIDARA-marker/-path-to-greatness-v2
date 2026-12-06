@@ -2,6 +2,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import coreGrammar from "./data/coreGrammarTopics.json";
 import BattleRankRewards from "./BattleRankRewards";
+import PlayerAvatar,{prettyItem,usePlayerLevels} from "./PlayerAvatar";
 import {Swords,Users,Clock,Lock,Globe,MessageCircle,CheckCircle2,Play,RefreshCw,Send, Trophy,ChevronRight} from "lucide-react";
 
 type Mode="vocabulary"|"grammar";
@@ -18,6 +19,7 @@ export default function Battle(){
   const [room,setRoom]=useState<any>(null);
   const [players,setPlayers]=useState<any[]>([]);
   const [profiles,setProfiles]=useState<Record<string,any>>({});
+  const levels=usePlayerLevels(Object.keys(profiles));
   const [messages,setMessages]=useState<any[]>([]);
   const [ratings,setRatings]=useState<any[]>([]);
   const [mode,setMode]=useState<Mode>("vocabulary");
@@ -79,7 +81,7 @@ export default function Battle(){
       client.from("battle_chat_messages").select("*").eq("room_id",roomId).order("created_at",{ascending:false}).limit(60)
     ]);
     const ids=(playerData??[]).map((p:any)=>p.user_id);
-    const {data:profileData}=ids.length?await client.from("profiles").select("id,username,display_name").in("id",ids):{data:[]};
+    const {data:profileData}=ids.length?await client.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id").in("id",ids):{data:[]};
     const profileMap=Object.fromEntries((profileData??[]).map((p:any)=>[p.id,p]));
     setRoom(roomData);setPlayers(playerData??[]);setMessages([...(chatData??[])].reverse());setProfiles(profileMap);
     const {data:ratingData}=await client.from("battle_season_ratings").select("rating_scope,rating,wins,losses,draws").eq("season_id",roomData.season_id).eq("user_id",user.id);
@@ -87,7 +89,7 @@ export default function Battle(){
     if(roomData.season_id){
       const {data:rankRows}=await client.from("battle_season_ratings").select("user_id,rating_scope,rating,wins,losses,draws").eq("season_id",roomData.season_id).order("rating",{ascending:false}).limit(500);
       const rankIds=[...new Set((rankRows??[]).map((row:any)=>row.user_id))];
-      const {data:rankProfiles}=rankIds.length?await client.from("profiles").select("id,username,display_name").in("id",rankIds):{data:[]};
+      const {data:rankProfiles}=rankIds.length?await client.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id").in("id",rankIds):{data:[]};
       const rankMap=Object.fromEntries((rankProfiles??[]).map((p:any)=>[p.id,p]));
       setLeaderboard((rankRows??[]).map((row:any)=>({...row,profile:rankMap[row.user_id]})));
     }
@@ -129,7 +131,7 @@ export default function Battle(){
       if(!active)return;
       setRatings(myRows??[]);
       const ids=[...new Set((ratingRows??[]).map((row:any)=>row.user_id))];
-      const {data:profileRows}=ids.length?await client.from("profiles").select("id,username,display_name").in("id",ids):{data:[]};
+      const {data:profileRows}=ids.length?await client.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id").in("id",ids):{data:[]};
       const map=Object.fromEntries((profileRows??[]).map((p:any)=>[p.id,p]));
       setLeaderboard((ratingRows??[]).map((row:any)=>({...row,profile:map[row.user_id]})));
     })();
@@ -373,14 +375,14 @@ export default function Battle(){
     {roomId&&room&&<div className="battle-room-layout">
       <div className="battle-panel battle-main-panel">
         <div className="battle-room-top"><div><small>ROOM CODE</small><h2>{room.room_code}</h2></div><div className="battle-room-meta"><span>{room.mode} · {room.battle_format}</span><span><Clock size={14}/>{room.time_limit_seconds/60} min</span><span><Users size={14}/>{players.length}/{room.max_players}</span></div><button className="battle-ghost" onClick={leaveRoom}>Xonadan chiqish</button></div>
-        {room.status==="waiting"&&<>{aiStatus&&<p className="battle-muted">{aiStatus}</p>}<h3>Ishtirokchilar</h3><div className="battle-player-list">{players.map(p=><div key={p.user_id}><span className="battle-avatar">{(profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"U").slice(0,1).toUpperCase()}</span><b>{profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}{p.user_id===room.host_id?" · Host":""}</b><span className={p.ready?"ready":"not-ready"}>{p.ready?"Tayyor":"Kutmoqda"}</span></div>)}</div><div className="battle-lobby-actions">{!isHost&&<button className="battle-primary" disabled={busy} onClick={()=>void setReady()}>{myPlayer?.ready?"Tayyor emasman":"Men tayyorman"}</button>}{isHost&&<button className="battle-primary" disabled={busy||!allReady} onClick={()=>void startMatch()}><Play size={16}/> Jangni boshlash</button>}{isHost&&!allReady&&<small>Barcha ishtirokchilar tayyor bo‘lishi kerak.</small>}</div></>}
-        {room.status==="in_progress"&&<div className="battle-match-area">
+        {room.status==="waiting"&&<>{aiStatus&&<p className="battle-muted">{aiStatus}</p>}<h3>Ishtirokchilar</h3><div className="battle-player-list">{players.map(p=><div key={p.user_id}><PlayerAvatar profile={profiles[p.user_id]} level={levels[p.user_id]} size={46} fallback={(profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"U").slice(0,1).toUpperCase()}/><b>{profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}{p.user_id===room.host_id?" · Host":""}{profiles[p.user_id]?.equipped_title_id?<small className="pa-title">{prettyItem(profiles[p.user_id]?.equipped_title_id)}</small>:null}</b><span className={p.ready?"ready":"not-ready"}>{p.ready?"Tayyor":"Kutmoqda"}</span></div>)}</div><div className="battle-lobby-actions">{!isHost&&<button className="battle-primary" disabled={busy} onClick={()=>void setReady()}>{myPlayer?.ready?"Tayyor emasman":"Men tayyorman"}</button>}{isHost&&<button className="battle-primary" disabled={busy||!allReady} onClick={()=>void startMatch()}><Play size={16}/> Jangni boshlash</button>}{isHost&&!allReady&&<small>Barcha ishtirokchilar tayyor bo‘lishi kerak.</small>}</div></>}
+        {room.status==="in_progress"&&<div className="battle-match-area"><div className="battle-player-strip">{players.map(p=><div key={p.user_id} className={"bps-item "+(p.user_id===user?.id?"me":"")}><PlayerAvatar profile={profiles[p.user_id]} level={levels[p.user_id]} size={34} fallback={(profiles[p.user_id]?.username||"U").slice(0,1).toUpperCase()}/><div><b>{profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}{p.user_id===user?.id?" · siz":""}</b><small>{prettyItem(profiles[p.user_id]?.equipped_title_id)||prettyItem(profiles[p.user_id]?.equipped_badge_id)||"O‘quvchi"}</small></div><em>{p.score??0}</em></div>)}</div>
           <div className="battle-progress-line"><span>Savol {Math.min(questionOrder,room.question_count)} / {room.question_count}</span><b className={remaining<30?"urgent":""}><Clock size={15}/>{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</b></div>
           {!done&&question&&!answerResult&&<><h2 className="battle-question">{question.prompt}</h2><div className="battle-answer-options">{(question.choices??[]).map((choice:string,i:number)=><button key={i} disabled={busy} onClick={()=>void submitAnswer(choice)}>{choice}</button>)}</div></>}
           {answerResult&&<div className="battle-answer-result"><CheckCircle2 size={24}/><h3>{answerResult.is_correct?"To‘g‘ri javob!":"Bu safar xato."}</h3><p>{answerResult.explanation_uz}</p><b>+{answerResult.points_awarded} ball</b><button className="battle-primary" onClick={nextQuestion}>Keyingi savol <ChevronRight size={16}/></button></div>}
           {done&&<div className="battle-answer-result"><Trophy size={30}/><h3>Savollar tugadi!</h3><p>Raqiblar yakunlashini kuting.</p>{isHost&&<button className="battle-primary" disabled={busy||(!allFinished&&remaining>0)} onClick={()=>void finishMatch()}>Natijani hisoblash</button>}</div>}
         </div>}
-        {room.status==="completed"&&<div className="battle-finished"><Trophy size={30}/><h2>Jang yakunlandi</h2><div className="battle-final-list">{[...players].sort((a,b)=>b.score-a.score).map((p,i)=><div key={p.user_id}><b>#{i+1} {profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}</b><span>{p.score} ball</span><small>{p.rating_before??1000} → {p.rating_after??1000} rating</small></div>)}</div></div>}
+        {room.status==="completed"&&<div className="battle-finished"><Trophy size={30}/><h2>Jang yakunlandi</h2><div className="battle-final-list">{[...players].sort((a,b)=>b.score-a.score).map((p,i)=><div key={p.user_id}><b>#{i+1} {profiles[p.user_id]?.username||profiles[p.user_id]?.display_name||"O‘quvchi"}</b><span>{p.score} ball</span><small>LVL {levels[p.user_id]??1} · {p.rating_before??1000} → {p.rating_after??1000} rating</small></div>)}</div></div>}
       </div>
       <aside className="battle-panel battle-side-panel"><h3><MessageCircle size={17}/> Xona suhbati</h3><div className="battle-chat-list">{messages.map(m=><div key={m.id}><b>{profiles[m.user_id]?.username||profiles[m.user_id]?.display_name||"O‘quvchi"}</b><p>{m.body}</p><small>{new Date(m.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small></div>)}</div><div className="battle-chat-send"><input value={chatText} maxLength={500} placeholder="Xabar yozing..." onChange={e=>setChatText(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")void sendMessage();}}/><button disabled={!chatText.trim()} onClick={()=>void sendMessage()}><Send size={16}/></button></div></aside>
     </div>}

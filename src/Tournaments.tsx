@@ -2,6 +2,7 @@ import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import "./shop-extra.css";
 import {Swords,Crown,Trophy,Users,Clock,Check,LogIn,RefreshCw,X,ChevronRight,Medal,Shield} from "lucide-react";
+import PlayerAvatar,{prettyItem,usePlayerLevels} from "./PlayerAvatar";
 
 type T = {id:string;code:string;title:string;description:string;status:string;starts_at:string;entry_closes_at:string;ends_at:string|null;entry_count:number;question_count:number;group_size:number;match_deadline_days:number;entry_fee_qc:number;champion_user_id:string|null;rewards:any;can_enter:boolean;my_entry:any;server_now:string};
 type M = {id:string;stage:string;round_no:number;group_no:number|null;slot:number;status:string;player_a:string|null;player_b:string|null;name_a:string;name_b:string;score_a:number;score_b:number;winner_id:string|null;result:string|null;deadline_at:string;is_mine:boolean;can_play:boolean};
@@ -48,6 +49,7 @@ export default function Tournaments(){
  const [busy,setBusy]=useState("");
  const [notice,setNotice]=useState("");
  const [answerBusy,setAnswerBusy]=useState(false);
+ const [oppProfile,setOppProfile]=useState<any>(null);
 
  const loadList=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);return;}
@@ -68,6 +70,18 @@ export default function Tournaments(){
  },[]);
 
  useEffect(()=>{void loadList();},[loadList]);
+
+ useEffect(()=>{
+  const oid=match?.opponent?.user_id;
+  if(!supabaseClient||!oid){setOppProfile(null);return;}
+  let live=true;
+  (async()=>{
+   const {data}=await supabaseClient.from("profiles").select("id,display_name,username,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id").eq("id",oid).maybeSingle();
+   const {data:st}=await supabaseClient.from("learner_stats").select("level").eq("user_id",oid).maybeSingle();
+   if(live)setOppProfile({...((data??{}) as any),level:(st as any)?.level??null});
+  })();
+  return()=>{live=false};
+ },[match?.opponent?.user_id]);
 
  const enter=async(id:string)=>{
   if(!supabaseClient||busy)return;
@@ -113,6 +127,7 @@ export default function Tournaments(){
  const tournament=detail?.tournament;
  const entries=detail?.entries??[];
  const matches=detail?.matches??[];
+ const entryLevels=usePlayerLevels(entries.map(e=>e.user_id));
  const groups=useMemo(()=>{
   const map=new Map<number,E[]>();
   entries.filter(e=>e.group_no!=null).forEach(e=>{const g=Number(e.group_no);if(!map.has(g))map.set(g,[]);map.get(g)!.push(e);});
@@ -141,7 +156,7 @@ export default function Tournaments(){
    <div className="turn-score">
     <div><small>SIZ</small><b>{match.match?.my_score??0}</b></div>
     <span className="turn-score-mid">VS</span>
-    <div><small>{opponent.name?.toUpperCase?.()||"RAQIB"}</small><b>{match.match?.opponent_score??0}</b></div>
+    <div className="turn-score-side"><PlayerAvatar profile={oppProfile} level={oppProfile?.level} size={42} fallback="R"/><small>{opponent.name?.toUpperCase?.()||"RAQIB"}</small><b>{match.match?.opponent_score??0}</b>{oppProfile?.equipped_title_id&&<em className="pa-title">{prettyItem(oppProfile.equipped_title_id)}</em>}</div>
    </div>
    <div className="turn-progress"><i style={{width:Math.round(((match.my_answered??0)/Math.max(1,match.total_questions??1))*100)+"%"}}/></div>
    <p className="turn-hint">Siz {match.my_answered??0}/{match.total_questions??0} savolga javob berdingiz · raqib {match.opponent_answered??0}/{match.total_questions??0}{match.match?.deadline_days?` · muddat ${match.match.deadline_days} kun`:""}</p>
@@ -199,7 +214,7 @@ export default function Tournaments(){
    </div>}
    {groups.length>0&&<div className="turn-section"><small className="turn-section-title">GURUH BOSQICHI</small>
     <div className="turn-groups">{groups.map(g=><div key={g.no} className="turn-group"><b className="turn-group-title">Guruh {g.no}</b>
-     {g.rows.map((row,idx)=><div key={row.user_id} className={"turn-standing "+(row.is_me?"me":"")+(idx<2?" qualified":"")}><b>{idx+1}</b><span>{row.name}</span><em>{row.points}</em><small>{row.wins}W/{row.losses}L</small></div>)}
+     {g.rows.map((row,idx)=><div key={row.user_id} className={"turn-standing "+(row.is_me?"me":"")+(idx<2?" qualified":"")}><b>{idx+1}</b><span>{row.name}</span><em>{row.points}</em><small>{row.wins}W/{row.losses}L · L{entryLevels[row.user_id]??1}</small></div>)}
     </div>)}</div>
    </div>}
    {matches.length>0&&<div className="turn-section"><small className="turn-section-title">BARCHA O‘YINLAR</small>
