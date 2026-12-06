@@ -2,7 +2,6 @@ import {useEffect, useState} from "react";
 import {createPortal} from "react-dom";
 import WinterScene from "./WinterScene";
 import NewYearBanner from "./NewYearBanner";
-import WinterMusic from "./WinterMusic";
 
 /**
  * Qish qatlami — butun ilova uchun umumiy (login sahifasi ham, ichki sahifalar ham).
@@ -77,7 +76,6 @@ export default function WinterExperience() {
     <>
       <WinterScene season={season} />
       {bannerSlot && createPortal(<NewYearBanner />, bannerSlot)}
-      <WinterMusic />
     </>
   );
 }
