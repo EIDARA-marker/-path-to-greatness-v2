@@ -12,8 +12,8 @@ type MyChest={id:number;chest_id:string;opened_at:string|null;reward:any};
 
 const RARITY:Record<Rarity,{label:string;short:string}>={common:{label:"Oddiy",short:"Common"},rare:{label:"Noyob",short:"Rare"},epic:{label:"Juda noyob",short:"Epic"},legendary:{label:"Afsonaviy",short:"Legendary"},mythic:{label:"Eng noyob",short:"Mythic"}};
 const RARITY_ORDER:Rarity[]=["common","rare","epic","legendary","mythic"];
-const categoryNames:Record<string,string>={avatars:"Avatarlar",frames:"Dumaloq ramkalar",rect_frames:"To‘rtburchak ramkalar",profile_themes:"Profil fonlari",name_styles:"Ism effektlari",badges:"Nishonlar",titles:"Unvonlar",effects:"Maxsus effektlar",profile_customization:"Profil sozlamalari",bundles:"Jamlanmalar",chests:"Sandiqlar"};
-const equipableCategories=["avatars","frames","rect_frames","profile_themes","name_styles","badges","titles","effects"];
+const categoryNames:Record<string,string>={avatars:"Avatarlar",frames:"Dumaloq ramkalar",rect_frames:"To‘rtburchak ramkalar",profile_themes:"Profil fonlari",banners:"Profil bannerlari",name_styles:"Ism effektlari",badges:"Nishonlar",titles:"Unvonlar",effects:"Maxsus effektlar",profile_customization:"Profil sozlamalari",bundles:"Jamlanmalar",chests:"Sandiqlar"};
+const equipableCategories=["avatars","frames","rect_frames","profile_themes","name_styles","badges","titles","effects","banners"];
 const slots=[
  {category:"avatars",label:"Avatar"},
  {category:"frames",label:"Dumaloq ramka"},
@@ -21,7 +21,7 @@ const slots=[
  {category:"profile_themes",label:"Profil foni"},
  {category:"name_styles",label:"Ism effekti"},
  {category:"badges",label:"Nishon"},
- {category:"effects",label:"Effekt"}
+ {category:"banners",label:"Banner"},{category:"effects",label:"Effekt"}
 ];
 
 const itemArt=(item?:Item|null)=>item?.image_url||(item?`/shop/items/${item.id}.svg`:"");

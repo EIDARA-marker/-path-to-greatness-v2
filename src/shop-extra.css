@@ -290,3 +290,10 @@
  .shop-hero-copy h2{font-size:20px}
  .shop-tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
 }
+
+/* Profile banner + rank tier -------------------------------------------- */
+.profile-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.profile-rank{display:inline-flex;align-items:center;gap:8px;margin:2px 0 8px;padding:5px 11px 5px 6px;border-radius:99px;background:#0f1620;border:1px solid #26303e}
+.profile-rank img{width:26px;height:26px}
+.profile-rank b{font-size:11.5px;display:block;line-height:1.1}
+.profile-rank small{font-size:9.5px;color:#8b95a5;display:block}
