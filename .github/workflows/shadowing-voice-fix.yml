@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - .github/workflows/shadowing-voice-fix.yml
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -14,27 +15,14 @@ jobs:
         run: |
           set -e
           python3 - <<'PY'
+          import re
           from pathlib import Path
+
           p = Path('src/Shadowing.tsx')
           s = p.read_text(encoding='utf-8')
+          changed = False
 
-          def rep(old, new, label):
-              global s
-              if old not in s:
-                  raise SystemExit('MISSING ' + label)
-              s = s.replace(old, new, 1)
-
-          rep('''function speak(text: string, lang: string, rate: number) {
-            if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = lang;
-            utterance.rate = rate;
-            utterance.pitch = 1;
-            const voice = pickVoice(lang);
-            if (voice) utterance.voice = voice;
-            window.speechSynthesis.speak(utterance);
-          }''', '''function setSpeakingFlag(value: boolean) {
+          new_speak = '''function setSpeakingFlag(value: boolean) {
             try {
               (window as any).__ptgSpeaking = value;
             } catch {}
@@ -57,58 +45,43 @@ jobs:
             utterance.onerror = done;
             setSpeakingFlag(true);
             window.speechSynthesis.speak(utterance);
-          }''', 'speak')
+          }'''
 
-          rep('''        sr.onresult = (event: any) => {
-                  let text = "";''', '''        sr.onresult = (event: any) => {
-                  if ((window as any).__ptgSpeaking) return;
-                  let text = "";''', 'onresult')
+          if '__ptgSpeaking' not in s:
+              s, n = re.subn(r'function speak\(text: string, lang: string, rate: number\) \{[\s\S]*?\n\}', new_speak, s, count=1)
+              if n != 1:
+                  raise SystemExit('speak() not matched')
+              changed = True
 
-          rep('setNotice("Ovozni matnga aylantirish ishlamadi. Yozuvni tinglab, pastdagi maydonga o‘zingiz yozing.");',
-              'setNotice("Ovozni matnga aylantirish ishlamadi. “Takrorlashni yozish”ni qayta bosib ko‘ring.");', 'notice1')
-          rep('setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Yozib oling, tinglang va matnni o‘zingiz yozing.");',
-              'setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Chrome yoki Edge brauzerida ochib ko‘ring.");', 'notice2')
+          if '__ptgSpeaking) return' not in s:
+              s, n = re.subn(r'(sr\.onresult = \(event: any\) => \{)', r'\1\n          if ((window as any).__ptgSpeaking) return;', s, count=1)
+              if n != 1:
+                  raise SystemExit('onresult not matched')
+              changed = True
 
-          rep('''              <button className="lime" onClick={() => listen(rate)}>
-                          <Volume2 size={15} /> Eshitish
-                        </button>
-                        <button onClick={() => listen(0.7)}>
-                          <Play size={15} /> Sekin
-                        </button>''', '''              <button className="lime" onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(rate); }}>
-                          <Volume2 size={15} /> Eshitish
-                        </button>
-                        <button onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(0.7); }}>
-                          <Play size={15} /> Sekin
-                        </button>''', 'listen')
+          s = s.replace('setNotice("Ovozni matnga aylantirish ishlamadi. Yozuvni tinglab, pastdagi maydonga o‘zingiz yozing.");',
+                        'setNotice("Ovozni matnga aylantirish ishlamadi. “Takrorlashni yozish”ni qayta bosib ko‘ring.");')
+          s = s.replace('setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Yozib oling, tinglang va matnni o‘zingiz yozing.");',
+                        'setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Chrome yoki Edge brauzerida ochib ko‘ring.");')
 
-          rep('''              <small>AYTGANINGIZ (mikrofon ishlamasa, shu yerga yozing)</small>
-                        <textarea
-                          className="mx-input"
-                          value={voice.transcript}
-                          onChange={(event) => {
-                            voice.setTranscript(event.target.value);
-                            setChecked(null);
-                          }}
-                          placeholder="Masalan: I think this weather is rather wonderful…"
-                        />''', '''              <small>AYTGANINGIZ · faqat mikrofon orqali</small>
-                        <textarea
-                          className="mx-input sh-heard-only"
-                          value={voice.transcript}
-                          readOnly
-                          aria-readonly="true"
-                          onKeyDown={(event) => event.preventDefault()}
-                          placeholder="“Takrorlashni yozish”ni bosing va gapni ayting…"
-                        />''', 'textarea')
+          s = s.replace('onClick={() => listen(rate)}',
+                        'onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(rate); }}')
+          s = s.replace('onClick={() => listen(0.7)}',
+                        'onClick={() => { if (voice.recording) voice.stop(); voice.setTranscript(""); listen(0.7); }}')
 
-          rep('Mikrofon kerak — lekin\n                ruxsat bermasangiz ham matn orqali mashq qilish mumkin.',
-              'Mikrofon kerak.\n                Natija faqat siz aytgan gap orqali hisoblanadi — qo‘lda yozish yo‘q.', 'intro')
+          s = s.replace('AYTGANINGIZ (mikrofon ishlamasa, shu yerga yozing)', 'AYTGANINGIZ · faqat mikrofon orqali')
+          s = s.replace('placeholder="Masalan: I think this weather is rather wonderful…"',
+                        'readOnly\n                aria-readonly="true"\n                onKeyDown={(event) => event.preventDefault()}\n                className="mx-input sh-heard-only"\n                placeholder="“Takrorlashni yozish”ni bosing va gapni ayting…"')
+          s, n = re.subn(r'\n\s*onChange=\{\(event\) => \{\s*voice\.setTranscript\(event\.target\.value\);\s*setChecked\(null\);\s*\}\}', '', s, count=1)
+
+          s = s.replace('ruxsat bermasangiz ham matn orqali mashq qilish mumkin.',
+                        'Natija faqat siz aytgan gap orqali hisoblanadi — qo‘lda yozish yo‘q.')
 
           p.write_text(s, encoding='utf-8')
-          print('CODE_PATCHED')
+          print('PATCHED' if changed else 'ALREADY_PATCHED')
           PY
-          cat >> src/shadowing.css <<'CSS'
+          grep -q 'sh-heard-only' src/shadowing.css || cat >> src/shadowing.css <<'CSS'
 
-          /* Voice-only transcript field */
           .sh-heard-only{cursor:default;caret-color:transparent;user-select:text}
           .sh-heard-only:focus{outline:none;border-color:#2b3240}
           CSS
