@@ -535,3 +535,6 @@
  .shop-profile-preview-avatar{width:52px;height:52px}
  .shop-profile-preview-identity>b{font-size:14px}
 }
+
+.shop-profile-preview-effect{position:absolute;inset:-24%;width:148%;height:148%;object-fit:contain;pointer-events:none;z-index:2;animation:previewGlow 3s ease-in-out infinite alternate}
+.shop-profile-preview-identity{position:relative;z-index:3}
