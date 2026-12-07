@@ -14,14 +14,15 @@ const RARITY:Record<Rarity,{label:string;short:string}>={common:{label:"Oddiy",s
 const RARITY_ORDER:Rarity[]=["common","rare","epic","legendary","mythic"];
 const categoryNames:Record<string,string>={avatars:"Avatarlar",frames:"Dumaloq ramkalar",rect_frames:"To‘rtburchak ramkalar",profile_themes:"Profil fonlari",banners:"Profil bannerlari",name_styles:"Ism effektlari",badges:"Nishonlar",titles:"Unvonlar",effects:"Maxsus effektlar",profile_customization:"Profil sozlamalari",bundles:"Jamlanmalar",chests:"Sandiqlar"};
 const equipableCategories=["avatars","frames","rect_frames","profile_themes","name_styles","badges","titles","effects","banners"];
+const categoryGroups=[
+ {id:"avatars",label:"Avatarlar",categories:["avatars"]},
+ {id:"frames",label:"Yorqin ramkalar",categories:["frames","rect_frames"]},
+ {id:"decor",label:"Profil bezaklari",categories:["profile_themes","banners","name_styles","badges","effects"]}
+];
 const slots=[
- {category:"avatars",label:"Avatar"},
- {category:"frames",label:"Dumaloq ramka"},
- {category:"rect_frames",label:"To‘rtburchak ramka"},
- {category:"profile_themes",label:"Profil foni"},
- {category:"name_styles",label:"Ism effekti"},
- {category:"badges",label:"Nishon"},
- {category:"banners",label:"Banner"},{category:"effects",label:"Effekt"}
+ {id:"avatar",label:"Avatar",categories:["avatars"]},
+ {id:"frames",label:"Ramka",categories:["frames","rect_frames"]},
+ {id:"decor",label:"Profil bezaklari",categories:["profile_themes","banners","name_styles","badges","effects"]}
 ];
 
 const itemArt=(item?:Item|null)=>item?.image_url||(item?`/shop/items/${item.id}.svg`:"");
@@ -33,7 +34,7 @@ function ItemArt({item}:{item:Item}){
 
 export default function Shop(){
  const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]);
- const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false);
+ const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false),[profileLook,setProfileLook]=useState<any>(null);
  const [view,setView]=useState<"shop"|"chests"|"quests"|"inventory">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
  const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);const [reel,setReel]=useState<Item[]>([]);const [reelIndex,setReelIndex]=useState(0);const [chestReel,setChestReel]=useState(false);
 
@@ -41,18 +42,20 @@ export default function Shop(){
   if(!supabaseClient)return;
   const {data:{user}}=await supabaseClient.auth.getUser();
   if(!user){setNotice("Hamyonni ko‘rish uchun tizimga kiring.");return;}
-  const [wallet,inventory,stats,admin,chestRows]=await Promise.all([
+  const [wallet,inventory,stats,admin,chestRows,profileRow]=await Promise.all([
    supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",user.id).maybeSingle(),
    supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",user.id),
    supabaseClient.from("learner_stats").select("level").eq("user_id",user.id).maybeSingle(),
    supabaseClient.rpc("current_user_is_admin"),
-   supabaseClient.from("user_chests").select("id,chest_id,opened_at,reward").eq("user_id",user.id).order("id",{ascending:false}).limit(50)
+   supabaseClient.from("user_chests").select("id,chest_id,opened_at,reward").eq("user_id",user.id).order("id",{ascending:false}).limit(50),
+   supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_rect_frame_id,equipped_theme_id,equipped_banner_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_name_style_id").eq("id",user.id).maybeSingle()
   ]);
   if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else{setQc(wallet.data?.qc_balance??0);setDc(wallet.data?.dc_balance??0);}
   if(inventory.error)setNotice("Inventarni yuklashda xatolik: "+inventory.error.message);else setOwned(inventory.data??[]);
   if(!stats.error)setLevel(stats.data?.level??1);
   if(!admin.error)setIsAdmin(admin.data===true);
   if(!chestRows.error)setMyChests(chestRows.data??[]);
+  if(!profileRow.error)setProfileLook(profileRow.data??null);
  },[]);
 
  const loadCatalog=useCallback(async()=>{
@@ -72,18 +75,17 @@ export default function Shop(){
  const itemById=useMemo(()=>Object.fromEntries(allItems.map(item=>[item.id,item])) as Record<string,Item>,[allItems]);
  const ownedIds=useMemo(()=>new Set(owned.map(row=>row.item_id)),[owned]);
  const shopItems=useMemo(()=>allItems.filter(item=>item.is_active&&item.category!=="titles"),[allItems]);
- const categories=useMemo(()=>[...new Set(shopItems.map(item=>item.category))],[shopItems]);
  const categoryTiles=useMemo(()=>{
   const order=(r:string)=>RARITY_ORDER.indexOf(r as Rarity);
-  return [...new Set(shopItems.map(item=>item.category))].map(cat=>{
-    const list=shopItems.filter(item=>item.category===cat);
-    const best=[...list].sort((a,b)=>order(b.rarity??"common")-order(a.rarity??"common")||((a.price_dc||9999)-(b.price_dc||9999)))[0];
-    const priced=list.map(item=>item.price_dc).filter(value=>value>0);
-    return {cat,name:categoryNames[cat]??cat,count:list.length,art:best?itemArt(best):"",from:priced.length?Math.min(...priced):0};
+  return categoryGroups.map(group=>{
+    const list=shopItems.filter(item=>group.categories.includes(item.category));
+    const best=[...list].sort((a,b)=>order(b.rarity??"common")-order(a.rarity??"common"))[0];
+    const priced=list.map(item=>item.price_dc>0?item.price_dc:item.price_qc).filter(value=>value>0);
+    return {cat:group.id,name:group.label,count:list.length,art:best?itemArt(best):"",from:priced.length?Math.min(...priced):0};
   });
 },[shopItems]);
 const filtered=useMemo(()=>shopItems.filter(item=>
-  (category==="all"||item.category===category)&&
+  (category==="all"||(categoryGroups.find(group=>group.id===category)?.categories.includes(item.category)??false))&&
   (rarityFilter==="all"||item.rarity===rarityFilter)&&
   (!search.trim()||`${item.name} ${item.description_uz}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
  ),[shopItems,category,rarityFilter,search]);
@@ -186,6 +188,23 @@ const filtered=useMemo(()=>shopItems.filter(item=>
  }
 
  const previewCanAfford=previewItem?canAfford(previewItem):false;
+ const previewAsset=(id?:string|null)=>id?(itemById[id]?.image_url||`/shop/items/${id}.svg`):"";
+ const previewId=(categoryName:string,current?:string|null)=>previewItem?.category===categoryName?previewItem.id:current;
+ const previewAvatarId=previewId("avatars",profileLook?.equipped_avatar_id);
+ const previewFrameId=previewId("frames",profileLook?.equipped_frame_id);
+ const previewRectFrameId=previewId("rect_frames",profileLook?.equipped_rect_frame_id);
+ const previewThemeId=previewId("profile_themes",profileLook?.equipped_theme_id);
+ const previewBannerId=previewId("banners",profileLook?.equipped_banner_id);
+ const previewBadgeId=previewId("badges",profileLook?.equipped_badge_id);
+ const previewEffectId=previewId("effects",profileLook?.equipped_effect_id);
+ const previewNameStyleId=previewId("name_styles",profileLook?.equipped_name_style_id);
+ const previewAvatarItem=previewAvatarId?itemById[previewAvatarId]:null;
+ const previewFrameItem=previewFrameId?itemById[previewFrameId]:null;
+ const previewRectItem=previewRectFrameId?itemById[previewRectFrameId]:null;
+ const previewThemeItem=previewThemeId?itemById[previewThemeId]:null;
+ const previewBannerItem=previewBannerId?itemById[previewBannerId]:null;
+ const previewBadgeItem=previewBadgeId?itemById[previewBadgeId]:null;
+ const previewEffectItem=previewEffectId?itemById[previewEffectId]:null;
 
  return <div className="content narrow shop-page">
   <div className="shop-heading"><div><small className="limeText">QUESTHUBE · MARKET</small><h1>Shop</h1><p className="sub">Har bir buyum noyoblik darajasi bilan keladi: Oddiy → Noyob → Epic → Afsonaviy → Mythic.</p></div><div className="shop-heading-mark"><ShoppingBag size={27}/><Sparkles size={15}/></div></div>
@@ -201,11 +220,11 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   </div>
 
   <section className="shop-slots">
-   {slots.map(slot=>{const item=equippedByCategory[slot.category];return <div key={slot.category} className={"shop-slot "+(item?"r-"+(item.rarity??"common"):"shop-slot-empty")}>
+   {slots.map(slot=>{const items=slot.categories.map(cat=>equippedByCategory[cat]).filter(Boolean);const item=items[0];return <div key={slot.id} className={"shop-slot "+(items.length?"r-"+(item.rarity??"common"):"shop-slot-empty")}>
     <small>{slot.label}</small>
-    <div className="shop-slot-art">{item?(item.category==="name_styles"?<div className={"shop-name-demo "+item.id}>QuestHubE</div>:<img src={itemArt(item)} alt={item.name}/>):<span className="sub">Bo‘sh</span>}</div>
-    <b>{item?.name??"—"}</b>
-    {item&&<button className="shop-slot-clear" title="Yechish" aria-label="Yechish" onClick={()=>void unequip(slot.category)}>×</button>}
+    <div className="shop-slot-art">{items.length?items.slice(0,3).map((entry:any)=><span className="shop-slot-mini" key={entry.id}>{entry.category==="name_styles"?<span className={"shop-name-demo "+entry.id}>Q</span>:<img src={itemArt(entry)} alt={entry.name}/>}</span>):<span className="sub">Bo‘sh</span>}</div>
+    <b>{items.length?items.length+" ta jihozlangan":"—"}</b>
+    {items.map((entry:any)=><button key={entry.id} className="shop-slot-clear" title={entry.name+" — yechish"} aria-label={entry.name+" — yechish"} onClick={()=>void unequip(entry.category)}>×</button>)}
    </div>;})}
   </section>
 
@@ -311,7 +330,8 @@ const filtered=useMemo(()=>shopItems.filter(item=>
        {previewFrameItem&&<img className="shop-profile-preview-ring" src={itemArt(previewFrameItem)} alt=""/>}
        {previewRectItem&&<img className="shop-profile-preview-rect" src={itemArt(previewRectItem)} alt=""/>}
       </div>
-      <div className="shop-profile-preview-identity"><b>{profileLook?.display_name||profileLook?.username||"QuestHubE Player"}</b><small>QUESTHUBE PLAYER</small>
+      {previewEffectItem&&<img className="shop-profile-preview-effect" src={itemArt(previewEffectItem)} alt=""/>}
+      <div className="shop-profile-preview-identity"><b className={previewNameStyleId??undefined}>{profileLook?.display_name||profileLook?.username||"QuestHubE Player"}</b><small>QUESTHUBE PLAYER</small>
        {previewBadgeItem&&<span><img src={itemArt(previewBadgeItem)} alt=""/>{previewBadgeItem.name}</span>}
       </div>
      </div>
