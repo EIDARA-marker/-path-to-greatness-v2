@@ -241,7 +241,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
    </div>
    <div className="shop-categories">
     <button className={category==="all"?"active":""} onClick={()=>setCategory("all")}>Barcha bo‘limlar</button>
-    {categories.map(cat=><button key={cat} className={category===cat?"active":""} onClick={()=>setCategory(cat)}>{categoryNames[cat]??cat}</button>)}
+    {categoryGroups.map(group=><button key={group.id} className={category===group.id?"active":""} onClick={()=>setCategory(group.id)}>{group.label}</button>)}
    </div>
    {loading?<div className="shop-loading"><div/><div/><div/><div/></div>:filtered.length?<div className="shop-product-grid">{filtered.map(item=>{
     const ownedRow=owned.find(row=>row.item_id===item.id);
@@ -304,10 +304,18 @@ const filtered=useMemo(()=>shopItems.filter(item=>
     <button className="shop-preview-close" onClick={()=>setPreviewItem(null)} aria-label="Yopish">×</button>
     <span className={"rarity-chip r-"+(previewItem.rarity??"common")}>{RARITY[(previewItem.rarity??"common") as Rarity].label}</span>
     <h2>{previewItem.name}</h2>
-    <div className="shop-preview-demo">
-     <div className={"shop-preview-avatar"+(previewItem.rarity==="mythic"?" mythic":"")}>{previewItem.category==="name_styles"?<div className={"shop-name-demo "+previewItem.id}>QuestHubE</div>:<ItemArt item={previewItem}/>}</div>
-     <b>QuestHubE Player</b><small>{categoryNames[previewItem.category]??previewItem.category}</small>
-     <div className="shop-preview-equipped">{previewItem.name}</div>
+    <div className="shop-profile-preview">
+     <div className="shop-profile-preview-cover" style={{backgroundImage:[previewBannerItem?\`url(\${previewAsset(previewBannerId)})\`:null,previewThemeItem?\`linear-gradient(135deg,rgba(8,12,20,.55),rgba(8,12,20,.88)),url(\${previewAsset(previewThemeId)})\`:null].filter(Boolean).join(",")||"linear-gradient(135deg,#1d2a3a,#101722)"}}>
+      <div className={"shop-profile-preview-medallion r-"+(previewFrameItem?.rarity??previewRectItem?.rarity??"common")}>
+       <div className="shop-profile-preview-avatar">{previewAvatarItem?<img src={itemArt(previewAvatarItem)} alt="Avatar"/>:profileLook?.avatar_url?<img src={profileLook.avatar_url} alt="Avatar"/>:<span>✦</span>}</div>
+       {previewFrameItem&&<img className="shop-profile-preview-ring" src={itemArt(previewFrameItem)} alt=""/>}
+       {previewRectItem&&<img className="shop-profile-preview-rect" src={itemArt(previewRectItem)} alt=""/>}
+      </div>
+      <div className="shop-profile-preview-identity"><b>{profileLook?.display_name||profileLook?.username||"QuestHubE Player"}</b><small>QUESTHUBE PLAYER</small>
+       {previewBadgeItem&&<span><img src={itemArt(previewBadgeItem)} alt=""/>{previewBadgeItem.name}</span>}
+      </div>
+     </div>
+     <div className="shop-profile-preview-caption"><span>PROFIL KO‘RINISHI</span><b>{previewItem.name}</b><small>Jihozlashdan oldin taxminiy ko‘rinish</small></div>
     </div>
     <p>{previewItem.description_uz||"Buyum ko‘rinishini xariddan oldin tekshiring."}</p>
     <b className={"shop-preview-price "+(previewItem.price_dc>0?"dc":"")}>{previewItem.price_dc>0?<><Gem size={16}/>{previewItem.price_dc.toLocaleString()} DC</>:<><Coins size={16}/>{previewItem.price_qc.toLocaleString()} QC</>}</b>
