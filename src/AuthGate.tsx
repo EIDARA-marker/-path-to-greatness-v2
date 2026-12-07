@@ -101,7 +101,7 @@ export default function AuthGate(){
  function switchMode(next:Mode){setMode(next);setNotice("");setPassword("");setConfirmPassword("")}
  if(loading)return <div className="auth-loading"><LoaderCircle className="spin"/>Loading LVLUP…</div>;
  if(session&&mode!=="newpassword")return <>{referralMsg&&<div className="referral-toast"><span>{referralMsg}</span><button onClick={()=>setReferralMsg("")}>×</button></div>}<App onSignOut={signout}/></>;
- if(guest)return <><div className="guest-banner guest-banner-fixed"><span>Mehmon rejimi — darslar va natijalar hisobingizga saqlanmaydi.</span><button onClick={()=>setGuest(false)}>Ro‘yxatdan o‘tish</button></div><App onSignOut={()=>setGuest(false)}/></>;
+ if(guest)return <><div className="guest-banner guest-banner-fixed"><span>Mehmon rejimi — darslar va natijalar hisobingizga saqlanmaydi.</span><button onClick={()=>setGuest(false)}>Ro‘yxatdan o‘tish</button></div><App isGuest onSignOut={()=>setGuest(false)} onRequireAuth={()=>setGuest(false)}/></>;
  const heading=mode==="signup"?"Create your account":mode==="reset"?"Reset your password":mode==="newpassword"?"Set a new password":"Welcome back";
  return <div className="auth-wrap"><div className="auth-panel">
   <div className="auth-logo"><span>✦</span><div><b>LVLUP</b><small>Learn. Play. Level Up.</small></div></div>
