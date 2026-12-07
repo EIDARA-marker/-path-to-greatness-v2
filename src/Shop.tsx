@@ -313,7 +313,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
      <small>{categoryNames[item?.category??""]??"Inventar"}</small>
      <h3>{item?.name??row.item_id}</h3><p>{item?.description_uz??""}</p>
      {row.is_equipped?<div className="shop-inline-btns"><span className="shop-equipped"><CheckCircle size={14}/> Jihozlangan</span><button className="shop-preview-secondary" disabled={busy||!item} onClick={()=>item&&void unequip(item.category)}>Yechish</button></div>
-      :equipable?<button className="shop-equip" disabled={busy||!item} onClick={()=>void equip(row.item_id)}>Profilga jihozlash</button>
+      :equipable?<button className="shop-equip" disabled={busy||!item} onClick={()=>item&&setPreviewItem(item)}>Ko‘rinishini ko‘rish va qo‘llash</button>
       :<span className="shop-bundle-note">Jamlanma tarkibidagi buyum</span>}
     </div>
    </article>;}) :<div className="shop-empty">Inventaringiz bo‘sh. Avval Shop’dan buyum tanlang.</div>}</div>}
