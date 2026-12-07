@@ -502,3 +502,36 @@
 .turn-passage p{margin:8px 0 0;font-size:12px;line-height:1.65;color:#c3ccd8;max-height:180px;overflow:auto}
 .turn-sec-foot{display:grid;gap:4px;margin-top:10px}
 .turn-sec-foot small{font-size:10px;color:#8b95a5;text-align:center}
+
+
+/* Shop profile preview: show the actual combined avatar + cosmetics */
+.shop-profile-preview{display:grid;gap:0;margin:14px 0;border:1px solid #2a3545;border-radius:18px;overflow:hidden;background:#0d141e}
+.shop-profile-preview-cover{min-height:142px;padding:18px;display:flex;align-items:center;gap:16px;background-size:cover;background-position:center;position:relative;isolation:isolate}
+.shop-profile-preview-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,15,.22),rgba(5,9,15,.72));z-index:-1}
+.shop-profile-preview-medallion{position:relative;flex:0 0 88px;width:88px;height:88px;display:grid;place-items:center;border-radius:50%;filter:drop-shadow(0 0 12px var(--glow,rgba(99,179,255,.25)))}
+.shop-profile-preview-avatar{width:62px;height:62px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#151e2b;border:2px solid rgba(255,255,255,.16);color:#c7f36a;font-size:26px}
+.shop-profile-preview-avatar img{width:100%;height:100%;object-fit:cover}
+.shop-profile-preview-ring{position:absolute;inset:-12%;width:124%;height:124%;object-fit:contain;pointer-events:none;animation:previewGlow 4s ease-in-out infinite alternate}
+.shop-profile-preview-rect{position:absolute;inset:-8%;width:116%;height:116%;object-fit:contain;pointer-events:none}
+.shop-profile-preview-identity{display:grid;gap:5px;min-width:0;color:#f2f6fb}
+.shop-profile-preview-identity>b{font-size:17px;overflow-wrap:anywhere}
+.shop-profile-preview-identity>small{font-size:9px;letter-spacing:.14em;color:#a9b4c2}
+.shop-profile-preview-identity>span{display:flex;align-items:center;gap:6px;font-size:10px;color:#ffd27a}
+.shop-profile-preview-identity>span img{width:20px;height:20px;object-fit:contain}
+.shop-profile-preview-caption{display:grid;gap:3px;padding:10px 14px}
+.shop-profile-preview-caption>span{font-size:9px;letter-spacing:.12em;color:#8b95a5}
+.shop-profile-preview-caption>b{font-size:13px;color:#c7f36a}
+.shop-profile-preview-caption>small{font-size:10px;color:#8b95a5}
+@keyframes previewGlow{from{filter:drop-shadow(0 0 5px var(--glow,rgba(99,179,255,.3)))}to{filter:drop-shadow(0 0 16px var(--glow,rgba(99,179,255,.6)))}}
+.profile-medallion-effect{position:absolute;inset:-28%;width:156%;height:156%;object-fit:contain;pointer-events:none;z-index:3;animation:previewGlow 3s ease-in-out infinite alternate}
+.profile-equipped-badge{display:inline-flex;align-items:center;gap:6px}
+.profile-equipped-badge img{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 0 5px rgba(255,210,122,.35))}
+.shop-slot-mini{display:grid;place-items:center;width:36px;height:36px;overflow:visible}
+.shop-slot-mini img{max-width:100%;max-height:100%;object-fit:contain}
+.shop-slot-mini .shop-name-demo{font-size:14px}
+@media(max-width:480px){
+ .shop-profile-preview-cover{padding:14px;gap:12px;min-height:122px}
+ .shop-profile-preview-medallion{width:74px;height:74px;flex-basis:74px}
+ .shop-profile-preview-avatar{width:52px;height:52px}
+ .shop-profile-preview-identity>b{font-size:14px}
+}
