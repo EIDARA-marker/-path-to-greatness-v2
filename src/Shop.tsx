@@ -305,7 +305,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
     <span className={"rarity-chip r-"+(previewItem.rarity??"common")}>{RARITY[(previewItem.rarity??"common") as Rarity].label}</span>
     <h2>{previewItem.name}</h2>
     <div className="shop-profile-preview">
-     <div className="shop-profile-preview-cover" style={{backgroundImage:[previewBannerItem?\`url(\${previewAsset(previewBannerId)})\`:null,previewThemeItem?\`linear-gradient(135deg,rgba(8,12,20,.55),rgba(8,12,20,.88)),url(\${previewAsset(previewThemeId)})\`:null].filter(Boolean).join(",")||"linear-gradient(135deg,#1d2a3a,#101722)"}}>
+     <div className="shop-profile-preview-cover" style={{backgroundImage:[previewBannerItem?`url(${previewAsset(previewBannerId)})`:null,previewThemeItem?`linear-gradient(135deg,rgba(8,12,20,.55),rgba(8,12,20,.88)),url(${previewAsset(previewThemeId)})`:null].filter(Boolean).join(",")||"linear-gradient(135deg,#1d2a3a,#101722)"}}>
       <div className={"shop-profile-preview-medallion r-"+(previewFrameItem?.rarity??previewRectItem?.rarity??"common")}>
        <div className="shop-profile-preview-avatar">{previewAvatarItem?<img src={itemArt(previewAvatarItem)} alt="Avatar"/>:profileLook?.avatar_url?<img src={profileLook.avatar_url} alt="Avatar"/>:<span>✦</span>}</div>
        {previewFrameItem&&<img className="shop-profile-preview-ring" src={itemArt(previewFrameItem)} alt=""/>}
