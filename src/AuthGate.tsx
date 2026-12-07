@@ -29,7 +29,7 @@ type Mode="signin"|"signup"|"reset"|"newpassword";
 export default function AuthGate(){
  const [session,setSession]=useState<Session|null>(null);
  const [loading,setLoading]=useState(!!client);
- const [guest,setGuest]=useState(false);
+ const [guest,setGuest]=useState(()=>!window.location.hash.includes("type=recovery"));
  const [mode,setMode]=useState<Mode>("signin");
  const [email,setEmail]=useState("");
  const [password,setPassword]=useState("");
