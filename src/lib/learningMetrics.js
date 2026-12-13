@@ -24,7 +24,7 @@ export function getLeaderboardRows(payload) {
 export function summarizeScores(attempts) {
   const valid = (Array.isArray(attempts) ? attempts : [])
     .map((attempt, index) => ({
-      score: Number(attempt?.score),
+      score: attempt?.score === null || attempt?.score === undefined || attempt?.score === "" ? Number.NaN : Number(attempt.score),
       timestamp: Date.parse(attempt?.completed_at ?? attempt?.submitted_at ?? ""),
       index,
     }))
