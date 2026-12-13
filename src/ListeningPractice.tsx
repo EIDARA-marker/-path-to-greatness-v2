@@ -159,7 +159,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
         <button className="back" onClick={onBack}><ArrowLeft size={16} /> Bosh sahifa</button>
         <small className="limeText">LISTENING · CEFR</small>
         <h1>Listening — tinglab tushunish</h1>
-        <p className="sub">Audio tinglang, savollarga javob bering. Ovoz brauzer orqali yaratiladi; bu yozib olingan audio emas.</p>\n        {contentNotice && <div className="notice">{contentNotice}</div>}
+        <p className="sub">Audio tinglang, savollarga javob bering. Ovoz brauzer orqali yaratiladi; bu yozib olingan audio emas.</p>
+        {contentNotice && <div className="notice">{contentNotice}</div>}
         <div className="tabs">{LEVELS.map((x) => <button key={x} className={level === x ? "sel" : ""} onClick={() => setLevel(x)}>{x === "All" ? "Barcha daraja" : x}</button>)}</div>
         <div className="cards">
           {items.map((t) => (
