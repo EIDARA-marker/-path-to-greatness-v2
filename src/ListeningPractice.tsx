@@ -226,7 +226,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
           <button onClick={stop} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 12px", borderRadius: 10, background: "#24183f", border: "1px solid #4b3474" }}><Square size={14} /> To‘xtatish</button>
           <button onClick={() => setShowTranscript((v) => !v)} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 12px", borderRadius: 10, background: "#24183f", border: "1px solid #4b3474" }}><Volume2 size={14} /> {showTranscript ? "Matnni yashirish" : "Matnni ko‘rish"}</button>
         </div>
-        {task.guidanceUz && <p className="sub">{task.guidanceUz}</p>}\n        {showTranscript && <div className="example"><b>TRANSCRIPT</b><p style={{ lineHeight: 1.6 }}>{task.transcript}</p></div>}
+        {task.guidanceUz && <p className="sub">{task.guidanceUz}</p>}
+        {showTranscript && <div className="example"><b>TRANSCRIPT</b><p style={{ lineHeight: 1.6 }}>{task.transcript}</p></div>}
         <div className="reading-questions" style={{ marginTop: 16 }}>
           {task.questions.map((q, i) => (
             <div key={i} className="example">
