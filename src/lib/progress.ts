@@ -66,6 +66,10 @@ export async function saveLessonProgress(
     if (!reviewItem) {
       const { error: insertError } = await supabaseClient.from("review_queue").insert(reviewPayload);
       if (insertError) throw insertError;
+    } else {
+      const { error: updateError } = await supabaseClient.from("review_queue").update(reviewPayload)
+        .eq("id", reviewItem.id);
+      if (updateError) throw updateError;
     }
   }
 }
