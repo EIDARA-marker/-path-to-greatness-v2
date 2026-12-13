@@ -150,7 +150,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
     setNotice("");
   };
 
-  const sourceTasks = databaseTasks?.length ? databaseTasks : TASKS;\n  const items = sourceTasks.filter((t) => level === "All" || t.level === level);
+  const sourceTasks = databaseTasks?.length ? databaseTasks : TASKS;
+  const items = sourceTasks.filter((t) => level === "All" || t.level === level);
   const score = task ? task.questions.filter((q, i) => answers[i] === q.answer).length : 0;
 
   if (!task)
