@@ -129,5 +129,116 @@ export async function requestSpeakingFeedback(submissionId:number,prompt:string,
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI Speaking tekshiruvi javob qaytarmadi.");
+  const {error:updateError}=await supabaseClient.from("speaking_submissions")
+    .update({feedback:{text:feedback,checked_at:new Date().toISOString()}})
+    .eq("id",submissionId);
+  if(updateError)throw updateError;
   return feedback;
+}
+
+export type LearningSkill = "vocabulary" | "grammar" | "reading" | "listening" | "speaking" | "writing";
+
+export type LearningAttemptInput = {
+  skill: LearningSkill;
+  sourceId: string;
+  score?: number | null;
+  correctCount?: number | null;
+  questionCount?: number | null;
+  durationSeconds?: number | null;
+  response?: Record<string, unknown>;
+  mistakes?: unknown[];
+  metadata?: Record<string, unknown>;
+};
+
+export async function saveLearningAttempt(input: LearningAttemptInput): Promise<number | null> {
+  if (!supabaseClient) return null;
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) return null;
+  const score = typeof input.score === "number" && Number.isFinite(input.score)
+    ? Math.max(0, Math.min(100, Math.round(input.score * 100) / 100))
+    : null;
+  const { data, error } = await supabaseClient.from("learning_attempts").insert({
+    user_id: user.id,
+    skill: input.skill,
+    source_id: String(input.sourceId),
+    score,
+    correct_count: input.correctCount ?? null,
+    question_count: input.questionCount ?? null,
+    duration_seconds: input.durationSeconds ?? null,
+    response: input.response ?? {},
+    mistakes: input.mistakes ?? [],
+    metadata: input.metadata ?? {},
+  }).select("id").single();
+  if (error) throw error;
+  return Number(data.id);
+}
+
+export type LearningReviewItemInput = {
+  skill: LearningSkill;
+  sourceId: string;
+  prompt: string;
+  answer: string;
+  explanation?: string;
+  metadata?: Record<string, unknown>;
+};
+
+export async function upsertLearningReviewItem(input: LearningReviewItemInput): Promise<void> {
+  if (!supabaseClient || !input.prompt.trim() || !input.answer.trim()) return;
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) return;
+  const now = new Date().toISOString();
+  const { error } = await supabaseClient.from("learning_review_items").upsert({
+    user_id: user.id,
+    skill: input.skill,
+    source_id: String(input.sourceId),
+    prompt: input.prompt.trim(),
+    answer: input.answer.trim(),
+    explanation: input.explanation ?? "",
+    metadata: input.metadata ?? {},
+    due_at: now,
+    interval_days: 0,
+    repetitions: 0,
+    ease_factor: 2.5,
+    resolved_at: null,
+    updated_at: now,
+  }, { onConflict: "user_id,skill,source_id" });
+  if (error) throw error;
+}
+
+export async function resolveLearningReviewItem(skill: LearningSkill, sourceId: string): Promise<void> {
+  if (!supabaseClient) return;
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) return;
+  const { error } = await supabaseClient.from("learning_review_items")
+    .update({ resolved_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+    .eq("user_id", user.id).eq("skill", skill).eq("source_id", String(sourceId));
+  if (error) throw error;
+}
+
+export async function uploadSpeakingRecording(
+  submissionId: number,
+  blob: Blob,
+  durationMs: number,
+): Promise<string> {
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) throw new Error("Audio yozuvni saqlash uchun tizimga kiring.");
+  const mimeType = blob.type || "audio/webm";
+  const extension = mimeType.includes("ogg") ? "ogg" : mimeType.includes("mp4") ? "mp4" : mimeType.includes("mpeg") ? "mp3" : "webm";
+  const path = `${user.id}/${submissionId}-${Date.now()}.${extension}`;
+  const { error: uploadError } = await supabaseClient.storage.from("speaking-recordings")
+    .upload(path, blob, { contentType: mimeType, upsert: false });
+  if (uploadError) throw uploadError;
+  const { error: updateError } = await supabaseClient.from("speaking_submissions")
+    .update({ audio_path: path, audio_mime_type: mimeType, audio_duration_ms: Math.max(0, Math.round(durationMs)) })
+    .eq("id", submissionId).eq("user_id", user.id);
+  if (updateError) {
+    await supabaseClient.storage.from("speaking-recordings").remove([path]);
+    throw updateError;
+  }
+  return path;
 }
