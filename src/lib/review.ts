@@ -10,6 +10,8 @@ export type ReviewCard = {
   prompt:string;
   answer:string;
   detail:string;
+  review_source?:"legacy"|"unified";
+  source_id?:string;
 };
 
 export async function loadDueReviewCards():Promise<ReviewCard[]>{
