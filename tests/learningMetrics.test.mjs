@@ -58,3 +58,12 @@ test("returns an empty summary when no valid scores exist", () => {
     latestScore: null,
   });
 });
+
+test("does not treat transcript-only attempts with no score as zero", () => {
+  assert.deepEqual(summarizeScores([{ score: null }, { score: 75 }]), {
+    attemptCount: 1,
+    averageScore: 75,
+    bestScore: 75,
+    latestScore: 75,
+  });
+});
