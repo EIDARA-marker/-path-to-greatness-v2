@@ -70,18 +70,38 @@ export async function saveLessonProgress(
   }
 }
 
-export async function saveReadingAttempt(taskId: string, score: number): Promise<void> {
+export async function saveReadingAttempt(
+  taskId: string,
+  score: number,
+  details?: {
+    correctCount?: number;
+    questionCount?: number;
+    response?: Record<string, unknown>;
+    mistakes?: unknown[];
+    metadata?: Record<string, unknown>;
+  },
+): Promise<void> {
   if (!supabaseClient) return;
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
   if (!user) return;
+  const safeScore = Math.max(0, Math.min(100, Math.round(score)));
   const { error } = await supabaseClient.from("reading_attempts").upsert({
     user_id: user.id,
     task_id: taskId,
-    score: Math.max(0, Math.min(100, Math.round(score))),
+    score: safeScore,
   }, { onConflict: "user_id,task_id" });
   if (error) throw error;
-  await saveLearningAttempt({ skill: "reading", sourceId: String(taskId), score, metadata: { taskId } });
+  await saveLearningAttempt({
+    skill: "reading",
+    sourceId: String(taskId),
+    score: safeScore,
+    correctCount: details?.correctCount ?? null,
+    questionCount: details?.questionCount ?? null,
+    response: details?.response ?? {},
+    mistakes: details?.mistakes ?? [],
+    metadata: { taskId, ...(details?.metadata ?? {}) },
+  });
 }
 
 export async function saveWritingSubmission(taskId: number, responseText: string): Promise<number> {
@@ -246,7 +266,7 @@ export async function uploadSpeakingRecording(
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
   if (!user) throw new Error("Audio yozuvni saqlash uchun tizimga kiring.");
-  const mimeType = blob.type || "audio/webm";
+  const mimeType = (blob.type || "audio/webm").split(";")[0];
   const extension = mimeType.includes("ogg") ? "ogg" : mimeType.includes("mp4") ? "mp4" : mimeType.includes("mpeg") ? "mp3" : "webm";
   const path = `${user.id}/${submissionId}-${Date.now()}.${extension}`;
   const { error: uploadError } = await supabaseClient.storage.from("speaking-recordings")
