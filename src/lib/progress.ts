@@ -40,6 +40,12 @@ export async function saveLessonProgress(
     .upsert(payload, { onConflict: "user_id,lesson_kind,lesson_id" });
   if (error) throw error;
   if (status === "completed") {
+    await saveLearningAttempt({
+      skill: lessonKind,
+      sourceId: String(numericLessonId),
+      score: typeof score === "number" ? score : null,
+      metadata: { lessonId: numericLessonId },
+    });
     const { data: reviewItem, error: reviewLookupError } = await supabaseClient
       .from("review_queue")
       .select("id")
@@ -75,6 +81,7 @@ export async function saveReadingAttempt(taskId: string, score: number): Promise
     score: Math.max(0, Math.min(100, Math.round(score))),
   }, { onConflict: "user_id,task_id" });
   if (error) throw error;
+  await saveLearningAttempt({ skill: "reading", sourceId: String(taskId), score, metadata: { taskId } });
 }
 
 export async function saveWritingSubmission(taskId: number, responseText: string): Promise<number> {
@@ -92,7 +99,13 @@ export async function saveWritingSubmission(taskId: number, responseText: string
     word_count: wordCount,
   }).select("id").single();
   if (error) throw error;
-  return Number(data.id);
+  const submissionId = Number(data.id);
+  try {
+    await saveLearningAttempt({ skill: "writing", sourceId: String(submissionId), response: { responseText: cleanText }, metadata: { taskId, wordCount } });
+  } catch (progressError) {
+    console.warn("Writing progress event could not be saved", progressError);
+  }
+  return submissionId;
 }
 
 export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string):Promise<number>{
@@ -104,7 +117,13 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
   if(!cleanText)throw new Error("Avval javobingizni yozing.");
   const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,response_text:cleanText}).select("id").single();
   if(error)throw error;
-  return Number(data.id);
+  const submissionId = Number(data.id);
+  try {
+    await saveLearningAttempt({ skill: "speaking", sourceId: String(submissionId), response: { transcript: cleanText }, metadata: { promptId, promptTitle } });
+  } catch (progressError) {
+    console.warn("Speaking progress event could not be saved", progressError);
+  }
+  return submissionId;
 }
 
 export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string):Promise<string>{
