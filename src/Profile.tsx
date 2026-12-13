@@ -24,7 +24,7 @@ export default function Profile({onSignOut}:{onSignOut?:()=>void}){
    if(!user){if(live){setNotice("Profilni ko‘rish uchun tizimga kiring.");setBusy(false);}return;}
    const fallback:Player={id:user.id,username:user.email?.split("@")[0]??null,display_name:String(user.user_metadata?.display_name||user.user_metadata?.full_name||user.email?.split("@")[0]||"Learner")};
    if(live){setUserId(user.id);setProfile(fallback);}
-   const [statRes,profileRes,leaderRes,assetRes]=await Promise.all([
+   const [statRes,profileRes,leaderRes,assetRes,learningRes]=await Promise.all([
     supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").eq("user_id",user.id).maybeSingle(),
     supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").eq("id",user.id).maybeSingle(),
     supabaseClient.rpc("ptg_global_leaderboard",{p_limit:50}),
