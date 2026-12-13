@@ -73,14 +73,19 @@ export function logMistake(input: Omit<Mistake, "id" | "at" | "fixed">) {
   const items = readMistakes().filter((item) => item.id !== id);
   items.unshift({ ...input, id, at: Date.now() });
   persist(items);
+  syncMistakeToReview(items[0]);
 }
 
 export function markFixed(id: string) {
-  persist(readMistakes().map((item) => (item.id === id ? { ...item, fixed: true } : item)));
+  const item = readMistakes().find((entry) => entry.id === id);
+  persist(readMistakes().map((entry) => (entry.id === id ? { ...entry, fixed: true } : entry)));
+  resolveMistakeInReview(item);
 }
 
 export function removeMistake(id: string) {
-  persist(readMistakes().filter((item) => item.id !== id));
+  const item = readMistakes().find((entry) => entry.id === id);
+  persist(readMistakes().filter((entry) => entry.id !== id));
+  resolveMistakeInReview(item);
 }
 
 export function clearMistakes() {
