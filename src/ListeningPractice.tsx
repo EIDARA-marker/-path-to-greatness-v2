@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Headphones, Pause, Play, RotateCcw, Square, Volume2, CheckCircle2 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
+import { saveLearningAttempt } from "./lib/progress";
+import { supabaseClient } from "./lib/supabase";
 
 type Question = { q: string; choices: string[]; answer: number; explanationUz: string };
-type Task = { id: string; level: string; title: string; transcript: string; questions: Question[] };
+type Task = { id: string; level: string; title: string; transcript: string; questions: Question[]; voiceLocale?: string; guidanceUz?: string };
 
 const TASKS: Task[] = [
   {
@@ -90,6 +92,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
   const [playing, setPlaying] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const [notice, setNotice] = useState("");
+  const [databaseTasks, setDatabaseTasks] = useState<Task[] | null>(null);
+  const [contentNotice, setContentNotice] = useState("");
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
@@ -146,7 +150,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
     setNotice("");
   };
 
-  const items = TASKS.filter((t) => level === "All" || t.level === level);
+  const sourceTasks = databaseTasks?.length ? databaseTasks : TASKS;\n  const items = sourceTasks.filter((t) => level === "All" || t.level === level);
   const score = task ? task.questions.filter((q, i) => answers[i] === q.answer).length : 0;
 
   if (!task)
@@ -155,7 +159,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
         <button className="back" onClick={onBack}><ArrowLeft size={16} /> Bosh sahifa</button>
         <small className="limeText">LISTENING · CEFR</small>
         <h1>Listening — tinglab tushunish</h1>
-        <p className="sub">Audio tinglang, savollarga javob bering. Har bir topshiriqda matn tabiiy ingliz tilida o‘qib beriladi.</p>
+        <p className="sub">Audio tinglang, savollarga javob bering. Ovoz brauzer orqali yaratiladi; bu yozib olingan audio emas.</p>\n        {contentNotice && <div className="notice">{contentNotice}</div>}
         <div className="tabs">{LEVELS.map((x) => <button key={x} className={level === x ? "sel" : ""} onClick={() => setLevel(x)}>{x === "All" ? "Barcha daraja" : x}</button>)}</div>
         <div className="cards">
           {items.map((t) => (
@@ -171,11 +175,13 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
       </div>
     );
 
-  const check = () => {
+  const check = async () => {
     setDone(true);
+    setNotice("");
+    const mistakes: Array<Record<string, unknown>> = [];
     task.questions.forEach((question, i) => {
       if (answers[i] === question.answer) return;
-      logMistake({
+      const mistake = {
         source: "Listening",
         level: task.level,
         question: question.q,
@@ -183,8 +189,24 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
         answer: question.choices[question.answer],
         picked: typeof answers[i] === "number" ? question.choices[answers[i]] : undefined,
         explanationUz: question.explanationUz
-      });
+      };
+      mistakes.push(mistake);
+      logMistake(mistake);
     });
+    try {
+      await saveLearningAttempt({
+        skill: "listening",
+        sourceId: task.id,
+        score: task.questions.length ? (score / task.questions.length) * 100 : 0,
+        correctCount: score,
+        questionCount: task.questions.length,
+        response: { answers },
+        mistakes,
+        metadata: { title: task.title, level: task.level, audioMode: "browser-speech-synthesis" },
+      });
+    } catch (error: any) {
+      setNotice("Natija ko‘rsatildi, ammo hisobingizga saqlanmadi: " + (error?.message ?? "Noma’lum xato"));
+    }
   };
 
   const passed = score === task.questions.length;
@@ -203,7 +225,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
           <button onClick={stop} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 12px", borderRadius: 10, background: "#24183f", border: "1px solid #4b3474" }}><Square size={14} /> To‘xtatish</button>
           <button onClick={() => setShowTranscript((v) => !v)} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 12px", borderRadius: 10, background: "#24183f", border: "1px solid #4b3474" }}><Volume2 size={14} /> {showTranscript ? "Matnni yashirish" : "Matnni ko‘rish"}</button>
         </div>
-        {showTranscript && <div className="example"><b>TRANSCRIPT</b><p style={{ lineHeight: 1.6 }}>{task.transcript}</p></div>}
+        {task.guidanceUz && <p className="sub">{task.guidanceUz}</p>}\n        {showTranscript && <div className="example"><b>TRANSCRIPT</b><p style={{ lineHeight: 1.6 }}>{task.transcript}</p></div>}
         <div className="reading-questions" style={{ marginTop: 16 }}>
           {task.questions.map((q, i) => (
             <div key={i} className="example">
