@@ -1,3 +1,5 @@
+import {upsertLearningReviewItem,resolveLearningReviewItem,type LearningSkill} from "./progress";
+
 export type Mistake = {
   id: string;
   source: string;
@@ -10,6 +12,38 @@ export type Mistake = {
   at: number;
   fixed?: boolean;
 };
+
+
+function skillForSource(source: string): LearningSkill | null {
+  const value = source.toLocaleLowerCase();
+  if (value.includes("vocab") || value.includes("lug")) return "vocabulary";
+  if (value.includes("grammar") || value.includes("gram")) return "grammar";
+  if (value.includes("reading") || value.includes("read")) return "reading";
+  if (value.includes("listening") || value.includes("listen")) return "listening";
+  if (value.includes("speaking") || value.includes("speak")) return "speaking";
+  if (value.includes("writing") || value.includes("write")) return "writing";
+  return null;
+}
+
+function syncMistakeToReview(item: Mistake) {
+  const skill = skillForSource(item.source);
+  if (!skill) return;
+  void upsertLearningReviewItem({
+    skill,
+    sourceId: item.id,
+    prompt: item.question,
+    answer: item.answer,
+    explanation: item.explanationUz ?? "",
+    metadata: {source: item.source, picked: item.picked ?? null, options: item.options ?? [], level: item.level ?? null},
+  }).catch((error) => console.warn("Mistake could not be synced to Review", error));
+}
+
+function resolveMistakeInReview(item?: Mistake) {
+  if (!item) return;
+  const skill = skillForSource(item.source);
+  if (!skill) return;
+  void resolveLearningReviewItem(skill, item.id).catch((error) => console.warn("Review item could not be resolved", error));
+}
 
 const KEY = "ptg-mistakes";
 const MAX = 150;
