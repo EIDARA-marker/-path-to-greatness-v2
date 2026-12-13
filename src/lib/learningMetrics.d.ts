@@ -1,5 +1,5 @@
 export type ScoreAttempt = {
-  score: number | string;
+  score: number | string | null;
   completed_at?: string | null;
   submitted_at?: string | null;
 };
