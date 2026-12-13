@@ -89,6 +89,7 @@ export function removeMistake(id: string) {
 }
 
 export function clearMistakes() {
+  readMistakes().forEach(resolveMistakeInReview);
   persist([]);
 }
 
