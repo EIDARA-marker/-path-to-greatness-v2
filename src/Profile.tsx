@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
+import {getLeaderboardRows} from "./lib/learningMetrics.js";
 import "./shop-extra.css";
 import Champions from "./Champions";
 import {Crown,Flame,Shield,Star,Trophy,Zap,Medal} from "lucide-react";
@@ -26,7 +27,7 @@ export default function Profile({onSignOut}:{onSignOut?:()=>void}){
    const [statRes,profileRes,leaderRes,assetRes]=await Promise.all([
     supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").eq("user_id",user.id).maybeSingle(),
     supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").eq("id",user.id).maybeSingle(),
-    supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").order("xp",{ascending:false}).limit(50),
+    supabaseClient.rpc("ptg_global_leaderboard",{p_limit:50}),
     supabaseClient.from("shop_items").select("id,category,image_url,rarity")
    ]);
    if(!live)return;
@@ -35,7 +36,7 @@ export default function Profile({onSignOut}:{onSignOut?:()=>void}){
    if(profileRes.data)setProfile({...fallback,...profileRes.data});
    if(leaderRes.error){setLeaders([]);setNotice("Profil ochildi. Global reyting hozircha yuklanmadi.");}
    else{
-    const leaderRows=leaderRes.data??[];
+    const leaderRows=getLeaderboardRows(leaderRes.data);
     const ids=[...new Set([...leaderRows.map((x:any)=>x.user_id),user.id])];
     const {data:profiles}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").in("id",ids);
     if(!live)return;
