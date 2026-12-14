@@ -4,7 +4,7 @@ import {Plus,Save,Trash2,RefreshCw,ShieldCheck,Lock} from "lucide-react";
 import AdminUsers from "./AdminUsers";
 
 type Field={key:string;label:string;kind?:"text"|"number"|"textarea"|"json"|"boolean";required?:boolean;placeholder?:string};
-type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string;userPanel?:boolean};
+type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string;idField?:string;userPanel?:boolean};
 const configs:Config[]=[
  {key:"users",label:"Foydalanuvchilar · sovg‘a",table:"",order:"id",titleField:"email",fields:[],userPanel:true},
  {key:"champions",label:"Season Champions · Hall of Fame",table:"season_champion_records",order:"created_at",titleField:"username_snapshot",fields:[
@@ -29,7 +29,9 @@ const configs:Config[]=[
  {key:"shop",label:"Shop items",table:"shop_items",order:"category",titleField:"name",fields:[
   {key:"id",label:"Item ID",required:true},{key:"category",label:"Kategoriya",required:true},{key:"name",label:"Nomi",required:true},{key:"description_uz",label:"O‘zbekcha tavsif",kind:"textarea"},{key:"price_qc",label:"QC narxi",kind:"number",required:true},{key:"image_url",label:"Rasm URL"},{key:"is_active",label:"Faol",kind:"boolean"},{key:"is_limited",label:"Cheklangan",kind:"boolean"},{key:"stock_remaining",label:"Qoldiq (bo‘sh = cheksiz)",kind:"number"}]},
  {key:"questions",label:"Quiz questions",table:"quiz_questions",order:"sort_order",titleField:"prompt",fields:[
-  {key:"content_type",label:"Bo‘lim (vocabulary/grammar/reading)",required:true},{key:"cefr_level",label:"CEFR"},{key:"unit_id",label:"Unit ID",kind:"number"},{key:"grammar_topic_id",label:"Grammar topic ID",kind:"number"},{key:"reading_material_id",label:"Reading ID",kind:"number"},{key:"prompt",label:"Savol",kind:"textarea",required:true},{key:"choices",label:"Variantlar JSON",kind:"json",required:true},{key:"question_format",label:"Savol formati"},{key:"explanation_uz",label:"O‘zbekcha izoh",kind:"textarea"},{key:"points",label:"Ball",kind:"number"},{key:"published",label:"Nashr qilingan",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]}
+  {key:"content_type",label:"Bo‘lim (vocabulary/grammar/reading)",required:true},{key:"cefr_level",label:"CEFR"},{key:"unit_id",label:"Unit ID",kind:"number"},{key:"grammar_topic_id",label:"Grammar topic ID",kind:"number"},{key:"reading_material_id",label:"Reading ID",kind:"number"},{key:"prompt",label:"Savol",kind:"textarea",required:true},{key:"choices",label:"Variantlar JSON",kind:"json",required:true},{key:"question_format",label:"Savol formati"},{key:"explanation_uz",label:"O‘zbekcha izoh",kind:"textarea"},{key:"points",label:"Ball",kind:"number"},{key:"published",label:"Nashr qilingan",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]},
+ {key:"answerKeys",label:"Test javob kalitlari",table:"quiz_answer_keys",order:"question_id",titleField:"question_id",idField:"question_id",fields:[
+  {key:"question_id",label:"Savol ID",kind:"number",required:true},{key:"accepted_answers",label:"Qabul qilinadigan javoblar (JSON array)",kind:"json",required:true},{key:"explanation_uz",label:"Javob izohi",kind:"textarea"}]}
 ];
 function blankFor(config:Config){return Object.fromEntries(config.fields.map(f=>[f.key,f.kind==="json"?"[]":f.kind==="boolean"?false:""]));}
 export default function AdminPanel(){
@@ -50,7 +52,7 @@ export default function AdminPanel(){
  })();return()=>{live=false};},[]);
  useEffect(()=>{if(allowed)void load();},[allowed,load]);
  const beginNew=()=>{setEditing(null);setForm(blankFor(config));setNotice("");};
- const beginEdit=(row:any)=>{setEditing(row.id);const next:Record<string,any>={};for(const f of config.fields){const value=row[f.key];next[f.key]=f.kind==="json"?JSON.stringify(value??[],null,2):value??(f.kind==="boolean"?false:"");}setForm(next);setNotice("");};
+ const beginEdit=(row:any)=>{setEditing(row[config.idField??"id"]);const next:Record<string,any>={};for(const f of config.fields){const value=row[f.key];next[f.key]=f.kind==="json"?JSON.stringify(value??[],null,2):value??(f.kind==="boolean"?false:"");}setForm(next);setNotice("");};
  const save=async()=>{
   if(!supabaseClient)return;
   const payload:Record<string,any>={};
@@ -63,12 +65,12 @@ export default function AdminPanel(){
    }
   }catch(e:any){setNotice("Saqlash xatosi: "+(e.message||"Ma’lumotni tekshiring."));return;}
   setBusy(true);setNotice("");
-  const result=editing===null?await supabaseClient.from(config.table).insert(payload):await supabaseClient.from(config.table).update(payload).eq("id",editing);
+  const result=editing===null?await supabaseClient.from(config.table).insert(payload):await supabaseClient.from(config.table).update(payload).eq(config.idField??"id",editing);
   if(result.error)setNotice("Saqlanmadi: "+result.error.message);
   else{setNotice("Ma’lumot muvaffaqiyatli saqlandi.");setForm({});setEditing(null);await load();}
   setBusy(false);
  };
- const remove=async(id:string|number)=>{if(!supabaseClient||!window.confirm("Ushbu yozuvni o‘chirishni tasdiqlaysizmi?"))return;setBusy(true);const {error}=await supabaseClient.from(config.table).delete().eq("id",id);setNotice(error?"O‘chirish xatosi: "+error.message:"Yozuv o‘chirildi.");await load();setBusy(false);};
+ const remove=async(id:string|number)=>{if(!supabaseClient||!window.confirm("Ushbu yozuvni o‘chirishni tasdiqlaysizmi?"))return;setBusy(true);const {error}=await supabaseClient.from(config.table).delete().eq(config.idField??"id",id);setNotice(error?"O‘chirish xatosi: "+error.message:"Yozuv o‘chirildi.");await load();setBusy(false);};
  if(checking)return <div className="word"><p>Admin huquqi tekshirilmoqda…</p></div>;
  if(!allowed)return <div className="word"><Lock/><h2>Ruxsat yo‘q</h2><p>Bu bo‘lim faqat tasdiqlangan Super Admin va administratorlar uchun.</p>{notice&&<div className="notice">{notice}</div>}</div>;
  if(config.userPanel)return <div className="word admin-panel">
@@ -89,9 +91,9 @@ export default function AdminPanel(){
    </label>)}
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button className="lime" onClick={()=>void save()} disabled={busy}><Save size={16}/> Saqlash</button><button onClick={()=>{setForm({});setEditing(null);}}>Bekor qilish</button></div>
   </section>}
-  <div style={{display:"grid",gap:8,marginTop:14}}>{rows.map(row=><div key={row.id} className="example" style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"center",flexWrap:"wrap"}}>
-   <div><b>#{row.id} · {String(row[config.titleField]??"Untitled").slice(0,110)}</b><small style={{display:"block"}}>{row.cefr_level??row.content_type??""} {row.is_published===false||row.published===false?"· Draft":"· Published"}</small></div>
-   <div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(row.id)} disabled={busy}><Trash2 size={15}/></button></div>
+  <div style={{display:"grid",gap:8,marginTop:14}}>{rows.map(row=><div key={row[config.idField??"id"]} className="example" style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"center",flexWrap:"wrap"}}>
+   <div><b>#{row[config.idField??"id"]} · {String(row[config.titleField]??"Untitled").slice(0,110)}</b><small style={{display:"block"}}>{row.cefr_level??row.content_type??""} {row.is_published===false||row.published===false?"· Draft":"· Published"}</small></div>
+   <div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(row[config.idField??"id"])} disabled={busy}><Trash2 size={15}/></button></div>
   </div>)}</div>
  </div>;
 }
