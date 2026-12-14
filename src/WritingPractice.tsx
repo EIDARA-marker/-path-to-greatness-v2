@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {ArrowLeft,BookOpen,CheckCircle2,FileText,PenLine,Send} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
-import {saveWritingSubmission} from "./lib/progress";
+import {saveWritingSubmission,requestWritingFeedback} from "./lib/progress";
 import {resolvePublishedTaskId} from "./lib/learningMetrics.js";
 import examSkills from "./data/examSkillsBank.json";
 
@@ -80,16 +80,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   try{
    submissionId=await saveWritingSubmission(resolvedTaskId,answer);
    setNotice("Javob bazaga saqlandi. AI tekshiruvi boshlanmoqda...");
-   const instruction=track==="IELTS"
-    ? "Assess this IELTS Writing response using IELTS public band descriptors. Give an estimated overall band (0-9) and separate Task Achievement/Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy feedback. For Task 1, check overview and data selection; for Task 2, check position, argument development and examples. Do not pretend this is an official score."
-    : "Assess this CEFR writing response. Give a cautious CEFR level estimate (A1-C2), task completion, organisation, vocabulary, grammar, specific corrections and 3 actionable improvements. Do not pretend this is an official certificate.";
-   const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Writing feedback",prompt:instruction+"\n\nTask type: "+(task.kind??"CEFR writing")+"\nTask: "+task.prompt+"\n\nLearner response:\n"+answer}});
-   if(error)throw error;
-   const result=String(data?.answer??"").trim();
-   if(!result)throw new Error("AI tekshiruv javob qaytarmadi.");
-   const {error:feedbackError}=await supabaseClient.from("writing_submissions")
-    .update({feedback:{text:result,checked_at:new Date().toISOString()}}).eq("id",submissionId);
-   if(feedbackError){setFeedback(result);setSubmitted(true);setNotice("Javob saqlandi va AI feedback tayyor, ammo feedback bazaga yozilmadi: "+feedbackError.message);return;}
+   const result=await requestWritingFeedback(submissionId,task.prompt,answer,task.kind??(track==="IELTS"?"IELTS Writing":"CEFR Writing"));
    setFeedback(result);setNotice("Javob va AI feedback bazaga saqlandi.");setSubmitted(true);
   }catch(e:any){
    setNotice(submissionId!==null
