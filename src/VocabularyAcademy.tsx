@@ -55,7 +55,7 @@ const phrases:Phrase[]=[
 ];
 const intervals=[0,1,3,7,14,30,60];
 type Review={key:string;due:number;stage:number;misses:number};
-function readReview():Review[]{try{return JSON.parse(localStorage.getItem("vocab-smart-review")||"[]")}catch{return[]}}
+
 export default function VocabularyAcademy({entries,onOpenReview}:{entries:Entry[];onOpenReview?:()=>void}){
  const [completedIds,setCompletedIds]=useState<string[]>([]);
  useEffect(()=>{let active=true;async function loadCompleted(){if(!supabaseClient)return;const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;const {data,error}=await supabaseClient.from("lesson_progress").select("lesson_id").eq("user_id",user.id).eq("lesson_kind","vocabulary").eq("status","completed");if(!error&&active)setCompletedIds((data??[]).map((row:any)=>String(row.lesson_id)));}void loadCompleted();return()=>{active=false};},[]);
@@ -68,7 +68,7 @@ export default function VocabularyAcademy({entries,onOpenReview}:{entries:Entry[
  const visiblePhrases=phrases.filter(p=>(category==="all"||p.category===category)&&(!search||[p.phrase,p.meaning,p.example,p.category].some(x=>x.toLowerCase().includes(search.toLowerCase()))));
  const list:any[]=track==="CEFR"?visibleWords:visiblePhrases;const current=list[Math.min(index,Math.max(0,list.length-1))] as any;
  const cats=Array.from(new Set(phrases.map(p=>p.category)));
- const persistReview=(items:Review[])=>{setReview(items);try{localStorage.setItem("vocab-smart-review",JSON.stringify(items))}catch{}};
+ const persistReview=(items:Review[])=>{setReview(items);};
  const keyFor=(item:any)=>track==="CEFR"?"word:"+String(item.id??item.word):"phrase:"+item.id;
  const markReview=(item:any)=>{const key=keyFor(item);const exists=review.find(r=>r.key===key);const next=review.filter(r=>r.key!==key);next.push({key,due:Date.now(),stage:0,misses:exists?.misses??0});persistReview(next);if(track==="CEFR"&&item?.id&&Number.isFinite(Number(item.id))){const id=String(item.id);void saveLessonProgress("vocabulary",id,"completed").then(()=>setCompletedIds(ids=>ids.includes(id)?ids:[...ids,id])).catch(error=>console.warn("Vocabulary progress save failed",error));}else if(track==="IELTS"){void Promise.all([upsertLearningReviewItem({skill:"vocabulary",sourceId:key,prompt:item.phrase,answer:item.meaning,explanation:item.example,metadata:{category:item.category,usage:item.usage}}),saveLearningAttempt({skill:"vocabulary",sourceId:key,score:100,response:{phrase:item.phrase},metadata:{category:item.category}})]).catch(error=>console.warn("Phrase progress sync failed",error));}};
  const advanceReview=(rating:"again"|"hard"|"good"|"easy",key:string)=>{const card=review.find(r=>r.key===key);if(!card)return;let stage=card.stage;if(rating==="again")stage=0;else if(rating==="hard")stage=Math.max(0,stage);else if(rating==="good")stage=Math.min(6,stage+1);else stage=Math.min(6,stage+2);const days=rating==="again"?0:rating==="hard"?Math.max(1,Math.floor(intervals[Math.min(stage,6)]/2)):intervals[stage];persistReview(review.map(r=>r.key===card.key?{...r,stage,misses:r.misses+(rating==="again"?1:0),due:Date.now()+days*86400000}:r));setReviewAnswer(false)};
