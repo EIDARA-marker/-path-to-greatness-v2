@@ -360,7 +360,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   };
 
   const startExam = () => {
-    if (!bankReady) return;
+    if (!practiceReady) return;
+    setIsFullExam(bankReady);
     savedRef.current = false;
     startedAtRef.current = Date.now();
     setLAnswers({});
@@ -382,6 +383,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
 
   const cancelExam = () => {
     void stopSpeakingRecording();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     setStage("intro");
     setSeconds(0);
     setRecordingNotice("");
@@ -393,6 +395,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     };
     if (!window.confirm("Bu bo‘lim yakunlanadi. Javoblarni keyin o‘zgartira olmaysiz. Davom etasizmi?")) return;
     if (stage === "speaking") await stopSpeakingRecording();
+    if (stage === "listening" && typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     const nextValue = next[stage as Exclude<Stage, "intro" | "result">];
     setStage(nextValue);
     setSeconds(nextValue === "result" ? 0 : sectionSeconds(nextValue));
@@ -404,6 +407,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       listening: "reading", reading: "writing", writing: "speaking", speaking: "result"
     };
     if (stage === "speaking") void stopSpeakingRecording();
+    if (stage === "listening" && typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     const nextValue = next[stage as Exclude<Stage, "intro" | "result">];
     setStage(nextValue);
     setSeconds(nextValue === "result" ? 0 : sectionSeconds(nextValue));
@@ -450,9 +454,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           task_id: task.id, title: task.title, word_count: countWords(writingAnswers[task.id] || ""),
           min_words: task.min_words, max_words: task.max_words
         }));
-        const { error } = await supabaseClient.from("exam_attempts").insert({
+        const { data: savedAttempt, error } = await supabaseClient.from("exam_attempts").insert({
           user_id: user.id,
-          exam_type: examType === "IELTS" ? "ielts_practice" : "cefr_practice",
+          exam_type: examType === "IELTS" ? "ielts_practice" : "multilevel_practice",
           exam_title: examType + " " + selectedVariantLabel + " full-format practice",
           duration_seconds: elapsed,
           objective_correct: objectiveCorrect,
@@ -465,9 +469,10 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             speaking: { answered_prompts: speakingAnswers.filter((answer) => answer.trim()).length, prompt_count: speakingPrompts.length, ai_estimate: null },
             overall: { objective_percent: objectivePercent, official_score: null }
           },
-          responses: { listening: lAnswers, reading: rAnswers, writing: writingAnswers, speaking: speakingAnswers, exam_variant: examVariant }
-        });
+          responses: { listening: lAnswers, reading: rAnswers, writing: writingAnswers, speaking: speakingAnswers, exam_variant: examVariant, simulation_mode: bankReady ? "full" : "practice" }
+        }).select("id").single();
         if (error) throw error;
+        if (!savedAttempt?.id) throw new Error("Imtihon natijasi ID bilan qaytmadi.");
         setSaveNotice("Natija saqlandi. Yozma va og‘zaki javoblar AI tahliliga yuborilmoqda…");
         setAssessmentBusy(true);
         const feedbackParts: string[] = [];
