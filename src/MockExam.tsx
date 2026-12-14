@@ -14,7 +14,10 @@ import "./mock-exam.css";
 type Stage = "intro" | "listening" | "reading" | "writing" | "speaking" | "result";
 type ExamType = "IELTS" | "CEFR";
 type ExamVariant = "academic" | "general" | "multilevel";
-type Question = { q: string; options: string[]; answer: number; explanationUz?: string };
+type Question = { q: string; options: string[]; answer: number | string; type?: "mcq" | "short" | "matching" | "tfng" | "headings"; explanationUz?: string };
+type AnswerValue = number | string;
+const isCorrect = (picked: AnswerValue | undefined, question: Question) => typeof question.answer === "number" ? picked === question.answer : String(picked ?? "").trim().toLowerCase() === String(question.answer).trim().toLowerCase();
+const answerLabel = (answer: AnswerValue | undefined, question: Question) => typeof answer === "number" ? (question.options[answer] ?? "") : String(answer ?? "belgilanmagan");
 type ListeningPart = {
   id: number; title: string; transcript: string; questions: Question[];
   audio_path: string | null; audio_source: string; audioUrl: string; exam_part: number;
@@ -50,9 +53,10 @@ const parseQuestions = (value: any): Question[] => {
   return value.map((item: any) => ({
     q: String(item?.q ?? item?.prompt ?? ""),
     options: Array.isArray(item?.choices) ? item.choices.map(String) : Array.isArray(item?.options) ? item.options.map(String) : [],
-    answer: Number(item?.answer ?? 0),
+    answer: typeof item?.answer === "number" ? Number(item.answer) : String(item?.answer ?? ""),
+    type: String(item?.type ?? "mcq") as Question["type"],
     explanationUz: String(item?.explanationUz ?? item?.explanation_uz ?? "")
-  })).filter((item: Question) => item.q && item.options.length >= 2 && Number.isInteger(item.answer));
+  })).filter((item: Question) => item.q && (item.type === "short" ? String(item.answer).length > 0 : item.options.length >= 2 && (typeof item.answer === "string" || Number.isInteger(item.answer))));
 };
 
 const countWords = (value: string) => value.trim() ? value.trim().split(/\s+/).filter(Boolean).length : 0;
@@ -68,8 +72,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [cefrSpeakingTasks, setCefrSpeakingTasks] = useState<SpeakingTask[]>([]);
   const [bankLoading, setBankLoading] = useState(true);
   const [bankError, setBankError] = useState("");
-  const [lAnswers, setLAnswers] = useState<Record<string, number>>({});
-  const [rAnswers, setRAnswers] = useState<Record<number, number>>({});
+  const [lAnswers, setLAnswers] = useState<Record<string, AnswerValue>>({});
+  const [rAnswers, setRAnswers] = useState<Record<number, AnswerValue>>({});
   const [writingAnswers, setWritingAnswers] = useState<Record<number, string>>({});
   const [speakingAnswers, setSpeakingAnswers] = useState<string[]>(["", "", ""]);
   const [recording, setRecording] = useState(false);
@@ -108,8 +112,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       key: String(part.id) + "-" + index, question, section: part.title, number: index + 1
     }))
   ), [readingParts]);
-  const listeningScore = listeningEntries.filter((entry) => lAnswers[entry.key] === entry.question.answer).length;
-  const readingScore = readingEntries.filter((entry, index) => rAnswers[index] === entry.question.answer).length;
+  const listeningScore = listeningEntries.filter((entry) => isCorrect(lAnswers[entry.key], entry.question)).length;
+  const readingScore = readingEntries.filter((entry, index) => isCorrect(rAnswers[index], entry.question)).length;
   const listeningTotal = listeningEntries.length;
   const readingTotal = readingEntries.length;
   const objectiveTotal = listeningTotal + readingTotal;
@@ -370,8 +374,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       logMistake({
         source: "Mock imtihon · Listening", level: examType,
         question: entry.question.q, options: entry.question.options,
-        answer: entry.question.options[entry.question.answer],
-        picked: typeof picked === "number" ? entry.question.options[picked] : undefined,
+        answer: answerLabel(entry.question.answer, entry.question),
+        picked: typeof picked === "number" ? entry.question.options[picked] : typeof picked === "string" ? picked : undefined,
         explanationUz: entry.section
       });
     });
@@ -381,8 +385,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       logMistake({
         source: "Mock imtihon · Reading", level: examType,
         question: entry.question.q, options: entry.question.options,
-        answer: entry.question.options[entry.question.answer],
-        picked: typeof picked === "number" ? entry.question.options[picked] : undefined,
+        answer: answerLabel(entry.question.answer, entry.question),
+        picked: typeof picked === "number" ? entry.question.options[picked] : typeof picked === "string" ? picked : undefined,
         explanationUz: entry.section
       });
     });
@@ -560,8 +564,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <div className="mx-card">
           <h2>Xato javoblar</h2>
           <div className="mx-list" style={{marginTop:12}}>
-            {listeningEntries.map((entry)=>{const picked=lAnswers[entry.key];const ok=picked===entry.question.answer;return !ok?<div className="mx-row" key={"l"+entry.key}><small>LISTENING · {entry.section}</small><b>{entry.question.q}</b><div className="mx-meta">Sizning javob: {typeof picked==="number"?entry.question.options[picked]:"belgilanmagan"}</div><div className="mx-meta">To‘g‘ri javob: {entry.question.options[entry.question.answer]}</div></div>:null;})}
-            {readingEntries.map((entry,index)=>{const picked=rAnswers[index];const ok=picked===entry.question.answer;return !ok?<div className="mx-row" key={"r"+entry.key}><small>READING · {entry.section}</small><b>{entry.question.q}</b><div className="mx-meta">Sizning javob: {typeof picked==="number"?entry.question.options[picked]:"belgilanmagan"}</div><div className="mx-meta">To‘g‘ri javob: {entry.question.options[entry.question.answer]}</div></div>:null;})}
+            {listeningEntries.map((entry)=>{const picked=lAnswers[entry.key];const ok=isCorrect(picked,entry.question);return !ok?<div className="mx-row" key={"l"+entry.key}><small>LISTENING · {entry.section}</small><b>{entry.question.q}</b><div className="mx-meta">Sizning javob: {answerLabel(picked,entry.question)}</div><div className="mx-meta">To‘g‘ri javob: {answerLabel(entry.question.answer,entry.question)}</div></div>:null;})}
+            {readingEntries.map((entry,index)=>{const picked=rAnswers[index];const ok=isCorrect(picked,entry.question);return !ok?<div className="mx-row" key={"r"+entry.key}><small>READING · {entry.section}</small><b>{entry.question.q}</b><div className="mx-meta">Sizning javob: {answerLabel(picked,entry.question)}</div><div className="mx-meta">To‘g‘ri javob: {answerLabel(entry.question.answer,entry.question)}</div></div>:null;})}
           </div>
         </div>
       </div>
