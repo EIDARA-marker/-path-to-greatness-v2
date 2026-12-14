@@ -72,7 +72,7 @@ export default function AuthGate(){
     if(error)throw error;
     setRecoveryCode("");
     setMode("verifycode");
-    setNotice("6 xonali tasdiqlash kodi emailingizga yuborildi. Kodni 5 daqiqa ichida kiriting.");
+    setNotice("6 xonali tasdiqlash kodi emailingizga yuborildi. Kodni amal qilish muddati tugashidan oldin kiriting.");
    }catch(err:any){setNotice(err.message||"Tasdiqlash kodini yuborishda xatolik.");}
    finally{setBusy(false);}
    return;
