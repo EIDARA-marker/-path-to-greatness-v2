@@ -592,12 +592,14 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             <div className="mx-warn">
               <AlertTriangle size={16}/>
               <span>{bankReady
-                ? "Savollar, topshiriqlar va haqiqiy audioyozuvlar tayyor. Imtihonni boshlashingiz mumkin."
-                : "Imtihon hali boshlashga tayyor emas. Listening va Reading savollari tekshirildi; haqiqiy audioyozuvlar, Speaking rasmlari, Reading matnlarining to‘liq hajmi yoki savol turlari yetishmayapti. Admin paneldagi Listening bo‘limida audio fayllarni yuklash va kontentni to‘ldirish kerak."}</span>
+                ? "To‘liq imtihon banki tayyor: haqiqiy audio, yetarli Reading hajmi va to‘liq topshiriqlar mavjud."
+                : practiceReady
+                  ? "Mashq rejimi mavjud. Ayrim Listening qismlari qurilmadagi sun’iy ovozda o‘qilishi mumkin; Reading matnlari va savol turlari to‘liq imtihon talabiga hali yetmagan. Bu rasmiy to‘liq simulyatsiya emas."
+                  : "Imtihon bankida kerakli bo‘lim yoki savollar soni yetishmayapti. Admin panelda kontentni to‘ldirish kerak."}</span>
             </div>
           )}
           <div className="mx-actions">
-            <button className="lime" disabled={bankLoading || !bankReady} onClick={startExam}>Imtihonni boshlash</button>
+            <button className="lime" disabled={bankLoading || !practiceReady} onClick={startExam}>{bankReady ? "To‘liq imtihonni boshlash" : "Mashq simulyatsiyasini boshlash"}</button>
             <button onClick={() => onGoMistakes?.()}>Xatolar daftari</button>
           </div>
           {examType === "CEFR" && <p className="mx-meta">Multilevel natijasi 75 ballik shkala va Rasch kalibrlashiga bog‘liq. Bu simulyator xom javoblarni ko‘rsatadi, rasmiy ball yoki sertifikat bermaydi.</p>}
@@ -611,7 +613,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     return (
       <div className="mx-wrap">
         <button className="back" onClick={() => onBack?.()}><ArrowLeft size={16}/> Bosh sahifa</button>
-        <small className="limeText">NATIJA · MASHQ BAHOSI</small>
+        <small className="limeText">NATIJA · {isFullExam ? "TO‘LIQ BANK" : "MASHQ REJIMI"}</small>
         <h1>Imtihon yakunlandi</h1>
         <div className="mx-card">
           <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
@@ -662,8 +664,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         {currentListeningPart && <div className="mx-card" key={currentListeningPart.id}>
           <h2>{currentListeningPart.title} · {listeningPartIndex + 1}/{listeningParts.length}</h2>
           <div className="mx-meta">{previewSeconds > 0 ? "Savollar bilan tanishing: " + clock(previewSeconds) : "Audio tinglashga tayyor"} · Tinglashlar: {audioPlays[currentListeningPart.id] || 0}/{maxAudioPlays}</div>
-          <audio ref={(node) => { audioRefs.current[currentListeningPart.id] = node; }} preload="none" src={currentListeningPart.audioUrl} onEnded={() => { if ((audioPlays[currentListeningPart.id] || 0) >= maxAudioPlays) setAudioFinished(true); }} style={{display:"none"}} />
-          <div className="mx-actions"><button className="lime" disabled={previewSeconds > 0 || (audioPlays[currentListeningPart.id] || 0) >= maxAudioPlays} onClick={() => void playCurrentListeningAudio()}>{(audioPlays[currentListeningPart.id] || 0) === 0 ? "Audioni tinglash" : "Yana bir marta tinglash"}</button></div>
+          {currentListeningPart.audioUrl && <audio ref={(node) => { audioRefs.current[currentListeningPart.id] = node; }} preload="none" src={currentListeningPart.audioUrl} onEnded={() => { if ((audioPlays[currentListeningPart.id] || 0) >= maxAudioPlays) setAudioFinished(true); }} style={{display:"none"}} />}
+          <div className="mx-actions"><button className="lime" disabled={previewSeconds > 0 || (audioPlays[currentListeningPart.id] || 0) >= maxAudioPlays} onClick={() => void playCurrentListeningAudio()}>{(audioPlays[currentListeningPart.id] || 0) === 0 ? (currentListeningPart.audioUrl ? "Audioni tinglash" : "Demo ovozni tinglash") : (currentListeningPart.audioUrl ? "Yana bir marta tinglash" : "Demo ovozni yana tinglash")}</button></div>
+          {!currentListeningPart.audioUrl && <p className="mx-meta">Demo ovoz — bu haqiqiy IELTS/Multilevel audio yozuvi emas.</p>}
           {currentListeningPart.questions.map((question,index)=>{const key=String(currentListeningPart.id)+"-"+index;return <div className="mx-q" key={key}><b>{question.q}</b>{question.type==="short"?<input className="mx-input" value={typeof lAnswers[key]==="string"?lAnswers[key] as string:""} onChange={(event)=>setLAnswers((old)=>({...old,[key]:event.target.value}))} placeholder="Javobni yozing…"/>:question.options.map((option,j)=><button key={j} className={"mx-opt"+(lAnswers[key]===j?" sel":"")} onClick={()=>setLAnswers((old)=>({...old,[key]:j}))}>{option}</button>)}</div>;})}
           {audioFinished && <div className="mx-actions"><button className="lime" onClick={finishListeningPart}>{listeningPartIndex < listeningParts.length - 1 ? "Keyingi Listening qismi" : "Reading qismiga o‘tish"}</button></div>}
         </div>}
