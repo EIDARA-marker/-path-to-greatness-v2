@@ -135,8 +135,8 @@ export default function AdminUsers(){
    <label style={{display:"grid",gap:5}}><span>Izoh (ixtiyoriy)</span><input value={reason} onChange={e=>setReason(e.target.value)} placeholder="Masalan: konkurs g‘olibi"/></label>
    {isSuperAdmin&&(
    <div style={{display:"grid",gap:8,padding:12,border:"1px solid #6655a055",borderRadius:12}}>
-    <b>Admin maxsus Player ID zaxirasi</b>
-    <small>Bu ID'lar Shop'da sotilmaydi. Faqat Admin tanlagan foydalanuvchiga beriladi.</small>
+    <b>Super Admin maxsus Player ID zaxirasi</b>
+    <small>Bu ID'lar Shop'da sotilmaydi. Faqat Super Admin tanlagan foydalanuvchiga beriladi.</small>
     <select value={reservedId} onChange={e=>setReservedId(e.target.value)}>
      <option value="">Maxsus ID tanlang…</option>
      {reservedIds.map(item=><option key={item.player_number} value={item.player_number} disabled={!!item.assigned_to&&item.assigned_to!==active.user_id}>{item.player_number}{item.assigned_to?(item.assigned_to===active.user_id?" · shu foydalanuvchida":" · band"):" · bo‘sh"}</option>)}
