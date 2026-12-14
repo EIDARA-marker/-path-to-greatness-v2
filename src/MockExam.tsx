@@ -476,7 +476,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           <ArrowLeft size={16} /> Bosh sahifa
         </button>
         <small className="limeText">MOCK IMTIHON · IELTS FORMATI</small>
-        <h1>To‘liq imtihon simulyatori</h1>
+        <h1>IELTS-format mashq simulyatori</h1>
         <p className="sub">
           Listening, Reading, Writing va Speaking — bitta imtihonda, vaqt bilan. Oxirida taxminiy band va xatolar tahlili.
         </p>
@@ -507,8 +507,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           <div className="mx-warn">
             <AlertTriangle size={16} />
             <span>
-              Bu — qisqartirilgan mashq simulyatori, rasmiy IELTS imtihoni emas. Listening va Reading foizi obyektiv hisoblanadi.
-              Writing faqat tuzilish mezonlari bilan tekshiriladi; Speaking matn javoblari sifatida saqlanadi, talaffuz yoki rasmiy band baholanmaydi.
+              Bu — qisqartirilgan IELTS-format mashq simulyatori, rasmiy IELTS imtihoni emas va rasmiy band bermaydi.
+              Listening va Reading natijalari foizda ko‘rsatiladi. Writing javobi yuborilsa, AI to‘rtta IELTS mezoni bo‘yicha taxminiy fikr-mulohaza beradi.
+              Speaking matni saqlanadi; audio yozib yuborilsa, AI talaffuz va ravonlikni ham tahlil qilishga urinadi. AI bahosi rasmiy natija hisoblanmaydi.
             </span>
           </div>
           <div className="mx-actions">
