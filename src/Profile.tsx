@@ -9,7 +9,7 @@ type Player={id:string;player_id?:string|null;created_at?:string|null;username:s
 type ShopAsset={id:string;category:string;image_url:string|null;rarity?:string|null};
 const tier=(level:number)=>level>=50?{name:"LEGEND",label:"Afsonaviy",icon:"👑",className:"legend",next:0}:level>=30?{name:"MYTHIC",label:"Mif afsonasi",icon:"🔥",className:"mythic",next:50}:level>=20?{name:"GOLD",label:"Oltin jangchi",icon:"🏆",className:"gold",next:30}:level>=10?{name:"SILVER",label:"Kumush",icon:"🛡️",className:"silver",next:20}:{name:"ROOKIE",label:"Yangi boshlovchi",icon:"✦",className:"rookie",next:10};
 const xpFloor=(level:number)=>Math.max(0,(level-1)*100);
-const displayName=(p?:Player)=>p?.display_name||p?.username||"Player";
+const displayName=(p?:Player)=>p?.username||p?.display_name||"Player";
 const titleNames:Record<string,string>={"title-speaking-king":"Speaking King","title-word-master":"Word Master","title-grammar-guardian":"Grammar Guardian","title-reading-legend":"Reading Legend","title-battle-champion":"Battle Champion","title-ielts-ace":"IELTS Ace"};
 const rarityClass=(id?:string|null)=>/-(common|rare|epic|legendary|mythic)$/.test(id??"")?"r-"+String(id).split("-").pop():"";
 const badgeNames:Record<string,string>={"badge-speaking-crown":"Speaking Crown","badge-word-flame":"Word Flame","badge-grammar-shield":"Grammar Shield","badge-reading-eye":"Reading Eye","badge-battle-star":"Battle Star","badge-ielts-diamond":"IELTS Diamond"};
