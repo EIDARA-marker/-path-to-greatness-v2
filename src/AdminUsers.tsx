@@ -128,6 +128,15 @@ export default function AdminUsers(){
     </select>
    </label>
    <label style={{display:"grid",gap:5}}><span>Izoh (ixtiyoriy)</span><input value={reason} onChange={e=>setReason(e.target.value)} placeholder="Masalan: konkurs g‘olibi"/></label>
+   <div style={{display:"grid",gap:8,padding:12,border:"1px solid #6655a055",borderRadius:12}}>
+    <b>Admin maxsus Player ID zaxirasi</b>
+    <small>Bu ID'lar Shop'da sotilmaydi. Faqat Admin tanlagan foydalanuvchiga beriladi.</small>
+    <select value={reservedId} onChange={e=>setReservedId(e.target.value)}>
+     <option value="">Maxsus ID tanlang…</option>
+     {reservedIds.map(item=><option key={item.player_number} value={item.player_number} disabled={!!item.assigned_to&&item.assigned_to!==selected.user_id}>{item.player_number}{item.assigned_to?(item.assigned_to===selected.user_id?" · shu foydalanuvchida":" · band"):" · bo‘sh"}</option>)}
+    </select>
+    <button style={ghost} disabled={busy||!reservedId} onClick={()=>void assignPlayerId()}><ShieldCheck size={15}/> Maxsus ID berish</button>
+   </div>
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
     <button className="lime" disabled={busy} onClick={()=>void grant()}><ShieldCheck size={16}/> {busy?"Berilmoqda…":"Sovg‘ani berish"}</button>
     <button style={ghost} onClick={()=>setSelected(null)}>Bekor qilish</button>
