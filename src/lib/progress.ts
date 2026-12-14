@@ -152,14 +152,22 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
 
 export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string,taskType="IELTS Writing"):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const prompt=`Assess this learner's response using the public IELTS Writing band-descriptor criteria. Task type: ${taskType}.
+  const isCefr = taskType.toLowerCase().includes("cefr") || taskType.toLowerCase().includes("multilevel");
+  const prompt = isCefr
+    ? `Assess this CEFR Multilevel writing response using the current Uzbekistan Multilevel task expectations. Task type: ${taskType}.
+Give evidence-based feedback on task achievement, register/communicative appropriacy, organisation/cohesion, vocabulary range, and grammatical range/accuracy. Check the relevant word limit. Do not invent an official 0–75 score or claim an official CEFR level. Give a cautious practice estimate only when evidence is sufficient, explain why, identify concrete language errors with corrections, and give 3 priority improvements. Do not rewrite the full response.
 
+Task prompt:
+${taskPrompt}
+
+Learner response:
+${responseText}`
+    : `Assess this learner's response using the public IELTS Writing band-descriptor criteria. Task type: ${taskType}.
 Give four separate estimated criterion bands from 0 to 9, each supported by evidence:
 1. Task Achievement (Task 1) OR Task Response (Task 2)
 2. Coherence and Cohesion
 3. Lexical Resource
 4. Grammatical Range and Accuracy
-
 Then give a cautious estimated overall band rounded to the nearest 0.5. Do not claim an official result. Explain task coverage, overview/position, idea development, vocabulary precision and repetition, and specific grammar errors with corrections. Check word count and explain if under-length. Give 3 priority improvements. Do not rewrite the full response.
 
 Task prompt:
@@ -176,17 +184,26 @@ ${responseText}`;
   return feedback;
 }
 
-export async function requestSpeakingFeedback(submissionId:number,prompt:string,responseText:string,audioPath?:string):Promise<string>{
+export async function requestSpeakingFeedback(submissionId:number,prompt:string,responseText:string,audioPath?:string,examType="IELTS"):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const promptText=audioPath
-    ?`Assess the attached actual English speaking audio using the four IELTS Speaking criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Give a cautious estimated band for each and an overall estimated band rounded to the nearest 0.5. Cite audible evidence for pronunciation and fluency. The transcript is supplementary and may contain speech-recognition errors. Do not infer identity or sensitive traits. Give specific corrections and 3 priority improvements.
+  const isCefr = examType.toLowerCase().includes("cefr") || examType.toLowerCase().includes("multilevel");
+  const promptText = audioPath
+    ? isCefr
+      ? `Assess the attached English speaking audio as a CEFR Multilevel practice response. Evaluate task fulfilment, communicative effectiveness, fluency, lexical range, grammatical range/accuracy and pronunciation. Give evidence from the audio, note that official Multilevel scores use trained human examiners and calibrated scales, and do not invent an official 0–75 score or certificate level. Give a cautious practice-level estimate only if supported, concrete corrections, and 3 improvements. The transcript may be imperfect; do not infer identity or sensitive traits.
 
 Speaking task:
 ${prompt}
 
 Speech recognition transcript (may be imperfect):
 ${responseText}`
-    :`Assess this English speaking transcript only. Give a cautious CEFR estimate (A1-C2) only if evidence is sufficient; assess task relevance, grammar, vocabulary, development and coherence. Identify specific errors with corrections and 3 practical improvements. Explicitly state that pronunciation, accent, pace and intonation were not assessed because no audio was supplied.
+      : `Assess the attached actual English speaking audio using the four IELTS Speaking criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Give a cautious estimated band for each and an overall estimated band rounded to the nearest 0.5. Cite audible evidence for pronunciation and fluency. The transcript is supplementary and may contain speech-recognition errors. Do not infer identity or sensitive traits. Give specific corrections and 3 priority improvements.
+
+Speaking task:
+${prompt}
+
+Speech recognition transcript (may be imperfect):
+${responseText}`
+    : `Assess this English speaking transcript only. Give a cautious CEFR estimate only if evidence is sufficient; assess task relevance, grammar, vocabulary, development and coherence. Identify specific errors with corrections and 3 practical improvements. Explicitly state that pronunciation, accent, pace and intonation were not assessed because no audio was supplied.
 
 Speaking prompt: ${prompt}
 
