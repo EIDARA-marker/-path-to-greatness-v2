@@ -476,11 +476,13 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         setSaveNotice("Natija saqlandi. Yozma va og‘zaki javoblar AI tahliliga yuborilmoqda…");
         setAssessmentBusy(true);
         const feedbackParts: string[] = [];
+        const writingSubmissionIds: number[] = [];
         for (const task of selectedWritingTasks) {
           const response = (writingAnswers[task.id] || "").trim();
           if (!response) continue;
           try {
             const submissionId = await saveWritingSubmission(task.id, response);
+            writingSubmissionIds.push(submissionId);
             const feedback = await requestWritingFeedback(
               submissionId, task.prompt, response,
               examType === "IELTS" ? "IELTS " + task.task_kind : "CEFR Multilevel " + task.task_kind
@@ -491,30 +493,47 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           }
         }
         setWritingAiFeedback(feedbackParts.length ? feedbackParts.join("\n\n") : "Yozma javoblar yuborilmagan.");
+        let speakingSubmissionId: number | null = null;
+        let speakingAudioPath: string | null = null;
+        let speakingFeedbackText = "Speaking javobi yoki audio yozuvi yuborilmagan.";
+        let speakingAudioUploadError = "";
         const promptText = speakingPrompts.map((prompt, index) =>
           prompt.title + "\n" + prompt.prompt + "\nJavob: " + (speakingAnswers[index] || "(matn kiritilmagan)")
         ).join("\n\n");
         if (speakingAnswers.some((answer) => answer.trim()) || audioBlobRef.current) {
           try {
-            const submissionId = await saveSpeakingSubmission(null, examType + " mock speaking", promptText || "Audio javobi yozildi.",);
-            let audioPath: string | undefined;
+            const submissionId = await saveSpeakingSubmission(null, examType + " mock speaking", promptText || "Audio javobi yozildi.");
+            speakingSubmissionId = submissionId;
             if (audioBlobRef.current) {
-              try { audioPath = await uploadSpeakingRecording(submissionId, audioBlobRef.current, audioDurationRef.current); }
-              catch (e: any) { setRecordingNotice("Speaking audio yuklanmadi: " + (e?.message || "noma’lum")); }
+              try { speakingAudioPath = await uploadSpeakingRecording(submissionId, audioBlobRef.current, audioDurationRef.current); }
+              catch (e: any) { speakingAudioUploadError = e?.message || "noma’lum"; setRecordingNotice("Speaking audio yuklanmadi: " + speakingAudioUploadError); }
             }
             const feedback = await requestSpeakingFeedback(
               submissionId, speakingPrompts.map((p) => p.prompt).join("\n\n"),
-              promptText, audioPath, examType
+              promptText, speakingAudioPath ?? undefined, examType
             );
+            speakingFeedbackText = feedback;
             setSpeakingAiFeedback(feedback);
           } catch (e: any) {
-            setSpeakingAiFeedback("Speaking AI tekshiruvi bajarilmadi: " + (e?.message || "noma’lum"));
+            speakingFeedbackText = "Speaking AI tekshiruvi bajarilmadi: " + (e?.message || "noma’lum");
+            setSpeakingAiFeedback(speakingFeedbackText);
           }
         } else {
-          setSpeakingAiFeedback("Speaking javobi yoki audio yozuvi yuborilmagan.");
+          setSpeakingAiFeedback(speakingFeedbackText);
         }
+        const { error: finalUpdateError } = await supabaseClient.from("exam_attempts").update({
+          section_results: {
+            listening: { correct: listeningScore, total: listeningTotal, raw_percent: listeningTotal ? Math.round(listeningScore / listeningTotal * 100) : 0 },
+            reading: { correct: readingScore, total: readingTotal, raw_percent: readingTotal ? Math.round(readingScore / readingTotal * 100) : 0 },
+            writing: { tasks: writingResults, submission_ids: writingSubmissionIds, ai_feedback: feedbackParts.join("\n\n"), ai_status: feedbackParts.some((part) => part.includes("AI tekshiruv xatosi")) ? "partial_or_failed" : feedbackParts.length ? "completed" : "not_submitted" },
+            speaking: { answered_prompts: speakingAnswers.filter((answer) => answer.trim()).length, prompt_count: speakingPrompts.length, submission_id: speakingSubmissionId, audio_saved: Boolean(speakingAudioPath), audio_upload_error: speakingAudioUploadError || null, ai_feedback: speakingFeedbackText },
+            overall: { objective_percent: objectivePercent, official_score: null, score_scope: "Listening + Reading only" }
+          },
+          responses: { listening: lAnswers, reading: rAnswers, writing: writingAnswers, speaking: speakingAnswers, exam_variant: examVariant, writing_submission_ids: writingSubmissionIds, speaking_submission_id: speakingSubmissionId, speaking_audio_path: speakingAudioPath, simulation_mode: bankReady ? "full" : "practice" }
+        }).eq("id", savedAttempt.id).eq("user_id", user.id);
+        if (finalUpdateError) throw finalUpdateError;
         setAssessmentBusy(false);
-        setSaveNotice("Imtihon natijasi saqlandi. AI tahlili yakunlandi.");
+        setSaveNotice("Imtihon natijasi va bo‘lim javoblari saqlandi. AI tahlili yakunlandi.");
       } catch (e: any) {
         setSaveNotice("Natija saqlanmadi: " + (e?.message || "noma’lum xatolik"));
         setAssessmentBusy(false);
