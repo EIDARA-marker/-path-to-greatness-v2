@@ -610,3 +610,18 @@
 .profile-editor-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .profile-editor-footer button{border-color:#ffffff30}
 @media(max-width:520px){.profile-customize-actions{justify-content:stretch}.profile-customize-button{width:100%}.profile-owned-assets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.shop-wallet-history{margin:16px 0 20px;padding:16px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(135deg,#111a25,#101722)}
+.shop-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.shop-section-heading small{display:block;color:#9eacbb;font-size:10px;letter-spacing:.12em}
+.shop-section-heading h3{margin:3px 0 0;font-size:17px}
+.shop-section-heading>span{color:#9eacbb;font-size:11px}
+.shop-transaction-list{display:grid;gap:8px;max-height:320px;overflow:auto}
+.shop-transaction-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #ffffff12;border-radius:11px;background:#ffffff05}
+.shop-transaction-row>div{display:grid;gap:4px;min-width:0}
+.shop-transaction-row b{font-size:12px}
+.shop-transaction-row small{color:#9eacbb;font-size:10px;overflow-wrap:anywhere}
+.shop-transaction-row strong{flex:0 0 auto;font-size:13px}
+.wallet-credit{color:#a8ed66}
+.wallet-debit{color:#ff9a9a}
+@media(max-width:520px){.shop-wallet-history{padding:12px}.shop-transaction-row{align-items:flex-start}.shop-transaction-row strong{font-size:11px}}
