@@ -153,21 +153,22 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   useEffect(() => {
     if (!running) return;
     const timer = setInterval(() => {
-      setSeconds((value) => {
-        if (value <= 1) {
-          const nextStage = STAGES[STAGES.indexOf(stage) + 1];
-          if (nextStage && nextStage !== "result") {
-            setStage(nextStage);
-            return SECTION_SECONDS[nextStage];
-          }
-          setStage("result");
-          return 0;
-        }
-        return value - 1;
-      });
+      setSeconds((value) => Math.max(0, value - 1));
     }, 1000);
     return () => clearInterval(timer);
   }, [running, stage]);
+
+  useEffect(() => {
+    if (!running || seconds > 0) return;
+    const nextStage = STAGES[STAGES.indexOf(stage) + 1];
+    if (nextStage && nextStage !== "result") {
+      setStage(nextStage);
+      setSeconds(SECTION_SECONDS[nextStage]);
+    } else {
+      setStage("result");
+      setSeconds(0);
+    }
+  }, [running, seconds, stage]);
 
   const listeningScore = LISTENING.reduce(
     (sum, part) => sum + part.questions.filter((q, i) => lAnswers[`${part.id}-${i}`] === q.answer).length,
