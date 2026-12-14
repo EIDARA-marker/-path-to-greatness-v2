@@ -73,6 +73,11 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [writingAnswers, setWritingAnswers] = useState<Record<number, string>>({});
   const [speakingAnswers, setSpeakingAnswers] = useState<string[]>(["", "", ""]);
   const [recording, setRecording] = useState(false);
+  const [listeningPartIndex, setListeningPartIndex] = useState(0);
+  const [audioPlays, setAudioPlays] = useState<Record<number, number>>({});
+  const [previewSeconds, setPreviewSeconds] = useState(30);
+  const [audioFinished, setAudioFinished] = useState(false);
+  const audioRefs = useRef<Record<number, HTMLAudioElement | null>>({});
   const [recordingNotice, setRecordingNotice] = useState("");
   const [writingAiFeedback, setWritingAiFeedback] = useState("");
   const [speakingAiFeedback, setSpeakingAiFeedback] = useState("");
@@ -91,6 +96,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
 
   const sectionSeconds = (part: Stage) => (examType === "IELTS" ? IELTS_SECONDS : CEFR_SECONDS)[part];
   const targetQuestions = examType === "IELTS" ? 40 : 35;
+  const maxAudioPlays = examType === "IELTS" ? 1 : 2;
+  const currentListeningPart = listeningParts[listeningPartIndex];
   const listeningEntries = useMemo<QuestionEntry[]>(() => listeningParts.flatMap((part) =>
     part.questions.map((question, index) => ({
       key: String(part.id) + "-" + index, question, section: part.title, number: index + 1
@@ -218,6 +225,12 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   }, [examType, examVariant]);
 
   useEffect(() => {
+    if (stage !== "listening" || previewSeconds <= 0) return;
+    const previewTimer = window.setInterval(() => setPreviewSeconds((value) => Math.max(0, value - 1)), 1000);
+    return () => window.clearInterval(previewTimer);
+  }, [stage, previewSeconds]);
+
+  useEffect(() => {
     if (stage === "intro" || stage === "result") return;
     const timer = window.setInterval(() => setSeconds((value) => Math.max(0, value - 1)), 1000);
     return () => window.clearInterval(timer);
@@ -267,12 +280,43 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     }
   };
 
+  const playCurrentListeningAudio = async () => {
+    if (!currentListeningPart || previewSeconds > 0) return;
+    const played = audioPlays[currentListeningPart.id] || 0;
+    if (played >= maxAudioPlays) return;
+    const audio = audioRefs.current[currentListeningPart.id];
+    if (!audio) return;
+    try {
+      audio.currentTime = 0;
+      await audio.play();
+      setAudioPlays((old) => ({ ...old, [currentListeningPart.id]: played + 1 }));
+      setAudioFinished(false);
+    } catch {
+      setRecordingNotice("Audio ijro etilmadi. Sahifani yangilab qayta urinib ko‘ring.");
+    }
+  };
+
+  const finishListeningPart = () => {
+    if (!audioFinished) return;
+    if (listeningPartIndex < listeningParts.length - 1) {
+      setListeningPartIndex((value) => value + 1);
+      setPreviewSeconds(30);
+      setAudioFinished(false);
+    } else {
+      void nextStage();
+    }
+  };
+
   const startExam = () => {
     if (!bankReady) return;
     savedRef.current = false;
     startedAtRef.current = Date.now();
     setLAnswers({});
     setRAnswers({});
+    setListeningPartIndex(0);
+    setAudioPlays({});
+    setPreviewSeconds(30);
+    setAudioFinished(false);
     setWritingAnswers({});
     setSpeakingAnswers(new Array(examType === "IELTS" ? 3 : 4).fill(""));
     setWritingAiFeedback("");
@@ -537,13 +581,15 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       </div>
 
       {stage === "listening" && <>
-        <div className="mx-card"><h2><Headphones size={18} style={{verticalAlign:"middle",marginRight:6}}/> Listening · {listeningTotal} savol</h2><p>Audioyozuvni tinglang. Transkript ko‘rsatilmaydi. IELTS audio bir marta, Multilevel audio ikki marta eshittiriladi.</p></div>
-        {listeningParts.map((part)=><div className="mx-card" key={part.id}>
-          <h2>{part.title}</h2>
-          {part.audioUrl?<audio controls preload="none" src={part.audioUrl} style={{width:"100%",marginTop:10}}/>:<div className="mx-warn"><AlertTriangle size={15}/><span>Haqiqiy audioyozuv yuklanmagan.</span></div>}
-          {part.questions.map((question,index)=>{const key=String(part.id)+"-"+index;return <div className="mx-q" key={key}><b>{question.q}</b>{question.options.map((option,j)=><button key={j} className={"mx-opt"+(lAnswers[key]===j?" sel":"")} onClick={()=>setLAnswers((old)=>({...old,[key]:j}))}>{option}</button>)}</div>;})}
-        </div>)}
-        <div className="mx-actions"><button className="lime" onClick={()=>void nextStage()}>Reading qismiga o‘tish</button></div>
+        <div className="mx-card"><h2><Headphones size={18} style={{verticalAlign:"middle",marginRight:6}}/> Listening · {listeningTotal} savol</h2><p>Har bir audio qismidan oldin savollarni ko‘rib chiqish uchun 30 soniya beriladi. IELTS audio bir marta, Multilevel audio ikki marta ijro etiladi. Transkript yashirilgan.</p></div>
+        {currentListeningPart && <div className="mx-card" key={currentListeningPart.id}>
+          <h2>{currentListeningPart.title} · {listeningPartIndex + 1}/{listeningParts.length}</h2>
+          <div className="mx-meta">{previewSeconds > 0 ? "Savollar bilan tanishing: " + clock(previewSeconds) : "Audio tinglashga tayyor"} · Tinglashlar: {audioPlays[currentListeningPart.id] || 0}/{maxAudioPlays}</div>
+          <audio ref={(node) => { audioRefs.current[currentListeningPart.id] = node; }} preload="none" src={currentListeningPart.audioUrl} onEnded={() => { if ((audioPlays[currentListeningPart.id] || 0) >= maxAudioPlays) setAudioFinished(true); }} style={{display:"none"}} />
+          <div className="mx-actions"><button className="lime" disabled={previewSeconds > 0 || (audioPlays[currentListeningPart.id] || 0) >= maxAudioPlays} onClick={() => void playCurrentListeningAudio()}>{(audioPlays[currentListeningPart.id] || 0) === 0 ? "Audioni tinglash" : "Yana bir marta tinglash"}</button></div>
+          {currentListeningPart.questions.map((question,index)=>{const key=String(currentListeningPart.id)+"-"+index;return <div className="mx-q" key={key}><b>{question.q}</b>{question.options.map((option,j)=><button key={j} className={"mx-opt"+(lAnswers[key]===j?" sel":"")} onClick={()=>setLAnswers((old)=>({...old,[key]:j}))}>{option}</button>)}</div>;})}
+          {audioFinished && <div className="mx-actions"><button className="lime" onClick={finishListeningPart}>{listeningPartIndex < listeningParts.length - 1 ? "Keyingi Listening qismi" : "Reading qismiga o‘tish"}</button></div>}
+        </div>}
       </>}
 
       {stage === "reading" && <>
