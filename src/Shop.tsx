@@ -331,7 +331,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
        {previewRectItem&&<img className="shop-profile-preview-rect" src={itemArt(previewRectItem)} alt=""/>}
       </div>
       {previewEffectItem&&<img className="shop-profile-preview-effect" src={itemArt(previewEffectItem)} alt=""/>}
-      <div className="shop-profile-preview-identity"><b className={previewNameStyleId??undefined}>{profileLook?.display_name||profileLook?.username||"QuestHubE Player"}</b><small>QUESTHUBE PLAYER</small>
+      <div className="shop-profile-preview-identity"><b className={previewNameStyleId??undefined}>{profileLook?.username||profileLook?.display_name||"QuestHubE Player"}</b><small>QUESTHUBE PLAYER</small>
        {previewBadgeItem&&<span><img src={itemArt(previewBadgeItem)} alt=""/>{previewBadgeItem.name}</span>}
       </div>
      </div>
