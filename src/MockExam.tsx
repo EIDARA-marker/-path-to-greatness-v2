@@ -88,6 +88,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [assessmentBusy, setAssessmentBusy] = useState(false);
   const [saveNotice, setSaveNotice] = useState("");
   const [history, setHistory] = useState<any[]>([]);
+  const [isFullExam, setIsFullExam] = useState(false);
+  const ttsUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const startedAtRef = useRef<number | null>(null);
   const savedRef = useRef(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -139,19 +141,21 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     return IELTS_SPEAKING.map((task, index) => ({ title: task.title, prompt: task.prompt, id: index + 1, imageUrl: "" }));
   }, [examType, cefrSpeakingTasks]);
 
+  const requiredListeningParts = examType === "IELTS" ? 4 : 6;
+  const requiredReadingParts = examType === "IELTS" ? 3 : 5;
+  const practiceReady = listeningParts.length === requiredListeningParts &&
+    readingParts.length === requiredReadingParts &&
+    listeningTotal === targetQuestions && readingTotal === targetQuestions &&
+    selectedWritingTasks.length === 2 &&
+    speakingPrompts.length === (examType === "IELTS" ? 3 : 4);
   const bankReady = useMemo(() => {
-    const requiredListeningParts = examType === "IELTS" ? 4 : 6;
-    const requiredReadingParts = examType === "IELTS" ? 3 : 5;
     const allAudioAuthentic = listeningParts.length === requiredListeningParts &&
       listeningParts.every((part) => Boolean(part.audio_path && part.audioUrl && part.audio_source === "authentic_recording"));
-    const writingReady = selectedWritingTasks.length === 2;
     const readingLengthReady = readingWordCount >= requiredReadingWords;
     const questionTypesReady = examType === "IELTS" ? readingTypeCount >= 3 : readingTypeCount >= 4;
-    const speakingReady = speakingPrompts.length === (examType === "IELTS" ? 3 : 4);
     const speakingImagesReady = examType === "IELTS" || cefrSpeakingTasks.filter((task) => task.exam_part === 2 || task.exam_part === 3).every((task) => Boolean(task.image_path && task.imageUrl));
-    return listeningTotal === targetQuestions && readingTotal === targetQuestions &&
-      readingParts.length === requiredReadingParts && readingLengthReady && questionTypesReady && allAudioAuthentic && writingReady && speakingReady && speakingImagesReady;
-  }, [examType, listeningParts, readingParts, listeningTotal, readingTotal, targetQuestions, selectedWritingTasks, speakingPrompts, cefrSpeakingTasks, readingWordCount, requiredReadingWords, readingTypeCount]);
+    return practiceReady && readingLengthReady && questionTypesReady && allAudioAuthentic && speakingImagesReady;
+  }, [examType, listeningParts, readingParts, listeningTotal, readingTotal, targetQuestions, practiceReady, cefrSpeakingTasks, readingWordCount, requiredReadingWords, readingTypeCount]);
 
   useEffect(() => {
     let live = true;
@@ -307,15 +311,41 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     const played = audioPlays[currentListeningPart.id] || 0;
     if (played >= maxAudioPlays) return;
     const audio = audioRefs.current[currentListeningPart.id];
-    if (!audio) return;
-    try {
-      audio.currentTime = 0;
-      await audio.play();
-      setAudioPlays((old) => ({ ...old, [currentListeningPart.id]: played + 1 }));
-      setAudioFinished(false);
-    } catch {
-      setRecordingNotice("Audio ijro etilmadi. Sahifani yangilab qayta urinib ko‘ring.");
+    if (currentListeningPart.audioUrl && audio) {
+      try {
+        audio.currentTime = 0;
+        await audio.play();
+        setAudioPlays((old) => ({ ...old, [currentListeningPart.id]: played + 1 }));
+        setAudioFinished(false);
+      } catch {
+        setRecordingNotice("Audio ijro etilmadi. Sahifani yangilab qayta urinib ko‘ring.");
+      }
+      return;
     }
+    if (!currentListeningPart.transcript.trim() || typeof window === "undefined" || !("speechSynthesis" in window)) {
+      setRecordingNotice("Bu qism uchun audio fayl yo‘q va qurilma matnni ovozga aylantirishni qo‘llamaydi.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(currentListeningPart.transcript);
+    utterance.lang = "en-GB";
+    const voices = window.speechSynthesis.getVoices();
+    utterance.voice = voices.find((voice) => voice.lang.toLowerCase() === "en-gb") ??
+      voices.find((voice) => voice.lang.toLowerCase().startsWith("en")) ?? null;
+    utterance.rate = 0.92;
+    utterance.onend = () => {
+      ttsUtteranceRef.current = null;
+      if (played + 1 >= maxAudioPlays) setAudioFinished(true);
+    };
+    utterance.onerror = () => {
+      ttsUtteranceRef.current = null;
+      setRecordingNotice("Qurilma ovozli o‘qishni yakunlay olmadi.");
+    };
+    ttsUtteranceRef.current = utterance;
+    setAudioPlays((old) => ({ ...old, [currentListeningPart.id]: played + 1 }));
+    setAudioFinished(false);
+    setRecordingNotice("Demo audio: qurilmadagi inglizcha ovoz ishlatilmoqda. Bu haqiqiy imtihon yozuvi emas.");
+    window.speechSynthesis.speak(utterance);
   };
 
   const finishListeningPart = () => {
