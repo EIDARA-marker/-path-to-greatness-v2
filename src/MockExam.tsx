@@ -412,7 +412,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         setSaveNotice("Natija qurilmada saqlandi, lekin hisob tarixiga yozilmadi: " + (error?.message || "noma’lum xatolik"));
       }
     })();
-  }, [stage, band, listeningScore, readingScore, listeningTotal, objectivePercent, writing.words, writing.done, essay, lAnswers, rAnswers, speaking]);
+  }, [stage, band, listeningScore, readingScore, listeningTotal, objectivePercent, writing.words, writing.done, essay, lAnswers, rAnswers, speaking, examType]);
 
   const play = (part: ListeningPart) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -500,7 +500,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
             <div className="mx-kpi">
               <small>WRITING</small>
-              <b>2 topshiriq</b>
+              <b>1/2 topshiriq</b>
             </div>
             <div className="mx-kpi">
               <small>SPEAKING</small>
@@ -510,21 +510,17 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           <div className="mx-warn">
             <AlertTriangle size={16} />
             <span>
-              Bu simulyator rasmiy imtihon yoki sertifikat o‘rnini bosmaydi. Hozirgi savollar banki to‘liq imtihon hajmiga yetmagan: Listening va Reading savollari yetishmaydi. To‘liq format deb noto‘g‘ri ko‘rsatmaslik uchun to‘liq savollar banki va autentik audio tayyor bo‘lmaguncha imtihon boshlanmaydi.
+              Bu simulyator rasmiy imtihon yoki sertifikat o‘rnini bosmaydi. Hozirgi modul hali to‘liq tayyor emas: Listening va Reading savollari soni yetarli emas, Writing Task 1/2 to‘liq ajratilmagan, Speaking bo‘limi esa rasmiy vaqt va topshiriqlarga to‘liq moslashtirilmagan. Listening uchun autentik audio ham kerak. Kamchiliklar bartaraf etilmaguncha to‘liq imtihon boshlash bloklanadi.
             </span>
           </div>
           <div className="mx-actions">
-            <button
-              className="lime"
-              onClick={() => {
-                savedRef.current = false;
-                startedAtRef.current = Date.now();
-                setStage("listening");
-                setSeconds(sectionSeconds("listening", examType));
-              }}
-            >
-              Imtihonni boshlash
-            </button>
+            <button className="lime" disabled={listeningTotal < (examType === "IELTS" ? 40 : 35) || READING.questions.length < (examType === "IELTS" ? 40 : 35)} onClick={() => {
+              savedRef.current = false;
+              startedAtRef.current = Date.now();
+              setStage("listening");
+              setSeconds(sectionSeconds("listening", examType));
+            }}>Imtihonni boshlash</button>
+            <span className="mx-meta">Savollar yetishmayapti: Listening {Math.max(0, (examType === "IELTS" ? 40 : 35) - listeningTotal)} ta, Reading {Math.max(0, (examType === "IELTS" ? 40 : 35) - READING.questions.length)} ta.</span>
             <button onClick={() => onGoMistakes?.()}>Xatolar daftari</button>
           </div>
         </div>
