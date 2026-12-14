@@ -150,30 +150,54 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
   return submissionId;
 }
 
-export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string):Promise<string>{
+export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string,taskType="IELTS Writing"):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Writing feedback",prompt:`Evaluate this learner's English writing. Give a CEFR estimate (A1-C2), strengths, grammar and vocabulary errors with corrections, coherence feedback, and 3 actionable improvements. Be supportive. Do not rewrite the whole essay.
+  const prompt=`Assess this learner's response using the public IELTS Writing band-descriptor criteria. Task type: ${taskType}.
 
-Task: ${taskPrompt}
+Give four separate estimated criterion bands from 0 to 9, each supported by evidence:
+1. Task Achievement (Task 1) OR Task Response (Task 2)
+2. Coherence and Cohesion
+3. Lexical Resource
+4. Grammatical Range and Accuracy
+
+Then give a cautious estimated overall band rounded to the nearest 0.5. Do not claim an official result. Explain task coverage, overview/position, idea development, vocabulary precision and repetition, and specific grammar errors with corrections. Check word count and explain if under-length. Give 3 priority improvements. Do not rewrite the full response.
+
+Task prompt:
+${taskPrompt}
 
 Learner response:
-${responseText}`}});
+${responseText}`;
+  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"IELTS Writing band-descriptor assessment",prompt}});
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI tekshiruv javob qaytarmadi.");
-  const {error:updateError}=await supabaseClient.from("writing_submissions").update({feedback:{text:feedback,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+  const {error:updateError}=await supabaseClient.from("writing_submissions").update({feedback:{text:feedback,task_type:taskType,checked_at:new Date().toISOString()}}).eq("id",submissionId);
   if(updateError)throw updateError;
   return feedback;
 }
 
-export async function requestSpeakingFeedback(submissionId:number,prompt:string,responseText:string):Promise<string>{
+export async function requestSpeakingFeedback(submissionId:number,prompt:string,responseText:string,audioPath?:string):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, coherence and fluency as inferred from text only. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.\n\nSpeaking prompt: ${prompt}\n\nLearner transcript:\n${responseText}` }});
+  const promptText=audioPath
+    ?`Assess the attached actual English speaking audio using the four IELTS Speaking criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Give a cautious estimated band for each and an overall estimated band rounded to the nearest 0.5. Cite audible evidence for pronunciation and fluency. The transcript is supplementary and may contain speech-recognition errors. Do not infer identity or sensitive traits. Give specific corrections and 3 priority improvements.
+
+Speaking task:
+${prompt}
+
+Speech recognition transcript (may be imperfect):
+${responseText}`
+    :`Assess this English speaking transcript only. Give a cautious CEFR estimate (A1-C2) only if evidence is sufficient; assess task relevance, grammar, vocabulary, development and coherence. Identify specific errors with corrections and 3 practical improvements. Explicitly state that pronunciation, accent, pace and intonation were not assessed because no audio was supplied.
+
+Speaking prompt: ${prompt}
+
+Learner transcript:
+${responseText}`;
+  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:audioPath?"IELTS Speaking audio assessment":"Speaking transcript feedback",prompt:promptText,...(audioPath?{audio_path:audioPath}:{})}});
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI Speaking tekshiruvi javob qaytarmadi.");
   const {error:updateError}=await supabaseClient.from("speaking_submissions")
-    .update({feedback:{text:feedback,checked_at:new Date().toISOString()}})
+    .update({feedback:{text:feedback,audio_assessed:Boolean(audioPath),checked_at:new Date().toISOString()}})
     .eq("id",submissionId);
   if(updateError)throw updateError;
   return feedback;
