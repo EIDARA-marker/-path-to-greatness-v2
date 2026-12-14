@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
 import { supabaseClient } from "./lib/supabase";
+import { saveWritingSubmission, requestWritingFeedback, saveSpeakingSubmission, uploadSpeakingRecording, requestSpeakingFeedback } from "./lib/progress";
 import "./mock-exam.css";
 
 type Q = { q: string; options: string[]; answer: number };
@@ -138,8 +139,72 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [playing, setPlaying] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryRow[]>([]);
   const [saveNotice, setSaveNotice] = useState("");
+  const [recording, setRecording] = useState(false);
+  const [recordingNotice, setRecordingNotice] = useState("");
+  const [writingAiFeedback, setWritingAiFeedback] = useState("");
+  const [speakingAiFeedback, setSpeakingAiFeedback] = useState("");
+  const [assessmentBusy, setAssessmentBusy] = useState(false);
   const startedAtRef = useRef<number | null>(null);
   const savedRef = useRef(false);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const audioBlobRef = useRef<Blob | null>(null);
+  const audioStartedAtRef = useRef<number | null>(null);
+  const audioDurationRef = useRef(0);
+  const stopRecordingResolveRef = useRef<((blob: Blob | null) => void) | null>(null);
+
+  async function stopSpeakingRecording(): Promise<Blob | null> {
+    const recorder = recorderRef.current;
+    if (!recorder || recorder.state !== "recording") return audioBlobRef.current;
+    return await new Promise<Blob | null>((resolve) => {
+      stopRecordingResolveRef.current = resolve;
+      recorder.stop();
+    });
+  }
+
+  async function startSpeakingRecording() {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+        setRecordingNotice("Bu brauzer audio yozishni qo‘llab-quvvatlamaydi. Matn javoblaringizni kiriting.");
+        return;
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaStreamRef.current = stream;
+      audioChunksRef.current = [];
+      audioBlobRef.current = null;
+      audioDurationRef.current = 0;
+      const options = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? { mimeType: "audio/webm;codecs=opus" }
+        : undefined;
+      const recorder = new MediaRecorder(stream, options);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => {
+        if (event.data.size) audioChunksRef.current.push(event.data);
+      };
+      recorder.onstop = () => {
+        const blob = new Blob(audioChunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        audioBlobRef.current = blob.size ? blob : null;
+        audioDurationRef.current = audioStartedAtRef.current
+          ? Math.max(0, Date.now() - audioStartedAtRef.current)
+          : 0;
+        mediaStreamRef.current?.getTracks().forEach((track) => track.stop());
+        mediaStreamRef.current = null;
+        setRecording(false);
+        setRecordingNotice(blob.size ? "Audio yozildi. Imtihonni yakunlaganingizda AI uni IELTS Speaking mezonlari bo‘yicha tahlil qiladi." : "Audio yozuvi bo‘sh chiqdi. Qayta yozib ko‘ring.");
+        stopRecordingResolveRef.current?.(blob.size ? blob : null);
+        stopRecordingResolveRef.current = null;
+      };
+      audioStartedAtRef.current = Date.now();
+      recorder.start();
+      setRecording(true);
+      setRecordingNotice("Audio yozilmoqda. Javoblaringizni ingliz tilida ayting.");
+    } catch (error: any) {
+      setRecordingNotice(error?.name === "NotAllowedError"
+        ? "Mikrofon ruxsati berilmadi. Matn orqali javob berishingiz mumkin."
+        : "Audio yozishni boshlashda xatolik: " + (error?.message || "noma’lum xatolik"));
+    }
+  }
 
   useEffect(() => {
     setHistory(readHistory());
@@ -188,6 +253,11 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     if (nextStage && nextStage !== "result") {
       setStage(nextStage);
       setSeconds(SECTION_SECONDS[nextStage]);
+    } else if (stage === "speaking") {
+      void stopSpeakingRecording().finally(() => {
+        setStage("result");
+        setSeconds(0);
+      });
     } else {
       setStage("result");
       setSeconds(0);
@@ -275,7 +345,65 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           responses: { listening: lAnswers, reading: rAnswers, writing: essay, speaking }
         });
         if (error) throw error;
-        setSaveNotice("Natija hisobingiz tarixiga saqlandi.");
+        setSaveNotice("Natija saqlandi. Writing va Speaking AI baholashi boshlanmoqda…");
+        setAssessmentBusy(true);
+
+        if (essay.trim()) {
+          try {
+            const writingSubmissionId = await saveWritingSubmission(9, essay);
+            const feedback = await requestWritingFeedback(
+              writingSubmissionId,
+              WRITING.prompt,
+              essay,
+              "IELTS Writing Task 2"
+            );
+            setWritingAiFeedback(feedback);
+          } catch (assessmentError: any) {
+            setWritingAiFeedback("Writing AI baholashi bajarilmadi: " + (assessmentError?.message || "noma’lum xatolik"));
+          }
+        } else {
+          setWritingAiFeedback("Writing javobi kiritilmagan — baholash amalga oshirilmadi.");
+        }
+
+        const speakingPrompts = [...SPEAKING.part1, SPEAKING.cue, ...SPEAKING.part3];
+        const speakingTranscript = speakingPrompts
+          .map((prompt, index) => prompt + "\n" + (speaking[index]?.trim() || "(matnli javob kiritilmagan)"))
+          .join("\n\n");
+        const hasSpeakingText = speaking.some((answer) => answer.trim().length > 0);
+        if (hasSpeakingText || audioBlobRef.current) {
+          try {
+            const speakingSubmissionId = await saveSpeakingSubmission(
+              null,
+              "IELTS Mock Exam · Speaking",
+              hasSpeakingText ? speakingTranscript : "Audio javobi yozildi; matnli transkript kiritilmagan."
+            );
+            let audioPath: string | undefined;
+            if (audioBlobRef.current) {
+              try {
+                audioPath = await uploadSpeakingRecording(
+                  speakingSubmissionId,
+                  audioBlobRef.current,
+                  audioDurationRef.current
+                );
+              } catch (audioError: any) {
+                setRecordingNotice("Audio bazaga yuklanmadi: " + (audioError?.message || "noma’lum xatolik"));
+              }
+            }
+            const feedback = await requestSpeakingFeedback(
+              speakingSubmissionId,
+              speakingPrompts.join("\n"),
+              hasSpeakingText ? speakingTranscript : "No typed transcript was supplied. Assess the attached audio recording.",
+              audioPath
+            );
+            setSpeakingAiFeedback(feedback);
+          } catch (assessmentError: any) {
+            setSpeakingAiFeedback("Speaking AI baholashi bajarilmadi: " + (assessmentError?.message || "noma’lum xatolik"));
+          }
+        } else {
+          setSpeakingAiFeedback("Speaking javobi yoki audio yozuvi yuborilmagan — baholash amalga oshirilmadi.");
+        }
+        setAssessmentBusy(false);
+        setSaveNotice("Imtihon natijasi saqlandi. AI baholash natijalari quyida ko‘rsatilgan.");
       } catch (error: any) {
         setSaveNotice("Natija qurilmada saqlandi, lekin hisob tarixiga yozilmadi: " + (error?.message || "noma’lum xatolik"));
       }
@@ -314,6 +442,14 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     setRAnswers({});
     setEssay("");
     setSpeaking(["", "", "", "", "", ""]);
+    setWritingAiFeedback("");
+    setSpeakingAiFeedback("");
+    setAssessmentBusy(false);
+    setRecordingNotice("");
+    audioBlobRef.current = null;
+    audioChunksRef.current = [];
+    audioDurationRef.current = 0;
+    if (recorderRef.current?.state === "recording") void stopSpeakingRecording();
   };
 
   const goBack = () => {
@@ -452,6 +588,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
           </div>
           {saveNotice && <p className="mx-meta">{saveNotice}</p>}
+          {assessmentBusy && <p className="mx-meta">AI Writing va Speaking javoblarini mezonlar bo‘yicha tekshirmoqda…</p>}
           <div className="mx-actions">
             <button className="lime" onClick={() => onGoMistakes?.()}>
               Xatolar daftarini ochish
@@ -480,6 +617,21 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
               <span>Ishlatilgan bog‘lovchilar: {writing.usedLinkers.slice(0, 6).join(", ")}</span>
             </div>
           )}
+        </div>
+
+        <div className="mx-card">
+          <h2>Writing — IELTS mezonlari bo‘yicha AI baholashi</h2>
+          {writingAiFeedback
+            ? <p style={{ whiteSpace: "pre-wrap" }}>{writingAiFeedback}</p>
+            : <p>{assessmentBusy ? "Baholash davom etmoqda…" : "Writing javobi yuborilmagan yoki AI baholashi hali mavjud emas."}</p>}
+        </div>
+
+        <div className="mx-card">
+          <h2>Speaking — IELTS mezonlari bo‘yicha AI baholashi</h2>
+          {speakingAiFeedback
+            ? <p style={{ whiteSpace: "pre-wrap" }}>{speakingAiFeedback}</p>
+            : <p>{assessmentBusy ? "Baholash davom etmoqda…" : "Speaking javobi yuborilmagan yoki AI baholashi hali mavjud emas."}</p>}
+          {recordingNotice && <p className="mx-meta">{recordingNotice}</p>}
         </div>
 
         <div className="mx-card">
@@ -657,7 +809,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             <h2>
               <Mic size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> Speaking
             </h2>
-            <p>Javoblaringiz matn ko‘rinishida saqlanadi. Bu bosqichda audio talaffuz baholanmaydi.</p>
+            <p>Matnli javoblaringiz va ixtiyoriy audio yozuvingiz saqlanadi. Audio yuborsangiz, AI talaffuz va ravonlikni ham IELTS mezonlari asosida baholaydi.</p>
           </div>
           <div className="mx-card">
             <h2>Part 1 · Tanish mavzular</h2>
@@ -703,8 +855,24 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
               </div>
             ))}
           </div>
+          <div className="mx-card">
+            <h2>Audio orqali Speaking baholash</h2>
+            <p>Audio yozuvingiz shaxsiy hisobingizga saqlanadi va AI uni Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy hamda Pronunciation mezonlari bo‘yicha tahlil qiladi. Bu rasmiy IELTS natijasi emas.</p>
+            <div className="mx-actions">
+              {!recording ? (
+                <button className="lime" onClick={() => void startSpeakingRecording()}>
+                  <Mic size={15} /> {audioBlobRef.current ? "Qayta audio yozish" : "Audio yozishni boshlash"}
+                </button>
+              ) : (
+                <button className="lime" onClick={() => void stopSpeakingRecording()}>
+                  <Square size={15} /> Audio yozishni to‘xtatish
+                </button>
+              )}
+            </div>
+            {recordingNotice && <p className="mx-meta">{recordingNotice}</p>}
+          </div>
           <div className="mx-actions">
-            <button className="lime" onClick={() => setStage("result")}>
+            <button className="lime" onClick={async () => { await stopSpeakingRecording(); setStage("result"); }}>
               Imtihonni yakunlash
             </button>
           </div>
