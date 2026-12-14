@@ -49,11 +49,11 @@ export async function saveLessonProgress(
       score: typeof score === "number" ? score : null,
       metadata: { lessonId: numericLessonId, activity: "lesson_completion" },
     });
-    const table = lessonKind === "vocabulary" ? "vocab_words" : "grammar_topics";
-    const columns = lessonKind === "vocabulary" ? "word,translation_uz,example_en" : "title,explanation_uz";
-    const { data: lesson, error: lessonError } = await supabaseClient
-      .from(table).select(columns).eq("id", numericLessonId).maybeSingle();
-    if (lessonError) throw lessonError;
+    const lessonResult = lessonKind === "vocabulary"
+      ? await supabaseClient.from("vocab_words").select("word,translation_uz,example_en").eq("id", numericLessonId).maybeSingle()
+      : await supabaseClient.from("grammar_topics").select("title,explanation_uz").eq("id", numericLessonId).maybeSingle();
+    if (lessonResult.error) throw lessonResult.error;
+    const lesson: any = lessonResult.data;
     if (lesson) {
       const prompt = lessonKind === "vocabulary" ? String(lesson.word ?? "") : String(lesson.title ?? "");
       const answer = lessonKind === "vocabulary" ? String(lesson.translation_uz ?? "") : String(lesson.explanation_uz ?? "");
