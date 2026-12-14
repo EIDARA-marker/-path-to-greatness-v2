@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabaseClient } from "./lib/supabase";
 import { Search, Plus, Send, Users, Megaphone, MessageCircle, ArrowLeft, Paperclip, Video, Smile, MoreHorizontal, ShieldAlert, Trash2, Pencil, Radio, CircleDot, X, Pin, Reply, Forward, Ban, Flag, UserPlus, LogOut, Eye, Download } from "lucide-react";
 
-type Profile = { id:string; username:string|null; display_name:string|null; avatar_url:string|null; bio?:string; pro_active?:boolean };
+type Profile = { id:string; username:string|null; display_name:string|null; avatar_url:string|null; bio?:string; player_number?:string|null; pro_active?:boolean };
 type Chat = { id:string; type:"direct"|"group"|"channel"; title:string|null; last_message_at:string|null; created_at:string; other?:Profile; members?:Profile[]; role?:string; lastMessage?:string|null; lastSenderId?:string|null; unreadCount?:number };
 type Msg = { id:string; conversation_id:string; sender_id:string; body:string; message_type:string; created_at:string; edited_at:string|null; deleted_at:string|null; reply_to_id?:string|null };
 type Story = { id:string; user_id:string; media_path:string; media_type:"image"|"video"; caption:string; expires_at:string; profile?:Profile };
@@ -59,7 +59,7 @@ export default function Messenger(){
   ]);
   if(chatError)throw chatError;if(memberError)throw memberError;
   const userIds=Array.from(new Set((allMembers??[]).map(x=>x.user_id)));
-  const {data:peopleRows}=await client.from("profiles").select("id,username,display_name,avatar_url,bio").in("id",userIds);
+  const {data:peopleRows}=await client.from("profiles").select("id,username,display_name,avatar_url,bio,player_number").in("id",userIds);
   const map=new Map((peopleRows??[]).map(p=>[p.id,p as Profile]));
   const {data:recentMessages}=await client.from("messages").select("conversation_id,body,sender_id,created_at,deleted_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(300);
   const latestByChat=new Map<string,any>();
@@ -94,7 +94,7 @@ export default function Messenger(){
   const {data,error}=await supabaseClient.from("stories").select("id,user_id,media_path,media_type,caption,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(40);
   if(error){console.warn(error);return;}
   const ids=Array.from(new Set((data??[]).map(s=>s.user_id)));
-  const {data:ps}=ids.length?await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").in("id",ids):{data:[] as any[]};
+  const {data:ps}=ids.length?await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio,player_number").in("id",ids):{data:[] as any[]};
   const map=new Map((ps??[]).map(p=>[p.id,p as Profile]));
   setStories((data??[]).map(s=>({...s,profile:map.get(s.user_id)})));
  },[]);
@@ -142,7 +142,7 @@ export default function Messenger(){
    if(error||!user){setNotice("Messenger’dan foydalanish uchun hisobga kiring.");return;}
    if(!mounted)return;
    setUserId(user.id);
-   const {data:profile}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").eq("id",user.id).maybeSingle();
+   const {data:profile}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio,player_number").eq("id",user.id).maybeSingle();
    if(mounted)setMyProfile(profile as Profile|null);
    try{await loadChats(user.id);await loadStories();}catch(e:any){setNotice(e?.message??"Messenger yuklanmadi.");}
   }
@@ -185,7 +185,7 @@ export default function Messenger(){
   if(!supabaseClient||!search.trim())return;
   setBusy(true);setNotice("");
   const term=search.trim().replace(/[,%()]/g," ");
-  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").neq("id",userId).or("username.ilike.%"+term+"%,display_name.ilike.%"+term+"%").limit(20);
+  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio,player_number").neq("id",userId).or("username.ilike.%"+term+"%,display_name.ilike.%"+term+"%").limit(20);
   if(error)setNotice(error.message);else setPeople((data??[]) as Profile[]);
   setBusy(false);setActivePanel("people");
  };
@@ -341,7 +341,7 @@ export default function Messenger(){
   const display_name=username;
   if(!/^[a-z0-9_]{3,24}$/.test(username)){setNotice("Nickname 3–24 belgidan iborat bo‘lsin: a–z, 0–9 yoki _.");return;}
   setBusy(true);setNotice("");
-  const {data,error}=await supabaseClient.from("profiles").update({display_name,username:username||null,bio:profileBioDraft.trim()}).eq("id",userId).select("id,username,display_name,avatar_url,bio").single();
+  const {data,error}=await supabaseClient.from("profiles").update({display_name,username:username||null,bio:profileBioDraft.trim()}).eq("id",userId).select("id,username,display_name,avatar_url,bio,player_number").single();
   if(error){setNotice(error.code==="23505"||error.message.includes("Bu nickname band")?"Bu nickname band":error.message.includes("Nickname change costs 100 DC")?"Nickname o‘zgartirish uchun 100 DC kerak.":error.message);setBusy(false);return;}
   const updated=data as Profile;setMyProfile(updated);setProfileView(updated);setProfileEditing(false);setBusy(false);
  };
@@ -368,7 +368,7 @@ export default function Messenger(){
    </main>
   </div>}
   {showCreate&&<div className="messenger-modal-backdrop"><div className="messenger-modal"><button className="modal-close" onClick={()=>setShowCreate(null)}><X/></button><small>YANGI {showCreate==="group"?"GURUH":"KANAL"}</small><h2>{showCreate==="group"?"Guruh yaratish":"Kanal yaratish"}</h2><label>Nomi<input value={newTitle} onChange={e=>setNewTitle(e.target.value)} maxLength={80} placeholder="Masalan: English Club"/></label><label>Tavsif<textarea value={newDescription} onChange={e=>setNewDescription(e.target.value)} maxLength={500} placeholder="Qisqacha ma’lumot..."/></label><button className="messenger-primary" disabled={busy||!newTitle.trim()} onClick={()=>void createSpace()}>{busy?"Yaratilmoqda…":"Yaratish"}</button></div></div>}
-  {profileView&&<div className="messenger-modal-backdrop messenger-profile-backdrop" onClick={()=>setProfileView(null)}><div className="messenger-profile-card" onClick={e=>e.stopPropagation()}><button className="messenger-profile-close" onClick={()=>setProfileView(null)}><X/></button><div className="messenger-profile-cover"/><div className="messenger-profile-avatar">{profileView.avatar_url?<img src={profileView.avatar_url}/>:<span>{nickname(profileView,"U").slice(0,1).toUpperCase()}</span>}</div><h2>{nickname(profileView)}</h2><p className="messenger-profile-online">{profileView.id===userId?"Sizning profilingiz":online.includes(profileView.id)?"onlayn":"so‘nggi holat ko‘rinmayapti"}</p>{profileEditing&&profileView.id===userId?<div className="messenger-profile-edit"><label>Nickname<input value={profileUsernameDraft} onChange={e=>setProfileUsernameDraft(e.target.value)} placeholder="nickname" maxLength={24}/><small>3–24 belgi, a–z, 0–9 yoki _. Birinchi nickname bepul, keyingi o‘zgartirish 100 DC.</small></label><label>Bio<textarea value={profileBioDraft} onChange={e=>setProfileBioDraft(e.target.value)} maxLength={160} placeholder="O‘zingiz haqida qisqacha"/></label><div className="messenger-profile-edit-actions"><button onClick={()=>setProfileEditing(false)}>Bekor</button><button onClick={()=>void saveProfile()} disabled={busy}>{busy?"Saqlanmoqda…":"Saqlash"}</button></div></div>:<>{profileView.username&&<div className="messenger-profile-field"><small>USERNAME</small><b>@{profileView.username}</b></div>}<div className="messenger-profile-field"><small>BIO</small><b>{profileView.bio?.trim()||"Bio kiritilmagan"}</b></div><div className="messenger-profile-field"><small>PROFIL</small><b>{profileView.id===userId?"Shaxsiy profil":"Messenger foydalanuvchisi"}</b></div>{profileView.id===userId&&<button className="messenger-profile-message" onClick={()=>{setProfileUsernameDraft(profileView.username??profileView.display_name??"");setProfileBioDraft(profileView.bio??"");setProfileEditing(true);}}>Profilni tahrirlash</button>}</>}{profileView.id!==userId&&<button className="messenger-profile-message" onClick={()=>{setProfileView(null);void openDirect(profileView);}}>Xabar yozish</button>}</div></div>}
+  {profileView&&<div className="messenger-modal-backdrop messenger-profile-backdrop" onClick={()=>setProfileView(null)}><div className="messenger-profile-card" onClick={e=>e.stopPropagation()}><button className="messenger-profile-close" onClick={()=>setProfileView(null)}><X/></button><div className="messenger-profile-cover"/><div className="messenger-profile-avatar">{profileView.avatar_url?<img src={profileView.avatar_url}/>:<span>{nickname(profileView,"U").slice(0,1).toUpperCase()}</span>}</div><h2>{nickname(profileView)}</h2><p className="messenger-profile-online">{profileView.id===userId?"Sizning profilingiz":online.includes(profileView.id)?"onlayn":"so‘nggi holat ko‘rinmayapti"}</p>{profileEditing&&profileView.id===userId?<div className="messenger-profile-edit"><label>Nickname<input value={profileUsernameDraft} onChange={e=>setProfileUsernameDraft(e.target.value)} placeholder="nickname" maxLength={24}/><small>3–24 belgi, a–z, 0–9 yoki _. Birinchi nickname bepul, keyingi o‘zgartirish 100 DC.</small></label><label>Bio<textarea value={profileBioDraft} onChange={e=>setProfileBioDraft(e.target.value)} maxLength={160} placeholder="O‘zingiz haqida qisqacha"/></label><div className="messenger-profile-edit-actions"><button onClick={()=>setProfileEditing(false)}>Bekor</button><button onClick={()=>void saveProfile()} disabled={busy}>{busy?"Saqlanmoqda…":"Saqlash"}</button></div></div>:<>{profileView.username&&<div className="messenger-profile-field"><small>USERNAME</small><b>@{profileView.username}</b></div>}<div className="messenger-profile-field"><small>PLAYER ID</small><b>{profileView.player_number||"ID mavjud emas"}</b></div><div className="messenger-profile-field"><small>BIO</small><b>{profileView.bio?.trim()||"Bio kiritilmagan"}</b></div><div className="messenger-profile-field"><small>PROFIL</small><b>{profileView.id===userId?"Shaxsiy profil":"Messenger foydalanuvchisi"}</b></div>{profileView.id===userId&&<button className="messenger-profile-message" onClick={()=>{setProfileUsernameDraft(profileView.username??profileView.display_name??"");setProfileBioDraft(profileView.bio??"");setProfileEditing(true);}}>Profilni tahrirlash</button>}</>}{profileView.id!==userId&&<button className="messenger-profile-message" onClick={()=>{setProfileView(null);void openDirect(profileView);}}>Xabar yozish</button>}</div></div>}
   {storyViewer&&<div className="messenger-modal-backdrop" onClick={()=>setStoryViewer(null)}><div className="messenger-story-viewer" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setStoryViewer(null)}><X/></button>{storyViewer.story.media_type==="video"?<video controls autoPlay src={storyViewer.url}/>:<img src={storyViewer.url} alt="Story"/>}<h3>{nickname(storyViewer.story.profile,"Story")}</h3><small><Eye size={13}/> Ko‘rganlar: {storyViewer.views.length}</small>{storyViewer.story.user_id===userId&&<ul>{storyViewer.views.map((v,i)=><li key={i}>{v}</li>)}</ul>}</div></div>}
   <div className="messenger-footnote"><ShieldAlert size={13}/> Chatlar, guruhlar va media maxfiy RLS siyosatlari bilan himoyalangan. Qo‘ng‘iroq signaling qatlami tayyor; WebRTC media serveri ulanmaguncha qo‘ng‘iroq ishlamaydi.</div>
  </section>;
