@@ -457,7 +457,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         const { data: savedAttempt, error } = await supabaseClient.from("exam_attempts").insert({
           user_id: user.id,
           exam_type: examType === "IELTS" ? "ielts_practice" : "multilevel_practice",
-          exam_title: examType + " " + selectedVariantLabel + " full-format practice",
+          exam_title: examType + " " + selectedVariantLabel + (bankReady ? " full-format exam" : " practice simulation"),
           duration_seconds: elapsed,
           objective_correct: objectiveCorrect,
           objective_total: objectiveTotal,

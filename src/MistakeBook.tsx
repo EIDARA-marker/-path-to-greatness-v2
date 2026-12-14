@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, BookOpen, CheckCircle2, RotateCcw, Trash2, XCircle } from "lucide-react";
-import { clearMistakes, markFixed, readMistakes, removeMistake, type Mistake } from "./lib/mistakes";
+import { clearMistakes, loadMistakes, markFixed, readMistakes, removeMistake, type Mistake } from "./lib/mistakes";
 import "./mock-exam.css";
 
 const shuffle = <T,>(items: T[]): T[] => {
@@ -22,6 +22,13 @@ const norm = (value: string) =>
 
 export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => void; onStartMock?: () => void }) {
   const [items, setItems] = useState<Mistake[]>(() => readMistakes());
+  useEffect(() => {
+    let live = true;
+    void loadMistakes().then((rows) => { if (live) setItems(rows); }).catch((error: any) => {
+      if (live) setSyncNotice("Xatolar serverdan yuklanmadi: " + (error?.message || "xatolik"));
+    });
+    return () => { live = false; };
+  }, []);
   const [practice, setPractice] = useState(false);
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
@@ -45,7 +52,7 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
       setSyncNotice("");
       try {
         await markFixed(current.id);
-        setItems(readMistakes());
+        setItems(await loadMistakes());
       } catch (error: any) {
         setSyncNotice("Xato serverda yangilanmadi. Internetni tekshirib qayta urinib ko‘ring: " + (error?.message || ""));
         setSyncBusy(false);
