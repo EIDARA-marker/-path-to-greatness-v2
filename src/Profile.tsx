@@ -97,11 +97,13 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
   if(!supabaseClient||!profile||equipBusy)return;
   const field=equippedFields[editorTab];if(!field)return;
   setEquipBusy(true);setNotice("");
-  const update:any={[field]:itemId};
-  if(editorTab==="avatars")update.avatar_url=null;
-  const {error}=await supabaseClient.from("profiles").update(update).eq("id",userId);
+  const result=itemId
+   ?await supabaseClient.rpc("shop_equip_item",{p_item_id:itemId})
+   :await supabaseClient.rpc("shop_unequip_item",{p_category:editorTab});
   setEquipBusy(false);
-  if(error){setNotice("Bezakni jihozlab bo‘lmadi: "+error.message);return;}
+  if(result.error){setNotice("Bezakni jihozlab bo‘lmadi: "+result.error.message);return;}
+  const update:any={[field]:itemId};
+  if(editorTab==="avatars"&&itemId)update.avatar_url=null;
   setProfile({...profile,...update});setNotice(itemId?"Tanlangan bezak profilingizga qo‘yildi.":"Bezak olib tashlandi.");
  };
  const uploadAvatar=async(event:any)=>{
@@ -115,7 +117,9 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
   const {error:uploadError}=await supabaseClient.storage.from("avatars").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
   if(uploadError){setAvatarBusy(false);setNotice("Rasm yuklanmadi: "+uploadError.message);return;}
   const {data}=supabaseClient.storage.from("avatars").getPublicUrl(path);
-  const {error:updateError}=await supabaseClient.from("profiles").update({avatar_url:data.publicUrl,equipped_avatar_id:null}).eq("id",userId);
+  const {error:unequipError}=await supabaseClient.rpc("shop_unequip_item",{p_category:"avatars"});
+  if(unequipError){setAvatarBusy(false);await supabaseClient.storage.from("avatars").remove([path]);setNotice("Avvalgi avatarni yechib bo‘lmadi: "+unequipError.message);return;}
+  const {error:updateError}=await supabaseClient.from("profiles").update({avatar_url:data.publicUrl}).eq("id",userId);
   setAvatarBusy(false);
   if(updateError){await supabaseClient.storage.from("avatars").remove([path]);setNotice("Profil rasmi saqlanmadi: "+updateError.message);return;}
   setProfile(prev=>prev?({...prev,avatar_url:data.publicUrl,equipped_avatar_id:null}):prev);
