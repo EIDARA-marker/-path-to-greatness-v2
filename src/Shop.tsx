@@ -105,7 +105,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   const {error}=await supabaseClient.rpc("shop_purchase_item",{p_item_id:item.id});
   if(error){
    const message=error.message;
-   setNotice(message.includes("Not enough DC")?"DC yetarli emas. “QC → DC” tugmasi bilan almashtiring.":message.includes("Not enough QC")?"QC yetarli emas. Kundalik bonusni oling.":message.includes("Requires level")?`Bu buyum uchun ${item.unlock_level}-daraja kerak.`:message);
+   setNotice(message.includes("Not enough DC")?"DC yetarli emas. DC alohida valyuta sifatida to‘planadi.":message.includes("Not enough QC")?"QC yetarli emas. Kundalik bonusni oling.":message.includes("Requires level")?`Bu buyum uchun ${item.unlock_level}-daraja kerak.`:message);
   }else{setNotice(`“${item.name}” sotib olindi va inventarga qo‘shildi.`);setPreviewItem(null);}
   await refreshAccount();setBusy(false);
  }
@@ -135,20 +135,11 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   await refreshAccount();setBusy(false);
  }
 
- async function exchange(){
-  if(!supabaseClient||busy)return;
-  setBusy(true);setNotice("");
-  const {data,error}=await supabaseClient.rpc("shop_exchange_qc_for_dc",{p_qc:100});
-  if(error)setNotice(error.message.includes("Not enough QC")?"100 QC yetarli emas.":error.message);
-  else setNotice(`100 QC → ${data?.gained_dc??10} DC almashtirildi.`);
-  await refreshAccount();setBusy(false);
- }
-
  async function buyChest(chest:Chest){
   if(!supabaseClient||busy)return;
   setBusy(true);setNotice("");
   const {error}=await supabaseClient.rpc("shop_buy_chest",{p_chest_id:chest.id});
-  if(error)setNotice(error.message.includes("Not enough DC")?"DC yetarli emas. “QC → DC” bilan almashtiring.":error.message);
+  if(error)setNotice(error.message.includes("Not enough DC")?"DC yetarli emas. DC alohida valyuta sifatida to‘planadi.":error.message);
   else setNotice(`“${chest.name}” sotib olindi. Uni “Sandiqlar” bo‘limida ochishingiz mumkin.`);
   await refreshAccount();setBusy(false);
  }
@@ -215,7 +206,6 @@ const filtered=useMemo(()=>shopItems.filter(item=>
    <article><PackageCheck/><small>Inventaringiz</small><b>{owned.length} ta buyum</b></article>
    <span className="shop-inline-btns">
     <button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button>
-    <button className="shop-daily" disabled={busy||qc<100} onClick={()=>void exchange()}><span>💱</span><b>100 QC → 10 DC</b><small>Almashtirish</small></button>
    </span>
   </div>
 
