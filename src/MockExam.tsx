@@ -15,6 +15,7 @@ import {
   XCircle
 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
+import { supabaseClient } from "./lib/supabase";
 import "./mock-exam.css";
 
 type Q = { q: string; options: string[]; answer: number };
@@ -77,6 +78,7 @@ const SPEAKING = {
 
 const STAGES = ["intro", "listening", "reading", "writing", "speaking", "result"] as const;
 type Stage = (typeof STAGES)[number];
+const SECTION_SECONDS: Record<Stage, number> = { intro: 0, listening: 15 * 60, reading: 20 * 60, writing: 30 * 60, speaking: 10 * 60, result: 0 };
 const TOTAL_MINUTES = 75;
 
 const bandOf = (percent: number) => {
@@ -132,9 +134,11 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [lAnswers, setLAnswers] = useState<Record<string, number>>({});
   const [rAnswers, setRAnswers] = useState<Record<number, number>>({});
   const [essay, setEssay] = useState("");
-  const [speaking, setSpeaking] = useState<string[]>(["", "", "", "", ""]);
+  const [speaking, setSpeaking] = useState<string[]>(["", "", "", "", "", ""]);
   const [playing, setPlaying] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryRow[]>([]);
+  const [saveNotice, setSaveNotice] = useState("");
+  const startedAtRef = useRef<number | null>(null);
   const savedRef = useRef(false);
 
   useEffect(() => {
@@ -151,6 +155,11 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     const timer = setInterval(() => {
       setSeconds((value) => {
         if (value <= 1) {
+          const nextStage = STAGES[STAGES.indexOf(stage) + 1];
+          if (nextStage && nextStage !== "result") {
+            setStage(nextStage);
+            return SECTION_SECONDS[nextStage];
+          }
           setStage("result");
           return 0;
         }
@@ -158,7 +167,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [running]);
+  }, [running, stage]);
 
   const listeningScore = LISTENING.reduce(
     (sum, part) => sum + part.questions.filter((q, i) => lAnswers[`${part.id}-${i}`] === q.answer).length,
@@ -168,7 +177,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const readingScore = READING.questions.filter((q, i) => rAnswers[i] === q.answer).length;
   const writing = useMemo(() => writingFeedback(essay), [essay]);
   const objectivePercent = Math.round(((listeningScore + readingScore) / (listeningTotal + READING.questions.length)) * 100);
-  const band = bandOf(objectivePercent);
+  const band = objectivePercent;
 
   useEffect(() => {
     if (stage !== "result" || savedRef.current) return;
@@ -208,7 +217,45 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       setHistory(next);
       localStorage.setItem("ptg-mock-speaking", JSON.stringify(speaking));
     } catch {}
-  }, [stage, band, listeningScore, readingScore, writing.words, lAnswers, rAnswers, speaking]);
+    setSaveNotice("Natija hisobingizga saqlanmoqda…");
+    void (async () => {
+      try {
+        if (!supabaseClient) {
+          setSaveNotice("Natija faqat ushbu qurilmada saqlandi: hisob bazasiga ulanish yo‘q.");
+          return;
+        }
+        const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+        if (userError) throw userError;
+        if (!user) {
+          setSaveNotice("Natija qurilmada saqlandi. Hisob tarixiga yozish uchun tizimga kiring.");
+          return;
+        }
+        const elapsed = startedAtRef.current ? Math.max(0, Math.floor((Date.now() - startedAtRef.current) / 1000)) : 0;
+        const objectiveTotal = listeningTotal + READING.questions.length;
+        const { error } = await supabaseClient.from("exam_attempts").insert({
+          user_id: user.id,
+          exam_type: "ielts_practice",
+          exam_title: "IELTS-format practice simulation",
+          duration_seconds: elapsed,
+          objective_correct: listeningScore + readingScore,
+          objective_total: objectiveTotal,
+          objective_percent: objectivePercent,
+          section_results: {
+            listening: { correct: listeningScore, total: listeningTotal, percent: Math.round(listeningScore / listeningTotal * 100) },
+            reading: { correct: readingScore, total: READING.questions.length, percent: Math.round(readingScore / READING.questions.length * 100) },
+            writing: { word_count: writing.words, structural_checks_passed: writing.done, structural_checks_total: 4, numeric_band: null },
+            speaking: { answered_prompts: speaking.filter((answer) => answer.trim()).length, prompt_count: speaking.length, numeric_band: null },
+            overall: { objective_percent: objectivePercent, official_band: null }
+          },
+          responses: { listening: lAnswers, reading: rAnswers, writing: essay, speaking }
+        });
+        if (error) throw error;
+        setSaveNotice("Natija hisobingiz tarixiga saqlandi.");
+      } catch (error: any) {
+        setSaveNotice("Natija qurilmada saqlandi, lekin hisob tarixiga yozilmadi: " + (error?.message || "noma’lum xatolik"));
+      }
+    })();
+  }, [stage, band, listeningScore, readingScore, listeningTotal, objectivePercent, writing.words, writing.done, essay, lAnswers, rAnswers, speaking]);
 
   const play = (part: ListeningPart) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -235,11 +282,13 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     stopAudio();
     savedRef.current = false;
     setStage("intro");
-    setSeconds(TOTAL_MINUTES * 60);
+    setSeconds(0);
+    startedAtRef.current = null;
+    setSaveNotice("");
     setLAnswers({});
     setRAnswers({});
     setEssay("");
-    setSpeaking(["", "", "", "", ""]);
+    setSpeaking(["", "", "", "", "", ""]);
   };
 
   const goBack = () => {
@@ -291,14 +340,14 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
             <div className="mx-kpi">
               <small>SPEAKING</small>
-              <b>5 savol</b>
+              <b>6 savol</b>
             </div>
           </div>
           <div className="mx-warn">
             <AlertTriangle size={16} />
             <span>
-              Bu — mashq simulyatori. Rasmiy IELTS natijasi emas; band faqat to‘g‘ri javoblar foizidan hisoblanadi.
-              Speaking javoblaringiz saqlanadi, ularni AI ustoz bilan tekshirishingiz mumkin.
+              Bu — qisqartirilgan mashq simulyatori, rasmiy IELTS imtihoni emas. Listening va Reading foizi obyektiv hisoblanadi.
+              Writing faqat tuzilish mezonlari bilan tekshiriladi; Speaking matn javoblari sifatida saqlanadi, talaffuz yoki rasmiy band baholanmaydi.
             </span>
           </div>
           <div className="mx-actions">
@@ -306,8 +355,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
               className="lime"
               onClick={() => {
                 savedRef.current = false;
+                startedAtRef.current = Date.now();
                 setStage("listening");
-                setSeconds(TOTAL_MINUTES * 60);
+                setSeconds(SECTION_SECONDS.listening);
               }}
             >
               Imtihonni boshlash
@@ -322,7 +372,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
               {history.map((row) => (
                 <div className="mx-row" key={row.at}>
                   <small>{new Date(row.at).toLocaleDateString("uz-UZ")}</small>
-                  <b>Taxminiy band: {row.band.toFixed(1)}</b>
+                  <b>Listening + Reading: {row.band.toFixed(0)}%</b>
                   <div className="mx-meta">
                     <span>Listening {row.listening}/{listeningTotal}</span>
                     <span>Reading {row.reading}/{READING.questions.length}</span>
@@ -349,8 +399,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
             <Trophy size={30} color="#a5ff32" />
             <div>
-              <small style={{ letterSpacing: "0.08em", color: "#8a82a8" }}>TAXMINIY BAND</small>
-              <div className="mx-band">{band.toFixed(1)}</div>
+              <small style={{ letterSpacing: "0.08em", color: "#8a82a8" }}>LISTENING + READING</small>
+              <div className="mx-band">{objectivePercent}%</div>
             </div>
             <div style={{ flex: 1, minWidth: 200 }}>
               <p>
@@ -373,9 +423,10 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
             <div className="mx-kpi">
               <small>SARFLANGAN VAQT</small>
-              <b>{clock(TOTAL_MINUTES * 60 - seconds)}</b>
+              <b>{clock(startedAtRef.current ? Math.max(0, Math.floor((Date.now() - startedAtRef.current) / 1000)) : 0)}</b>
             </div>
           </div>
+          {saveNotice && <p className="mx-meta">{saveNotice}</p>}
           <div className="mx-actions">
             <button className="lime" onClick={() => onGoMistakes?.()}>
               Xatolar daftarini ochish
@@ -388,7 +439,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
 
         <div className="mx-card">
           <h2>Writing tekshiruvi</h2>
-          <p>Taxminiy tuzilish bahosi: <b>{writing.band.toFixed(1)}</b> ({writing.done}/4 mezon)</p>
+          <p>Tuzilish mezonlari bajarildi: <b>{writing.done}/4</b>. Bu IELTS Writing bandi emas.</p>
           <div style={{ marginTop: 10 }}>
             {writing.checks.map((item) => (
               <div className="mx-check" key={item.label}>
@@ -450,7 +501,11 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   return (
     <div className="mx-wrap">
       <div className="mx-top">
-        <button className="back" onClick={() => (stage === "listening" ? restart() : setStage(STAGES[stepIndex - 1]))}>
+        <button className="back" onClick={() => {
+          if (stage === "listening") { restart(); return; }
+          const previous = STAGES[stepIndex - 1];
+          if (previous) { setStage(previous); setSeconds(SECTION_SECONDS[previous]); }
+        }}>
           <ArrowLeft size={16} /> {stage === "listening" ? "Bekor qilish" : "Orqaga"}
         </button>
         <div className={"mx-timer" + (seconds < 300 ? " low" : "")}>
@@ -465,7 +520,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             <h2>
               <Headphones size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> Listening
             </h2>
-            <p>Har bir audio bir marta tinglanadi. Tinglab bo‘lgach savollarga javob bering. Matnni ko‘rish yo‘q — imtihondagidek.</p>
+            <p>Audio brauzerning inglizcha ovozi orqali o‘qiladi; bu rasmiy IELTS audioyozuvi emas. Tinglab savollarga javob bering.</p>
           </div>
           {LISTENING.map((part) => (
             <div className="mx-card" key={part.id}>
@@ -495,7 +550,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
           ))}
           <div className="mx-actions">
-            <button className="lime" onClick={() => setStage("reading")}>
+            <button className="lime" onClick={() => { setStage("reading"); setSeconds(SECTION_SECONDS.reading); }}>
               Reading qismiga o‘tish
             </button>
           </div>
@@ -531,7 +586,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             ))}
           </div>
           <div className="mx-actions">
-            <button className="lime" onClick={() => setStage("writing")}>
+            <button className="lime" onClick={() => { setStage("writing"); setSeconds(SECTION_SECONDS.writing); }}>
               Writing qismiga o‘tish
             </button>
           </div>
@@ -564,7 +619,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
           </div>
           <div className="mx-actions">
-            <button className="lime" onClick={() => setStage("speaking")}>
+            <button className="lime" onClick={() => { setStage("speaking"); setSeconds(SECTION_SECONDS.speaking); }}>
               Speaking qismiga o‘tish
             </button>
           </div>
@@ -577,7 +632,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             <h2>
               <Mic size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> Speaking
             </h2>
-            <p>Har savolga 30–60 soniya ichida javob yozing yoki ovoz chiqarib gapiring, keyin fikringizni yozib qo‘ying.</p>
+            <p>Javoblaringiz matn ko‘rinishida saqlanadi. Bu bosqichda audio talaffuz baholanmaydi.</p>
           </div>
           <div className="mx-card">
             <h2>Part 1 · Tanish mavzular</h2>
