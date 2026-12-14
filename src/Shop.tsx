@@ -10,6 +10,7 @@ type Owned={item_id:string;is_equipped:boolean;quantity:number};
 type Chest={id:string;name:string;description_uz:string|null;price_dc:number;image_url:string|null;rarity?:Rarity|null};
 type MyChest={id:number;chest_id:string;opened_at:string|null;reward:any};
 type PlayerIdShop={player_number:string;price_dc:number};
+type WalletTransaction={id:number;currency:"QC"|"DC";amount:number;reason:string;reference_id:string|null;created_at:string};
 
 const RARITY:Record<Rarity,{label:string;short:string}>={common:{label:"Oddiy",short:"Common"},rare:{label:"Noyob",short:"Rare"},epic:{label:"Juda noyob",short:"Epic"},legendary:{label:"Afsonaviy",short:"Legendary"},mythic:{label:"Eng noyob",short:"Mythic"}};
 const RARITY_ORDER:Rarity[]=["common","rare","epic","legendary","mythic"];
@@ -34,7 +35,7 @@ function ItemArt({item}:{item:Item}){
 }
 
 export default function Shop(){
- const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]),[playerIds,setPlayerIds]=useState<PlayerIdShop[]>([]);
+ const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]),[playerIds,setPlayerIds]=useState<PlayerIdShop[]>([]),[transactions,setTransactions]=useState<WalletTransaction[]>([]);
  const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false),[profileLook,setProfileLook]=useState<any>(null);
  const [view,setView]=useState<"shop"|"chests"|"quests"|"inventory"|"player_ids">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
  const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);const [reel,setReel]=useState<Item[]>([]);const [reelIndex,setReelIndex]=useState(0);const [chestReel,setChestReel]=useState(false);
@@ -43,13 +44,14 @@ export default function Shop(){
   if(!supabaseClient)return;
   const {data:{user}}=await supabaseClient.auth.getUser();
   if(!user){setNotice("Hamyonni ko‘rish uchun tizimga kiring.");return;}
-  const [wallet,inventory,stats,admin,chestRows,profileRow]=await Promise.all([
+  const [wallet,inventory,stats,admin,chestRows,profileRow,ledger]=await Promise.all([
    supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",user.id).maybeSingle(),
    supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",user.id),
    supabaseClient.from("learner_stats").select("level").eq("user_id",user.id).maybeSingle(),
-   supabaseClient.rpc("current_user_is_admin"),
+   supabaseClient.rpc("current_user_is_super_admin"),
    supabaseClient.from("user_chests").select("id,chest_id,opened_at,reward").eq("user_id",user.id).order("id",{ascending:false}).limit(50),
-   supabaseClient.from("profiles").select("id,username,display_name,avatar_url,player_number,equipped_avatar_id,equipped_frame_id,equipped_rect_frame_id,equipped_theme_id,equipped_banner_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_name_style_id").eq("id",user.id).maybeSingle()
+   supabaseClient.from("profiles").select("id,username,display_name,avatar_url,player_number,equipped_avatar_id,equipped_frame_id,equipped_rect_frame_id,equipped_theme_id,equipped_banner_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_name_style_id").eq("id",user.id).maybeSingle(),
+   supabaseClient.from("wallet_transactions").select("id,currency,amount,reason,reference_id,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30)
   ]);
   if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else{setQc(wallet.data?.qc_balance??0);setDc(wallet.data?.dc_balance??0);}
   if(inventory.error)setNotice("Inventarni yuklashda xatolik: "+inventory.error.message);else setOwned(inventory.data??[]);
@@ -57,6 +59,7 @@ export default function Shop(){
   if(!admin.error)setIsAdmin(admin.data===true);
   if(!chestRows.error)setMyChests(chestRows.data??[]);
   if(!profileRow.error)setProfileLook(profileRow.data??null);
+  if(!ledger.error)setTransactions((ledger.data??[]) as WalletTransaction[]);
  },[]);
 
  const loadCatalog=useCallback(async()=>{
@@ -223,6 +226,14 @@ const filtered=useMemo(()=>shopItems.filter(item=>
     <button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button>
    </span>
   </div>
+
+  <section className="shop-wallet-history" aria-label="Hamyon tranzaksiyalari">
+   <div className="shop-section-heading"><div><small>WALLET ACTIVITY</small><h3>Hamyon tarixi</h3></div><span>{transactions.length} ta oxirgi operatsiya</span></div>
+   {transactions.length?<div className="shop-transaction-list">{transactions.map(tx=><article className="shop-transaction-row" key={tx.id}>
+    <div><b>{tx.reason==="daily_reward"?"Kunlik mukofot":tx.reason==="shop_purchase"?"Shop xaridi":tx.reason==="chest_purchase"?"Sandiq xaridi":tx.reason==="chest_reward"?"Sandiq mukofoti":tx.reason==="chest_duplicate"?"Takroriy buyum kompensatsiyasi":tx.reason==="nickname_change"?"Nickname o‘zgartirish":tx.reason==="shop_player_id_purchase"?"Player ID xaridi":tx.reason==="admin_reward"?"Admin mukofoti":tx.reason}</b><small>{new Date(tx.created_at).toLocaleString("uz-UZ")} {tx.reference_id?"· "+tx.reference_id:""}</small></div>
+    <strong className={tx.amount>0?"wallet-credit":"wallet-debit"}>{tx.amount>0?"+":""}{tx.amount.toLocaleString()} {tx.currency}</strong>
+   </article>)}</div>:<p className="sub">Hozircha tranzaksiyalar yo‘q.</p>}
+  </section>
 
   <section className="shop-slots">
    {slots.map(slot=>{const items=slot.categories.map(cat=>equippedByCategory[cat]).filter(Boolean);const item=items[0];return <div key={slot.id} className={"shop-slot "+(items.length?"r-"+(item.rarity??"common"):"shop-slot-empty")}>
