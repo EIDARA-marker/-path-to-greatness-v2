@@ -1,0 +1,43 @@
+.assessment-wrap{max-width:900px;margin:0 auto;padding:18px 14px 90px;color:#f4f0ff}
+.assessment-eyebrow,.assessment-top small{letter-spacing:.14em;color:#b8a7e7;font-size:11px;font-weight:800}
+.assessment-wrap h1{font-size:clamp(25px,5vw,38px);margin:8px 0}
+.assessment-sub{color:#b8b0ca;line-height:1.6;margin:0 0 18px}
+.assessment-panel,.assessment-result{background:linear-gradient(145deg,#17132a,#100d1c);border:1px solid #34284d;border-radius:18px;padding:18px;margin:14px 0}
+.assessment-panel label{display:grid;gap:7px;color:#cfc5e4;font-size:13px;margin:12px 0}
+.assessment-panel select,.assessment-answer{width:100%;background:#0c0a16;color:#fff;border:1px solid #493b65;border-radius:10px;padding:12px;font:inherit}
+.assessment-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 18px;background:#b5f34b;color:#17200b;font-weight:850;cursor:pointer}
+.assessment-primary:disabled{opacity:.55;cursor:wait}
+.assessment-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.assessment-clock{display:flex;align-items:center;gap:7px;border:1px solid #4a3a68;border-radius:12px;padding:10px 14px;font-weight:800;font-variant-numeric:tabular-nums}
+.assessment-clock.low{color:#ff9a9a;border-color:#9e4545}
+.assessment-progress{height:6px;background:#29213c;border-radius:20px;overflow:hidden;margin:16px 0 22px}
+.assessment-progress span{display:block;height:100%;background:#b5f34b;transition:width .2s}
+.assessment-question{background:#17132a;border:1px solid #34284d;border-radius:16px;padding:16px;margin:12px 0}
+.assessment-q-meta{display:flex;justify-content:space-between;gap:10px;color:#a99abe;font-size:11px;text-transform:uppercase}
+.assessment-question h3{font-size:17px;line-height:1.5;margin:14px 0}
+.assessment-options{display:grid;gap:8px}
+.assessment-options button{display:flex;align-items:center;gap:10px;text-align:left;background:#100d1d;color:#f4f0ff;border:1px solid #403253;border-radius:11px;padding:11px;cursor:pointer}
+.assessment-options button.selected{border-color:#b5f34b;background:#202b18}
+.assessment-options button span{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#33264b;font-size:12px;font-weight:800}
+.assessment-passage{background:#0e1720;border-left:3px solid #8ac7e8;padding:12px;border-radius:8px;color:#d5e8f3;line-height:1.65;margin-top:14px}
+.assessment-submit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+.assessment-submit-row span,.assessment-history small{color:#a99abe;font-size:12px}
+.assessment-result{text-align:center;padding:24px}
+.assessment-result>svg{color:#b5f34b}
+.assessment-result>small{display:block;color:#b8a7e7;letter-spacing:.15em;margin-top:8px}
+.assessment-score{font-size:54px;font-weight:900;color:#b5f34b;line-height:1.1;margin:10px}
+.assessment-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.assessment-result-grid div{background:#0e0b19;border:1px solid #34284d;border-radius:10px;padding:12px}
+.assessment-result-grid small,.assessment-result-grid b{display:block}
+.assessment-result-grid small{color:#a99abe;font-size:11px}
+.assessment-result-grid b{font-size:20px;margin-top:5px}
+.assessment-review{padding:13px;border-bottom:1px solid #34284d}
+.assessment-review-head{display:flex;align-items:flex-start;gap:8px}
+.assessment-review.correct .assessment-review-head svg{color:#b5f34b;flex:none}
+.assessment-review.incorrect .assessment-review-head svg{color:#ff9292;flex:none}
+.assessment-review p{margin:7px 0;color:#cfc5e4;font-size:13px}
+.assessment-review small{color:#a99abe;line-height:1.5}
+.assessment-history>div{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid #34284d}
+.assessment-history span{font-size:12px;color:#b8a7e7}
+.assessment-history b{font-size:15px}
+@media(max-width:520px){.assessment-result-grid{grid-template-columns:1fr}.assessment-wrap{padding-inline:10px}.assessment-panel,.assessment-result{padding:14px}}
