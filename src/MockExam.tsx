@@ -177,9 +177,11 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           questions: parseQuestions(row.questions), audio_path: row.audio_path ?? null,
           audio_source: String(row.audio_source ?? "pending_upload"), audioUrl: "", exam_part: Number(row.exam_part ?? 1)
         }));
+        const client = supabaseClient;
+        if (!client) throw new Error("Supabase ulanishi yo‘q.");
         const lWithUrls = await Promise.all(lRows.map(async (part: ListeningPart) => {
           if (!part.audio_path) return part;
-          const { data, error } = await supabaseClient.storage.from("exam-listening-audio").createSignedUrl(part.audio_path, 3600);
+          const { data, error } = await client.storage.from("exam-listening-audio").createSignedUrl(part.audio_path, 3600);
           if (error || !data?.signedUrl) return part;
           return { ...part, audioUrl: data.signedUrl };
         }));
