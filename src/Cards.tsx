@@ -47,7 +47,7 @@ export default function Cards(){
  })();return()=>{live=false};},[]);
  const ownedMap=useMemo(()=>new Map(owned.map(card=>[card.card_id,card])),[owned]);
  const level=Math.max(1,Number(stats.level||1));const rank=tier(level);
- const name=profile?.display_name||profile?.username||"QuestHubE Player";
+ const name=profile?.username||profile?.display_name||"QuestHubE Player";
  const avatar=profile?.equipped_avatar_id?"/shop/items/"+profile.equipped_avatar_id+".svg":profile?.avatar_url;
  const frame=profile?.equipped_frame_id?"/shop/items/"+profile.equipped_frame_id+".svg":null;
  return <div className="content narrow collection-page">
