@@ -29,7 +29,7 @@ type WritingTask = {
 };
 type SpeakingTask = {
   id: number; title: string; prompt: string; suggested_duration_seconds: number;
-  follow_up_questions: string[]; exam_part: number;
+  follow_up_questions: string[]; exam_part: number; image_path: string | null; imageUrl: string;
 };
 type QuestionEntry = { key: string; question: Question; section: string; number: number };
 
@@ -132,7 +132,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   }, [examType, examVariant, writingTasks]);
 
   const speakingPrompts = useMemo(() => {
-    if (examType === "CEFR") return cefrSpeakingTasks.map((task) => ({ title: task.title, prompt: task.prompt, id: task.id }));
+    if (examType === "CEFR") return cefrSpeakingTasks.map((task) => ({ title: task.title, prompt: task.prompt, id: task.id, imageUrl: task.imageUrl }));
     return IELTS_SPEAKING.map((task, index) => ({ title: task.title, prompt: task.prompt, id: index + 1 }));
   }, [examType, cefrSpeakingTasks]);
 
@@ -143,8 +143,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       listeningParts.every((part) => Boolean(part.audio_path && part.audioUrl && part.audio_source === "authentic_recording"));
     const writingReady = selectedWritingTasks.length === 2;
     const speakingReady = speakingPrompts.length === (examType === "IELTS" ? 3 : 4);
+    const speakingImagesReady = examType === "IELTS" || cefrSpeakingTasks.filter((task) => task.exam_part === 2 || task.exam_part === 3).every((task) => Boolean(task.image_path && task.imageUrl));
     return listeningTotal === targetQuestions && readingTotal === targetQuestions &&
-      readingParts.length === requiredReadingParts && allAudioAuthentic && writingReady && speakingReady;
+      readingParts.length === requiredReadingParts && allAudioAuthentic && writingReady && speakingReady && speakingImagesReady;
   }, [examType, listeningParts, readingParts, listeningTotal, readingTotal, targetQuestions, selectedWritingTasks, speakingPrompts]);
 
   useEffect(() => {
@@ -175,7 +176,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             .order("sort_order", { ascending: true }),
           examType === "CEFR"
             ? supabaseClient.from("speaking_prompts")
-              .select("id,title,prompt,suggested_duration_seconds,follow_up_questions,exam_part")
+              .select("id,title,prompt,suggested_duration_seconds,follow_up_questions,exam_part,image_path")
               .eq("published", true).eq("is_exam_material", true).eq("exam_variant", "multilevel")
               .order("exam_part", { ascending: true })
             : Promise.resolve({ data: [], error: null })
@@ -207,11 +208,19 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           task_type: String(row.task_type), task_kind: String(row.task_kind),
           exam_variant: String(row.exam_variant ?? "standard"), guidance_uz: String(row.guidance_uz ?? "")
         }));
-        const sRows = (sRes.data ?? []).map((row: any) => ({
-          id: Number(row.id), title: String(row.title), prompt: String(row.prompt),
-          suggested_duration_seconds: Number(row.suggested_duration_seconds ?? 0),
-          follow_up_questions: Array.isArray(row.follow_up_questions) ? row.follow_up_questions.map(String) : [],
-          exam_part: Number(row.exam_part ?? 1)
+        const sRows = await Promise.all((sRes.data ?? []).map(async (row: any) => {
+          const imagePath = row.image_path ?? null;
+          let imageUrl = "";
+          if (imagePath && client) {
+            const { data } = await client.storage.from("exam-speaking-images").createSignedUrl(imagePath, 3600);
+            imageUrl = data?.signedUrl ?? "";
+          }
+          return {
+            id: Number(row.id), title: String(row.title), prompt: String(row.prompt),
+            suggested_duration_seconds: Number(row.suggested_duration_seconds ?? 0),
+            follow_up_questions: Array.isArray(row.follow_up_questions) ? row.follow_up_questions.map(String) : [],
+            exam_part: Number(row.exam_part ?? 1), image_path: imagePath, imageUrl
+          };
         }));
         if (!live) return;
         setListeningParts(lWithUrls);
@@ -619,6 +628,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <div className="mx-card"><h2><Mic size={18} style={{verticalAlign:"middle",marginRight:6}}/> Speaking</h2><p>{examType==="IELTS"?"3 part · 11–14 daqiqa":"4 qism · 15 daqiqa"}. Javoblaringizni ingliz tilida ayting va audio yozuvni boshlang. Matnli javoblar qo‘shimcha yordamchi yozuv hisoblanadi.</p></div>
         {speakingPrompts.map((task,index)=><div className="mx-card" key={task.id}>
           <h2>{task.title}</h2><p style={{whiteSpace:"pre-wrap",marginTop:8}}>{task.prompt}</p>
+          {examType==="CEFR"&&task.imageUrl&&<img src={task.imageUrl} alt={task.title+" rasmli topshirig‘i"} style={{width:"100%",maxHeight:320,objectFit:"contain",borderRadius:12,marginTop:10}}/>}
           {examType==="CEFR"&&cefrSpeakingTasks[index]?.follow_up_questions.map((question,i)=><p key={i} style={{marginTop:8}}>• {question}</p>)}
           <textarea className="mx-input" value={speakingAnswers[index]||""} onChange={(event)=>setSpeakingAnswers((old)=>old.map((answer,i)=>i===index?event.target.value:answer))} placeholder="Javobingizni yozing (audio javob ham yoziladi)…"/>
         </div>)}
