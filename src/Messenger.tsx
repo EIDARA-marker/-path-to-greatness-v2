@@ -151,6 +151,15 @@ export default function Messenger(){
   return()=>{mounted=false;authSub?.data.subscription.unsubscribe();};
  },[loadChats,loadStories]);
  useEffect(()=>{if(userId)void loadPublicChannels();},[userId,loadPublicChannels]);
+ useEffect(()=>{if(!supabaseClient||!userId)return;
+  const unreadChannel=supabaseClient.channel("messenger-unread-"+userId)
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{
+    const incoming=payload.new as Msg;
+    if(incoming.sender_id!==userId)void loadChats(userId);
+   }).subscribe();
+  return()=>{void supabaseClient?.removeChannel(unreadChannel);};
+ },[userId,loadChats]);
+
 
  useEffect(()=>{
   if(!supabaseClient||!userId)return;
