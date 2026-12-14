@@ -16,6 +16,8 @@ export default function AdminUsers(){
  const [plan,setPlan]=useState("keep");
  const [days,setDays]=useState("30");
  const [qc,setQc]=useState("");
+ const [dc,setDc]=useState("");
+ const [isSuperAdmin,setIsSuperAdmin]=useState(false);
  const [xp,setXp]=useState("");
  const [role,setRole]=useState("keep");
  const [reason,setReason]=useState("");
@@ -33,11 +35,12 @@ export default function AdminUsers(){
 
  const loadReserved=useCallback(async()=>{if(!supabaseClient)return;const {data,error}=await supabaseClient.rpc("list_admin_reserved_player_ids");if(error){setNotice("Maxsus ID zaxirasini yuklashda xatolik: "+error.message);return;}setReservedIds((data??[]) as {player_number:string;assigned_to:string|null}[]);},[]);
 
- useEffect(()=>{void search("");void loadReserved();},[search,loadReserved]);
+ useEffect(()=>{void search("");if(supabaseClient)void supabaseClient.rpc("current_user_is_super_admin").then(({data,error})=>setIsSuperAdmin(!error&&data===true));},[search]);
+ useEffect(()=>{if(isSuperAdmin)void loadReserved();},[isSuperAdmin,loadReserved]);
 
  const choose=(row:Row)=>{
   setSelected(row);setReservedId("");setPlan("keep");setRole("keep");
-  setDays("30");setQc("");setXp("");setReason("");
+  setDays("30");setQc("");setDc("");setXp("");setReason("");
   setNotice("");
  };
 
@@ -46,18 +49,19 @@ export default function AdminUsers(){
   const payload:Record<string,unknown>={p_user_id:selected.user_id,p_reason:reason.trim()||null};
   if(plan!=="keep"){payload.p_plan=plan;payload.p_plan_days=Number(days)||0;}
   if(Number(qc))payload.p_qc=Number(qc);
+  if(isSuperAdmin&&Number(dc))payload.p_dc=Number(dc);
   if(Number(xp))payload.p_xp=Number(xp);
-  if(role!=="keep")payload.p_role=role;
-  if(plan==="keep"&&role==="keep"&&!Number(qc)&&!Number(xp)){
+  if(isSuperAdmin&&role!=="keep")payload.p_role=role;
+  if(plan==="keep"&&role==="keep"&&!Number(qc)&&!(isSuperAdmin&&Number(dc))&&!Number(xp)){
    setNotice("Kamida bitta sovg‘a tanlang: Pro, QC, XP yoki rol.");
    return;
   }
   setBusy(true);setNotice("");
-  const {error}=await supabaseClient.rpc("admin_grant_user",payload);
+  const {error}=await supabaseClient.rpc("admin_grant_user_v2",payload);
   setBusy(false);
   if(error){setNotice("Berilmadi: "+error.message);return;}
   setNotice("Sovg‘a berildi: "+(selected.username||selected.email)+".");
-  setQc("");setXp("");setReason("");
+  setQc("");setDc("");setXp("");setReason("");
   await search(query);
  };
 
@@ -82,7 +86,7 @@ export default function AdminUsers(){
     <button className="lime" disabled={busy} onClick={()=>void search(query)}>Qidirish</button>
     <button style={ghost} disabled={busy} onClick={()=>{setQuery("");void search("");}}><RefreshCw size={16}/> Hammasi</button>
    </div>
-   <small>{rows.length} ta foydalanuvchi ko‘rsatildi</small>
+   <small>{rows.length} ta foydalanuvchi ko‘rsatildi · {isSuperAdmin?"Super Admin huquqlari":"Admin huquqlari"}</small>
   </div>
 
   {notice&&<div className="notice">{notice}</div>}
@@ -117,17 +121,19 @@ export default function AdminUsers(){
    {plan==="pro"&&<label style={{display:"grid",gap:5}}><span>Necha kun</span><input type="number" min={1} max={3650} value={days} onChange={e=>setDays(e.target.value)}/></label>}
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
     <label style={{display:"grid",gap:5,flex:1,minWidth:130}}><span>QC tanga</span><input type="number" value={qc} onChange={e=>setQc(e.target.value)} placeholder="masalan 500"/></label>
+    {isSuperAdmin&&<label style={{display:"grid",gap:5,flex:1,minWidth:130}}><span>DC tanga · Super Admin</span><input type="number" value={dc} onChange={e=>setDc(e.target.value)} placeholder="masalan 100"/></label>}
     <label style={{display:"grid",gap:5,flex:1,minWidth:130}}><span>XP ball</span><input type="number" value={xp} onChange={e=>setXp(e.target.value)} placeholder="masalan 1000"/></label>
    </div>
-   <label style={{display:"grid",gap:5}}><span>Rol</span>
+   {isSuperAdmin&&<label style={{display:"grid",gap:5}}><span>Rol</span>
     <select value={role} onChange={e=>setRole(e.target.value)}>
      <option value="keep">O‘zgartirmaslik</option>
      <option value="admin">Admin qilish</option>
      <option value="moderator">Moderator qilish</option>
      <option value="user">Admin huquqini olish</option>
     </select>
-   </label>
+   </label>}
    <label style={{display:"grid",gap:5}}><span>Izoh (ixtiyoriy)</span><input value={reason} onChange={e=>setReason(e.target.value)} placeholder="Masalan: konkurs g‘olibi"/></label>
+   {isSuperAdmin&&(
    <div style={{display:"grid",gap:8,padding:12,border:"1px solid #6655a055",borderRadius:12}}>
     <b>Admin maxsus Player ID zaxirasi</b>
     <small>Bu ID'lar Shop'da sotilmaydi. Faqat Admin tanlagan foydalanuvchiga beriladi.</small>
@@ -136,7 +142,8 @@ export default function AdminUsers(){
      {reservedIds.map(item=><option key={item.player_number} value={item.player_number} disabled={!!item.assigned_to&&item.assigned_to!==active.user_id}>{item.player_number}{item.assigned_to?(item.assigned_to===active.user_id?" · shu foydalanuvchida":" · band"):" · bo‘sh"}</option>)}
     </select>
     <button style={ghost} disabled={busy||!reservedId} onClick={()=>void assignPlayerId()}><ShieldCheck size={15}/> Maxsus ID berish</button>
-   </div>
+   </div>   )}
+
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
     <button className="lime" disabled={busy} onClick={()=>void grant()}><ShieldCheck size={16}/> {busy?"Berilmoqda…":"Sovg‘ani berish"}</button>
     <button style={ghost} onClick={()=>setSelected(null)}>Bekor qilish</button>
