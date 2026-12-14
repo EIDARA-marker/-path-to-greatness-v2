@@ -106,11 +106,12 @@ export default function SkillsPractice({mode,onBack}:Props){
   setBusy(true);setNotice("");let submissionId:number|null=null;let audioSaved=false;let audioWarning="";
   try{
    submissionId=await saveSpeakingSubmission(Number.isFinite(Number(task.id))?Number(task.id):null,task.title,transcript);
+   let audioPath:string|undefined;
    if(audioBlob.current){
-    try{await uploadSpeakingRecording(submissionId,audioBlob.current,seconds*1000);audioSaved=true;}
+    try{audioPath=await uploadSpeakingRecording(submissionId,audioBlob.current,seconds*1000);audioSaved=true;}
     catch(error:any){audioWarning=" Audio yozuvi bazaga yuklanmadi: "+(error?.message??"Noma’lum xato");}
    }
-   const result=await requestSpeakingFeedback(submissionId,task.prompt,transcript);
+   const result=await requestSpeakingFeedback(submissionId,task.prompt,transcript,audioPath);
    setFeedback(result);
    setNotice(audioWarning
     ?"Matn va AI feedback saqlandi, ammo audio saqlanmadi."+audioWarning
