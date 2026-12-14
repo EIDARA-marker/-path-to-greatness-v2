@@ -67,7 +67,7 @@ const READING = {
 
 const WRITING = {
   prompt:
-    "Some people believe that university education should be free for all students, regardless of their family income. Others think students should pay at least part of the cost themselves.\n\nDiscuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+    "Some people believe that online learning will eventually replace traditional classroom education. To what extent do you agree or disagree?\n\nGive reasons for your answer and include relevant examples from your knowledge or experience.",
   minWords: 250
 };
 
