@@ -319,7 +319,7 @@ export default function Messenger(){
  };
  const blockUser=async()=>{
   if(!supabaseClient||!active?.other)return;
-  if(!window.confirm(active.other.display_name+" foydalanuvchisini bloklaysizmi?"))return;
+  if(!window.confirm(nickname(active.other)+" foydalanuvchisini bloklaysizmi?"))return;
   const {error}=await supabaseClient.from("user_blocks").upsert({blocker_id:userId,blocked_id:active.other.id},{onConflict:"blocker_id,blocked_id"});
   if(error)setNotice(error.message);else{setNotice("Foydalanuvchi bloklandi.");setActive(null);await loadChats(userId);}
  };
@@ -337,7 +337,7 @@ export default function Messenger(){
  };
  const saveProfile=async()=>{
   if(!supabaseClient||!profileView||profileView.id!==userId)return;
-  const username=profileUsernameDraft.trim().replace(/^@/,"").toLowerCase();
+  const username=profileUsernameDraft.trim().replace(/^@/,"").toLowerCase().replace(/\s+/g,"_");
   const display_name=username;
   if(!/^[a-z0-9_]{3,24}$/.test(username)){setNotice("Nickname 3–24 belgidan iborat bo‘lsin: a–z, 0–9 yoki _.");return;}
   setBusy(true);setNotice("");
