@@ -133,7 +133,7 @@ export default function AdminUsers(){
     <small>Bu ID'lar Shop'da sotilmaydi. Faqat Admin tanlagan foydalanuvchiga beriladi.</small>
     <select value={reservedId} onChange={e=>setReservedId(e.target.value)}>
      <option value="">Maxsus ID tanlang…</option>
-     {reservedIds.map(item=><option key={item.player_number} value={item.player_number} disabled={!!item.assigned_to&&item.assigned_to!==selected.user_id}>{item.player_number}{item.assigned_to?(item.assigned_to===selected.user_id?" · shu foydalanuvchida":" · band"):" · bo‘sh"}</option>)}
+     {reservedIds.map(item=><option key={item.player_number} value={item.player_number} disabled={!!item.assigned_to&&item.assigned_to!==active.user_id}>{item.player_number}{item.assigned_to?(item.assigned_to===active.user_id?" · shu foydalanuvchida":" · band"):" · bo‘sh"}</option>)}
     </select>
     <button style={ghost} disabled={busy||!reservedId} onClick={()=>void assignPlayerId()}><ShieldCheck size={15}/> Maxsus ID berish</button>
    </div>
