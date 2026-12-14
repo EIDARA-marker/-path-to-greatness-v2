@@ -33,7 +33,7 @@ const configs:Config[]=[
  {key:"answerKeys",label:"Test javob kalitlari",table:"quiz_answer_keys",order:"question_id",titleField:"question_id",idField:"question_id",fields:[
   {key:"question_id",label:"Savol ID",kind:"number",required:true},{key:"accepted_answers",label:"Qabul qilinadigan javoblar (JSON array)",kind:"json",required:true},{key:"explanation_uz",label:"Javob izohi",kind:"textarea"}]}
 ];
-function blankFor(config:Config){return Object.fromEntries(config.fields.map(f=>[f.key,f.kind==="json"?"[]":f.kind==="boolean"?false:""]));}
+function blankFor(config:Config){return Object.fromEntries(config.fields.map(f=>[f.key,f.kind==="json"?"[]":f.kind==="boolean"?false:f.kind==="select"?(f.options?.[0]??""):""]));}
 export default function AdminPanel(){
  const [allowed,setAllowed]=useState(false),[checking,setChecking]=useState(true),[section,setSection]=useState(configs[0].key);
  const [rows,setRows]=useState<any[]>([]),[form,setForm]=useState<Record<string,any>>({}),[editing,setEditing]=useState<string|number|null>(null);
