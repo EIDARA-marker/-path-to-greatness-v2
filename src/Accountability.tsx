@@ -17,7 +17,7 @@ function minutesFor(goal:number,weight:number){return Math.round(goal*weight/100
 function completedDay(row:Checkin|undefined){return TASKS.every(t=>row?.completed_tasks?.includes(t.id));}
 function dateLabel(date:string){return new Date(date+"T12:00:00").toLocaleDateString("uz-UZ",{day:"numeric",month:"short"});}
 
-export default function Accountability(){
+export default function Accountability({onBack}:{onBack?:()=>void}){
  const [userId,setUserId]=useState<string|null>(null);
  const [goal,setGoal]=useState<Goal>(DEFAULT_GOAL);
  const [checkins,setCheckins]=useState<Checkin[]>([]);
@@ -74,7 +74,7 @@ export default function Accountability(){
  if(loading)return <div className="content narrow"><p>Shaxsiy reja yuklanmoqda…</p></div>;
  if(!userId)return <div className="content narrow"><div style={card}><Target size={26}/><h2>Shaxsiy nazorat</h2><p style={muted}>{notice}</p></div></div>;
  return <div className="content narrow" style={{display:"grid",gap:16,paddingBottom:36}}>
-  <div><button className="back" onClick={()=>window.history.length>1?window.history.back():undefined}>‹ Orqaga</button><small className="limeText">LVLUP · ACCOUNTABILITY</small><h1>Kunlik intizom</h1><p className="sub">Rejani belgilang, bajarganingizni qayd eting va davomiyligingizni kuzating.</p></div>
+  <div><button className="back" onClick={()=>onBack?.()}>‹ Orqaga</button><small className="limeText">LVLUP · ACCOUNTABILITY</small><h1>Kunlik intizom</h1><p className="sub">Rejani belgilang, bajarganingizni qayd eting va davomiyligingizni kuzating.</p></div>
   <section style={{...card,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10}}>
    <div><Flame color="#f59e0b"/><h2 style={{margin:"8px 0 2px"}}>{streak}</h2><small style={muted}>Kunlik seriya</small></div>
    <div><CalendarCheck color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{weekly.filter(x=>x.complete).length}/7</h2><small style={muted}>Oxirgi 7 kun</small></div>
