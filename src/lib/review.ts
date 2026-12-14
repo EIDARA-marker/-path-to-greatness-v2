@@ -19,29 +19,6 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError)throw userError;
   if(!user)return [];
-  const {data:queue,error}=await supabaseClient.from("review_queue")
-    .select("id,item_type,item_id,due_at,interval_days,repetitions")
-    .eq("user_id",user.id).lte("due_at",new Date().toISOString()).order("due_at").limit(30);
-  if(error)throw error;
-  const rows=queue??[];
-  const vocabIds=rows.filter(x=>x.item_type==="vocabulary").map(x=>x.item_id);
-  const grammarIds=rows.filter(x=>x.item_type==="grammar").map(x=>x.item_id);
-  const [vocab,grammar]=await Promise.all([
-    vocabIds.length?supabaseClient.from("vocab_words").select("id,word,translation_uz,example_en").in("id",vocabIds):Promise.resolve({data:[],error:null}),
-    grammarIds.length?supabaseClient.from("grammar_topics").select("id,title,explanation_uz").in("id",grammarIds):Promise.resolve({data:[],error:null}),
-  ]);
-  if(vocab.error)throw vocab.error;
-  if(grammar.error)throw grammar.error;
-  const words=new Map((vocab.data??[]).map(x=>[x.id,x]));
-  const topics=new Map((grammar.data??[]).map(x=>[x.id,x]));
-  const legacyCards:ReviewCard[] = rows.flatMap(row=>{
-    if(row.item_type==="vocabulary"){
-      const item=words.get(row.item_id);if(!item)return [];
-      return [{...row,prompt:item.word,answer:item.translation_uz||"Tarjima kiritilmagan",detail:item.example_en||"",review_source:"legacy"} as ReviewCard];
-    }
-    const item=topics.get(row.item_id);if(!item)return [];
-    return [{...row,prompt:item.title,answer:item.explanation_uz||"Izoh kiritilmagan",detail:"Grammar topic",review_source:"legacy"} as ReviewCard];
-  });
   const {data:unified,error:unifiedError}=await supabaseClient.from("learning_review_items")
     .select("id,skill,source_id,due_at,interval_days,repetitions,prompt,answer,explanation")
     .eq("user_id",user.id).is("resolved_at",null).lte("due_at",new Date().toISOString())
@@ -53,7 +30,7 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
     prompt:row.prompt,answer:row.answer,detail:row.explanation??"",
     review_source:"unified",source_id:row.source_id,
   }));
-  return [...legacyCards,...unifiedCards].sort((a,b)=>Date.parse(a.due_at)-Date.parse(b.due_at)).slice(0,30);
+  return unifiedCards.sort((a,b)=>Date.parse(a.due_at)-Date.parse(b.due_at)).slice(0,30);
 }
 
 export async function gradeReviewCard(card:ReviewCard,rating:"again"|"hard"|"good"|"easy"):Promise<void>{
