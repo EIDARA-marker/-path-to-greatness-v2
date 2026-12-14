@@ -133,7 +133,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
 
   const speakingPrompts = useMemo(() => {
     if (examType === "CEFR") return cefrSpeakingTasks.map((task) => ({ title: task.title, prompt: task.prompt, id: task.id, imageUrl: task.imageUrl }));
-    return IELTS_SPEAKING.map((task, index) => ({ title: task.title, prompt: task.prompt, id: index + 1 }));
+    return IELTS_SPEAKING.map((task, index) => ({ title: task.title, prompt: task.prompt, id: index + 1, imageUrl: "" }));
   }, [examType, cefrSpeakingTasks]);
 
   const bankReady = useMemo(() => {
@@ -146,7 +146,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     const speakingImagesReady = examType === "IELTS" || cefrSpeakingTasks.filter((task) => task.exam_part === 2 || task.exam_part === 3).every((task) => Boolean(task.image_path && task.imageUrl));
     return listeningTotal === targetQuestions && readingTotal === targetQuestions &&
       readingParts.length === requiredReadingParts && allAudioAuthentic && writingReady && speakingReady && speakingImagesReady;
-  }, [examType, listeningParts, readingParts, listeningTotal, readingTotal, targetQuestions, selectedWritingTasks, speakingPrompts]);
+  }, [examType, listeningParts, readingParts, listeningTotal, readingTotal, targetQuestions, selectedWritingTasks, speakingPrompts, cefrSpeakingTasks]);
 
   useEffect(() => {
     let live = true;
@@ -529,7 +529,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
               <AlertTriangle size={16}/>
               <span>{bankReady
                 ? "Savollar, topshiriqlar va haqiqiy audioyozuvlar tayyor. Imtihonni boshlashingiz mumkin."
-                : "Imtihon hali boshlashga tayyor emas. Listening va Reading savollari tekshirildi; haqiqiy audioyozuvlar, barcha qismlar yoki topshiriqlardan biri yetishmayapti. Admin paneldagi Listening bo‘limida audio fayllarni yuklash va kontentni to‘ldirish kerak."}</span>
+                : "Imtihon hali boshlashga tayyor emas. Listening va Reading savollari tekshirildi; haqiqiy audioyozuvlar, Speaking rasmli materiallari yoki boshqa topshiriqlardan biri yetishmayapti. Admin paneldagi Listening bo‘limida audio fayllarni yuklash va kontentni to‘ldirish kerak."}</span>
             </div>
           )}
           <div className="mx-actions">
