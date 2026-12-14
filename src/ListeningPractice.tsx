@@ -3,6 +3,7 @@ import { ArrowLeft, Headphones, Pause, Play, RotateCcw, Square, Volume2, CheckCi
 import { logMistake } from "./lib/mistakes";
 import { saveLearningAttempt } from "./lib/progress";
 import { supabaseClient } from "./lib/supabase";
+import { createActiveStudyTimer } from "./lib/studyTimer";
 
 type Question = { q: string; choices: string[]; answer: number; explanationUz: string };
 type Task = { id: string; level: string; title: string; transcript: string; questions: Question[]; voiceLocale?: string; guidanceUz?: string };
@@ -95,6 +96,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
   const [databaseTasks, setDatabaseTasks] = useState<Task[] | null>(null);
   const [contentNotice, setContentNotice] = useState("");
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const studyTimerRef = useRef<ReturnType<typeof createActiveStudyTimer> | null>(null);
 
   useEffect(() => {
     return () => {
@@ -133,6 +135,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
 
   const openTask = (t: Task) => {
     stop();
+    studyTimerRef.current?.finish();
+    studyTimerRef.current = createActiveStudyTimer();
     setTask(t);
     setAnswers({});
     setDone(false);
@@ -143,6 +147,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
 
   const reset = () => {
     stop();
+    studyTimerRef.current?.finish();
+    studyTimerRef.current = null;
     setTask(null);
     setAnswers({});
     setDone(false);
@@ -178,6 +184,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
     );
 
   const check = async () => {
+    const durationSeconds = studyTimerRef.current?.finish() ?? 0;
+    studyTimerRef.current = null;
     setDone(true);
     setNotice("");
     const mistakes: Array<Record<string, unknown>> = [];
@@ -202,6 +210,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
         score: task.questions.length ? (score / task.questions.length) * 100 : 0,
         correctCount: score,
         questionCount: task.questions.length,
+        durationSeconds,
         response: { answers },
         mistakes,
         metadata: { title: task.title, level: task.level, audioMode: "browser-speech-synthesis" },

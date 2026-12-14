@@ -354,6 +354,7 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
         score,
         correctCount: ok.filter(Boolean).length,
         questionCount: targetWords.length,
+        durationSeconds: Math.max(0, Math.floor(voice.seconds)),
         response: { transcript: voice.transcript, targetText: line.text, matchedWords: ok, heardWords: heard },
         metadata: { activity: "shadowing", accent: accent.label, cefrLevel: line.level },
       });

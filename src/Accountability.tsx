@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useState,type CSSProperties} from "react";
-import {CalendarCheck,Clock3,Flame,Target,BookOpen,PenLine,Headphones,RotateCcw,CheckCircle2,AlertCircle,Save} from "lucide-react";
+import {CalendarCheck,Clock3,Target,BookOpen,PenLine,Headphones,RotateCcw,CheckCircle2,AlertCircle,Save} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 
 type Goal={daily_minutes:number;study_days:number;target_band:string};
@@ -31,7 +31,6 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
  const done=todayRow?.completed_tasks??[];
  const allDone=TASKS.every(t=>done.includes(t.id));
  const weekly=useMemo(()=>Array.from({length:7},(_,i)=>{const date=shiftDate(today,i-6);const row=checkinMap.get(date);return {date,count:row?.completed_tasks?.length??0,complete:completedDay(row)};}),[checkinMap,today]);
- const streak=useMemo(()=>{let cursor=allDone?today:shiftDate(today,-1);let n=0;for(let i=0;i<366;i++){const row=checkinMap.get(cursor);if(!completedDay(row))break;n++;cursor=shiftDate(cursor,-1);}return n;},[allDone,checkinMap,today]);
  const load=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);setNotice("Serverga ulanish sozlanmagan.");return;}
   setLoading(true);

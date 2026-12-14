@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
 import { supabaseClient } from "./lib/supabase";
+import { createActiveStudyTimer } from "./lib/studyTimer";
 import {
   saveWritingSubmission, requestWritingFeedback, saveSpeakingSubmission,
   uploadSpeakingRecording, requestSpeakingFeedback
@@ -91,6 +92,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [isFullExam, setIsFullExam] = useState(false);
   const ttsUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const startedAtRef = useRef<number | null>(null);
+  const studyTimerRef = useRef<ReturnType<typeof createActiveStudyTimer> | null>(null);
   const savedRef = useRef(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -366,6 +368,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     setIsFullExam(bankReady);
     savedRef.current = false;
     startedAtRef.current = Date.now();
+    studyTimerRef.current?.finish();
+    studyTimerRef.current = createActiveStudyTimer();
     setLAnswers({});
     setRAnswers({});
     setListeningPartIndex(0);
@@ -386,6 +390,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const cancelExam = () => {
     void stopSpeakingRecording();
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    studyTimerRef.current?.finish();
+    studyTimerRef.current = null;
     setStage("intro");
     setSeconds(0);
     setRecordingNotice("");
@@ -451,7 +457,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
         if (userError) throw userError;
         if (!user) throw new Error("Natijani hisobga saqlash uchun tizimga kiring.");
-        const elapsed = startedAtRef.current ? Math.max(0, Math.floor((Date.now() - startedAtRef.current) / 1000)) : 0;
+        const elapsed = studyTimerRef.current?.finish() ?? 0;
+        studyTimerRef.current = null;
         const writingResults = selectedWritingTasks.map((task) => ({
           task_id: task.id, title: task.title, word_count: countWords(writingAnswers[task.id] || ""),
           min_words: task.min_words, max_words: task.max_words

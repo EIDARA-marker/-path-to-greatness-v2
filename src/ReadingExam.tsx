@@ -1,4 +1,4 @@
-import {lazy,Suspense,useEffect,useMemo,useState} from "react";
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,Clock,CheckCircle2,XCircle,Trophy,FileText,ChevronRight,ChevronLeft} from "lucide-react";
 import mock5 from "./data/readingMocks5.json";
 import mock6 from "./data/readingMocks6.json";
@@ -9,6 +9,7 @@ import mock10 from "./data/readingMocks10.json";
 import "./reading-exam.css";
 import {logMistake} from "./lib/mistakes";
 import {saveReadingAttempt} from "./lib/progress";
+import {createActiveStudyTimer} from "./lib/studyTimer";
 
 export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];answer:string};
 export type ExamPart={number:number;title:string;instruction:string;passage?:string;optionsTitle?:string;options?:{key:string;text:string}[];texts?:{key:string;title:string;body:string}[];items:ExamItem[]};
@@ -44,6 +45,7 @@ export default function ReadingExam({onBack}:Props){
  const [submitted,setSubmitted]=useState(false);
  const [remaining,setRemaining]=useState(0);
  const [practice,setPractice]=useState(false);
+ const studyTimerRef=useRef<ReturnType<typeof createActiveStudyTimer>|null>(null);
 
  if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
 
@@ -59,6 +61,8 @@ export default function ReadingExam({onBack}:Props){
  },[active,submitted]);
 
  const start=(mock:ExamMock)=>{
+  studyTimerRef.current?.finish();
+  studyTimerRef.current=createActiveStudyTimer();
   setActive(mock);setPartIndex(0);setAnswers({});setSubmitted(false);
   setRemaining(mock.durationMin*60);
   if(typeof window!=="undefined")window.scrollTo({top:0,behavior:"smooth"});
@@ -83,8 +87,10 @@ export default function ReadingExam({onBack}:Props){
    const correctAnswer=String(item.answer).split("|")[0];
    logMistake({source:"Reading imtihoni",level:"Multilevel",question:item.text,options:item.choices,answer:correctAnswer,picked:given,explanationUz:part.title+" · To‘g‘ri javob: "+correctAnswer});
   }));
-  void saveReadingAttempt(String(active.id),score.percent).catch(error=>console.warn("Reading natijasini saqlab bo‘lmadi",error));
- },[submitted,active,answers,score.percent]);
+  const durationSeconds=studyTimerRef.current?.finish()??Math.max(0,active.durationMin*60-remaining);
+  studyTimerRef.current=null;
+  void saveReadingAttempt(String(active.id),score.percent,{durationSeconds,metadata:{activity:"reading_mock",title:active.title}}).catch(error=>console.warn("Reading natijasini saqlab bo‘lmadi",error));
+ },[submitted,active,answers,score.percent,remaining]);
 
  if(!active)return <div className="rex-hub">
   <div className="rex-hub-head">
@@ -151,7 +157,7 @@ export default function ReadingExam({onBack}:Props){
  return <div className="rex-run">
   <header className="rex-bar">
    <div className="rex-bar-left">
-    <button className="rex-back" onClick={()=>{setActive(null);setAnswers({});}}><ArrowLeft size={16}/> Chiqish</button>
+    <button className="rex-back" onClick={()=>{studyTimerRef.current?.finish();studyTimerRef.current=null;setActive(null);setAnswers({});}}><ArrowLeft size={16}/> Chiqish</button>
     <div><small>MULTILEVEL · READING</small><b>{active.title}</b></div>
    </div>
    <div className="rex-bar-right">

@@ -8,6 +8,7 @@ export async function saveLessonProgress(
   lessonId: string,
   status: LessonStatus,
   score?: number,
+  durationSeconds?: number,
 ): Promise<void> {
   const numericLessonId = Number(lessonId);
   if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan. Natija saqlanmadi.");
@@ -47,6 +48,7 @@ export async function saveLessonProgress(
       skill: lessonKind,
       sourceId: String(numericLessonId),
       score: typeof score === "number" ? score : null,
+      durationSeconds,
       metadata: { lessonId: numericLessonId, activity: "lesson_completion" },
     });
     const lessonResult = lessonKind === "vocabulary"
@@ -77,6 +79,7 @@ export async function saveReadingAttempt(
     response?: Record<string, unknown>;
     mistakes?: unknown[];
     metadata?: Record<string, unknown>;
+    durationSeconds?: number;
   },
 ): Promise<void> {
   if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan. Natija saqlanmadi.");
@@ -98,11 +101,12 @@ export async function saveReadingAttempt(
     questionCount: details?.questionCount ?? null,
     response: details?.response ?? {},
     mistakes: details?.mistakes ?? [],
+    durationSeconds: details?.durationSeconds,
     metadata: { taskId, ...(details?.metadata ?? {}) },
   });
 }
 
-export async function saveWritingSubmission(taskId: number, responseText: string): Promise<number> {
+export async function saveWritingSubmission(taskId: number, responseText: string, durationSeconds?: number): Promise<number> {
   if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
@@ -119,14 +123,14 @@ export async function saveWritingSubmission(taskId: number, responseText: string
   if (error) throw error;
   const submissionId = Number(data.id);
   try {
-    await saveLearningAttempt({ skill: "writing", sourceId: String(submissionId), response: { responseText: cleanText }, metadata: { taskId, wordCount } });
+    await saveLearningAttempt({ skill: "writing", sourceId: String(submissionId), response: { responseText: cleanText }, durationSeconds, metadata: { taskId, wordCount } });
   } catch (progressError) {
     console.warn("Writing progress event could not be saved", progressError);
   }
   return submissionId;
 }
 
-export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string):Promise<number>{
+export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string,durationSeconds?:number):Promise<number>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError)throw userError;
@@ -137,7 +141,7 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
   if(error)throw error;
   const submissionId = Number(data.id);
   try {
-    await saveLearningAttempt({ skill: "speaking", sourceId: String(submissionId), response: { transcript: cleanText }, metadata: { promptId, promptTitle } });
+    await saveLearningAttempt({ skill: "speaking", sourceId: String(submissionId), response: { transcript: cleanText }, durationSeconds, metadata: { promptId, promptTitle } });
   } catch (progressError) {
     console.warn("Speaking progress event could not be saved", progressError);
   }

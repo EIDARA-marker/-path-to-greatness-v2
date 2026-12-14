@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { saveLearningAttempt } from "./lib/progress";
+import { createActiveStudyTimer } from "./lib/studyTimer";
 import { logMistake } from "./lib/mistakes";
 import { ArrowLeft, CheckCircle2, RotateCcw, Trophy, XCircle } from "lucide-react";
 
@@ -104,6 +105,11 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
   const [done, setDone] = useState(false);
   const [saveNotice, setSaveNotice] = useState("");
   const attemptSavedRef = useRef(false);
+  const studyTimerRef = useRef<ReturnType<typeof createActiveStudyTimer> | null>(null);
+  useEffect(() => {
+    studyTimerRef.current = createActiveStudyTimer();
+    return () => { studyTimerRef.current?.finish(); studyTimerRef.current = null; };
+  }, []);
   const quiz = useMemo(() => buildQuiz(), [seed]);
 
   const stats = useMemo(() => {
@@ -125,6 +131,8 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
   }, [stats]);
 
   const restart = () => {
+    studyTimerRef.current?.finish();
+    studyTimerRef.current = createActiveStudyTimer();
     attemptSavedRef.current = false;
     setSaveNotice("");
     setSeed((s) => s + 1);
@@ -152,6 +160,8 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
       attemptSavedRef.current = true;
       void (async () => {
         const correctCount = quiz.filter((item, i) => answers[i] === item.answer).length;
+        const durationSeconds = studyTimerRef.current?.finish() ?? 0;
+        studyTimerRef.current = null;
         try {
           await saveLearningAttempt({
             skill: "grammar",
@@ -159,6 +169,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
             score: Math.round((correctCount / quiz.length) * 100),
             correctCount,
             questionCount: quiz.length,
+            durationSeconds,
             response: { answers, questions: quiz.map((item, i) => ({ level: item.level, question: item.q, picked: answers[i] === undefined ? null : item.options[answers[i]], answer: item.options[item.answer] })) },
             metadata: { assessmentType: "placement_test", estimatedLevel: result, byLevel: stats },
           });

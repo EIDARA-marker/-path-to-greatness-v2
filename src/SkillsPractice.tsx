@@ -3,6 +3,7 @@ import bank from "./data/examSkillsBank.json";
 import {saveSpeakingSubmission,requestSpeakingFeedback,saveReadingAttempt,uploadSpeakingRecording} from "./lib/progress";
 import {logMistake} from "./lib/mistakes";
 import {supabaseClient} from "./lib/supabase";
+import {createActiveStudyTimer} from "./lib/studyTimer";
 import {ArrowLeft,Mic,Square,Volume2,CheckCircle2,RotateCcw,Send,BookOpen,Clock,ChevronRight} from "lucide-react";
 
 type Props={mode:"Reading"|"Speaking";onBack:()=>void};
@@ -29,6 +30,7 @@ export default function SkillsPractice({mode,onBack}:Props){
  const audioBlob=useRef<Blob|null>(null);
  const recognition=useRef<any>(null);
  const timer=useRef<any>(null);
+ const studyTimerRef=useRef<ReturnType<typeof createActiveStudyTimer>|null>(null);
 
  useEffect(()=>{
   let active=true;
@@ -71,7 +73,7 @@ export default function SkillsPractice({mode,onBack}:Props){
   setRecording(false);
  };
  const reset=()=>{
-  stop();audioBlob.current=null;chunks.current=[];
+  stop();studyTimerRef.current?.finish();studyTimerRef.current=null;audioBlob.current=null;chunks.current=[];
   setTask(null);setAnswers({});setDone(false);setTranscript("");setNotice("");setFeedback("");setAudioUrl("");setSeconds(0);
  };
  const start=async()=>{
@@ -105,7 +107,8 @@ export default function SkillsPractice({mode,onBack}:Props){
   if(!task||!transcript.trim())return;
   setBusy(true);setNotice("");let submissionId:number|null=null;let audioSaved=false;let audioWarning="";
   try{
-   submissionId=await saveSpeakingSubmission(Number.isFinite(Number(task.id))?Number(task.id):null,task.title,transcript);
+   const durationSeconds=studyTimerRef.current?.finish()??0;studyTimerRef.current=null;
+   submissionId=await saveSpeakingSubmission(Number.isFinite(Number(task.id))?Number(task.id):null,task.title,transcript,durationSeconds);
    let audioPath:string|undefined;
    if(audioBlob.current){
     try{audioPath=await uploadSpeakingRecording(submissionId,audioBlob.current,seconds*1000);audioSaved=true;}
@@ -134,9 +137,10 @@ export default function SkillsPractice({mode,onBack}:Props){
    return right;
   }).length;
   const score=Math.round(correct/task.questions.length*100);
+  const durationSeconds=studyTimerRef.current?.finish()??0;studyTimerRef.current=null;
   setDone(true);setNotice("");
   try{
-   await saveReadingAttempt(String(task.id),score,{correctCount:correct,questionCount:task.questions.length,response:{answers},mistakes,metadata:{title:task.title,level:task.level}});
+   await saveReadingAttempt(String(task.id),score,{correctCount:correct,questionCount:task.questions.length,durationSeconds,response:{answers},mistakes,metadata:{title:task.title,level:task.level}});
    setNotice("Reading natijasi saqlandi va xatolar Review tizimiga yuborildi.");
   }catch(error:any){setNotice("Natija ko‘rsatildi, ammo hisobingizga saqlanmadi: "+(error?.message??"Noma’lum xato"));}
  };
@@ -146,7 +150,7 @@ export default function SkillsPractice({mode,onBack}:Props){
   <div className="skills-heading"><small className="limeText">{mode.toUpperCase()} · CEFR</small><h1>{mode==="Reading"?"Reading — o‘qib tushunish":"Speaking — gapirish mashqi"}</h1><p>{mode==="Reading"?"Matnni o‘qing, savollarga javob bering va natijani ko‘ring.":"O‘zingiz mavzu tanlang, mikrofon yoki matn orqali javob bering."}</p></div>
   {contentNotice&&<div className="notice">{contentNotice}</div>}
   <div className="tabs">{["All","A2","B1","B2","C1"].map(value=><button key={value} className={level===value?"sel":""} onClick={()=>setLevel(value)}>{value==="All"?"Barcha daraja":value}</button>)}</div>
-  <div className="skills-task-grid">{items.map((item:any)=><button className="skills-task-card" key={item.id} onClick={()=>{reset();setTask(item);}}><span className="skill-task-icon">{mode==="Reading"?<BookOpen/>:<Mic/>}</span><small>{item.level} · {mode.toUpperCase()}</small><h3>{item.title}</h3><p>{mode==="Reading"?(item.passage??"").slice(0,130)+"…":item.prompt}</p><b>{mode==="Reading"?(item.questions?.length??0)+" ta savol":(item.durationSec??60)+" soniya"} <ChevronRight size={16}/></b></button>)}</div>
+  <div className="skills-task-grid">{items.map((item:any)=><button className="skills-task-card" key={item.id} onClick={()=>{reset();studyTimerRef.current=createActiveStudyTimer();setTask(item);}}><span className="skill-task-icon">{mode==="Reading"?<BookOpen/>:<Mic/>}</span><small>{item.level} · {mode.toUpperCase()}</small><h3>{item.title}</h3><p>{mode==="Reading"?(item.passage??"").slice(0,130)+"…":item.prompt}</p><b>{mode==="Reading"?(item.questions?.length??0)+" ta savol":(item.durationSec??60)+" soniya"} <ChevronRight size={16}/></b></button>)}</div>
   {!items.length&&<div className="notice">Bu darajada topshiriq yo‘q.</div>}
  </div>;
 

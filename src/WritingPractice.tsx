@@ -1,8 +1,9 @@
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,BookOpen,CheckCircle2,FileText,PenLine,Send} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 import {saveWritingSubmission,requestWritingFeedback} from "./lib/progress";
 import {resolvePublishedTaskId} from "./lib/learningMetrics.js";
+import {createActiveStudyTimer} from "./lib/studyTimer";
 import examSkills from "./data/examSkillsBank.json";
 
 type Track="CEFR"|"IELTS";
@@ -25,6 +26,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
  const [databaseTasks,setDatabaseTasks]=useState<any[]|null>(null);
  const [tasksLoading,setTasksLoading]=useState(true);
  const [taskLoadNotice,setTaskLoadNotice]=useState("");
+ const studyTimerRef=useRef<ReturnType<typeof createActiveStudyTimer>|null>(null);
 
  useEffect(()=>{
   let active=true;
@@ -58,6 +60,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    :source.filter((t:any)=>t.taskType==="IELTS");
  },[track,level,databaseTasks]);
  const task=tasks.find((t:any)=>String(t.id)===taskId)??tasks[0];
+ useEffect(()=>{studyTimerRef.current?.finish();studyTimerRef.current=createActiveStudyTimer();return()=>{studyTimerRef.current?.finish();studyTimerRef.current=null;};},[taskId,track]);
  const count=answer.trim()?answer.trim().split(/\s+/).filter(Boolean).length:0;
  useEffect(()=>{
   if(!tasks.length){setTaskId("");return;}
@@ -78,11 +81,13 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   setBusy(true);setNotice("");setFeedback("");
   let submissionId:number|null=null;
   try{
-   submissionId=await saveWritingSubmission(resolvedTaskId,answer);
+   const durationSeconds=studyTimerRef.current?.finish()??0;studyTimerRef.current=null;
+   submissionId=await saveWritingSubmission(resolvedTaskId,answer,durationSeconds);
    setNotice("Javob bazaga saqlandi. AI tekshiruvi boshlanmoqda...");
    const result=await requestWritingFeedback(submissionId,task.prompt,answer,task.kind??(track==="IELTS"?"IELTS Writing":"CEFR Writing"));
    setFeedback(result);setNotice("Javob va AI feedback bazaga saqlandi.");setSubmitted(true);
   }catch(e:any){
+   if(submissionId===null)studyTimerRef.current=createActiveStudyTimer();
    setNotice(submissionId!==null
     ?"Javob saqlandi, lekin AI tekshiruvida xatolik: "+(e?.message??"Noma’lum xato")
     :(e?.message??"Yuborishda xatolik yuz berdi."));
