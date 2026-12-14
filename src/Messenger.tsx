@@ -7,7 +7,7 @@ type Chat = { id:string; type:"direct"|"group"|"channel"; title:string|null; las
 type Msg = { id:string; conversation_id:string; sender_id:string; body:string; message_type:string; created_at:string; edited_at:string|null; deleted_at:string|null; reply_to_id?:string|null };
 type Story = { id:string; user_id:string; media_path:string; media_type:"image"|"video"; caption:string; expires_at:string; profile?:Profile };
 
-const nickname=(profile?:Profile|null,fallback="Foydalanuvchi")=>profile?.username?.trim()||profile?.display_name?.trim()||fallback;
+const nickname=(profile?:Pick<Profile,"username"|"display_name">|null,fallback="Foydalanuvchi")=>profile?.username?.trim()||profile?.display_name?.trim()||fallback;
 
 export default function Messenger(){
  const [userId,setUserId]=useState("");
