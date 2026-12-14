@@ -79,8 +79,11 @@ const SPEAKING = {
 
 const STAGES = ["intro", "listening", "reading", "writing", "speaking", "result"] as const;
 type Stage = (typeof STAGES)[number];
-const SECTION_SECONDS: Record<Stage, number> = { intro: 0, listening: 15 * 60, reading: 20 * 60, writing: 30 * 60, speaking: 10 * 60, result: 0 };
-const TOTAL_MINUTES = 75;
+const IELTS_SECTION_SECONDS: Record<Stage, number> = { intro: 0, listening: 30 * 60, reading: 60 * 60, writing: 60 * 60, speaking: 13 * 60, result: 0 };
+const CEFR_SECTION_SECONDS: Record<Stage, number> = { intro: 0, listening: 45 * 60, reading: 60 * 60, writing: 60 * 60, speaking: 15 * 60, result: 0 };
+type ExamType = "IELTS" | "CEFR";
+const sectionSeconds = (stage: Stage, examType: ExamType) => (examType === "IELTS" ? IELTS_SECTION_SECONDS : CEFR_SECTION_SECONDS)[stage];
+const examDurationLabel = (examType: ExamType) => examType === "IELTS" ? "2 soat 45 daqiqa" : "2 soat 45 daqiqa yozma qism + 15 daqiqa Speaking";
 
 const bandOf = (percent: number) => {
   if (percent >= 90) return 8.5;
@@ -131,7 +134,8 @@ function writingFeedback(essay: string) {
 
 export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void; onGoMistakes?: () => void }) {
   const [stage, setStage] = useState<Stage>("intro");
-  const [seconds, setSeconds] = useState(TOTAL_MINUTES * 60);
+  const [seconds, setSeconds] = useState(0);
+  const [examType, setExamType] = useState<ExamType>("IELTS");
   const [lAnswers, setLAnswers] = useState<Record<string, number>>({});
   const [rAnswers, setRAnswers] = useState<Record<number, number>>({});
   const [essay, setEssay] = useState("");
@@ -217,7 +221,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         const { data, error } = await supabaseClient
           .from("exam_attempts")
           .select("submitted_at,objective_percent,section_results")
-          .eq("exam_type", "ielts_practice")
+          .in("exam_type", ["ielts_practice", "cefr_practice"])
           .order("submitted_at", { ascending: false })
           .limit(8);
         if (error || !data || !live) return;
@@ -252,7 +256,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     const nextStage = STAGES[STAGES.indexOf(stage) + 1];
     if (nextStage && nextStage !== "result") {
       setStage(nextStage);
-      setSeconds(SECTION_SECONDS[nextStage]);
+      setSeconds(sectionSeconds(nextStage, examType));
     } else if (stage === "speaking") {
       void stopSpeakingRecording().finally(() => {
         setStage("result");
@@ -262,7 +266,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       setStage("result");
       setSeconds(0);
     }
-  }, [running, seconds, stage]);
+  }, [running, seconds, stage, examType]);
 
   const listeningScore = LISTENING.reduce(
     (sum, part) => sum + part.questions.filter((q, i) => lAnswers[`${part.id}-${i}`] === q.answer).length,
@@ -272,7 +276,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const readingScore = READING.questions.filter((q, i) => rAnswers[i] === q.answer).length;
   const writing = useMemo(() => writingFeedback(essay), [essay]);
   const objectivePercent = Math.round(((listeningScore + readingScore) / (listeningTotal + READING.questions.length)) * 100);
-  const band = objectivePercent;
+  const band = objectivePercent; // Objective percentage only; not an IELTS band or CEFR standard score.
 
   useEffect(() => {
     if (stage !== "result" || savedRef.current) return;
@@ -283,7 +287,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         if (picked === q.answer) return;
         logMistake({
           source: "Mock imtihon · Listening",
-          level: "IELTS",
+          level: examType,
           question: q.q,
           options: q.options,
           answer: q.options[q.answer],
@@ -329,8 +333,8 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         const objectiveTotal = listeningTotal + READING.questions.length;
         const { error } = await supabaseClient.from("exam_attempts").insert({
           user_id: user.id,
-          exam_type: "ielts_practice",
-          exam_title: "IELTS-format practice simulation",
+          exam_type: examType === "IELTS" ? "ielts_practice" : "cefr_practice",
+          exam_title: `${examType} full-format practice simulation`,
           duration_seconds: elapsed,
           objective_correct: listeningScore + readingScore,
           objective_total: objectiveTotal,
@@ -475,41 +479,38 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <button className="back" onClick={goBack}>
           <ArrowLeft size={16} /> Bosh sahifa
         </button>
-        <small className="limeText">MOCK IMTIHON · IELTS FORMATI</small>
-        <h1>IELTS-format mashq simulyatori</h1>
-        <p className="sub">
-          Listening, Reading, Writing va Speaking — bitta imtihonda, vaqt bilan. Oxirida taxminiy band va xatolar tahlili.
-        </p>
+        <small className="limeText">TO‘LIQ FORMATDAGI IMTIHON SIMULYATSIYASI</small>
+        <h1>Imtihon turini tanlang</h1>
+        <p className="sub">CEFR Multilevel yoki IELTS. Tanlovdan keyin bo‘limlar va vaqt shu imtihonning rasmiy tuzilishiga moslanadi.</p>
         <div className="mx-card">
-          <h2>{TOTAL_MINUTES} daqiqa · 4 qism</h2>
-          <p>
-            Tartib imtihondagidek: avval tinglash, keyin o‘qish, yozish va gapirish. Har bir qismdan keyin javoblarni
-            o‘zgartirib bo‘lmaydi. Vaqt tugasa imtihon o‘zi yakunlanadi.
-          </p>
+          <div className="mx-actions" style={{ marginTop: 0, marginBottom: 16 }}>
+            <button className={examType === "CEFR" ? "lime" : ""} onClick={() => setExamType("CEFR")}>CEFR Multilevel</button>
+            <button className={examType === "IELTS" ? "lime" : ""} onClick={() => setExamType("IELTS")}>IELTS</button>
+          </div>
+          <h2>{examDurationLabel(examType)} · 4 ko‘nikma</h2>
+          <p>{examType === "IELTS" ? "Listening 30 daqiqa · Reading 60 daqiqa · Writing 60 daqiqa · Speaking 11–14 daqiqa. IELTS turi foydalanuvchidan alohida so‘ralmaydi." : "Listening 45 daqiqa · Reading 60 daqiqa · Writing 60 daqiqa · Speaking taxminan 15 daqiqa. CEFR Multilevel B1–C1 darajalarini aniqlashga mo‘ljallangan."}</p>
           <div className="mx-grid2">
             <div className="mx-kpi">
               <small>LISTENING</small>
-              <b>{listeningTotal} savol</b>
+              <b>{listeningTotal}/{examType === "IELTS" ? 40 : 35} savol</b>
             </div>
             <div className="mx-kpi">
               <small>READING</small>
-              <b>{READING.questions.length} savol</b>
+              <b>{READING.questions.length}/{examType === "IELTS" ? 40 : 35} savol</b>
             </div>
             <div className="mx-kpi">
               <small>WRITING</small>
-              <b>{WRITING.minWords}+ so‘z</b>
+              <b>2 topshiriq</b>
             </div>
             <div className="mx-kpi">
               <small>SPEAKING</small>
-              <b>6 savol</b>
+              <b>{examType === "IELTS" ? "3 qism" : "3 turdagi topshiriq"}</b>
             </div>
           </div>
           <div className="mx-warn">
             <AlertTriangle size={16} />
             <span>
-              Bu — qisqartirilgan IELTS-format mashq simulyatori, rasmiy IELTS imtihoni emas va rasmiy band bermaydi.
-              Listening va Reading natijalari foizda ko‘rsatiladi. Writing javobi yuborilsa, AI to‘rtta IELTS mezoni bo‘yicha taxminiy fikr-mulohaza beradi.
-              Speaking matni saqlanadi; audio yozib yuborilsa, AI talaffuz va ravonlikni ham tahlil qilishga urinadi. AI bahosi rasmiy natija hisoblanmaydi.
+              Bu simulyator rasmiy imtihon yoki sertifikat o‘rnini bosmaydi. Hozirgi savollar banki to‘liq imtihon hajmiga yetmagan: Listening va Reading savollari yetishmaydi. To‘liq format deb noto‘g‘ri ko‘rsatmaslik uchun to‘liq savollar banki va autentik audio tayyor bo‘lmaguncha imtihon boshlanmaydi.
             </span>
           </div>
           <div className="mx-actions">
@@ -519,7 +520,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
                 savedRef.current = false;
                 startedAtRef.current = Date.now();
                 setStage("listening");
-                setSeconds(SECTION_SECONDS.listening);
+                setSeconds(sectionSeconds("listening", examType));
               }}
             >
               Imtihonni boshlash
@@ -621,14 +622,14 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         </div>
 
         <div className="mx-card">
-          <h2>Writing — IELTS mezonlari bo‘yicha AI baholashi</h2>
+          <h2>Writing — {examType} mezonlari bo‘yicha AI fikr-mulohazasi</h2>
           {writingAiFeedback
             ? <p style={{ whiteSpace: "pre-wrap" }}>{writingAiFeedback}</p>
             : <p>{assessmentBusy ? "Baholash davom etmoqda…" : "Writing javobi yuborilmagan yoki AI baholashi hali mavjud emas."}</p>}
         </div>
 
         <div className="mx-card">
-          <h2>Speaking — IELTS mezonlari bo‘yicha AI baholashi</h2>
+          <h2>Speaking — {examType} mezonlari bo‘yicha AI fikr-mulohazasi</h2>
           {speakingAiFeedback
             ? <p style={{ whiteSpace: "pre-wrap" }}>{speakingAiFeedback}</p>
             : <p>{assessmentBusy ? "Baholash davom etmoqda…" : "Speaking javobi yuborilmagan yoki AI baholashi hali mavjud emas."}</p>}
@@ -682,7 +683,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <button className="back" onClick={() => {
           if (stage === "listening") { restart(); return; }
           const previous = STAGES[stepIndex - 1];
-          if (previous) { setStage(previous); setSeconds(SECTION_SECONDS[previous]); }
+          if (previous) { setStage(previous); setSeconds(sectionSeconds(previous, examType)); }
         }}>
           <ArrowLeft size={16} /> {stage === "listening" ? "Bekor qilish" : "Orqaga"}
         </button>
@@ -728,7 +729,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
           ))}
           <div className="mx-actions">
-            <button className="lime" onClick={() => { setStage("reading"); setSeconds(SECTION_SECONDS.reading); }}>
+            <button className="lime" onClick={() => { setStage("reading"); setSeconds(sectionSeconds("reading", examType)); }}>
               Reading qismiga o‘tish
             </button>
           </div>
@@ -764,7 +765,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             ))}
           </div>
           <div className="mx-actions">
-            <button className="lime" onClick={() => { setStage("writing"); setSeconds(SECTION_SECONDS.writing); }}>
+            <button className="lime" onClick={() => { setStage("writing"); setSeconds(sectionSeconds("writing", examType)); }}>
               Writing qismiga o‘tish
             </button>
           </div>
@@ -797,7 +798,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
           </div>
           <div className="mx-actions">
-            <button className="lime" onClick={() => { setStage("speaking"); setSeconds(SECTION_SECONDS.speaking); }}>
+            <button className="lime" onClick={() => { setStage("speaking"); setSeconds(sectionSeconds("speaking", examType)); }}>
               Speaking qismiga o‘tish
             </button>
           </div>
