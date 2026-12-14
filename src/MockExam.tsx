@@ -224,7 +224,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         const sRows = await Promise.all((sRes.data ?? []).map(async (row: any) => {
           const imagePath = row.image_path ?? null;
           let imageUrl = "";
-          if (imagePath && client) {
+          if (imagePath && (/^https?:\\/\\//i.test(imagePath) || imagePath.startsWith("/"))) {
+            imageUrl = imagePath;
+          } else if (imagePath && client) {
             const { data } = await client.storage.from("exam-speaking-images").createSignedUrl(imagePath, 3600);
             imageUrl = data?.signedUrl ?? "";
           }
