@@ -111,8 +111,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
 
   const selectedWritingTasks = useMemo(() => {
     if (examType === "CEFR") {
-      const byKind = (kind: string) => writingTasks.find((task) => task.task_kind.toLowerCase().includes(kind.toLowerCase()));
-      return [byKind("Task 1.1"), byKind("Task 1.2"), byKind("Task 2")].filter(Boolean) as WritingTask[];
+      const task1 = writingTasks.find((task) => task.task_kind.toLowerCase().includes("task 1"));
+      const task2 = writingTasks.find((task) => task.task_kind.toLowerCase().includes("task 2"));
+      return [task1, task2].filter(Boolean) as WritingTask[];
     }
     const task1 = writingTasks.find((task) => task.task_kind.toLowerCase().includes(examVariant));
     const task2 = writingTasks.find((task) => task.task_kind.toLowerCase().includes("task 2"));
@@ -129,7 +130,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     const requiredReadingParts = examType === "IELTS" ? 3 : 5;
     const allAudioAuthentic = listeningParts.length === requiredListeningParts &&
       listeningParts.every((part) => Boolean(part.audio_path && part.audioUrl && part.audio_source === "authentic_recording"));
-    const writingReady = selectedWritingTasks.length === (examType === "IELTS" ? 2 : 3);
+    const writingReady = selectedWritingTasks.length === 2;
     const speakingReady = speakingPrompts.length === (examType === "IELTS" ? 3 : 4);
     return listeningTotal === targetQuestions && readingTotal === targetQuestions &&
       readingParts.length === requiredReadingParts && allAudioAuthentic && writingReady && speakingReady;
@@ -457,11 +458,11 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           <h2>{examType === "IELTS" ? "IELTS " + selectedVariantLabel : "CEFR Multilevel · B1–C1"}</h2>
           <p>{examType === "IELTS"
             ? "Listening 4 qism / 40 savol · 30 daqiqa. Reading 3 passage / 40 savol · 60 daqiqa. Writing 2 task · 60 daqiqa. Speaking 3 part · 11–14 daqiqa."
-            : "Listening 6 qism / 35 savol · 45 daqiqa. Reading 5 qism / 35 savol · 60 daqiqa. Writing 3 matn · 60 daqiqa. Speaking 4 qism · 15 daqiqa."}</p>
+            : "Listening 6 qism / 35 savol · 45 daqiqa. Reading 5 qism / 35 savol · 60 daqiqa. Writing 2 topshiriq · 60 daqiqa. Speaking 4 qism · 15 daqiqa."}</p>
           <div className="mx-grid2">
             <div className="mx-kpi"><small>LISTENING</small><b>{listeningTotal}/{targetQuestions}</b></div>
             <div className="mx-kpi"><small>READING</small><b>{readingTotal}/{targetQuestions}</b></div>
-            <div className="mx-kpi"><small>WRITING</small><b>{selectedWritingTasks.length}/{examType === "IELTS" ? 2 : 3} topshiriq</b></div>
+            <div className="mx-kpi"><small>WRITING</small><b>{selectedWritingTasks.length}/2 topshiriq</b></div>
             <div className="mx-kpi"><small>SPEAKING</small><b>{speakingPrompts.length}/{examType === "IELTS" ? 3 : 4} qism</b></div>
           </div>
           {bankLoading && <p className="mx-meta">Imtihon savollari va audio holati tekshirilmoqda…</p>}
@@ -536,7 +537,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       </div>
 
       {stage === "listening" && <>
-        <div className="mx-card"><h2><Headphones size={18} style={{verticalAlign:"middle",marginRight:6}}/> Listening · {listeningTotal} savol</h2><p>Audioyozuvni tinglang. Transkript ko‘rsatilmaydi. IELTS audio bir marta, Multilevel audio imtihon yo‘riqnomasiga muvofiq tinglanadi.</p></div>
+        <div className="mx-card"><h2><Headphones size={18} style={{verticalAlign:"middle",marginRight:6}}/> Listening · {listeningTotal} savol</h2><p>Audioyozuvni tinglang. Transkript ko‘rsatilmaydi. IELTS audio bir marta, Multilevel audio ikki marta eshittiriladi.</p></div>
         {listeningParts.map((part)=><div className="mx-card" key={part.id}>
           <h2>{part.title}</h2>
           {part.audioUrl?<audio controls preload="none" src={part.audioUrl} style={{width:"100%",marginTop:10}}/>:<div className="mx-warn"><AlertTriangle size={15}/><span>Haqiqiy audioyozuv yuklanmagan.</span></div>}
@@ -555,7 +556,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       </>}
 
       {stage === "writing" && <>
-        <div className="mx-card"><h2><PenLine size={18} style={{verticalAlign:"middle",marginRight:6}}/> Writing · {examType==="IELTS"?"2 task":"3 topshiriq"}</h2><p>Umumiy vaqt: 60 daqiqa. Har bir topshiriq uchun ko‘rsatilgan so‘z chegarasiga rioya qiling.</p></div>
+        <div className="mx-card"><h2><PenLine size={18} style={{verticalAlign:"middle",marginRight:6}}/> Writing · {examType==="IELTS"?"2 task":"2 topshiriq"}</h2><p>Umumiy vaqt: 60 daqiqa. Har bir topshiriq uchun ko‘rsatilgan so‘z chegarasiga rioya qiling.</p></div>
         {selectedWritingTasks.map((task,index)=>{const value=writingAnswers[task.id]||"";const words=countWords(value);return <div className="mx-card" key={task.id}>
           <h2>{task.title}</h2><p style={{whiteSpace:"pre-wrap",marginTop:8}}>{task.prompt}</p>
           <div className="mx-meta"><span>{task.min_words}–{task.max_words} so‘z</span><span>{words} so‘z yozildi</span><span>{words>=task.min_words?"Minimal hajm bajarildi":"Yana "+(task.min_words-words)+" so‘z kerak"}</span></div>
