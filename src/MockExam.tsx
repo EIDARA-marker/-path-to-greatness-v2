@@ -116,6 +116,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const readingScore = readingEntries.filter((entry, index) => isCorrect(rAnswers[index], entry.question)).length;
   const listeningTotal = listeningEntries.length;
   const readingTotal = readingEntries.length;
+  const readingWordCount = readingParts.reduce((total, part) => total + countWords(part.passage), 0);
+  const readingTypeCount = new Set(readingEntries.map((entry) => entry.question.type ?? "mcq")).size;
+  const requiredReadingWords = examType === "IELTS" ? 2100 : 1800;
   const objectiveTotal = listeningTotal + readingTotal;
   const objectiveCorrect = listeningScore + readingScore;
   const objectivePercent = objectiveTotal ? Math.round(objectiveCorrect / objectiveTotal * 100) : 0;
@@ -142,11 +145,13 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     const allAudioAuthentic = listeningParts.length === requiredListeningParts &&
       listeningParts.every((part) => Boolean(part.audio_path && part.audioUrl && part.audio_source === "authentic_recording"));
     const writingReady = selectedWritingTasks.length === 2;
+    const readingLengthReady = readingWordCount >= requiredReadingWords;
+    const questionTypesReady = examType === "IELTS" ? readingTypeCount >= 3 : readingTypeCount >= 4;
     const speakingReady = speakingPrompts.length === (examType === "IELTS" ? 3 : 4);
     const speakingImagesReady = examType === "IELTS" || cefrSpeakingTasks.filter((task) => task.exam_part === 2 || task.exam_part === 3).every((task) => Boolean(task.image_path && task.imageUrl));
     return listeningTotal === targetQuestions && readingTotal === targetQuestions &&
-      readingParts.length === requiredReadingParts && allAudioAuthentic && writingReady && speakingReady && speakingImagesReady;
-  }, [examType, listeningParts, readingParts, listeningTotal, readingTotal, targetQuestions, selectedWritingTasks, speakingPrompts, cefrSpeakingTasks]);
+      readingParts.length === requiredReadingParts && readingLengthReady && questionTypesReady && allAudioAuthentic && writingReady && speakingReady && speakingImagesReady;
+  }, [examType, listeningParts, readingParts, listeningTotal, readingTotal, targetQuestions, selectedWritingTasks, speakingPrompts, cefrSpeakingTasks, readingWordCount, requiredReadingWords, readingTypeCount]);
 
   useEffect(() => {
     let live = true;
@@ -524,12 +529,13 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           </div>
           {bankLoading && <p className="mx-meta">Imtihon savollari va audio holati tekshirilmoqda…</p>}
           {bankError && <div className="mx-warn"><AlertTriangle size={16}/><span>{bankError}</span></div>}
+          {!bankLoading && !bankError && <p className="mx-meta">Reading matnlari: {readingWordCount}/{requiredReadingWords} so‘z · savol turlari: {readingTypeCount}/{examType === "IELTS" ? 3 : 4} kerak.</p>}
           {!bankLoading && !bankError && (
             <div className="mx-warn">
               <AlertTriangle size={16}/>
               <span>{bankReady
                 ? "Savollar, topshiriqlar va haqiqiy audioyozuvlar tayyor. Imtihonni boshlashingiz mumkin."
-                : "Imtihon hali boshlashga tayyor emas. Listening va Reading savollari tekshirildi; haqiqiy audioyozuvlar, Speaking rasmli materiallari yoki boshqa topshiriqlardan biri yetishmayapti. Admin paneldagi Listening bo‘limida audio fayllarni yuklash va kontentni to‘ldirish kerak."}</span>
+                : "Imtihon hali boshlashga tayyor emas. Listening va Reading savollari tekshirildi; haqiqiy audioyozuvlar, Speaking rasmlari, Reading matnlarining to‘liq hajmi yoki savol turlari yetishmayapti. Admin paneldagi Listening bo‘limida audio fayllarni yuklash va kontentni to‘ldirish kerak."}</span>
             </div>
           )}
           <div className="mx-actions">
