@@ -240,6 +240,9 @@ export async function saveLearningAttempt(input: LearningAttemptInput): Promise<
   const score = typeof input.score === "number" && Number.isFinite(input.score)
     ? Math.max(0, Math.min(100, Math.round(input.score * 100) / 100))
     : null;
+  const durationSeconds = typeof input.durationSeconds === "number" && Number.isFinite(input.durationSeconds)
+    ? Math.max(0, Math.min(7_200, Math.floor(input.durationSeconds)))
+    : null;
   const { data, error } = await supabaseClient.from("learning_attempts").insert({
     user_id: user.id,
     skill: input.skill,
@@ -247,7 +250,7 @@ export async function saveLearningAttempt(input: LearningAttemptInput): Promise<
     score,
     correct_count: input.correctCount ?? null,
     question_count: input.questionCount ?? null,
-    duration_seconds: input.durationSeconds ?? null,
+    duration_seconds: durationSeconds,
     response: input.response ?? {},
     mistakes: input.mistakes ?? [],
     metadata: input.metadata ?? {},
