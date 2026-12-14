@@ -4,7 +4,7 @@ import {Plus,Save,Trash2,RefreshCw,ShieldCheck,Lock} from "lucide-react";
 import AdminUsers from "./AdminUsers";
 
 type Field={key:string;label:string;kind?:"text"|"number"|"textarea"|"json"|"boolean"|"audio"|"image"|"hidden"|"select";required?:boolean;placeholder?:string;options?:string[]};
-type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string;idField?:string;userPanel?:boolean};
+type Config={key:string;label:string;table:string;order:string;fields:Field[];titleField:string;idField?:string;userPanel?:boolean;readOnly?:boolean};
 const configs:Config[]=[
  {key:"users",label:"Foydalanuvchilar · sovg‘a",table:"",order:"id",titleField:"email",fields:[],userPanel:true},
  {key:"champions",label:"Season Champions · Hall of Fame",table:"season_champion_records",order:"created_at",titleField:"username_snapshot",fields:[
@@ -32,6 +32,12 @@ const configs:Config[]=[
   {key:"content_type",label:"Bo‘lim (vocabulary/grammar/reading)",required:true},{key:"cefr_level",label:"CEFR"},{key:"unit_id",label:"Unit ID",kind:"number"},{key:"grammar_topic_id",label:"Grammar topic ID",kind:"number"},{key:"reading_material_id",label:"Reading ID",kind:"number"},{key:"prompt",label:"Savol",kind:"textarea",required:true},{key:"choices",label:"Variantlar JSON",kind:"json",required:true},{key:"question_format",label:"Savol formati"},{key:"explanation_uz",label:"O‘zbekcha izoh",kind:"textarea"},{key:"points",label:"Ball",kind:"number"},{key:"published",label:"Nashr qilingan",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]},
  {key:"answerKeys",label:"Test javob kalitlari",table:"quiz_answer_keys",order:"question_id",titleField:"question_id",idField:"question_id",fields:[
   {key:"question_id",label:"Savol ID",kind:"number",required:true},{key:"accepted_answers",label:"Qabul qilinadigan javoblar (JSON array)",kind:"json",required:true},{key:"explanation_uz",label:"Javob izohi",kind:"textarea"}]}
+ {key:"writingSubmissions",label:"Writing javoblari",table:"writing_submissions",order:"submitted_at",titleField:"response_text",fields:[],readOnly:true},
+ {key:"speakingSubmissions",label:"Speaking javoblari",table:"speaking_submissions",order:"submitted_at",titleField:"response_text",fields:[],readOnly:true},
+ {key:"achievements",label:"Yutuqlarni boshqarish",table:"achievements",order:"sort_order",titleField:"name",fields:[
+  {key:"id",label:"Achievement ID",required:true},{key:"name",label:"Nomi",required:true},{key:"description_uz",label:"O‘zbekcha tavsif",kind:"textarea",required:true},{key:"category",label:"Kategoriya",required:true},{key:"requirement_type",label:"Talab turi",required:true},{key:"requirement_count",label:"Talab miqdori",kind:"number",required:true},{key:"reward_item_id",label:"Mukofot buyumi ID"},{key:"icon",label:"Belgi"},{key:"sort_order",label:"Tartib",kind:"number"},{key:"is_active",label:"Faol",kind:"boolean"}]},
+ {key:"missions",label:"Mission / topshiriqlar",table:"missions",order:"sort_order",titleField:"title",fields:[
+  {key:"title",label:"Topshiriq nomi",required:true},{key:"description",label:"Tavsif",kind:"textarea",required:true},{key:"mission_type",label:"Mission turi",required:true},{key:"metric",label:"Hisoblash metrikasi",required:true},{key:"target_count",label:"Maqsad miqdori",kind:"number",required:true},{key:"xp_reward",label:"XP mukofoti",kind:"number"},{key:"reward_qc",label:"QC mukofoti",kind:"number"},{key:"reward_dc",label:"DC mukofoti",kind:"number"},{key:"reward_item_id",label:"Buyum ID"},{key:"starts_at",label:"Boshlanish (ISO 8601)"},{key:"ends_at",label:"Tugash (ISO 8601)"},{key:"is_active",label:"Faol",kind:"boolean"},{key:"sort_order",label:"Tartib",kind:"number"}]}
 ];
 function blankFor(config:Config){return Object.fromEntries(config.fields.map(f=>[f.key,f.kind==="json"?"[]":f.kind==="boolean"?false:f.kind==="select"?(f.options?.[0]??""):""]));}
 export default function AdminPanel(){
@@ -44,7 +50,7 @@ export default function AdminPanel(){
  const load=useCallback(async()=>{
   if(!supabaseClient||config.userPanel)return;
   setBusy(true);
-  const {data,error}=await supabaseClient.from(config.table).select("*").order(config.order,{ascending:true}).limit(150);
+  const {data,error}=await supabaseClient.from(config.table).select("*").order(config.order,{ascending:!config.readOnly}).limit(150);
   if(error)setNotice(error.message);else setRows(data??[]);
   setBusy(false);
  },[config]);
@@ -85,9 +91,9 @@ export default function AdminPanel(){
  return <div className="word admin-panel">
   <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Kontentni xavfsiz boshqarish · RLS orqali himoyalangan</small></div></div>
   <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>
-  <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"16px 0"}}><b>{config.label}</b><span>{rows.length} ta yozuv (150 tagacha ko‘rsatiladi)</span><button onClick={beginNew}><Plus size={16}/> Yangi qo‘shish</button><button onClick={()=>void load()} disabled={busy}><RefreshCw size={16}/> Yangilash</button></div>
+  <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"16px 0"}}><b>{config.label}</b><span>{rows.length} ta yozuv (150 tagacha ko‘rsatiladi)</span>{!config.readOnly&&<button onClick={beginNew}><Plus size={16}/> Yangi qo‘shish</button>}<button onClick={()=>void load()} disabled={busy}><RefreshCw size={16}/> Yangilash</button></div>
   {notice&&<div className="notice">{notice}</div>}
-  {Object.keys(form).length>0&&<section className="example" style={{display:"grid",gap:10}}>
+  {!config.readOnly&&Object.keys(form).length>0&&<section className="example" style={{display:"grid",gap:10}}>
    <h3>{editing===null?"Yangi yozuv":"Yozuvni tahrirlash"}</h3>
    {config.fields.filter(f=>f.kind!=="hidden").map(f=><label key={f.key} style={{display:"grid",gap:5}}>
     <span>{f.label}{f.required?" *":""}</span>
@@ -96,8 +102,8 @@ export default function AdminPanel(){
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button className="lime" onClick={()=>void save()} disabled={busy}><Save size={16}/> Saqlash</button><button onClick={()=>{setForm({});setEditing(null);}}>Bekor qilish</button></div>
   </section>}
   <div style={{display:"grid",gap:8,marginTop:14}}>{rows.map(row=><div key={row[config.idField??"id"]} className="example" style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"center",flexWrap:"wrap"}}>
-   <div><b>#{row[config.idField??"id"]} · {String(row[config.titleField]??"Untitled").slice(0,110)}</b><small style={{display:"block"}}>{row.cefr_level??row.content_type??""} {row.is_published===false||row.published===false?"· Draft":"· Published"}</small></div>
-   <div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(row[config.idField??"id"])} disabled={busy}><Trash2 size={15}/></button></div>
+   <div style={{flex:1,minWidth:220}}><b>#{row[config.idField??"id"]} · {String(row[config.titleField]??"Untitled").slice(0,110)}</b><small style={{display:"block"}}>{row.submitted_at?new Date(row.submitted_at).toLocaleString("uz-UZ"):""} {row.word_count!==undefined?"· "+row.word_count+" so‘z":""} {row.audio_path?"· Audio mavjud":""}</small>{config.readOnly&&<details style={{marginTop:8}}><summary>Javob va AI fikrini ko‘rish</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:12,maxHeight:420,overflow:"auto"}}>{String(row.response_text??"")}</pre>{row.feedback&&<pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:12,maxHeight:420,overflow:"auto"}}>{JSON.stringify(row.feedback,null,2)}</pre>}{row.audio_path&&<small>Audio fayl yo‘li: {row.audio_path}</small>}</details>}</div>
+   {!config.readOnly&&<div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(row[config.idField??"id"])} disabled={busy}><Trash2 size={15}/></button></div>}
   </div>)}</div>
  </div>;
 }
