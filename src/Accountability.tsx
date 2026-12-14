@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useMemo,useState} from "react";
+import {useCallback,useEffect,useMemo,useState,type CSSProperties} from "react";
 import {CalendarCheck,Clock3,Flame,Target,BookOpen,PenLine,Headphones,RotateCcw,CheckCircle2,AlertCircle,Save} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 
@@ -13,7 +13,7 @@ const TASKS=[
 const DEFAULT_GOAL:Goal={daily_minutes:60,study_days:6,target_band:"6.0"};
 function localDate(d=new Date()){const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,"0");const day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`;}
 function shiftDate(date:string,delta:number){const [y,m,d]=date.split("-").map(Number);const x=new Date(y,m-1,d);x.setDate(x.getDate()+delta);return localDate(x);}
-function minutesFor(goal:number,weight:number){return Math.round(goal*weight/100);}
+function taskMinutes(goal:number){const first=TASKS.slice(0,3).map(t=>Math.round(goal*t.weight/100));return [...first,goal-first.reduce((a,b)=>a+b,0)];}
 function completedDay(row:Checkin|undefined){return TASKS.every(t=>row?.completed_tasks?.includes(t.id));}
 function dateLabel(date:string){return new Date(date+"T12:00:00").toLocaleDateString("uz-UZ",{day:"numeric",month:"short"});}
 
@@ -44,7 +44,7 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
    supabaseClient.from("user_daily_checkins").select("local_date,completed_tasks,reflection").eq("user_id",user.id).gte("local_date",from).lte("local_date",today).order("local_date",{ascending:false})
   ]);
   if(g.error||c.error){setNotice("Ma’lumotlarni yuklab bo‘lmadi. Qayta urinib ko‘ring.");}
-  else {if(g.data)setGoal(g.data as Goal);if(c.data)setCheckins(c.data as Checkin[]);setNotice("");}
+  else {if(g.data)setGoal(g.data as Goal);if(c.data){setCheckins(c.data as Checkin[]);setReflection((c.data as Checkin[]).find(row=>row.local_date===today)?.reflection??"");}setNotice("");}
   setLoading(false);
  },[today]);
  useEffect(()=>{void load();},[load]);
@@ -69,15 +69,15 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
   if(error){setNotice("Izohni saqlab bo‘lmadi.");return;}
   setCheckins(old=>[...old.filter(x=>x.local_date!==today),data as Checkin]);setNotice("Kunlik qayd saqlandi.");
  };
- const card:React.CSSProperties={background:"rgba(255,255,255,.035)",border:"1px solid rgba(255,255,255,.09)",borderRadius:16,padding:16};
- const muted:React.CSSProperties={color:"var(--muted,#9aa3ad)"};
+ const card:CSSProperties={background:"rgba(255,255,255,.035)",border:"1px solid rgba(255,255,255,.09)",borderRadius:16,padding:16};
+ const muted:CSSProperties={color:"var(--muted,#9aa3ad)"};
  if(loading)return <div className="content narrow"><p>Shaxsiy reja yuklanmoqda…</p></div>;
  if(!userId)return <div className="content narrow"><div style={card}><Target size={26}/><h2>Shaxsiy nazorat</h2><p style={muted}>{notice}</p></div></div>;
  return <div className="content narrow" style={{display:"grid",gap:16,paddingBottom:36}}>
   <div><button className="back" onClick={()=>onBack?.()}>‹ Orqaga</button><small className="limeText">LVLUP · ACCOUNTABILITY</small><h1>Kunlik intizom</h1><p className="sub">Rejani belgilang, bajarganingizni qayd eting va davomiyligingizni kuzating.</p></div>
   <section style={{...card,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10}}>
    <div><Flame color="#f59e0b"/><h2 style={{margin:"8px 0 2px"}}>{streak}</h2><small style={muted}>Kunlik seriya</small></div>
-   <div><CalendarCheck color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{weekly.filter(x=>x.complete).length}/7</h2><small style={muted}>Oxirgi 7 kun</small></div>
+   <div><CalendarCheck color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{weekly.filter(x=>x.complete).length}/{goal.study_days}</h2><small style={muted}>Haftalik maqsad</small></div>
    <div><Target color="#8bb8ff"/><h2 style={{margin:"8px 0 2px"}}>{done.length}/4</h2><small style={muted}>Bugungi vazifa</small></div>
   </section>
   <section style={card}>
@@ -101,11 +101,11 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}><div><small className="limeText">BUGUN · {dateLabel(today)}</small><h2 style={{margin:"4px 0"}}>Bugungi reja</h2></div><b>{Math.round(done.length/4*100)}%</b></div>
    <div style={{height:8,borderRadius:10,background:"#333b42",overflow:"hidden",margin:"12px 0 16px"}}><div style={{height:"100%",width:(done.length/4*100)+"%",background:"#a5df50",transition:"width .2s"}}/></div>
    <div style={{display:"grid",gap:10}}>
-    {TASKS.map(task=>{const Icon=task.icon;const checked=done.includes(task.id);return <label key={task.id} style={{display:"flex",alignItems:"flex-start",gap:12,padding:12,borderRadius:12,border:"1px solid "+(checked?"rgba(165,223,80,.45)":"rgba(255,255,255,.08)"),background:checked?"rgba(165,223,80,.07)":"rgba(255,255,255,.02)",cursor:"pointer"}}>
+    {TASKS.map((task,index)=>{const Icon=task.icon;const checked=done.includes(task.id);return <label key={task.id} style={{display:"flex",alignItems:"flex-start",gap:12,padding:12,borderRadius:12,border:"1px solid "+(checked?"rgba(165,223,80,.45)":"rgba(255,255,255,.08)"),background:checked?"rgba(165,223,80,.07)":"rgba(255,255,255,.02)",cursor:"pointer"}}>
      <input type="checkbox" checked={checked} onChange={e=>void toggleTask(task.id,e.target.checked)} style={{width:19,height:19,marginTop:3,accentColor:"#a5df50"}}/>
      <Icon size={20} style={{marginTop:2,opacity:.8}}/>
      <span style={{flex:1}}><b style={{textDecoration:checked?"line-through":"none"}}>{task.title}</b><small style={{display:"block",...muted,marginTop:3}}>{task.description}</small></span>
-     <small style={muted}>{minutesFor(goal.daily_minutes,task.weight)} min</small>
+     <small style={muted}>{taskMinutes(goal.daily_minutes)[index]} min</small>
      {checked&&<CheckCircle2 size={18} color="#a5df50"/>}
     </label>})}
    </div>
