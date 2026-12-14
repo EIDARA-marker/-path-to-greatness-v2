@@ -96,7 +96,7 @@ const bandOf = (percent: number) => {
 
 const clock = (total: number) => `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 
-const HISTORY_KEY = "ptg-mock-history";
+const HISTORY_KEY = "ptg-mock-history-v2";
 
 type HistoryRow = { at: number; band: number; listening: number; reading: number; words: number };
 
@@ -143,7 +143,31 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
 
   useEffect(() => {
     setHistory(readHistory());
+    let live = true;
+    void (async () => {
+      try {
+        if (!supabaseClient) return;
+        const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+        if (userError || !user) return;
+        const { data, error } = await supabaseClient
+          .from("exam_attempts")
+          .select("submitted_at,objective_percent,section_results")
+          .eq("exam_type", "ielts_practice")
+          .order("submitted_at", { ascending: false })
+          .limit(8);
+        if (error || !data || !live) return;
+        const rows: HistoryRow[] = data.map((row: any) => ({
+          at: new Date(row.submitted_at).getTime(),
+          band: Number(row.objective_percent ?? 0),
+          listening: Number(row.section_results?.listening?.correct ?? 0),
+          reading: Number(row.section_results?.reading?.correct ?? 0),
+          words: Number(row.section_results?.writing?.word_count ?? 0)
+        }));
+        setHistory(rows);
+      } catch {}
+    })();
     return () => {
+      live = false;
       if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     };
   }, []);
