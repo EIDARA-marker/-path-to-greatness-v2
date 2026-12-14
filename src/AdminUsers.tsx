@@ -19,6 +19,8 @@ export default function AdminUsers(){
  const [xp,setXp]=useState("");
  const [role,setRole]=useState("keep");
  const [reason,setReason]=useState("");
+ const [reservedIds,setReservedIds]=useState<{player_number:string;assigned_to:string|null}[]>([]);
+ const [reservedId,setReservedId]=useState("");
 
  const search=useCallback(async(value:string)=>{
   if(!supabaseClient){setNotice("Supabase sozlamalari topilmadi.");return;}
@@ -29,10 +31,12 @@ export default function AdminUsers(){
   setRows((data??[]) as Row[]);
  },[]);
 
- useEffect(()=>{void search("");},[search]);
+ const loadReserved=useCallback(async()=>{if(!supabaseClient)return;const {data,error}=await supabaseClient.rpc("list_admin_reserved_player_ids");if(error){setNotice("Maxsus ID zaxirasini yuklashda xatolik: "+error.message);return;}setReservedIds((data??[]) as {player_number:string;assigned_to:string|null}[]);},[]);
+
+ useEffect(()=>{void search("");void loadReserved();},[search,loadReserved]);
 
  const choose=(row:Row)=>{
-  setSelected(row);setPlan("keep");setRole("keep");
+  setSelected(row);setReservedId("");setPlan("keep");setRole("keep");
   setDays("30");setQc("");setXp("");setReason("");
   setNotice("");
  };
@@ -55,6 +59,17 @@ export default function AdminUsers(){
   setNotice("Sovg‘a berildi: "+(selected.username||selected.email)+".");
   setQc("");setXp("");setReason("");
   await search(query);
+ };
+
+ const assignPlayerId=async()=>{
+  if(!supabaseClient||!selected||!reservedId)return;
+  setBusy(true);setNotice("");
+  const {error}=await supabaseClient.rpc("admin_assign_player_id",{p_user_id:selected.user_id,p_player_number:reservedId});
+  setBusy(false);
+  if(error){setNotice("Player ID berilmadi: "+error.message);return;}
+  setNotice("Maxsus Player ID "+reservedId+" foydalanuvchiga berildi.");
+  setReservedId("");
+  await loadReserved();
  };
 
  const active=selected?rows.find(r=>r.user_id===selected.user_id)??selected:null;
