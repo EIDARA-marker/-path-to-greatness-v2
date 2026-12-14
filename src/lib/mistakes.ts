@@ -1,4 +1,5 @@
 import {upsertLearningReviewItem,resolveLearningReviewItem,type LearningSkill} from "./progress";
+import {supabaseClient} from "./supabase";
 
 export type Mistake = {
   id: string;
