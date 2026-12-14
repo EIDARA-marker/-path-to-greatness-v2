@@ -586,3 +586,6 @@
  .profile-id-footer{align-items:flex-start}
  .profile-id-footer button{width:100%}
 }
+
+.shop-player-id-section{display:grid;gap:16px}
+.shop-player-number{display:inline-flex;align-items:center;justify-content:center;min-height:74px;padding:10px 16px;border:1px solid #c7f36a55;border-radius:14px;background:linear-gradient(135deg,#c7f36a18,#17212d);color:#eaf7cf;font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:.09em;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 24px #c7f36a0c}
