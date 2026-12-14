@@ -5,7 +5,7 @@ import "./shop-extra.css";
 import Champions from "./Champions";
 import {Crown,Flame,Shield,Star,Trophy,Zap,Medal} from "lucide-react";
 type Stat={user_id:string;xp:number;level:number;streak_days:number};
-type Player={id:string;player_id?:string|null;created_at?:string|null;username:string|null;display_name:string|null;avatar_url?:string|null;equipped_avatar_id?:string|null;equipped_frame_id?:string|null;equipped_badge_id?:string|null;equipped_title_id?:string|null;equipped_effect_id?:string|null;equipped_rect_frame_id?:string|null;equipped_name_style_id?:string|null;equipped_theme_id?:string|null;equipped_banner_id?:string|null};
+type Player={id:string;player_id?:string|null;player_number?:string|null;created_at?:string|null;username:string|null;display_name:string|null;avatar_url?:string|null;equipped_avatar_id?:string|null;equipped_frame_id?:string|null;equipped_badge_id?:string|null;equipped_title_id?:string|null;equipped_effect_id?:string|null;equipped_rect_frame_id?:string|null;equipped_name_style_id?:string|null;equipped_theme_id?:string|null;equipped_banner_id?:string|null};
 type ShopAsset={id:string;category:string;image_url:string|null;rarity?:string|null};
 const tier=(level:number)=>level>=50?{name:"LEGEND",label:"Afsonaviy",icon:"👑",className:"legend",next:0}:level>=30?{name:"MYTHIC",label:"Mif afsonasi",icon:"🔥",className:"mythic",next:50}:level>=20?{name:"GOLD",label:"Oltin jangchi",icon:"🏆",className:"gold",next:30}:level>=10?{name:"SILVER",label:"Kumush",icon:"🛡️",className:"silver",next:20}:{name:"ROOKIE",label:"Yangi boshlovchi",icon:"✦",className:"rookie",next:10};
 const xpFloor=(level:number)=>Math.max(0,(level-1)*100);
@@ -26,7 +26,7 @@ export default function Profile({onSignOut}:{onSignOut?:()=>void}){
    if(live){setUserId(user.id);setProfile(fallback);}
    const [statRes,profileRes,leaderRes,assetRes,learningRes,lessonProgressRes,achievementCatalogRes,userAchievementRes]=await Promise.all([
     supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").eq("user_id",user.id).maybeSingle(),
-    supabaseClient.from("profiles").select("id,player_id,created_at,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").eq("id",user.id).maybeSingle(),
+    supabaseClient.from("profiles").select("id,player_id,player_number,created_at,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").eq("id",user.id).maybeSingle(),
     supabaseClient.rpc("ptg_global_leaderboard",{p_limit:50}),
     supabaseClient.from("shop_items").select("id,category,image_url,rarity"),
     supabaseClient.from("learning_attempts").select("skill,score,submitted_at").eq("user_id",user.id).order("submitted_at",{ascending:true}).limit(500),
@@ -85,7 +85,7 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
  const rectFrameSrc=assetSrc(profile?.equipped_rect_frame_id);
  const badgeSrc=assetSrc(profile?.equipped_badge_id);
  const effectSrc=assetSrc(profile?.equipped_effect_id);
- const playerId=profile?.player_id?"PTG-"+profile.player_id.replace(/-/g,"").toUpperCase():"";
+ const playerId=profile?.player_number??"";
  const joinedLabel=profile?.created_at?new Date(profile.created_at).toLocaleDateString("uz-UZ",{year:"numeric",month:"long",day:"numeric"}):"—";
  const copyPlayerId=async()=>{if(!playerId)return;try{await navigator.clipboard.writeText(playerId);setCopyNotice("Player ID nusxalandi.");}catch{setCopyNotice("Nusxalash uchun brauzer ruxsatini tekshiring.");}};
  const earnedAchievements=achievements.filter((item:any)=>!!item.completed_at).length;
