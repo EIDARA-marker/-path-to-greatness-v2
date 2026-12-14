@@ -75,7 +75,20 @@ export default function VocabularyAcademy({entries,onOpenReview}:{entries:Entry[
  const queue=review.filter(r=>r.due<=Date.now()).sort((a,b)=>a.due-b.due);
  const quizItem=list[Math.min(score,Math.max(0,list.length-1))] as any;const rawQuizOptions=track==="CEFR"?[...baseWords.filter(e=>e.translationUz&&e.id!==quizItem?.id).slice(0,3).map(e=>e.translationUz),quizItem?.translationUz||""]:[...phrases.filter(p=>p.id!==quizItem?.id).slice(0,3).map(p=>p.meaning),quizItem?.meaning||""];const shift=score%Math.max(1,rawQuizOptions.length);const quizOptions=[...rawQuizOptions.slice(shift),...rawQuizOptions.slice(0,shift)];
  const choose=(i:number)=>{setChoice(i);setFeedback("")};
- const submitQuiz=()=>{const expected=track==="CEFR"?quizItem?.translationUz:quizItem?.meaning;const picked=quizOptions[choice??-1]||"";const isRight=clean(picked)===clean(expected||"");setCorrect(n=>n+(isRight?1:0));setFeedback(isRight?"To‘g‘ri!":"To‘g‘ri javob: "+expected);if(isRight)markReview(quizItem);else logMistake({source:"Vocabulary",level:track==="CEFR"?quizItem?.level:"IELTS",question:track==="CEFR"?quizItem?.word:quizItem?.phrase,answer:expected,picked});if(score+1>=Math.min(10,list.length)){setDone(true)}setScore(n=>n+1);setChoice(null)};
+ const submitQuiz=()=>{const expected=track==="CEFR"?quizItem?.translationUz:quizItem?.meaning;const picked=quizOptions[choice??-1]||"";const isRight=clean(picked)===clean(expected||"");setCorrect(n=>n+(isRight?1:0));setFeedback(isRight?"To‘g‘ri!":"To‘g‘ri javob: "+expected);if(isRight)markReview(quizItem);else logMistake({source:"Vocabulary",level:track==="CEFR"?quizItem?.level:"IELTS",question:track==="CEFR"?quizItem?.word:quizItem?.phrase,answer:expected,picked});if(score+1>=Math.min(10,list.length)){
+   setDone(true);
+   const total=Math.min(10,list.length);
+   const finalCorrect=correct+(isRight?1:0);
+   void saveLearningAttempt({
+    skill:"vocabulary",
+    sourceId:"vocabulary-quiz:"+track+":"+(track==="CEFR"?level+":"+unit:category),
+    score:total?Math.round(finalCorrect/total*100):0,
+    correctCount:finalCorrect,
+    questionCount:total,
+    response:{lastItemId:quizItem?.id??null,lastPicked:picked,completed:true},
+    metadata:{activity:"vocabulary_quiz",track,level,unit,category}
+   }).catch(error=>console.warn("Vocabulary quiz result could not be saved",error));
+  }setScore(n=>n+1);setChoice(null)};
  const submitTyping=()=>{const expected=track==="CEFR"?current?.translationUz:current?.meaning;const ok=clean(typed)===clean(expected);setFeedback(ok?"To‘g‘ri!":"To‘g‘ri javob: "+expected);if(ok)markReview(current);else logMistake({source:"Vocabulary",level:track==="CEFR"?current?.level:"IELTS",question:track==="CEFR"?current?.word:current?.phrase,answer:expected,picked:typed})};
  const next=()=>{setIndex(n=>Math.min(list.length-1,n+1));setFlip(false);setTyped("");setFeedback("");setChoice(null)};
  const say=(text:string)=>{if("speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";const voices=window.speechSynthesis.getVoices();const british=voices.find(v=>v.lang.toLowerCase().startsWith("en-gb"));if(british)u.voice=british;window.speechSynthesis.speak(u)}};

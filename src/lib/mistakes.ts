@@ -20,7 +20,7 @@ function skillForSource(source: string): LearningSkill | null {
   if (value.includes("grammar") || value.includes("gram")) return "grammar";
   if (value.includes("reading") || value.includes("read")) return "reading";
   if (value.includes("listening") || value.includes("listen")) return "listening";
-  if (value.includes("speaking") || value.includes("speak")) return "speaking";
+  if (value.includes("speaking") || value.includes("speak") || value.includes("shadow") || value.includes("soya")) return "speaking";
   if (value.includes("writing") || value.includes("write")) return "writing";
   return null;
 }
@@ -38,11 +38,11 @@ function syncMistakeToReview(item: Mistake) {
   }).catch((error) => console.warn("Mistake could not be synced to Review", error));
 }
 
-function resolveMistakeInReview(item?: Mistake) {
+async function resolveMistakeInReview(item?: Mistake): Promise<void> {
   if (!item) return;
   const skill = skillForSource(item.source);
   if (!skill) return;
-  void resolveLearningReviewItem(skill, item.id).catch((error) => console.warn("Review item could not be resolved", error));
+  await resolveLearningReviewItem(skill, item.id);
 }
 
 const KEY = "ptg-mistakes";
@@ -76,20 +76,23 @@ export function logMistake(input: Omit<Mistake, "id" | "at" | "fixed">) {
   syncMistakeToReview(items[0]);
 }
 
-export function markFixed(id: string) {
-  const item = readMistakes().find((entry) => entry.id === id);
-  persist(readMistakes().map((entry) => (entry.id === id ? { ...entry, fixed: true } : entry)));
-  resolveMistakeInReview(item);
+export async function markFixed(id: string): Promise<void> {
+  const items = readMistakes();
+  const item = items.find((entry) => entry.id === id);
+  await resolveMistakeInReview(item);
+  persist(items.map((entry) => (entry.id === id ? { ...entry, fixed: true } : entry)));
 }
 
-export function removeMistake(id: string) {
-  const item = readMistakes().find((entry) => entry.id === id);
-  persist(readMistakes().filter((entry) => entry.id !== id));
-  resolveMistakeInReview(item);
+export async function removeMistake(id: string): Promise<void> {
+  const items = readMistakes();
+  const item = items.find((entry) => entry.id === id);
+  await resolveMistakeInReview(item);
+  persist(items.filter((entry) => entry.id !== id));
 }
 
-export function clearMistakes() {
-  readMistakes().forEach(resolveMistakeInReview);
+export async function clearMistakes(): Promise<void> {
+  const items = readMistakes();
+  await Promise.all(items.map(resolveMistakeInReview));
   persist([]);
 }
 

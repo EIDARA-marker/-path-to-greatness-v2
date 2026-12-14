@@ -19,7 +19,8 @@ const equipableCategories=["avatars","frames","rect_frames","profile_themes","na
 const categoryGroups=[
  {id:"avatars",label:"Avatarlar",categories:["avatars"]},
  {id:"frames",label:"Yorqin ramkalar",categories:["frames","rect_frames"]},
- {id:"decor",label:"Profil bezaklari",categories:["profile_themes","banners","name_styles","badges","effects"]}
+ {id:"decor",label:"Profil bezaklari",categories:["profile_themes","banners","name_styles","badges","effects"]},
+ {id:"bundles",label:"Jamlanmalar",categories:["bundles"]}
 ];
 const slots=[
  {id:"avatar",label:"Avatar",categories:["avatars"]},
@@ -328,7 +329,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
     <div className="shop-product-art">{item?<ItemArt item={item}/>:<span>✦</span>}</div>
     <div className="shop-product-info">
      {item&&<span className={"rarity-chip r-"+(item.rarity??"common")}>{RARITY[(item.rarity??"common") as Rarity].short}</span>}
-     <small>{categoryNames[item?.category??""]??"Inventar"}</small>
+     <small>{categoryNames[item?.category??""]??"Inventar"} · Miqdor: {row.quantity}</small>
      <h3>{item?.name??row.item_id}</h3><p>{item?.description_uz??""}</p>
      {row.is_equipped?<div className="shop-inline-btns"><span className="shop-equipped"><CheckCircle size={14}/> Jihozlangan</span><button className="shop-preview-secondary" disabled={busy||!item} onClick={()=>item&&void unequip(item.category)}>Yechish</button></div>
       :equipable?<button className="shop-equip" disabled={busy||!item} onClick={()=>item&&setPreviewItem(item)}>Ko‘rinishini ko‘rish va qo‘llash</button>

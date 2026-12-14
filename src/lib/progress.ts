@@ -10,10 +10,13 @@ export async function saveLessonProgress(
   score?: number,
 ): Promise<void> {
   const numericLessonId = Number(lessonId);
-  if (!supabaseClient || !Number.isSafeInteger(numericLessonId) || numericLessonId <= 0) return;
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan. Natija saqlanmadi.");
+  if (!Number.isSafeInteger(numericLessonId) || numericLessonId <= 0) {
+    throw new Error("Dars ID raqamli emas. Natijani serverga yozib bo‘lmadi.");
+  }
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
-  if (!user) return;
+  if (!user) throw new Error("Natijani saqlash uchun tizimga kiring.");
 
   const { data: existing, error: lookupError } = await supabaseClient
     .from("lesson_progress")
@@ -44,32 +47,23 @@ export async function saveLessonProgress(
       skill: lessonKind,
       sourceId: String(numericLessonId),
       score: typeof score === "number" ? score : null,
-      metadata: { lessonId: numericLessonId },
+      metadata: { lessonId: numericLessonId, activity: "lesson_completion" },
     });
-    const { data: reviewItem, error: reviewLookupError } = await supabaseClient
-      .from("review_queue")
-      .select("id")
-      .eq("user_id", user.id)
-      .eq("item_type", lessonKind)
-      .eq("item_id", numericLessonId)
-      .maybeSingle();
-    if (reviewLookupError) throw reviewLookupError;
-    const reviewPayload = {
-      user_id: user.id,
-      item_type: lessonKind,
-      item_id: numericLessonId,
-      due_at: new Date().toISOString(),
-      interval_days: 0,
-      repetitions: 0,
-      ease_factor: 2.5,
-    };
-    if (!reviewItem) {
-      const { error: insertError } = await supabaseClient.from("review_queue").insert(reviewPayload);
-      if (insertError) throw insertError;
-    } else {
-      const { error: updateError } = await supabaseClient.from("review_queue").update(reviewPayload)
-        .eq("id", reviewItem.id);
-      if (updateError) throw updateError;
+    const table = lessonKind === "vocabulary" ? "vocab_words" : "grammar_topics";
+    const columns = lessonKind === "vocabulary" ? "word,translation_uz,example_en" : "title,explanation_uz";
+    const { data: lesson, error: lessonError } = await supabaseClient
+      .from(table).select(columns).eq("id", numericLessonId).maybeSingle();
+    if (lessonError) throw lessonError;
+    if (lesson) {
+      const prompt = lessonKind === "vocabulary" ? String(lesson.word ?? "") : String(lesson.title ?? "");
+      const answer = lessonKind === "vocabulary" ? String(lesson.translation_uz ?? "") : String(lesson.explanation_uz ?? "");
+      const explanation = lessonKind === "vocabulary" ? String(lesson.example_en ?? "") : "";
+      if (prompt.trim() && answer.trim()) {
+        await upsertLearningReviewItem({
+          skill: lessonKind, sourceId: String(numericLessonId), prompt, answer, explanation,
+          metadata: { lessonId: numericLessonId, activity: "lesson_completion" },
+        });
+      }
     }
   }
 }
@@ -85,10 +79,10 @@ export async function saveReadingAttempt(
     metadata?: Record<string, unknown>;
   },
 ): Promise<void> {
-  if (!supabaseClient) return;
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan. Natija saqlanmadi.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
-  if (!user) return;
+  if (!user) throw new Error("Natijani saqlash uchun tizimga kiring.");
   const safeScore = Math.max(0, Math.min(100, Math.round(score)));
   const { error } = await supabaseClient.from("reading_attempts").upsert({
     user_id: user.id,
@@ -235,10 +229,10 @@ export type LearningAttemptInput = {
 };
 
 export async function saveLearningAttempt(input: LearningAttemptInput): Promise<number | null> {
-  if (!supabaseClient) return null;
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan. Urinish saqlanmadi.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
-  if (!user) return null;
+  if (!user) throw new Error("Urinishni saqlash uchun tizimga kiring.");
   const score = typeof input.score === "number" && Number.isFinite(input.score)
     ? Math.max(0, Math.min(100, Math.round(input.score * 100) / 100))
     : null;
@@ -268,34 +262,36 @@ export type LearningReviewItemInput = {
 };
 
 export async function upsertLearningReviewItem(input: LearningReviewItemInput): Promise<void> {
-  if (!supabaseClient || !input.prompt.trim() || !input.answer.trim()) return;
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan. Review saqlanmadi.");
+  if (!input.prompt.trim() || !input.answer.trim()) throw new Error("Review savoli va javobi bo‘sh bo‘lmasligi kerak.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
-  if (!user) return;
+  if (!user) throw new Error("Review navbatini saqlash uchun tizimga kiring.");
   const now = new Date().toISOString();
+  const sourceId = String(input.sourceId);
+  const { data: existing, error: lookupError } = await supabaseClient.from("learning_review_items")
+    .select("due_at,interval_days,repetitions,ease_factor,resolved_at")
+    .eq("user_id", user.id).eq("skill", input.skill).eq("source_id", sourceId).maybeSingle();
+  if (lookupError) throw lookupError;
+  const activeSchedule = existing && !existing.resolved_at;
   const { error } = await supabaseClient.from("learning_review_items").upsert({
-    user_id: user.id,
-    skill: input.skill,
-    source_id: String(input.sourceId),
-    prompt: input.prompt.trim(),
-    answer: input.answer.trim(),
-    explanation: input.explanation ?? "",
-    metadata: input.metadata ?? {},
-    due_at: now,
-    interval_days: 0,
-    repetitions: 0,
-    ease_factor: 2.5,
-    resolved_at: null,
-    updated_at: now,
+    user_id: user.id, skill: input.skill, source_id: sourceId,
+    prompt: input.prompt.trim(), answer: input.answer.trim(),
+    explanation: input.explanation ?? "", metadata: input.metadata ?? {},
+    due_at: activeSchedule ? existing.due_at : now,
+    interval_days: activeSchedule ? existing.interval_days : 0,
+    repetitions: activeSchedule ? existing.repetitions : 0,
+    ease_factor: activeSchedule ? existing.ease_factor : 2.5,
+    resolved_at: null, updated_at: now,
   }, { onConflict: "user_id,skill,source_id" });
   if (error) throw error;
 }
 
 export async function resolveLearningReviewItem(skill: LearningSkill, sourceId: string): Promise<void> {
-  if (!supabaseClient) return;
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan. Review holati yangilanmadi.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
-  if (!user) return;
+  if (!user) throw new Error("Review holatini yangilash uchun tizimga kiring.");
   const { error } = await supabaseClient.from("learning_review_items")
     .update({ resolved_at: new Date().toISOString(), updated_at: new Date().toISOString() })
     .eq("user_id", user.id).eq("skill", skill).eq("source_id", String(sourceId));

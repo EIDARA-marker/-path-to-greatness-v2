@@ -11,6 +11,7 @@ import {
   Volume2
 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
+import { saveLearningAttempt } from "./lib/progress";
 import { LINES, TOPICS, type Topic } from "./data/shadowing";
 import "./shadowing.css";
 
@@ -289,6 +290,7 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
   const [topic, setTopic] = useState<Topic | "Barchasi">("Barchasi");
   const [checked, setChecked] = useState<{ score: number; ok: boolean[]; heard: string[] } | null>(null);
   const [history, setHistory] = useState<HistoryRow[]>(() => readHistory());
+  const [saveNotice, setSaveNotice] = useState("");
 
   const accent = ACCENTS.find((item) => item.id === accentId) || ACCENTS[0];
   const lines = useMemo(
@@ -318,7 +320,7 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
 
   const listen = (speed: number) => speak(line.text, accent.id, speed);
 
-  const check = () => {
+  const check = async () => {
     const heard = tokenize(voice.transcript);
     if (!heard.length) {
       setChecked(null);
@@ -339,12 +341,26 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
         })
       );
     }
+    const row: HistoryRow = { at: Date.now(), text: line.text, score, accent: accent.label };
     try {
-      const row: HistoryRow = { at: Date.now(), text: line.text, score, accent: accent.label };
       const next = [row, ...readHistory()].slice(0, 24);
       localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
       setHistory(next);
     } catch {}
+    try {
+      await saveLearningAttempt({
+        skill: "speaking",
+        sourceId: "shadowing:" + line.text,
+        score,
+        correctCount: ok.filter(Boolean).length,
+        questionCount: targetWords.length,
+        response: { transcript: voice.transcript, targetText: line.text, matchedWords: ok, heardWords: heard },
+        metadata: { activity: "shadowing", accent: accent.label, cefrLevel: line.level },
+      });
+      setSaveNotice("Shadowing natijasi hisobingizga saqlandi.");
+    } catch (error: any) {
+      setSaveNotice("Natija serverga saqlanmadi: " + (error?.message || "xatolik"));
+    }
   };
 
   const next = () => {
@@ -544,6 +560,8 @@ export default function Shadowing({ onBack }: { onBack?: () => void }) {
                 </button>
               </div>
             </div>
+
+            {saveNotice && <div className="sh-notice" role="status">{saveNotice}</div>}
 
             {checked && (
               <div className={"sh-result " + verdictOf(checked.score).tone}>
