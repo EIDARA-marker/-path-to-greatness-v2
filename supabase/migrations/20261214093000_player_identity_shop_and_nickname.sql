@@ -252,7 +252,35 @@ begin
   if lower(coalesce(new.username,'')) = lower(coalesce(old.username,'')) then
     return new;
   end if;
-  if new.username is null or new.username !~ '^[a-z0-9_]{3,24}$' then
+  if new.username is null or new.username !~ '^[a-z0-9_]{3,24}
+    raise exception 'Nickname format is invalid';
+  end if;
+  if exists(select 1 from public.profiles p where lower(p.username)=lower(new.username) and p.id<>new.id) then
+    raise exception 'Bu nickname band';
+  end if;
+  -- First nickname is free; later changes cost 100 DC.
+  if old.username is null or old.username = '' then
+    return new;
+  end if;
+  if uid is not null and uid = new.id then
+    insert into public.user_wallets(user_id) values(uid) on conflict(user_id) do nothing;
+    select dc_balance into balance from public.user_wallets where user_id=uid for update;
+    if coalesce(balance,0) < 100 then raise exception 'Nickname change costs 100 DC'; end if;
+    update public.user_wallets set dc_balance=dc_balance-100,updated_at=now() where user_id=uid;
+    insert into public.wallet_transactions(user_id,currency,amount,reason,reference_id)
+    values(uid,'DC',-100,'nickname_change',new.username);
+  elsif uid is not null then
+    raise exception 'You cannot change another user nickname';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists profiles_charge_nickname_change on public.profiles;
+create trigger profiles_charge_nickname_change
+before update of username on public.profiles
+for each row execute function public.charge_nickname_change();
+ then
     raise exception 'Nickname format is invalid';
   end if;
   if exists(select 1 from public.profiles p where lower(p.username)=lower(new.username) and p.id<>new.id) then
