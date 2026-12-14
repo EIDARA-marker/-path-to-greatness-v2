@@ -23,6 +23,8 @@ export default function AdminUsers(){
  const [reason,setReason]=useState("");
  const [reservedIds,setReservedIds]=useState<{player_number:string;assigned_to:string|null}[]>([]);
  const [reservedId,setReservedId]=useState("");
+ const [accessStatus,setAccessStatus]=useState("loading");
+ const [accessBusy,setAccessBusy]=useState(false);
 
  const search=useCallback(async(value:string)=>{
   if(!supabaseClient){setNotice("Supabase sozlamalari topilmadi.");return;}
@@ -41,7 +43,13 @@ export default function AdminUsers(){
  const choose=(row:Row)=>{
   setSelected(row);setReservedId("");setPlan("keep");setRole("keep");
   setDays("30");setQc("");setDc("");setXp("");setReason("");
-  setNotice("");
+  setNotice("");setAccessStatus("loading");
+  if(supabaseClient){
+   void supabaseClient.functions.invoke("admin-user-access",{body:{action:"status",user_id:row.user_id}}).then(({data,error})=>{
+    if(error){setAccessStatus(error.message?.includes("protected")?"protected":"error");return;}
+    setAccessStatus(data?.blocked?"blocked":"active");
+   });
+  }else setAccessStatus("error");
  };
 
  const grant=async()=>{
@@ -76,6 +84,18 @@ export default function AdminUsers(){
   await loadReserved();
  };
 
+ const toggleAccountAccess=async()=>{
+  if(!supabaseClient||!active||accessBusy||accessStatus==="protected"||accessStatus==="loading")return;
+  const action=accessStatus==="blocked"?"unban":"ban";
+  const message=action==="ban"?"Bu foydalanuvchining tizimga kirishini bloklaysizmi?":"Bu foydalanuvchining blokini olib tashlaysizmi?";
+  if(!window.confirm(message))return;
+  setAccessBusy(true);setNotice("");
+  const {data,error}=await supabaseClient.functions.invoke("admin-user-access",{body:{action,user_id:active.user_id}});
+  setAccessBusy(false);
+  if(error){setNotice("Hisob holati o‘zgartirilmadi: "+error.message);return;}
+  setAccessStatus(data?.blocked?"blocked":"active");
+  setNotice(data?.blocked?"Foydalanuvchi hisobi bloklandi.":"Foydalanuvchi blokdan chiqarildi.");
+ };
  const active=selected?rows.find(r=>r.user_id===selected.user_id)??selected:null;
 
  return <div style={{display:"grid",gap:14}}>
@@ -144,6 +164,11 @@ export default function AdminUsers(){
     <button style={ghost} disabled={busy||!reservedId} onClick={()=>void assignPlayerId()}><ShieldCheck size={15}/> Maxsus ID berish</button>
    </div>   )}
 
+   <div style={{display:"grid",gap:8,padding:12,border:"1px solid #6655a055",borderRadius:12}}>
+    <b>Hisobga kirish huquqi</b>
+    <small>{accessStatus==="loading"?"Holat tekshirilmoqda…":accessStatus==="blocked"?"Hisob bloklangan.":accessStatus==="active"?"Hisob faol.":accessStatus==="protected"?"Admin hisobi — bu oynadan bloklab bo‘lmaydi.":"Hisob holatini tekshirib bo‘lmadi."}</small>
+    {accessStatus!=="protected"&&accessStatus!=="error"&&<button style={ghost} disabled={accessBusy||accessStatus==="loading"} onClick={()=>void toggleAccountAccess()}>{accessBusy?"Bajarilmoqda…":accessStatus==="blocked"?"Blokdan chiqarish":"Hisobni bloklash"}</button>}
+   </div>
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
     <button className="lime" disabled={busy} onClick={()=>void grant()}><ShieldCheck size={16}/> {busy?"Berilmoqda…":"Sovg‘ani berish"}</button>
     <button style={ghost} onClick={()=>setSelected(null)}>Bekor qilish</button>
