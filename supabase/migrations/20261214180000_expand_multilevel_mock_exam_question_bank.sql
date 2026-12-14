@@ -1,14 +1,22 @@
--- Expand the original Multilevel practice bank to 40-question Listening and Reading sets.
-UPDATE public.reading_materials SET questions=questions||'[{"q":"What do volunteers do with the noticeboard?","type":"mcq","answer":2,"choices":["They advertise new houses","They list plant prices","They share meeting dates and tools needing replacement","They record visitors’ exam results"],"explanationUz":"Matnda noticeboardda uchrashuv sanalari va almashtirilishi kerak bo‘lgan asboblar ro‘yxati borligi aytilgan."}]'::jsonb WHERE id=5 AND exam_variant='multilevel';
-UPDATE public.reading_materials SET questions=questions||'[{"q":"TRUE / FALSE / NOT GIVEN: The library computer area is on the ground floor.","type":"tfng","answer":0,"choices":["TRUE","FALSE","NOT GIVEN"],"explanationUz":"Matnda kompyuterlar hududi birinchi qavatda ekani aniq aytilgan."}]'::jsonb WHERE id=1 AND exam_variant='multilevel';
-UPDATE public.reading_materials SET questions=questions||'[{"q":"Which factor is used to identify streets where new trees could help most?","type":"mcq","answer":1,"choices":["The number of shops only","Maps of shade, population and street design","The age of nearby buildings","The distance to the city centre"],"explanationUz":"Oxirgi paragrafda soyalanish, aholi va ko‘cha tuzilishi xaritalari ishlatilishi aytilgan."}]'::jsonb WHERE id=6 AND exam_variant='multilevel';
-UPDATE public.reading_materials SET questions=questions||'[{"q":"What can a delivery customer do to reduce confusion for a driver?","type":"short","answer":"Give clear instructions","choices":[],"explanationUz":"Matnda mijozning aniq ko‘rsatmalari chalkashlikni kamaytirishi aytilgan."}]'::jsonb WHERE id=7 AND exam_variant='multilevel';
-UPDATE public.reading_materials SET questions=questions||'[{"q":"Which heading best describes the paragraph about the role of sustained attention in thoughtful decisions?","type":"headings","answer":0,"choices":["Changing an idea when evidence changes","The history of public libraries","Why rapid replies are always best","How to memorise every detail"],"explanationUz":"Matnda dalillar o‘zgarganda fikrni qayta ko‘rib chiqish puxta qaror qabul qilishga yordam berishi ta’kidlangan."}]'::jsonb WHERE id=4 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET title='Everyday enquiries' WHERE id=1 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET title='Travel preferences' WHERE id=3 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET title='Everyday situations' WHERE id=5 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET questions=questions||'[{"q":"By which day should the application form be returned?","type":"mcq","answer":3,"choices":["Tuesday","Wednesday","Thursday","Friday"],"explanationUz":"Suhbatda arizani juma kunigacha qaytarish so‘ralgan."}]'::jsonb WHERE id=1 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET questions=questions||'[{"q":"Where did the family stay in Samarkand?","type":"short","answer":"In a small hotel near the Registan","choices":[],"explanationUz":"Matnda ular Registon yaqinidagi kichik mehmonxonada turgani aytilgan."}]'::jsonb WHERE id=2 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET questions=questions||'[{"q":"Which speaker prefers learning about a destination’s past before visiting?","type":"matching","answer":3,"choices":["Speaker 1","Speaker 2","Speaker 3","Speaker 4"],"explanationUz":"To‘rtinchi ma’ruzachi sayohatdan oldin hudud tarixi haqida o‘qishini aytadi."}]'::jsonb WHERE id=3 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET questions=questions||'[{"q":"Who prepared questions about working hours and training?","type":"matching","answer":7,"choices":["Speaker A","Speaker B","Speaker C","Speaker D","Speaker E","Speaker F","Speaker G","Speaker H"],"explanationUz":"H ma’ruzachi ish vaqti va trening haqida savollar tayyorlagan."}]'::jsonb WHERE id=4 AND exam_variant='multilevel';
-UPDATE public.listening_materials SET questions=questions||'[{"q":"Where should the hikers meet?","type":"short","answer":"Outside the station","choices":[],"explanationUz":"Suhbatda ular vokzal tashqarisida soat sakkizda uchrashishi aytilgan."}]'::jsonb WHERE id=5 AND exam_variant='multilevel';
+-- Correct titles that did not describe their original listening transcripts.
+UPDATE public.listening_materials SET title='Everyday enquiries'
+WHERE id=1 AND exam_variant='multilevel';
+UPDATE public.listening_materials SET title='Travel preferences'
+WHERE id=3 AND exam_variant='multilevel';
+UPDATE public.listening_materials SET title='Everyday situations'
+WHERE id=5 AND exam_variant='multilevel';
+
+-- Complete IELTS Writing Task 2 for Academic and General Training.
+INSERT INTO public.writing_tasks
+(title,prompt,cefr_level,min_words,max_words,guidance_uz,published,sort_order,task_type,task_kind,criteria,exam_variant,is_exam_material)
+SELECT 'IELTS Academic Writing · Task 2 · Public transport investment',
+'Some people believe governments should spend more money improving public transport, while others think building new roads is a better solution to traffic problems. Discuss both views and give your own opinion.',
+'C1',250,350,'Kamida 250 so‘z yozing. Har ikki qarashni muhokama qiling, aniq misollar keltiring va o‘z fikringizni asoslang.',true,2,'IELTS','Task 2 · Academic Essay','["Task Response","Coherence and Cohesion","Lexical Resource","Grammatical Range and Accuracy"]'::jsonb,'academic',true
+WHERE NOT EXISTS (SELECT 1 FROM public.writing_tasks WHERE exam_variant='academic' AND task_kind ILIKE '%task 2%' AND is_exam_material=true);
+
+INSERT INTO public.writing_tasks
+(title,prompt,cefr_level,min_words,max_words,guidance_uz,published,sort_order,task_type,task_kind,criteria,exam_variant,is_exam_material)
+SELECT 'IELTS General Training Writing · Task 2 · Community facilities',
+'Some people think local councils should spend more money on sports and leisure facilities for young people. Others believe that public money should be used for other services. Discuss both views and give your opinion.',
+'C1',250,350,'Kamida 250 so‘z yozing. Har ikki qarashni muhokama qiling, misollar keltiring va o‘z fikringizni asoslang.',true,2,'IELTS','Task 2 · General Training Essay','["Task Response","Coherence and Cohesion","Lexical Resource","Grammatical Range and Accuracy"]'::jsonb,'general',true
+WHERE NOT EXISTS (SELECT 1 FROM public.writing_tasks WHERE exam_variant='general' AND task_kind ILIKE '%task 2%' AND is_exam_material=true);
