@@ -103,7 +103,13 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
   setEquipBusy(false);
   if(result.error){setNotice("Bezakni jihozlab bo‘lmadi: "+result.error.message);return;}
   const update:any={[field]:itemId};
-  if(editorTab==="avatars"&&itemId)update.avatar_url=null;
+  if(editorTab==="avatars"){
+   update.avatar_url=null;
+   if(!itemId){
+    const {error:avatarResetError}=await supabaseClient.from("profiles").update({avatar_url:null}).eq("id",userId);
+    if(avatarResetError){setNotice("Standart avatarni tiklab bo‘lmadi: "+avatarResetError.message);return;}
+   }
+  }
   setProfile({...profile,...update});setNotice(itemId?"Tanlangan bezak profilingizga qo‘yildi.":"Bezak olib tashlandi.");
  };
  const uploadAvatar=async(event:any)=>{
