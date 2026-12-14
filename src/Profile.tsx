@@ -118,7 +118,7 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
   const {error:updateError}=await supabaseClient.from("profiles").update({avatar_url:data.publicUrl,equipped_avatar_id:null}).eq("id",userId);
   setAvatarBusy(false);
   if(updateError){await supabaseClient.storage.from("avatars").remove([path]);setNotice("Profil rasmi saqlanmadi: "+updateError.message);return;}
-  setProfile({...profile,avatar_url:data.publicUrl,equipped_avatar_id:null});
+  setProfile(prev=>prev?({...prev,avatar_url:data.publicUrl,equipped_avatar_id:null}):prev);
   setNotice("Profil rasmi yangilandi.");
  };
 
