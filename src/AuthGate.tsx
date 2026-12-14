@@ -78,7 +78,7 @@ export default function AuthGate(){
    return;
   }
   if(mode==="verifycode"){
-   const token=recoveryCode.replace(/\\D/g,"").slice(0,6);
+   const token=recoveryCode.replace(/\D/g,"").slice(0,6);
    if(token.length!==6){setNotice("6 xonali kodni to‘liq kiriting.");return;}
    setBusy(true);setNotice("");
    try{
@@ -131,7 +131,7 @@ export default function AuthGate(){
   {!client&&<div className="notice">Supabase client sozlamalari yo‘q. URL tayyor, publishable key esa xavfsiz environment variable sifatida kiritilishi kerak.</div>}
   <form onSubmit={submit}>
    {mode!=="newpassword"&&<><label>Email address</label><div className="auth-input"><Mail/><input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required readOnly={mode==="verifycode"}/></div></>}
-   {mode==="verifycode"&&<><label>6 xonali tasdiqlash kodi</label><div className="auth-input"><KeyRound/><input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={recoveryCode} onChange={e=>setRecoveryCode(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="000000" required/></div></>}
+   {mode==="verifycode"&&<><label>6 xonali tasdiqlash kodi</label><div className="auth-input"><KeyRound/><input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={recoveryCode} onChange={e=>setRecoveryCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" required/></div></>}
    {(mode==="signin"||mode==="signup"||mode==="newpassword")&&<><label>{mode==="newpassword"?"New password":"Password"}</label><div className="auth-input"><Lock/><input type="password" autoComplete={mode==="signin"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter password" minLength={mode==="newpassword"?8:6} required/></div></>}
    {(mode==="signup"||mode==="newpassword")&&<><label>Confirm password</label><div className="auth-input"><Lock/><input type="password" autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Re-enter password" minLength={mode==="newpassword"?8:6} required/></div></>}
    <button className="lime full" disabled={busy}>{busy?"Please wait…":mode==="signup"?"Create account":mode==="reset"?"6 xonali kod yuborish":mode==="verifycode"?"Kodni tasdiqlash":mode==="newpassword"?"Yangi parolni saqlash":"Sign in"} <ArrowRight/></button>
