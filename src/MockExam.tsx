@@ -146,7 +146,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       }
       try {
         const listeningVariant = examType === "IELTS" ? "standard" : "multilevel";
-        const readingVariant = examType === "IELTS" ? "standard" : "multilevel";
+        const readingVariant = examType === "IELTS" ? examVariant : "multilevel";
         const [lRes, rRes, wRes, sRes] = await Promise.all([
           supabaseClient.from("listening_materials")
             .select("id,title,transcript,questions,audio_path,audio_source,exam_part")
