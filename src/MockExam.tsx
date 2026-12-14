@@ -199,6 +199,10 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         if (!client) throw new Error("Supabase ulanishi yo‘q.");
         const lWithUrls = await Promise.all(lRows.map(async (part: ListeningPart) => {
           if (!part.audio_path) return part;
+          // Accept verified public source recordings as direct HTTPS URLs; private bucket paths still use signed URLs.
+          if (/^https:\/\//i.test(part.audio_path)) {
+            return { ...part, audioUrl: part.audio_path };
+          }
           const { data, error } = await client.storage.from("exam-listening-audio").createSignedUrl(part.audio_path, 3600);
           if (error || !data?.signedUrl) return part;
           return { ...part, audioUrl: data.signedUrl };
