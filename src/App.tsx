@@ -1,4 +1,4 @@
-import {lazy,Suspense,useEffect,useState} from "react";
+import {lazy,Suspense,useEffect,useRef,useState} from "react";
 import {supabaseClient} from "./lib/supabase";
 import {createActiveStudyTimer} from "./lib/studyTimer";
 import {saveLessonProgress,saveWritingSubmission,saveSpeakingSubmission,requestWritingFeedback} from "./lib/progress";

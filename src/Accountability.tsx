@@ -2,15 +2,17 @@ import {useCallback,useEffect,useMemo,useState,type CSSProperties} from "react";
 import {CalendarCheck,Clock3,Target,BookOpen,PenLine,Headphones,RotateCcw,CheckCircle2,AlertCircle,Save} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 
-type Goal={daily_minutes:number;study_days:number;target_band:string};
+type Goal={weekly_minutes:number;study_days:number;target_band:string};
 type Checkin={local_date:string;completed_tasks:string[];reflection:string};
+type Activity={submitted_at:string;duration_seconds:number|null;skill?:string};
+const WEEKLY_MINIMUM=600;
 const TASKS=[
   {id:"vocabulary",title:"Vocabulary",description:"Yangi so‘zlarni o‘rganing va faol eslab ko‘ring.",icon:BookOpen,weight:25},
   {id:"grammar",title:"Grammar",description:"Bitta mavzu yoki maqsadli grammatika mashqi.",icon:PenLine,weight:25},
   {id:"skill",title:"IELTS ko‘nikmasi",description:"Reading, Listening, Writing yoki Speaking mashqi.",icon:Headphones,weight:35},
   {id:"review",title:"Review",description:"Oldingi so‘zlar va xatolarni takrorlang.",icon:RotateCcw,weight:15},
 ] as const;
-const DEFAULT_GOAL:Goal={daily_minutes:60,study_days:6,target_band:"6.0"};
+const DEFAULT_GOAL:Goal={weekly_minutes:600,study_days:6,target_band:"6.0"};
 function localDate(d=new Date()){const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,"0");const day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`;}
 function shiftDate(date:string,delta:number){const [y,m,d]=date.split("-").map(Number);const x=new Date(y,m-1,d);x.setDate(x.getDate()+delta);return localDate(x);}
 function taskMinutes(goal:number){const first=TASKS.slice(0,3).map(t=>Math.round(goal*t.weight/100));return [...first,goal-first.reduce((a,b)=>a+b,0)];}
@@ -21,6 +23,7 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
  const [userId,setUserId]=useState<string|null>(null);
  const [goal,setGoal]=useState<Goal>(DEFAULT_GOAL);
  const [checkins,setCheckins]=useState<Checkin[]>([]);
+ const [activity,setActivity]=useState<Activity[]>([]);
  const [loading,setLoading]=useState(true);
  const [savingGoal,setSavingGoal]=useState(false);
  const [notice,setNotice]=useState("");
@@ -30,7 +33,11 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
  const todayRow=checkinMap.get(today);
  const done=todayRow?.completed_tasks??[];
  const allDone=TASKS.every(t=>done.includes(t.id));
- const weekly=useMemo(()=>Array.from({length:7},(_,i)=>{const date=shiftDate(today,i-6);const row=checkinMap.get(date);return {date,count:row?.completed_tasks?.length??0,complete:completedDay(row)};}),[checkinMap,today]);
+ const activityByDate=useMemo(()=>{const map=new Map<string,number>();for(const row of activity){const date=localDate(new Date(row.submitted_at));map.set(date,(map.get(date)??0)+Math.max(0,row.duration_seconds??0));}return map;},[activity]);
+ const weekly=useMemo(()=>Array.from({length:7},(_,i)=>{const date=shiftDate(today,i-6);const row=checkinMap.get(date);return {date,count:row?.completed_tasks?.length??0,complete:completedDay(row),minutes:Math.floor((activityByDate.get(date)??0)/60)};}),[checkinMap,activityByDate,today]);
+ const weeklySeconds=activity.reduce((sum,row)=>sum+Math.max(0,row.duration_seconds??0),0);
+ const todaySeconds=activity.filter(row=>localDate(new Date(row.submitted_at))===today).reduce((sum,row)=>sum+Math.max(0,row.duration_seconds??0),0);
+ const dailyTarget=Math.ceil(goal.weekly_minutes/goal.study_days);
  const load=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);setNotice("Serverga ulanish sozlanmagan.");return;}
   setLoading(true);
@@ -38,12 +45,15 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
   if(authError||!user){setUserId(null);setLoading(false);setNotice("Shaxsiy reja va kunlik nazorat uchun akkauntga kiring.");return;}
   setUserId(user.id);
   const from=shiftDate(today,-34);
-  const [g,c]=await Promise.all([
-   supabaseClient.from("user_study_goals").select("daily_minutes,study_days,target_band").eq("user_id",user.id).maybeSingle(),
-   supabaseClient.from("user_daily_checkins").select("local_date,completed_tasks,reflection").eq("user_id",user.id).gte("local_date",from).lte("local_date",today).order("local_date",{ascending:false})
+  const since=new Date(new Date(today+"T00:00:00").getTime()-6*86400000).toISOString();
+  const [g,c,a,e]=await Promise.all([
+   supabaseClient.from("user_study_goals").select("weekly_minutes,study_days,target_band").eq("user_id",user.id).maybeSingle(),
+   supabaseClient.from("user_daily_checkins").select("local_date,completed_tasks,reflection").eq("user_id",user.id).gte("local_date",from).lte("local_date",today).order("local_date",{ascending:false}),
+   supabaseClient.from("learning_attempts").select("skill,submitted_at,duration_seconds").eq("user_id",user.id).gte("submitted_at",since).order("submitted_at",{ascending:false}),
+   supabaseClient.from("exam_attempts").select("submitted_at,duration_seconds").eq("user_id",user.id).gte("submitted_at",since).order("submitted_at",{ascending:false})
   ]);
-  if(g.error||c.error){setNotice("Ma’lumotlarni yuklab bo‘lmadi. Qayta urinib ko‘ring.");}
-  else {if(g.data)setGoal(g.data as Goal);if(c.data){setCheckins(c.data as Checkin[]);setReflection((c.data as Checkin[]).find(row=>row.local_date===today)?.reflection??"");}setNotice("");}
+  if(g.error||c.error||a.error||e.error){setNotice("Ma’lumotlarni yuklab bo‘lmadi. Qayta urinib ko‘ring.");}
+  else {if(g.data)setGoal(g.data as Goal);if(c.data){setCheckins(c.data as Checkin[]);setReflection((c.data as Checkin[]).find(row=>row.local_date===today)?.reflection??"");}setActivity([...(a.data??[]),...(e.data??[])] as Activity[]);setNotice("");}
   setLoading(false);
  },[today]);
  useEffect(()=>{void load();},[load]);
@@ -75,16 +85,16 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
  return <div className="content narrow" style={{display:"grid",gap:16,paddingBottom:36}}>
   <div><button className="back" onClick={()=>onBack?.()}>‹ Orqaga</button><small className="limeText">LVLUP · ACCOUNTABILITY</small><h1>Kunlik intizom</h1><p className="sub">Rejani belgilang, bajarganingizni qayd eting va davomiyligingizni kuzating.</p></div>
   <section style={{...card,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10}}>
-   <div><Flame color="#f59e0b"/><h2 style={{margin:"8px 0 2px"}}>{streak}</h2><small style={muted}>Kunlik seriya</small></div>
-   <div><CalendarCheck color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{weekly.filter(x=>x.complete).length}/{goal.study_days}</h2><small style={muted}>Haftalik maqsad</small></div>
-   <div><Target color="#8bb8ff"/><h2 style={{margin:"8px 0 2px"}}>{done.length}/4</h2><small style={muted}>Bugungi vazifa</small></div>
+   <div><Clock3 color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{Math.floor(weeklySeconds/3600)} soat {Math.floor((weeklySeconds%3600)/60)} min</h2><small style={muted}>O‘lchangan haftalik vaqt</small></div>
+   <div><CalendarCheck color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{weekly.filter(x=>x.complete).length}/{goal.study_days}</h2><small style={muted}>Kunlik qaydlar</small></div>
+   <div><Target color="#8bb8ff"/><h2 style={{margin:"8px 0 2px"}}>{Math.floor(todaySeconds/60)} min</h2><small style={muted}>Bugungi faol vaqt</small></div>
   </section>
   <section style={card}>
    <div style={{display:"flex",alignItems:"center",gap:8}}><Target size={20}/><h2 style={{margin:0,fontSize:19}}>Mening maqsadim</h2></div>
-   <p style={muted}>Bu maqsadni o‘zingiz tanlaysiz. Reja bajarilishi avtomatik kafolatlanmaydi — bajarilgan ishni o‘zingiz belgilaysiz.</p>
-   <label style={{display:"block",marginTop:14}}>Kunlik o‘qish vaqti</label>
-   <select value={goal.daily_minutes} onChange={e=>setGoal(g=>({...g,daily_minutes:Number(e.target.value)}))} style={{width:"100%",padding:12,marginTop:6,borderRadius:10,background:"#20252b",color:"inherit",border:"1px solid #424a53"}}>
-    {[30,45,60,90,120].map(n=><option key={n} value={n}>{n} daqiqa</option>)}
+   <p style={muted}>Haftalik majburiy minimum — 10 soat. Vaqt faqat o‘quv mashqi yakunlanganda, sahifa ko‘rinib turgan va foydalanuvchi yaqinda faol bo‘lgan davr uchun hisoblanadi.</p>
+   <label style={{display:"block",marginTop:14}}>Haftalik o‘qish maqsadi</label>
+   <select value={goal.weekly_minutes} onChange={e=>setGoal(g=>({...g,weekly_minutes:Math.max(WEEKLY_MINIMUM,Number(e.target.value))}))} style={{width:"100%",padding:12,marginTop:6,borderRadius:10,background:"#20252b",color:"inherit",border:"1px solid #424a53"}}>
+    {[600,660,720,840,900,1020,1200].map(n=><option key={n} value={n}>{Math.floor(n/60)} soat {n%60 ? n%60+" daqiqa" : ""}</option>)}
    </select>
    <label style={{display:"block",marginTop:14}}>Haftada necha kun?</label>
    <select value={goal.study_days} onChange={e=>setGoal(g=>({...g,study_days:Number(e.target.value)}))} style={{width:"100%",padding:12,marginTop:6,borderRadius:10,background:"#20252b",color:"inherit",border:"1px solid #424a53"}}>
@@ -104,21 +114,22 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
      <input type="checkbox" checked={checked} onChange={e=>void toggleTask(task.id,e.target.checked)} style={{width:19,height:19,marginTop:3,accentColor:"#a5df50"}}/>
      <Icon size={20} style={{marginTop:2,opacity:.8}}/>
      <span style={{flex:1}}><b style={{textDecoration:checked?"line-through":"none"}}>{task.title}</b><small style={{display:"block",...muted,marginTop:3}}>{task.description}</small></span>
-     <small style={muted}>{taskMinutes(goal.daily_minutes)[index]} min</small>
+     <small style={muted}>{taskMinutes(dailyTarget)[index]} min reja</small>
      {checked&&<CheckCircle2 size={18} color="#a5df50"/>}
     </label>})}
    </div>
-   <p style={{...muted,fontSize:12,marginTop:12}}>Belgilashdan oldin vazifani bajaring. LVLUP bu qaydni saqlaydi, lekin haqiqiy o‘qish vaqtini mustaqil tekshirmaydi.</p>
+   <p style={{...muted,fontSize:12,marginTop:12}}>Bu belgilar shaxsiy qayd hisoblanadi va haftalik faol vaqtga qo‘shilmaydi. Vaqt o‘quv urinishlari bilan bog‘langan faol sessiyalardan olinadi; brauzer inson diqqatini mutlaq isbotlay olmaydi.</p>
    <textarea value={reflection} onChange={e=>setReflection(e.target.value)} placeholder="Bugun nimani o‘rgandingiz? Qanday qiyinchilik bo‘ldi? (ixtiyoriy)" rows={3} style={{width:"100%",marginTop:8,padding:12,borderRadius:10,background:"#20252b",color:"inherit",border:"1px solid #424a53",resize:"vertical"}}/>
    <button className="secondary full" style={{marginTop:8}} onClick={()=>void saveReflection()}>Kunlik qaydni saqlash</button>
    {allDone&&<p style={{color:"#a5df50",fontWeight:700}}>Bugungi reja bajarildi. Ertaga davom eting!</p>}
   </section>
   <section style={card}>
-   <h2 style={{marginTop:0,fontSize:19}}>Oxirgi 7 kun</h2>
+   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}><h2 style={{marginTop:0,fontSize:19}}>Oxirgi 7 kun</h2><b>{Math.round(weeklySeconds/60)} / {goal.weekly_minutes} min</b></div>
+   <div style={{height:9,borderRadius:10,background:"#333b42",overflow:"hidden",marginBottom:12}}><div style={{height:"100%",width:Math.min(100,weeklySeconds/Math.max(WEEKLY_MINIMUM,goal.weekly_minutes)*100)+"%",background:"#a5df50"}}/></div>
    <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gap:6}}>
-    {weekly.map(day=><div key={day.date} style={{textAlign:"center"}}><div style={{height:64,display:"flex",alignItems:"end",justifyContent:"center",paddingBottom:4}}><div title={day.count+" / 4 vazifa"} style={{width:"70%",height:Math.max(8,day.count/4*56),borderRadius:"7px 7px 3px 3px",background:day.complete?"#a5df50":day.count?"#7b9c57":"#394149"}}/></div><small style={{display:"block",fontSize:10,...muted}}>{dateLabel(day.date)}</small></div>)}
+    {weekly.map(day=><div key={day.date} style={{textAlign:"center"}}><div style={{height:64,display:"flex",alignItems:"end",justifyContent:"center",paddingBottom:4}}><div title={day.minutes+" faol daqiqa"} style={{width:"70%",height:Math.max(8,Math.min(56,day.minutes/Math.max(1,dailyTarget)*56)),borderRadius:"7px 7px 3px 3px",background:day.minutes>=dailyTarget?"#a5df50":day.minutes?"#7b9c57":"#394149"}}/></div><small style={{display:"block",fontSize:10,...muted}}>{dateLabel(day.date)}</small><small style={{display:"block",fontSize:9,...muted}}>{day.minutes}m</small></div>)}
    </div>
-   <p style={muted}>Yashil ustun — kunlik rejaning to‘liq bajarilgani. Qisman bajarilgan kunlar ham ko‘rsatiladi.</p>
+   <p style={muted}>Bu grafik o‘quv topshiriqlari yakunlanganda qayd etilgan faol vaqtni ko‘rsatadi. O‘zi belgilangan vazifalar vaqtga qo‘shilmaydi.</p>
   </section>
   {notice&&<div className="notice" role="status">{notice}</div>}
  </div>;
