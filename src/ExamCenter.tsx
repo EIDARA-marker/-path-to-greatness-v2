@@ -18,6 +18,7 @@ export default function ExamCenter({ onBack }: { onBack?: () => void }) {
   const [track, setTrack] = useState<Track>("CEFR");
   const [skill, setSkill] = useState<Skill | null>(null);
   if (skill === "Reading" && track === "CEFR") return <ReadingExam onBack={() => setSkill(null)} />;
+  if (skill === "Reading" && track === "IELTS") return <main className="content narrow"><button className="back" onClick={() => setSkill(null)}><ArrowLeft size={16}/> Orqaga</button><h1>IELTS Reading</h1><p className="sub">To‘liq IELTS Reading mock hali tayyor emas. Rasmiy format 60 daqiqada 40 savol va Academic yoki General Training matnlarini talab qiladi. Hozirgi qisqa mockni to‘liq imtihon deb ko‘rsatmaymiz.</p></main>;
   if (skill === "Listening") return <ListeningPractice onBack={() => setSkill(null)} />;
   if (skill === "Writing") return <WritingPractice onBack={() => setSkill(null)} />;
   if (skill === "Speaking") return <SkillsPractice mode="Speaking" onBack={() => setSkill(null)} />;
