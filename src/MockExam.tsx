@@ -77,7 +77,7 @@ const SPEAKING = {
 
 const STAGES = ["intro", "listening", "reading", "writing", "speaking", "result"] as const;
 type Stage = (typeof STAGES)[number];
-const TOTAL_MINUTES = 150;
+const TOTAL_MINUTES = 75;
 
 const clock = (total: number) => `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 
@@ -257,9 +257,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
           IELTS bo‘limlari formatida mashq. Bu hozircha qisqartirilgan namuna; to‘liq rasmiy formatdagi savollar banki bilan teng emas.
         </p>
         <div className="mx-card">
-          <h2>{TOTAL_MINUTES} daqiqa · 3 vaqtli qism</h2>
+          <h2>{TOTAL_MINUTES} daqiqalik qisqa mashq</h2>
           <p>
-            Listening, Reading va Writing uchun umumiy 150 daqiqalik mashq vaqti. Speaking alohida 11–14 daqiqalik bosqich bo‘lib, umumiy taymerga kirmaydi. Hozirgi savollar soni to‘liq IELTS testidan kam.
+            Bu qisqartirilgan mashq to‘plami: Listening, Reading va Writing uchun 75 daqiqa. Speaking alohida 11–14 daqiqalik bosqich. Savollar soni va audio formati to‘liq IELTS imtihoniga teng emas.
           </p>
           <div className="mx-grid2">
             <div className="mx-kpi">
