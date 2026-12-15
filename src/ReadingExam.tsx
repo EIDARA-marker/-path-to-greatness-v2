@@ -62,7 +62,7 @@ export default function ReadingExam({onBack}:Props){
 
  const start=(mock:ExamMock)=>{
   studyTimerRef.current?.finish();
-  studyTimerRef.current=createActiveStudyTimer();
+  studyTimerRef.current=createActiveStudyTimer(180_000,"reading_mock");
   setActive(mock);setPartIndex(0);setAnswers({});setSubmitted(false);
   setRemaining(mock.durationMin*60);
   if(typeof window!=="undefined")window.scrollTo({top:0,behavior:"smooth"});

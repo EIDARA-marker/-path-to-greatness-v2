@@ -4,7 +4,7 @@ import {supabaseClient} from "./lib/supabase";
 
 type Goal={weekly_minutes:number;study_days:number;target_band:string};
 type Checkin={local_date:string;completed_tasks:string[];reflection:string};
-type Activity={submitted_at:string;duration_seconds:number|null;skill?:string};
+type Activity={started_at:string;active_seconds:number;activity:string;status:string};
 const WEEKLY_MINIMUM=600;
 const TASKS=[
   {id:"vocabulary",title:"Vocabulary",description:"Yangi so‘zlarni o‘rganing va faol eslab ko‘ring.",icon:BookOpen,weight:25},
@@ -16,7 +16,6 @@ const DEFAULT_GOAL:Goal={weekly_minutes:600,study_days:6,target_band:"6.0"};
 function localDate(d=new Date()){const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,"0");const day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`;}
 function shiftDate(date:string,delta:number){const [y,m,d]=date.split("-").map(Number);const x=new Date(y,m-1,d);x.setDate(x.getDate()+delta);return localDate(x);}
 function taskMinutes(goal:number){const first=TASKS.slice(0,3).map(t=>Math.round(goal*t.weight/100));return [...first,goal-first.reduce((a,b)=>a+b,0)];}
-function completedDay(row:Checkin|undefined){return TASKS.every(t=>row?.completed_tasks?.includes(t.id));}
 function dateLabel(date:string){return new Date(date+"T12:00:00").toLocaleDateString("uz-UZ",{day:"numeric",month:"short"});}
 
 export default function Accountability({onBack}:{onBack?:()=>void}){
@@ -33,10 +32,12 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
  const todayRow=checkinMap.get(today);
  const done=todayRow?.completed_tasks??[];
  const allDone=TASKS.every(t=>done.includes(t.id));
- const activityByDate=useMemo(()=>{const map=new Map<string,number>();for(const row of activity){const date=localDate(new Date(row.submitted_at));map.set(date,(map.get(date)??0)+Math.max(0,row.duration_seconds??0));}return map;},[activity]);
- const weekly=useMemo(()=>Array.from({length:7},(_,i)=>{const date=shiftDate(today,i-6);const row=checkinMap.get(date);return {date,count:row?.completed_tasks?.length??0,complete:completedDay(row),minutes:Math.floor((activityByDate.get(date)??0)/60)};}),[checkinMap,activityByDate,today]);
- const weeklySeconds=activity.reduce((sum,row)=>sum+Math.max(0,row.duration_seconds??0),0);
- const todaySeconds=activity.filter(row=>localDate(new Date(row.submitted_at))===today).reduce((sum,row)=>sum+Math.max(0,row.duration_seconds??0),0);
+ const activityByDate=useMemo(()=>{const map=new Map<string,number>();for(const row of activity){const date=localDate(new Date(row.started_at));map.set(date,(map.get(date)??0)+Math.max(0,row.active_seconds??0));}return map;},[activity]);
+ const weekly=useMemo(()=>Array.from({length:7},(_,i)=>{const date=shiftDate(today,i-6);const row=checkinMap.get(date);const minutes=Math.floor((activityByDate.get(date)??0)/60);return {date,count:row?.completed_tasks?.length??0,complete:minutes>=Math.ceil(goal.weekly_minutes/goal.study_days),minutes};}),[checkinMap,activityByDate,today,goal]);
+ const weeklySeconds=activity.reduce((sum,row)=>sum+Math.max(0,row.active_seconds??0),0);
+ const todaySeconds=activity.filter(row=>localDate(new Date(row.started_at))===today).reduce((sum,row)=>sum+Math.max(0,row.active_seconds??0),0);
+ const weeklyMet=weeklySeconds>=goal.weekly_minutes*60;
+ const minimumMet=weeklySeconds>=WEEKLY_MINIMUM*60;
  const dailyTarget=Math.ceil(goal.weekly_minutes/goal.study_days);
  const load=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);setNotice("Serverga ulanish sozlanmagan.");return;}
@@ -45,20 +46,20 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
   if(authError||!user){setUserId(null);setLoading(false);setNotice("Shaxsiy reja va kunlik nazorat uchun akkauntga kiring.");return;}
   setUserId(user.id);
   const from=shiftDate(today,-34);
-  const since=new Date(new Date(today+"T00:00:00").getTime()-6*86400000).toISOString();
-  const [g,c,a,e]=await Promise.all([
+  const weekStart=new Date(today+"T00:00:00");weekStart.setDate(weekStart.getDate()-6);const since=weekStart.toISOString();
+  const [g,c,a]=await Promise.all([
    supabaseClient.from("user_study_goals").select("weekly_minutes,study_days,target_band").eq("user_id",user.id).maybeSingle(),
    supabaseClient.from("user_daily_checkins").select("local_date,completed_tasks,reflection").eq("user_id",user.id).gte("local_date",from).lte("local_date",today).order("local_date",{ascending:false}),
-   supabaseClient.from("learning_attempts").select("skill,submitted_at,duration_seconds").eq("user_id",user.id).gte("submitted_at",since).order("submitted_at",{ascending:false}),
-   supabaseClient.from("exam_attempts").select("submitted_at,duration_seconds").eq("user_id",user.id).gte("submitted_at",since).order("submitted_at",{ascending:false})
+   supabaseClient.from("learning_sessions").select("activity,started_at,active_seconds,status").eq("user_id",user.id).gte("started_at",since).order("started_at",{ascending:false})
   ]);
-  if(g.error||c.error||a.error||e.error){setNotice("Ma’lumotlarni yuklab bo‘lmadi. Qayta urinib ko‘ring.");}
-  else {if(g.data)setGoal(g.data as Goal);if(c.data){setCheckins(c.data as Checkin[]);setReflection((c.data as Checkin[]).find(row=>row.local_date===today)?.reflection??"");}setActivity([...(a.data??[]),...(e.data??[])] as Activity[]);setNotice("");}
+  if(g.error||c.error||a.error){setNotice("Ma’lumotlarni yuklab bo‘lmadi. Qayta urinib ko‘ring.");}
+  else {if(g.data)setGoal(g.data as Goal);if(c.data){setCheckins(c.data as Checkin[]);setReflection((c.data as Checkin[]).find(row=>row.local_date===today)?.reflection??"");}setActivity((a.data??[]) as Activity[]);setNotice("");}
   setLoading(false);
  },[today]);
  useEffect(()=>{void load();},[load]);
  const saveGoal=async()=>{
   if(!supabaseClient||!userId)return;
+  if(goal.weekly_minutes<WEEKLY_MINIMUM){setGoal(g=>({...g,weekly_minutes:WEEKLY_MINIMUM}));setNotice("Haftalik minimum 10 soat. Bu qiymatni kamaytirib bo‘lmaydi.");return;}
   setSavingGoal(true);setNotice("");
   const {error}=await supabaseClient.from("user_study_goals").upsert({user_id:userId,...goal,updated_at:new Date().toISOString()},{onConflict:"user_id"});
   setSavingGoal(false);setNotice(error?"Rejani saqlab bo‘lmadi: "+error.message:"Maqsadingiz saqlandi. Ertangi reja ham shu asosda tuziladi.");
@@ -86,7 +87,7 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
   <div><button className="back" onClick={()=>onBack?.()}>‹ Orqaga</button><small className="limeText">LVLUP · ACCOUNTABILITY</small><h1>Kunlik intizom</h1><p className="sub">Rejani belgilang, bajarganingizni qayd eting va davomiyligingizni kuzating.</p></div>
   <section style={{...card,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10}}>
    <div><Clock3 color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{Math.floor(weeklySeconds/3600)} soat {Math.floor((weeklySeconds%3600)/60)} min</h2><small style={muted}>O‘lchangan haftalik vaqt</small></div>
-   <div><CalendarCheck color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{weekly.filter(x=>x.complete).length}/{goal.study_days}</h2><small style={muted}>Kunlik qaydlar</small></div>
+   <div><CalendarCheck color="#9ad64b"/><h2 style={{margin:"8px 0 2px"}}>{weekly.filter(x=>x.complete).length}/{goal.study_days}</h2><small style={muted}>Faol vaqt bilan tasdiqlangan kunlar</small></div>
    <div><Target color="#8bb8ff"/><h2 style={{margin:"8px 0 2px"}}>{Math.floor(todaySeconds/60)} min</h2><small style={muted}>Bugungi faol vaqt</small></div>
   </section>
   <section style={card}>
@@ -129,7 +130,9 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
    <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gap:6}}>
     {weekly.map(day=><div key={day.date} style={{textAlign:"center"}}><div style={{height:64,display:"flex",alignItems:"end",justifyContent:"center",paddingBottom:4}}><div title={day.minutes+" faol daqiqa"} style={{width:"70%",height:Math.max(8,Math.min(56,day.minutes/Math.max(1,dailyTarget)*56)),borderRadius:"7px 7px 3px 3px",background:day.minutes>=dailyTarget?"#a5df50":day.minutes?"#7b9c57":"#394149"}}/></div><small style={{display:"block",fontSize:10,...muted}}>{dateLabel(day.date)}</small><small style={{display:"block",fontSize:9,...muted}}>{day.minutes}m</small></div>)}
    </div>
-   <p style={muted}>Bu grafik o‘quv topshiriqlari yakunlanganda qayd etilgan faol vaqtni ko‘rsatadi. O‘zi belgilangan vazifalar vaqtga qo‘shilmaydi.</p>
+   <p style={{color:minimumMet?"#a5df50":"#ffcc80",fontWeight:700}}>{minimumMet?"10 soatlik majburiy minimum bajarildi":`10 soatlik minimumga ${Math.max(0,Math.ceil((WEEKLY_MINIMUM*60-weeklySeconds)/60))} daqiqa qoldi`}</p>
+   <p style={muted}>Shaxsiy haftalik maqsad: {weeklyMet?"bajarildi":"hali bajarilmadi"} ({Math.round(weeklySeconds/60)} / {goal.weekly_minutes} daqiqa).</p>
+   <p style={muted}>Bu grafik server vaqt tamg‘alari bilan yozilgan sessiyalarni ko‘rsatadi. Minimum bajarilmasa, platformaga kirish bloklanmaydi; keyingi hafta rejasi moslashtiriladi. Sessiya inson diqqatini mutlaq isbotlamaydi.</p>
   </section>
   {notice&&<div className="notice" role="status">{notice}</div>}
  </div>;

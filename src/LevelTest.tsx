@@ -107,7 +107,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
   const attemptSavedRef = useRef(false);
   const studyTimerRef = useRef<ReturnType<typeof createActiveStudyTimer> | null>(null);
   useEffect(() => {
-    studyTimerRef.current = createActiveStudyTimer();
+    studyTimerRef.current = createActiveStudyTimer(180_000,"level_test");
     return () => { studyTimerRef.current?.finish(); studyTimerRef.current = null; };
   }, []);
   const quiz = useMemo(() => buildQuiz(), [seed]);
@@ -132,7 +132,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
 
   const restart = () => {
     studyTimerRef.current?.finish();
-    studyTimerRef.current = createActiveStudyTimer();
+    studyTimerRef.current = createActiveStudyTimer(180_000,"level_test");
     attemptSavedRef.current = false;
     setSaveNotice("");
     setSeed((s) => s + 1);

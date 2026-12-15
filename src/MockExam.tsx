@@ -369,7 +369,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     savedRef.current = false;
     startedAtRef.current = Date.now();
     studyTimerRef.current?.finish();
-    studyTimerRef.current = createActiveStudyTimer();
+    studyTimerRef.current = createActiveStudyTimer(180_000,"mock_exam");
     setLAnswers({});
     setRAnswers({});
     setListeningPartIndex(0);

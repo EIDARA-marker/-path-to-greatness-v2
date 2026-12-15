@@ -136,7 +136,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
   const openTask = (t: Task) => {
     stop();
     studyTimerRef.current?.finish();
-    studyTimerRef.current = createActiveStudyTimer();
+    studyTimerRef.current = createActiveStudyTimer(180_000,"listening_practice");
     setTask(t);
     setAnswers({});
     setDone(false);

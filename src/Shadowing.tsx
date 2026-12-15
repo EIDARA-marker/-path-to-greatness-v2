@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
 import { saveLearningAttempt } from "./lib/progress";
+import { createActiveStudyTimer } from "./lib/studyTimer";
 import { LINES, TOPICS, type Topic } from "./data/shadowing";
 import "./shadowing.css";
 
@@ -164,9 +165,12 @@ function useVoice(lang: string) {
   const chunks = useRef<Blob[]>([]);
   const recognition = useRef<any>(null);
   const timer = useRef<number | null>(null);
+  const sessionTimer = useRef<ReturnType<typeof createActiveStudyTimer> | null>(null);
   const audioRef = useRef("");
 
   const stop = useCallback(() => {
+    sessionTimer.current?.finish();
+    sessionTimer.current = null;
     if (recorder.current && recorder.current.state === "recording") recorder.current.stop();
     try {
       recognition.current?.stop();
@@ -232,6 +236,7 @@ function useVoice(lang: string) {
         setNotice("Bu brauzer ovozni matnga aylantira olmaydi. Chrome yoki Edge brauzerida ochib ko‘ring.");
       }
       rec.start();
+      sessionTimer.current = createActiveStudyTimer(180_000, "speaking_recording");
       setRecording(true);
       setSeconds(0);
       timer.current = window.setInterval(() => setSeconds((value) => value + 1), 1000);

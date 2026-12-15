@@ -60,7 +60,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    :source.filter((t:any)=>t.taskType==="IELTS");
  },[track,level,databaseTasks]);
  const task=tasks.find((t:any)=>String(t.id)===taskId)??tasks[0];
- useEffect(()=>{studyTimerRef.current?.finish();studyTimerRef.current=createActiveStudyTimer();return()=>{studyTimerRef.current?.finish();studyTimerRef.current=null;};},[taskId,track]);
+ useEffect(()=>{studyTimerRef.current?.finish();studyTimerRef.current=createActiveStudyTimer(180_000,"writing_practice");return()=>{studyTimerRef.current?.finish();studyTimerRef.current=null;};},[taskId,track]);
  const count=answer.trim()?answer.trim().split(/\s+/).filter(Boolean).length:0;
  useEffect(()=>{
   if(!tasks.length){setTaskId("");return;}
@@ -87,7 +87,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    const result=await requestWritingFeedback(submissionId,task.prompt,answer,task.kind??(track==="IELTS"?"IELTS Writing":"CEFR Writing"));
    setFeedback(result);setNotice("Javob va AI feedback bazaga saqlandi.");setSubmitted(true);
   }catch(e:any){
-   if(submissionId===null)studyTimerRef.current=createActiveStudyTimer();
+   if(submissionId===null)studyTimerRef.current=createActiveStudyTimer(180_000,"writing_practice");
    setNotice(submissionId!==null
     ?"Javob saqlandi, lekin AI tekshiruvida xatolik: "+(e?.message??"Noma’lum xato")
     :(e?.message??"Yuborishda xatolik yuz berdi."));
