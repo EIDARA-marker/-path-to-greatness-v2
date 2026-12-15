@@ -45,8 +45,6 @@ export default function ReadingExam({onBack}:Props){
  const [remaining,setRemaining]=useState(0);
  const [practice,setPractice]=useState(false);
 
- if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
-
  useEffect(()=>{
   if(!active||submitted)return;
   const timer=setInterval(()=>{
@@ -109,6 +107,8 @@ export default function ReadingExam({onBack}:Props){
 
  const part=active.parts[partIndex];
  const answered=Object.values(answers).filter(value=>String(value).trim().length>0).length;
+
+ if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
 
  if(submitted)return <div className="rex-sheet-page">
   <div className="rex-result-head">
