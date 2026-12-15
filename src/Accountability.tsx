@@ -92,7 +92,7 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
   </section>
   <section style={card}>
    <div style={{display:"flex",alignItems:"center",gap:8}}><Target size={20}/><h2 style={{margin:0,fontSize:19}}>Mening maqsadim</h2></div>
-   <p style={muted}>Haftalik majburiy minimum — 10 soat. Vaqt faqat o‘quv mashqi yakunlanganda, sahifa ko‘rinib turgan va foydalanuvchi yaqinda faol bo‘lgan davr uchun hisoblanadi.</p>
+   <p style={muted}>Haftalik majburiy minimum — 10 soat. Vaqt mashq oynasi ochiq va sahifa ko‘rinib turgan, foydalanuvchi esa oxirgi 3 daqiqada faol bo‘lgan davr uchun serverda hisoblanadi.</p>
    <label style={{display:"block",marginTop:14}}>Haftalik o‘qish maqsadi</label>
    <select value={goal.weekly_minutes} onChange={e=>setGoal(g=>({...g,weekly_minutes:Math.max(WEEKLY_MINIMUM,Number(e.target.value))}))} style={{width:"100%",padding:12,marginTop:6,borderRadius:10,background:"#20252b",color:"inherit",border:"1px solid #424a53"}}>
     {[600,660,720,840,900,1020,1200].map(n=><option key={n} value={n}>{Math.floor(n/60)} soat {n%60 ? n%60+" daqiqa" : ""}</option>)}
