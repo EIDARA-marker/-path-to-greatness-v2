@@ -109,8 +109,7 @@ function writingFeedback(essay: string) {
     { ok: avgSentence >= 10 && avgSentence <= 25, label: `O‘rtacha gap uzunligi 10–25 so‘z (hozir ${avgSentence})` }
   ];
   const done = checks.filter((c) => c.ok).length;
-  const band = [4.5, 5.0, 5.5, 6.0, 6.5][done] ?? 6.5;
-  return { words, paragraphs, checks, done, band, usedLinkers };
+  return { words, paragraphs, checks, done, usedLinkers };
 }
 
 export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void; onGoMistakes?: () => void }) {
