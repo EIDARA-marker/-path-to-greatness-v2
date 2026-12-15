@@ -166,6 +166,23 @@ export default function ExamCenter({ onBack }: { onBack?: () => void }) {
   }
 
   const activeConfig = session ? getExamConfig(session.track, session.ielts_module || "ACADEMIC") : config;
+  const formatDetails: Record<ExamStage, string> = track === "CEFR_MULTILEVEL"
+    ? {
+        listening: "6 qism · 35 savol · turli audio matnlar va moslashtirish, tanlash, bo‘sh joyni to‘ldirish kabi topshiriqlar.",
+        reading: "5 qism · 35 savol · turli matnlar, asosiy fikr, detal va mantiqiy bog‘lanishni tushunish.",
+        writing: "2 qism · jami 3 ta yozma matn. Har bir topshiriq uchun alohida javob maydoni va vaqt nazorati.",
+        speaking: "4 qism: shaxsiy savollar, rasmlarni taqqoslash, tajriba haqida gapirish va fikrni asoslash.",
+      }
+    : {
+        listening: "4 audio qism · 40 savol. Kundalik suhbat, monolog, ta’limiy suhbat va akademik monolog.",
+        reading: module === "ACADEMIC"
+          ? "3 ta uzun akademik matn · 40 savol."
+          : "3 bo‘lim · 40 savol. Kundalik e’lonlar, ishga oid matnlar va umumiy mavzudagi uzun matn.",
+        writing: module === "ACADEMIC"
+          ? "2 task: grafik/jadval/diagramma bo‘yicha hisobot va argumentativ essay."
+          : "2 task: vaziyatga mos xat va argumentativ essay.",
+        speaking: "3 part: tanish mavzulardagi savollar, 1–2 daqiqalik individual nutq va chuqurroq muhokama. Umumiy vaqt 11–14 daqiqa.",
+      };
 
   return <main className="content narrow exam-center mx-wrap">
     <button className="back" onClick={onBack}><ArrowLeft size={16}/> Bosh sahifa</button>
@@ -213,6 +230,7 @@ export default function ExamCenter({ onBack }: { onBack?: () => void }) {
         return <div className="mx-row" key={stage}>
           <div className="mx-top"><b><Icon size={17} style={{ verticalAlign: "middle", marginRight: 8 }}/>{index + 1}. {meta.title}</b><span className="mx-timer"><Clock size={14}/>{item ? formatDuration(item.durationSeconds) : "—"}</span></div>
           <p>{meta.uz}</p>
+          <p className="sub">{formatDetails[stage]}</p>
           <div className="mx-meta">
             {item?.requiredResponses ? <span>{item.requiredResponses} ta javob</span> : null}
             {item?.taskCount ? <span>{item.taskCount} ta topshiriq/qism</span> : null}
