@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, CalendarClock, CheckCircle2, Clock, Headphones, Mic, PenLine, Play, ShieldCheck, Wifi, AlertCircle, RefreshCw } from "lucide-react";
+import { ArrowLeft, BookOpen, CalendarClock, Clock, Headphones, Mic, PenLine, Play, ShieldCheck, AlertCircle, RefreshCw } from "lucide-react";
 import { getExamConfig, type ExamStage, type ExamTrack, type IeltsModule } from "./lib/examSession";
 import { supabaseClient } from "./lib/supabase";
 import "./mock-exam.css";
@@ -130,18 +130,24 @@ export default function ExamCenter({ onBack }: { onBack?: () => void }) {
       stage_progress: emptyProgress(config),
       updated_at: now,
     };
-    const query = session
-      ? supabaseClient.from("exam_mode_sessions").update(payload).eq("id", session.id).eq("user_id", user.id)
-      : supabaseClient.from("exam_mode_sessions").insert(payload).select("id,track,ielts_module,status,current_stage,speaking_scheduled_at,stage_progress,created_at,updated_at").single();
-    const { data, error } = await query;
-    if (error) {
-      setNotice("Sessiyani saqlab bo‘lmadi: " + error.message);
-    } else if (data) {
-      setSession(data as ExamSessionRow);
-      setNotice("Imtihon sessiyasi akkauntingizga saqlandi. Savollar banki ulanmagani uchun vaqt hisoblagichi va topshirish hali boshlanmadi.");
+    if (session) {
+      const { error } = await supabaseClient.from("exam_mode_sessions")
+        .update(payload).eq("id", session.id).eq("user_id", user.id);
+      if (error) setNotice("Sessiyani saqlab bo‘lmadi: " + error.message);
+      else {
+        await loadSession();
+        setNotice("Imtihon sozlamalari saqlandi.");
+      }
     } else {
-      await loadSession();
-      setNotice("Imtihon sozlamalari saqlandi.");
+      const { data, error } = await supabaseClient.from("exam_mode_sessions")
+        .insert(payload)
+        .select("id,track,ielts_module,status,current_stage,speaking_scheduled_at,stage_progress,created_at,updated_at")
+        .single();
+      if (error) setNotice("Sessiyani saqlab bo‘lmadi: " + error.message);
+      else if (data) {
+        setSession(data as ExamSessionRow);
+        setNotice("Imtihon sessiyasi akkauntingizga saqlandi. Savollar banki ulanmagani uchun vaqt hisoblagichi va topshirish hali boshlanmadi.");
+      }
     }
     setSaving(false);
   }
