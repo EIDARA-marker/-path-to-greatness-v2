@@ -45,8 +45,6 @@ export default function ReadingExam({onBack}:Props){
  const [remaining,setRemaining]=useState(0);
  const [practice,setPractice]=useState(false);
 
- if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
-
  useEffect(()=>{
   if(!active||submitted)return;
   const timer=setInterval(()=>{
@@ -90,14 +88,14 @@ export default function ReadingExam({onBack}:Props){
   <div className="rex-hub-head">
    <small>MULTILEVEL · READING</small>
    <h1>To‘liq reading imtihoni</h1>
-   <p>Rasmiy Multilevel formatidagi {mocks.length} ta to‘liq mock test. Har birida 5 qism va 35 savol bor. Imtihon kabi ishlang: vaqt hisoblanadi, javoblar varag‘i alohida.</p>
+   <p>Multilevel uslubidagi {mocks.length} ta Reading mock test. Bu faqat Reading ko‘nikmasini tekshiradi; natija umumiy CEFR darajasi yoki rasmiy imtihon natijasi emas. Har bir testda vaqt va alohida javoblar varag‘i mavjud.</p>
   </div>
   <div className="rex-mock-grid">
    {mocks.map(mock=><div className="rex-mock-card" key={mock.id}>
     <div className="rex-mock-top"><FileText size={18}/><span>{mock.parts.length} qism · {totalItems(mock)} savol</span></div>
     <h3>{mock.title}</h3>
     <p>Part 1–5 · bo‘shliqlar, moslashtirish, sarlavhalar, tushunish</p>
-    <div className="rex-mock-meta"><span><Clock size={14}/>{mock.durationMin} daqiqa</span><span>35 savol</span></div>
+    <div className="rex-mock-meta"><span><Clock size={14}/>{mock.durationMin} daqiqa</span><span>{totalItems(mock)} savol</span></div>
     <button className="rex-start" onClick={()=>start(mock)}>Imtihonni boshlash <ChevronRight size={16}/></button>
    </div>)}
   </div>
@@ -108,7 +106,9 @@ export default function ReadingExam({onBack}:Props){
  </div>;
 
  const part=active.parts[partIndex];
- const answered=Object.keys(answers).length;
+ const answered=Object.values(answers).filter(value=>String(value).trim().length>0).length;
+
+ if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
 
  if(submitted)return <div className="rex-sheet-page">
   <div className="rex-result-head">
@@ -119,7 +119,7 @@ export default function ReadingExam({onBack}:Props){
    <div className="rex-cefr">
     <div className="rex-cefr-badge">{band.level}</div>
     <div className="rex-cefr-info">
-     <small>CEFR DARAJASI · TAXMINIY</small>
+     <small>READING NATIJASI · TAXMINIY</small>
      <h2>{band.level} — {band.label}</h2>
      <p>{band.note}</p>
      {next?<p className="rex-cefr-next">Keyingi <b>{next.level}</b> darajaga {need} ta to‘g‘ri javob yetmayapti.</p>:<p className="rex-cefr-next">Eng yuqori darajaga yetdingiz 🎉</p>}

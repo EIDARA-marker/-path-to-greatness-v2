@@ -79,24 +79,11 @@ const STAGES = ["intro", "listening", "reading", "writing", "speaking", "result"
 type Stage = (typeof STAGES)[number];
 const TOTAL_MINUTES = 75;
 
-const bandOf = (percent: number) => {
-  if (percent >= 90) return 8.5;
-  if (percent >= 82) return 8.0;
-  if (percent >= 74) return 7.5;
-  if (percent >= 65) return 7.0;
-  if (percent >= 55) return 6.5;
-  if (percent >= 45) return 6.0;
-  if (percent >= 35) return 5.5;
-  if (percent >= 25) return 5.0;
-  if (percent >= 15) return 4.5;
-  return 4.0;
-};
-
 const clock = (total: number) => `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 
 const HISTORY_KEY = "ptg-mock-history";
 
-type HistoryRow = { at: number; band: number; listening: number; reading: number; words: number };
+type HistoryRow = { at: number; score?: number; band?: number; listening: number; reading: number; words: number };
 
 function readHistory(): HistoryRow[] {
   try {
@@ -122,8 +109,7 @@ function writingFeedback(essay: string) {
     { ok: avgSentence >= 10 && avgSentence <= 25, label: `O‘rtacha gap uzunligi 10–25 so‘z (hozir ${avgSentence})` }
   ];
   const done = checks.filter((c) => c.ok).length;
-  const band = [4.5, 5.0, 5.5, 6.0, 6.5][done] ?? 6.5;
-  return { words, paragraphs, checks, done, band, usedLinkers };
+  return { words, paragraphs, checks, done, usedLinkers };
 }
 
 export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void; onGoMistakes?: () => void }) {
@@ -132,7 +118,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [lAnswers, setLAnswers] = useState<Record<string, number>>({});
   const [rAnswers, setRAnswers] = useState<Record<number, number>>({});
   const [essay, setEssay] = useState("");
-  const [speaking, setSpeaking] = useState<string[]>(["", "", "", "", ""]);
+  const [speaking, setSpeaking] = useState<string[]>(["", "", "", "", "", ""]);
   const [playing, setPlaying] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryRow[]>([]);
   const savedRef = useRef(false);
@@ -144,7 +130,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     };
   }, []);
 
-  const running = stage !== "intro" && stage !== "result";
+  const running = stage !== "intro" && stage !== "result" && stage !== "speaking";
 
   useEffect(() => {
     if (!running) return;
@@ -168,7 +154,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const readingScore = READING.questions.filter((q, i) => rAnswers[i] === q.answer).length;
   const writing = useMemo(() => writingFeedback(essay), [essay]);
   const objectivePercent = Math.round(((listeningScore + readingScore) / (listeningTotal + READING.questions.length)) * 100);
-  const band = bandOf(objectivePercent);
+
 
   useEffect(() => {
     if (stage !== "result" || savedRef.current) return;
@@ -202,13 +188,13 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       });
     });
     try {
-      const row: HistoryRow = { at: Date.now(), band, listening: listeningScore, reading: readingScore, words: writing.words };
+      const row: HistoryRow = { at: Date.now(), score: objectivePercent, listening: listeningScore, reading: readingScore, words: writing.words };
       const next = [row, ...readHistory()].slice(0, 8);
       localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
       setHistory(next);
       localStorage.setItem("ptg-mock-speaking", JSON.stringify(speaking));
     } catch {}
-  }, [stage, band, listeningScore, readingScore, writing.words, lAnswers, rAnswers, speaking]);
+  }, [stage, objectivePercent, listeningScore, readingScore, writing.words, lAnswers, rAnswers, speaking]);
 
   const play = (part: ListeningPart) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -239,7 +225,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     setLAnswers({});
     setRAnswers({});
     setEssay("");
-    setSpeaking(["", "", "", "", ""]);
+    setSpeaking(["", "", "", "", "", ""]);
   };
 
   const goBack = () => {
@@ -265,16 +251,15 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <button className="back" onClick={goBack}>
           <ArrowLeft size={16} /> Bosh sahifa
         </button>
-        <small className="limeText">MOCK IMTIHON · IELTS FORMATI</small>
+        <small className="limeText">IELTS · QISQA MOCK SINOV</small>
         <h1>To‘liq imtihon simulyatori</h1>
         <p className="sub">
-          Listening, Reading, Writing va Speaking — bitta imtihonda, vaqt bilan. Oxirida taxminiy band va xatolar tahlili.
+          IELTS bo‘limlari formatida mashq. Bu hozircha qisqartirilgan namuna; to‘liq rasmiy formatdagi savollar banki bilan teng emas.
         </p>
         <div className="mx-card">
-          <h2>{TOTAL_MINUTES} daqiqa · 4 qism</h2>
+          <h2>{TOTAL_MINUTES} daqiqalik qisqa mashq</h2>
           <p>
-            Tartib imtihondagidek: avval tinglash, keyin o‘qish, yozish va gapirish. Har bir qismdan keyin javoblarni
-            o‘zgartirib bo‘lmaydi. Vaqt tugasa imtihon o‘zi yakunlanadi.
+            Bu qisqartirilgan mashq to‘plami: Listening, Reading va Writing uchun 75 daqiqa. Speaking alohida 11–14 daqiqalik bosqich. Savollar soni va audio formati to‘liq IELTS imtihoniga teng emas.
           </p>
           <div className="mx-grid2">
             <div className="mx-kpi">
@@ -291,14 +276,14 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
             <div className="mx-kpi">
               <small>SPEAKING</small>
-              <b>5 savol</b>
+              <b>5 prompt</b>
             </div>
           </div>
           <div className="mx-warn">
             <AlertTriangle size={16} />
             <span>
               Bu — mashq simulyatori. Rasmiy IELTS natijasi emas; band faqat to‘g‘ri javoblar foizidan hisoblanadi.
-              Speaking javoblaringiz saqlanadi, ularni AI ustoz bilan tekshirishingiz mumkin.
+              Natija rasmiy IELTS bandi emas. Hozircha faqat mavjud Listening/Reading savollarining foizi va Writing tuzilish ro‘yxati ko‘rsatiladi.
             </span>
           </div>
           <div className="mx-actions">
@@ -322,7 +307,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
               {history.map((row) => (
                 <div className="mx-row" key={row.at}>
                   <small>{new Date(row.at).toLocaleDateString("uz-UZ")}</small>
-                  <b>Taxminiy band: {row.band.toFixed(1)}</b>
+                  <b>{typeof row.score === "number" ? `Listening + Reading: ${row.score}%` : "Oldingi taxminiy baholash"}</b>
                   <div className="mx-meta">
                     <span>Listening {row.listening}/{listeningTotal}</span>
                     <span>Reading {row.reading}/{READING.questions.length}</span>
@@ -343,18 +328,18 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <button className="back" onClick={goBack}>
           <ArrowLeft size={16} /> Bosh sahifa
         </button>
-        <small className="limeText">NATIJA · TAXMINIY</small>
-        <h1>Imtihon yakunlandi</h1>
+        <small className="limeText">NATIJA · MASHQ KO‘RSATKICHI</small>
+        <h1>Mashq yakunlandi</h1>
         <div className="mx-card">
           <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
             <Trophy size={30} color="#a5ff32" />
             <div>
-              <small style={{ letterSpacing: "0.08em", color: "#8a82a8" }}>TAXMINIY BAND</small>
-              <div className="mx-band">{band.toFixed(1)}</div>
+              <small style={{ letterSpacing: "0.08em", color: "#8a82a8" }}>LISTENING + READING</small>
+              <div className="mx-band">{objectivePercent}%</div>
             </div>
             <div style={{ flex: 1, minWidth: 200 }}>
               <p>
-                Listening va Reading bo‘yicha {objectivePercent}% to‘g‘ri javob. Writing uchun tuzilish tekshiruvi quyida.
+                Bu foiz faqat ushbu qisqartirilgan savollar to‘plamiga tegishli; IELTS bandiga aylantirilmaydi. Writing bo‘yicha faqat quyidagi texnik tekshiruvlar beriladi.
               </p>
             </div>
           </div>
@@ -388,7 +373,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
 
         <div className="mx-card">
           <h2>Writing tekshiruvi</h2>
-          <p>Taxminiy tuzilish bahosi: <b>{writing.band.toFixed(1)}</b> ({writing.done}/4 mezon)</p>
+          <p>Yozuv tuzilishi: <b>{writing.done}/4</b> oddiy tekshiruv mezoni. Bu IELTS Writing band bahosi emas.</p>
           <div style={{ marginTop: 10 }}>
             {writing.checks.map((item) => (
               <div className="mx-check" key={item.label}>
@@ -453,9 +438,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <button className="back" onClick={() => (stage === "listening" ? restart() : setStage(STAGES[stepIndex - 1]))}>
           <ArrowLeft size={16} /> {stage === "listening" ? "Bekor qilish" : "Orqaga"}
         </button>
-        <div className={"mx-timer" + (seconds < 300 ? " low" : "")}>
+        {stage !== "speaking" && <div className={"mx-timer" + (seconds < 300 ? " low" : "")}>
           <Clock size={15} /> {clock(seconds)}
-        </div>
+        </div>}
       </div>
       {steps}
 
@@ -577,7 +562,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             <h2>
               <Mic size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> Speaking
             </h2>
-            <p>Har savolga 30–60 soniya ichida javob yozing yoki ovoz chiqarib gapiring, keyin fikringizni yozib qo‘ying.</p>
+            <p>Speaking alohida 11–14 daqiqalik mashq sifatida bajariladi. Bu versiyada javoblar matn maydoniga yoziladi; haqiqiy audio yozuvi yoki talaffuz bahosi berilmaydi.</p>
           </div>
           <div className="mx-card">
             <h2>Part 1 · Tanish mavzular</h2>
