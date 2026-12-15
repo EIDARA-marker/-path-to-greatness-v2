@@ -132,7 +132,7 @@ export default function Accountability({onBack}:{onBack?:()=>void}){
    </div>
    <p style={{color:minimumMet?"#a5df50":"#ffcc80",fontWeight:700}}>{minimumMet?"10 soatlik majburiy minimum bajarildi":`10 soatlik minimumga ${Math.max(0,Math.ceil((WEEKLY_MINIMUM*60-weeklySeconds)/60))} daqiqa qoldi`}</p>
    <p style={muted}>Shaxsiy haftalik maqsad: {weeklyMet?"bajarildi":"hali bajarilmadi"} ({Math.round(weeklySeconds/60)} / {goal.weekly_minutes} daqiqa).</p>
-   <p style={muted}>Bu grafik server vaqt tamg‘alari bilan yozilgan sessiyalarni ko‘rsatadi. Minimum bajarilmasa, platformaga kirish bloklanmaydi; keyingi hafta rejasi moslashtiriladi. Sessiya inson diqqatini mutlaq isbotlamaydi.</p>
+   <p style={muted}>Bu grafik server vaqt tamg‘alari bilan yozilgan sessiyalarni ko‘rsatadi. Minimum bajarilmasa, platformaga kirish bloklanmaydi; yetishmagan vaqt haftalik hisobotda ko‘rsatiladi. Sessiya inson diqqatini mutlaq isbotlamaydi.</p>
   </section>
   {notice&&<div className="notice" role="status">{notice}</div>}
  </div>;
