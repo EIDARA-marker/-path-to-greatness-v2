@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, Headphones, BookOpen, PenLine, Mic, Clock, ShieldCheck, CalendarClock, Play, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Headphones, BookOpen, PenLine, Mic, Clock, ShieldCheck, CalendarClock, Play } from "lucide-react";
 import { getExamConfig, type ExamStage, type ExamTrack, type IeltsModule } from "./lib/examSession";
 
 const stageMeta: Record<ExamStage, { title: string; uz: string; icon: typeof Headphones }> = {
