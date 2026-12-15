@@ -1,140 +1,248 @@
-import { useMemo, useState } from "react";
-import { ArrowLeft, Headphones, BookOpen, PenLine, Mic, Clock, ShieldCheck, CalendarClock, Play } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, BookOpen, CalendarClock, CheckCircle2, Clock, Headphones, Mic, PenLine, Play, ShieldCheck, Wifi, AlertCircle, RefreshCw } from "lucide-react";
 import { getExamConfig, type ExamStage, type ExamTrack, type IeltsModule } from "./lib/examSession";
+import { supabaseClient } from "./lib/supabase";
+import "./mock-exam.css";
 
-const stageMeta: Record<ExamStage, { title: string; uz: string; icon: typeof Headphones }> = {
-  listening: { title: "Listening", uz: "Audio orqali tinglab tushunish", icon: Headphones },
-  reading: { title: "Reading", uz: "Matnlarni o‘qib tushunish", icon: BookOpen },
-  writing: { title: "Writing", uz: "Yozma topshiriqlar — AI tekshiruvi", icon: PenLine },
-  speaking: { title: "Speaking", uz: "Og‘zaki topshiriqlar — AI tahlili", icon: Mic },
+type SessionStatus = "draft" | "awaiting_bank" | "in_progress" | "awaiting_speaking" | "completed" | "cancelled";
+type StageState = { status: "locked" | "active" | "completed"; answersSaved: boolean; remainingSeconds: number };
+type ExamSessionRow = {
+  id: string;
+  track: ExamTrack;
+  ielts_module: IeltsModule | null;
+  status: SessionStatus;
+  current_stage: ExamStage;
+  speaking_scheduled_at: string | null;
+  stage_progress: Record<ExamStage, StageState>;
+  created_at: string;
+  updated_at: string;
 };
 
 const stageOrder: ExamStage[] = ["listening", "reading", "writing", "speaking"];
+const stageMeta: Record<ExamStage, { title: string; uz: string; icon: typeof Headphones }> = {
+  listening: { title: "Listening", uz: "Audio tinglash va imtihon savollariga javob berish", icon: Headphones },
+  reading: { title: "Reading", uz: "Matnlar va ularga bog‘langan savollar", icon: BookOpen },
+  writing: { title: "Writing", uz: "Imtihon topshiriqlariga yozma javob va AI tahlili", icon: PenLine },
+  speaking: { title: "Speaking", uz: "Imtihon qismlari bo‘yicha og‘zaki javob va AI tahlili", icon: Mic },
+};
+
+function emptyProgress(config: ReturnType<typeof getExamConfig>): Record<ExamStage, StageState> {
+  return Object.fromEntries(config.stages.map((item, index) => [item.stage, {
+    status: index === 0 ? "active" : "locked",
+    answersSaved: false,
+    remainingSeconds: item.durationSeconds,
+  }])) as Record<ExamStage, StageState>;
+}
+
+function formatDuration(seconds: number) {
+  const minutes = Math.round(seconds / 60);
+  return minutes + " daqiqa";
+}
+
+function formatDate(value: string | null) {
+  if (!value) return "Belgilanmagan";
+  return new Intl.DateTimeFormat("uz-UZ", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+}
 
 export default function ExamCenter({ onBack }: { onBack?: () => void }) {
   const [track, setTrack] = useState<ExamTrack>("CEFR_MULTILEVEL");
   const [module, setModule] = useState<IeltsModule>("ACADEMIC");
-  const [started, setStarted] = useState(false);
   const [speakingSeparately, setSpeakingSeparately] = useState(false);
   const [speakingDateTime, setSpeakingDateTime] = useState("");
+  const [session, setSession] = useState<ExamSessionRow | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [checks, setChecks] = useState({ internet: false, audio: false, microphone: false, quietPlace: false });
 
   const config = useMemo(() => getExamConfig(track, module), [track, module]);
   const isIelts = track === "IELTS";
 
-  const formatDuration = (seconds: number) => {
-    const minutes = Math.round(seconds / 60);
-    return minutes + " daqiqa";
-  };
-
-  if (started) {
-    return <main className="content narrow exam-center mx-wrap">
-      <button className="back" onClick={() => setStarted(false)}><ArrowLeft size={16}/> Imtihon sozlamalariga qaytish</button>
-      <small className="limeText">EXAM MODE · {config.title.toUpperCase()}</small>
-      <h1>Imtihon tuzilmasi</h1>
-      <p className="sub">Bu yagona imtihon oqimi. Alohida Listening, Reading, Writing yoki Speaking mashq sahifalariga olib chiqilmaydi.</p>
-      <div className="mx-steps">
-        {stageOrder.map((stage, index) => {
-          const meta = stageMeta[stage];
-          const item = config.stages.find(s => s.stage === stage);
-          return <div className="mx-step" key={stage}>
-            <b>{index + 1}. {meta.title}</b>
-            <div>{item ? formatDuration(item.durationSeconds) : "—"}</div>
-          </div>;
-        })}
-      </div>
-      <section className="mx-card">
-        <h2>Savollar banki ulanadigan joy</h2>
-        <p>Imtihon savollari hozircha ataylab kiritilmagan. Sen keyin 90 ta variant savollarini bazaga joylaysan. Har bir variantda aynan shu imtihon turiga mos Listening, Reading, Writing va Speaking materiallari bo‘lishi kerak.</p>
-        <div className="mx-empty">
-          <ShieldCheck size={26}/>
-          <p>Hozircha savollar banki bo‘sh. Savollar ulanmaguncha haqiqiy imtihon boshlanmaydi — soxta yoki tasodifiy savollar ko‘rsatilmaydi.</p>
-        </div>
-      </section>
-      <section className="mx-card">
-        <h2>Imtihon bosqichlari</h2>
-        <div className="mx-list">
-          {stageOrder.map((stage, index) => {
-            const meta = stageMeta[stage];
-            const item = config.stages.find(s => s.stage === stage);
-            const Icon = meta.icon;
-            return <div className="mx-row" key={stage}>
-              <div className="mx-top">
-                <b><Icon size={17} style={{ verticalAlign: "middle", marginRight: 8 }}/>{index + 1}. {meta.title}</b>
-                <span className="mx-timer"><Clock size={14}/>{item ? formatDuration(item.durationSeconds) : "—"}</span>
-              </div>
-              <p>{meta.uz}</p>
-              <div className="mx-meta">
-                {item?.requiredResponses ? <span>{item.requiredResponses} ta javob</span> : null}
-                {item?.taskCount ? <span>{item.taskCount} ta topshiriq/qism</span> : null}
-                {stage === "listening" ? <span>Matn/audio bankdan olinadi, ovozli o‘qish qo‘llanadi</span> : null}
-                {stage === "writing" || stage === "speaking" ? <span>AI baholaydi; inson tekshiruvchisi talab qilinmaydi</span> : null}
-              </div>
-            </div>;
-          })}
-        </div>
-      </section>
-      <p className="sub">Bu hozircha imtihon interfeysi va bosqichlar karkasi. Savollar banki, audio/ovoz va AI baholash ulanmaguncha natija yoki rasmiy imtihon deb ko‘rsatilmaydi.</p>
-    </main>;
+  async function loadSession() {
+    if (!supabaseClient) {
+      setNotice("Supabase ulanishi topilmadi. Imtihon sessiyasini hisoblar orasida saqlash uchun ulanish sozlangan bo‘lishi kerak.");
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+    if (authError || !user) {
+      setNotice("Exam Mode sessiyasini saqlash uchun akkauntga kirish kerak.");
+      setSession(null);
+      setLoading(false);
+      return;
+    }
+    const { data, error } = await supabaseClient
+      .from("exam_mode_sessions")
+      .select("id,track,ielts_module,status,current_stage,speaking_scheduled_at,stage_progress,created_at,updated_at")
+      .eq("user_id", user.id)
+      .in("status", ["draft", "awaiting_bank", "in_progress", "awaiting_speaking"])
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error) {
+      setNotice(error.message.includes("exam_mode_sessions")
+        ? "Imtihon sessiyasi jadvali hali bazaga ulanmagan. Migratsiya qo‘llangach, sessiyalar akkauntda saqlanadi."
+        : "Sessiyani yuklashda xatolik: " + error.message);
+      setSession(null);
+    } else {
+      setSession(data as ExamSessionRow | null);
+      if (data) {
+        setTrack(data.track);
+        setModule(data.ielts_module || "ACADEMIC");
+        setSpeakingSeparately(Boolean(data.speaking_scheduled_at));
+        setSpeakingDateTime(data.speaking_scheduled_at ? new Date(data.speaking_scheduled_at).toISOString().slice(0, 16) : "");
+      }
+    }
+    setLoading(false);
   }
+
+  useEffect(() => { void loadSession(); }, []);
+
+  async function saveSession() {
+    if (!supabaseClient) {
+      setNotice("Supabase ulanmagan. Sessiya akkauntga saqlanmadi.");
+      return;
+    }
+    if (speakingSeparately) {
+      const scheduled = new Date(speakingDateTime);
+      if (!speakingDateTime || Number.isNaN(scheduled.getTime()) || scheduled.getTime() <= Date.now()) {
+        setNotice("Speaking uchun kelajakdagi sana va vaqtni tanlang.");
+        return;
+      }
+    }
+    setSaving(true);
+    setNotice("");
+    const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+    if (authError || !user) {
+      setNotice("Sessiyani saqlash uchun akkauntga kiring.");
+      setSaving(false);
+      return;
+    }
+    const now = new Date().toISOString();
+    const payload = {
+      user_id: user.id,
+      track,
+      ielts_module: isIelts ? module : null,
+      status: "awaiting_bank" as const,
+      current_stage: "listening" as const,
+      speaking_scheduled_at: speakingSeparately ? new Date(speakingDateTime).toISOString() : null,
+      stage_progress: emptyProgress(config),
+      updated_at: now,
+    };
+    const query = session
+      ? supabaseClient.from("exam_mode_sessions").update(payload).eq("id", session.id).eq("user_id", user.id)
+      : supabaseClient.from("exam_mode_sessions").insert(payload).select("id,track,ielts_module,status,current_stage,speaking_scheduled_at,stage_progress,created_at,updated_at").single();
+    const { data, error } = await query;
+    if (error) {
+      setNotice("Sessiyani saqlab bo‘lmadi: " + error.message);
+    } else if (data) {
+      setSession(data as ExamSessionRow);
+      setNotice("Imtihon sessiyasi akkauntingizga saqlandi. Savollar banki ulanmagani uchun vaqt hisoblagichi va topshirish hali boshlanmadi.");
+    } else {
+      await loadSession();
+      setNotice("Imtihon sozlamalari saqlandi.");
+    }
+    setSaving(false);
+  }
+
+  async function cancelSession() {
+    if (!session || !supabaseClient) return;
+    setSaving(true);
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) { setSaving(false); return; }
+    const { error } = await supabaseClient.from("exam_mode_sessions")
+      .update({ status: "cancelled", updated_at: new Date().toISOString() })
+      .eq("id", session.id).eq("user_id", user.id);
+    if (error) setNotice("Sessiyani bekor qilishda xatolik: " + error.message);
+    else { setSession(null); setNotice("Saqlangan imtihon sessiyasi bekor qilindi."); }
+    setSaving(false);
+  }
+
+  const activeConfig = session ? getExamConfig(session.track, session.ielts_module || "ACADEMIC") : config;
 
   return <main className="content narrow exam-center mx-wrap">
     <button className="back" onClick={onBack}><ArrowLeft size={16}/> Bosh sahifa</button>
-    <small className="limeText">EXAM MODE · FULL TEST SIMULATION</small>
-    <h1>Imtihon simulyatsiyasi</h1>
-    <p className="sub">Bu bo‘lim alohida ko‘nikma mashqi emas. Haqiqiy imtihon tartibi, topshiriq turlari, darajasi va vaqtiga mos yagona to‘liq sinov uchun.</p>
+    <small className="limeText">EXAM MODE · FULL EXAM ENGINE</small>
+    <h1>To‘liq imtihon simulyatsiyasi</h1>
+    <p className="sub">CEFR Multilevel yoki IELTS imtihonini bitta sessiyada topshirish uchun tayyorlangan oqim. Alohida ko‘nikma mashqlari bu yerdan ochilmaydi.</p>
+
+    {session && <section className="mx-card">
+      <div className="mx-top"><h2>Saqlangan imtihon sessiyasi</h2><span className="mx-timer"><RefreshCw size={14}/> {session.status === "awaiting_speaking" ? "Speaking kutilmoqda" : "Savollar banki kutilmoqda"}</span></div>
+      <p><b>{getExamConfig(session.track, session.ielts_module || "ACADEMIC").title}</b></p>
+      <p>Yaratilgan: {formatDate(session.created_at)}</p>
+      {session.speaking_scheduled_at && <p>Speaking vaqti: <b>{formatDate(session.speaking_scheduled_at)}</b></p>}
+      <div className="mx-steps">{stageOrder.map((stage, index) => {
+        const state = session.stage_progress?.[stage];
+        return <div className={"mx-step " + (state?.status === "completed" ? "done" : state?.status === "active" ? "on" : "")} key={stage}>
+          <b>{index + 1}. {stageMeta[stage].title}</b><div>{state?.status === "completed" ? "Tugallangan" : state?.status === "active" ? "Keyingi bosqich" : "Kutilmoqda"}</div>
+        </div>;
+      })}</div>
+      <div className="mx-warn"><AlertCircle size={18}/><span>Yakuniy ball va CEFR/IELTS taxminiy darajasi Speaking ham topshirilib, barcha bo‘limlar yakunlanmaguncha ko‘rsatilmaydi. Hozircha savollar banki ulanmagan.</span></div>
+      <div className="mx-actions"><button className="secondary" onClick={cancelSession} disabled={saving}>Sessiyani bekor qilish</button></div>
+    </section>}
 
     <section className="mx-card">
-      <h2>Imtihon turini tanlang</h2>
+      <h2>1. Imtihon turini tanlang</h2>
       <div className="tabs" role="tablist" aria-label="Imtihon turi">
-        <button className={track === "CEFR_MULTILEVEL" ? "sel" : ""} onClick={() => setTrack("CEFR_MULTILEVEL")}>CEFR · Multilevel</button>
-        <button className={track === "IELTS" ? "sel" : ""} onClick={() => setTrack("IELTS")}>IELTS</button>
+        <button className={track === "CEFR_MULTILEVEL" ? "sel" : ""} onClick={() => { if (!session) setTrack("CEFR_MULTILEVEL"); }}>CEFR · Multilevel</button>
+        <button className={track === "IELTS" ? "sel" : ""} onClick={() => { if (!session) setTrack("IELTS"); }}>IELTS</button>
       </div>
       {isIelts && <div className="tabs" role="tablist" aria-label="IELTS moduli">
-        <button className={module === "ACADEMIC" ? "sel" : ""} onClick={() => setModule("ACADEMIC")}>Academic</button>
-        <button className={module === "GENERAL_TRAINING" ? "sel" : ""} onClick={() => setModule("GENERAL_TRAINING")}>General Training</button>
+        <button className={module === "ACADEMIC" ? "sel" : ""} onClick={() => { if (!session) setModule("ACADEMIC"); }}>Academic</button>
+        <button className={module === "GENERAL_TRAINING" ? "sel" : ""} onClick={() => { if (!session) setModule("GENERAL_TRAINING"); }}>General Training</button>
       </div>}
       <div className="mx-grid2">
         <div className="mx-kpi"><small>FORMAT</small><b>{config.title}</b></div>
-        <div className="mx-kpi"><small>BOSQICHLAR</small><b>4 ta</b></div>
+        <div className="mx-kpi"><small>BO‘LIMLAR</small><b>4 ta · bir sessiya</b></div>
       </div>
     </section>
 
     <section className="mx-card">
-      <h2>Imtihon tarkibi</h2>
-      <div className="mx-list">
-        {stageOrder.map((stage, index) => {
-          const meta = stageMeta[stage];
-          const item = config.stages.find(s => s.stage === stage);
-          const Icon = meta.icon;
-          return <div className="mx-row" key={stage}>
-            <div className="mx-top">
-              <b><Icon size={17} style={{ verticalAlign: "middle", marginRight: 8 }}/>{index + 1}. {meta.title}</b>
-              <span className="mx-timer"><Clock size={14}/>{item ? formatDuration(item.durationSeconds) : "—"}</span>
-            </div>
-            <p>{meta.uz}</p>
-            <div className="mx-meta">
-              {item?.requiredResponses ? <span>{item.requiredResponses} ta savol</span> : null}
-              {item?.taskCount ? <span>{item.taskCount} ta topshiriq/qism</span> : null}
-            </div>
-          </div>;
-        })}
-      </div>
+      <h2>2. Imtihon tartibi va vaqti</h2>
+      <div className="mx-list">{stageOrder.map((stage, index) => {
+        const meta = stageMeta[stage];
+        const item = config.stages.find(s => s.stage === stage);
+        const Icon = meta.icon;
+        return <div className="mx-row" key={stage}>
+          <div className="mx-top"><b><Icon size={17} style={{ verticalAlign: "middle", marginRight: 8 }}/>{index + 1}. {meta.title}</b><span className="mx-timer"><Clock size={14}/>{item ? formatDuration(item.durationSeconds) : "—"}</span></div>
+          <p>{meta.uz}</p>
+          <div className="mx-meta">
+            {item?.requiredResponses ? <span>{item.requiredResponses} ta javob</span> : null}
+            {item?.taskCount ? <span>{item.taskCount} ta topshiriq/qism</span> : null}
+          </div>
+        </div>;
+      })}</div>
+      <p className="sub">Tartib o‘zgarmaydi: Listening → Reading → Writing → Speaking. Har bir bo‘lim tugagach, javoblar va qolgan vaqt sessiyada saqlanadi.</p>
     </section>
 
     <section className="mx-card">
-      <h2><CalendarClock size={19} style={{ verticalAlign: "middle", marginRight: 8 }}/>Speaking vaqtini belgilash</h2>
-      <p>Speaking boshqa bosqichlardan keyin shu sessiyada yoki alohida belgilangan vaqtda topshirilishi mumkin.</p>
-      <label className="mx-check"><input type="checkbox" checked={speakingSeparately} onChange={e => setSpeakingSeparately(e.target.checked)}/> Speaking’ni alohida vaqtga rejalashtirish</label>
-      {speakingSeparately && <input aria-label="Speaking sanasi va vaqti" type="datetime-local" value={speakingDateTime} onChange={e => setSpeakingDateTime(e.target.value)} className="mx-input"/>}
+      <h2><CalendarClock size={19} style={{ verticalAlign: "middle", marginRight: 8 }}/>3. Speaking vaqtini rejalashtirish</h2>
+      <p>Agar Speaking ertaga yoki boshqa vaqtda bo‘lsa, qolgan bo‘limlar tugagach sessiya saqlanadi. Foydalanuvchi qayta kirib Speaking’ni davom ettiradi.</p>
+      <label className="mx-check"><input type="checkbox" checked={speakingSeparately} disabled={Boolean(session)} onChange={e => setSpeakingSeparately(e.target.checked)}/> Speaking’ni alohida vaqtga belgilash</label>
+      {speakingSeparately && <input aria-label="Speaking sanasi va vaqti" type="datetime-local" value={speakingDateTime} disabled={Boolean(session)} onChange={e => setSpeakingDateTime(e.target.value)} className="mx-input"/>}
     </section>
 
-    <div className="mx-warn">
-      <ShieldCheck size={18}/>
-      <span>Savollar banki hozircha kiritilmaydi. 90 ta variantni keyin o‘zing bazaga qo‘shasan. Har bir variantdagi savollar bir xil imtihon formati va tegishli darajaga mos bo‘lishi kerak. Listening matnini ovoz chiqarib o‘qish, Writing va Speaking’ni AI orqali tahlil qilish keyingi ulanish bosqichida bajariladi.</span>
-    </div>
+    <section className="mx-card">
+      <h2>4. Imtihondan oldingi tayyorgarlik</h2>
+      <p>Imtihon boshlanishidan oldin quyidagilarni tekshiring:</p>
+      {([
+        ["internet", "Internet aloqasi barqaror"],
+        ["audio", "Listening uchun quloqchin yoki ovoz chiqargich tayyor"],
+        ["microphone", "Speaking uchun mikrofon ishlaydi"],
+        ["quietPlace", "Tinch joy va yetarli vaqt bor"],
+      ] as const).map(([key, label]) => <label className="mx-check" key={key}><input type="checkbox" checked={checks[key]} onChange={e => setChecks(prev => ({ ...prev, [key]: e.target.checked }))}/>{label}</label>)}
+    </section>
+
+    <div className="mx-warn"><ShieldCheck size={18}/><span>Savollar bankiga tegilmadi va yangi savol qo‘shilmadi. Hozirgi bosqichda faqat imtihon sessiyasi, sozlamalar, Speaking jadvali va natijani bloklash qoidasi tayyorlanmoqda. Bank ulanmaguncha haqiqiy test, vaqt hisoblagichi va ball hisoblash ishga tushmaydi.</span></div>
+    {notice && <p className="sub" role="status">{notice}</p>}
     <div className="mx-actions">
-      <button className="primary" onClick={() => setStarted(true)}><Play size={16}/> Imtihon tuzilmasini ko‘rish</button>
+      <button className="primary" onClick={saveSession} disabled={saving || loading || Boolean(session) || !Object.values(checks).every(Boolean)}>
+        {saving ? "Saqlanmoqda…" : <><Play size={16}/> Imtihon sessiyasini saqlash</>}
+      </button>
+      <button className="secondary" onClick={loadSession} disabled={loading || saving}><RefreshCw size={16}/> Qayta yuklash</button>
     </div>
-    <p className="sub">Hozir bu tugma faqat imtihon tuzilmasini ochadi. Savollar ulanmagani uchun vaqt hisoblagichi va haqiqiy topshirish oqimi hali ishga tushmaydi.</p>
+    <p className="sub">Saqlash tugmasi barcha 4 ta tayyorgarlik tekshiruvi belgilanganidan keyin faollashadi. Bu hozircha imtihonni boshlamaydi — savollar banki ataylab ulanmagan.</p>
+    {loading && <p className="sub">Saqlangan sessiya tekshirilmoqda…</p>}
   </main>;
 }
