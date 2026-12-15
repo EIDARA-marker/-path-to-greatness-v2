@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { saveLearningAttempt } from "./lib/progress";
+import { createActiveStudyTimer } from "./lib/studyTimer";
 import { logMistake } from "./lib/mistakes";
 import { ArrowLeft, CheckCircle2, RotateCcw, Trophy, XCircle } from "lucide-react";
 
@@ -101,6 +103,13 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [done, setDone] = useState(false);
+  const [saveNotice, setSaveNotice] = useState("");
+  const attemptSavedRef = useRef(false);
+  const studyTimerRef = useRef<ReturnType<typeof createActiveStudyTimer> | null>(null);
+  useEffect(() => {
+    studyTimerRef.current = createActiveStudyTimer(180_000,"level_test");
+    return () => { studyTimerRef.current?.finish(); studyTimerRef.current = null; };
+  }, []);
   const quiz = useMemo(() => buildQuiz(), [seed]);
 
   const stats = useMemo(() => {
@@ -122,6 +131,10 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
   }, [stats]);
 
   const restart = () => {
+    studyTimerRef.current?.finish();
+    studyTimerRef.current = createActiveStudyTimer(180_000,"level_test");
+    attemptSavedRef.current = false;
+    setSaveNotice("");
     setSeed((s) => s + 1);
     setStep(0);
     setAnswers({});
@@ -143,6 +156,29 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
         explanationUz: "To‘g‘ri javob: " + item.options[item.answer]
       });
     });
+    if (!attemptSavedRef.current) {
+      attemptSavedRef.current = true;
+      void (async () => {
+        const correctCount = quiz.filter((item, i) => answers[i] === item.answer).length;
+        const durationSeconds = studyTimerRef.current?.finish() ?? 0;
+        studyTimerRef.current = null;
+        try {
+          await saveLearningAttempt({
+            skill: "grammar",
+            sourceId: "placement-test",
+            score: Math.round((correctCount / quiz.length) * 100),
+            correctCount,
+            questionCount: quiz.length,
+            durationSeconds,
+            response: { answers, questions: quiz.map((item, i) => ({ level: item.level, question: item.q, picked: answers[i] === undefined ? null : item.options[answers[i]], answer: item.options[item.answer] })) },
+            metadata: { assessmentType: "placement_test", estimatedLevel: result, byLevel: stats },
+          });
+          setSaveNotice("Daraja testi natijasi profilingizga saqlandi.");
+        } catch (error: any) {
+          setSaveNotice("Natija serverga saqlanmadi: " + (error?.message || "xatolik"));
+        }
+      })();
+    }
   }, [done, quiz, answers]);
 
   if (done) {
@@ -152,6 +188,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
         <small className="limeText">DARaja TESTI · NATIJA</small>
         <h1>Sizning darajangiz: {result}</h1>
         <p className="sub">{NAMES[result]} · Darslar shu darajagacha ochildi.</p>
+        {saveNotice && <div className="notice" role="status">{saveNotice}</div>}
         <div className="word">
           <b style={{ display: "flex", alignItems: "center", gap: 6 }}><Trophy size={18} /> Daraja bo‘yicha natija</b>
           {LEVELS.map((lv) => (

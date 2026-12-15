@@ -9,6 +9,8 @@ type Item={id:string;category:string;name:string;description_uz:string;price_qc:
 type Owned={item_id:string;is_equipped:boolean;quantity:number};
 type Chest={id:string;name:string;description_uz:string|null;price_dc:number;image_url:string|null;rarity?:Rarity|null};
 type MyChest={id:number;chest_id:string;opened_at:string|null;reward:any};
+type PlayerIdShop={player_number:string;price_dc:number};
+type WalletTransaction={id:number;currency:"QC"|"DC";amount:number;reason:string;reference_id:string|null;created_at:string};
 
 const RARITY:Record<Rarity,{label:string;short:string}>={common:{label:"Oddiy",short:"Common"},rare:{label:"Noyob",short:"Rare"},epic:{label:"Juda noyob",short:"Epic"},legendary:{label:"Afsonaviy",short:"Legendary"},mythic:{label:"Eng noyob",short:"Mythic"}};
 const RARITY_ORDER:Rarity[]=["common","rare","epic","legendary","mythic"];
@@ -17,7 +19,8 @@ const equipableCategories=["avatars","frames","rect_frames","profile_themes","na
 const categoryGroups=[
  {id:"avatars",label:"Avatarlar",categories:["avatars"]},
  {id:"frames",label:"Yorqin ramkalar",categories:["frames","rect_frames"]},
- {id:"decor",label:"Profil bezaklari",categories:["profile_themes","banners","name_styles","badges","effects"]}
+ {id:"decor",label:"Profil bezaklari",categories:["profile_themes","banners","name_styles","badges","effects"]},
+ {id:"bundles",label:"Jamlanmalar",categories:["bundles"]}
 ];
 const slots=[
  {id:"avatar",label:"Avatar",categories:["avatars"]},
@@ -33,22 +36,23 @@ function ItemArt({item}:{item:Item}){
 }
 
 export default function Shop(){
- const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]);
+ const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]),[playerIds,setPlayerIds]=useState<PlayerIdShop[]>([]),[transactions,setTransactions]=useState<WalletTransaction[]>([]);
  const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false),[profileLook,setProfileLook]=useState<any>(null);
- const [view,setView]=useState<"shop"|"chests"|"quests"|"inventory">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
+ const [view,setView]=useState<"shop"|"chests"|"quests"|"inventory"|"player_ids">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
  const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);const [reel,setReel]=useState<Item[]>([]);const [reelIndex,setReelIndex]=useState(0);const [chestReel,setChestReel]=useState(false);
 
  const refreshAccount=useCallback(async()=>{
   if(!supabaseClient)return;
   const {data:{user}}=await supabaseClient.auth.getUser();
   if(!user){setNotice("Hamyonni ko‘rish uchun tizimga kiring.");return;}
-  const [wallet,inventory,stats,admin,chestRows,profileRow]=await Promise.all([
+  const [wallet,inventory,stats,admin,chestRows,profileRow,ledger]=await Promise.all([
    supabaseClient.from("user_wallets").select("qc_balance,dc_balance").eq("user_id",user.id).maybeSingle(),
    supabaseClient.from("user_inventory").select("item_id,is_equipped,quantity").eq("user_id",user.id),
    supabaseClient.from("learner_stats").select("level").eq("user_id",user.id).maybeSingle(),
-   supabaseClient.rpc("current_user_is_admin"),
+   supabaseClient.rpc("current_user_is_super_admin"),
    supabaseClient.from("user_chests").select("id,chest_id,opened_at,reward").eq("user_id",user.id).order("id",{ascending:false}).limit(50),
-   supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_rect_frame_id,equipped_theme_id,equipped_banner_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_name_style_id").eq("id",user.id).maybeSingle()
+   supabaseClient.from("profiles").select("id,username,display_name,avatar_url,player_number,equipped_avatar_id,equipped_frame_id,equipped_rect_frame_id,equipped_theme_id,equipped_banner_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_name_style_id").eq("id",user.id).maybeSingle(),
+   supabaseClient.from("wallet_transactions").select("id,currency,amount,reason,reference_id,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30)
   ]);
   if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else{setQc(wallet.data?.qc_balance??0);setDc(wallet.data?.dc_balance??0);}
   if(inventory.error)setNotice("Inventarni yuklashda xatolik: "+inventory.error.message);else setOwned(inventory.data??[]);
@@ -56,17 +60,20 @@ export default function Shop(){
   if(!admin.error)setIsAdmin(admin.data===true);
   if(!chestRows.error)setMyChests(chestRows.data??[]);
   if(!profileRow.error)setProfileLook(profileRow.data??null);
+  if(!ledger.error)setTransactions((ledger.data??[]) as WalletTransaction[]);
  },[]);
 
  const loadCatalog=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);return;}
   setLoading(true);setNotice("");
-  const [items,chestRes]=await Promise.all([
+  const [items,chestRes,idRes]=await Promise.all([
    supabaseClient.from("shop_items").select("id,category,name,description_uz,price_qc,price_dc,is_active,image_url,is_limited,stock_remaining,rarity,unlock_level,frame_shape"),
-   supabaseClient.from("shop_chests").select("id,name,description_uz,price_dc,image_url,rarity").eq("is_active",true).order("price_dc")
+   supabaseClient.from("shop_chests").select("id,name,description_uz,price_dc,image_url,rarity").eq("is_active",true).order("price_dc"),
+   supabaseClient.rpc("list_shop_player_ids")
   ]);
   if(items.error)setNotice("Do‘konni yuklashda xatolik: "+items.error.message);else setAllItems(items.data??[]);
   if(!chestRes.error)setChests(chestRes.data??[]);
+  if(!idRes.error)setPlayerIds((idRes.data??[]) as PlayerIdShop[]);
   await refreshAccount();setLoading(false);
  },[refreshAccount]);
 
@@ -105,7 +112,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   const {error}=await supabaseClient.rpc("shop_purchase_item",{p_item_id:item.id});
   if(error){
    const message=error.message;
-   setNotice(message.includes("Not enough DC")?"DC yetarli emas. “QC → DC” tugmasi bilan almashtiring.":message.includes("Not enough QC")?"QC yetarli emas. Kundalik bonusni oling.":message.includes("Requires level")?`Bu buyum uchun ${item.unlock_level}-daraja kerak.`:message);
+   setNotice(message.includes("Not enough DC")?"DC yetarli emas. DC alohida valyuta sifatida to‘planadi.":message.includes("Not enough QC")?"QC yetarli emas. Kundalik bonusni oling.":message.includes("Requires level")?`Bu buyum uchun ${item.unlock_level}-daraja kerak.`:message);
   }else{setNotice(`“${item.name}” sotib olindi va inventarga qo‘shildi.`);setPreviewItem(null);}
   await refreshAccount();setBusy(false);
  }
@@ -131,24 +138,27 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   if(!supabaseClient||busy)return;
   setBusy(true);setNotice("");
   const {data,error}=await supabaseClient.rpc("shop_claim_daily_qc");
-  if(error)setNotice(error.message);else setNotice(data?.claimed?"Kunlik mukofot: +20 QC!":"Bugungi 20 QC mukofotini oldingiz.");
+  if(error)setNotice(error.message);else setNotice(data?.claimed?"Kunlik mukofot: +20 QC!":"Bugungi 20 QC mukofotini oldin olgansiz. Balans o‘zgarmadi.");
   await refreshAccount();setBusy(false);
  }
 
- async function exchange(){
+ async function buyPlayerId(playerNumber:string){
   if(!supabaseClient||busy)return;
   setBusy(true);setNotice("");
-  const {data,error}=await supabaseClient.rpc("shop_exchange_qc_for_dc",{p_qc:100});
-  if(error)setNotice(error.message.includes("Not enough QC")?"100 QC yetarli emas.":error.message);
-  else setNotice(`100 QC → ${data?.gained_dc??10} DC almashtirildi.`);
-  await refreshAccount();setBusy(false);
+  const {error}=await supabaseClient.rpc("shop_purchase_player_id",{p_player_number:playerNumber});
+  if(error)setNotice(error.message.includes("Not enough DC")?"Bu ID uchun DC yetarli emas.":error.message);
+  else setNotice("Yangi Player ID muvaffaqiyatli olindi. Eski ID tarixingizda saqlanadi.");
+  await refreshAccount();
+  const {data}=await supabaseClient.rpc("list_shop_player_ids");
+  setPlayerIds((data??[]) as PlayerIdShop[]);
+  setBusy(false);
  }
 
  async function buyChest(chest:Chest){
   if(!supabaseClient||busy)return;
   setBusy(true);setNotice("");
   const {error}=await supabaseClient.rpc("shop_buy_chest",{p_chest_id:chest.id});
-  if(error)setNotice(error.message.includes("Not enough DC")?"DC yetarli emas. “QC → DC” bilan almashtiring.":error.message);
+  if(error)setNotice(error.message.includes("Not enough DC")?"DC yetarli emas. DC alohida valyuta sifatida to‘planadi.":error.message);
   else setNotice(`“${chest.name}” sotib olindi. Uni “Sandiqlar” bo‘limida ochishingiz mumkin.`);
   await refreshAccount();setBusy(false);
  }
@@ -215,9 +225,16 @@ const filtered=useMemo(()=>shopItems.filter(item=>
    <article><PackageCheck/><small>Inventaringiz</small><b>{owned.length} ta buyum</b></article>
    <span className="shop-inline-btns">
     <button className="shop-daily" disabled={busy} onClick={()=>void daily()}><span>🎁</span><b>+20 QC</b><small>Kunlik bonus</small></button>
-    <button className="shop-daily" disabled={busy||qc<100} onClick={()=>void exchange()}><span>💱</span><b>100 QC → 10 DC</b><small>Almashtirish</small></button>
    </span>
   </div>
+
+  <section className="shop-wallet-history" aria-label="Hamyon tranzaksiyalari">
+   <div className="shop-section-heading"><div><small>WALLET ACTIVITY</small><h3>Hamyon tarixi</h3></div><span>{transactions.length} ta oxirgi operatsiya</span></div>
+   {transactions.length?<div className="shop-transaction-list">{transactions.map(tx=><article className="shop-transaction-row" key={tx.id}>
+    <div><b>{tx.reason==="daily_reward"?"Kunlik mukofot":tx.reason==="shop_purchase"?"Shop xaridi":tx.reason==="chest_purchase"?"Sandiq xaridi":tx.reason==="chest_reward"?"Sandiq mukofoti":tx.reason==="chest_duplicate"?"Takroriy buyum kompensatsiyasi":tx.reason==="nickname_change"?"Nickname o‘zgartirish":tx.reason==="shop_player_id_purchase"?"Player ID xaridi":tx.reason==="admin_reward"?"Admin mukofoti":tx.reason}</b><small>{new Date(tx.created_at).toLocaleString("uz-UZ")} {tx.reference_id?"· "+tx.reference_id:""}</small></div>
+    <strong className={tx.amount>0?"wallet-credit":"wallet-debit"}>{tx.amount>0?"+":""}{tx.amount.toLocaleString()} {tx.currency}</strong>
+   </article>)}</div>:<p className="sub">Hozircha tranzaksiyalar yo‘q.</p>}
+  </section>
 
   <section className="shop-slots">
    {slots.map(slot=>{const items=slot.categories.map(cat=>equippedByCategory[cat]).filter(Boolean);const item=items[0];return <div key={slot.id} className={"shop-slot "+(items.length?"r-"+(item.rarity??"common"):"shop-slot-empty")}>
@@ -233,6 +250,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
     <button className={view==="shop"?"active":""} onClick={()=>setView("shop")}>Barcha buyumlar</button>
     <button className={view==="chests"?"active":""} onClick={()=>setView("chests")}>Sandiqlar{unopened.length?` (${unopened.length})`:""}</button>
     <button className={view==="quests"?"active":""} onClick={()=>setView("quests")}>Topshiriqlar</button><button className={view==="inventory"?"active":""} onClick={()=>setView("inventory")}>Inventar ({owned.length})</button>
+    <button className={view==="player_ids"?"active":""} onClick={()=>setView("player_ids")}>Player ID ({playerIds.length})</button>
    </div>
    <button className="shop-refresh" onClick={()=>void loadCatalog()} disabled={loading||busy} aria-label="Yangilash"><RefreshCw size={16}/></button>
   </div>
@@ -301,6 +319,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
     </div>;})}</div>:<div className="shop-empty">Hali sandiq sotib olmadingiz. Sandiqni bir marta sotib olasiz, xohlagan paytda ochasiz — ochilgach yo‘qoladi.</div>}
   </>}
 
+  {view==="player_ids"&&<section className="shop-player-id-section"><div className="shop-subheading"><h2>Maxsus Player ID'lar</h2><p className="sub">Noyob raqamli ID'ni DC evaziga oling. Admin uchun saqlangan eng noyob ID'lar bu yerda ko'rsatilmaydi.</p><p className="sub">Faol ID: <b>{profileLook?.player_number??"Yuklanmoqda…"}</b></p></div>{playerIds.length?<div className="shop-product-grid">{playerIds.map(row=><article className="shop-product-card r-epic" key={row.player_number}><div className="shop-product-art"><span className="shop-player-number">{row.player_number}</span></div><div className="shop-product-info"><span className="rarity-chip r-epic">RARE ID</span><h3>{row.player_number}</h3><p>Doimiy va takrorlanmas Player ID. Oldingi ID hisobingiz tarixida qoladi.</p><div className="shop-product-bottom"><b className="shop-price dc"><Gem size={15}/>{row.price_dc.toLocaleString()} DC</b><button disabled={busy||dc<row.price_dc} onClick={()=>void buyPlayerId(row.player_number)}>{busy?"Kutilmoqda…":dc<row.price_dc?"DC yetarli emas":"Sotib olish"}</button></div></div></article>)}</div>:<div className="shop-empty">Hozircha sotuvda Player ID yo'q.</div>}</section>}
   {view==="quests"&&<Quests/>}
 
   {view==="inventory"&&<div className="shop-product-grid">{owned.length?owned.map(row=>{
@@ -310,7 +329,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
     <div className="shop-product-art">{item?<ItemArt item={item}/>:<span>✦</span>}</div>
     <div className="shop-product-info">
      {item&&<span className={"rarity-chip r-"+(item.rarity??"common")}>{RARITY[(item.rarity??"common") as Rarity].short}</span>}
-     <small>{categoryNames[item?.category??""]??"Inventar"}</small>
+     <small>{categoryNames[item?.category??""]??"Inventar"} · Miqdor: {row.quantity}</small>
      <h3>{item?.name??row.item_id}</h3><p>{item?.description_uz??""}</p>
      {row.is_equipped?<div className="shop-inline-btns"><span className="shop-equipped"><CheckCircle size={14}/> Jihozlangan</span><button className="shop-preview-secondary" disabled={busy||!item} onClick={()=>item&&void unequip(item.category)}>Yechish</button></div>
       :equipable?<button className="shop-equip" disabled={busy||!item} onClick={()=>item&&setPreviewItem(item)}>Ko‘rinishini ko‘rish va qo‘llash</button>
@@ -331,7 +350,7 @@ const filtered=useMemo(()=>shopItems.filter(item=>
        {previewRectItem&&<img className="shop-profile-preview-rect" src={itemArt(previewRectItem)} alt=""/>}
       </div>
       {previewEffectItem&&<img className="shop-profile-preview-effect" src={itemArt(previewEffectItem)} alt=""/>}
-      <div className="shop-profile-preview-identity"><b className={previewNameStyleId??undefined}>{profileLook?.display_name||profileLook?.username||"QuestHubE Player"}</b><small>QUESTHUBE PLAYER</small>
+      <div className="shop-profile-preview-identity"><b className={previewNameStyleId??undefined}>{profileLook?.username||profileLook?.display_name||"QuestHubE Player"}</b><small>QUESTHUBE PLAYER</small>
        {previewBadgeItem&&<span><img src={itemArt(previewBadgeItem)} alt=""/>{previewBadgeItem.name}</span>}
       </div>
      </div>

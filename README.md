@@ -30,7 +30,7 @@ A user should be able to learn, practice, enter competitions, improve their stan
 - Vocabulary card view (1000-item dataset)
 - Grammar catalog (141 topics; 10 have full Uzbek explanations)
 - Reading, Speaking, Writing practice pages (original practice material)
-- Review schedule preview (interval policy only; personal queue not wired yet)
+- Spaced review is accessed inside Vocabulary; Grammar reinforcement remains within each topic’s Practice and Test modes
 - Shop catalog (25 cosmetic/virtual items; no purchase flow yet)
 - Admin preview (no real content management UI yet)
 - AuthGate uses Supabase Auth email/password; requires `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
@@ -54,7 +54,7 @@ A user should be able to learn, practice, enter competitions, improve their stan
 - Profile creation/username editing UI and real learner stats
 - Admin CRUD and server-side admin workflows
 - Battle/matchmaking and rating system
-- Review queue scheduling persistence and due queue
+- Cross-skill review scheduling and shared due-queue integration across Vocabulary, Grammar, and Academy
 - Shop purchases, wallet/transaction history, equip/inventory
 - Writing submission persistence and scoring
 - Speaking recording and evaluation

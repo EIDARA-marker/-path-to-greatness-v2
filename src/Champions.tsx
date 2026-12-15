@@ -48,19 +48,18 @@ export default function Champions(){
    supabaseClient.from("champion_awards").select("season_id,user_id,tier_code,rank_position,score,title").order("granted_at",{ascending:false}).limit(12),
    supabaseClient.rpc("current_season")
   ]);
-  if(boardRes.error)setNotice("Reytingni yuklashda xatolik: "+boardRes.error.message);else setRows((boardRes.data??[]) as Row[]);
-  if(!seasonRes.error)setSeasonRows((seasonRes.data??[]) as Row[]);
+  const profileIds=[...new Set([
+   ...((boardRes.data??[]) as Row[]).map(row=>row.user_id),
+   ...((seasonRes.data??[]) as Row[]).map(row=>row.user_id),
+   ...((awardsRes.data??[]) as Award[]).map(row=>row.user_id)
+  ])];
+  const {data:profileRows}=profileIds.length?await supabaseClient.from("profiles").select("id,username,display_name").in("id",profileIds):{data:[] as any[]};
+  const nicknameById=Object.fromEntries((profileRows??[]).map((p:any)=>[p.id,p.username||p.display_name||"Player"]));
+  if(boardRes.error)setNotice("Reytingni yuklashda xatolik: "+boardRes.error.message);else setRows(((boardRes.data??[]) as Row[]).map(row=>({...row,display_name:nicknameById[row.user_id]||row.display_name})));
+  if(!seasonRes.error)setSeasonRows(((seasonRes.data??[]) as Row[]).map(row=>({...row,display_name:nicknameById[row.user_id]||row.display_name})));
   if(!statusRes.error)setMe((statusRes.data??null) as Axe|null);
   if(!infoRes.error)setSeason((infoRes.data??null) as Season);
-  if(!awardsRes.error){
-   const list=(awardsRes.data??[]) as Award[];
-   const ids=[...new Set(list.map(a=>a.user_id))];
-   if(ids.length){
-    const {data:profiles}=await supabaseClient.from("profiles").select("id,display_name,username").in("id",ids);
-    const byId=Object.fromEntries((profiles??[]).map((p:any)=>[p.id,p.display_name||p.username||"Player"]));
-    setAwards(list.map(a=>({...a,display_name:byId[a.user_id]})));
-   } else setAwards(list);
-  }
+  if(!awardsRes.error)setAwards(((awardsRes.data??[]) as Award[]).map(row=>({...row,display_name:nicknameById[row.user_id]||row.display_name||"Player"})));
   setLoading(false);
  },[board,range]);
 

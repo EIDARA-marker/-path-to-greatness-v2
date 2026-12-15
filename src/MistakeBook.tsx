@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, BookOpen, CheckCircle2, RotateCcw, Trash2, XCircle } from "lucide-react";
-import { clearMistakes, markFixed, readMistakes, removeMistake, type Mistake } from "./lib/mistakes";
+import { clearMistakes, loadMistakes, markFixed, readMistakes, removeMistake, type Mistake } from "./lib/mistakes";
 import "./mock-exam.css";
 
 const shuffle = <T,>(items: T[]): T[] => {
@@ -22,6 +22,13 @@ const norm = (value: string) =>
 
 export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => void; onStartMock?: () => void }) {
   const [items, setItems] = useState<Mistake[]>(() => readMistakes());
+  useEffect(() => {
+    let live = true;
+    void loadMistakes().then((rows) => { if (live) setItems(rows); }).catch((error: any) => {
+      if (live) setSyncNotice("Xatolar serverdan yuklanmadi: " + (error?.message || "xatolik"));
+    });
+    return () => { live = false; };
+  }, []);
   const [practice, setPractice] = useState(false);
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
@@ -29,6 +36,8 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
   const [typed, setTyped] = useState("");
   const [revealed, setRevealed] = useState(false);
   const [feedback, setFeedback] = useState<"ok" | "bad" | null>(null);
+  const [syncNotice, setSyncNotice] = useState("");
+  const [syncBusy, setSyncBusy] = useState(false);
 
   const open = useMemo(() => items.filter((item) => !item.fixed), [items]);
   const fixed = useMemo(() => items.filter((item) => item.fixed), [items]);
@@ -36,11 +45,20 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
   const queue = useMemo(() => shuffle(open), [open, round]);
   const current = queue[Math.min(index, Math.max(0, queue.length - 1))];
 
-  const advance = (markDone: boolean) => {
+  const advance = async (markDone: boolean) => {
     if (!current) return;
     if (markDone) {
-      markFixed(current.id);
-      setItems(readMistakes());
+      setSyncBusy(true);
+      setSyncNotice("");
+      try {
+        await markFixed(current.id);
+        setItems(await loadMistakes());
+      } catch (error: any) {
+        setSyncNotice("Xato serverda yangilanmadi. Internetni tekshirib qayta urinib ko‘ring: " + (error?.message || ""));
+        setSyncBusy(false);
+        return;
+      }
+      setSyncBusy(false);
     }
     if (index + 1 >= queue.length) {
       setPractice(false);
@@ -84,7 +102,8 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
             {index + 1}/{queue.length}
           </div>
         </div>
-        <div className="mx-card">
+        {syncNotice && <div className="notice" role="status">{syncNotice}</div>}
+      <div className="mx-card">
           <small style={{ letterSpacing: "0.08em", color: "#8a82a8" }}>{current.source.toUpperCase()}</small>
           <h2 style={{ marginTop: 8 }}>{current.question}</h2>
           {current.options?.length ? (
@@ -132,15 +151,15 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
           {current.explanationUz && <div className="mx-meta"><span>{current.explanationUz}</span></div>}
           <div className="mx-actions">
             {feedback === "ok" ? (
-              <button className="lime" onClick={() => advance(true)}>
+              <button className="lime" onClick={() => void advance(true)}>
                 Keyingi savol
               </button>
             ) : (
               <>
-                <button className="lime" onClick={() => advance(revealed || feedback === "bad")}>
+                <button className="lime" onClick={() => void advance(revealed || feedback === "bad")}>
                   Tushundim, davom etish
                 </button>
-                <button onClick={() => advance(false)}>Yana qoldirish</button>
+                <button onClick={() => void advance(false)}>Yana qoldirish</button>
               </>
             )}
           </div>
@@ -191,9 +210,18 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
           <button onClick={() => onStartMock?.()}>Mock imtihonni boshlash</button>
           {items.length > 0 && (
             <button
-              onClick={() => {
-                clearMistakes();
-                setItems([]);
+              disabled={syncBusy}
+              onClick={async () => {
+                setSyncBusy(true);
+                setSyncNotice("");
+                try {
+                  await clearMistakes();
+                  setItems([]);
+                } catch (error: any) {
+                  setSyncNotice("Daftar server bilan sinxronlanmadi. O‘chirish bekor qilindi: " + (error?.message || ""));
+                } finally {
+                  setSyncBusy(false);
+                }
               }}
             >
               <Trash2 size={14} /> Daftarni tozalash
@@ -227,9 +255,18 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
               {item.explanationUz && <div className="mx-meta"><span>{item.explanationUz}</span></div>}
               <div className="mx-meta">
                 <button
-                  onClick={() => {
-                    removeMistake(item.id);
-                    setItems(readMistakes());
+                  disabled={syncBusy}
+                  onClick={async () => {
+                    setSyncBusy(true);
+                    setSyncNotice("");
+                    try {
+                      await removeMistake(item.id);
+                      setItems(readMistakes());
+                    } catch (error: any) {
+                      setSyncNotice("Xato serverda o‘chmadi: " + (error?.message || ""));
+                    } finally {
+                      setSyncBusy(false);
+                    }
                   }}
                   style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "none", border: "none", color: "#9b93b8", cursor: "pointer", fontSize: 12 }}
                 >
@@ -237,9 +274,18 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
                 </button>
                 {!item.fixed && (
                   <button
-                    onClick={() => {
-                      markFixed(item.id);
-                      setItems(readMistakes());
+                    disabled={syncBusy}
+                    onClick={async () => {
+                      setSyncBusy(true);
+                      setSyncNotice("");
+                      try {
+                        await markFixed(item.id);
+                        setItems(readMistakes());
+                      } catch (error: any) {
+                        setSyncNotice("Xato serverda yangilanmadi: " + (error?.message || ""));
+                      } finally {
+                        setSyncBusy(false);
+                      }
                     }}
                     style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "none", border: "none", color: "#a5ff32", cursor: "pointer", fontSize: 12 }}
                   >
