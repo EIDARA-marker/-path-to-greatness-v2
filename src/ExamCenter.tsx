@@ -101,7 +101,7 @@ export default function ExamCenter({ onBack }: { onBack?: () => void }) {
 
   async function saveSession() {
     if (!supabaseClient) {
-      setNotice("Supabase ulanmagan. Sessiya akkauntga saqlanmadi.");
+      setNotice("Supabase ulanmagan. Imtihon boshlanmadi.");
       return;
     }
     if (speakingSeparately) {
@@ -115,39 +115,26 @@ export default function ExamCenter({ onBack }: { onBack?: () => void }) {
     setNotice("");
     const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
     if (authError || !user) {
-      setNotice("Sessiyani saqlash uchun akkauntga kiring.");
+      setNotice("Imtihonni boshlash uchun akkauntga kiring.");
       setSaving(false);
       return;
     }
-    const now = new Date().toISOString();
-    const payload = {
-      user_id: user.id,
-      track,
-      ielts_module: isIelts ? module : null,
-      status: "awaiting_bank" as const,
-      current_stage: "listening" as const,
-      speaking_scheduled_at: speakingSeparately ? new Date(speakingDateTime).toISOString() : null,
-      stage_progress: emptyProgress(config),
-      updated_at: now,
-    };
-    if (session) {
-      const { error } = await supabaseClient.from("exam_mode_sessions")
-        .update(payload).eq("id", session.id).eq("user_id", user.id);
-      if (error) setNotice("Sessiyani saqlab bo‘lmadi: " + error.message);
-      else {
-        await loadSession();
-        setNotice("Imtihon sozlamalari saqlandi.");
-      }
+    const { data, error } = await supabaseClient.functions.invoke("exam-question-delivery", {
+      body: {
+        action: "create_session",
+        track,
+        module: isIelts ? module : null,
+        speakingScheduledAt: speakingSeparately ? new Date(speakingDateTime).toISOString() : null,
+      },
+    });
+    if (error || !data?.session) {
+      const serverMessage = typeof data?.error === "string" ? data.error : "";
+      setNotice(serverMessage || (error?.message?.includes("409")
+        ? "Bu format uchun to‘liq va tasdiqlangan imtihon savollari banki hali nashr qilinmagan. Sessiya yaratilmadi."
+        : "Imtihonni boshlashda xatolik yuz berdi. Sessiya yaratilmadi."));
     } else {
-      const { data, error } = await supabaseClient.from("exam_mode_sessions")
-        .insert(payload)
-        .select("id,track,ielts_module,status,current_stage,speaking_scheduled_at,stage_progress,created_at,updated_at")
-        .single();
-      if (error) setNotice("Sessiyani saqlab bo‘lmadi: " + error.message);
-      else if (data) {
-        setSession(data as ExamSessionRow);
-        setNotice("Imtihon sessiyasi akkauntingizga saqlandi. Savollar banki ulanmagani uchun vaqt hisoblagichi va topshirish hali boshlanmadi.");
-      }
+      setSession(data.session as ExamSessionRow);
+      setNotice("Imtihon boshlandi. Listening bo‘limi serverda vaqt nazorati bilan ochildi.");
     }
     setSaving(false);
   }
@@ -258,15 +245,15 @@ export default function ExamCenter({ onBack }: { onBack?: () => void }) {
       ] as const).map(([key, label]) => <label className="mx-check" key={key}><input type="checkbox" checked={checks[key]} onChange={e => setChecks(prev => ({ ...prev, [key]: e.target.checked }))}/>{label}</label>)}
     </section>
 
-    <div className="mx-warn"><ShieldCheck size={18}/><span>Savollar bankiga tegilmadi va yangi savol qo‘shilmadi. Hozirgi bosqichda faqat imtihon sessiyasi, sozlamalar, Speaking jadvali va natijani bloklash qoidasi tayyorlanmoqda. Bank ulanmaguncha haqiqiy test, vaqt hisoblagichi va ball hisoblash ishga tushmaydi.</span></div>
+    <div className="mx-warn"><ShieldCheck size={18}/><span>Imtihon faqat to‘liq nashr qilingan savollar banki mavjud bo‘lsa boshlanadi. Bank bo‘lmasa, bo‘sh yoki soxta sessiya yaratilmaydi.</span></div>
     {notice && <p className="sub" role="status">{notice}</p>}
     <div className="mx-actions">
       <button className="primary" onClick={saveSession} disabled={saving || loading || Boolean(session) || !Object.values(checks).every(Boolean)}>
-        {saving ? "Saqlanmoqda…" : <><Play size={16}/> Imtihon sessiyasini saqlash</>}
+        {saving ? "Saqlanmoqda…" : <><Play size={16}/> Imtihonni boshlash</>}
       </button>
       <button className="secondary" onClick={loadSession} disabled={loading || saving}><RefreshCw size={16}/> Qayta yuklash</button>
     </div>
-    <p className="sub">Saqlash tugmasi barcha 4 ta tayyorgarlik tekshiruvi belgilanganidan keyin faollashadi. Bu hozircha imtihonni boshlamaydi — savollar banki ataylab ulanmagan.</p>
+    <p className="sub">Saqlash tugmasi barcha 4 ta tayyorgarlik tekshiruvi belgilanganidan keyin faollashadi. Bu tugma faqat tayyor savollar banki mavjud bo‘lganda imtihonni boshlaydi.</p>
     {loading && <p className="sub">Saqlangan sessiya tekshirilmoqda…</p>}
   </main>;
 }
