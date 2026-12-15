@@ -93,6 +93,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const ttsUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const startedAtRef = useRef<number | null>(null);
   const studyTimerRef = useRef<ReturnType<typeof createActiveStudyTimer> | null>(null);
+  useEffect(() => () => { studyTimerRef.current?.finish(); studyTimerRef.current = null; }, []);
   const savedRef = useRef(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);

@@ -63,7 +63,7 @@ export default function SkillsPractice({mode,onBack}:Props){
 
  const sourceItems=databaseItems?.length?databaseItems:all.filter(x=>x.type===mode.toLowerCase());
  const items=useMemo(()=>sourceItems.filter((x:any)=>level==="All"||x.level===level),[sourceItems,level]);
- useEffect(()=>()=>{if(timer.current)clearInterval(timer.current);stream.current?.getTracks().forEach(t=>t.stop());recognition.current?.stop();},[]);
+ useEffect(()=>()=>{studyTimerRef.current?.finish();studyTimerRef.current=null;if(timer.current)clearInterval(timer.current);stream.current?.getTracks().forEach(t=>t.stop());recognition.current?.stop();},[]);
  useEffect(()=>()=>{if(audioUrl)URL.revokeObjectURL(audioUrl);},[audioUrl]);
 
  const stop=()=>{

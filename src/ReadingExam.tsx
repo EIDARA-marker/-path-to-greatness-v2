@@ -47,7 +47,7 @@ export default function ReadingExam({onBack}:Props){
  const [practice,setPractice]=useState(false);
  const studyTimerRef=useRef<ReturnType<typeof createActiveStudyTimer>|null>(null);
 
- if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
+ useEffect(()=>()=>{studyTimerRef.current?.finish();studyTimerRef.current=null;},[]);
 
  useEffect(()=>{
   if(!active||submitted)return;
@@ -92,6 +92,7 @@ export default function ReadingExam({onBack}:Props){
   void saveReadingAttempt(String(active.id),score.percent,{durationSeconds,metadata:{activity:"reading_mock",title:active.title}}).catch(error=>console.warn("Reading natijasini saqlab bo‘lmadi",error));
  },[submitted,active,answers,score.percent,remaining]);
 
+ if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
  if(!active)return <div className="rex-hub">
   <div className="rex-hub-head">
    <small>MULTILEVEL · READING</small>

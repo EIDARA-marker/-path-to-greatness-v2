@@ -100,6 +100,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
 
   useEffect(() => {
     return () => {
+      studyTimerRef.current?.finish();
+      studyTimerRef.current = null;
       if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     };
   }, []);
