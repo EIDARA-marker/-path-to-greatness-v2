@@ -1,6 +1,7 @@
 import {useEffect,useState} from "react";
 import {CheckCircle2,FileJson,RefreshCw,Upload} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
+import "./full-exam.css";
 
 type Track="CEFR_MULTILEVEL"|"IELTS";
 const makeTemplate=(track:Track)=>{
@@ -78,7 +79,7 @@ export default function ExamPaperAdmin(){
   finally{setBusy(false);}
  };
 
- return <section className="word exam-paper-admin">
+ return <section className="word exam-paper-admin full-exam">
   <small className="limeText">EXAM CONTENT STUDIO</small><h2>Full Exam savollar banki</h2>
   <p className="sub">Mavjud exam_question_sets / exam_questions / exam_answer_keys jadvallari ishlatiladi. To‘g‘ri javoblar alohida jadvalda saqlanadi.</p>
   <div className="tabs">
