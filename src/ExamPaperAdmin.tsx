@@ -32,7 +32,6 @@ export default function ExamPaperAdmin(){
  const [track,setTrack]=useState<Track>("CEFR_MULTILEVEL");
  const [title,setTitle]=useState("CEFR Multilevel · Full Paper");
  const [json,setJson]=useState(()=>makeTemplate("CEFR_MULTILEVEL"));
- const [publish,setPublish]=useState(false);
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState("");
  const [savedId,setSavedId]=useState("");
@@ -71,9 +70,9 @@ export default function ExamPaperAdmin(){
   try{
    const paper=JSON.parse(json);
    if(!Array.isArray(paper.questions))throw new Error("JSON ichida questions array bo‘lishi shart.");
-   const {data,error}=await supabaseClient.rpc("admin_import_exam_paper",{p_track:track,p_title:title,p_questions:paper.questions,p_publish:publish});
+   const {data,error}=await supabaseClient.rpc("admin_import_exam_paper",{p_track:track,p_title:title,p_questions:paper.questions,p_publish:true});
    if(error)throw error;
-   setSavedId(String(data));setNotice("Savollar to‘plami "+(publish?"nashr qilindi.":"draft sifatida saqlandi.")+" ID: "+data);
+   setSavedId(String(data));setNotice("Savollar to‘plami avtomatik nashr qilindi va imtihonlarda faollashtirildi. ID: "+data);
    await refresh();
   }catch(e:any){setNotice(e.message??"Savollar to‘plami saqlanmadi.");}
   finally{setBusy(false);}
@@ -89,9 +88,8 @@ export default function ExamPaperAdmin(){
   <label className="field-label">To‘plam nomi<input value={title} onChange={e=>setTitle(e.target.value)}/></label>
   <b>Listening audio fayllari</b>
   <div className="audio-upload-grid">{Array.from({length:audioCount},(_,i)=><label key={i} className="audio-upload"><span>Part {i+1}</span><input type="file" accept="audio/*" disabled={audioBusy!==null} onChange={e=>void uploadAudio(i+1,e.target.files?.[0])}/>{audioBusy===i+1&&<small>Yuklanmoqda…</small>}</label>)}</div>
-  <label className="field-label">Savollar JSON<textarea className="mx-textarea" rows={22} value={json} onChange={e=>setJson(e.target.value)} spellCheck={false}/></label>
-  <label className="field-label" style={{display:"flex",alignItems:"center",gap:9}}><input type="checkbox" checked={publish} onChange={e=>setPublish(e.target.checked)}/> Tekshiruvdan o‘tdi — nashr qilish</label>
-  <button className="lime full" disabled={busy||audioBusy!==null} onClick={()=>void save()}>{busy?<><Upload size={16}/> Saqlanmoqda…</>:<><FileJson size={16}/> JSON tekshirish va bankka qo‘shish</>}</button>
+  <label className="field-label">Savollar JSON (tekshiruvdan o‘tgach avtomatik faollashadi)<textarea className="mx-textarea" rows={22} value={json} onChange={e=>setJson(e.target.value)} spellCheck={false}/></label>
+  <button className="lime full" disabled={busy||audioBusy!==null} onClick={()=>void save()}>{busy?<><Upload size={16}/> Saqlanmoqda…</>:<><FileJson size={16}/> Tekshirish va avtomatik faollashtirish</>}</button>
   {notice&&<div className="notice">{savedId&&<CheckCircle2 size={16}/>} {notice}</div>}
   <div className="section-row"><b>Oxirgi savollar to‘plamlari</b><button onClick={()=>void refresh()} disabled={refreshing}><RefreshCw size={14}/></button></div>
   {sets.map(s=><div className="mx-meta" key={s.id}><b>{s.title}</b><span>{s.track} · v{s.version} · {s.status}</span></div>)}
