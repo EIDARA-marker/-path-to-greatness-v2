@@ -31,7 +31,7 @@ const makeTemplate=(track:"CEFR"|"IELTS")=>{
   title:track==="CEFR"?"CEFR Multilevel · Paper":"IELTS Academic · Paper",
   sections:[
    {id:"listening",title:"Listening",duration_seconds:track==="CEFR"?2700:1800,plays_allowed:track==="CEFR"?2:1,audio_segments:audioSegments,items:listening},
-   {id:"reading",title:"Reading",duration_seconds:3600,passage:"REPLACE WITH THE READING PASSAGES.",items:reading},
+   {id:"reading",title:"Reading",duration_seconds:3600,passages:Array.from({length:track==="CEFR"?5:3},(_,i)=>({id:"passage-"+(i+1),title:"Passage "+(i+1),text:"REPLACE WITH THE READING PASSAGE."})),items:reading},
    {id:"writing",title:"Writing",duration_seconds:3600,items:writing},
    {id:"speaking",title:"Speaking",duration_seconds:track==="CEFR"?900:840,items:speaking}
   ],
@@ -59,6 +59,10 @@ export default function ExamPaperAdmin(){
    if(Number(s.duration_seconds)!==durations[id as keyof typeof durations])throw new Error(id+" vaqti "+Math.round(durations[id as keyof typeof durations]/60)+" daqiqa bo‘lishi kerak.");
    if(s.items.some((q:any)=>!q.id||(!q.prompt&&!q.question&&!q.title)))throw new Error(id+" bo‘limida ID yoki savol matni yetishmaydi.");
    if(id==="listening"){const segmentCount=track==="CEFR"?6:4;const plays=track==="CEFR"?2:1;if(!Array.isArray(s.audio_segments)||s.audio_segments.length!==segmentCount)throw new Error("Listening uchun "+segmentCount+" ta audio segment kerak.");if(Number(s.plays_allowed)!==plays)throw new Error("Listening audio "+plays+" marta ijro etilishi kerak.");if(s.audio_segments.some((segment:any)=>!segment.id||!segment.audio_url))throw new Error("Har bir listening segmentiga audio URL biriktiring.");}
+   if(s.items.some((q:any)=>q.answer!==undefined||q.correct_answer!==undefined))throw new Error("To‘g‘ri javoblar items ichida emas, answer_keys ichida saqlanishi shart.");
+   if(id==="reading"){const passages=track==="CEFR"?5:3;if(!Array.isArray(s.passages)||s.passages.length!==passages||s.passages.some((p:any)=>!p.id||!p.text))throw new Error("Reading uchun "+passages+" ta to‘liq matn kerak.");}
+   if(id==="listening"){const segmentIds=new Set(s.audio_segments.map((segment:any)=>segment.id));if(s.audio_segments.some((segment:any)=>segment.transcript))throw new Error("Listening transcript foydalanuvchiga yuborilmasligi kerak; audio fayl ishlating.");if(s.items.some((q:any)=>!segmentIds.has(q.audio_segment_id)))throw new Error("Har bir Listening savoliga audio_segment_id biriktiring.");}
+   if(id==="writing"){const mins=track==="CEFR"?[50,120,180]:[150,250];s.items.forEach((q:any,i:number)=>{if(Number(q.min_words)!==mins[i])throw new Error("Writing topshiriq "+(i+1)+" uchun minimum "+mins[i]+" so‘z bo‘lishi kerak.");});}
   });
   for(const id of ["listening","reading"]){const keys=paper.answer_keys?.[id]??{};for(const q of paper.sections.find((s:any)=>s.id===id).items){if(keys[q.id]===undefined)throw new Error(id+" javob kalitida "+q.id+" yo‘q.");}}
   return paper;
