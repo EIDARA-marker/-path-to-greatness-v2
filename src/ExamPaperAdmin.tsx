@@ -5,7 +5,7 @@ import {supabaseClient} from "./lib/supabase";
 const example=JSON.stringify({
  title:"CEFR Multilevel · Paper 1",
  sections:[
-  {id:"listening",title:"Listening",duration_seconds:2700,plays_allowed:2,items:[{id:"L1Q1",type:"choice",question:"Question text",options:["A","B","C","D"],audio_url:"https://..."}]},
+  {id:"listening",title:"Listening",duration_seconds:2700,plays_allowed:2,audio_segments:[{id:"part-1",title:"Part 1",audio_url:"https://..."}],items:[{id:"L1Q1",type:"choice",question:"Question text",options:["A","B","C","D"],audio_url:"https://..."}]},
   {id:"reading",title:"Reading",duration_seconds:3600,items:[{id:"R1Q1",type:"choice",question:"Question text",passage:"Reading passage",options:["A","B","C","D"]}]},
   {id:"writing",title:"Writing",duration_seconds:3600,items:[{id:"W1.1",type:"text",title:"Task 1.1 · Informal email",prompt:"Writing prompt",min_words:50},{id:"W1.2",type:"text",title:"Task 1.2 · Formal email",prompt:"Writing prompt",min_words:120},{id:"W2",type:"text",title:"Part 2 · Discussion post",prompt:"Writing prompt",min_words:180}]},
   {id:"speaking",title:"Speaking",duration_seconds:900,items:[{id:"S1",prompt:"Part 1 prompts"},{id:"S2",prompt:"Long turn cue card"},{id:"S3",prompt:"Discussion prompts"}]}
@@ -32,7 +32,7 @@ export default function ExamPaperAdmin(){
    if(!Array.isArray(s.items)||s.items.length!==expected[id as keyof typeof expected])throw new Error(id+" bo‘limida "+expected[id as keyof typeof expected]+" ta topshiriq bo‘lishi shart; hozir "+(s.items?.length??0)+".");
    if(Number(s.duration_seconds)!==durations[id as keyof typeof durations])throw new Error(id+" vaqti "+Math.round(durations[id as keyof typeof durations]/60)+" daqiqa bo‘lishi kerak.");
    if(s.items.some((q:any)=>!q.id||(!q.prompt&&!q.question&&!q.title)))throw new Error(id+" bo‘limida ID yoki savol matni yetishmaydi.");
-   if(id==="listening"&&!s.audio_url&&!s.items.every((q:any)=>q.audio_url))throw new Error("Listening uchun audio fayl URL manzili biriktiring.");
+   if(id==="listening"){const segmentCount=track==="CEFR"?6:4;const plays=track==="CEFR"?2:1;if(!Array.isArray(s.audio_segments)||s.audio_segments.length!==segmentCount)throw new Error("Listening uchun "+segmentCount+" ta audio segment kerak.");if(Number(s.plays_allowed)!==plays)throw new Error("Listening audio "+plays+" marta ijro etilishi kerak.");if(s.audio_segments.some((segment:any)=>!segment.id||!segment.audio_url))throw new Error("Har bir listening segmentiga audio URL biriktiring.");}
   });
   for(const id of ["listening","reading"]){const keys=paper.answer_keys?.[id]??{};for(const q of paper.sections.find((s:any)=>s.id===id).items){if(keys[q.id]===undefined)throw new Error(id+" javob kalitida "+q.id+" yo‘q.");}}
   return paper;
