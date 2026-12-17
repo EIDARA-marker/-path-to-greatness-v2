@@ -248,14 +248,15 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
     const english=voices.filter(v=>v.lang.toLowerCase().startsWith("en"));
     const british=english.filter(v=>v.lang.toLowerCase()==="en-gb");
     const speakers=Array.isArray(turns)&&turns.length?turns:[{speaker:"Narrator",text:script}];
-    let index=0;let started=false;
+    let index=0;let started=false;const speakerVoiceIndices=new Map<string,number>();
     const speakNext=()=>{
      if(index>=speakers.length){resolve();return;}
      const turn=speakers[index++];
      const utterance=new SpeechSynthesisUtterance(String(turn.text??""));
      utterance.lang="en-GB";utterance.rate=0.94;
      const pool=british.length?british:english;
-     if(pool.length)utterance.voice=pool[(index-1)%pool.length];
+     const speakerName=String(turn.speaker??"Narrator");
+     if(pool.length){if(!speakerVoiceIndices.has(speakerName))speakerVoiceIndices.set(speakerName,speakerVoiceIndices.size%pool.length);utterance.voice=pool[speakerVoiceIndices.get(speakerName)!];}
      utterance.onstart=()=>{if(!started){started=true;setAudioPlays(prev=>({...prev,[part]:(prev[part]??0)+1}));}};
      utterance.onend=()=>speakNext();
      utterance.onerror=()=>{if(!started)reject(new Error("Qurilmadagi inglizcha ovoz ishga tushmadi."));else speakNext();};
