@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Headphones, Pause, Play, RotateCcw, Square, Volume2, CheckCircle2 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
+import { supabaseClient } from "./lib/supabase";
 
-type Question = { q: string; choices: string[]; answer: number; explanationUz: string };
-type Task = { id: string; level: string; title: string; transcript: string; questions: Question[] };
+type Question = { q: string; choices?: string[]; answer: number | string; explanationUz: string };
+type Task = { id: string; level: string; title: string; transcript: string; questions: Question[]; voiceLocale?: string; guidanceUz?: string; examVariant?: string; examPart?: number };
 
 const TASKS: Task[] = [
   {
@@ -82,8 +83,42 @@ const TASKS: Task[] = [
 
 const LEVELS = ["All", "A2", "B1", "B2", "C1"];
 
+function mapListeningMaterial(row: any): Task | null {
+  const questions: Question[] = (Array.isArray(row.questions) ? row.questions : [])
+    .map((item: any) => {
+      const choices = Array.isArray(item.choices) ? item.choices.map((choice: unknown) => String(choice)) : [];
+      const answer = choices.length ? Number(item.answer) : String(item.answer ?? "").trim();
+      return { q: String(item.q ?? item.question ?? "").trim(), choices, answer, explanationUz: String(item.explanationUz ?? "Javob audio mazmuniga asoslanadi.") };
+    })
+    .filter((item: Question) => item.q && (item.choices?.length ? Number.isInteger(item.answer) && Number(item.answer) >= 0 && Number(item.answer) < item.choices.length : String(item.answer).length > 0));
+  if (!row.id || !row.transcript || !questions.length) return null;
+  return { id: "db-" + row.id, level: String(row.cefr_level ?? "B1"), title: String(row.title ?? "Listening practice"), transcript: String(row.transcript), questions, voiceLocale: String(row.voice_locale ?? "en-GB"), guidanceUz: String(row.guidance_uz ?? ""), examVariant: String(row.exam_variant ?? ""), examPart: Number(row.exam_part) || undefined };
+}
+function isCorrectAnswer(question: Question, answer: number | string | undefined): boolean {
+  if (answer === undefined) return false;
+  if (question.choices?.length) return Number(answer) === Number(question.answer);
+  const normalise = (value: string) => value.toLowerCase().trim().replace(/[.,!?;:]/g, "").replace(/\s+/g, " ");
+  return normalise(String(answer)) === normalise(String(question.answer));
+}
+function speechSegments(transcript: string): string[] {
+  const pattern = /\b(Speaker\s+[A-H1-8]|Tutor|Student(?:\s+[AB])?|Customer|Assistant|Announcer|Guide|Woman|Man|A|B):\s*/g;
+  const matches = Array.from(transcript.matchAll(pattern));
+  if (matches.length < 2) return [transcript.trim()];
+  const segments: string[] = [];
+  for (let i = 0; i < matches.length; i++) {
+    const start = (matches[i].index ?? 0) + matches[i][0].length;
+    const end = i + 1 < matches.length ? (matches[i + 1].index ?? transcript.length) : transcript.length;
+    const part = transcript.slice(start, end).trim();
+    if (part) segments.push(part);
+  }
+  return segments.length ? segments : [transcript.trim()];
+}
+
+
 export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
   const [level, setLevel] = useState("All");
+  const [tasks, setTasks] = useState<Task[]>(TASKS);
+  const [materialsLoading, setMaterialsLoading] = useState(true);
   const [task, setTask] = useState<Task | null>(null);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [done, setDone] = useState(false);
@@ -91,6 +126,29 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
   const [showTranscript, setShowTranscript] = useState(false);
   const [notice, setNotice] = useState("");
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+
+
+  useEffect(() => {
+    let active = true;
+    const loadMaterials = async () => {
+      if (!supabaseClient) { setMaterialsLoading(false); return; }
+      const { data, error } = await supabaseClient
+        .from("listening_materials")
+        .select("id,title,cefr_level,transcript,questions,voice_locale,guidance_uz,exam_variant,exam_part")
+        .eq("published", true)
+        .order("sort_order", { ascending: true });
+      if (!active) return;
+      if (error) {
+        setNotice("Qo‘shimcha Listening topshiriqlarini yuklashda xatolik yuz berdi.");
+      } else {
+        const loaded = (data ?? []).map(mapListeningMaterial).filter((item: Task | null): item is Task => item !== null);
+        setTasks([...TASKS, ...loaded]);
+      }
+      setMaterialsLoading(false);
+    };
+    void loadMaterials();
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -111,15 +169,22 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
       return;
     }
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(task.transcript);
-    u.lang = "en-US";
-    u.rate = 0.92;
-    u.onend = () => setPlaying(false);
-    u.onerror = () => setPlaying(false);
-    utteranceRef.current = u;
+    const segments = speechSegments(task.transcript);
+    const locale = task.voiceLocale || "en-GB";
+    let index = 0;
     setNotice("");
-    window.speechSynthesis.speak(u);
     setPlaying(true);
+    const speakNext = () => {
+      if (index >= segments.length) { setPlaying(false); return; }
+      const u = new SpeechSynthesisUtterance(segments[index++]);
+      u.lang = locale;
+      u.rate = 0.92;
+      u.onend = speakNext;
+      u.onerror = speakNext;
+      utteranceRef.current = u;
+      window.speechSynthesis.speak(u);
+    };
+    speakNext();
   };
 
   const pause = () => {
@@ -146,8 +211,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
     setNotice("");
   };
 
-  const items = TASKS.filter((t) => level === "All" || t.level === level);
-  const score = task ? task.questions.filter((q, i) => answers[i] === q.answer).length : 0;
+  const items = tasks.filter((t) => level === "All" || t.level === level);
+  const score = task ? task.questions.filter((q, i) => isCorrectAnswer(q, answers[i])).length : 0;
 
   if (!task)
     return (
@@ -167,21 +232,22 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
             </button>
           ))}
         </div>
-        {!items.length && <div className="notice">Bu darajada topshiriq yo‘q.</div>}
+        {materialsLoading && <div className="notice">Qo‘shimcha Listening topshiriqlari yuklanmoqda…</div>}
+        {!items.length && !materialsLoading && <div className="notice">Bu darajada topshiriq yo‘q.</div>}
       </div>
     );
 
   const check = () => {
     setDone(true);
     task.questions.forEach((question, i) => {
-      if (answers[i] === question.answer) return;
+      if (isCorrectAnswer(question, answers[i])) return;
       logMistake({
         source: "Listening",
         level: task.level,
         question: question.q,
-        options: question.choices,
-        answer: question.choices[question.answer],
-        picked: typeof answers[i] === "number" ? question.choices[answers[i]] : undefined,
+        options: question.choices ?? [],
+        answer: question.choices?.length ? question.choices[Number(question.answer)] : String(question.answer),
+        picked: typeof answers[i] === "number" && question.choices ? question.choices[answers[i]] : typeof answers[i] === "string" ? answers[i] : undefined,
         explanationUz: question.explanationUz
       });
     });
@@ -194,6 +260,8 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
       <small className="limeText">{task.level} · LISTENING</small>
       <h1>{task.title}</h1>
       {notice && <div className="notice">{notice}</div>}
+      {task.guidanceUz && <p className="sub">{task.guidanceUz}</p>}
+      {task.examVariant && <small className="sub">{task.examVariant === "standard" ? "IELTS" : "CEFR"} · Part {task.examPart}</small>}
       <div className="word">
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <b style={{ display: "flex", alignItems: "center", gap: 6 }}><Headphones size={18} /> Audio</b>
@@ -208,17 +276,26 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
           {task.questions.map((q, i) => (
             <div key={i} className="example">
               <b>{i + 1}. {q.q}</b>
-              {q.choices.map((c, j) => (
+              {q.choices?.length ? q.choices.map((c, j) => (
                 <button
                   key={j}
                   className="full"
                   onClick={() => !done && setAnswers((a) => ({ ...a, [i]: j }))}
-                  style={{ marginTop: 6, textAlign: "left", ...(answers[i] === j ? { outline: "1px solid #a5ff32" } : {}), ...(done && j === q.answer ? { background: "#1d3a22", outline: "1px solid #4ade80" } : {}) }}
+                  style={{ marginTop: 6, textAlign: "left", ...(answers[i] === j ? { outline: "1px solid #a5ff32" } : {}), ...(done && Number(q.answer) === j ? { background: "#1d3a22", outline: "1px solid #4ade80" } : {}) }}
                 >
-                  {answers[i] === j ? "● " : ""}{c}{done && j === q.answer ? <CheckCircle2 size={15} style={{ marginLeft: 6, verticalAlign: "middle" }} /> : null}
+                  {answers[i] === j ? "● " : ""}{c}{done && Number(q.answer) === j ? <CheckCircle2 size={15} style={{ marginLeft: 6, verticalAlign: "middle" }} /> : null}
                 </button>
-              ))}
-              {done && answers[i] !== q.answer && <p style={{ fontSize: 12, color: "#ffb4b4" }}>To‘g‘ri javob: {q.choices[q.answer]}</p>}
+              )) : (
+                <input
+                  type="text"
+                  value={typeof answers[i] === "string" ? answers[i] as string : ""}
+                  disabled={done}
+                  onChange={(event) => setAnswers((a) => ({ ...a, [i]: event.target.value }))}
+                  placeholder="Javobingizni yozing"
+                  style={{ width: "100%", marginTop: 8, padding: 12, borderRadius: 10 }}
+                />
+              )}
+              {done && !isCorrectAnswer(q, answers[i]) && <p style={{ fontSize: 12, color: "#ffb4b4" }}>To‘g‘ri javob: {q.choices?.length ? q.choices[Number(q.answer)] : String(q.answer)}</p>}
               {done && <p style={{ fontSize: 12, color: "#bdb6d4" }}>{q.explanationUz}</p>}
             </div>
           ))}
