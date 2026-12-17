@@ -85,7 +85,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   if(!attempt||!section||!supabaseClient)return;
   setBusy(true);setNotice("");stopMedia();
   try{
-   for(const [questionId,value] of Object.entries(answers))await saveAnswer(questionId,value);
+   if(Date.now()<new Date(attempt.section_deadline).getTime())for(const [questionId,value] of Object.entries(answers))await saveAnswer(questionId,value);
    if(section.id==="writing")await evaluateWriting();
    if(section.id==="speaking"){await finishExam();return;}
    const {data,error}=await supabaseClient.rpc("advance_full_exam_section",{p_attempt:attempt.id});if(error)throw error;
