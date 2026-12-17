@@ -1034,3 +1034,5 @@ header{height:62px;padding:0 15px}
 .profile-champion-info>small{font-size:9px;color:#c4a9f2;text-transform:uppercase;letter-spacing:.7px}
 .profile-champion-info>span{font-size:10px;color:#b1ff52}
 .profile-champion-info>em{font-size:9px;color:#c9b5e8;font-style:normal;line-height:1.5}
+
+.newyear-home-entry{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0;padding:15px 18px;text-align:left;border:1px solid #8b7135;border-radius:15px;background:linear-gradient(110deg,#251b31,#15251d);color:#f6edcf}.newyear-home-entry>span{font-size:30px}.newyear-home-entry>div{flex:1;display:grid;gap:3px}.newyear-home-entry small{font-size:10px;letter-spacing:1.4px;color:#d5bb73}.newyear-home-entry b{font-size:16px}.newyear-home-entry p{margin:0;color:#c6bda6;font-size:12px}
