@@ -5,7 +5,8 @@ import "./full-exam.css";
 
 type Track="CEFR"|"IELTS";
 type ExamItem={id:string;type?:string;prompt?:string;question?:string;options?:string[];choices?:string[];passage?:string;audio_url?:string;transcript?:string;followUps?:string[];min_words?:number;max_words?:number;title?:string;};
-type Section={id:"listening"|"reading"|"writing"|"speaking";title:string;duration_seconds:number;items:ExamItem[];plays_allowed?:number;instructions?:string;passage?:string;audio_url?:string;transcript?:string;};
+type AudioSegment={id:string;title?:string;audio_url:string;transcript?:string;};
+type Section={id:"listening"|"reading"|"writing"|"speaking";title:string;duration_seconds:number;items:ExamItem[];plays_allowed?:number;instructions?:string;passage?:string;audio_url?:string;transcript?:string;audio_segments?:AudioSegment[];};
 type Attempt={id:string;track:Track;status:string;paper_snapshot:{title:string;sections:Section[]};responses:Record<string,Record<string,any>>;section_index:number;section_deadline:string;started_at:string;objective_correct:number|null;objective_total:number|null;objective_percent:number|null;};
 const labels={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking"};
 const fmt=(n:number)=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
@@ -22,7 +23,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const [recording,setRecording]=useState(false);
  const [transcript,setTranscript]=useState("");
  const [audioUrl,setAudioUrl]=useState("");
- const [listeningPlays,setListeningPlays]=useState(0);
+ const [listeningPlays,setListeningPlays]=useState<Record<string,number>>({});
  const audioRef=useRef<HTMLAudioElement|null>(null);
  const [aiFeedback,setAiFeedback]=useState<Record<string,string>>({});
  const recorder=useRef<MediaRecorder|null>(null);
@@ -50,7 +51,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   if(!error&&data?.[0]&&alive){try{await loadAttempt(data[0].id);}catch(e:any){if(alive)setNotice(e.message??"Imtihonni yuklab bo‘lmadi.");}}
  })();return()=>{alive=false;};},[loadAttempt]);
 
- useEffect(()=>{if(section?.id==="listening")setListeningPlays(0);},[attempt?.section_index]);
+ useEffect(()=>{if(section?.id==="listening")setListeningPlays({});},[attempt?.section_index]);
  useEffect(()=>{if(!attempt||!section)return;const tick=()=>{const left=Math.max(0,Math.ceil((new Date(attempt.section_deadline).getTime()-Date.now())/1000));setSeconds(left);};tick();const id=setInterval(tick,1000);return()=>clearInterval(id);},[attempt?.id,attempt?.section_index,attempt?.section_deadline,section]);
 
  const saveAnswer=useCallback(async(questionId:string,value:any)=>{
@@ -157,16 +158,15 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   finally{setBusy(false);}
  };
 
- const playListening=(item:ExamItem)=>{
+ const playListeningSegment=(segment:AudioSegment)=>{
   const limit=section?.plays_allowed??(attempt?.track==="CEFR"?2:1);
-  if(listeningPlays>=limit){setNotice("Audio tinglash limiti tugadi.");return;}
-  setListeningPlays(n=>n+1);
-  const audioSource=item.audio_url??section?.audio_url;
-  if(audioSource){audioRef.current?.pause();const audio=new Audio(audioSource);audioRef.current=audio;void audio.play().catch(()=>setNotice("Audio ijro etilmadi."));return;}
-  if((item.transcript||section?.transcript)&&"speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(item.transcript??section?.transcript??"");u.lang="en-GB";u.rate=.95;window.speechSynthesis.speak(u);}
-  else setNotice("Bu listening topshirig‘iga audio fayl biriktirilmagan.");
+  const used=listeningPlays[segment.id]??0;
+  if(used>=limit){setNotice("Bu audio uchun tinglash limiti tugadi.");return;}
+  setListeningPlays(prev=>({...prev,[segment.id]:used+1}));
+  if(segment.audio_url){audioRef.current?.pause();const audio=new Audio(segment.audio_url);audioRef.current=audio;void audio.play().catch(()=>setNotice("Audio ijro etilmadi."));}
+  else if(segment.transcript&&"speechSynthesis"in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(segment.transcript);utterance.lang="en-GB";utterance.rate=.95;window.speechSynthesis.speak(utterance);}
+  else setNotice("Audio fayli biriktirilmagan.");
  };
-
  const title=attempt?.paper_snapshot.title??(track==="CEFR"?"CEFR Multilevel":"IELTS Academic");
  const writingWordCount=useMemo(()=>Object.values(answers).reduce((n,v)=>n+(typeof v==="string"?words(v):0),0),[answers]);
 
@@ -181,9 +181,9 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const isLast=section.id==="speaking";
  const sectionAnswers=answers;
  return <div className="content full-exam"><div className="mx-top"><div><small className="limeText">{attempt.track} · FULL EXAM</small><h1>{title}</h1></div><div className={"mx-timer"+(seconds<300?" low":"")}><Clock size={16}/>{fmt(seconds)}</div></div><div className="mx-steps">{attempt.paper_snapshot.sections.map((s,i)=><div key={s.id} className={"mx-step"+(i===attempt.section_index?" on":i<attempt.section_index?" done":"")}>{labels[s.id]}</div>)}</div><div className="word"><div className="section-row"><h2>{section.title||labels[section.id]}</h2><small>{attempt.section_index+1}/4 · {currentItems.length} topshiriq</small></div>{section.instructions&&<p>{section.instructions}</p>}
- {section.id==="listening"&&<div className="mx-warn"><Headphones size={16}/><span>Audio matni ko‘rsatilmaydi. Audio biriktirilgan bo‘lsa, uni faqat ruxsat etilgan tartibda tinglang.</span></div>}
+ {section.id==="listening"&&<><div className="mx-warn"><Headphones size={16}/><span>Audio matni ko‘rsatilmaydi. CEFR audiosi ikki marta, IELTS audiosi bir marta tinglanadi.</span></div><div className="exam-audio-segments">{(section.audio_segments??[]).map(segment=><div className="exam-audio-segment" key={segment.id}><span>{segment.title??segment.id}</span><button className="battle-ghost" onClick={()=>playListeningSegment(segment)}><Play size={15}/> Tinglash ({listeningPlays[segment.id]??0}/{section.plays_allowed??(attempt.track==="CEFR"?2:1)})</button></div>)}</div></>}
  {section.id==="reading"&&section.passage&&<div className="mx-passage">{section.passage}</div>}{section.id==="reading"&&currentItems.map(item=>item.passage&&<div className="mx-passage" key={item.id}>{item.passage}</div>)}
- {currentItems.map((item,index)=><div className="mx-q" key={item.id}><small>QUESTION {index+1}</small><b>{itemText(item)}</b>{section.id==="listening"&&index===0&&<button className="battle-ghost" onClick={()=>playListening(item)}><Play size={15}/> Audio tinglash ({listeningPlays}/{section.plays_allowed??(attempt.track==="CEFR"?2:1)})</button>}{item.type==="text"||section.id==="writing"?<><textarea className="mx-textarea" value={String(sectionAnswers[item.id]??"")} onChange={e=>changeAnswer(item.id,e.target.value)} placeholder="Javobingizni ingliz tilida yozing..."/><small>{words(String(sectionAnswers[item.id]??""))} so‘z {item.min_words?"/ kamida "+item.min_words:""}</small></>:<div>{(item.options??item.choices??[]).map((option,i)=><button key={i} className={"mx-opt"+(String(sectionAnswers[item.id]??"")===String(i)?" sel":"")} onClick={()=>changeAnswer(item.id,String(i))}>{String.fromCharCode(65+i)}. {option}</button>)}{!item.options&&!item.choices&&<input className="mx-input" value={String(sectionAnswers[item.id]??"")} onChange={e=>changeAnswer(item.id,e.target.value)} placeholder="Javobingiz..."/>}</div>}</div>)}
+ {currentItems.map((item,index)=><div className="mx-q" key={item.id}><small>QUESTION {index+1}</small><b>{itemText(item)}</b>{}{item.type==="text"||section.id==="writing"?<><textarea className="mx-textarea" value={String(sectionAnswers[item.id]??"")} onChange={e=>changeAnswer(item.id,e.target.value)} placeholder="Javobingizni ingliz tilida yozing..."/><small>{words(String(sectionAnswers[item.id]??""))} so‘z {item.min_words?"/ kamida "+item.min_words:""}</small></>:<div>{(item.options??item.choices??[]).map((option,i)=><button key={i} className={"mx-opt"+(String(sectionAnswers[item.id]??"")===String(i)?" sel":"")} onClick={()=>changeAnswer(item.id,String(i))}>{String.fromCharCode(65+i)}. {option}</button>)}{!item.options&&!item.choices&&<input className="mx-input" value={String(sectionAnswers[item.id]??"")} onChange={e=>changeAnswer(item.id,e.target.value)} placeholder="Javobingiz..."/>}</div>}</div>)}
  {section.id==="writing"&&<div className="mx-meta"><span>Jami yozilgan so‘zlar: {writingWordCount}</span><span>Javoblar avtomatik saqlanadi</span></div>}
  {section.id==="speaking"&&<div className="recorder-panel"><h3><Mic size={17}/> Speaking audio</h3><p>Ovozingizni yozib oling. Brauzer transkripsiyasi mavjud bo‘lmasa, javob matnini qo‘lda kiriting.</p><div className="recorder-controls"><button className={recording?"recording-button":"record-button"} onClick={recording?stopSpeaking:startSpeaking}>{recording?<><Square/> To‘xtatish</>:<><Mic/> Yozishni boshlash</>}</button>{recording&&<span>● REC</span>}</div>{audioUrl&&<audio controls src={audioUrl}/>}<textarea className="mx-textarea" value={transcript} onChange={e=>setTranscript(e.target.value)} placeholder="Speaking javobingiz transkripti..."/></div>}
  <div className="mx-actions"><button className="lime" disabled={busy} onClick={()=>void (isLast?submitSpeaking():advance())}>{busy?"Saqlanmoqda…":isLast?"Speaking'ni topshirish":attempt.section_index===2?"Writing'ni tugatish":"Keyingi bo‘lim"}</button>{section.id==="speaking"&&<button onClick={()=>void finishExam()} disabled={busy}>Hozircha yakunlash</button>}</div>
