@@ -77,7 +77,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $function$
 declare
   v_set_id uuid;
   v_status text;
@@ -103,7 +103,7 @@ begin
   if v_status='published' then raise exception 'PUBLISHED_EXAM_SET_IMMUTABLE'; end if;
   if tg_op='DELETE' then return old; else return new; end if;
 end;
-$;
+$function$;
 
 drop trigger if exists exam_question_sets_immutable on public.exam_question_sets;
 create trigger exam_question_sets_immutable
