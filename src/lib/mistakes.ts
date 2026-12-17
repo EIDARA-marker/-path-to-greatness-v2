@@ -30,6 +30,7 @@ export function readMistakes(): Mistake[] {
 function persist(items: Mistake[]) {
   try {
     localStorage.setItem(KEY, JSON.stringify(items.slice(0, MAX)));
+    window.dispatchEvent(new Event("ptg-mistakes-updated"));
   } catch {}
 }
 
