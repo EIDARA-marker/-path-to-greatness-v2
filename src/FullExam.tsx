@@ -94,7 +94,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   });
   setVariantProgress(next);setProgressLoaded(true);
  }catch(e:any){if(alive){setNotice(e.message??"Variantlar holatini yuklab bo‘lmadi.");setProgressLoaded(true);}}})();return()=>{alive=false;};},[userId,session?.status]);
- useEffect(()=>{const code=new URLSearchParams(window.location.search).get("verify");if(!code||!supabaseClient)return;let alive=true;setVerifyLoading(true);supabaseClient.rpc("verify_exam_certificate",{p_code:code}).then(({data,error})=>{if(!alive)return;setVerification(error?{valid:false}:data);}).catch(()=>{if(alive)setVerification({valid:false});}).finally(()=>{if(alive)setVerifyLoading(false);});return()=>{alive=false;};},[]);
+ useEffect(()=>{const code=new URLSearchParams(window.location.search).get("verify");if(!code||!supabaseClient)return;let alive=true;setVerifyLoading(true);void (async()=>{try{const {data,error}=await supabaseClient.rpc("verify_exam_certificate",{p_code:code});if(alive)setVerification(error?{valid:false}:data);}catch{if(alive)setVerification({valid:false});}finally{if(alive)setVerifyLoading(false);}})();return()=>{alive=false;};},[]);
  useEffect(()=>{let alive=true;(async()=>{
   if(!supabaseClient)return;
   const {data:{user},error}=await supabaseClient.auth.getUser();
