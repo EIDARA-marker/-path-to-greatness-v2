@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
-import {ArrowLeft,BookOpen,CheckCircle2,Clock,Headphones,Loader2,Mic,PenLine,Play,Square,AlertTriangle} from "lucide-react";
+import {ArrowLeft,Clock,Headphones,Loader2,Mic,PenLine,Play,Square,AlertTriangle} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 import "./full-exam.css";
 
@@ -140,7 +140,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  },[session,stage,flushAnswers,evaluateStage,loadSession]);
 
  useEffect(()=>{
-  if(!session||!isActive||seconds!==0||!session.stage_deadline)return;
+  if(!session||!isActive||seconds!==0||!session.stage_deadline||Date.now()<new Date(session.stage_deadline).getTime())return;
   if(autoAdvance.current)return;
   autoAdvance.current=true;
   void advanceStage(false);
@@ -210,7 +210,6 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const partGroupsByStage=partGroups;
  const stageIndex=STAGES.indexOf(stage);
  const currentDeadline=seconds>0?timeLabel(seconds):"00:00";
- const allQuestions=questions;
  const resultData=report??session?.final_result;
 
  if(!session){
@@ -230,7 +229,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  {stage==="speaking"&&<div className="mx-warn"><Mic size={16}/><span>Har bir speaking topshirig‘iga javob yozib, ovozingizni alohida saqlang. Talaffuzni transkriptdan baholab bo‘lmaydi.</span></div>}
  {stage==="reading"&&partGroupsByStage.map(group=>group[0]?.stimulus&&<div className="mx-passage" key={"passage-"+group[0].part_number}><b>Passage {group[0].part_number}</b><p>{group[0].stimulus}</p></div>)}
  {stage==="listening"&&partGroupsByStage.map(group=>{const part=group[0]?.part_number;return <div className="exam-audio-segment" key={"audio-"+part}><span>Listening Part {part}</span><button className="battle-ghost" onClick={()=>playPart(part)}><Play size={15}/> Tinglash ({audioPlays[part]??0}/{remainingPlays})</button></div>;})}
- {stageQuestions.map((q,index)=>{
+ {stageQuestions.map(q=>{
   const opts=Array.isArray(q.options)?q.options:[];
   const selected=answers[q.id];
   return <div className="mx-q" key={q.id}><small>PART {q.part_number} · QUESTION {q.sequence_number}</small><b>{q.prompt}</b>
