@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, BookOpen, CheckCircle2, RotateCcw, Trash2, XCircle } from "lucide-react";
 import { clearMistakes, markFixed, readMistakes, removeMistake, type Mistake } from "./lib/mistakes";
+import { supabaseClient } from "./lib/supabase";
 import "./mock-exam.css";
 
 const shuffle = <T,>(items: T[]): T[] => {
@@ -29,6 +30,21 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
   const [typed, setTyped] = useState("");
   const [revealed, setRevealed] = useState(false);
   const [feedback, setFeedback] = useState<"ok" | "bad" | null>(null);
+  const [aiExplanations, setAiExplanations] = useState<Record<string,string>>({});
+  const [aiBusyId, setAiBusyId] = useState<string | null>(null);
+  const explainWithAI = async (item: Mistake) => {
+    if (!supabaseClient) return;
+    setAiBusyId(item.id);
+    try {
+      const { data, error } = await supabaseClient.functions.invoke("path-to-greatness-ai", { body: { task: "Explain an English learning mistake", prompt: "Explain this English mistake in clear Uzbek. Show why the chosen answer is wrong, why the correct answer is right, give one short rule and one new example. Do not just reveal the answer.\n\nQuestion: " + item.question + "\nLearner answer: " + (item.picked || "Not recorded") + "\nCorrect answer: " + item.answer + "\nExisting note: " + (item.explanationUz || "None") } });
+      if (error) throw error;
+      const answer = String(data?.answer ?? "").trim();
+      if (!answer) throw new Error("AI izohi bo‘sh qaytdi.");
+      setAiExplanations(prev => ({ ...prev, [item.id]: answer }));
+    } catch (error: any) {
+      setAiExplanations(prev => ({ ...prev, [item.id]: error?.message || "AI izohini olib bo‘lmadi." }));
+    } finally { setAiBusyId(null); }
+  };
 
   const open = useMemo(() => items.filter((item) => !item.fixed), [items]);
   const fixed = useMemo(() => items.filter((item) => item.fixed), [items]);
@@ -225,6 +241,8 @@ export default function MistakeBook({ onBack, onStartMock }: { onBack?: () => vo
                 <span style={{ color: "#a5ff32" }}>To‘g‘ri: {item.answer}</span>
               </div>
               {item.explanationUz && <div className="mx-meta"><span>{item.explanationUz}</span></div>}
+              <div className="mx-actions"><button onClick={() => void explainWithAI(item)} disabled={aiBusyId === item.id}>{aiBusyId === item.id ? "AI tushuntiryapti…" : "AI bilan tushuntirish"}</button></div>
+              {aiExplanations[item.id] && <div className="mx-meta"><span style={{whiteSpace:"pre-wrap"}}>{aiExplanations[item.id]}</span></div>}
               <div className="mx-meta">
                 <button
                   onClick={() => {
