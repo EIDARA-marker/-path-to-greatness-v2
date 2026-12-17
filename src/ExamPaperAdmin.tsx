@@ -2,21 +2,47 @@ import {useState} from "react";
 import {CheckCircle2,FileJson,Upload} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 
-const example=JSON.stringify({
- title:"CEFR Multilevel · Paper 1",
- sections:[
-  {id:"listening",title:"Listening",duration_seconds:2700,plays_allowed:2,audio_segments:[{id:"part-1",title:"Part 1",audio_url:"https://..."}],items:[{id:"L1Q1",type:"choice",question:"Question text",options:["A","B","C","D"],audio_url:"https://..."}]},
-  {id:"reading",title:"Reading",duration_seconds:3600,items:[{id:"R1Q1",type:"choice",question:"Question text",passage:"Reading passage",options:["A","B","C","D"]}]},
-  {id:"writing",title:"Writing",duration_seconds:3600,items:[{id:"W1.1",type:"text",title:"Task 1.1 · Informal email",prompt:"Writing prompt",min_words:50},{id:"W1.2",type:"text",title:"Task 1.2 · Formal email",prompt:"Writing prompt",min_words:120},{id:"W2",type:"text",title:"Part 2 · Discussion post",prompt:"Writing prompt",min_words:180}]},
-  {id:"speaking",title:"Speaking",duration_seconds:900,items:[{id:"S1",prompt:"Part 1 prompts"},{id:"S2",prompt:"Long turn cue card"},{id:"S3",prompt:"Discussion prompts"}]}
- ],
- answer_keys:{listening:{L1Q1:"A"},reading:{R1Q1:"B"}}
-},null,2);
+const makeTemplate=(track:"CEFR"|"IELTS")=>{
+ const listeningCount=track==="CEFR"?35:40, readingCount=track==="CEFR"?35:40;
+ const audioCount=track==="CEFR"?6:4;
+ const writingCount=track==="CEFR"?3:2;
+ const listening=Array.from({length:listeningCount},(_,i)=>({id:"L"+(i+1),type:"choice",question:"REPLACE WITH LISTENING QUESTION "+(i+1),options:["Option A","Option B","Option C","Option D"],audio_segment_id:"part-"+(Math.floor(i*audioCount/listeningCount)+1)}));
+ const reading=Array.from({length:readingCount},(_,i)=>({id:"R"+(i+1),type:"choice",question:"REPLACE WITH READING QUESTION "+(i+1),options:["Option A","Option B","Option C","Option D"]}));
+ const writing=track==="CEFR"?[
+  {id:"W1.1",type:"text",title:"Task 1.1 · Informal email",prompt:"Replace with the official-format task prompt.",min_words:50,max_words:70},
+  {id:"W1.2",type:"text",title:"Task 1.2 · Formal email",prompt:"Replace with the official-format task prompt.",min_words:120,max_words:150},
+  {id:"W2",type:"text",title:"Part 2 · Discussion post",prompt:"Replace with the official-format task prompt.",min_words:180,max_words:200}
+ ]:[
+  {id:"W1",type:"text",title:"Task 1 · Academic report",prompt:"Replace with the Academic Task 1 prompt.",min_words:150},
+  {id:"W2",type:"text",title:"Task 2 · Essay",prompt:"Replace with the essay prompt.",min_words:250}
+ ];
+ const speaking=track==="CEFR"?[
+  {id:"S1",prompt:"Replace with CEFR Speaking task type 1 prompt."},
+  {id:"S2",prompt:"Replace with CEFR Speaking task type 2 prompt."},
+  {id:"S3",prompt:"Replace with CEFR Speaking task type 3 prompt."}
+ ]:[
+  {id:"S1",prompt:"Replace with IELTS Speaking Part 1 prompts."},
+  {id:"S2",prompt:"Replace with IELTS Speaking Part 2 cue card."},
+  {id:"S3",prompt:"Replace with IELTS Speaking Part 3 discussion prompts."}
+ ];
+ const audioSegments=Array.from({length:audioCount},(_,i)=>({id:"part-"+(i+1),title:"Part "+(i+1),audio_url:""}));
+ const answerKeys=(items:any[])=>Object.fromEntries(items.map((q:any)=>[q.id,"A"]));
+ return JSON.stringify({
+  title:track==="CEFR"?"CEFR Multilevel · Paper":"IELTS Academic · Paper",
+  sections:[
+   {id:"listening",title:"Listening",duration_seconds:track==="CEFR"?2700:1800,plays_allowed:track==="CEFR"?2:1,audio_segments:audioSegments,items:listening},
+   {id:"reading",title:"Reading",duration_seconds:3600,passage:"REPLACE WITH THE READING PASSAGES.",items:reading},
+   {id:"writing",title:"Writing",duration_seconds:3600,items:writing},
+   {id:"speaking",title:"Speaking",duration_seconds:track==="CEFR"?900:840,items:speaking}
+  ],
+  answer_keys:{listening:answerKeys(listening),reading:answerKeys(reading)}
+ },null,2);
+};
 
 export default function ExamPaperAdmin(){
  const [track,setTrack]=useState<"CEFR"|"IELTS">("CEFR");
  const [title,setTitle]=useState("CEFR Multilevel · Paper 1");
- const [json,setJson]=useState(example);
+ const [json,setJson]=useState(()=>makeTemplate("CEFR"));
  const [publish,setPublish]=useState(false);
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState("");
@@ -55,7 +81,7 @@ export default function ExamPaperAdmin(){
  return <section className="word exam-paper-admin">
   <small className="limeText">EXAM CONTENT STUDIO</small><h2>Full Exam savollar banki</h2>
   <p className="sub">Faqat admin tasdiqlagan original yoki litsenziyalangan materiallar kiritiladi. Savollar javob kalitlaridan alohida saqlanadi.</p>
-  <div className="tabs"><button className={track==="CEFR"?"sel":""} onClick={()=>{setTrack("CEFR");setTitle("CEFR Multilevel · Paper");}}>CEFR Multilevel</button><button className={track==="IELTS"?"sel":""} onClick={()=>{setTrack("IELTS");setTitle("IELTS Academic · Paper");}}>IELTS Academic</button></div>
+  <div className="tabs"><button className={track==="CEFR"?"sel":""} onClick={()=>{setTrack("CEFR");setTitle("CEFR Multilevel · Paper");setJson(makeTemplate("CEFR"));}}>CEFR Multilevel</button><button className={track==="IELTS"?"sel":""} onClick={()=>{setTrack("IELTS");setTitle("IELTS Academic · Paper");setJson(makeTemplate("IELTS"));}}>IELTS Academic</button></div>
   <label className="field-label">Paper nomi<input value={title} onChange={e=>setTitle(e.target.value)}/></label>
   <label className="field-label">To‘liq paper JSON<textarea className="mx-textarea" rows={18} value={json} onChange={e=>setJson(e.target.value)} spellCheck={false}/></label>
   <label className="field-label" style={{display:"flex",alignItems:"center",gap:9}}><input type="checkbox" checked={publish} onChange={e=>setPublish(e.target.checked)}/> Tekshiruvdan o‘tdi — darhol nashr qilish</label>
