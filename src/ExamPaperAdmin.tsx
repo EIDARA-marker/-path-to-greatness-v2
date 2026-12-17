@@ -1,96 +1,99 @@
-import {useState} from "react";
-import {CheckCircle2,FileJson,Upload} from "lucide-react";
+import {useEffect,useState} from "react";
+import {CheckCircle2,FileJson,RefreshCw,Upload} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 
-const makeTemplate=(track:"CEFR"|"IELTS")=>{
- const listeningCount=track==="CEFR"?35:40, readingCount=track==="CEFR"?35:40;
- const audioCount=track==="CEFR"?6:4;
- const writingCount=track==="CEFR"?3:2;
- const listening=Array.from({length:listeningCount},(_,i)=>({id:"L"+(i+1),type:"choice",question:"REPLACE WITH LISTENING QUESTION "+(i+1),options:["Option A","Option B","Option C","Option D"],audio_segment_id:"part-"+(Math.floor(i*audioCount/listeningCount)+1)}));
- const reading=Array.from({length:readingCount},(_,i)=>({id:"R"+(i+1),type:"choice",question:"REPLACE WITH READING QUESTION "+(i+1),options:["Option A","Option B","Option C","Option D"]}));
- const writing=track==="CEFR"?[
-  {id:"W1.1",type:"text",title:"Task 1.1 · Informal email",prompt:"Replace with the official-format task prompt.",min_words:50,max_words:70},
-  {id:"W1.2",type:"text",title:"Task 1.2 · Formal email",prompt:"Replace with the official-format task prompt.",min_words:120,max_words:150},
-  {id:"W2",type:"text",title:"Part 2 · Discussion post",prompt:"Replace with the official-format task prompt.",min_words:180,max_words:200}
+type Track="CEFR_MULTILEVEL"|"IELTS";
+const makeTemplate=(track:Track)=>{
+ const isCefr=track==="CEFR_MULTILEVEL";
+ const listeningCount=isCefr?35:40,readingCount=isCefr?35:40,audioCount=isCefr?6:4;
+ const readingParts=isCefr?5:3;
+ const listening=Array.from({length:listeningCount},(_,i)=>{
+  const part=Math.floor(i*audioCount/listeningCount)+1;
+  return {stage:"listening",part_number:part,sequence_number:i+1,question_type:"multiple_choice",prompt:"REPLACE WITH LISTENING QUESTION "+(i+1),stimulus:null,options:["Option A","Option B","Option C","Option D"],points:1,metadata:{audio_path:"",audio_part:"part-"+part},answer:"A",explanation:""};
+ });
+ const reading=Array.from({length:readingCount},(_,i)=>{
+  const part=Math.floor(i*readingParts/readingCount)+1;
+  return {stage:"reading",part_number:part,sequence_number:i+1,question_type:"multiple_choice",prompt:"REPLACE WITH READING QUESTION "+(i+1),stimulus:"REPLACE WITH READING PASSAGE "+part,options:["Option A","Option B","Option C","Option D"],points:1,metadata:{passage_id:"passage-"+part},answer:"A",explanation:""};
+ });
+ const writing=isCefr?[
+  {stage:"writing",part_number:1,sequence_number:1,question_type:"writing_task",prompt:"Replace with CEFR Task 1.1 informal email prompt.",stimulus:null,options:null,points:1,metadata:{min_words:50,max_words:70,task_label:"Task 1.1"}},
+  {stage:"writing",part_number:1,sequence_number:2,question_type:"writing_task",prompt:"Replace with CEFR Task 1.2 formal email prompt.",stimulus:null,options:null,points:1,metadata:{min_words:120,max_words:150,task_label:"Task 1.2"}},
+  {stage:"writing",part_number:2,sequence_number:3,question_type:"writing_task",prompt:"Replace with CEFR Part 2 discussion post prompt.",stimulus:null,options:null,points:1,metadata:{min_words:180,max_words:200,task_label:"Part 2"}}
  ]:[
-  {id:"W1",type:"text",title:"Task 1 · Academic report",prompt:"Replace with the Academic Task 1 prompt.",min_words:150},
-  {id:"W2",type:"text",title:"Task 2 · Essay",prompt:"Replace with the essay prompt.",min_words:250}
+  {stage:"writing",part_number:1,sequence_number:1,question_type:"writing_task",prompt:"Replace with IELTS Academic Task 1 chart/report prompt.",stimulus:null,options:null,points:1,metadata:{min_words:150,task_label:"Task 1"}},
+  {stage:"writing",part_number:2,sequence_number:2,question_type:"writing_task",prompt:"Replace with IELTS Academic Task 2 essay prompt.",stimulus:null,options:null,points:1,metadata:{min_words:250,task_label:"Task 2"}}
  ];
- const speaking=track==="CEFR"?[
-  {id:"S1",prompt:"Replace with CEFR Speaking task type 1 prompt."},
-  {id:"S2",prompt:"Replace with CEFR Speaking task type 2 prompt."},
-  {id:"S3",prompt:"Replace with CEFR Speaking task type 3 prompt."}
- ]:[
-  {id:"S1",prompt:"Replace with IELTS Speaking Part 1 prompts."},
-  {id:"S2",prompt:"Replace with IELTS Speaking Part 2 cue card."},
-  {id:"S3",prompt:"Replace with IELTS Speaking Part 3 discussion prompts."}
- ];
- const audioSegments=Array.from({length:audioCount},(_,i)=>({id:"part-"+(i+1),title:"Part "+(i+1),audio_url:""}));
- const answerKeys=(items:any[])=>Object.fromEntries(items.map((q:any)=>[q.id,"A"]));
- return JSON.stringify({
-  title:track==="CEFR"?"CEFR Multilevel · Paper":"IELTS Academic · Paper",
-  sections:[
-   {id:"listening",title:"Listening",duration_seconds:track==="CEFR"?2700:1800,plays_allowed:track==="CEFR"?2:1,audio_segments:audioSegments,items:listening},
-   {id:"reading",title:"Reading",duration_seconds:3600,passages:Array.from({length:track==="CEFR"?5:3},(_,i)=>({id:"passage-"+(i+1),title:"Passage "+(i+1),text:"REPLACE WITH THE READING PASSAGE."})),items:reading},
-   {id:"writing",title:"Writing",duration_seconds:3600,items:writing},
-   {id:"speaking",title:"Speaking",duration_seconds:track==="CEFR"?900:840,items:speaking}
-  ],
-  answer_keys:{listening:answerKeys(listening),reading:answerKeys(reading)}
- },null,2);
+ const speaking=Array.from({length:3},(_,i)=>({stage:"speaking",part_number:i+1,sequence_number:i+1,question_type:"speaking_prompt",prompt:"Replace with "+(isCefr?"CEFR speaking task ":"IELTS Speaking Part ")+(i+1)+" prompt.",stimulus:null,options:null,points:1,metadata:{task_label:"Part "+(i+1)}}));
+ return JSON.stringify({questions:[...listening,...reading,...writing,...speaking]},null,2);
 };
 
 export default function ExamPaperAdmin(){
- const [track,setTrack]=useState<"CEFR"|"IELTS">("CEFR");
- const [title,setTitle]=useState("CEFR Multilevel · Paper 1");
- const [json,setJson]=useState(()=>makeTemplate("CEFR"));
+ const [track,setTrack]=useState<Track>("CEFR_MULTILEVEL");
+ const [title,setTitle]=useState("CEFR Multilevel · Full Paper");
+ const [json,setJson]=useState(()=>makeTemplate("CEFR_MULTILEVEL"));
  const [publish,setPublish]=useState(false);
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState("");
- const [saved,setSaved]=useState(false);
- const validate=(paper:any)=>{
-  const expected=track==="CEFR"?{listening:35,reading:35,writing:3,speaking:3}:{listening:40,reading:40,writing:2,speaking:3};
-  const durations=track==="CEFR"?{listening:2700,reading:3600,writing:3600,speaking:900}:{listening:1800,reading:3600,writing:3600,speaking:840};
-  const ids=["listening","reading","writing","speaking"];
-  if(!Array.isArray(paper.sections)||paper.sections.length!==4)throw new Error("4 ta bo‘lim bo‘lishi shart.");
-  ids.forEach((id,i)=>{
-   const s=paper.sections[i];
-   if(s.id!==id)throw new Error("Bo‘limlar tartibi noto‘g‘ri: Listening → Reading → Writing → Speaking.");
-   if(!Array.isArray(s.items)||s.items.length!==expected[id as keyof typeof expected])throw new Error(id+" bo‘limida "+expected[id as keyof typeof expected]+" ta topshiriq bo‘lishi shart; hozir "+(s.items?.length??0)+".");
-   if(Number(s.duration_seconds)!==durations[id as keyof typeof durations])throw new Error(id+" vaqti "+Math.round(durations[id as keyof typeof durations]/60)+" daqiqa bo‘lishi kerak.");
-   if(s.items.some((q:any)=>!q.id||(!q.prompt&&!q.question&&!q.title)))throw new Error(id+" bo‘limida ID yoki savol matni yetishmaydi.");
-   if(id==="listening"){const segmentCount=track==="CEFR"?6:4;const plays=track==="CEFR"?2:1;if(!Array.isArray(s.audio_segments)||s.audio_segments.length!==segmentCount)throw new Error("Listening uchun "+segmentCount+" ta audio segment kerak.");if(Number(s.plays_allowed)!==plays)throw new Error("Listening audio "+plays+" marta ijro etilishi kerak.");if(s.audio_segments.some((segment:any)=>!segment.id||!segment.audio_url))throw new Error("Har bir listening segmentiga audio URL biriktiring.");}
-   if(s.items.some((q:any)=>q.answer!==undefined||q.correct_answer!==undefined))throw new Error("To‘g‘ri javoblar items ichida emas, answer_keys ichida saqlanishi shart.");
-   if(id==="reading"){const passages=track==="CEFR"?5:3;if(!Array.isArray(s.passages)||s.passages.length!==passages||s.passages.some((p:any)=>!p.id||!p.text))throw new Error("Reading uchun "+passages+" ta to‘liq matn kerak.");}
-   if(id==="listening"){const segmentIds=new Set(s.audio_segments.map((segment:any)=>segment.id));if(s.audio_segments.some((segment:any)=>segment.transcript))throw new Error("Listening transcript foydalanuvchiga yuborilmasligi kerak; audio fayl ishlating.");if(s.items.some((q:any)=>!segmentIds.has(q.audio_segment_id)))throw new Error("Har bir Listening savoliga audio_segment_id biriktiring.");}
-   if(id==="writing"){const mins=track==="CEFR"?[50,120,180]:[150,250];s.items.forEach((q:any,i:number)=>{if(Number(q.min_words)!==mins[i])throw new Error("Writing topshiriq "+(i+1)+" uchun minimum "+mins[i]+" so‘z bo‘lishi kerak.");});}
-  });
-  for(const id of ["listening","reading"]){const keys=paper.answer_keys?.[id]??{};for(const q of paper.sections.find((s:any)=>s.id===id).items){if(keys[q.id]===undefined)throw new Error(id+" javob kalitida "+q.id+" yo‘q.");}}
-  return paper;
+ const [savedId,setSavedId]=useState("");
+ const [sets,setSets]=useState<any[]>([]);
+ const [refreshing,setRefreshing]=useState(false);
+ const [audioBusy,setAudioBusy]=useState<number|null>(null);
+ const audioCount=track==="CEFR_MULTILEVEL"?6:4;
+
+ const refresh=async()=>{
+  if(!supabaseClient)return;setRefreshing(true);
+  try{const {data,error}=await supabaseClient.from("exam_question_sets").select("id,track,ielts_module,level,version,title,status,published_at,created_at").order("created_at",{ascending:false}).limit(20);if(error)throw error;setSets(data??[]);}
+  catch(e:any){setNotice(e.message??"Savollar banki ro‘yxatini yuklab bo‘lmadi.");}
+  finally{setRefreshing(false);}
  };
- const save=async()=>{
-  if(!supabaseClient){setNotice("Supabase ulanishi mavjud emas.");return;}
-  setBusy(true);setNotice("");setSaved(false);
+ useEffect(()=>{void refresh();},[]);
+
+ const uploadAudio=async(part:number,file?:File)=>{
+  if(!file||!supabaseClient)return;
+  if(file.size>50*1024*1024){setNotice("Audio fayl 50 MB dan katta bo‘lmasligi kerak.");return;}
+  setAudioBusy(part);setNotice("");
   try{
-   const paper=validate(JSON.parse(json));
    const {data:{user}}=await supabaseClient.auth.getUser();if(!user)throw new Error("Admin hisobiga kiring.");
-   const {data:versions,error:versionError}=await supabaseClient.from("exam_papers").select("version").eq("track",track).order("version",{ascending:false}).limit(1);
-   if(versionError)throw versionError;
-   const version=(versions?.[0]?.version??0)+1;
-   const {error}=await supabaseClient.from("exam_papers").insert({track,title:title||paper.title,version,sections:paper.sections,answer_keys:paper.answer_keys,published:publish,created_by:user.id});
+   const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+   const path="full-papers/"+track.toLowerCase()+"/"+Date.now()+"/part-"+part+"-"+safe;
+   const {data,error}=await supabaseClient.storage.from("exam-listening-audio").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;
+   const paper=JSON.parse(json);
+   paper.questions=paper.questions.map((q:any)=>q.stage==="listening"&&Number(q.part_number)===part?{...q,metadata:{...(q.metadata??{}),audio_path:data.path}}:q);
+   setJson(JSON.stringify(paper,null,2));setNotice("Listening Part "+part+" audio yuklandi va savollarga biriktirildi.");
+  }catch(e:any){setNotice(e.message??"Audio yuklanmadi.");}
+  finally{setAudioBusy(null);}
+ };
+
+ const save=async()=>{
+  if(!supabaseClient){setNotice("Supabase ulanishi sozlanmagan.");return;}
+  setBusy(true);setNotice("");setSavedId("");
+  try{
+   const paper=JSON.parse(json);
+   if(!Array.isArray(paper.questions))throw new Error("JSON ichida questions array bo‘lishi shart.");
+   const {data,error}=await supabaseClient.rpc("admin_import_exam_paper",{p_track:track,p_title:title,p_questions:paper.questions,p_publish:publish});
    if(error)throw error;
-   setSaved(true);setNotice("Paper v"+version+" saqlandi. "+(publish?"Nashr qilindi.":"Draft holatida saqlandi."));
-  }catch(e:any){setNotice(e.message??"Paper saqlanmadi.");}
+   setSavedId(String(data));setNotice("Savollar to‘plami "+(publish?"nashr qilindi.":"draft sifatida saqlandi.")+" ID: "+data);
+   await refresh();
+  }catch(e:any){setNotice(e.message??"Savollar to‘plami saqlanmadi.");}
   finally{setBusy(false);}
  };
+
  return <section className="word exam-paper-admin">
   <small className="limeText">EXAM CONTENT STUDIO</small><h2>Full Exam savollar banki</h2>
-  <p className="sub">Faqat admin tasdiqlagan original yoki litsenziyalangan materiallar kiritiladi. Savollar javob kalitlaridan alohida saqlanadi.</p>
-  <div className="tabs"><button className={track==="CEFR"?"sel":""} onClick={()=>{setTrack("CEFR");setTitle("CEFR Multilevel · Paper");setJson(makeTemplate("CEFR"));}}>CEFR Multilevel</button><button className={track==="IELTS"?"sel":""} onClick={()=>{setTrack("IELTS");setTitle("IELTS Academic · Paper");setJson(makeTemplate("IELTS"));}}>IELTS Academic</button></div>
-  <label className="field-label">Paper nomi<input value={title} onChange={e=>setTitle(e.target.value)}/></label>
-  <label className="field-label">To‘liq paper JSON<textarea className="mx-textarea" rows={18} value={json} onChange={e=>setJson(e.target.value)} spellCheck={false}/></label>
-  <label className="field-label" style={{display:"flex",alignItems:"center",gap:9}}><input type="checkbox" checked={publish} onChange={e=>setPublish(e.target.checked)}/> Tekshiruvdan o‘tdi — darhol nashr qilish</label>
-  <button className="lime full" disabled={busy} onClick={()=>void save()}>{busy?<><Upload size={16}/> Saqlanmoqda…</>:<><FileJson size={16}/> Paper'ni tekshirish va saqlash</>}</button>
-  {notice&&<div className="notice">{saved&&<CheckCircle2 size={16}/>} {notice}</div>}
-  <p className="sub">Talablar: CEFR Listening 35, Reading 35; IELTS Listening 40, Reading 40; ikkala formatda CEFR Writing 3 (2 qism), IELTS Writing 2 va Speaking 3 topshiriq. Vaqtlar formatga qarab avtomatik tekshiriladi.</p>
+  <p className="sub">Mavjud exam_question_sets / exam_questions / exam_answer_keys jadvallari ishlatiladi. To‘g‘ri javoblar alohida jadvalda saqlanadi.</p>
+  <div className="tabs">
+   <button className={track==="CEFR_MULTILEVEL"?"sel":""} onClick={()=>{setTrack("CEFR_MULTILEVEL");setTitle("CEFR Multilevel · Full Paper");setJson(makeTemplate("CEFR_MULTILEVEL"));}}>CEFR Multilevel</button>
+   <button className={track==="IELTS"?"sel":""} onClick={()=>{setTrack("IELTS");setTitle("IELTS Academic · Full Paper");setJson(makeTemplate("IELTS"));}}>IELTS Academic</button>
+  </div>
+  <label className="field-label">To‘plam nomi<input value={title} onChange={e=>setTitle(e.target.value)}/></label>
+  <b>Listening audio fayllari</b>
+  <div className="audio-upload-grid">{Array.from({length:audioCount},(_,i)=><label key={i} className="audio-upload"><span>Part {i+1}</span><input type="file" accept="audio/*" disabled={audioBusy!==null} onChange={e=>void uploadAudio(i+1,e.target.files?.[0])}/>{audioBusy===i+1&&<small>Yuklanmoqda…</small>}</label>)}</div>
+  <label className="field-label">Savollar JSON<textarea className="mx-textarea" rows={22} value={json} onChange={e=>setJson(e.target.value)} spellCheck={false}/></label>
+  <label className="field-label" style={{display:"flex",alignItems:"center",gap:9}}><input type="checkbox" checked={publish} onChange={e=>setPublish(e.target.checked)}/> Tekshiruvdan o‘tdi — nashr qilish</label>
+  <button className="lime full" disabled={busy||audioBusy!==null} onClick={()=>void save()}>{busy?<><Upload size={16}/> Saqlanmoqda…</>:<><FileJson size={16}/> JSON tekshirish va bankka qo‘shish</>}</button>
+  {notice&&<div className="notice">{savedId&&<CheckCircle2 size={16}/>} {notice}</div>}
+  <div className="section-row"><b>Oxirgi savollar to‘plamlari</b><button onClick={()=>void refresh()} disabled={refreshing}><RefreshCw size={14}/></button></div>
+  {sets.map(s=><div className="mx-meta" key={s.id}><b>{s.title}</b><span>{s.track} · v{s.version} · {s.status}</span></div>)}
+  <p className="sub">CEFR: 35 Listening, 35 Reading, 3 Writing javobi, 3 Speaking topshirig‘i. IELTS Academic: 40 Listening, 40 Reading, 2 Writing topshirig‘i, 3 Speaking qismi. Audio fayllar yopiq exam-listening-audio bucket'ida saqlanadi.</p>
  </section>;
 }
