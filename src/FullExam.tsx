@@ -5,13 +5,13 @@ import "./full-exam.css";
 
 type Track="CEFR"|"IELTS";
 type ExamItem={id:string;type?:string;prompt?:string;question?:string;options?:string[];choices?:string[];passage?:string;audio_url?:string;transcript?:string;followUps?:string[];min_words?:number;max_words?:number;title?:string;};
-type Section={id:"listening"|"reading"|"writing"|"speaking";title:string;duration_seconds:number;items:ExamItem[];plays_allowed?:number;instructions?:string;};
+type Section={id:"listening"|"reading"|"writing"|"speaking";title:string;duration_seconds:number;items:ExamItem[];plays_allowed?:number;instructions?:string;passage?:string;audio_url?:string;transcript?:string;};
 type Attempt={id:string;track:Track;status:string;paper_snapshot:{title:string;sections:Section[]};responses:Record<string,Record<string,any>>;section_index:number;section_deadline:string;started_at:string;objective_correct:number|null;objective_total:number|null;objective_percent:number|null;};
 const labels={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking"};
 const fmt=(n:number)=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
 const words=(s:string)=>s.trim()?s.trim().split(/\s+/).filter(Boolean).length:0;
 
-export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMistakes?:()=>void}){
+export default function FullExam({onBack}:{onBack?:()=>void}){
  const [track,setTrack]=useState<Track>("CEFR");
  const [attempt,setAttempt]=useState<Attempt|null>(null);
  const [answers,setAnswers]=useState<Record<string,any>>({});
@@ -85,6 +85,7 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
   if(!attempt||!section||!supabaseClient)return;
   setBusy(true);setNotice("");stopMedia();
   try{
+   for(const [questionId,value] of Object.entries(answers))await saveAnswer(questionId,value);
    if(section.id==="writing")await evaluateWriting();
    if(section.id==="speaking"){await finishExam();return;}
    const {data,error}=await supabaseClient.rpc("advance_full_exam_section",{p_attempt:attempt.id});if(error)throw error;
@@ -141,7 +142,7 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
   setBusy(true);setNotice("");
   try{
    let path:string|null=null;
-   if(chunks.current.length){const blob=new Blob(chunks.current,{type:chunks.current[0]?.type||"audio/webm"});const ext=blob.type.includes("mp4")?"mp4":"webm";path=(await supabaseClient.storage.from("exam-speaking").upload((await supabaseClient.auth.getUser()).data.user!.id+"/"+attempt.id+"/speaking."+ext,blob,{contentType:blob.type,upsert:true})).data?.path??null;}
+   if(chunks.current.length){const blob=new Blob(chunks.current,{type:chunks.current[0]?.type||"audio/webm"});const ext=blob.type.includes("mp4")?"mp4":"webm";const {data:authData}=await supabaseClient.auth.getUser();if(!authData.user)throw new Error("AUTH_REQUIRED");const {data:uploadData,error:uploadError}=await supabaseClient.storage.from("exam-speaking").upload(authData.user.id+"/"+attempt.id+"/speaking."+ext,blob,{contentType:blob.type,upsert:true});if(uploadError)throw uploadError;path=uploadData.path;}
    const {error:finishError}=await supabaseClient.rpc("finish_full_exam",{p_attempt:attempt.id});if(finishError)throw finishError;
    const {error}=await supabaseClient.rpc("complete_full_exam_speaking",{p_attempt:attempt.id,p_transcript:transcript,p_audio_path:path});if(error)throw error;
    const prompt=section?.items.map(i=>i.prompt).join("\n")??"";
