@@ -47,6 +47,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const chunks=useRef<Blob[]>([]);
  const blobs=useRef<Record<string,Blob>>({});
  const audioRef=useRef<HTMLAudioElement|null>(null);
+ const startingAudioParts=useRef<Set<number>>(new Set());
  const autoAdvance=useRef(false);
  const saveTimers=useRef<Record<string,ReturnType<typeof setTimeout>>>({});
 
@@ -218,22 +219,41 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   finally{setBusy(false);}
  };
 
- const playPart=(part:number)=>{
+ const playPart=async(part:number)=>{
   const limit=remainingPlays;const used=audioPlays[part]??0;
+  if(startingAudioParts.current.has(part))return;
+  const currentAudio=audioRef.current;
+  if(currentAudio&&!currentAudio.paused&&audioUrls[part]&&currentAudio.src===audioUrls[part])return;
+  if("speechSynthesis"in window&&window.speechSynthesis.speaking)return;
   if(used>=limit){setNotice("Bu audio qismi uchun tinglash limiti tugadi.");return;}
-  setAudioPlays(prev=>({...prev,[part]:used+1}));audioRef.current?.pause();
-  const url=audioUrls[part];
-  if(url){const audio=new Audio(url);audioRef.current=audio;void audio.play().catch(()=>setNotice("Audio ijro etilmadi."));return;}
-  const script=stageQuestions.find(q=>q.part_number===part&&q.stimulus)?.stimulus;
-  if(!script||!("speechSynthesis"in window)){setNotice("Listening audio yoki matnni ovozli o‘qish mavjud emas.");return;}
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(script);
-  utterance.lang="en-GB";utterance.rate=0.94;
-  const voices=window.speechSynthesis.getVoices();
-  const british=voices.find(v=>v.lang.toLowerCase()==="en-gb");
-  if(british)utterance.voice=british;
-  utterance.onerror=()=>setNotice("Qurilmadagi inglizcha ovoz ishga tushmadi.");
-  window.speechSynthesis.speak(utterance);
+  startingAudioParts.current.add(part);setNotice("");
+  try{
+   audioRef.current?.pause();
+   if("speechSynthesis"in window)window.speechSynthesis.cancel();
+   const url=audioUrls[part];
+   if(url){
+    const audio=new Audio(url);audioRef.current=audio;
+    await audio.play();
+    setAudioPlays(prev=>({...prev,[part]:(prev[part]??0)+1}));
+    audio.onended=()=>{if(audioRef.current===audio)audioRef.current=null;};
+    return;
+   }
+   const script=stageQuestions.find(q=>q.part_number===part&&q.stimulus)?.stimulus;
+   if(!script||!("speechSynthesis"in window)){setNotice("Listening audio yoki matnni ovozli o‘qish mavjud emas.");return;}
+   await new Promise<void>((resolve,reject)=>{
+    const utterance=new SpeechSynthesisUtterance(script);
+    utterance.lang="en-GB";utterance.rate=0.94;
+    const voices=window.speechSynthesis.getVoices();
+    const british=voices.find(v=>v.lang.toLowerCase()==="en-gb");
+    if(british)utterance.voice=british;
+    let started=false;
+    utterance.onstart=()=>{started=true;setAudioPlays(prev=>({...prev,[part]:(prev[part]??0)+1}));};
+    utterance.onend=()=>resolve();
+    utterance.onerror=()=>{if(!started)reject(new Error("Qurilmadagi inglizcha ovoz ishga tushmadi."));else resolve();};
+    window.speechSynthesis.speak(utterance);
+   });
+  }catch{setNotice("Audio ijro etilmadi. Tinglash urinishlari faqat audio ishga tushganda hisoblanadi.");}
+  finally{startingAudioParts.current.delete(part);}
  };
 
  const startRecording=async(questionId:string)=>{
