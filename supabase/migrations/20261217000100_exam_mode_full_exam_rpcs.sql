@@ -8,6 +8,8 @@ create index if not exists exam_question_sets_published_lookup
   on public.exam_question_sets(track, ielts_module, status, version desc);
 create index if not exists exam_questions_set_stage_order
   on public.exam_questions(set_id, stage, part_number, sequence_number);
+create unique index if not exists exam_questions_set_stage_part_sequence_unique
+  on public.exam_questions(set_id, stage, part_number, sequence_number);
 create unique index if not exists exam_responses_session_question_unique
   on public.exam_responses(session_id, question_id);
 
@@ -91,10 +93,10 @@ begin
   if auth.uid() is null or not private.is_admin(auth.uid()) then
     raise exception 'ADMIN_REQUIRED';
   end if;
-  if p_track not in ('CEFR_MULTILEVEL','IELTS') then
+  if p_track is null or p_track not in ('CEFR_MULTILEVEL','IELTS') then
     raise exception 'INVALID_TRACK';
   end if;
-  if jsonb_typeof(p_questions) <> 'array' then
+  if p_questions is null or jsonb_typeof(p_questions) <> 'array' then
     raise exception 'QUESTIONS_MUST_BE_ARRAY';
   end if;
   v_module := case when p_track='IELTS' then 'ACADEMIC' else null end;
@@ -108,10 +110,10 @@ begin
   end if;
 
   select array[
-    count(*) filter (where e->>'stage'='listening'),
-    count(*) filter (where e->>'stage'='reading'),
-    count(*) filter (where e->>'stage'='writing'),
-    count(*) filter (where e->>'stage'='speaking')
+    (count(*) filter (where e->>'stage'='listening'))::integer,
+    (count(*) filter (where e->>'stage'='reading'))::integer,
+    (count(*) filter (where e->>'stage'='writing'))::integer,
+    (count(*) filter (where e->>'stage'='speaking'))::integer
   ] into v_counts
   from jsonb_array_elements(p_questions) e;
   if v_counts <> v_expected then
