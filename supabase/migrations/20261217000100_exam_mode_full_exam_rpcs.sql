@@ -4,6 +4,10 @@ alter table public.exam_mode_sessions
   add column if not exists stage_deadline timestamptz,
   add column if not exists question_set_version integer;
 
+create unique index if not exists exam_question_sets_cefr_version_unique
+  on public.exam_question_sets(version) where track='CEFR_MULTILEVEL';
+create unique index if not exists exam_question_sets_ielts_version_unique
+  on public.exam_question_sets(ielts_module,version) where track='IELTS';
 create index if not exists exam_question_sets_published_lookup
   on public.exam_question_sets(track, ielts_module, status, version desc);
 create index if not exists exam_questions_set_stage_order
@@ -65,6 +69,56 @@ grant select, insert, update, delete on public.exam_questions to authenticated;
 revoke insert, update, delete on public.exam_mode_sessions from authenticated;
 revoke insert, update, delete on public.exam_session_forms from authenticated;
 revoke insert, update, delete on public.exam_responses from authenticated;
+
+
+-- Published exam content is immutable. Admins publish a new version for changes.
+create or replace function private.prevent_published_exam_mutation()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_set_id uuid;
+  v_status text;
+begin
+  if tg_table_name='exam_question_sets' then
+    if tg_op='DELETE' and old.status='published' then
+      raise exception 'PUBLISHED_EXAM_SET_IMMUTABLE';
+    elsif tg_op='UPDATE' and old.status='published' then
+      if new.status='retired' and (to_jsonb(new)-'status')=(to_jsonb(old)-'status') then return new; end if;
+      raise exception 'PUBLISHED_EXAM_SET_IMMUTABLE';
+    end if;
+    if tg_op='DELETE' then return old; else return new; end if;
+  elsif tg_table_name='exam_questions' then
+    v_set_id:=case when tg_op='DELETE' then old.set_id else new.set_id end;
+  else
+    if tg_op='DELETE' then
+      select q.set_id into v_set_id from public.exam_questions q where q.id=old.question_id;
+    else
+      select q.set_id into v_set_id from public.exam_questions q where q.id=new.question_id;
+    end if;
+  end if;
+  select status into v_status from public.exam_question_sets where id=v_set_id;
+  if v_status='published' then raise exception 'PUBLISHED_EXAM_SET_IMMUTABLE'; end if;
+  if tg_op='DELETE' then return old; else return new; end if;
+end;
+$;
+
+drop trigger if exists exam_question_sets_immutable on public.exam_question_sets;
+create trigger exam_question_sets_immutable
+before update or delete on public.exam_question_sets
+for each row execute function private.prevent_published_exam_mutation();
+
+drop trigger if exists exam_questions_immutable on public.exam_questions;
+create trigger exam_questions_immutable
+before insert or update or delete on public.exam_questions
+for each row execute function private.prevent_published_exam_mutation();
+
+drop trigger if exists exam_answer_keys_immutable on public.exam_answer_keys;
+create trigger exam_answer_keys_immutable
+before insert or update or delete on public.exam_answer_keys
+for each row execute function private.prevent_published_exam_mutation();
 
 create or replace function public.admin_import_exam_paper(
   p_track text,
@@ -162,6 +216,18 @@ begin
     ) parts where audio_count<>1
   ) then
     raise exception 'LISTENING_AUDIO_MUST_BE_ONE_FILE_PER_PART';
+  end if;
+
+  if exists (
+    select 1 from jsonb_array_elements(p_questions) e
+    where e->>'stage'='listening'
+      and not exists (
+        select 1 from storage.objects o
+        where o.bucket_id='exam-listening-audio'
+          and o.name=e->'metadata'->>'audio_path'
+      )
+  ) then
+    raise exception 'LISTENING_AUDIO_FILE_NOT_FOUND';
   end if;
 
   if exists (
@@ -278,7 +344,8 @@ begin
   ) then raise exception 'PUBLISHED_BANK_ANSWER_KEYS_MISSING'; end if;
   if exists(
     select 1 from public.exam_questions q
-    where q.set_id=v_set.id and q.stage='listening' and coalesce(q.metadata->>'audio_path','')=''
+    where q.set_id=v_set.id and q.stage='listening'
+      and not exists(select 1 from storage.objects o where o.bucket_id='exam-listening-audio' and o.name=q.metadata->>'audio_path')
   ) then raise exception 'PUBLISHED_BANK_AUDIO_MISSING'; end if;
 
   insert into public.exam_mode_sessions(
