@@ -85,7 +85,7 @@ declare
   v_item jsonb;
   v_question_id uuid;
   v_stage text;
-  v_count integer;
+  v_counts integer[];
   v_min_words integer[];
 begin
   if auth.uid() is null or not private.is_admin(auth.uid()) then
@@ -107,14 +107,14 @@ begin
     v_parts := array[4,3,2,3];
   end if;
 
-  select
+  select array[
     count(*) filter (where e->>'stage'='listening'),
     count(*) filter (where e->>'stage'='reading'),
     count(*) filter (where e->>'stage'='writing'),
     count(*) filter (where e->>'stage'='speaking')
-  into v_count, v_min_words[1], v_min_words[2], v_min_words[3]
+  ] into v_counts
   from jsonb_array_elements(p_questions) e;
-  if array[v_count,v_min_words[1],v_min_words[2],v_min_words[3]] <> v_expected then
+  if v_counts <> v_expected then
     raise exception 'INVALID_QUESTION_COUNTS';
   end if;
 
