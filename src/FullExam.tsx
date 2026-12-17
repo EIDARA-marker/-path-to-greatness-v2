@@ -39,6 +39,8 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const [progressLoaded,setProgressLoaded]=useState(false);
  const [candidateName,setCandidateName]=useState("LvlUp learner");
  const [candidateProfile,setCandidateProfile]=useState<{username:string|null;player_number:string|null;avatar_url:string|null}>({username:null,player_number:null,avatar_url:null});
+ const [speakingPart2Phase,setSpeakingPart2Phase]=useState<"ready"|"prep"|"answer"|"done">("ready");
+ const [speakingPart2Seconds,setSpeakingPart2Seconds]=useState(60);
  const [selectedCertificate,setSelectedCertificate]=useState<any>(null);
  const [verification,setVerification]=useState<any>(null);
  const [verifyLoading,setVerifyLoading]=useState(false);
@@ -123,6 +125,8 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  })();return()=>{alive=false;};},[loadSession]);
 
  useEffect(()=>{if(!session?.stage_deadline||!isActive)return;const tick=()=>setSeconds(Math.max(0,Math.ceil((new Date(session.stage_deadline!).getTime()-Date.now())/1000)));tick();const id=setInterval(tick,1000);return()=>clearInterval(id);},[session?.id,session?.current_stage,session?.stage_deadline,session?.status,isActive]);
+ useEffect(()=>{if(session?.current_stage==="speaking"){setSpeakingPart2Phase("ready");setSpeakingPart2Seconds(60);}},[session?.id,session?.current_stage]);
+ useEffect(()=>{if(stage!=="speaking"||session?.track!=="IELTS"||(speakingPart2Phase!=="prep"&&speakingPart2Phase!=="answer"))return;const timer=setInterval(()=>setSpeakingPart2Seconds(value=>{if(value>1)return value-1;if(speakingPart2Phase==="prep"){setSpeakingPart2Phase("answer");return 120;}setSpeakingPart2Phase("done");return 0;}),1000);return()=>clearInterval(timer);},[stage,session?.track,speakingPart2Phase]);
 
  const saveResponse=useCallback(async(questionId:string,response:any)=>{
   if(!supabaseClient||!session)throw new Error("Imtihon sessiyasi topilmadi.");
@@ -145,15 +149,15 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   if(!supabaseClient||!session)return;
   let body="";
   if(which==="writing"){
-   body=stageQuestions.map((q,i)=>"Task "+(i+1)+": "+q.prompt+"\nResponse:\n"+String(answers[q.id]??"")).join("\n\n");
+   body=stageQuestions.map((q,i)=>"Task "+(q.metadata?.task_label??(i+1))+" (minimum "+(q.metadata?.min_words??"not specified")+" words; maximum "+(q.metadata?.max_words??"not specified")+" words): "+q.prompt+"\nResponse ("+countWords(String(answers[q.id]??""))+" words):\n"+String(answers[q.id]??"")).join("\n\n");
   }else{
    body=stageQuestions.map((q,i)=>"Part "+(i+1)+": "+q.prompt+"\nTranscript:\n"+String(transcripts[q.id]??"")).join("\n\n");
   }
   if(!body.trim())return;
   const trackLabel=session.track==="IELTS"?"IELTS Academic":"Uzbekistan CEFR Multilevel";
   const criteria=which==="writing"
-   ?(session.track==="IELTS"?"Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy.":"Task fulfilment, coherence, vocabulary range, grammatical range and accuracy.")
-   :(session.track==="IELTS"?"Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy. Pronunciation must not be scored from transcript alone.":"Task fulfilment, fluency, vocabulary, grammar and interaction. Pronunciation must not be scored from transcript alone.");
+   ?(session.track==="IELTS"?"Assess Task 1 and Task 2 separately. Task 1: Task Achievement, overview, key features/data selection and comparisons. Task 2: Task Response, position, argument development and examples. Assess both using Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Apply the different minimum word counts to each task.":"Assess each CEFR writing task separately against its task label and word range. Evaluate task fulfilment, register, coherence, vocabulary range, grammatical range and accuracy.")
+   :(session.track==="IELTS"?"Assess the three IELTS Speaking parts in order: Part 1 short personal questions, Part 2 long turn, Part 3 abstract discussion. Use Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy. Pronunciation must not be scored from transcript alone.":"Assess each CEFR speaking task against its task label and communicative purpose: task fulfilment, fluency, vocabulary, grammar and interaction. Pronunciation must not be scored from transcript alone.");
   try{
    const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Full exam "+which+" evaluation",prompt:"Evaluate this "+trackLabel+" "+which+" response using these assessment criteria: "+criteria+" Give criterion-level evidence, specific corrections and actionable feedback. Begin with exactly one machine-readable score line: for IELTS write LVLUP_BAND: 7 or LVLUP_BAND: 6.5 (0–9 in half-band steps); for CEFR Multilevel write LVLUP_SCORE: NN/75 on one line and LVLUP_LEVEL: B1, B2, C1 or Below B1 on the next line. Score only the response evidence. These are AI estimates, never official results. If speaking, explicitly say pronunciation cannot be reliably assessed from transcript alone.\n\n"+body}});
    if(error)throw error;
@@ -328,7 +332,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  return <div className="content full-exam"><div className="mx-top"><div><small className="limeText">{session.track} · FULL EXAM</small><h1>{trackLabel}</h1></div><div className={"mx-timer"+(seconds<300?" low":"")}><Clock size={16}/>{currentDeadline}</div></div><div className="mx-steps">{STAGES.map((s,i)=><div key={s} className={"mx-step"+(i===stageIndex?" on":i<stageIndex?" done":"")}>{LABELS[s]}</div>)}</div><div className="word"><div className="section-row"><h2>{LABELS[stage]}</h2><small>{stageQuestions.length} topshiriq · {Math.round(duration[stage]/60)} daqiqa</small></div>
  {stage==="listening"&&<div className="mx-warn"><Headphones size={16}/><span>Audio matni ko‘rsatilmaydi. CEFR audiosi ikki marta, IELTS audiosi bir marta tinglanadi.</span></div>}
  {stage==="writing"&&<div className="mx-warn"><PenLine size={16}/><span>Yozma javoblar avtomatik saqlanadi. Vaqt tugaganda bo‘lim yopiladi.</span></div>}
- {stage==="speaking"&&<div className="mx-warn"><Mic size={16}/><span>Har bir speaking topshirig‘iga javob yozib, ovozingizni alohida saqlang. Talaffuzni transkriptdan baholab bo‘lmaydi.</span></div>}
+ {stage==="speaking"&&<div className="mx-warn"><Mic size={16}/><span>{session.track==="IELTS"?"Speaking 3 qismdan iborat. Part 2 uchun 1 daqiqa tayyorgarlik va 2 daqiqagacha uzluksiz javob vaqti ajratiladi.":"Har bir CEFR speaking topshirig‘iga javob yozib, ovozingizni alohida saqlang."} Ovoz yozuvi va transkript saqlanadi; talaffuzni transkriptdan yolg‘iz baholab bo‘lmaydi.</span></div>}
  {stageQuestions.map(q=>{
   const opts=Array.isArray(q.options)?q.options:[];
   const selected=answers[q.id];
