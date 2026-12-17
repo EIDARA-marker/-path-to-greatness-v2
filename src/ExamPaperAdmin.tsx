@@ -7,7 +7,7 @@ const example=JSON.stringify({
  sections:[
   {id:"listening",title:"Listening",duration_seconds:2700,plays_allowed:2,items:[{id:"L1Q1",type:"choice",question:"Question text",options:["A","B","C","D"],audio_url:"https://..."}]},
   {id:"reading",title:"Reading",duration_seconds:3600,items:[{id:"R1Q1",type:"choice",question:"Question text",passage:"Reading passage",options:["A","B","C","D"]}]},
-  {id:"writing",title:"Writing",duration_seconds:3600,items:[{id:"W1",type:"text",title:"Task 1",prompt:"Writing prompt",min_words:100},{id:"W2",type:"text",title:"Task 2",prompt:"Writing prompt",min_words:200}]},
+  {id:"writing",title:"Writing",duration_seconds:3600,items:[{id:"W1.1",type:"text",title:"Task 1.1 · Informal email",prompt:"Writing prompt",min_words:50},{id:"W1.2",type:"text",title:"Task 1.2 · Formal email",prompt:"Writing prompt",min_words:120},{id:"W2",type:"text",title:"Part 2 · Discussion post",prompt:"Writing prompt",min_words:180}]},
   {id:"speaking",title:"Speaking",duration_seconds:900,items:[{id:"S1",prompt:"Part 1 prompts"},{id:"S2",prompt:"Long turn cue card"},{id:"S3",prompt:"Discussion prompts"}]}
  ],
  answer_keys:{listening:{L1Q1:"A"},reading:{R1Q1:"B"}}
@@ -22,7 +22,7 @@ export default function ExamPaperAdmin(){
  const [notice,setNotice]=useState("");
  const [saved,setSaved]=useState(false);
  const validate=(paper:any)=>{
-  const expected=track==="CEFR"?{listening:35,reading:35,writing:2,speaking:3}:{listening:40,reading:40,writing:2,speaking:3};
+  const expected=track==="CEFR"?{listening:35,reading:35,writing:3,speaking:3}:{listening:40,reading:40,writing:2,speaking:3};
   const durations=track==="CEFR"?{listening:2700,reading:3600,writing:3600,speaking:900}:{listening:1800,reading:3600,writing:3600,speaking:840};
   const ids=["listening","reading","writing","speaking"];
   if(!Array.isArray(paper.sections)||paper.sections.length!==4)throw new Error("4 ta bo‘lim bo‘lishi shart.");
@@ -32,6 +32,7 @@ export default function ExamPaperAdmin(){
    if(!Array.isArray(s.items)||s.items.length!==expected[id as keyof typeof expected])throw new Error(id+" bo‘limida "+expected[id as keyof typeof expected]+" ta topshiriq bo‘lishi shart; hozir "+(s.items?.length??0)+".");
    if(Number(s.duration_seconds)!==durations[id as keyof typeof durations])throw new Error(id+" vaqti "+Math.round(durations[id as keyof typeof durations]/60)+" daqiqa bo‘lishi kerak.");
    if(s.items.some((q:any)=>!q.id||(!q.prompt&&!q.question&&!q.title)))throw new Error(id+" bo‘limida ID yoki savol matni yetishmaydi.");
+   if(id==="listening"&&!s.audio_url&&!s.items.every((q:any)=>q.audio_url))throw new Error("Listening uchun audio fayl URL manzili biriktiring.");
   });
   for(const id of ["listening","reading"]){const keys=paper.answer_keys?.[id]??{};for(const q of paper.sections.find((s:any)=>s.id===id).items){if(keys[q.id]===undefined)throw new Error(id+" javob kalitida "+q.id+" yo‘q.");}}
   return paper;
@@ -60,6 +61,6 @@ export default function ExamPaperAdmin(){
   <label className="field-label" style={{display:"flex",alignItems:"center",gap:9}}><input type="checkbox" checked={publish} onChange={e=>setPublish(e.target.checked)}/> Tekshiruvdan o‘tdi — darhol nashr qilish</label>
   <button className="lime full" disabled={busy} onClick={()=>void save()}>{busy?<><Upload size={16}/> Saqlanmoqda…</>:<><FileJson size={16}/> Paper'ni tekshirish va saqlash</>}</button>
   {notice&&<div className="notice">{saved&&<CheckCircle2 size={16}/>} {notice}</div>}
-  <p className="sub">Talablar: CEFR Listening 35, Reading 35; IELTS Listening 40, Reading 40; ikkala formatda Writing 2 va Speaking 3 topshiriq. Vaqtlar formatga qarab avtomatik tekshiriladi.</p>
+  <p className="sub">Talablar: CEFR Listening 35, Reading 35; IELTS Listening 40, Reading 40; ikkala formatda CEFR Writing 3 (2 qism), IELTS Writing 2 va Speaking 3 topshiriq. Vaqtlar formatga qarab avtomatik tekshiriladi.</p>
  </section>;
 }
