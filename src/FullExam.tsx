@@ -39,7 +39,6 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
 
  const stage=session?.current_stage??"listening";
  const stageQuestions=useMemo(()=>questions.filter(q=>q.stage===stage).sort((a,b)=>a.part_number-b.part_number||a.sequence_number-b.sequence_number),[questions,stage]);
- const partGroups=useMemo(()=>{const groups=new Map<number,Question[]>();stageQuestions.forEach(q=>groups.set(q.part_number,[...(groups.get(q.part_number)??[]),q]));return Array.from(groups.values());},[stageQuestions]);
  const isActive=session?.status==="in_progress";
  const isWaiting=session?.status==="awaiting_speaking";
  const isComplete=session?.status==="completed";
@@ -218,7 +217,6 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
 
  const trackLabel=track==="CEFR_MULTILEVEL"?"CEFR Multilevel":"IELTS Academic";
  const duration=durations(track);
- const partGroupsByStage=partGroups;
  const stageIndex=STAGES.indexOf(stage);
  const currentDeadline=seconds>0?timeLabel(seconds):"00:00";
  const resultData=report??session?.final_result;
