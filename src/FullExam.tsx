@@ -172,9 +172,19 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const playPart=(part:number)=>{
   const limit=remainingPlays;const used=audioPlays[part]??0;
   if(used>=limit){setNotice("Bu audio qismi uchun tinglash limiti tugadi.");return;}
-  const url=audioUrls[part];if(!url){setNotice("Listening audio fayli yuklanmadi.");return;}
   setAudioPlays(prev=>({...prev,[part]:used+1}));audioRef.current?.pause();
-  const audio=new Audio(url);audioRef.current=audio;void audio.play().catch(()=>setNotice("Audio ijro etilmadi."));
+  const url=audioUrls[part];
+  if(url){const audio=new Audio(url);audioRef.current=audio;void audio.play().catch(()=>setNotice("Audio ijro etilmadi."));return;}
+  const script=stageQuestions.find(q=>q.part_number===part&&q.stimulus)?.stimulus;
+  if(!script||!("speechSynthesis"in window)){setNotice("Listening audio yoki matnni ovozli o‘qish mavjud emas.");return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(script);
+  utterance.lang="en-GB";utterance.rate=0.94;
+  const voices=window.speechSynthesis.getVoices();
+  const british=voices.find(v=>v.lang.toLowerCase()==="en-gb");
+  if(british)utterance.voice=british;
+  utterance.onerror=()=>setNotice("Qurilmadagi inglizcha ovoz ishga tushmadi.");
+  window.speechSynthesis.speak(utterance);
  };
 
  const startRecording=async(questionId:string)=>{
@@ -214,7 +224,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const resultData=report??session?.final_result;
 
  if(!session){
-  return <div className="content narrow full-exam"><button className="back" onClick={onBack}><ArrowLeft size={16}/> Bosh sahifa</button><small className="limeText">LVLUP · FULL EXAM</small><h1>To‘liq imtihon</h1><p className="sub">Rasmiy formatga mos vaqt va bo‘limlar. IELTS uchun Academic formati avtomatik tanlanadi.</p><div className="tabs"><button className={track==="CEFR_MULTILEVEL"?"sel":""} onClick={()=>setTrack("CEFR_MULTILEVEL")}>CEFR Multilevel</button><button className={track==="IELTS"?"sel":""} onClick={()=>setTrack("IELTS")}>IELTS Academic</button></div><div className="word"><h2>{trackLabel}</h2><div className="cards"><div><b>Listening</b><p>{track==="CEFR_MULTILEVEL"?"35 savol · 45 daqiqa":"40 savol · 30 daqiqa"}</p></div><div><b>Reading</b><p>{track==="CEFR_MULTILEVEL"?"35 savol · 60 daqiqa":"40 savol · 60 daqiqa"}</p></div><div><b>Writing</b><p>{track==="CEFR_MULTILEVEL"?"2 qism · 3 yozma javob · 60 daqiqa":"2 topshiriq · 60 daqiqa"}</p></div><div><b>Speaking</b><p>{track==="CEFR_MULTILEVEL"?"3 topshiriq · 15 daqiqa":"3 qism · 11–14 daqiqa"}</p></div></div><div className="mx-warn"><AlertTriangle size={16}/><span>Imtihon faqat admin tasdiqlagan to‘liq savollar banki mavjud bo‘lganda boshlanadi. Qisqa mashq savollari bu yerga avtomatik qo‘shilmaydi.</span></div><button className="lime full" disabled={busy||!userId} onClick={()=>void startExam()}>{busy?<><Loader2 size={16}/> Tekshirilmoqda…</>:"Imtihonni boshlash"}</button>{notice&&<div className="notice">{notice}</div>}</div></div>;
+  return <div className="content narrow full-exam"><button className="back" onClick={onBack}><ArrowLeft size={16}/> Bosh sahifa</button><small className="limeText">LVLUP · FULL EXAM</small><h1>To‘liq imtihon</h1><p className="sub">Rasmiy formatga mos vaqt va bo‘limlar. IELTS uchun Academic formati avtomatik tanlanadi.</p><div className="tabs"><button className={track==="CEFR_MULTILEVEL"?"sel":""} onClick={()=>setTrack("CEFR_MULTILEVEL")}>CEFR Multilevel</button><button className={track==="IELTS"?"sel":""} onClick={()=>setTrack("IELTS")}>IELTS Academic</button></div><div className="word"><h2>{trackLabel}</h2><div className="cards"><div><b>Listening</b><p>{track==="CEFR_MULTILEVEL"?"35 savol · 45 daqiqa":"40 savol · 30 daqiqa"}</p></div><div><b>Reading</b><p>{track==="CEFR_MULTILEVEL"?"35 savol · 60 daqiqa":"40 savol · 60 daqiqa"}</p></div><div><b>Writing</b><p>{track==="CEFR_MULTILEVEL"?"2 qism · 3 yozma javob · 60 daqiqa":"2 topshiriq · 60 daqiqa"}</p></div><div><b>Speaking</b><p>{track==="CEFR_MULTILEVEL"?"3 topshiriq · 15 daqiqa":"3 qism · 11–14 daqiqa"}</p></div></div><div className="mx-warn"><AlertTriangle size={16}/><span>Imtihon to‘liq savollar banki mavjud bo‘lganda boshlanadi. Listening matni ko‘rsatilmaydi; audio yoki qurilmadagi inglizcha ovoz orqali eshittiriladi.</span></div><button className="lime full" disabled={busy||!userId} onClick={()=>void startExam()}>{busy?<><Loader2 size={16}/> Tekshirilmoqda…</>:"Imtihonni boshlash"}</button>{notice&&<div className="notice">{notice}</div>}</div></div>;
  }
 
  if(isWaiting||isComplete){
