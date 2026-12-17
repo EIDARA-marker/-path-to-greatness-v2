@@ -131,7 +131,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   try{
    setNotice("");chunks.current=[];const s=await navigator.mediaDevices.getUserMedia({audio:true});stream.current=s;
    const mime=MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"audio/mp4";
-   const r=new MediaRecorder(s,{mimeType});recorder.current=r;r.ondataavailable=e=>{if(e.data.size)chunks.current.push(e.data);};
+   const r=new MediaRecorder(s,{mimeType:mime});recorder.current=r;r.ondataavailable=e=>{if(e.data.size)chunks.current.push(e.data);};
    r.onstop=()=>{const blob=new Blob(chunks.current,{type:r.mimeType});setAudioUrl(URL.createObjectURL(blob));s.getTracks().forEach(t=>t.stop());stream.current=null;};
    const SR=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;
    if(SR){const sr=new SR();sr.lang="en-GB";sr.continuous=true;sr.interimResults=true;sr.onresult=(e:any)=>{let out="";for(let i=0;i<e.results.length;i++)out+=e.results[i][0].transcript+" ";setTranscript(out.trim());};recognition.current=sr;try{sr.start();}catch{}}
