@@ -257,14 +257,20 @@ begin
   else
     v_expected:=array[40,40,2,3];v_parts:=array[4,3,2,3];v_duration:=1800;
   end if;
-  select
-    count(*) filter(where stage='listening'),
-    count(*) filter(where stage='reading'),
-    count(*) filter(where stage='writing'),
-    count(*) filter(where stage='speaking')
-  into v_counts
+  select array[
+    (count(*) filter(where stage='listening'))::integer,
+    (count(*) filter(where stage='reading'))::integer,
+    (count(*) filter(where stage='writing'))::integer,
+    (count(*) filter(where stage='speaking'))::integer
+  ] into v_counts
   from public.exam_questions where set_id=v_set.id;
   if v_counts<>v_expected then raise exception 'PUBLISHED_BANK_COUNTS_INVALID'; end if;
+  if (select count(distinct part_number) from public.exam_questions where set_id=v_set.id and stage='listening')<>v_parts[1]
+    or (select count(distinct part_number) from public.exam_questions where set_id=v_set.id and stage='reading')<>v_parts[2]
+    or (select count(distinct part_number) from public.exam_questions where set_id=v_set.id and stage='writing')<>v_parts[3]
+    or (select count(distinct part_number) from public.exam_questions where set_id=v_set.id and stage='speaking')<>v_parts[4] then
+    raise exception 'PUBLISHED_BANK_PART_COUNTS_INVALID';
+  end if;
   if exists(
     select 1 from public.exam_questions q
     left join public.exam_answer_keys k on k.question_id=q.id
