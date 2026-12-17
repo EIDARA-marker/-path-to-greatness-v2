@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,BookOpen,Clock,Headphones,Mic,PenLine,Play,Square,CheckCircle2,AlertTriangle,Loader2} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
+import "./full-exam.css";
 
 type Track="CEFR"|"IELTS";
 type ExamItem={id:string;type?:string;prompt?:string;question?:string;options?:string[];choices?:string[];passage?:string;audio_url?:string;transcript?:string;followUps?:string[];min_words?:number;max_words?:number;title?:string;};
@@ -18,7 +19,6 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState("");
  const [result,setResult]=useState<any>(null);
- const [playing,setPlaying]=useState(false);
  const [recording,setRecording]=useState(false);
  const [transcript,setTranscript]=useState("");
  const [audioUrl,setAudioUrl]=useState("");
@@ -33,7 +33,6 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
  const currentItems=section?.items??[];
  const currentAnswers=answers;
  const itemText=(item:ExamItem)=>item.question??item.prompt??"";
- const currentQuestionCount=currentItems.length;
 
  const loadAttempt=useCallback(async(id:string)=>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
@@ -69,7 +68,7 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
   if(typeof window!=="undefined"&&"speechSynthesis"in window)window.speechSynthesis.cancel();
   if(recorder.current?.state==="recording")recorder.current.stop();
   recognition.current?.stop();stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;
-  setPlaying(false);setRecording(false);
+  setRecording(false);
  },[]);
  useEffect(()=>()=>stopMedia(),[stopMedia]);
 
@@ -116,6 +115,14 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
   finally{setBusy(false);}
  };
 
+ useEffect(()=>{
+  if(!attempt||!section||attempt.status!=="in_progress"||seconds!==0)return;
+  let cancelled=false;
+  const expire=async()=>{if(cancelled)return;if(section.id==="speaking"){await finishExam();}else{await advance();}};
+  void expire();
+  return()=>{cancelled=true;};
+ },[seconds,attempt?.id,attempt?.status,section?.id]);
+
  const startSpeaking=async()=>{
   try{
    setNotice("");chunks.current=[];const s=await navigator.mediaDevices.getUserMedia({audio:true});stream.current=s;
@@ -135,6 +142,7 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
   try{
    let path:string|null=null;
    if(chunks.current.length){const blob=new Blob(chunks.current,{type:chunks.current[0]?.type||"audio/webm"});const ext=blob.type.includes("mp4")?"mp4":"webm";path=(await supabaseClient.storage.from("exam-speaking").upload((await supabaseClient.auth.getUser()).data.user!.id+"/"+attempt.id+"/speaking."+ext,blob,{contentType:blob.type,upsert:true})).data?.path??null;}
+   const {error:finishError}=await supabaseClient.rpc("finish_full_exam",{p_attempt:attempt.id});if(finishError)throw finishError;
    const {error}=await supabaseClient.rpc("complete_full_exam_speaking",{p_attempt:attempt.id,p_transcript:transcript,p_audio_path:path});if(error)throw error;
    const prompt=section?.items.map(i=>i.prompt).join("\n")??"";
    if(transcript.trim()){
@@ -147,12 +155,11 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
 
  const playListening=(item:ExamItem)=>{
   if(item.audio_url){const audio=new Audio(item.audio_url);void audio.play().catch(()=>setNotice("Audio ijro etilmadi."));return;}
-  if(item.transcript&&"speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(item.transcript);u.lang="en-GB";u.rate=.95;u.onend=()=>setPlaying(false);setPlaying(true);window.speechSynthesis.speak(u);}
+  if(item.transcript&&"speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(item.transcript);u.lang="en-GB";u.rate=.95;window.speechSynthesis.speak(u);}
   else setNotice("Bu listening topshirig‘iga audio fayl biriktirilmagan.");
  };
 
  const title=attempt?.paper_snapshot.title??(track==="CEFR"?"CEFR Multilevel":"IELTS Academic");
- const progress=attempt?Math.round((attempt.section_index/4)*100):0;
  const writingWordCount=useMemo(()=>Object.values(answers).reduce((n,v)=>n+(typeof v==="string"?words(v):0),0),[answers]);
 
  if(result||attempt?.status==="completed"||attempt?.status==="awaiting_speaking"){
@@ -167,7 +174,7 @@ export default function FullExam({onBack,onGoMistakes}:{onBack?:()=>void;onGoMis
  const sectionAnswers=answers;
  return <div className="content full-exam"><div className="mx-top"><div><small className="limeText">{attempt.track} · FULL EXAM</small><h1>{title}</h1></div><div className={"mx-timer"+(seconds<300?" low":"")}><Clock size={16}/>{fmt(seconds)}</div></div><div className="mx-steps">{attempt.paper_snapshot.sections.map((s,i)=><div key={s.id} className={"mx-step"+(i===attempt.section_index?" on":i<attempt.section_index?" done":"")}>{labels[s.id]}</div>)}</div><div className="word"><div className="section-row"><h2>{section.title||labels[section.id]}</h2><small>{attempt.section_index+1}/4 · {currentItems.length} topshiriq</small></div>{section.instructions&&<p>{section.instructions}</p>}
  {section.id==="listening"&&<div className="mx-warn"><Headphones size={16}/><span>Audio matni ko‘rsatilmaydi. Audio biriktirilgan bo‘lsa, uni faqat ruxsat etilgan tartibda tinglang.</span></div>}
- {section.id==="reading"&&currentItems.map(item=>item.passage&&<div className="mx-passage" key={item.id}>{item.passage}</div>)}
+ {section.id==="reading"&&section.passage&&<div className="mx-passage">{section.passage}</div>}{section.id==="reading"&&currentItems.map(item=>item.passage&&<div className="mx-passage" key={item.id}>{item.passage}</div>)}
  {currentItems.map((item,index)=><div className="mx-q" key={item.id}><small>QUESTION {index+1}</small><b>{itemText(item)}</b>{section.id==="listening"&&index===0&&<button className="battle-ghost" onClick={()=>playListening(item)}><Play size={15}/> Audio tinglash</button>}{item.type==="text"||section.id==="writing"?<><textarea className="mx-textarea" value={String(sectionAnswers[item.id]??"")} onChange={e=>changeAnswer(item.id,e.target.value)} placeholder="Javobingizni ingliz tilida yozing..."/><small>{words(String(sectionAnswers[item.id]??""))} so‘z {item.min_words?"/ kamida "+item.min_words:""}</small></>:<div>{(item.options??item.choices??[]).map((option,i)=><button key={i} className={"mx-opt"+(String(sectionAnswers[item.id]??"")===String(i)?" sel":"")} onClick={()=>changeAnswer(item.id,String(i))}>{String.fromCharCode(65+i)}. {option}</button>)}{!item.options&&!item.choices&&<input className="mx-input" value={String(sectionAnswers[item.id]??"")} onChange={e=>changeAnswer(item.id,e.target.value)} placeholder="Javobingiz..."/>}</div>}</div>)}
  {section.id==="writing"&&<div className="mx-meta"><span>Jami yozilgan so‘zlar: {writingWordCount}</span><span>Javoblar avtomatik saqlanadi</span></div>}
  {section.id==="speaking"&&<div className="recorder-panel"><h3><Mic size={17}/> Speaking audio</h3><p>Ovozingizni yozib oling. Brauzer transkripsiyasi mavjud bo‘lmasa, javob matnini qo‘lda kiriting.</p><div className="recorder-controls"><button className={recording?"recording-button":"record-button"} onClick={recording?stopSpeaking:startSpeaking}>{recording?<><Square/> To‘xtatish</>:<><Mic/> Yozishni boshlash</>}</button>{recording&&<span>● REC</span>}</div>{audioUrl&&<audio controls src={audioUrl}/>}<textarea className="mx-textarea" value={transcript} onChange={e=>setTranscript(e.target.value)} placeholder="Speaking javobingiz transkripti..."/></div>}
