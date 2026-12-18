@@ -85,7 +85,6 @@ for (const task of practice) {
 }
 
 
-const countWords = (text) => wordCount(text);
 const unique = (values) => new Set(values.map((value) => String(value).trim().toLowerCase())).size === values.length;
 
 // CEFR level progression and question-option integrity.
@@ -137,14 +136,14 @@ for (const [partIndex, part] of academic.parts.entries()) {
 const generalPaper = read("ieltsGeneralReadingV1.json");
 const generalTotalWords = wordCount(generalPaper.parts.map((part) => part.passage).join(" "));
 check(generalTotalWords >= 2150 && generalTotalWords <= 2375, `IELTS General: total text length must be 2,150–2,375 words (found ${generalTotalWords})`);
-const generalSection1Paragraphs = generalPaper.parts[0].passage.split(/\\n\\s*\\n/).filter(Boolean);
+const generalSection1Paragraphs = generalPaper.parts[0].passage.split(/\n\s*\n/).filter(Boolean);
 const generalSection1Groups = generalSection1Paragraphs.reduce((groups, paragraph, index) => {
   const groupIndex = index === 0 ? 0 : index === 1 ? 1 : index <= 3 ? 2 : index <= 5 ? 3 : 4;
   (groups[groupIndex] ??= []).push(paragraph);
   return groups;
 }, []);
 check(generalSection1Groups.length === 5 && generalSection1Groups.every((group) => group.length > 0), "IELTS General Section 1: expected five separate everyday texts");
-const generalSection2Paragraphs = generalPaper.parts[1].passage.split(/\\n\\s*\\n/).filter(Boolean);
+const generalSection2Paragraphs = generalPaper.parts[1].passage.split(/\n\s*\n/).filter(Boolean);
 check(generalSection2Paragraphs.length >= 2, "IELTS General Section 2: expected two work-related texts");
 for (const [partIndex, part] of generalPaper.parts.entries()) {
   for (const [qIndex, q] of part.questions.entries()) {
