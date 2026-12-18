@@ -510,6 +510,64 @@
           "explanationUz": "Matnda bunday aniq foiz ko‘rsatilmagan."
         }
       ]
+    },
+    {
+      "type": "reading",
+      "id": "read-c1-03",
+      "level": "C1",
+      "title": "Part 5 · Libraries in a Changing Society",
+      "partLabel": "PART 5 · SUMMARY COMPLETION AND MULTIPLE CHOICE",
+      "passage": "LIBRARIES IN A CHANGING SOCIETY\n\nPublic libraries have repeatedly adapted to changes in the way information is produced and shared. The arrival of inexpensive printed books once transformed access to knowledge; later, newspapers, recorded media and computers expanded the range of materials available to visitors. Today, online catalogues and digital collections allow readers to discover resources that would not fit on physical shelves. Yet the role of the library is not simply to provide another route to information that can already be found on the internet.\n\nIn many towns, libraries have become community hubs. They offer quiet study areas, language classes, support with job applications and activities for people who may otherwise feel isolated. Some lend tools, musical instruments or other equipment, helping residents avoid buying items they use only occasionally. These services require staff who can understand local needs and connect visitors with reliable sources of advice.\n\nThe expansion of digital services has created both opportunities and difficulties. Online access can help people who cannot travel to a library, but it does not remove the need for suitable devices, stable internet connections or basic digital skills. Staff may therefore spend time helping visitors complete online forms, protect personal information and evaluate the reliability of websites. The task is not to discourage technology, but to make sure that it does not create a new barrier for people who already have limited access.\n\nFunding remains a central concern. Buildings need maintenance, digital systems require updates and trained staff need time to develop new services. Short-term projects can attract attention, but they may disappear when temporary grants end. Partnerships with schools, local organisations and public services can share expertise and resources, although responsibilities must be clearly agreed. Without long-term planning, even successful activities may be difficult to maintain.\n\nThe future of public libraries is therefore unlikely to depend on a single new technology or service. Their strength lies in combining access to information with human support and a trusted public space. A library that responds to the needs of its community can remain valuable even when the ways people read and communicate continue to change.",
+      "questions": [
+        {
+          "kind": "gap",
+          "q": "Modern libraries increasingly act as community ______.",
+          "answer": "hubs",
+          "explanationUz": "Ikkinchi paragrafda libraries have become community hubs deyiladi."
+        },
+        {
+          "kind": "gap",
+          "q": "Digital catalogues help readers search beyond physical ______.",
+          "answer": "shelves",
+          "explanationUz": "Birinchi paragrafda physical shelves iborasi ishlatilgan."
+        },
+        {
+          "kind": "gap",
+          "q": "Some libraries lend tools, instruments and other ______.",
+          "answer": "equipment",
+          "explanationUz": "Ikkinchi paragrafda qarzga beriladigan buyumlar equipment deb ataladi."
+        },
+        {
+          "kind": "gap",
+          "q": "The passage says long-term success requires careful ______.",
+          "answer": "planning",
+          "explanationUz": "To‘rtinchi paragraf long-term planning zarurligini aytadi."
+        },
+        {
+          "kind": "mcq",
+          "q": "Why can digital services still exclude some library users?",
+          "choices": [
+            "They make printed books unavailable.",
+            "Some people lack devices, internet access or digital skills.",
+            "Libraries no longer employ trained staff.",
+            "Online catalogues contain too many languages."
+          ],
+          "answer": 1,
+          "explanationUz": "Matnda qurilma, internet va raqamli ko‘nikmalar hamma uchun mavjud emasligi aytilgan."
+        },
+        {
+          "kind": "mcq",
+          "q": "What is the central argument of the passage?",
+          "choices": [
+            "Libraries should stop offering printed books.",
+            "Libraries are valuable when they combine information access with human support and community space.",
+            "Digital services will soon replace all public libraries.",
+            "Libraries should focus only on lending equipment."
+          ],
+          "answer": 1,
+          "explanationUz": "Yakuniy paragraf kutubxona qiymati axborot, insoniy yordam va ishonchli jamoat makonini birlashtirishida ekanini ta’kidlaydi."
+        }
+      ]
     }
   ]
 }
