@@ -104,7 +104,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   setCandidateProfile({username:profile?.username??null,player_number:profile?.player_number??null,avatar_url:profile?.avatar_url??null});
   const next:any={};
   (["CEFR_MULTILEVEL","IELTS"] as Track[]).forEach(t=>{
-   const versions=[...new Set((sets??[]).filter((x:any)=>x.track===t&&Number(x.version)===(t==="IELTS"?49:50)).map((x:any)=>Number(x.version)))].sort((a,b)=>a-b);
+   const versions=[...new Set((sets??[]).filter((x:any)=>x.track===t&&Number(x.version)===50).map((x:any)=>Number(x.version)))].sort((a,b)=>a-b);
    const trackRows=(rows??[]).filter((x:any)=>x.track===t);
    const doneVersions=[...new Set(trackRows.map((x:any)=>Number(x.question_set_version)).filter((v:number)=>versions.includes(v)))];
    const attemptCounts=new Map<number,number>();
