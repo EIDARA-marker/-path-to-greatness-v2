@@ -36,7 +36,8 @@ const validatePaper = (name, paper, expectedCounts, total, duration = 60) => {
 const cefr = read("cefrReadingMockV1.json");
 validatePaper("CEFR Multilevel", cefr, [6, 8, 6, 9, 6], 35);
 const cefrMatching = cefr.parts[1].questions;
-check(cefrMatching.every((q) => q.choices?.length === 8 && Number(q.answer) >= 0 && Number(q.answer) < 8), "CEFR Part 2: matching choices must correspond to notices A-H");
+check(cefr.parts[1].texts?.length === 8 && cefr.parts[1].options?.length === 10, "CEFR Part 2: expected eight texts and ten statements");
+check(cefrMatching.length === 8 && cefrMatching.every((q) => q.choices?.length === 10 && /^[A-J]$/.test(String(q.answer))), "CEFR Part 2: each text must match one of ten statements");
 
 validatePaper("IELTS Academic", read("ieltsAcademicReadingV1.json"), [13, 14, 13], 40);
 validatePaper("IELTS Academic v50", read("ieltsReadingMock.json"), [14, 14, 12], 40);
@@ -48,6 +49,8 @@ for (let n = 5; n <= 10; n++) {
 
 const practice = read("examSkillsBank.json").items.filter((item) => item.type === "reading");
 check(practice.length === 8, `Reading practice bank: expected 8 tasks, found ${practice.length}`);
+const matchingPractice = practice.find((task) => task.id === "read-b1-02");
+check(matchingPractice?.texts?.length === 8 && matchingPractice?.options?.length === 10 && matchingPractice.questions?.length === 8, "Standalone CEFR Part 2: expected eight texts, ten statements and eight matches");
 for (const task of practice) {
   check(Boolean(task.passage?.trim()) || Boolean(task.texts?.length), `${task.title}: missing reading text`);
   check((task.questions?.length ?? 0) > 0, `${task.title}: missing questions`);
