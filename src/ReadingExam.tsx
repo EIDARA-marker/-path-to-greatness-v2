@@ -102,7 +102,7 @@ export default function ReadingExam({onBack}:Props){
    </div>)}
   </div>
   <div className="rex-hub-foot">
-   <button className="rex-back" onClick={()=>setPractice(true)}>Qisqa mashq matnlari</button>
+   <button className="rex-back" onClick={()=>setPractice(true)}>Reading bo‘lim mashqlari</button>
    {onBack&&<button className="rex-back" onClick={onBack}><ArrowLeft size={16}/> Bosh sahifa</button>}
   </div>
  </div>;
