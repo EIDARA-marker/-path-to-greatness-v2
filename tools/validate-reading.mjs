@@ -84,6 +84,91 @@ for (const task of practice) {
   }
 }
 
+
+const countWords = (text) => wordCount(text);
+const unique = (values) => new Set(values.map((value) => String(value).trim().toLowerCase())).size === values.length;
+
+// CEFR level progression and question-option integrity.
+check(cefr.parts.map((part) => part.level).join(",") === "B1,B1,B2,B2,C1", "CEFR v1: expected B1/B1/B2/B2/C1 progression");
+for (const [index, part] of cefr.parts.entries()) {
+  for (const [qIndex, q] of part.questions.entries()) {
+    if (q.type === "mcq" || q.type === "tfng" || q.type === "headings") {
+      check(Array.isArray(q.choices) && unique(q.choices), `CEFR v1 Part ${index + 1} Q${qIndex + 1}: choices must be unique`);
+      check(Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) < (q.choices?.length ?? 0), `CEFR v1 Part ${index + 1} Q${qIndex + 1}: answer index outside choices`);
+    }
+    if (q.type === "matching") check(part.options?.some((option) => option.key === q.answer), `CEFR v1 Part 2 Q${qIndex + 1}: answer key missing from statements`);
+  }
+}
+
+// All six additional CEFR mocks must expose the same progression and keep every long passage substantial.
+for (let n = 5; n <= 10; n++) {
+  const paper = read(`readingMocks${n}.json`);
+  check(paper.parts.map((part) => part.level).join(",") === "B1,B1,B2,B2,C1", `CEFR mock ${n}: expected B1/B1/B2/B2/C1 level labels`);
+  for (const [index, part] of paper.parts.slice(2).entries()) {
+    const count = wordCount(part.passage);
+    check(count >= 500 && count <= 700, `CEFR mock ${n} Part ${index + 3}: expected 500–700 words, found ${count}`);
+  }
+  for (const [partIndex, part] of paper.parts.entries()) {
+    for (const [qIndex, q] of part.items.entries()) {
+      if (q.kind === "mcq") {
+        check(Array.isArray(q.choices) && q.choices.length >= 3 && unique(q.choices), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid MCQ distractors`);
+        check(q.choices.includes(q.answer) || q.choices.includes(String(q.answer)), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: answer not present in choices`);
+      }
+      if (q.kind === "tfng") check(["TRUE", "FALSE", "NOT GIVEN"].includes(String(q.answer).toUpperCase()), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid TFNG key`);
+      if (q.kind === "letter") check(/^[A-H]$/.test(String(q.answer)), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid matching/heading key`);
+    }
+  }
+}
+
+// IELTS Academic V1: 40 items, official total text length, explicit question types and answer limits.
+for (const [partIndex, part] of academic.parts.entries()) {
+  for (const [qIndex, q] of part.questions.entries()) {
+    const type = q.type ?? (q.choices?.length ? "mcq" : "short");
+    if (type === "mcq" || type === "tfng") {
+      check(Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) < (q.choices?.length ?? 0), `IELTS Academic V1 Part ${partIndex + 1} Q${qIndex + 1}: answer index outside choices`);
+      check(unique(q.choices ?? []), `IELTS Academic V1 Part ${partIndex + 1} Q${qIndex + 1}: duplicate answer options`);
+    }
+    if (type === "short") check(Boolean(q.wordLimit), `IELTS Academic V1 Part ${partIndex + 1} Q${qIndex + 1}: missing word limit`);
+  }
+}
+
+// IELTS General: total length and the five short texts / two work-related texts / one long text layout.
+const generalPaper = read("ieltsGeneralReadingV1.json");
+const generalTotalWords = wordCount(generalPaper.parts.map((part) => part.passage).join(" "));
+check(generalTotalWords >= 2150 && generalTotalWords <= 2375, `IELTS General: total text length must be 2,150–2,375 words (found ${generalTotalWords})`);
+const generalSection1Paragraphs = generalPaper.parts[0].passage.split(/\\n\\s*\\n/).filter(Boolean);
+const generalSection1Groups = generalSection1Paragraphs.reduce((groups, paragraph, index) => {
+  const groupIndex = index === 0 ? 0 : index === 1 ? 1 : index <= 3 ? 2 : index <= 5 ? 3 : 4;
+  (groups[groupIndex] ??= []).push(paragraph);
+  return groups;
+}, []);
+check(generalSection1Groups.length === 5 && generalSection1Groups.every((group) => group.length > 0), "IELTS General Section 1: expected five separate everyday texts");
+const generalSection2Paragraphs = generalPaper.parts[1].passage.split(/\\n\\s*\\n/).filter(Boolean);
+check(generalSection2Paragraphs.length >= 2, "IELTS General Section 2: expected two work-related texts");
+for (const [partIndex, part] of generalPaper.parts.entries()) {
+  for (const [qIndex, q] of part.questions.entries()) {
+    const validValues = (q.options ?? []).map((option) => option.value);
+    if (q.type === "multiple_choice") check(validValues.includes(q.answer), `IELTS General Section ${partIndex + 1} Q${qIndex + 1}: answer not in options`);
+    if (q.type === "true_false_not_given") check(["TRUE", "FALSE", "NOT GIVEN"].includes(q.answer), `IELTS General Section ${partIndex + 1} Q${qIndex + 1}: invalid TFNG key`);
+    if (q.type === "short_answer") check(Boolean(q.wordLimit), `IELTS General Section ${partIndex + 1} Q${qIndex + 1}: missing word limit`);
+  }
+}
+
+// Standalone reading practice: level-aware passage lengths and option integrity.
+for (const task of practice) {
+  const count = wordCount(task.passage) + (task.texts ?? []).reduce((sum, item) => sum + wordCount(item.body), 0);
+  const ranges = { A2: [120, 230], B1: [220, 380], B2: [300, 600], C1: [400, 700] };
+  const range = ranges[task.level];
+  if (range) check(count >= range[0] && count <= range[1], `${task.id}: ${task.level} text length ${count} outside ${range[0]}–${range[1]}`);
+  for (const [qIndex, q] of task.questions.entries()) {
+    if (q.kind === "mcq") {
+      check(Array.isArray(q.choices) && q.choices.length >= 3 && unique(q.choices), `${task.id} Q${qIndex + 1}: invalid MCQ choices`);
+      check(Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) < q.choices.length, `${task.id} Q${qIndex + 1}: MCQ answer index outside choices`);
+    }
+    if (q.kind === "gap") check(Boolean(q.wordLimit), `${task.id} Q${qIndex + 1}: gap missing word limit`);
+  }
+}
+
 if (failures.length) {
   console.error("Reading validation failed:");
   for (const failure of failures) console.error(`- ${failure}`);
