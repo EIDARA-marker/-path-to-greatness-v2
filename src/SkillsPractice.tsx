@@ -6,6 +6,11 @@ import {ArrowLeft,Mic,Square,Volume2,CheckCircle2,RotateCcw,Send,BookOpen,Clock,
 type Props={mode:"Reading"|"Speaking";onBack:()=>void};
 const all=(bank as any).items as any[];
 const clean=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ");
+const readingWordLimitCount=(q:any)=>{
+ if(typeof q.wordLimit==="number")return q.wordLimit;
+ const match=String(q.wordLimit??"").match(/(?:NO MORE THAN\s+)?(ONE|TWO|THREE|FOUR|FIVE)\s+WORDS?/i);
+ return match?({ONE:1,TWO:2,THREE:3,FOUR:4,FIVE:5} as Record<string,number>)[match[1].toUpperCase()]:null;
+};
 const isReadingCorrect=(q:any,raw:string|undefined)=>{
  const picked=String(raw??"").startsWith("text:")?String(raw).slice(5):String(raw??"");
  if(!picked.trim())return false;
@@ -64,7 +69,7 @@ export default function SkillsPractice({mode,onBack}:Props){
     <small>QUESTION {i+1} {q.kind?"· "+q.kind.replace("_"," ").toUpperCase():""}</small>
     <h3>{q.q}</h3>
     {q.kind==="gap"
-     ?<label className="reading-type-answer">Javobingiz<input disabled={done} value={selected.startsWith("text:")?selected.slice(5):selected} onChange={e=>setAnswers(a=>({...a,[i]:"text:"+e.target.value}))} placeholder="Matndan so‘zni yozing..."/></label>
+     ?<label className="reading-type-answer">Javobingiz<input disabled={done} value={selected.startsWith("text:")?selected.slice(5):selected} onChange={e=>{const value=e.target.value;const limit=readingWordLimitCount(q);if(limit&&value.trim()&&value.trim().split(/\s+/).length>limit)return;setAnswers(a=>({...a,[i]:"text:"+value}));}} placeholder={q.wordLimit??"Matndan so‘zni yozing..."}/></label>
      :<div className="reading-options">{choices.map((choice:any,j:number)=>{
        const value=q.kind==="mcq"?String(j):String(choice);
        const label=q.kind==="mcq"?String(choice):String(choice);

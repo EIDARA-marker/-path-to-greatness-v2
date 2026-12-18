@@ -287,7 +287,7 @@
       "number": 3,
       "title": "Sarlavhalarni tanlash",
       "instruction": "Read the text about cities of Uzbekistan and choose the correct heading for each paragraph (15–20) from the list of headings below. There are more headings than paragraphs.",
-      "optionsTitle": "Headings A–J",
+      "optionsTitle": "List of Headings A–H (two extra headings)",
       "options": [
         {
           "key": "A",
@@ -319,15 +319,7 @@
         },
         {
           "key": "H",
-          "text": "A centre for traditional music"
-        },
-        {
-          "key": "I",
           "text": "A city on the old trade route"
-        },
-        {
-          "key": "J",
-          "text": "A mountain resort"
         }
       ],
       "passage": "CITIES OF UZBEKISTAN\n15. For centuries, caravans stopped in Bukhara on their long journey between East and West. The city grew rich from trade and became a famous centre of learning, with libraries and schools that attracted scholars from many countries. The old trading quarter still contains covered markets and courtyards where merchants once stored goods. Visitors can see how the city’s architecture reflects its commercial history, while workshops continue to sell embroidered textiles and metalwork. Bukhara’s historic centre is now protected, and restoration projects aim to preserve its traditional appearance. \n16. Khiva is famous for its walled inner city, Ichan Qal’a. It began as a small settlement that grew around a fortress, and its narrow streets and ancient buildings now form an open-air museum. The walls of Ichan Qal’a contain palaces, mosques, minarets and former schools. Many buildings were constructed from local materials, which helped them withstand the region’s hot summers. Although the city is now a popular destination, people still live and work inside the historic area, so it is not simply a collection of monuments. \n17. Samarkand is known above all for its blue domes and tiled madrasahs. The colour of its buildings has inspired poets and travellers for hundreds of years. The Registan was once a place where students gathered to study subjects such as mathematics, astronomy and theology. Its three madrasahs were built at different times, creating a square that looks carefully balanced despite their different histories. Today, the site is used for cultural events as well as visits by travellers. \n18. Tashkent, the capital, is a modern city with wide avenues, large parks and an impressive underground metro. Its buildings mix the old and the new, and it is the busiest city in the country. Tashkent has changed rapidly over the last century. New residential districts have grown beyond the old centre, while public transport connects many neighbourhoods. Several metro stations are known for their distinctive decoration, and parks provide open spaces for residents. The city also serves as a major transport and business hub. \n19. In Margilan, families have produced silk for generations. The famous atlas fabric is made by hand, and visitors can watch the whole process from thread to cloth. Silk production involves several stages, from raising silkworms to preparing thread and weaving cloth. In Margilan, some workshops still demonstrate traditional methods, while others combine hand techniques with modern equipment. The finished atlas fabric is recognised for its bright colours and complex patterns, which vary between regions and families. \n20. Nukus is home to the Savitsky Museum, which holds one of the largest collections of Russian avant-garde paintings in the world. Few visitors expect to find such art in a small desert city. The museum became internationally known because its collection includes works that were rarely displayed elsewhere for many years. Its paintings, drawings and objects provide a different view of twentieth-century art. Curators also work to protect the collection from the dry climate, and researchers visit to study its unusual history. Conservation teams have documented how historic buildings are maintained and how visitors move through the old centres. Their work helps local authorities decide which areas need repair and how to protect important details. These cities are different from one another, but each offers evidence of the region’s long history.",
@@ -344,11 +336,9 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
-          "answer": "I"
+          "answer": "H"
         },
         {
           "n": 16,
@@ -362,9 +352,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "C"
         },
@@ -380,9 +368,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "A"
         },
@@ -398,9 +384,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "G"
         },
@@ -416,9 +400,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "B"
         },
@@ -434,9 +416,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "D"
         }

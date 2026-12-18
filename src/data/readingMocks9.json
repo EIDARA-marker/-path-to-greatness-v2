@@ -287,7 +287,7 @@
       "number": 3,
       "title": "Sarlavhalarni tanlash",
       "instruction": "Read the text about places along the old Silk Road and choose the correct heading for each paragraph (15–20) from the list of headings below. There are more headings than paragraphs.",
-      "optionsTitle": "Headings A–J",
+      "optionsTitle": "List of Headings A–H (two extra headings)",
       "options": [
         {
           "key": "A",
@@ -315,19 +315,11 @@
         },
         {
           "key": "G",
-          "text": "A city destroyed by an earthquake"
+          "text": "A modern capital with ancient roots"
         },
         {
           "key": "H",
           "text": "A place where different faiths met"
-        },
-        {
-          "key": "I",
-          "text": "A lake used for transport"
-        },
-        {
-          "key": "J",
-          "text": "A modern capital with ancient roots"
         }
       ],
       "passage": "PLACES ALONG THE OLD SILK ROAD\n15. Kashgar was one of the busiest trading cities on the Silk Road. Caravans from China, Persia and India met there, and the markets sold silk, tea and horses. The taxes paid by merchants made the city wealthy, and its rulers built fine buildings with the money. The markets were arranged around streets and courtyards where traders could display goods from different regions. Travellers exchanged not only products but also news, languages and ideas. The city’s position made it an important meeting point, and its influence extended beyond the surrounding area. Some historic trading traditions can still be seen in the layout of the old market. \n16. The paper makers of Samarkand learned their skill from Chinese craftsmen. Their paper was famous across the Islamic world and gradually replaced expensive parchment in libraries and courts, so knowledge became cheaper to copy. Samarkand paper was valued because it was lighter and easier to handle than some materials used earlier. Craftsmen prepared plant fibres, washed and pressed them, and then dried the sheets carefully. The quality of the finished paper helped it become popular among writers and administrators, supporting the spread of written knowledge. \n17. High in the mountains, the Bedel Pass was used for centuries by caravans moving between China and Central Asia. The route was steep and dangerous, and many travellers did not survive the winter crossing. The pass required careful preparation because weather conditions could change quickly at high altitude. Travellers had to plan their supplies and choose suitable seasons for crossing. Although modern transport has reduced the importance of some historic routes, mountain paths still attract visitors interested in geography, local history and the challenges faced by earlier journeys. \n18. In the town of Rishton, families have shaped clay for generations. The blue patterns on their bowls and plates are made with a mixture of minerals found only in the surrounding hills. Rishton pottery is known for its distinctive glaze and decorative style. The process begins with selecting and preparing clay, after which the potter shapes the object and allows it to dry. Designs are painted before the final firing, and the temperature of the kiln affects the colour and finish. Skills are commonly taught within families. \n19. The city of Merv stood at the crossing of several trade routes, and its libraries attracted scholars from many countries. Muslims, Christians and Jews studied and argued there, and the city became known for its tolerance as much as for its wealth. Archaeologists have found evidence of buildings, roads and water systems that show how large the settlement once was. The city’s libraries and schools attracted people who travelled long distances to study. Its history also reflects periods of conflict and rebuilding, reminding researchers that important centres can change significantly over time. \n20. Tashkent began as a small settlement near a river and slowly grew into a major city. Today it is the capital of Uzbekistan, and its old mosques stand beside modern towers and wide avenues. The city’s location near important transport routes helped it grow into a regional centre. Its museums and theatres sit alongside markets and neighbourhood streets, while new buildings continue to reshape the skyline. Urban planners face the challenge of improving transport and housing without losing the character of historic areas. Researchers continue to study these places because trade routes carried more than goods. They also connected languages, technologies and artistic traditions. The surviving buildings and objects help historians reconstruct how people travelled and exchanged knowledge across a very large region.",
@@ -344,9 +336,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "A"
         },
@@ -362,9 +352,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "D"
         },
@@ -380,9 +368,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "F"
         },
@@ -398,9 +384,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "E"
         },
@@ -416,9 +400,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "H"
         },
@@ -434,11 +416,9 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
-          "answer": "J"
+          "answer": "G"
         }
       ]
     },

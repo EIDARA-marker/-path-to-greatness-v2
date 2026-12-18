@@ -141,37 +141,43 @@
           "kind": "gap",
           "q": "Residents can order books by phone or by using an online ______.",
           "answer": "form",
-          "explanationUz": "Matnda 'simple online form' deyiladi."
+          "explanationUz": "Matnda 'simple online form' deyiladi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "A team of ______ delivers the books to people's homes.",
           "answer": "volunteers",
-          "explanationUz": "Kitoblarni ko‘ngillilar yetkazib beradi."
+          "explanationUz": "Kitoblarni ko‘ngillilar yetkazib beradi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "The library bought two electric ______ for deliveries.",
           "answer": "bicycles",
-          "explanationUz": "Matnda electric bicycles deb yozilgan."
+          "explanationUz": "Matnda electric bicycles deb yozilgan.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Readers can keep each book for three ______.",
           "answer": "weeks",
-          "explanationUz": "Kitobni uch hafta saqlash mumkin."
+          "explanationUz": "Kitobni uch hafta saqlash mumkin.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "The free workshops take place on ______.",
           "answer": "Saturday",
-          "explanationUz": "Mashg‘ulotlar Saturday kuni o‘tkaziladi."
+          "explanationUz": "Mashg‘ulotlar Saturday kuni o‘tkaziladi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Next year, the library hopes to add books in other ______.",
           "answer": "languages",
-          "explanationUz": "Kutubxona boshqa tillardagi kitoblarni qo‘shmoqchi."
+          "explanationUz": "Kutubxona boshqa tillardagi kitoblarni qo‘shmoqchi.",
+          "wordLimit": "ONE WORD"
         }
       ]
     },
@@ -269,51 +275,51 @@
       "questions": [
         {
           "kind": "matching",
-          "q": "Which activity takes place in the evening and helps people practise languages?",
-          "answer": "A",
-          "explanationUz": "Language Café chorshanba kuni kechqurun bo‘ladi."
-        },
-        {
-          "kind": "matching",
-          "q": "Where can someone get affordable help with a bicycle?",
-          "answer": "B",
-          "explanationUz": "Bike Repair Corner ehtiyot qismlarni tannarxda beradi."
-        },
-        {
-          "kind": "matching",
-          "q": "Which activity needs volunteers to support young learners?",
-          "answer": "C",
-          "explanationUz": "Reading Buddies boshlang‘ich sinf bolalari bilan ishlaydi."
-        },
-        {
-          "kind": "matching",
-          "q": "Which event introduces visitors to important local buildings?",
+          "q": "Which statement matches text 1 (Town Heritage Walks)?",
           "answer": "D",
-          "explanationUz": "Town Heritage Walks shahar tarixiy binolarini ko‘rsatadi."
+          "explanationUz": "Town Heritage Walks tarixiy ko‘chalar va binolarni o‘rganishga yordam beradi."
         },
         {
           "kind": "matching",
-          "q": "Which group is suitable for someone new to outdoor walking?",
+          "q": "Which statement matches text 2 (Language Café)?",
+          "answer": "A",
+          "explanationUz": "Language Café ish yoki o‘qishdan keyin til mashq qilish uchun uchrashadi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which statement matches text 3 (Bike Repair Corner)?",
+          "answer": "B",
+          "explanationUz": "Bike Repair Corner velosiped ta’miri bo‘yicha arzon yordam beradi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which statement matches text 4 (First Steps Walking Club)?",
           "answer": "E",
-          "explanationUz": "First Steps Walking Club qisqa va oson yo‘nalishlardan foydalanadi."
+          "explanationUz": "First Steps Walking Club yangi sayr qiluvchilar uchun oson yo‘nalishlarni tanlaydi."
         },
         {
           "kind": "matching",
-          "q": "Where can people exchange books they have finished reading?",
-          "answer": "F",
-          "explanationUz": "Book Swap Saturday kitob almashtirish tadbiridir."
+          "q": "Which statement matches text 5 (Reading Buddies)?",
+          "answer": "C",
+          "explanationUz": "Reading Buddies boshlang‘ich sinf bolalariga kitob o‘qib beradigan ko‘ngillilarni qidiradi."
         },
         {
           "kind": "matching",
-          "q": "Which session teaches people to prepare balanced food?",
+          "q": "Which statement matches text 6 (Healthy Kitchen Sessions)?",
           "answer": "G",
-          "explanationUz": "Healthy Kitchen Sessions foydali ovqat tayyorlashni o‘rgatadi."
+          "explanationUz": "Healthy Kitchen Sessions foydali va hamyonbop ovqat tayyorlashni o‘rgatadi."
         },
         {
           "kind": "matching",
-          "q": "Which course teaches photography skills to beginners?",
+          "q": "Which statement matches text 7 (Book Swap Saturday)?",
+          "answer": "F",
+          "explanationUz": "Book Swap Saturday o‘qilgan kitoblarni boshqalariga almashtirish imkonini beradi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which statement matches text 8 (Photography for Everyone)?",
           "answer": "H",
-          "explanationUz": "Photography for Everyone yangi boshlovchilar uchun."
+          "explanationUz": "Photography for Everyone yangi boshlovchilarga suratga olishni o‘rgatadi."
         }
       ]
     },
@@ -523,25 +529,29 @@
           "kind": "gap",
           "q": "Modern libraries increasingly act as community ______.",
           "answer": "hubs",
-          "explanationUz": "Ikkinchi paragrafda libraries have become community hubs deyiladi."
+          "explanationUz": "Ikkinchi paragrafda libraries have become community hubs deyiladi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Digital catalogues help readers search beyond physical ______.",
           "answer": "shelves",
-          "explanationUz": "Birinchi paragrafda physical shelves iborasi ishlatilgan."
+          "explanationUz": "Birinchi paragrafda physical shelves iborasi ishlatilgan.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Some libraries lend tools, instruments and other ______.",
           "answer": "equipment",
-          "explanationUz": "Ikkinchi paragrafda qarzga beriladigan buyumlar equipment deb ataladi."
+          "explanationUz": "Ikkinchi paragrafda qarzga beriladigan buyumlar equipment deb ataladi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "The passage says long-term success requires careful ______.",
           "answer": "planning",
-          "explanationUz": "To‘rtinchi paragraf long-term planning zarurligini aytadi."
+          "explanationUz": "To‘rtinchi paragraf long-term planning zarurligini aytadi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "mcq",
@@ -589,11 +599,12 @@
           "explanationUz": "Kengroq yo‘llar ko‘proq haydovchilarni jalb qilishi mumkin."
         },
         {
-          "kind": "mcq",
+          "kind": "gap",
           "q": "Some cities introduce bus ______ to help buses avoid traffic.",
           "choices": [],
           "answer": "lanes",
-          "explanationUz": "Matnda bus lanes iborasi ishlatilgan."
+          "explanationUz": "Matnda bus lanes iborasi ishlatilgan.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "mcq",
@@ -619,11 +630,12 @@
           "explanationUz": "Matnda har bir shahar uchun yagona yechim yo‘qligi aytiladi."
         },
         {
-          "kind": "mcq",
+          "kind": "gap",
           "q": "What may shops worry about if parking spaces are removed?",
           "choices": [],
           "answer": "customers",
-          "explanationUz": "Do‘konlar mijozlar soni kamayishidan xavotir olishi mumkin."
+          "explanationUz": "Do‘konlar mijozlar soni kamayishidan xavotir olishi mumkin.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "mcq",
@@ -658,11 +670,12 @@
           "explanationUz": "U yangi o‘quv davri boshida tartibini o‘zgartirdi."
         },
         {
-          "kind": "mcq",
+          "kind": "gap",
           "q": "Maya prepares her school ______ the night before.",
           "choices": [],
           "answer": "bag",
-          "explanationUz": "Matnda school bag deyiladi."
+          "explanationUz": "Matnda school bag deyiladi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "mcq",
@@ -688,11 +701,12 @@
           "explanationUz": "Matnda haftasiga uch tongda yurishi aytilgan."
         },
         {
-          "kind": "mcq",
+          "kind": "gap",
           "q": "Where does Maya leave her phone in the evening?",
           "choices": [],
           "answer": "another room",
-          "explanationUz": "Telefonini boshqa xonada quvvatlashga qo‘yadi."
+          "explanationUz": "Telefonini boshqa xonada quvvatlashga qo‘yadi.",
+          "wordLimit": "NO MORE THAN 2 WORDS"
         },
         {
           "kind": "mcq",
@@ -727,7 +741,7 @@
           "explanationUz": "Daraxtlar issiq havoda soya beradi."
         },
         {
-          "kind": "mcq",
+          "kind": "gap",
           "q": "Name one thing city authorities need to consider when creating green spaces.",
           "choices": [],
           "answer": [
@@ -735,7 +749,8 @@
             "maintenance",
             "access"
           ],
-          "explanationUz": "Matnda suv, parvarish va qulay kirish masalalari sanalgan."
+          "explanationUz": "Matnda suv, parvarish va qulay kirish masalalari sanalgan.",
+          "wordLimit": "ONE WORD"
         },
         {
           "kind": "mcq",
@@ -772,11 +787,12 @@
           "explanationUz": "Aniq son ko‘rsatilmagan."
         },
         {
-          "kind": "mcq",
+          "kind": "gap",
           "q": "What should a successful park be easy for the community to do?",
           "choices": [],
           "answer": "reach",
-          "explanationUz": "Matnda park jamoa uchun easy to reach bo‘lishi kerakligi aytiladi."
+          "explanationUz": "Matnda park jamoa uchun easy to reach bo‘lishi kerakligi aytiladi.",
+          "wordLimit": "ONE WORD"
         }
       ]
     }

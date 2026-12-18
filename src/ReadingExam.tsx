@@ -22,6 +22,7 @@ const ieltsAcademicMock: ExamMock = {
  id: "ielts-academic-v50",
  title: "IELTS Academic · Full Reading v50",
  durationMin: 60,
+ track: "ielts-academic",
  parts: ieltsReadingMock.parts.map((part) => {
   const shared = part.questions.find((q) => (q.type === "matching_headings" || q.type === "matching_information") && q.options?.length);
   return {
@@ -57,10 +58,10 @@ const ieltsGeneralMock: ExamMock = {
    passage:part.part===3?part.passage:undefined,
    texts:part.part===1
     ?part.passage.split(/\n\s*\n/).filter(Boolean).reduce((groups,paragraph,index)=>{
-      const groupIndex=Math.floor(index/2);
+      const groupIndex=index===0?0:index===1?1:index<=3?2:index<=5?3:4;
       (groups[groupIndex]??=[]).push(paragraph);
       return groups;
-     },[] as string[][]).map((paragraphs,index)=>({key:String.fromCharCode(65+index),title:["Local services","Online information and transport","Recycling and family facilities","Access and council services"][index]??"Information",body:paragraphs.join("\n\n")}))
+     },[] as string[][]).map((paragraphs,index)=>({key:String.fromCharCode(65+index),title:["Health and library services","Sport and community activities","Online information and public transport","Recycling and family facilities","Accessibility and council services"][index]??"Information",body:paragraphs.join("\n\n")}))
     :part.part===2
      ?[{key:"A",title:"Training and development",body:part.passage.split(/\n\s*\n/).slice(0,4).join("\n\n")},{key:"B",title:"Workplace procedures",body:part.passage.split(/\n\s*\n/).slice(4).join("\n\n")}]
      :undefined,
@@ -79,19 +80,21 @@ const cefrDatabaseMock: ExamMock = {
  id:"cefr-database-v1",
  title:"CEFR Multilevel · Full Reading v1",
  durationMin:60,
+ track:"cefr",
  parts:cefrReadingMockV1.parts.map(part=>{
   const heading=part.questions.find(q=>q.type==="headings");
   const offset=cefrReadingMockV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
   return {
-   number:part.part,title:part.title,instruction:"Read the text and answer all questions in this part.",passage:part.passage,
-   optionsTitle:heading?"List of headings":undefined,
-   options:heading?.choices?.map((text,index)=>({key:choiceLetter(index),text})),
-   items:part.questions.map((q,index)=>{
+   number:part.part,title:part.title,instruction:({1:"Read the text and complete each gap using ONE WORD from the passage.",2:"Read the eight short texts. Match each text to one statement A–J. TWO statements are extra.",3:"Choose the best heading for each paragraph. There are more headings than paragraphs.",4:"Read the passage and answer the multiple-choice and TRUE/FALSE/NOT GIVEN questions.",5:"Read the passage. Complete the summary using ONE WORD for questions 30–33, then answer the multiple-choice questions 34–35."} as Record<number,string>)[part.part],passage:part.passage,
+   optionsTitle:part.optionsTitle??(heading?"List of headings":undefined),
+    options:part.options?.length?part.options:heading?.choices?.map((text,index)=>({key:choiceLetter(index),text})),
+    texts:part.texts?.length?part.texts:undefined,
+    items:part.questions.map((q,index)=>{
     const type=q.type??(q.choices?.length?"mcq":"short");
     const kind=(type==="short"?"gap":type==="tfng"?"tfng":type==="matching"||type==="headings"?"letter":"mcq") as ExamItem["kind"];
-    const answer=type==="short"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
+    const answer=type==="short"||type==="matching"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
     const choices=type==="mcq"||type==="tfng"?q.choices:type==="matching"?q.choices:type==="headings"?q.choices?.map((_,i)=>choiceLetter(i)):undefined;
-    return {n:offset+index+1,kind,text:q.q,choices,answer};
+    return {n:offset+index+1,kind,text:q.q,choices,answer,wordLimit:(q as {wordLimit?:string}).wordLimit??(type==="short"?"ONE WORD":undefined)};
    })
   };
  })
@@ -100,6 +103,7 @@ const ieltsAcademicDatabaseMock: ExamMock = {
  id:"ielts-academic-v1",
  title:"IELTS Academic · Full Reading v1",
  durationMin:60,
+ track:"ielts-academic",
  parts:ieltsAcademicReadingV1.parts.map(part=>{
   const offset=ieltsAcademicReadingV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
   return {
@@ -114,7 +118,8 @@ const ieltsAcademicDatabaseMock: ExamMock = {
   };
  })
 };
-const mocks=[mock5,mock6,mock7,mock8,mock9,mock10,cefrDatabaseMock,ieltsAcademicDatabaseMock,ieltsAcademicMock,ieltsGeneralMock] as unknown as ExamMock[];
+const withDefaultGapLimits=(mock:ExamMock):ExamMock=>({...mock,parts:mock.parts.map(part=>({...part,items:part.items.map(item=>item.kind==="gap"&&!item.wordLimit&&/ONE WORD/i.test(part.instruction)?{...item,wordLimit:"ONE WORD"}:item)}))});
+const mocks=[mock5,mock6,mock7,mock8,mock9,mock10,cefrDatabaseMock,ieltsAcademicDatabaseMock,ieltsAcademicMock,ieltsGeneralMock].map(mock=>withDefaultGapLimits(mock as ExamMock));
 const SkillsPractice=lazy(()=>import("./SkillsPractice"));
 const norm=(value:string)=>String(value??"").toLowerCase().replace(/\bnot given\b/g,"no information").replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
 const isCorrect=(item:ExamItem,value:string|undefined)=>{
@@ -156,16 +161,6 @@ const ieltsBand=(correct:number)=>{
  if(correct>=15)return 5;if(correct>=13)return 4.5;if(correct>=10)return 4;if(correct>=8)return 3.5;
  if(correct>=6)return 3;if(correct>=4)return 2.5;if(correct>=2)return 2;if(correct===1)return 1;return 0;
 };
-
-const CEFR_BANDS=[
- {level:"A1",min:0,label:"Eng boshlang‘ich",note:"Qisqa va sodda matnlardagi asosiy ma’noni topasiz."},
- {level:"A2",min:40,label:"Boshlang‘ich",note:"Kundalik mavzudagi oddiy matnlarni tushunasiz."},
- {level:"B1",min:55,label:"O‘rta",note:"Ko‘p uchraydigan mavzulardagi matnlarni yaxshi tushunasiz."},
- {level:"B2",min:70,label:"Yuqori o‘rta",note:"Murakkabroq matnlarda asosiy fikr va tafsilotlarni ilg‘aysiz."},
- {level:"C1",min:85,label:"Erkin foydalanuvchi",note:"Uzun va murakkab matnlarni bemalol tushunasiz."}
-];
-const cefrOf=(percent:number)=>[...CEFR_BANDS].reverse().find(band=>percent>=band.min)??CEFR_BANDS[0];
-const nextBandOf=(percent:number)=>CEFR_BANDS.find(band=>band.min>percent);
 
 type Props={onBack?:()=>void};
 
@@ -250,11 +245,11 @@ export default function ReadingExam({onBack}:Props){
   </div>
   {active.id.startsWith("ielts-") ? <div className="rex-cefr">
     <div className="rex-cefr-badge">{(active.track==="ielts-general"?ieltsGeneralBand(score.correct):ieltsBand(score.correct)).toFixed(1)}</div>
-    <div className="rex-cefr-info"><small>{active.track==="ielts-general"?"IELTS GENERAL TRAINING READING":"IELTS ACADEMIC READING"} · TAXMINIY BAND</small><h2>Band {(active.track==="ielts-general"?ieltsGeneralBand(score.correct):ieltsBand(score.correct)).toFixed(1)}</h2><p>{score.correct}/40 raw score asosidagi taxminiy konvertatsiya. Band chegaralari testga qarab biroz farq qilishi mumkin.</p></div>
-   </div> : (()=>{const band=cefrOf(score.percent);const next=nextBandOf(score.percent);const need=next?Math.max(0,Math.ceil(next.min/100*score.total)-score.correct):0;return <>
-    <div className="rex-cefr"><div className="rex-cefr-badge">{band.level}</div><div className="rex-cefr-info"><small>CEFR DARAJASI · TAXMINIY</small><h2>{band.level} — {band.label}</h2><p>{band.note}</p>{next?<p className="rex-cefr-next">Keyingi <b>{next.level}</b> darajaga {need} ta to‘g‘ri javob yetmayapti.</p>:<p className="rex-cefr-next">Eng yuqori darajaga yetdingiz 🎉</p>}</div></div>
-    <div className="rex-scale">{CEFR_BANDS.map(item=><span key={item.level} className={item.level===band.level?"on":""} style={{flexGrow:item.level===band.level?1.6:1}}>{item.level}</span>)}</div>
-   </>;})()}
+    <div className="rex-cefr-info"><small>{active.track==="ielts-general"?"IELTS GENERAL TRAINING READING":"IELTS ACADEMIC READING"} · TAXMINIY BAND</small><h2>Band {(active.track==="ielts-general"?ieltsGeneralBand(score.correct):ieltsBand(score.correct)).toFixed(1)}</h2><p>{score.correct}/40 raw score asosidagi taxminiy konvertatsiya. Rasmiy band chegaralari test variantiga qarab farq qilishi mumkin.</p></div>
+   </div> : <div className="rex-cefr">
+    <div className="rex-cefr-badge">{score.correct}/{score.total}</div>
+    <div className="rex-cefr-info"><small>CEFR MULTILEVEL READING · XOM NATIJA</small><h2>{score.percent}% to‘g‘ri</h2><p>Bu faqat Reading mashqining xom natijasi. Rasmiy Multilevel darajasi xom foizdan bevosita aniqlanmaydi: Reading balli Rasch usulida standartlashtiriladi, yakuniy CEFR darajasi esa to‘rt ko‘nikma natijasi asosida belgilanadi.</p></div>
+   </div>}
   <div className="rex-part-scores">{score.perPart.map(row=><div key={row.part}><b>{active.partLabel??"Part"} {row.part}</b><span>{row.correct}/{row.total}</span></div>)}</div>
   <div className="rex-review">
    {active.parts.map(partItem=><div key={partItem.number}>

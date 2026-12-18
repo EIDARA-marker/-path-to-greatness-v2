@@ -18,3 +18,5 @@ jobs:
         run: npm install
       - name: Type-check and build
         run: npm run build
+      - name: Validate all Reading banks and exam formats
+        run: npm run validate:reading
