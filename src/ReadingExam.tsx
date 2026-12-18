@@ -94,7 +94,7 @@ const cefrDatabaseMock: ExamMock = {
     const kind=(type==="short"?"gap":type==="tfng"?"tfng":type==="matching"||type==="headings"?"letter":"mcq") as ExamItem["kind"];
     const answer=type==="short"||type==="matching"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
     const choices=type==="mcq"||type==="tfng"?q.choices:type==="matching"?q.choices:type==="headings"?q.choices?.map((_,i)=>choiceLetter(i)):undefined;
-    return {n:offset+index+1,kind,text:q.q,choices,answer,wordLimit:q.wordLimit??(type==="short"?"ONE WORD":undefined)};
+    return {n:offset+index+1,kind,text:q.q,choices,answer,wordLimit:(q as {wordLimit?:string}).wordLimit??(type==="short"?"ONE WORD":undefined)};
    })
   };
  })
