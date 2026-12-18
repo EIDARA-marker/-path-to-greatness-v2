@@ -127,6 +127,13 @@ BEGIN
 END;
 $function$;
 
+DO $
+BEGIN
+  IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgname='exam_question_sets_no_duplicates_before_publish' AND tgrelid='public.exam_question_sets'::regclass) THEN
+    EXECUTE 'CREATE TRIGGER exam_question_sets_no_duplicates_before_publish BEFORE UPDATE OF status ON public.exam_question_sets FOR EACH ROW EXECUTE FUNCTION private.validate_exam_set_before_publish()';
+  END IF;
+END $;
+
 -- Create the new CEFR paper from the existing approved non-reading sections
 -- and replace its Reading section with the official 5-part / 35-question structure.
 DO $$
