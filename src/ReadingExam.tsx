@@ -168,13 +168,13 @@ export default function ReadingExam({onBack}:Props){
   <div className="rex-hub-head">
    <small>CEFR + IELTS · READING</small>
    <h1>To‘liq Reading imtihonlari</h1>
-   <p>6 ta CEFR Multilevel mock va IELTS Academic v50 to‘liq Reading sinovi. Har bir testda alohida vaqt, savollar va javoblar tahlili mavjud.</p>
+   <p>7 ta CEFR Multilevel mock va 2 ta IELTS Academic to‘liq Reading sinovi. Har bir testda alohida vaqt, savollar va javoblar tahlili mavjud.</p>
   </div>
   <div className="rex-mock-grid">
    {mocks.map(mock=><div className="rex-mock-card" key={mock.id}>
     <div className="rex-mock-top"><FileText size={18}/><span>{mock.parts.length} qism · {totalItems(mock)} savol</span></div>
     <h3>{mock.title}</h3>
-    <p>{mock.id.startsWith("ielts-")?"3 passage · Matching, Multiple Choice, True/False/Not Given va gap completion":"5 part · bo‘shliqlar, moslashtirish, sarlavhalar va tushunish"}</p>
+    <p>{mock.id.startsWith("ielts-")?"3 passage · 40 savol · IELTS Academic savol turlari":"5 part · bo‘shliqlar, moslashtirish, sarlavhalar va tushunish"}</p>
     <div className="rex-mock-meta"><span><Clock size={14}/>{mock.durationMin} daqiqa</span><span>{totalItems(mock)} savol</span></div>
     <button className="rex-start" onClick={()=>start(mock)}>Imtihonni boshlash <ChevronRight size={16}/></button>
    </div>)}
