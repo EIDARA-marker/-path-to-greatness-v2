@@ -72,9 +72,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         },
@@ -90,9 +88,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         },
@@ -108,9 +104,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         },
@@ -126,9 +120,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         },
@@ -144,9 +136,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         },
@@ -162,9 +152,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         },
@@ -180,9 +168,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         },
@@ -198,9 +184,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         }
@@ -446,10 +430,10 @@
           "explanationUz": "Matn tez javob berish odati bilan chuqur e’tiborni solishtiradi."
         },
         {
-          "q": "What does 'tolerating uncertainty' mean?",
+          "q": "Why might a team record its assumptions during a project?",
           "type": "short",
-          "answer": "Accepting that understanding may take time",
-          "explanationUz": "Javob matn yoki audio mazmunidan olinadi."
+          "answer": "To review them when new information becomes available",
+          "explanationUz": "Taxminlar yangi ma’lumot paydo bo‘lganda qayta ko‘rib chiqilishi uchun yozib boriladi."
         },
         {
           "q": "Which ability supports thoughtful decisions?",
@@ -463,15 +447,15 @@
           "explanationUz": "Javob matn yoki audio mazmunidan olinadi."
         },
         {
-          "q": "What is contrasted with sustained attention?",
-          "answer": 0,
+          "q": "How can a short break help someone working on a difficult task?",
+          "answer": "It helps them return with a clearer view",
           "choices": [
             "Rapid responses",
             "Careful planning",
             "Long-term memory",
             "Group discussion"
           ],
-          "explanationUz": "Javob matn yoki audio mazmunidan olinadi."
+          "explanationUz": "Qisqa tanaffusdan keyin odam murakkab vazifaga aniqroq fikr bilan qaytishi mumkin."
         }
       ]
     }
