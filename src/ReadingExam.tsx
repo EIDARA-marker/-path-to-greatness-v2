@@ -55,13 +55,13 @@ const ieltsGeneralMock: ExamMock = {
    number:part.part,title:part.title,instruction:"Read the texts and answer all questions in this section.",passage:part.passage,
    passage:part.part===3?part.passage:undefined,
    texts:part.part===1
-    ?part.passage.split(/\\n\\s*\\n/).filter(Boolean).reduce((groups,paragraph,index)=>{
+    ?part.passage.split(/\n\s*\n/).filter(Boolean).reduce((groups,paragraph,index)=>{
       const groupIndex=Math.floor(index/2);
       (groups[groupIndex]??=[]).push(paragraph);
       return groups;
-     },[] as string[][]).map((paragraphs,index)=>({key:String.fromCharCode(65+index),title:["Local services","Online information and transport","Recycling and family facilities","Access and council services"][index]??"Information",body:paragraphs.join("\\n\\n")}))
+     },[] as string[][]).map((paragraphs,index)=>({key:String.fromCharCode(65+index),title:["Local services","Online information and transport","Recycling and family facilities","Access and council services"][index]??"Information",body:paragraphs.join("\n\n")}))
     :part.part===2
-     ?[{key:"A",title:"Training and development",body:part.passage.split(/\\n\\s*\\n/).slice(0,4).join("\\n\\n")},{key:"B",title:"Workplace procedures",body:part.passage.split(/\\n\\s*\\n/).slice(4).join("\\n\\n")}]
+     ?[{key:"A",title:"Training and development",body:part.passage.split(/\n\s*\n/).slice(0,4).join("\n\n")},{key:"B",title:"Workplace procedures",body:part.passage.split(/\n\s*\n/).slice(4).join("\n\n")}]
      :undefined,
    items:part.questions.map(q=>({
     n:offset+q.number,
