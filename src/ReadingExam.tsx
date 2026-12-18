@@ -9,13 +9,14 @@ import mock10 from "./data/readingMocks10.json";
 import ieltsReadingMock from "./data/ieltsReadingMock.json";
 import cefrReadingMockV1 from "./data/cefrReadingMockV1.json";
 import ieltsAcademicReadingV1 from "./data/ieltsAcademicReadingV1.json";
+import ieltsGeneralReadingV1 from "./data/ieltsGeneralReadingV1.json";
 import "./reading-exam.css";
 import {logMistake} from "./lib/mistakes";
 import {saveReadingAttempt} from "./lib/progress";
 
-export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];answer:string};
+export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];answer:string;wordLimit?:string|null};
 export type ExamPart={number:number;title:string;instruction:string;passage?:string;optionsTitle?:string;options?:{key:string;text:string}[];texts?:{key:string;title:string;body:string}[];items:ExamItem[]};
-export type ExamMock={id:string;title:string;durationMin:number;parts:ExamPart[]};
+export type ExamMock={id:string;title:string;durationMin:number;parts:ExamPart[];partLabel?:"Part"|"Section";track?:"cefr"|"ielts-academic"|"ielts-general"};
 
 const ieltsAcademicMock: ExamMock = {
  id: "ielts-academic-v50",
@@ -42,6 +43,27 @@ const ieltsAcademicMock: ExamMock = {
 };
 
 const choiceLetter=(index:number)=>String.fromCharCode(65+index);
+const ieltsGeneralMock: ExamMock = {
+ id:"ielts-general-v1",
+ title:"IELTS General Training · Full Reading v1",
+ durationMin:60,
+ partLabel:"Section",
+ track:"ielts-general",
+ parts:ieltsGeneralReadingV1.parts.map(part=>{
+  const offset=ieltsGeneralReadingV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
+  return {
+   number:part.part,title:part.title,instruction:"Read the texts and answer all questions in this section.",passage:part.passage,
+   items:part.questions.map(q=>({
+    n:offset+q.number,
+    kind:(q.type==="multiple_choice"?"mcq":q.type==="true_false_not_given"?"tfng":"gap") as ExamItem["kind"],
+    text:q.prompt,
+    choices:q.type==="short_answer"?undefined:q.options?.map(option=>option.label),
+    answer:String(q.answer),
+    wordLimit:q.wordLimit
+   }))
+  };
+ })
+};
 const cefrDatabaseMock: ExamMock = {
  id:"cefr-database-v1",
  title:"CEFR Multilevel · Full Reading v1",
@@ -81,7 +103,7 @@ const ieltsAcademicDatabaseMock: ExamMock = {
   };
  })
 };
-const mocks=[mock5,mock6,mock7,mock8,mock9,mock10,cefrDatabaseMock,ieltsAcademicDatabaseMock,ieltsAcademicMock] as unknown as ExamMock[];
+const mocks=[mock5,mock6,mock7,mock8,mock9,mock10,cefrDatabaseMock,ieltsAcademicDatabaseMock,ieltsAcademicMock,ieltsGeneralMock] as unknown as ExamMock[];
 const SkillsPractice=lazy(()=>import("./SkillsPractice"));
 const norm=(value:string)=>String(value??"").toLowerCase().replace(/\bnot given\b/g,"no information").replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
 const isCorrect=(item:ExamItem,value:string|undefined)=>{
@@ -91,11 +113,22 @@ const isCorrect=(item:ExamItem,value:string|undefined)=>{
   return accepted.includes(norm(value))||accepted.includes(norm(picked));
 };
 const totalItems=(mock:ExamMock)=>mock.parts.reduce((sum,part)=>sum+part.items.length,0);
+const wordLimitCount=(limit?:string|null)=>{
+ if(!limit)return null;
+ const match=limit.match(/(ONE|TWO|THREE|FOUR|FIVE)/i);
+ return match?({ONE:1,TWO:2,THREE:3,FOUR:4,FIVE:5} as Record<string,number>)[match[1].toUpperCase()]:null;
+};
 const answerLabel=(item:ExamItem,part:ExamPart)=>{
  const answer=String(item.answer).split("|")[0];
  if(item.kind==="mcq"&&/^[A-J]$/.test(answer))return item.choices?.[answer.charCodeAt(0)-65]??answer;
  if(item.kind==="letter"){const text=part.options?.find(option=>option.key===answer)?.text;return text?.trim()?text:answer;}
  return answer;
+};
+const ieltsGeneralBand=(correct:number)=>{
+ if(correct>=40)return 9;if(correct>=39)return 8.5;if(correct>=37)return 8;if(correct>=36)return 7.5;
+ if(correct>=34)return 7;if(correct>=32)return 6.5;if(correct>=30)return 6;if(correct>=27)return 5.5;
+ if(correct>=23)return 5;if(correct>=19)return 4.5;if(correct>=15)return 4;if(correct>=12)return 3.5;
+ if(correct>=9)return 3;if(correct>=6)return 2.5;if(correct>=3)return 2;return correct?1.5:0;
 };
 const ieltsBand=(correct:number)=>{
  if(correct>=39)return 9;if(correct>=37)return 8.5;if(correct>=35)return 8;if(correct>=33)return 7.5;
@@ -170,13 +203,13 @@ export default function ReadingExam({onBack}:Props){
   <div className="rex-hub-head">
    <small>CEFR + IELTS · READING</small>
    <h1>To‘liq Reading imtihonlari</h1>
-   <p>7 ta CEFR Multilevel mock va 2 ta IELTS Academic to‘liq Reading sinovi. Har bir testda alohida vaqt, savollar va javoblar tahlili mavjud.</p>
+   <p>7 ta CEFR Multilevel, 2 ta IELTS Academic va 1 ta IELTS General Training to‘liq Reading sinovi. Har birida 40/35 savol, alohida vaqt va javoblar tahlili mavjud.</p>
   </div>
   <div className="rex-mock-grid">
    {mocks.map(mock=><div className="rex-mock-card" key={mock.id}>
     <div className="rex-mock-top"><FileText size={18}/><span>{mock.parts.length} qism · {totalItems(mock)} savol</span></div>
     <h3>{mock.title}</h3>
-    <p>{mock.id.startsWith("ielts-")?"3 passage · 40 savol · IELTS Academic savol turlari":"5 part · bo‘shliqlar, moslashtirish, sarlavhalar va tushunish"}</p>
+    <p>{mock.track==="ielts-general"?"3 section · 40 savol · Matching, Multiple Choice, True/False/Not Given va gap completion":mock.id.startsWith("ielts-")?"3 passage · 40 savol · IELTS Academic savol turlari":"5 part · bo‘shliqlar, moslashtirish, sarlavhalar va tushunish"}</p>
     <div className="rex-mock-meta"><span><Clock size={14}/>{mock.durationMin} daqiqa</span><span>{totalItems(mock)} savol</span></div>
     <button className="rex-start" onClick={()=>start(mock)}>Imtihonni boshlash <ChevronRight size={16}/></button>
    </div>)}
@@ -202,10 +235,10 @@ export default function ReadingExam({onBack}:Props){
     <div className="rex-cefr"><div className="rex-cefr-badge">{band.level}</div><div className="rex-cefr-info"><small>CEFR DARAJASI · TAXMINIY</small><h2>{band.level} — {band.label}</h2><p>{band.note}</p>{next?<p className="rex-cefr-next">Keyingi <b>{next.level}</b> darajaga {need} ta to‘g‘ri javob yetmayapti.</p>:<p className="rex-cefr-next">Eng yuqori darajaga yetdingiz 🎉</p>}</div></div>
     <div className="rex-scale">{CEFR_BANDS.map(item=><span key={item.level} className={item.level===band.level?"on":""} style={{flexGrow:item.level===band.level?1.6:1}}>{item.level}</span>)}</div>
    </>;})()}
-  <div className="rex-part-scores">{score.perPart.map(row=><div key={row.part}><b>Part {row.part}</b><span>{row.correct}/{row.total}</span></div>)}</div>
+  <div className="rex-part-scores">{score.perPart.map(row=><div key={row.part}><b>{active.partLabel??"Part"} {row.part}</b><span>{row.correct}/{row.total}</span></div>)}</div>
   <div className="rex-review">
    {active.parts.map(partItem=><div key={partItem.number}>
-    <h3>Part {partItem.number} · {partItem.title}</h3>
+    <h3>{active.partLabel??"Part"} {partItem.number} · {partItem.title}</h3>
     {partItem.items.map(item=>{const given=answers[item.n];const ok=isCorrect(item,given);return <div className={"rex-review-row "+(ok?"ok":"bad")} key={item.n}>
      <b>{item.n}.</b>
      <div>
@@ -237,10 +270,10 @@ export default function ReadingExam({onBack}:Props){
 
   <div className="rex-paper">
    <div className="rex-parts">
-    {active.parts.map((p,i)=><button key={p.number} className={i===partIndex?"on":""} onClick={()=>setPartIndex(i)}>Part {p.number}</button>)}
+    {active.parts.map((p,i)=><button key={p.number} className={i===partIndex?"on":""} onClick={()=>setPartIndex(i)}>{active.partLabel??"Part"} {p.number}</button>)}
    </div>
 
-   <div className="rex-instruction"><b>Part {part.number} · {part.title}</b><p>{part.instruction}</p></div>
+   <div className="rex-instruction"><b>{active.partLabel??"Part"} {part.number} · {part.title}</b><p>{part.instruction}</p></div>
 
    {part.options&&<div className="rex-options-letter"><b>{part.optionsTitle??"List of Headings"}</b>{part.options.map(o=><div key={o.key}><span>{o.key}</span>{o.text}</div>)}</div>}
 
@@ -251,7 +284,11 @@ export default function ReadingExam({onBack}:Props){
    <div className="rex-questions">
     {part.items.map(item=><div className="rex-question" key={item.n}>
      <div className="rex-q-head"><span className="rex-q-num">{item.n}</span><p>{item.text}</p></div>
-     {item.kind==="gap"&&<input className="rex-gap" value={answers[item.n]??""} onChange={e=>setAnswers(a=>({...a,[item.n]:e.target.value}))} placeholder="Javobni yozing" autoComplete="off"/>}
+     {item.kind==="gap"&&<input className="rex-gap" value={answers[item.n]??""} onChange={e=>{
+       const value=e.target.value;const limit=wordLimitCount(item.wordLimit);
+       if(limit&&value.trim()&&value.trim().split(/\\s+/).length>limit)return;
+       setAnswers(a=>({...a,[item.n]:value}));
+      }} placeholder={item.wordLimit?item.wordLimit:"Javobni yozing"} autoComplete="off"/>}
      {(item.kind==="mcq"||item.kind==="letter")&&<div className={item.kind==="letter"?"rex-letters":"rex-choices"}>
       {(item.choices??[]).map((choice,index)=>{
        const letter=item.kind==="letter"?String.fromCharCode(65+index):String.fromCharCode(65+index);
