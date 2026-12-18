@@ -112,3 +112,5 @@
 .rex-shared-options>b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b7acd8}
 .rex-shared-options>div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:12px;line-height:1.55;color:#e3def0}
 .rex-shared-options strong{color:#a5ff32}
+
+.rex-texts p{white-space:pre-line}
