@@ -1,0 +1,457 @@
+{
+  "track": "IELTS Academic",
+  "version": 1,
+  "durationMin": 60,
+  "totalQuestions": 40,
+  "parts": [
+    {
+      "part": 1,
+      "title": "IELTS Reading · Passage 1 · Repair cafés and the circular economy",
+      "passage": "In many towns, a new kind of community workshop has appeared: the repair café. Visitors bring household objects that no longer work, from lamps and radios to clothing and small kitchen appliances. Volunteers with practical skills help diagnose the problem and, where possible, repair the item. The visitor usually pays nothing, although donations are welcome. The idea is simple, but its effects can be wider than the repair itself. A broken object that is fixed rather than discarded avoids becoming waste and may delay the purchase of a replacement. Repair cafés also create opportunities for people to exchange knowledge. Someone who knows how to mend a torn coat can work alongside a retired electrician, while a young visitor may learn how to use basic tools safely.\n\nThe movement has grown partly in response to the falling cost of many new products. When a replacement kettle costs less than a professional repair, consumers may decide that repairing is not worth the effort. Some modern products are also difficult to open because their cases are glued together or their parts are specially designed. Repair volunteers therefore campaign for products that are easier to maintain and for manufacturers to make spare parts available for longer. They argue that the right to repair should be considered when a product is designed, rather than treated as an afterthought.\n\nHowever, repair cafés are not a complete answer to the problem of waste. Volunteers cannot safely repair every item, and some electrical work must be left to qualified professionals. A workshop may also lack the tools or replacement parts needed for a particular model. Organisers emphasise that visitors should understand these limits. The aim is not to guarantee that every object can be restored, but to make repair a normal option before disposal is considered.\n\nResearchers studying the movement are interested in more than the number of objects saved. They also examine whether people who attend become more confident about maintaining their possessions and whether they begin to question the assumption that a product should be replaced as soon as it stops working. In this sense, a repair café can be viewed as a small educational institution as well as a waste-reduction project.\n\nA further issue concerns the way repair knowledge is shared. In some workshops, volunteers record common faults and the methods that have proved safe. These notes can help another volunteer recognise a problem, but they are not a substitute for formal training. Organisers often distinguish between simple tasks, such as replacing a loose handle, and work involving electrical circuits or structural safety. Clear boundaries protect visitors and volunteers while allowing the workshop to remain welcoming. Some groups invite manufacturers to observe sessions so that recurring design weaknesses can be reported. Others publish general repair guides, although they avoid giving instructions for work that requires specialist qualifications.\n\nThe relationship between repair cafés and local government also varies. A council may provide a room, help advertise events or connect the project with waste-management programmes. In return, the workshop can offer evidence about which household products are difficult to maintain. This information may be useful when public organisations choose equipment for schools, libraries or community centres. Nevertheless, the movement depends heavily on reliable volunteers. If a small number of experienced people leave, a workshop may have to reduce its opening hours or limit the objects it accepts.\n\nThere are also questions about how success should be compared. Counting repaired objects is straightforward, but it does not reveal how long those objects remain in use. A repair that lasts only a few weeks may have a different environmental value from one that adds several years of service. Some organisers therefore contact visitors later to ask whether an item is still working. They may also record whether a visitor has returned to help someone else. Such measures are harder to collect, but they provide a broader picture of the project's influence.\n\nFor these reasons, repair cafés are best understood as one part of a wider approach. Product design, access to spare parts, professional repair services and consumer habits all affect how much waste is produced. A local workshop cannot change these systems alone. It can, however, make repair visible, demonstrate practical alternatives and give residents a place to discuss how products are made and used.",
+      "questions": [
+        {
+          "q": "What do visitors usually bring to a repair café?",
+          "answer": 1,
+          "choices": [
+            "Food for sale",
+            "Household objects that do not work",
+            "New products for testing",
+            "Books to exchange"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "How are visitors generally charged for repairs?",
+          "answer": 2,
+          "choices": [
+            "A fixed hourly fee",
+            "A fee for every tool",
+            "No charge, though donations are welcome",
+            "A membership payment"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What may happen when an object is repaired?",
+          "answer": 1,
+          "choices": [
+            "It becomes more expensive to replace",
+            "It avoids becoming waste",
+            "It must be sold immediately",
+            "It requires a new owner"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Repair cafés guarantee that every object brought by a visitor can be repaired.",
+          "type": "tfng",
+          "answer": 1,
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Why might consumers replace a kettle instead of repairing it?",
+          "answer": 1,
+          "choices": [
+            "New kettles are always more reliable",
+            "A new one may cost less than a repair",
+            "Repair cafés refuse kettles",
+            "Spare parts are always free"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What makes some modern products difficult to repair?",
+          "answer": 1,
+          "choices": [
+            "Their colours are unusual",
+            "Their cases may be glued together",
+            "They are too heavy to move",
+            "They use no electricity"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What do repair volunteers want manufacturers to provide?",
+          "answer": 1,
+          "choices": [
+            "More advertising",
+            "Longer availability of spare parts",
+            "Free delivery",
+            "Smaller instruction manuals"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "According to the passage, when should repair be considered?",
+          "answer": 1,
+          "choices": [
+            "Only after disposal",
+            "When the product is designed",
+            "After the warranty expires",
+            "When the product is sold second-hand"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What type of work may need a specialist rather than a repair café volunteer?",
+          "type": "short",
+          "answer": "qualified professionals",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "What do organisers say is the main aim?",
+          "answer": 1,
+          "choices": [
+            "To repair every object",
+            "To make repair a normal option before disposal",
+            "To sell replacement products",
+            "To train professional electricians"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What else do researchers study besides objects saved?",
+          "answer": 1,
+          "choices": [
+            "The price of new appliances",
+            "Changes in people's confidence and attitudes",
+            "The number of cafés in each town",
+            "The popularity of online shopping"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Researchers are interested only in counting the number of objects saved.",
+          "type": "tfng",
+          "answer": 1,
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Which title best summarises the passage?",
+          "answer": 1,
+          "choices": [
+            "The End of Household Appliances",
+            "Repair Cafés: Practical Fixes and Wider Benefits",
+            "Why New Products Are Always Better",
+            "The History of Electrical Engineering"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "IELTS Reading · Passage 2 · Restoring urban rivers",
+      "passage": "For much of the twentieth century, urban rivers were treated as infrastructure rather than living ecosystems. In many industrial cities, waterways were straightened, narrowed or enclosed in concrete channels to reduce flood risk and create space for roads and buildings. Wastewater and industrial discharge further damaged them. As cities have expanded and environmental standards have changed, planners have begun to reconsider this approach. River restoration projects now aim to improve water quality, recover habitats and reconnect residents with waterways that were once hidden or inaccessible.\n\nThe work is rarely as simple as removing concrete and planting trees. Engineers must first understand how water moves through the area during ordinary conditions and extreme rainfall. A river that is allowed to spread across a floodplain may reduce pressure downstream, but only if nearby land is available and buildings are protected. In dense districts, planners sometimes create small wetland areas or redesign riverbanks to provide temporary storage for storm water. These measures can also support birds, insects and aquatic plants, although the ecological benefits depend on the quality of the wider catchment.\n\nPublic support is another essential factor. Residents may welcome cleaner water but worry about losing car parks, paths or familiar views. Businesses can be concerned about construction disruption, while local authorities must decide how to fund long-term maintenance. Successful projects therefore involve consultation from an early stage. Some cities have used temporary demonstrations, such as opening a short section of riverbank for public access, to show what a larger scheme might achieve.\n\nAssessing success requires patience. Water quality can improve relatively quickly after pollution sources are controlled, but the return of sensitive species may take years. Moreover, a restored river can still be affected by pollution entering from outside the city. Researchers consequently argue that restoration should be measured using several indicators: water chemistry, habitat diversity, flood performance and public access. A visually attractive river alone is not proof of ecological recovery.\n\nRestoration plans must also account for the history of a river. In some places, the channel has been moved several times as the city developed. Old maps, engineering records and residents' memories can help planners identify former bends, wetlands and flood routes. These records do not always agree, and the landscape may have changed so much that returning to an earlier course is impossible. Instead, designers often select a realistic set of improvements that can work within present-day streets and property boundaries.\n\nWater quality is influenced by activities throughout the catchment, not only beside the river. Rain can carry oil from roads, fertilisers from gardens and litter from public spaces into drains that lead to waterways. A restoration scheme may therefore include measures far from the riverbank. Permeable paving, planted drainage areas and public information campaigns can reduce the amount of polluted water entering the system. In agricultural areas upstream, cooperation with landowners may be needed to reduce soil loss and nutrient runoff.\n\nMaintenance is another long-term responsibility. Newly planted trees require care, paths need to remain accessible, and sediment may collect in places where water flow has slowed. If maintenance budgets are not agreed before construction begins, improvements can deteriorate. Some cities create partnerships between local authorities, universities and community groups so that monitoring and maintenance tasks are shared. Volunteers can report blocked drains or damaged paths, while technical teams carry out work that requires specialist equipment.\n\nClimate change adds uncertainty to these decisions. A design based on past rainfall patterns may not perform as expected if storms become more intense or dry periods last longer. Engineers therefore test several possible conditions rather than relying on one forecast. They may combine natural flood storage with carefully designed barriers around essential buildings. The aim is not to remove every risk, which is rarely possible, but to reduce harm while allowing the river to function as an ecosystem.\n\nPublic access must also be balanced with habitat protection. Paths and viewing points can help residents value a restored river, but heavy use may disturb sensitive areas. Designers sometimes create quiet zones where access is limited during breeding seasons. The best solution depends on local species, the shape of the river and the needs of nearby communities.",
+      "questions": [
+        {
+          "q": "How were many urban rivers treated during the twentieth century?",
+          "answer": 1,
+          "choices": [
+            "As protected wildlife reserves",
+            "As infrastructure",
+            "As tourist attractions",
+            "As drinking-water reservoirs"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Why were waterways often enclosed in concrete?",
+          "answer": 1,
+          "choices": [
+            "To create more fish habitats",
+            "To reduce flood risk and make space",
+            "To improve public transport",
+            "To increase water temperature"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What is one aim of modern restoration projects?",
+          "answer": 1,
+          "choices": [
+            "To hide rivers again",
+            "To reconnect residents with waterways",
+            "To remove all riverside paths",
+            "To increase industrial discharge"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Urban river restoration is always as simple as removing concrete and planting trees.",
+          "type": "tfng",
+          "answer": 1,
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "When can a floodplain reduce pressure downstream?",
+          "answer": 1,
+          "choices": [
+            "Whenever trees are planted",
+            "When land is available and buildings are protected",
+            "Only when the river is enclosed",
+            "When roads are widened"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What may planners create in dense districts?",
+          "answer": 1,
+          "choices": [
+            "New factories",
+            "Small wetland areas",
+            "Underground car parks",
+            "Artificial beaches"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What determines the wider ecological benefits?",
+          "answer": 1,
+          "choices": [
+            "The colour of river walls",
+            "The quality of the wider catchment",
+            "The number of bridges",
+            "The length of walking paths"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Why might residents oppose a restoration project?",
+          "answer": 1,
+          "choices": [
+            "They dislike clean water",
+            "They may lose car parks or familiar views",
+            "They want more industrial waste",
+            "They prefer polluted rivers"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What may wetland areas temporarily store during heavy rainfall?",
+          "type": "short",
+          "answer": "storm water",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "How have some cities demonstrated possible benefits?",
+          "answer": 1,
+          "choices": [
+            "By closing every river path",
+            "By opening a short section of riverbank temporarily",
+            "By building a new airport",
+            "By moving all residents"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Which improvement may take years?",
+          "answer": 1,
+          "choices": [
+            "Controlling a single discharge point",
+            "The return of sensitive species",
+            "Removing a temporary fence",
+            "Opening a public path"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "The appearance of a restored river alone proves that its ecosystem has recovered.",
+          "type": "tfng",
+          "answer": 1,
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "What does the final paragraph suggest about success?",
+          "answer": 1,
+          "choices": [
+            "Appearance is the only useful measure",
+            "Several environmental and social indicators are needed",
+            "Only flood performance matters",
+            "Public access should be avoided"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Which statement best expresses the writer's view?",
+          "answer": 1,
+          "choices": [
+            "River restoration is straightforward and quick",
+            "Restoration has potential but requires careful planning and long-term assessment",
+            "Concrete channels are always the best option",
+            "Urban rivers should never be used by the public"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "IELTS Reading · Passage 3 · The limits of measuring creativity",
+      "passage": "Creativity is frequently described as an essential skill in education and employment, yet attempts to measure it have produced disagreement. Some assessments ask participants to generate as many uses as possible for an ordinary object; others ask them to identify a pattern or produce an unusual solution to a problem. Such tasks can reveal aspects of flexible thinking, but critics argue that they capture only a narrow part of creative ability. A person who produces many unusual suggestions in a short test may not necessarily be able to develop one of those suggestions into a useful design, a convincing story or a workable scientific explanation.\n\nOne difficulty is that creativity is not a single process. It may involve noticing a problem that others have ignored, combining ideas from different fields, experimenting with materials or recognising when an apparently successful approach has reached its limits. The importance of each activity varies by context. In a laboratory, creativity may be demonstrated through a carefully designed experiment; in a theatre, it may be expressed through timing, interpretation and collaboration. A universal test is unlikely to represent all these forms equally well.\n\nResearchers have therefore explored ways of assessing creative work over time. Portfolios can show how an idea develops through drafts, feedback and revision. Group projects reveal how people respond to suggestions and negotiate differences. However, these methods introduce their own challenges. Portfolios take time to evaluate, and group outcomes may hide the contribution of individual members. Assessors also need clear criteria, otherwise personal taste can influence judgements more than the quality of the work itself.\n\nSome educators recommend combining several forms of evidence rather than searching for one definitive score. A student might explain the reasoning behind a project, show early versions, respond to questions and reflect on what changed after feedback. This approach does not remove subjectivity, but it makes the basis of an assessment more transparent. It also recognises that creative ability can develop when people gain knowledge, practise techniques and work in supportive environments. The central question may therefore be not simply how creative someone is, but what conditions help them produce their best work.\n\nThe debate becomes more complicated when creativity is assessed in schools. A student may produce an original idea but lack the vocabulary or technical knowledge needed to explain it. Another student may present a polished result because they have received more support outside school. If an assessment ignores these differences, it may confuse opportunity with ability. Researchers therefore warn that scores should be interpreted alongside information about the task, the resources available and the experience of the participants.\n\nTime is another important factor. Short tests can reward quick responses, whereas many valuable projects develop slowly. An architect may revise a design repeatedly after consulting engineers and future users. A scientific team may spend months testing an explanation that eventually proves incorrect. These activities involve imagination, but also patience, careful observation and a willingness to change direction. A single timed exercise cannot show the full process.\n\nDigital tools have created additional questions. Software can generate images, suggest phrases or combine information from large collections of examples. This may help people explore possibilities, but it can also make it harder to identify which decisions came from the person being assessed. Some educators now ask students to explain their choices, keep records of revisions and identify where external tools were used. The purpose is not necessarily to prohibit technology, but to understand how it contributed to the final work.\n\nFair assessment also requires attention to cultural context. A response that seems unusual in one setting may be familiar in another. Tasks based on local references can advantage participants who already know those references. Translating a test does not automatically solve the problem, because examples and expectations may carry different meanings across languages. Assessment designers must therefore review tasks with people from the communities in which they will be used.\n\nNo single method is likely to satisfy every purpose. Employers may need evidence that a person can develop a practical solution under constraints, while teachers may want to understand how a learner explores and improves ideas. A useful assessment begins by stating what kind of creative work matters in that context. It then combines suitable evidence and explains the limits of the conclusions. This approach is less convenient than publishing one universal score, but it is more honest about what can and cannot be measured.",
+      "questions": [
+        {
+          "q": "What do some creativity assessments ask participants to do?",
+          "answer": 1,
+          "choices": [
+            "Memorise a long text",
+            "Generate many uses for an ordinary object",
+            "Copy a famous painting",
+            "Complete a physical race"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What limitation do critics identify?",
+          "answer": 1,
+          "choices": [
+            "The tasks are always too expensive",
+            "They capture only a narrow part of creative ability",
+            "They measure too many different skills",
+            "They are impossible to repeat"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Why may many unusual suggestions be insufficient?",
+          "answer": 1,
+          "choices": [
+            "They are usually incorrect",
+            "They may not be developed into useful work",
+            "They require specialist equipment",
+            "They cannot be written down"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "The passage suggests that creativity is a single process that can be represented equally by one universal test.",
+          "type": "tfng",
+          "answer": 1,
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Why is a universal test unlikely to work equally well?",
+          "answer": 0,
+          "choices": [
+            "Creative work differs across contexts",
+            "All creative work is identical",
+            "Tests cannot be timed",
+            "People refuse to take tests"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "How might creativity appear in a laboratory?",
+          "answer": 0,
+          "choices": [
+            "Through a carefully designed experiment",
+            "Through stage performance",
+            "Through costume design",
+            "Through public speaking only"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What can portfolios demonstrate?",
+          "answer": 1,
+          "choices": [
+            "Only the final score",
+            "How an idea develops through drafts and revision",
+            "The cost of the project",
+            "The popularity of the student"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What is one problem with group projects as evidence?",
+          "answer": 1,
+          "choices": [
+            "They never involve feedback",
+            "They may hide individual contributions",
+            "They are always completed too quickly",
+            "They cannot be assessed"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What may influence assessors when clear criteria are absent?",
+          "type": "short",
+          "answer": "personal taste",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "What do some educators recommend?",
+          "answer": 1,
+          "choices": [
+            "One final score only",
+            "Combining several forms of evidence",
+            "Avoiding student reflection",
+            "Assessing only the first draft"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "What might a student do during a combined assessment?",
+          "answer": 0,
+          "choices": [
+            "Explain the reasoning behind a project",
+            "Avoid questions",
+            "Submit no early versions",
+            "Refuse to discuss feedback"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        },
+        {
+          "q": "Combining several forms of evidence completely removes subjectivity from assessment.",
+          "type": "tfng",
+          "answer": 1,
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "What is the central question proposed at the end?",
+          "answer": 1,
+          "choices": [
+            "Who is naturally creative?",
+            "What conditions help people produce their best work?",
+            "How can all creative tests be removed?",
+            "Why should knowledge be avoided?"
+          ],
+          "explanationUz": "Javob matndagi tegishli jumla va mazmunga asoslanadi."
+        }
+      ]
+    }
+  ]
+}
