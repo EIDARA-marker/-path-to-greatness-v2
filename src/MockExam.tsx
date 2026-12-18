@@ -58,6 +58,11 @@ const isReadingCorrect = (question: (typeof readingQuestions)[number], picked: s
   Boolean(picked) && normalizeReadingAnswer(picked) === normalizeReadingAnswer(question.answer);
 const readingOptionLabel = (question: (typeof readingQuestions)[number], value: string | undefined) =>
   question.options?.find((option) => option.value === value)?.label ?? value ?? "belgilanmagan";
+const readingWordLimit = (limit: string | null) => {
+  if (!limit) return null;
+  const match = limit.match(/(ONE|TWO|THREE)/i);
+  return match ? ({ ONE: 1, TWO: 2, THREE: 3 } as Record<string, number>)[match[1].toUpperCase()] : null;
+};
 
 const WRITING = {
   prompt:
@@ -321,6 +326,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
                 savedRef.current = false;
                 setStage("listening");
                 setSeconds(TOTAL_MINUTES * 60);
+                setReadingSeconds(READING_MINUTES * 60);
               }}
             >
               Imtihonni boshlash
@@ -547,7 +553,12 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
                     <input
                       className="mx-reading-input"
                       value={rAnswers[q.number] ?? ""}
-                      onChange={(event) => setRAnswers((prev) => ({ ...prev, [q.number]: event.target.value }))}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        const limit = readingWordLimit(q.wordLimit);
+                        if (limit && value.trim() && value.trim().split(/\s+/).length > limit) return;
+                        setRAnswers((prev) => ({ ...prev, [q.number]: value }));
+                      }}
                       placeholder={q.wordLimit ? "Javobni yozing · " + q.wordLimit : "Javobingizni yozing"}
                       autoComplete="off"
                     />
