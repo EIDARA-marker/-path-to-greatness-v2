@@ -12,8 +12,8 @@ const isReadingCorrect=(q:any,raw:string|undefined)=>{
  const accepted=Array.isArray(q.answer)?q.answer:[q.answer];
  if(q.kind==="mcq"||q.kind==="tfng"){
   return accepted.some((answer:any)=>{
-   const target=typeof answer==="number"||/^\\d+$/.test(String(answer))?q.choices?.[Number(answer)]??String(answer):String(answer);
-   const selected=q.kind==="mcq"&&/^\\d+$/.test(picked)?q.choices?.[Number(picked)]??picked:picked;
+   const target=typeof answer==="number"||/^\d+$/.test(String(answer))?q.choices?.[Number(answer)]??String(answer):String(answer);
+   const selected=q.kind==="mcq"&&/^\d+$/.test(picked)?q.choices?.[Number(picked)]??picked:picked;
    return clean(selected)===clean(target)||String(answer)===picked;
   });
  }
