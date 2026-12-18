@@ -3,7 +3,7 @@ import fs from "node:fs";
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../src/data/${name}`, import.meta.url), "utf8"));
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
-const wordCount = (text) => String(text ?? "").trim().split(/\\s+/).filter(Boolean).length;
+const wordCount = (text) => String(text ?? "").trim().split(/\s+/).filter(Boolean).length;
 const validatePaper = (name, paper, expectedCounts, total, duration = 60) => {
   const parts = paper.parts ?? [];
   const counts = parts.map((part) => (part.items ?? part.questions ?? []).length);
