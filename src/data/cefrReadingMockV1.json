@@ -449,13 +449,8 @@
         {
           "q": "How can a short break help someone working on a difficult task?",
           "answer": "It helps them return with a clearer view",
-          "choices": [
-            "Rapid responses",
-            "Careful planning",
-            "Long-term memory",
-            "Group discussion"
-          ],
-          "explanationUz": "Qisqa tanaffusdan keyin odam murakkab vazifaga aniqroq fikr bilan qaytishi mumkin."
+          "explanationUz": "Qisqa tanaffusdan keyin odam murakkab vazifaga aniqroq fikr bilan qaytishi mumkin.",
+          "type": "short"
         }
       ]
     }
