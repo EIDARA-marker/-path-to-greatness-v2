@@ -2,174 +2,6 @@
   "note": "Original exam-style practice questions and prompts, not copied from proprietary live tests.",
   "items": [
     {
-      "type": "reading",
-      "id": "read-a2-01",
-      "level": "A2",
-      "title": "A New Routine",
-      "passage": "Maya started a new routine last month. She walks to school three days a week and reads for twenty minutes before bed. At first, she found it difficult to stop using her phone in the evening. Now she keeps it in another room, so she can focus. She says she sleeps better and feels more prepared for her lessons.",
-      "questions": [
-        {
-          "q": "When did Maya start her routine?",
-          "choices": [
-            "Last week",
-            "Last month",
-            "Last year",
-            "Yesterday"
-          ],
-          "answer": 1,
-          "explanationUz": "Matnda last month deyiladi."
-        },
-        {
-          "q": "What does Maya do before bed?",
-          "choices": [
-            "Watches a film",
-            "Studies with friends",
-            "Reads for twenty minutes",
-            "Exercises"
-          ],
-          "answer": 2,
-          "explanationUz": "She reads for twenty minutes before bed."
-        },
-        {
-          "q": "Why does she keep her phone in another room?",
-          "choices": [
-            "To charge it",
-            "To focus better",
-            "To call her friends",
-            "To listen to music"
-          ],
-          "answer": 1,
-          "explanationUz": "Telefonni boshqa xonada qoldirish diqqati jamlanishiga yordam beradi."
-        }
-      ]
-    },
-    {
-      "type": "reading",
-      "id": "read-b1-01",
-      "level": "B1",
-      "title": "The Community Garden",
-      "passage": "When an unused piece of land in their neighborhood became a community garden, residents had different expectations. Some wanted fresh vegetables, while others hoped to meet their neighbors. After six months, the project had achieved both goals. People shared tools and advice, and children learned how plants grow. The organizers now plan to add a small outdoor library, although they need permission from the local council first.",
-      "questions": [
-        {
-          "q": "What was the land used for before?",
-          "choices": [
-            "A playground",
-            "A library",
-            "Nothing; it was unused",
-            "A market"
-          ],
-          "answer": 2,
-          "explanationUz": "It was an unused piece of land."
-        },
-        {
-          "q": "What was one result of the project?",
-          "choices": [
-            "Residents moved away",
-            "People met and shared skills",
-            "The council closed it",
-            "Children stopped visiting"
-          ],
-          "answer": 1,
-          "explanationUz": "Residents shared tools, advice and connected with each other."
-        },
-        {
-          "q": "What must organizers do before adding a library?",
-          "choices": [
-            "Buy new plants",
-            "Hire teachers",
-            "Get council permission",
-            "Build a fence"
-          ],
-          "answer": 2,
-          "explanationUz": "Permission from local council is needed."
-        }
-      ]
-    },
-    {
-      "type": "reading",
-      "id": "read-b2-01",
-      "level": "B2",
-      "title": "Rethinking Public Transport",
-      "passage": "Cities often respond to traffic congestion by widening roads, yet this can encourage more people to drive. A growing number of planners instead focus on reliable public transport, safe cycling routes and walkable neighborhoods. These changes do not happen overnight: residents may need time to adjust, and funding decisions can be controversial. However, when transport options are convenient and connected, people are more likely to leave their cars at home.",
-      "questions": [
-        {
-          "q": "What unintended effect can road widening have?",
-          "choices": [
-            "Fewer buses",
-            "More driving",
-            "Lower fares",
-            "Safer walking"
-          ],
-          "answer": 1,
-          "explanationUz": "Road expansion may encourage increased car use."
-        },
-        {
-          "q": "Which approach is favored by many planners?",
-          "choices": [
-            "More parking only",
-            "Removing all transport",
-            "Integrated transit and active travel",
-            "Wider roads everywhere"
-          ],
-          "answer": 2,
-          "explanationUz": "They favor connected transit, cycling and walkability."
-        },
-        {
-          "q": "What can make these changes difficult?",
-          "choices": [
-            "No residents",
-            "Adjustment time and contested funding",
-            "Too many bicycles",
-            "Weather only"
-          ],
-          "answer": 1,
-          "explanationUz": "The passage mentions adjustment and funding challenges."
-        }
-      ]
-    },
-    {
-      "type": "reading",
-      "id": "read-c1-01",
-      "level": "C1",
-      "title": "The Value of Deliberate Attention",
-      "passage": "In an environment engineered to reward rapid responses, sustained attention can appear inefficient. Yet complex tasks frequently demand the opposite: the willingness to remain with an unfamiliar problem long enough for its structure to emerge. This is not merely a matter of avoiding distraction. It involves selecting what deserves attention, tolerating uncertainty, and revising an initial interpretation when evidence contradicts it. The capacity to do so may be less visible than speed, but it is central to thoughtful decision-making.",
-      "questions": [
-        {
-          "q": "What is the central claim?",
-          "choices": [
-            "Speed is always harmful",
-            "Deep attention remains essential for complex tasks",
-            "Uncertainty should be avoided",
-            "Every task needs the same method"
-          ],
-          "answer": 1,
-          "explanationUz": "Murakkab vazifalarda davomli, chuqur e’tibor muhim."
-        },
-        {
-          "q": "What does 'tolerating uncertainty' imply here?",
-          "choices": [
-            "Refusing new evidence",
-            "Accepting that understanding may not be immediate",
-            "Making random guesses",
-            "Avoiding difficult tasks"
-          ],
-          "answer": 1,
-          "explanationUz": "Natija darhol aniq bo‘lmasa ham o‘rganishni davom ettirish."
-        },
-        {
-          "q": "The author contrasts sustained attention with…",
-          "choices": [
-            "Careful planning",
-            "Rapid responses",
-            "Evidence",
-            "Decision making"
-          ],
-          "answer": 1,
-          "explanationUz": "Matn tez javob berish odati bilan chuqur e’tiborni solishtiradi."
-        }
-      ]
-    },
-    {
       "type": "speaking",
       "id": "speak-a2-01",
       "level": "A2",
@@ -295,6 +127,388 @@
         "Critical evaluation",
         "Cohesion",
         "Academic vocabulary and grammar"
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "read-a2-02",
+      "level": "A2",
+      "title": "Part 1 · A New Library Service",
+      "partLabel": "PART 1 · ONE-WORD GAP FILL",
+      "passage": "A NEW LIBRARY SERVICE\n\nLast spring, the town library started a new service for people who find it difficult to visit the building. Residents can order books by telephone or through a simple online form. A team of volunteers then delivers the books to their homes. The service is especially useful for older people and for residents who are recovering from illness.\n\nAt first, the volunteers used cars, but the library later bought two electric bicycles. They are cheaper to run and can travel along narrow streets. Each delivery takes place on a Tuesday or Thursday, and readers can keep a book for three weeks before returning it.\n\nThe library has also introduced free Saturday workshops. Children can listen to stories, while adults can learn basic computer skills. The manager hopes that these activities will help more people feel welcome. Next year, the library plans to add a small collection of books in other languages.",
+      "questions": [
+        {
+          "kind": "gap",
+          "q": "Residents can order books by phone or by using an online ______.",
+          "answer": "form",
+          "explanationUz": "Matnda 'simple online form' deyiladi."
+        },
+        {
+          "kind": "gap",
+          "q": "A team of ______ delivers the books to people's homes.",
+          "answer": "volunteers",
+          "explanationUz": "Kitoblarni ko‘ngillilar yetkazib beradi."
+        },
+        {
+          "kind": "gap",
+          "q": "The library bought two electric ______ for deliveries.",
+          "answer": "bicycles",
+          "explanationUz": "Matnda electric bicycles deb yozilgan."
+        },
+        {
+          "kind": "gap",
+          "q": "Readers can keep each book for three ______.",
+          "answer": "weeks",
+          "explanationUz": "Kitobni uch hafta saqlash mumkin."
+        },
+        {
+          "kind": "gap",
+          "q": "The free workshops take place on ______.",
+          "answer": "Saturday",
+          "explanationUz": "Mashg‘ulotlar Saturday kuni o‘tkaziladi."
+        },
+        {
+          "kind": "gap",
+          "q": "Next year, the library hopes to add books in other ______.",
+          "answer": "languages",
+          "explanationUz": "Kutubxona boshqa tillardagi kitoblarni qo‘shmoqchi."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "read-b1-02",
+      "level": "B1",
+      "title": "Part 2 · Community Activities",
+      "partLabel": "PART 2 · MATCHING SHORT TEXTS",
+      "optionsTitle": "Which activity is suitable? Choose A–J. There are TWO extra options.",
+      "options": [
+        {
+          "key": "A",
+          "text": "You want to practise speaking another language after work."
+        },
+        {
+          "key": "B",
+          "text": "You need help repairing a bicycle at a low cost."
+        },
+        {
+          "key": "C",
+          "text": "You would like to volunteer with primary-school children."
+        },
+        {
+          "key": "D",
+          "text": "You are interested in the history of your town."
+        },
+        {
+          "key": "E",
+          "text": "You want to try walking outdoors with a beginner-friendly group."
+        },
+        {
+          "key": "F",
+          "text": "You would like to exchange books you have already read."
+        },
+        {
+          "key": "G",
+          "text": "You want practical ideas for preparing healthy meals."
+        },
+        {
+          "key": "H",
+          "text": "You are interested in learning how to take better photographs."
+        },
+        {
+          "key": "I",
+          "text": "You need a quiet place to practise a musical instrument."
+        },
+        {
+          "key": "J",
+          "text": "You are looking for an advanced swimming course."
+        }
+      ],
+      "texts": [
+        {
+          "key": "1",
+          "title": "Town Heritage Walks",
+          "body": "Join a guide every Saturday morning to explore the old streets, former factories and buildings that shaped our town. Each walk focuses on a different period. No special equipment is needed, and the guide welcomes questions from visitors."
+        },
+        {
+          "key": "2",
+          "title": "Language Café",
+          "body": "Our friendly group meets on Wednesday evenings in the community centre. Members practise English, Spanish and other languages in small groups. You do not need to be fluent: the aim is to build confidence through relaxed conversation."
+        },
+        {
+          "key": "3",
+          "title": "Bike Repair Corner",
+          "body": "Bring your bicycle to the market square on the first Sunday of each month. Volunteers can help with simple repairs, explain how to look after your brakes and tyres, and show you how to make basic adjustments. Parts are charged at cost price."
+        },
+        {
+          "key": "4",
+          "title": "First Steps Walking Club",
+          "body": "Would you like to spend more time outside? Our group follows easy paths beside the river and through local parks. Routes are short, there are regular breaks, and new walkers are always welcome."
+        },
+        {
+          "key": "5",
+          "title": "Reading Buddies",
+          "body": "We are looking for volunteers to read stories with children aged six to ten at the local primary school. Sessions take place once a week after lessons. Training and books are provided, so previous teaching experience is not necessary."
+        },
+        {
+          "key": "6",
+          "title": "Healthy Kitchen Sessions",
+          "body": "A local nutrition teacher demonstrates simple meals that use affordable ingredients. Participants learn how to plan a weekly menu, read food labels and prepare balanced lunches. Everyone receives a collection of recipes to take home."
+        },
+        {
+          "key": "7",
+          "title": "Book Swap Saturday",
+          "body": "Bring up to five books that you have finished and exchange them for something new. The event is free, and books are arranged by topic so that visitors can quickly find a story or subject they enjoy."
+        },
+        {
+          "key": "8",
+          "title": "Photography for Everyone",
+          "body": "This six-week course introduces camera settings, light and composition. Learners practise in the park and review their pictures together. You can use a phone or a camera, and beginners do not need previous experience."
+        }
+      ],
+      "questions": [
+        {
+          "kind": "matching",
+          "q": "Which activity takes place in the evening and helps people practise languages?",
+          "answer": "A",
+          "explanationUz": "Language Café chorshanba kuni kechqurun bo‘ladi."
+        },
+        {
+          "kind": "matching",
+          "q": "Where can someone get affordable help with a bicycle?",
+          "answer": "B",
+          "explanationUz": "Bike Repair Corner ehtiyot qismlarni tannarxda beradi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which activity needs volunteers to support young learners?",
+          "answer": "C",
+          "explanationUz": "Reading Buddies boshlang‘ich sinf bolalari bilan ishlaydi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which event introduces visitors to important local buildings?",
+          "answer": "D",
+          "explanationUz": "Town Heritage Walks shahar tarixiy binolarini ko‘rsatadi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which group is suitable for someone new to outdoor walking?",
+          "answer": "E",
+          "explanationUz": "First Steps Walking Club qisqa va oson yo‘nalishlardan foydalanadi."
+        },
+        {
+          "kind": "matching",
+          "q": "Where can people exchange books they have finished reading?",
+          "answer": "F",
+          "explanationUz": "Book Swap Saturday kitob almashtirish tadbiridir."
+        },
+        {
+          "kind": "matching",
+          "q": "Which session teaches people to prepare balanced food?",
+          "answer": "G",
+          "explanationUz": "Healthy Kitchen Sessions foydali ovqat tayyorlashni o‘rgatadi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which course teaches photography skills to beginners?",
+          "answer": "H",
+          "explanationUz": "Photography for Everyone yangi boshlovchilar uchun."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "read-b2-02",
+      "level": "B2",
+      "title": "Part 3 · Rethinking Public Spaces",
+      "partLabel": "PART 3 · MATCHING HEADINGS",
+      "optionsTitle": "List of Headings",
+      "options": [
+        {
+          "key": "A",
+          "text": "Why a successful project needs local knowledge"
+        },
+        {
+          "key": "B",
+          "text": "The danger of measuring success too quickly"
+        },
+        {
+          "key": "C",
+          "text": "A shift from decoration to everyday usefulness"
+        },
+        {
+          "key": "D",
+          "text": "How small changes can influence public health"
+        },
+        {
+          "key": "E",
+          "text": "The challenge of keeping improvements affordable"
+        },
+        {
+          "key": "F",
+          "text": "Designing spaces for different ages and abilities"
+        },
+        {
+          "key": "G",
+          "text": "Why some popular ideas fail after opening"
+        },
+        {
+          "key": "H",
+          "text": "The value of long-term maintenance"
+        }
+      ],
+      "passage": "RETHINKING PUBLIC SPACES\n\nParagraph 1\nFor many years, city improvement projects concentrated on making public squares look attractive. New paving, fountains and sculptures were often treated as signs of progress. More recently, planners have begun to ask a different question: how do people actually use these places every day? A square that looks impressive in photographs may remain empty if it offers little shade, seating or protection from traffic. The focus is gradually moving towards practical value rather than appearance alone.\n\nParagraph 2\nA public space rarely serves only one type of visitor. Older residents may need benches at regular intervals, parents may look for safe areas where children can play, and teenagers may want somewhere to meet without having to buy anything. People with limited mobility also need smooth paths and accessible entrances. Designers who consider these different needs from the beginning are more likely to create places that remain useful throughout the day.\n\nParagraph 3\nThe same design cannot simply be copied from one neighbourhood to another. A market square near a busy station has different demands from a small park beside apartment buildings. Local residents can explain when a place is crowded, which routes feel unsafe and what facilities are missing. Their knowledge may reveal problems that are not obvious from maps or short visits. Consultation is therefore most valuable when it begins before the main decisions have already been made.\n\nParagraph 4\nEven a well-designed space can become disappointing if it is not cared for. Broken lights, damaged play equipment and overflowing bins quickly discourage visitors. Some councils spend most of their budget on construction and leave too little for regular repairs. Others create maintenance plans before work begins, identifying who will inspect equipment, clean the area and pay for replacement parts. These less visible decisions often determine whether a project succeeds over time.\n\nParagraph 5\nPublic spaces can affect health in ways that are not always immediately visible. A pleasant walking route may encourage residents to be more active, while trees and planted areas can provide shade during hot weather. Places where neighbours meet may also reduce social isolation. However, these benefits take time to appear. Counting visitors during the first month cannot show whether people have changed their habits or whether the space has become part of everyday life.\n\nParagraph 6\nFinally, improvements must be affordable to build and operate. Expensive materials may look impressive but require specialist repairs. Simple local materials can sometimes be easier to replace and may reflect the character of the area more naturally. The best solution is not necessarily the cheapest at the beginning; planners need to compare the full cost over many years, including energy, cleaning and maintenance.",
+      "questions": [
+        {
+          "kind": "heading",
+          "q": "Paragraph 1",
+          "answer": "C",
+          "explanationUz": "Birinchi paragraf tashqi ko‘rinishdan kundalik foydalilikka o‘tishni tushuntiradi."
+        },
+        {
+          "kind": "heading",
+          "q": "Paragraph 2",
+          "answer": "F",
+          "explanationUz": "Ikkinchi paragraf turli yosh va imkoniyatdagi odamlar ehtiyojlarini ko‘rib chiqadi."
+        },
+        {
+          "kind": "heading",
+          "q": "Paragraph 3",
+          "answer": "A",
+          "explanationUz": "Uchinchi paragraf mahalliy aholining tajribasi va bilimiga urg‘u beradi."
+        },
+        {
+          "kind": "heading",
+          "q": "Paragraph 4",
+          "answer": "H",
+          "explanationUz": "To‘rtinchi paragraf uzoq muddatli parvarish va ta’mirlash haqida."
+        },
+        {
+          "kind": "heading",
+          "q": "Paragraph 5",
+          "answer": "B",
+          "explanationUz": "Beshinchi paragraf natijani juda erta o‘lchash noto‘g‘ri bo‘lishini aytadi."
+        },
+        {
+          "kind": "heading",
+          "q": "Paragraph 6",
+          "answer": "E",
+          "explanationUz": "Oltinchi paragraf loyihalarning uzoq muddatli xarajatlarini muhokama qiladi."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "id": "read-c1-02",
+      "level": "C1",
+      "title": "Part 4 · The Hidden Value of Urban Trees",
+      "partLabel": "PART 4 · DETAILED COMPREHENSION",
+      "passage": "THE HIDDEN VALUE OF URBAN TREES\n\nUrban trees are often discussed as attractive features of a city, yet their most important contributions are functional rather than decorative. A mature tree can intercept rainfall, provide shade and influence the temperature of nearby buildings. During periods of extreme heat, these effects can make streets more comfortable for pedestrians and reduce the demand for indoor cooling. The benefits, however, depend on the location, species and condition of the trees rather than simply on the number planted.\n\nCity authorities have increasingly used satellite images and street-level surveys to estimate tree cover. Such measurements can reveal districts with very little shade, but they do not always show who benefits from the existing trees. A large park may raise the average tree-cover figure for an entire district while leaving residents in nearby streets exposed to heat. Researchers therefore argue that measurements should be examined at a neighbourhood scale and compared with information about population density, age and access to public space.\n\nChoosing suitable species presents another challenge. Trees that grow quickly may provide shade sooner, but some require large amounts of water or have roots that damage pavements. Species that tolerate local conditions may survive longer, even if their early growth is slower. Experts also recommend planting a mixture of species. If every street contains the same type of tree, a single disease or pest can cause widespread damage. Diversity is therefore a form of protection, not merely an aesthetic preference.\n\nThe way trees are maintained is equally important. Newly planted trees need water and protection while their roots become established. In some cities, planting campaigns receive public attention, whereas routine care attracts less interest and funding. As a result, young trees may die before they provide meaningful shade. Long-term programmes assign responsibility for watering, inspection and replacement, and they involve residents who can report damage. This approach treats urban trees as infrastructure that requires continuous investment.\n\nThere are also social questions. Tree-planting projects can improve neglected streets, but rising property values may make those areas less affordable for existing residents. This possibility does not mean that greening should be avoided. Instead, housing policies and community consultation need to be considered alongside environmental plans. A project is more likely to be fair when residents help shape it and can continue to benefit from the improvements.\n\nUltimately, the success of an urban forestry programme cannot be judged by the number of saplings planted in a single year. Authorities need to examine survival rates, the distribution of shade, changes in local temperatures and the experiences of residents. These indicators take longer to collect, but they provide a more accurate picture of whether investment is improving daily life. Urban trees are not a quick solution to every environmental problem; they are a long-term public resource whose value depends on careful planning.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "q": "What is the main point of the opening paragraph?",
+          "choices": [
+            "Trees are mainly valuable because they improve the appearance of streets.",
+            "The benefits of trees depend on more than the number planted.",
+            "All tree species provide identical cooling effects.",
+            "Indoor cooling should replace street planting."
+          ],
+          "answer": 1,
+          "explanationUz": "Matn daraxt foydasi joylashuvi, turi va holatiga bog‘liqligini ta’kidlaydi."
+        },
+        {
+          "kind": "mcq",
+          "q": "Why can district-wide tree-cover figures be misleading?",
+          "choices": [
+            "Satellite images cannot identify any trees.",
+            "Large parks can hide the lack of shade on residential streets.",
+            "Researchers refuse to compare different districts.",
+            "Tree cover is unrelated to population density."
+          ],
+          "answer": 1,
+          "explanationUz": "Katta park umumiy ko‘rsatkichni oshirishi, ammo yaqin ko‘chalarda soya bo‘lmasligi mumkin."
+        },
+        {
+          "kind": "mcq",
+          "q": "Why do experts recommend planting a mixture of tree species?",
+          "choices": [
+            "It makes all trees grow at the same speed.",
+            "It removes the need for maintenance.",
+            "It reduces the risk of widespread damage from one pest or disease.",
+            "It guarantees that pavements will not be damaged."
+          ],
+          "answer": 2,
+          "explanationUz": "Turli turlar bitta kasallik yoki zararkunanda butun hududga zarar yetkazish xavfini kamaytiradi."
+        },
+        {
+          "kind": "mcq",
+          "q": "What concern is raised about successful greening projects?",
+          "choices": [
+            "They may contribute to higher housing costs for existing residents.",
+            "They always reduce public transport use.",
+            "They prevent residents from taking part in planning.",
+            "They make all nearby parks less accessible."
+          ],
+          "answer": 0,
+          "explanationUz": "Yashil hududlar yaxshilanganda uy-joy narxlari oshib, ayrim aholi ko‘chishga majbur bo‘lishi mumkin."
+        },
+        {
+          "kind": "tfng",
+          "q": "The number of trees planted in one year is enough to measure the success of a programme.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanationUz": "Yakuniy paragrafda faqat ko‘chat soni yetarli emasligi aytiladi."
+        },
+        {
+          "kind": "tfng",
+          "q": "All fast-growing tree species require more water than slower-growing species.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanationUz": "Matnda ayrim tez o‘sadigan daraxtlar ko‘p suv talab qilishi aytiladi, lekin barchasi haqida umumiy qoida berilmagan."
+        },
+        {
+          "kind": "tfng",
+          "q": "The passage suggests that residents can help report damage to newly planted trees.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanationUz": "Parvarish dasturida aholiga zarar haqida xabar berish roli berilgan."
+        },
+        {
+          "kind": "tfng",
+          "q": "The author believes that urban trees can solve every environmental problem.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanationUz": "Yakuniy jumlada daraxtlar har bir ekologik muammoga tezkor yechim emasligi aytiladi."
+        },
+        {
+          "kind": "tfng",
+          "q": "The passage gives an exact figure for the percentage of urban land that should be covered by trees.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanationUz": "Matnda bunday aniq foiz ko‘rsatilmagan."
+        }
       ]
     }
   ]
