@@ -7,6 +7,8 @@ import mock8 from "./data/readingMocks8.json";
 import mock9 from "./data/readingMocks9.json";
 import mock10 from "./data/readingMocks10.json";
 import ieltsReadingMock from "./data/ieltsReadingMock.json";
+import cefrReadingMockV1 from "./data/cefrReadingMockV1.json";
+import ieltsAcademicReadingV1 from "./data/ieltsAcademicReadingV1.json";
 import "./reading-exam.css";
 import {logMistake} from "./lib/mistakes";
 import {saveReadingAttempt} from "./lib/progress";
@@ -38,7 +40,48 @@ const ieltsAcademicMock: ExamMock = {
   };
  })
 };
-const mocks=[mock5,mock6,mock7,mock8,mock9,mock10,ieltsAcademicMock] as unknown as ExamMock[];
+
+const choiceLetter=(index:number)=>String.fromCharCode(65+index);
+const cefrDatabaseMock: ExamMock = {
+ id:"cefr-database-v1",
+ title:"CEFR Multilevel · Full Reading v1",
+ durationMin:60,
+ parts:cefrReadingMockV1.parts.map(part=>{
+  const heading=part.questions.find(q=>q.type==="headings");
+  const offset=cefrReadingMockV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
+  return {
+   number:part.part,title:part.title,instruction:"Read the text and answer all questions in this part.",passage:part.passage,
+   optionsTitle:heading?"List of headings":undefined,
+   options:heading?.choices?.map((text,index)=>({key:choiceLetter(index),text})),
+   items:part.questions.map((q,index)=>{
+    const type=q.type??(q.choices?.length?"mcq":"short");
+    const kind=(type==="short"?"gap":type==="tfng"?"tfng":type==="matching"||type==="headings"?"letter":"mcq") as ExamItem["kind"];
+    const answer=type==="short"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
+    const choices=type==="mcq"||type==="tfng"?q.choices:type==="matching"?q.choices:type==="headings"?q.choices?.map((_,i)=>choiceLetter(i)):undefined;
+    return {n:offset+index+1,kind,text:q.q,choices,answer};
+   })
+  };
+ })
+};
+const ieltsAcademicDatabaseMock: ExamMock = {
+ id:"ielts-academic-v1",
+ title:"IELTS Academic · Full Reading v1",
+ durationMin:60,
+ parts:ieltsAcademicReadingV1.parts.map(part=>{
+  const offset=ieltsAcademicReadingV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
+  return {
+   number:part.part,title:part.title,instruction:"Read the passage and answer all questions in this section.",passage:part.passage,
+   items:part.questions.map((q,index)=>{
+    const type=q.type??(q.choices?.length?"mcq":"short");
+    const kind=(type==="short"?"gap":type==="tfng"?"tfng":"mcq") as ExamItem["kind"];
+    const answer=type==="short"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
+    const choices=type==="short"?undefined:q.choices;
+    return {n:offset+index+1,kind,text:q.q,choices,answer};
+   })
+  };
+ })
+};
+const mocks=[mock5,mock6,mock7,mock8,mock9,mock10,cefrDatabaseMock,ieltsAcademicDatabaseMock,ieltsAcademicMock] as unknown as ExamMock[];
 const SkillsPractice=lazy(()=>import("./SkillsPractice"));
 const norm=(value:string)=>String(value??"").toLowerCase().replace(/\bnot given\b/g,"no information").replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
 const isCorrect=(item:ExamItem,value:string|undefined)=>{
@@ -199,7 +242,6 @@ export default function ReadingExam({onBack}:Props){
 
    {part.options&&<div className="rex-options-letter"><b>{part.optionsTitle??"List of Headings"}</b>{part.options.map(o=><div key={o.key}><span>{o.key}</span>{o.text}</div>)}</div>}
 
-   {part.options?.length>0&&<div className="rex-shared-options"><b>{part.optionsTitle??"Options"}</b>{part.options.map(option=><div key={option.key}><strong>{option.key}</strong><span>{option.text}</span></div>)}</div>}
     {part.passage&&<article className="rex-passage">{part.passage.split("\n").filter(Boolean).map((line,index)=><p key={index}>{line}</p>)}</article>}
 
    {part.texts&&<div className="rex-texts">{part.texts.map(text=><div key={text.key}><b>{text.key}. {text.title}</b><p>{text.body}</p></div>)}</div>}
