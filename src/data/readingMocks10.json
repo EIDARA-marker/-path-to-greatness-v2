@@ -287,7 +287,7 @@
       "number": 3,
       "title": "Sarlavhalarni tanlash",
       "instruction": "Read the text about memory and choose the correct heading for each paragraph (15–20) from the list of headings below. There are more headings than paragraphs.",
-      "optionsTitle": "Headings A–J",
+      "optionsTitle": "List of Headings A–H (two extra headings)",
       "options": [
         {
           "key": "A",
@@ -320,14 +320,6 @@
         {
           "key": "H",
           "text": "Testing yourself instead of rereading"
-        },
-        {
-          "key": "I",
-          "text": "The role of music in learning"
-        },
-        {
-          "key": "J",
-          "text": "Why memories change over time"
         }
       ],
       "passage": "HOW MEMORY WORKS\n15. Psychologists divide memory into two broad types. Short-term memory holds a small amount of information for a few seconds, while long-term memory can store facts and experiences for years. The two systems work together whenever we read or listen. Short-term memory is useful for holding a telephone number or following a brief instruction, but it has limited capacity. Long-term memory is more flexible and can preserve information for many years. Researchers study how the brain transfers information between these systems, although the process is complex and depends on attention, repetition and the meaning of what is learned. \n16. Short-term memory is surprisingly small. Most people can keep only about seven items in mind at once, and without repetition the information disappears in less than half a minute. The number of items people can remember varies depending on how the information is presented. Grouping separate details into meaningful units can make them easier to hold in mind. For example, a sequence of letters may be difficult to remember individually but easier when it forms a familiar abbreviation. This technique is often called chunking. \n17. Sleep is not a passive state. During deep sleep the brain replays the events of the day and moves important information into long-term storage, which is why students who sleep well remember more. During sleep, the brain remains active and different stages are associated with different patterns of activity. Researchers believe that these processes help organise experiences and strengthen some memories. Sleep also supports attention the following day, which can influence how effectively new information is learned in lessons or during independent study. \n18. Stress can help or harm memory. A little pressure improves attention, but very high levels of the hormone cortisol make it hard to concentrate and to recall what we have learned. The relationship between stress and memory is not simple. A manageable level of pressure may help someone focus on a task, while prolonged or intense stress can interfere with concentration. The effect depends on the person and the situation. Researchers therefore examine both the timing and the level of stress when studying learning performance. \n19. One of the most effective study methods is to test yourself. Reading a chapter again feels easy, but the effort of answering questions without looking creates much stronger memories. Testing yourself can reveal which ideas you understand and which still need practice. It also requires the brain to retrieve information rather than simply recognise it on a page. Learners can use short quizzes, flashcards or practice explanations to check their knowledge. Reviewing mistakes afterwards helps them decide what to study again. \n20. Forgetting is not always a failure. The brain removes details that are no longer useful, which helps us focus on what matters and adapt to new situations. Forgetting allows the brain to prioritise information. If every detail of every experience remained equally accessible, it would be harder to identify what matters in a new situation. Researchers distinguish between losing information and having difficulty retrieving it. Sometimes a memory seems unavailable but can return when a useful reminder or context is provided. Memory researchers use experiments and brain imaging to examine these processes. Their findings are discussed in education because they may help teachers design lessons that support attention and recall. However, memory is affected by many factors, and results from one experiment should be interpreted carefully.",
@@ -344,9 +336,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "E"
         },
@@ -362,9 +352,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "B"
         },
@@ -380,9 +368,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "A"
         },
@@ -398,9 +384,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "D"
         },
@@ -416,9 +400,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "H"
         },
@@ -434,9 +416,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "G"
         }
