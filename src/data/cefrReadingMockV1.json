@@ -58,7 +58,10 @@
           "explanationUz": "Javob matndagi dalilga asoslanadi.",
           "wordLimit": "ONE WORD"
         }
-      ]
+      ],
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
     },
     {
       "part": 2,
@@ -294,7 +297,8 @@
           "title": "Music Room",
           "body": "Beginners can hire a musical instrument for one week before deciding whether to buy it. A deposit is required and returned when the instrument is brought back in good condition. Staff can explain how to care for each instrument."
         }
-      ]
+      ],
+      "passage": ""
     },
     {
       "part": 3,
@@ -398,7 +402,10 @@
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         }
-      ]
+      ],
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
     },
     {
       "part": 4,
@@ -509,7 +516,10 @@
           ],
           "explanationUz": "Javob matndagi dalilga asoslanadi."
         }
-      ]
+      ],
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
     },
     {
       "part": 5,
@@ -570,7 +580,10 @@
           "explanationUz": "Qisqa tanaffusdan so‘ng murakkab vazifaga aniqroq fikr bilan qaytish mumkin."
         }
       ],
-      "instruction": "Read the passage. For questions 30–33, complete the summary using ONE WORD from the passage. For questions 34–35, choose the correct answer A, B, C or D."
+      "instruction": "Read the passage. For questions 30–33, complete the summary using ONE WORD from the passage. For questions 34–35, choose the correct answer A, B, C or D.",
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
     }
   ]
 }
