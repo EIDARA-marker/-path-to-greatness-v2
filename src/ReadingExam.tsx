@@ -52,7 +52,7 @@ const ieltsGeneralMock: ExamMock = {
  parts:ieltsGeneralReadingV1.parts.map(part=>{
   const offset=ieltsGeneralReadingV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
   return {
-   number:part.part,title:part.title,instruction:"Read the texts and answer all questions in this section.",passage:part.passage,
+   number:part.part,title:part.title,instruction:"Read the texts and answer all questions in this section.",
    passage:part.part===3?part.passage:undefined,
    texts:part.part===1
     ?part.passage.split(/\n\s*\n/).filter(Boolean).reduce((groups,paragraph,index)=>{
