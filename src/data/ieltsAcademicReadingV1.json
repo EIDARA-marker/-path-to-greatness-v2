@@ -102,7 +102,8 @@
           "type": "short",
           "answer": "qualified professionals",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "NO MORE THAN TWO WORDS"
         },
         {
           "q": "What do organisers say is the main aim?",
@@ -248,7 +249,8 @@
           "type": "short",
           "answer": "storm water",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "NO MORE THAN TWO WORDS"
         },
         {
           "q": "How have some cities demonstrated possible benefits?",
@@ -405,7 +407,8 @@
           "type": "short",
           "answer": "personal taste",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "NO MORE THAN TWO WORDS"
         },
         {
           "q": "What do some educators recommend?",
