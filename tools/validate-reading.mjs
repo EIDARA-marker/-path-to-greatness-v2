@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import assert from "node:assert/strict";
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../src/data/${name}`, import.meta.url), "utf8"));
 const failures = [];
@@ -25,6 +24,9 @@ const validatePaper = (name, paper, expectedCounts, total, duration = 60) => {
       }
       if (q.type === "short" && name.includes("IELTS Academic")) {
         check(Boolean(q.wordLimit), `${name} Q${questionIndex + 1}: short answer has no word limit`);
+      }
+      if (q.type === "short" && name === "CEFR Multilevel") {
+        check(Boolean(q.wordLimit), name + " Q" + (questionIndex + 1) + ": gap has no word limit");
       }
       if (!prompt) failures.push(`${name} Q${questionIndex + 1}: missing prompt`);
     }
@@ -54,6 +56,8 @@ for (const task of practice) {
   check(new Set(prompts).size === prompts.length, `${task.title}: duplicate question prompt`);
   for (const [index, q] of task.questions.entries()) {
     check(q.answer !== undefined && q.answer !== null && String(q.answer).trim() !== "", `${task.title} Q${index + 1}: missing answer key`);
+    if (q.kind === "mcq") check((q.choices?.length ?? 0) >= 2, task.title + " Q" + (index + 1) + ": MCQ has no choices");
+    if (q.kind === "gap") check(Boolean(q.wordLimit), task.title + " Q" + (index + 1) + ": gap has no word limit");
   }
 }
 
