@@ -16,7 +16,7 @@ export type ExamMock={id:string;title:string;durationMin:number;parts:ExamPart[]
 
 const mocks=[mock5,mock6,mock7,mock8,mock9,mock10] as unknown as ExamMock[];
 const SkillsPractice=lazy(()=>import("./SkillsPractice"));
-const norm=(value:string)=>String(value??"").toLowerCase().replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
+const norm=(value:string)=>String(value??"").toLowerCase().replace(/\bnot given\b/g,"no information").replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
 const isCorrect=(item:ExamItem,value:string|undefined)=>{
   if(!value)return false;
   const accepted=String(item.answer).split("|").map(norm);
@@ -187,7 +187,7 @@ export default function ReadingExam({onBack}:Props){
       })}
      </div>}
      {item.kind==="tfng"&&<div className="rex-tfng">
-      {(item.choices??["True","False","Not Given"]).map(choice=><button key={choice} className={answers[item.n]===choice?"chosen":""} onClick={()=>setAnswers(a=>({...a,[item.n]:choice}))}>{choice}</button>)}
+      {(item.choices??["True","False","No Information"]).map(choice=><button key={choice} className={answers[item.n]===choice?"chosen":""} onClick={()=>setAnswers(a=>({...a,[item.n]:choice}))}>{choice}</button>)}
      </div>}
     </div>)}
    </div>
