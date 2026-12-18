@@ -10,9 +10,16 @@ const isReadingCorrect=(q:any,raw:string|undefined)=>{
  const picked=String(raw??"").startsWith("text:")?String(raw).slice(5):String(raw??"");
  if(!picked.trim())return false;
  const accepted=Array.isArray(q.answer)?q.answer:[q.answer];
- if(q.kind==="mcq")return accepted.some((answer:any)=>String(answer)===picked||clean(picked)===clean(q.choices?.[Number(picked)]??String(answer)));
+ if(q.kind==="mcq"||q.kind==="tfng"){
+  return accepted.some((answer:any)=>{
+   const target=typeof answer==="number"||/^\\d+$/.test(String(answer))?q.choices?.[Number(answer)]??String(answer):String(answer);
+   const selected=q.kind==="mcq"&&/^\\d+$/.test(picked)?q.choices?.[Number(picked)]??picked:picked;
+   return clean(selected)===clean(target)||String(answer)===picked;
+  });
+ }
  return accepted.some((answer:any)=>clean(picked)===clean(String(answer)));
 };
+
 export default function SkillsPractice({mode,onBack}:Props){
  const [level,setLevel]=useState("All"),[task,setTask]=useState<any>(null),[answers,setAnswers]=useState<Record<number,string>>({}),[done,setDone]=useState(false);
  const [transcript,setTranscript]=useState(""),[recording,setRecording]=useState(false),[audioUrl,setAudioUrl]=useState(""),[seconds,setSeconds]=useState(0),[notice,setNotice]=useState(""),[feedback,setFeedback]=useState(""),[busy,setBusy]=useState(false);
@@ -52,7 +59,7 @@ export default function SkillsPractice({mode,onBack}:Props){
    const selected=answers[i]??"";
    const choices=q.kind==="mcq"||q.kind==="tfng"?q.choices??[]:(q.kind==="matching"||q.kind==="heading")?(task.options??[]).map((option:any)=>option.key):[];
    const correct=isReadingCorrect(q,selected);
-   const correctLabel=q.kind==="mcq"?q.choices?.[Number(q.answer)]??q.answer:(q.kind==="matching"||q.kind==="heading")?String(q.answer)+" — "+((task.options??[]).find((option:any)=>option.key===q.answer)?.text??""):q.answer;
+   const correctLabel=(q.kind==="mcq"||q.kind==="tfng")?q.choices?.[Number(q.answer)]??q.answer:(q.kind==="matching"||q.kind==="heading")?String(q.answer)+" — "+((task.options??[]).find((option:any)=>option.key===q.answer)?.text??""):q.answer;
    return <div className="reading-question" key={i}>
     <small>QUESTION {i+1} {q.kind?"· "+q.kind.replace("_"," ").toUpperCase():""}</small>
     <h3>{q.q}</h3>
