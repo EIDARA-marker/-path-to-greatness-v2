@@ -74,6 +74,7 @@ const SPEAKING = {
 const STAGES = ["intro", "listening", "reading", "writing", "speaking", "result"] as const;
 type Stage = (typeof STAGES)[number];
 const TOTAL_MINUTES = 165;
+const READING_MINUTES = 60;
 
 const bandOf = (percent: number) => {
   if (percent >= 90) return 8.5;
@@ -125,6 +126,7 @@ function writingFeedback(essay: string) {
 export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void; onGoMistakes?: () => void }) {
   const [stage, setStage] = useState<Stage>("intro");
   const [seconds, setSeconds] = useState(TOTAL_MINUTES * 60);
+  const [readingSeconds, setReadingSeconds] = useState(READING_MINUTES * 60);
   const [lAnswers, setLAnswers] = useState<Record<string, number>>({});
   const [rAnswers, setRAnswers] = useState<Record<number, string>>({});
   const [essay, setEssay] = useState("");
@@ -141,6 +143,20 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   }, []);
 
   const running = stage !== "intro" && stage !== "result";
+
+  useEffect(() => {
+    if (stage !== "reading") return;
+    const timer = setInterval(() => {
+      setReadingSeconds((value) => {
+        if (value <= 1) {
+          setStage("writing");
+          return 0;
+        }
+        return value - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [stage]);
 
   useEffect(() => {
     if (!running) return;
@@ -232,6 +248,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     savedRef.current = false;
     setStage("intro");
     setSeconds(TOTAL_MINUTES * 60);
+    setReadingSeconds(READING_MINUTES * 60);
     setLAnswers({});
     setRAnswers({});
     setEssay("");
@@ -452,6 +469,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <div className={"mx-timer" + (seconds < 300 ? " low" : "")}>
           <Clock size={15} /> {clock(seconds)}
         </div>
+        {stage === "reading" && <div className={"mx-timer" + (readingSeconds < 300 ? " low" : "")}>
+          <BookOpen size={15} /> Reading {clock(readingSeconds)}
+        </div>}
       </div>
       {steps}
 
@@ -502,7 +522,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         <>
           <div className="mx-card">
             <h2><BookOpen size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> IELTS Academic Reading</h2>
-            <p>60 daqiqa · 3 ta passage · 40 ta savol. Savol turlari imtihon formatida aralashtirilgan.</p>
+            <p>60 daqiqa · 3 ta passage · 40 ta savol. Alohida Reading taymeri tugasa, keyingi qismga avtomatik o‘tiladi.</p>
             <div className="mx-reading-progress">{readingQuestions.filter((q) => Boolean(rAnswers[q.number])).length}/40 javob belgilandi</div>
           </div>
           {READING.parts.map((part) => (
