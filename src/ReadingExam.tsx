@@ -128,6 +128,15 @@ const wordLimitCount=(limit?:string|null)=>{
  const match=limit.match(/(ONE|TWO|THREE|FOUR|FIVE)/i);
  return match?({ONE:1,TWO:2,THREE:3,FOUR:4,FIVE:5} as Record<string,number>)[match[1].toUpperCase()]:null;
 };
+const pickedLabel=(item:ExamItem,value:string|undefined,part:ExamPart)=>{
+ if(!value)return "—";
+ if(item.kind==="mcq"&&/^[A-J]$/.test(value))return value+". "+(item.choices?.[value.charCodeAt(0)-65]??"");
+ if(item.kind==="letter"){
+  const text=part.options?.find(option=>option.key===value)?.text;
+  return text?.trim()?value+" — "+text:value;
+ }
+ return value;
+};
 const answerLabel=(item:ExamItem,part:ExamPart)=>{
  const answer=String(item.answer).split("|")[0];
  if(item.kind==="mcq"&&/^[A-J]$/.test(answer))return item.choices?.[answer.charCodeAt(0)-65]??answer;
@@ -253,7 +262,7 @@ export default function ReadingExam({onBack}:Props){
      <b>{item.n}.</b>
      <div>
       <p>{item.text}</p>
-      <small>Sizning javobingiz: <b>{given||"—"}</b></small>
+      <small>Sizning javobingiz: <b>{pickedLabel(item,given,partItem)}</b></small>
       {!ok&&<small className="rex-answer">To‘g‘ri javob: <b>{answerLabel(item,partItem)}</b></small>}
      </div>
      {ok?<CheckCircle2 size={18}/>:<XCircle size={18}/>}
