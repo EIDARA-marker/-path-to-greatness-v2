@@ -36,7 +36,8 @@ const ieltsAcademicMock: ExamMock = {
     kind: (q.type === "multiple_choice" ? "mcq" : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? "tfng" : q.type === "matching_headings" || q.type === "matching_information" ? "letter" : "gap") as ExamItem["kind"],
     text: q.prompt,
     choices: q.type === "multiple_choice" ? q.options?.map(option=>option.label) : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? q.options?.map(option=>option.value) : q.type === "matching_headings" || q.type === "matching_information" ? q.options?.map(option=>option.value) : undefined,
-    answer: String(q.answer)
+    answer: String(q.answer),
+    wordLimit:q.wordLimit
    }))
   };
  })
