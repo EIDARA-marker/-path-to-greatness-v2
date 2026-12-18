@@ -112,7 +112,8 @@ for (let n = 5; n <= 10; n++) {
     for (const [qIndex, q] of part.items.entries()) {
       if (q.kind === "mcq") {
         check(Array.isArray(q.choices) && q.choices.length >= 3 && unique(q.choices), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid MCQ distractors`);
-        check(q.choices.includes(q.answer) || q.choices.includes(String(q.answer)), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: answer not present in choices`);
+        const letterIndex = /^[A-H]$/.test(String(q.answer)) ? String(q.answer).charCodeAt(0) - 65 : -1;
+        check(q.choices.includes(q.answer) || q.choices.includes(String(q.answer)) || (letterIndex >= 0 && letterIndex < q.choices.length), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: answer not present in choices`);
       }
       if (q.kind === "tfng") check(["TRUE", "FALSE", "NOT GIVEN"].includes(String(q.answer).toUpperCase()), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid TFNG key`);
       if (q.kind === "letter") check(/^[A-H]$/.test(String(q.answer)), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid matching/heading key`);
@@ -163,7 +164,8 @@ for (const task of practice) {
   for (const [qIndex, q] of task.questions.entries()) {
     if (q.kind === "mcq") {
       check(Array.isArray(q.choices) && q.choices.length >= 3 && unique(q.choices), `${task.id} Q${qIndex + 1}: invalid MCQ choices`);
-      check(Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) < q.choices.length, `${task.id} Q${qIndex + 1}: MCQ answer index outside choices`);
+      const tfng = q.choices.length === 3 && q.choices.every((choice) => ["TRUE", "FALSE", "NOT GIVEN"].includes(String(choice).toUpperCase()));
+      check(tfng ? ["TRUE", "FALSE", "NOT GIVEN"].includes(String(q.answer).toUpperCase()) : Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) < q.choices.length, `${task.id} Q${qIndex + 1}: MCQ/TFNG answer key invalid`);
     }
     if (q.kind === "gap") check(Boolean(q.wordLimit), `${task.id} Q${qIndex + 1}: gap missing word limit`);
   }
