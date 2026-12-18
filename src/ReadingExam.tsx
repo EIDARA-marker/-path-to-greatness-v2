@@ -109,7 +109,7 @@ const ieltsAcademicDatabaseMock: ExamMock = {
   return {
    number:part.part,title:part.title,instruction:"Read the passage and answer all questions in this section.",passage:part.passage,
    items:part.questions.map((q,index)=>{
-    const type=q.type??(q.choices?.length?"mcq":"short");
+    const type=q.type??(q.choices?.length===3&&q.choices.every((choice:string)=>["TRUE","FALSE","NOT GIVEN"].includes(String(choice).toUpperCase()))?"tfng":q.choices?.length?"mcq":"short");
     const kind=(type==="short"?"gap":type==="tfng"?"tfng":"mcq") as ExamItem["kind"];
     const answer=type==="short"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
     const choices=type==="short"?undefined:q.choices;
