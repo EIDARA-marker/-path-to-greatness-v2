@@ -114,8 +114,8 @@ for (let n = 5; n <= 10; n++) {
         const letterIndex = /^[A-H]$/.test(String(q.answer)) ? String(q.answer).charCodeAt(0) - 65 : -1;
         check(q.choices.includes(q.answer) || q.choices.includes(String(q.answer)) || (letterIndex >= 0 && letterIndex < q.choices.length), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: answer not present in choices`);
       }
-      if (q.kind === "tfng") check(["TRUE", "FALSE", "NOT GIVEN"].includes(String(q.answer).toUpperCase()), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid TFNG key`);
-      if (q.kind === "letter") check(/^[A-H]$/.test(String(q.answer)), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid matching/heading key`);
+      if (q.kind === "tfng") check(["TRUE", "FALSE", "NOT GIVEN", "NO INFORMATION"].includes(String(q.answer).toUpperCase()), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: invalid TFNG key`);
+      if (q.kind === "letter") check((part.options ?? []).some((option) => option.key === String(q.answer)), `CEFR mock ${n} Part ${partIndex + 1} Q${qIndex + 1}: matching/heading answer missing from option list`);
     }
   }
 }
