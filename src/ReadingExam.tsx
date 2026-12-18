@@ -58,10 +58,10 @@ const ieltsGeneralMock: ExamMock = {
    passage:part.part===3?part.passage:undefined,
    texts:part.part===1
     ?part.passage.split(/\n\s*\n/).filter(Boolean).reduce((groups,paragraph,index)=>{
-      const groupIndex=Math.floor(index/2);
+      const groupIndex=index===0?0:index===1?1:index<=3?2:index<=5?3:4;
       (groups[groupIndex]??=[]).push(paragraph);
       return groups;
-     },[] as string[][]).map((paragraphs,index)=>({key:String.fromCharCode(65+index),title:["Local services","Online information and transport","Recycling and family facilities","Access and council services"][index]??"Information",body:paragraphs.join("\n\n")}))
+     },[] as string[][]).map((paragraphs,index)=>({key:String.fromCharCode(65+index),title:["Health and library services","Sport and community activities","Online information and public transport","Recycling and family facilities","Accessibility and council services"][index]??"Information",body:paragraphs.join("\n\n")}))
     :part.part===2
      ?[{key:"A",title:"Training and development",body:part.passage.split(/\n\s*\n/).slice(0,4).join("\n\n")},{key:"B",title:"Workplace procedures",body:part.passage.split(/\n\s*\n/).slice(4).join("\n\n")}]
      :undefined,
