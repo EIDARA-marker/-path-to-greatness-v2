@@ -1,0 +1,851 @@
+{
+  "track": "IELTS Academic",
+  "version": 50,
+  "durationMin": 60,
+  "totalQuestions": 40,
+  "parts": [
+    {
+      "part": 1,
+      "title": "Passage 1 — Urban water resilience",
+      "passage": "Urban water resilience: planning beyond supply\n\nFor much of the twentieth century, urban water policy followed a relatively simple logic: when a city needed more water, engineers looked for another source. Dams were built, rivers were redirected and reservoirs were enlarged. This approach helped many rapidly growing settlements provide reliable supplies, but it also created costs that were not always visible in the price paid by households. Large projects can alter river habitats, displace communities and require energy to move water over long distances. In places where rainfall patterns are changing, a system designed around one dependable source may become particularly vulnerable.\n\nThe challenge is not simply that some cities are becoming drier. In several regions, rainfall is arriving in shorter, heavier episodes, separated by longer dry periods. A reservoir may receive a large volume of water during a storm, yet much of it can run off before it is stored. At the same time, intense rain can overwhelm drainage systems and increase the risk of flooding. Climate researchers therefore warn against treating annual rainfall totals as a complete picture. The timing, location and intensity of rainfall can matter just as much as the total amount.\n\nOne response is to diversify supply. Cities may combine reservoirs with groundwater, recycled wastewater and, where appropriate, desalination. Each source has limitations. Groundwater can be depleted if extraction exceeds natural recharge; desalination requires substantial energy and produces concentrated waste; and recycled water needs careful treatment and public confidence. The most resilient systems are not necessarily those with the greatest number of technologies, but those that understand how the sources behave under different conditions and can operate them together.\n\nSupply, however, is only half of the problem. Demand management can reduce pressure without requiring a new river or reservoir. Repairing leaking pipes is often less dramatic than building infrastructure, but it can save substantial quantities of treated water. Metering can help utilities identify unusual consumption, while carefully designed tariffs can encourage conservation without placing an unfair burden on low-income households. Public campaigns may also change everyday habits, although information alone rarely produces lasting change if people have no practical alternatives.\n\nThe design of buildings and neighbourhoods matters too. New developments can collect rainwater from roofs for uses that do not require drinking-quality water, such as watering gardens or cleaning outdoor areas. Greywater from showers and sinks can sometimes be treated for toilet flushing. These systems are most effective when included during the planning stage; retrofitting old buildings may be expensive, and maintenance responsibilities must be clear. A system that is installed but poorly maintained can create health risks and quickly lose public support.\n\nUrban landscapes can contribute to water management in less obvious ways. Parks, planted streets and shallow rain gardens allow some rainfall to soak into the ground rather than flow immediately into drains. Permeable paving can have a similar effect in suitable locations. These measures are sometimes described as green infrastructure. They can reduce local flood pressure, provide shade and improve public spaces, but they are not a substitute for conventional drainage in every setting. Their performance depends on soil conditions, maintenance and the amount of space available.\n\nA further difficulty is that the benefits and costs of water policy are distributed unevenly. Wealthier districts may be able to install storage tanks and efficient appliances, while older neighbourhoods continue to experience leaking pipes or unreliable service. If conservation charges rise without support for households that already use little water, a policy intended to protect resources can deepen inequality. Authorities need reliable information about who uses water, where losses occur and which communities face the greatest risks. Public participation can reveal problems that technical models overlook, including cultural practices and the needs of small businesses.\n\nMeasuring progress is therefore more complicated than counting new reservoirs. Useful indicators include the proportion of water lost before reaching customers, the reliability of supply during dry periods, the condition of rivers and wetlands, and the affordability of household bills. Some cities also publish neighbourhood-level data so residents can see whether improvements are shared fairly. Such transparency does not automatically settle disagreements, but it makes decisions easier to examine.\n\nUltimately, water resilience is not a single engineering project. It is the ability of a city to adjust as conditions change, using a mixture of infrastructure, sensible consumption and informed public decisions. Increasing supply may remain necessary, particularly where populations are growing, but it cannot solve every problem by itself. A strategy that combines careful investment with demand reduction, ecological protection and fairness is more likely to remain effective when the next drought or flood arrives.",
+      "questions": [
+        {
+          "number": 1,
+          "type": "multiple_choice",
+          "prompt": "Why did twentieth-century urban water policy often favour new supply projects?",
+          "options": [
+            {
+              "label": "They offered a familiar way to meet rising demand",
+              "value": "A"
+            },
+            {
+              "label": "They required no energy",
+              "value": "B"
+            },
+            {
+              "label": "They always improved river habitats",
+              "value": "C"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 2,
+          "type": "multiple_choice",
+          "prompt": "What makes annual rainfall totals an incomplete measure of water risk?",
+          "options": [
+            {
+              "label": "They exclude groundwater",
+              "value": "A"
+            },
+            {
+              "label": "The timing and intensity of rainfall also matter",
+              "value": "B"
+            },
+            {
+              "label": "They are always measured incorrectly",
+              "value": "C"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 3,
+          "type": "multiple_choice",
+          "prompt": "When can groundwater supplies become depleted?",
+          "options": [
+            {
+              "label": "When extraction exceeds natural recharge",
+              "value": "A"
+            },
+            {
+              "label": "When reservoirs are enlarged",
+              "value": "B"
+            },
+            {
+              "label": "When rain gardens are installed",
+              "value": "C"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 4,
+          "type": "multiple_choice",
+          "prompt": "Why may public information campaigns have limited effects?",
+          "options": [
+            {
+              "label": "People may lack practical alternatives",
+              "value": "A"
+            },
+            {
+              "label": "They always increase water use",
+              "value": "B"
+            },
+            {
+              "label": "They replace pipe repairs",
+              "value": "C"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 5,
+          "type": "multiple_choice",
+          "prompt": "Why is retrofitting older buildings with water reuse systems sometimes expensive?",
+          "options": [
+            {
+              "label": "They need larger gardens",
+              "value": "A"
+            },
+            {
+              "label": "The systems are more difficult to add after construction",
+              "value": "B"
+            },
+            {
+              "label": "They cannot collect rainwater",
+              "value": "C"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 6,
+          "type": "true_false_not_given",
+          "prompt": "Intense rainfall can overwhelm drainage systems and increase flood risk.",
+          "options": [
+            {
+              "label": "TRUE",
+              "value": "TRUE"
+            },
+            {
+              "label": "FALSE",
+              "value": "FALSE"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "TRUE",
+          "wordLimit": null
+        },
+        {
+          "number": 7,
+          "type": "true_false_not_given",
+          "prompt": "Desalination requires very little energy.",
+          "options": [
+            {
+              "label": "TRUE",
+              "value": "TRUE"
+            },
+            {
+              "label": "FALSE",
+              "value": "FALSE"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 8,
+          "type": "true_false_not_given",
+          "prompt": "Every neighbourhood benefits equally from water conservation policies.",
+          "options": [
+            {
+              "label": "TRUE",
+              "value": "TRUE"
+            },
+            {
+              "label": "FALSE",
+              "value": "FALSE"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 9,
+          "type": "matching_headings",
+          "prompt": "Which heading best describes paragraph A?",
+          "options": [
+            {
+              "label": "A. The hidden costs of traditional supply projects",
+              "value": "A"
+            },
+            {
+              "label": "B. Why annual rainfall is irrelevant",
+              "value": "B"
+            },
+            {
+              "label": "C. A complete solution based on desalination",
+              "value": "C"
+            },
+            {
+              "label": "D. The role of household gardens",
+              "value": "D"
+            },
+            {
+              "label": "E. Measuring the success of campaigns",
+              "value": "E"
+            },
+            {
+              "label": "F. Green spaces as drainage systems",
+              "value": "F"
+            },
+            {
+              "label": "G. Unequal access to water services",
+              "value": "G"
+            },
+            {
+              "label": "H. A new way to price water",
+              "value": "H"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 10,
+          "type": "matching_headings",
+          "prompt": "Which heading best describes paragraph F?",
+          "options": [
+            {
+              "label": "A. The hidden costs of traditional supply projects",
+              "value": "A"
+            },
+            {
+              "label": "B. Why annual rainfall is irrelevant",
+              "value": "B"
+            },
+            {
+              "label": "C. A complete solution based on desalination",
+              "value": "C"
+            },
+            {
+              "label": "D. The role of household gardens",
+              "value": "D"
+            },
+            {
+              "label": "E. Measuring the success of campaigns",
+              "value": "E"
+            },
+            {
+              "label": "F. Green spaces as drainage systems",
+              "value": "F"
+            },
+            {
+              "label": "G. Unequal access to water services",
+              "value": "G"
+            },
+            {
+              "label": "H. A new way to price water",
+              "value": "H"
+            }
+          ],
+          "answer": "F",
+          "wordLimit": null
+        },
+        {
+          "number": 11,
+          "type": "matching_headings",
+          "prompt": "Which heading best describes paragraph G?",
+          "options": [
+            {
+              "label": "A. The hidden costs of traditional supply projects",
+              "value": "A"
+            },
+            {
+              "label": "B. Why annual rainfall is irrelevant",
+              "value": "B"
+            },
+            {
+              "label": "C. A complete solution based on desalination",
+              "value": "C"
+            },
+            {
+              "label": "D. The role of household gardens",
+              "value": "D"
+            },
+            {
+              "label": "E. Measuring the success of campaigns",
+              "value": "E"
+            },
+            {
+              "label": "F. Green spaces as drainage systems",
+              "value": "F"
+            },
+            {
+              "label": "G. Unequal access to water services",
+              "value": "G"
+            },
+            {
+              "label": "H. A new way to price water",
+              "value": "H"
+            }
+          ],
+          "answer": "G",
+          "wordLimit": null
+        },
+        {
+          "number": 12,
+          "type": "short_answer",
+          "prompt": "Which system helps utilities identify unusual water consumption? Use NO MORE THAN ONE WORD.",
+          "options": null,
+          "answer": "metering",
+          "wordLimit": "NO MORE THAN ONE WORD"
+        },
+        {
+          "number": 13,
+          "type": "short_answer",
+          "prompt": "What can be collected from roofs for non-drinking uses? Use NO MORE THAN TWO WORDS.",
+          "options": null,
+          "answer": "rainwater",
+          "wordLimit": "NO MORE THAN TWO WORDS"
+        },
+        {
+          "number": 14,
+          "type": "short_answer",
+          "prompt": "Which type of data can help residents compare improvements between districts? Use NO MORE THAN TWO WORDS.",
+          "options": null,
+          "answer": "neighbourhood-level data",
+          "wordLimit": "NO MORE THAN TWO WORDS"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Passage 2 — Learning at work",
+      "passage": "Learning at work: from courses to everyday practice\n\nEmployers have long invested in training, yet the relationship between attending a course and improving performance is less straightforward than it may appear. A worker can complete a well-designed programme, pass an assessment and still return to a workplace where there is little opportunity to use the new knowledge. Conversely, people may develop valuable skills through ordinary tasks without recognising that learning has taken place. Researchers in organisational development increasingly argue that effective workplace learning requires both structured teaching and opportunities to practise, reflect and receive feedback.\n\nFormal courses remain useful when employees need a shared foundation. They can introduce safety procedures, technical concepts or new regulations in a consistent way. A course also gives learners time away from immediate demands, allowing them to concentrate on unfamiliar material. However, a classroom session cannot reproduce every difficulty that occurs during a real shift. The pressure of a deadline, an unexpected customer request or a machine behaving differently from the training example may require judgement that only develops through practice.\n\nFor this reason, many organisations are trying to embed learning in everyday work. This can involve short demonstrations before a task, guided practice with an experienced colleague, or a review after a project has finished. Mentoring is one familiar method: a more experienced employee helps a colleague think through decisions rather than simply giving instructions. Job shadowing allows a learner to observe how a task is performed, while project rotations expose staff to different responsibilities. Each method has advantages, but none works automatically. A mentor needs time and appropriate support, and a rotation can disrupt team continuity if responsibilities are not planned.\n\nThe design of the workplace can either support or discourage this kind of learning. In organisations where employees are punished for admitting uncertainty, people may hide mistakes and avoid asking questions. A culture that treats errors as information, while still taking safety and responsibility seriously, makes it easier to identify gaps in knowledge. Managers play an important role because their reactions signal which behaviours are valued. If they ask what a team has learned after a difficult project, rather than only who is to blame, staff are more likely to share useful observations.\n\nTechnology has expanded the range of learning opportunities. Digital platforms can provide short lessons at the moment a worker needs them, and simulations allow people to practise some procedures without interrupting live operations. Online communities can connect employees who work in different locations. Yet technology can also create problems. A platform may record course completion without showing whether a skill has improved, and a large library of material can overwhelm users who do not know what is relevant. Digital tools are most effective when they are linked to clear goals and supported by human guidance.\n\nEvaluating learning is another persistent challenge. Attendance figures and satisfaction surveys are easy to collect, but they reveal little about whether employees can apply what they have learned. More useful evaluation combines several forms of evidence: observed performance, the quality of completed work, feedback from colleagues and, where appropriate, changes in service outcomes. Even these measures require care. A team may perform better because demand has fallen or equipment has improved, rather than because a training programme was successful. Comparisons over time and conversations with participants can help explain what the numbers mean.\n\nThere is also a question of who receives opportunities. Employees in permanent office roles may find it easier to attend courses than temporary staff or people working irregular shifts. Workers who speak a different first language may need accessible materials, while those with caring responsibilities may be unable to join sessions scheduled outside normal hours. If training is offered only to the people who are already easiest to reach, existing differences in career progression can become larger. Fair access therefore needs to be considered when programmes are designed, not added as an afterthought.\n\nSome organisations have responded by giving teams protected time for learning and by recognising mentoring as part of an employee's workload. Others have created small improvement projects in which staff test a change, record what happens and discuss the results. These approaches can make learning visible, but they require realistic expectations. A short project cannot solve every organisational problem, and employees may become sceptical if suggestions are collected but never acted upon.\n\nThe strongest approach is usually a connected one. Formal teaching can introduce knowledge; guided practice can help employees use it; reflection can reveal what needs to change; and evaluation can show whether the effort made a difference. Workplace learning is not simply a collection of courses or a digital platform. It is a continuing process that depends on time, trust, good management and opportunities to apply new skills.",
+      "questions": [
+        {
+          "number": 15,
+          "type": "multiple_choice",
+          "prompt": "What is the central argument of the passage?",
+          "options": [
+            {
+              "label": "Only formal courses can develop skills",
+              "value": "A"
+            },
+            {
+              "label": "Workplace learning needs teaching, practice and reflection",
+              "value": "B"
+            },
+            {
+              "label": "Technology has made mentoring unnecessary",
+              "value": "C"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": "NO MORE THAN TWO WORDS"
+        },
+        {
+          "number": 16,
+          "type": "multiple_choice",
+          "prompt": "What does mentoring involve in the passage?",
+          "options": [
+            {
+              "label": "Helping a colleague think through decisions",
+              "value": "A"
+            },
+            {
+              "label": "Taking over all of a colleague's work",
+              "value": "B"
+            },
+            {
+              "label": "Testing staff without feedback",
+              "value": "C"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 17,
+          "type": "multiple_choice",
+          "prompt": "What is one limitation of digital learning platforms?",
+          "options": [
+            {
+              "label": "They cannot provide short lessons",
+              "value": "A"
+            },
+            {
+              "label": "They always interrupt live operations",
+              "value": "B"
+            },
+            {
+              "label": "They may record completion without showing skill improvement",
+              "value": "C"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 18,
+          "type": "multiple_choice",
+          "prompt": "Which evidence is more useful than attendance figures alone?",
+          "options": [
+            {
+              "label": "The number of posters displayed",
+              "value": "A"
+            },
+            {
+              "label": "Observed performance and work quality",
+              "value": "B"
+            },
+            {
+              "label": "The size of the training room",
+              "value": "C"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 19,
+          "type": "multiple_choice",
+          "prompt": "Why should access to training be planned carefully?",
+          "options": [
+            {
+              "label": "Some workers may face scheduling or language barriers",
+              "value": "A"
+            },
+            {
+              "label": "All workers prefer identical courses",
+              "value": "B"
+            },
+            {
+              "label": "Temporary staff never need training",
+              "value": "C"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 20,
+          "type": "true_false_not_given",
+          "prompt": "Completing a course always proves that an employee can use the new skill at work.",
+          "options": [
+            {
+              "label": "TRUE",
+              "value": "TRUE"
+            },
+            {
+              "label": "FALSE",
+              "value": "FALSE"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 21,
+          "type": "true_false_not_given",
+          "prompt": "The passage says project rotations can sometimes disrupt team continuity.",
+          "options": [
+            {
+              "label": "TRUE",
+              "value": "TRUE"
+            },
+            {
+              "label": "FALSE",
+              "value": "FALSE"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "TRUE",
+          "wordLimit": null
+        },
+        {
+          "number": 22,
+          "type": "yes_no_not_given",
+          "prompt": "The writer believes digital tools work best when they are supported by human guidance.",
+          "options": [
+            {
+              "label": "YES",
+              "value": "YES"
+            },
+            {
+              "label": "NO",
+              "value": "NO"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "YES",
+          "wordLimit": null
+        },
+        {
+          "number": 23,
+          "type": "matching_information",
+          "prompt": "Which paragraph mentions job shadowing and project rotations? Choose the correct paragraph letter.",
+          "options": [
+            {
+              "label": "Paragraph A",
+              "value": "A"
+            },
+            {
+              "label": "Paragraph B",
+              "value": "B"
+            },
+            {
+              "label": "Paragraph C",
+              "value": "C"
+            },
+            {
+              "label": "Paragraph D",
+              "value": "D"
+            },
+            {
+              "label": "Paragraph E",
+              "value": "E"
+            },
+            {
+              "label": "Paragraph F",
+              "value": "F"
+            },
+            {
+              "label": "Paragraph G",
+              "value": "G"
+            },
+            {
+              "label": "Paragraph H",
+              "value": "H"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 24,
+          "type": "matching_information",
+          "prompt": "Which paragraph discusses how managers' reactions influence whether employees admit mistakes?",
+          "options": [
+            {
+              "label": "Paragraph A",
+              "value": "A"
+            },
+            {
+              "label": "Paragraph B",
+              "value": "B"
+            },
+            {
+              "label": "Paragraph C",
+              "value": "C"
+            },
+            {
+              "label": "Paragraph D",
+              "value": "D"
+            },
+            {
+              "label": "Paragraph E",
+              "value": "E"
+            },
+            {
+              "label": "Paragraph F",
+              "value": "F"
+            },
+            {
+              "label": "Paragraph G",
+              "value": "G"
+            },
+            {
+              "label": "Paragraph H",
+              "value": "H"
+            }
+          ],
+          "answer": "D",
+          "wordLimit": null
+        },
+        {
+          "number": 25,
+          "type": "sentence_completion",
+          "prompt": "A digital platform may record course ______ without showing whether a skill has improved. Use ONE WORD.",
+          "options": null,
+          "answer": "completion",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "number": 26,
+          "type": "sentence_completion",
+          "prompt": "A team may be given ______ time for learning. Use TWO WORDS.",
+          "options": null,
+          "answer": "protected time",
+          "wordLimit": "TWO WORDS"
+        },
+        {
+          "number": 27,
+          "type": "short_answer",
+          "prompt": "What method allows a learner to observe how another person performs a task? Use NO MORE THAN TWO WORDS.",
+          "options": null,
+          "answer": "job shadowing",
+          "wordLimit": "NO MORE THAN TWO WORDS"
+        },
+        {
+          "number": 28,
+          "type": "short_answer",
+          "prompt": "What should organisations combine with observed performance when evaluating learning? Give one example from the passage. Use NO MORE THAN TWO WORDS.",
+          "options": null,
+          "answer": "colleague feedback",
+          "wordLimit": "NO MORE THAN TWO WORDS"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Passage 3 — Coastal tourism",
+      "passage": "Coastal tourism and the limits of growth\n\nCoastal destinations often depend on a delicate combination of natural beauty, local culture and visitor services. Beaches, dunes, wetlands and clear water attract travellers, while tourism provides income for hotels, restaurants, transport operators and small businesses. In communities where few other industries are available, this income can be especially important. It may support family businesses, fund public facilities and encourage younger residents to remain in the area. Yet the same popularity that creates economic opportunity can place pressure on the features visitors have come to enjoy.\n\nThe environmental effects are not always immediate. A hotel or access road may occupy only a small area, but repeated construction can fragment habitats and change the movement of sand along a coastline. Dunes are particularly fragile because their plants help hold loose material in place. When visitors create informal paths across them, vegetation can be damaged and wind may carry sand away more easily. In some locations, boardwalks and marked routes reduce this pressure by directing foot traffic, although they need regular maintenance and careful positioning.\n\nWater and energy use present another challenge. Accommodation, swimming pools, restaurants and laundry services can increase demand, especially during the hottest months when local supplies may already be under stress. New buildings do not automatically create shortages, but their combined consumption needs to be included in planning. Water-saving equipment, solar energy and systems that reuse suitable wastewater can reduce pressure. Such measures are more effective when local authorities set clear standards and check that facilities are maintained after opening.\n\nTourism also changes the local economy in complicated ways. More visitors can create jobs, but many positions are seasonal and may offer uncertain income. Businesses that depend on a short summer period can struggle during the rest of the year. Some residents benefit directly, while others face higher rents, crowded roads or reduced access to familiar public spaces. The money generated by tourism may not remain in the community if hotels, booking platforms or suppliers are based elsewhere. Local procurement and support for independent businesses can help more of the spending circulate within the destination.\n\nFor these reasons, measuring success by visitor numbers alone can be misleading. A rise in arrivals may coincide with falling water quality, damage to habitats or growing dissatisfaction among residents. Authorities increasingly examine a wider set of indicators, including the condition of beaches, waste volumes, employment stability, local purchasing and public attitudes. These measures are not always easy to compare. A busy destination may collect detailed data, while a smaller community may lack the staff or funding to monitor every change. Even imperfect evidence, however, can be more useful than relying on promotional claims.\n\nOne policy option is to limit access to sensitive places during particular seasons. Temporary restrictions can give nesting birds time to reproduce or allow damaged vegetation to recover. Such rules may be unpopular with workers who fear losing income, especially if they are introduced without consultation or alternatives. A more successful approach explains the ecological reason for a limit, involves local businesses in planning and provides clear information to visitors. In some cases, alternative routes or activities can spread demand rather than simply turning people away.\n\nAnother approach is to involve residents in decisions before major developments are approved. Public meetings can identify concerns that may not appear in an economic forecast, such as the loss of a fishing access point or pressure on a local water source. Participation is meaningful only if people can influence the final plan. If consultation takes place after the main decisions have already been made, it may increase distrust rather than build support. Authorities therefore need to publish proposals early and explain how public comments have affected the outcome.\n\nThere is no single model that suits every coastline. A small island, a large resort and a working fishing town face different environmental and economic conditions. Some destinations may reasonably accept more visitors if transport and waste systems can cope; others may need to focus on lower numbers and longer stays. The central question is not whether tourism should expand everywhere, but whether the pace and form of development can be managed without undermining the natural and social systems on which it depends.\n\nCoastal tourism can provide valuable income and opportunities, but long-term success requires more than attractive advertising or new accommodation. It depends on maintaining the natural features that draw visitors, helping local businesses adapt, and ensuring that residents share in decisions and benefits. Growth that ignores environmental limits may weaken the destination itself. Growth planned with evidence, community involvement and a willingness to adjust is more likely to endure.",
+      "questions": [
+        {
+          "number": 29,
+          "type": "true_false_not_given",
+          "prompt": "The word “fragile” describes something that can be damaged easily.",
+          "options": [
+            {
+              "label": "TRUE",
+              "value": "TRUE"
+            },
+            {
+              "label": "FALSE",
+              "value": "FALSE"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "TRUE",
+          "wordLimit": null
+        },
+        {
+          "number": 30,
+          "type": "multiple_choice",
+          "prompt": "What role do dune plants perform?",
+          "options": [
+            {
+              "label": "They increase hotel capacity",
+              "value": "A"
+            },
+            {
+              "label": "They help hold loose sand in place",
+              "value": "B"
+            },
+            {
+              "label": "They reduce the need for public transport",
+              "value": "C"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 31,
+          "type": "multiple_choice",
+          "prompt": "When can coastal water demand be especially high?",
+          "options": [
+            {
+              "label": "During the hottest months",
+              "value": "A"
+            },
+            {
+              "label": "Only during winter storms",
+              "value": "B"
+            },
+            {
+              "label": "When visitor numbers are at their lowest",
+              "value": "C"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 32,
+          "type": "multiple_choice",
+          "prompt": "How can more tourism spending remain in a destination?",
+          "options": [
+            {
+              "label": "By relying entirely on overseas suppliers",
+              "value": "A"
+            },
+            {
+              "label": "By increasing advertising",
+              "value": "B"
+            },
+            {
+              "label": "By using local suppliers and supporting independent businesses",
+              "value": "C"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 33,
+          "type": "multiple_choice",
+          "prompt": "Why can visitor numbers alone give a misleading picture?",
+          "options": [
+            {
+              "label": "They always include local residents",
+              "value": "A"
+            },
+            {
+              "label": "Arrivals may rise while environmental or social conditions worsen",
+              "value": "B"
+            },
+            {
+              "label": "They measure water quality directly",
+              "value": "C"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 34,
+          "type": "multiple_choice",
+          "prompt": "Why might seasonal access restrictions be unpopular?",
+          "options": [
+            {
+              "label": "Workers may fear losing income",
+              "value": "A"
+            },
+            {
+              "label": "They always close every beach",
+              "value": "B"
+            },
+            {
+              "label": "Visitors may receive free accommodation",
+              "value": "C"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 35,
+          "type": "multiple_choice",
+          "prompt": "When can public consultation increase distrust?",
+          "options": [
+            {
+              "label": "When it includes local businesses",
+              "value": "A"
+            },
+            {
+              "label": "When it happens before a proposal is published",
+              "value": "B"
+            },
+            {
+              "label": "When decisions have effectively already been made",
+              "value": "C"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 36,
+          "type": "matching_headings",
+          "prompt": "Which heading best describes paragraph H?",
+          "options": [
+            {
+              "label": "A. Why all coastal towns need identical policies",
+              "value": "A"
+            },
+            {
+              "label": "B. The immediate end of seaside travel",
+              "value": "B"
+            },
+            {
+              "label": "C. How to maximise visitor numbers",
+              "value": "C"
+            },
+            {
+              "label": "D. Finding a locally appropriate balance",
+              "value": "D"
+            },
+            {
+              "label": "E. The history of beach hotels",
+              "value": "E"
+            },
+            {
+              "label": "F. Why seasonal jobs should be removed",
+              "value": "F"
+            }
+          ],
+          "answer": "D",
+          "wordLimit": null
+        },
+        {
+          "number": 37,
+          "type": "true_false_not_given",
+          "prompt": "The writer argues that tourism should be stopped in every coastal destination.",
+          "options": [
+            {
+              "label": "TRUE",
+              "value": "TRUE"
+            },
+            {
+              "label": "FALSE",
+              "value": "FALSE"
+            },
+            {
+              "label": "NOT GIVEN",
+              "value": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 38,
+          "type": "sentence_completion",
+          "prompt": "Repeated construction can fragment habitats and change the movement of ______ along a coastline. Use ONE WORD.",
+          "options": null,
+          "answer": "sand",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "number": 39,
+          "type": "short_answer",
+          "prompt": "Which group should be involved before major developments are approved? Use ONE WORD.",
+          "options": null,
+          "answer": "residents",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "number": 40,
+          "type": "short_answer",
+          "prompt": "Name one indicator, other than visitor numbers, that authorities may examine. Use NO MORE THAN TWO WORDS.",
+          "options": null,
+          "answer": "water quality",
+          "wordLimit": "NO MORE THAN TWO WORDS"
+        }
+      ]
+    }
+  ]
+}
