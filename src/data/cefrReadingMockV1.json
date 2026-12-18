@@ -64,12 +64,11 @@
       "part": 2,
       "level": "B1",
       "title": "Community notices: Local services",
-      "passage": "A. Riverside Library: Open until 8 pm on weekdays. Free study rooms can be booked online. B. Green Steps: Weekend walking group for beginners. Meet outside the sports centre at 9 am. C. City Bikes: Bicycle repairs while you wait. Bring your own replacement parts for specialist repairs. D. Northwood Theatre: Student tickets are half price on Thursday evenings. E. Community Kitchen: Learn to prepare affordable meals. All ingredients are included in the course fee. F. Language Exchange: Practise English and Uzbek with local volunteers every Tuesday. G. Park Volunteers: Help plant trees on the first Saturday of each month. Tools and gloves are provided. H. Music Room: Hire an instrument for a week before deciding whether to buy it.\n\nThe library also offers a quiet room for people who need to study in a small group. It can be reserved for up to ninety minutes, and users should leave the room tidy for the next group. A computer area is available on the ground floor. Visitors may print a limited number of pages, but large printing jobs must be arranged with the staff in advance.\n\nGreen Steps chooses a different route each month. Walks are usually between three and five kilometres, and the leader checks that the path is suitable for beginners. Participants should bring water and wear comfortable shoes. The group continues in light rain but cancels when weather conditions make the route unsafe. Updates are posted on its noticeboard on Friday afternoon.\n\nCity Bikes keeps a small collection of common replacement parts, although specialist components must be ordered separately. Customers can leave a bicycle in the morning and collect it later if a repair needs more time. The workshop gives an estimated cost before starting work. It does not sell new bicycles, but staff can suggest local shops that provide them.\n\nThe theatre asks students to show a valid student card when buying a discounted ticket. The offer applies to selected seats and cannot be combined with other promotions. The community kitchen runs its classes in the evening, and participants receive a printed list of recipes after the session. People with food allergies should contact the organiser before booking.\n\nPark Volunteers provides basic equipment, but participants are advised to bring gloves that fit them well. The music room's instrument hire service is designed for beginners who want to try an instrument before making a purchase. A deposit is required and is returned when the instrument is brought back in good condition.",
       "questions": [
         {
-          "q": "Which notice offers a chance to practise two languages?",
+          "q": "Which statement matches text 1 (Riverside Library)?",
           "type": "matching",
-          "answer": 5,
+          "answer": "A",
           "choices": [
             "A",
             "B",
@@ -78,14 +77,16 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Kutubxonada kichik guruh bilan o‘qish uchun bepul xona bor."
         },
         {
-          "q": "Where can a student watch a performance at a reduced price?",
+          "q": "Which statement matches text 2 (Green Steps)?",
           "type": "matching",
-          "answer": 3,
+          "answer": "B",
           "choices": [
             "A",
             "B",
@@ -94,14 +95,16 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Green Steps yangi boshlovchilar uchun sayr uyushtiradi va yengil yomg‘irda ham davom etadi."
         },
         {
-          "q": "Which service lets people try an instrument before buying one?",
+          "q": "Which statement matches text 3 (City Bikes)?",
           "type": "matching",
-          "answer": 7,
+          "answer": "C",
           "choices": [
             "A",
             "B",
@@ -110,14 +113,16 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Velosiped ta’miri boshlanishidan oldin taxminiy narx beriladi."
         },
         {
-          "q": "Where can beginners join an organised outdoor activity?",
+          "q": "Which statement matches text 4 (Northwood Theatre)?",
           "type": "matching",
-          "answer": 1,
+          "answer": "D",
           "choices": [
             "A",
             "B",
@@ -126,14 +131,16 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Talabalar payshanba oqshomida ayrim spektakllarga chegirmali chipta olishi mumkin."
         },
         {
-          "q": "Which place provides everything needed for a cooking lesson?",
+          "q": "Which statement matches text 5 (Community Kitchen)?",
           "type": "matching",
-          "answer": 4,
+          "answer": "E",
           "choices": [
             "A",
             "B",
@@ -142,14 +149,16 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Kechki pazandachilik mashg‘ulotlarida retseptlar beriladi va allergiya haqida oldindan xabar qilish mumkin."
         },
         {
-          "q": "Where can people help improve local green spaces?",
+          "q": "Which statement matches text 6 (Language Exchange)?",
           "type": "matching",
-          "answer": 6,
+          "answer": "F",
           "choices": [
             "A",
             "B",
@@ -158,14 +167,16 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Mahalliy ko‘ngillilar bilan ingliz va o‘zbek tillarini mashq qilish mumkin."
         },
         {
-          "q": "Which service offers repairs for bicycles?",
+          "q": "Which statement matches text 7 (Park Volunteers)?",
           "type": "matching",
-          "answer": 2,
+          "answer": "G",
           "choices": [
             "A",
             "B",
@@ -174,14 +185,16 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Har oy daraxt ekish ishlarida qatnashish mumkin."
         },
         {
-          "q": "Where can someone reserve a quiet room for studying?",
+          "q": "Which statement matches text 8 (Music Room)?",
           "type": "matching",
-          "answer": 0,
+          "answer": "H",
           "choices": [
             "A",
             "B",
@@ -190,9 +203,96 @@
             "E",
             "F",
             "G",
-            "H"
+            "H",
+            "I",
+            "J"
           ],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Asbobni sotib olishdan oldin bir hafta sinab ko‘rish mumkin."
+        }
+      ],
+      "optionsTitle": "Statements A–J · TWO statements are extra",
+      "options": [
+        {
+          "key": "A",
+          "text": "You need a quiet room for a small group to study after school."
+        },
+        {
+          "key": "B",
+          "text": "You want a beginner-friendly outdoor walk that can continue in light rain."
+        },
+        {
+          "key": "C",
+          "text": "You need a bicycle repaired and want an estimated cost before work begins."
+        },
+        {
+          "key": "D",
+          "text": "You are a student looking for a discounted ticket for a Thursday performance."
+        },
+        {
+          "key": "E",
+          "text": "You want an evening cooking class with recipes and advice about food allergies."
+        },
+        {
+          "key": "F",
+          "text": "You want to practise English and Uzbek with local volunteers."
+        },
+        {
+          "key": "G",
+          "text": "You would like to help plant trees as part of a regular monthly project."
+        },
+        {
+          "key": "H",
+          "text": "You want to try a musical instrument for a week before buying one."
+        },
+        {
+          "key": "I",
+          "text": "You need a large number of pages printed immediately without arranging it in advance."
+        },
+        {
+          "key": "J",
+          "text": "You are looking for a new bicycle to buy at a discounted price."
+        }
+      ],
+      "texts": [
+        {
+          "key": "1",
+          "title": "Riverside Library",
+          "body": "The library stays open until 8 pm on weekdays. Visitors can reserve a free study room online for up to ninety minutes. A computer area is available on the ground floor, where a limited number of pages can be printed. Large printing jobs must be arranged with staff in advance."
+        },
+        {
+          "key": "2",
+          "title": "Green Steps",
+          "body": "This weekend walking group welcomes beginners and follows a different route each month. Walks are usually three to five kilometres, and the leader checks that paths are suitable. The group continues in light rain but cancels if conditions make the route unsafe."
+        },
+        {
+          "key": "3",
+          "title": "City Bikes",
+          "body": "The workshop repairs bicycles while customers wait and keeps common replacement parts in stock. Specialist components can be ordered separately. Customers may leave a bicycle in the morning and collect it later; an estimated cost is provided before any work begins."
+        },
+        {
+          "key": "4",
+          "title": "Northwood Theatre",
+          "body": "Students can buy half-price tickets for selected performances on Thursday evenings. A valid student card must be shown when purchasing a ticket. The discount cannot be combined with other promotions and is not available for every seat."
+        },
+        {
+          "key": "5",
+          "title": "Community Kitchen",
+          "body": "Evening classes teach participants to prepare affordable meals, and all ingredients are included in the course fee. Everyone receives a printed collection of recipes after the session. People with food allergies should contact the organiser before booking."
+        },
+        {
+          "key": "6",
+          "title": "Language Exchange",
+          "body": "Local volunteers meet with learners every Tuesday to practise English and Uzbek in small groups. The sessions are informal, and participants can ask questions, exchange useful expressions and build confidence through conversation."
+        },
+        {
+          "key": "7",
+          "title": "Park Volunteers",
+          "body": "Volunteers help plant trees on the first Saturday of each month. Basic tools and gloves are provided, although participants are advised to bring gloves that fit them well. No previous gardening experience is required."
+        },
+        {
+          "key": "8",
+          "title": "Music Room",
+          "body": "Beginners can hire a musical instrument for one week before deciding whether to buy it. A deposit is required and returned when the instrument is brought back in good condition. Staff can explain how to care for each instrument."
         }
       ]
     },
