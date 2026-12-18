@@ -116,7 +116,6 @@ export default function ReadingExam({onBack}:Props){
   active.parts.forEach(part=>part.items.forEach(item=>{
    const given=answers[item.n];
    if(isCorrect(item,given))return;
-   const correctAnswer=answerLabel(item,part);
    logMistake({source:"Reading imtihoni",level:active.id.startsWith("ielts-")?"IELTS":"Multilevel",question:item.text,options:item.choices,answer:answerLabel(item,part),picked:given,explanationUz:part.title+" · To‘g‘ri javob: "+answerLabel(item,part)});
   }));
   void saveReadingAttempt(String(active.id),score.percent).catch(error=>console.warn("Reading natijasini saqlab bo‘lmadi",error));
@@ -124,9 +123,9 @@ export default function ReadingExam({onBack}:Props){
 
  if(!active)return <div className="rex-hub">
   <div className="rex-hub-head">
-   <small>MULTILEVEL · READING</small>
-   <h1>To‘liq reading imtihoni</h1>
-   <p>Rasmiy Multilevel formatidagi {mocks.length} ta to‘liq mock test. Har birida 5 qism va 35 savol bor. Imtihon kabi ishlang: vaqt hisoblanadi, javoblar varag‘i alohida.</p>
+   <small>CEFR + IELTS · READING</small>
+   <h1>To‘liq Reading imtihonlari</h1>
+   <p>6 ta CEFR Multilevel mock va IELTS Academic v50 to‘liq Reading sinovi. Har bir testda alohida vaqt, savollar va javoblar tahlili mavjud.</p>
   </div>
   <div className="rex-mock-grid">
    {mocks.map(mock=><div className="rex-mock-card" key={mock.id}>
@@ -183,7 +182,7 @@ export default function ReadingExam({onBack}:Props){
   <header className="rex-bar">
    <div className="rex-bar-left">
     <button className="rex-back" onClick={()=>{setActive(null);setAnswers({});}}><ArrowLeft size={16}/> Chiqish</button>
-    <div><small>MULTILEVEL · READING</small><b>{active.title}</b></div>
+    <div><small>{active.id.startsWith("ielts-")?"IELTS ACADEMIC · READING":"MULTILEVEL · READING"}</small><b>{active.title}</b></div>
    </div>
    <div className="rex-bar-right">
     <span className={"rex-timer "+(remaining<300?"urgent":"")}><Clock size={15}/>{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</span>
