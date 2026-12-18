@@ -124,7 +124,7 @@ export default function ReadingExam({onBack}:Props){
  const [remaining,setRemaining]=useState(0);
  const [practice,setPractice]=useState(false);
 
- if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
+
 
  useEffect(()=>{
   if(!active||submitted)return;
@@ -163,6 +163,8 @@ export default function ReadingExam({onBack}:Props){
   }));
   void saveReadingAttempt(String(active.id),score.percent).catch(error=>console.warn("Reading natijasini saqlab bo‘lmadi",error));
  },[submitted,active,answers,score.percent]);
+
+ if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
 
  if(!active)return <div className="rex-hub">
   <div className="rex-hub-head">
