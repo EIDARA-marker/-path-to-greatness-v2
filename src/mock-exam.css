@@ -253,3 +253,13 @@
     font-size: 34px;
   }
 }
+
+/* IELTS Academic Reading: three passages and mixed question formats */
+.mx-reading-part{display:grid;gap:12px}
+.mx-reading-part .mx-passage{white-space:pre-wrap;line-height:1.8;max-height:none;overflow:visible}
+.mx-reading-part .mx-q{display:grid;gap:8px;padding:14px 0;border-top:1px solid #33245a}
+.mx-reading-part .mx-q>small{font-size:10px;letter-spacing:.08em;color:#9b93b8}
+.mx-reading-part .mx-q>b{line-height:1.6}
+.mx-reading-progress{font-size:13px;color:#a5ff32;font-weight:700;margin-top:10px}
+.mx-reading-input{width:100%;max-width:420px;box-sizing:border-box;background:#120c22;border:1px solid #4a3a70;border-radius:10px;padding:12px;color:#fff;font:inherit}
+.mx-reading-input:focus{outline:2px solid #a5ff32;outline-offset:1px}
