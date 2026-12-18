@@ -1,0 +1,954 @@
+{
+  "track": "IELTS General Training Reading",
+  "version": 1,
+  "durationMin": 60,
+  "totalQuestions": 40,
+  "parts": [
+    {
+      "part": 1,
+      "title": "IELTS General Reading · Section 1 · Welcome to Northwood",
+      "passage": "Welcome to Northwood, a growing town with a wide range of local services. New residents can register with a doctor at the Northwood Health Centre on Mill Road. The centre is open from 8.00 am to 6.00 pm on weekdays and from 9.00 am to midday on Saturdays. Registration forms are available online or at reception. The town library is on King Street, opposite the bus station. It opens until 8.00 pm on Tuesdays and Thursdays, but closes at 5.00 pm on other weekdays. Library cards are free for residents; proof of address is required.\n\nThe community sports hall offers badminton, table tennis and indoor football. A monthly membership costs £24, while a single visit costs £5.50. Students and people over sixty receive a discount on monthly membership. The swimming pool is in a separate building behind the sports hall and is closed every Monday morning for cleaning. The town council runs a free welcome meeting on the first Wednesday of each month at 6.30 pm. New residents can ask questions about recycling, parking permits and local events. Booking is recommended because places are limited.\n\nResidents can also use the Northwood online services directory, which is updated at the beginning of each month. It lists council offices, public toilets, accessible entrances and contact details for local organisations. Printed copies are available at the library and at the reception desk of the health centre. The council asks residents to report incorrect opening times through the website rather than relying on older leaflets. People who do not have internet access may telephone the information desk during normal office hours.\n\nPublic transport is centred on the bus station beside King Street. Route 4 connects the station with the health centre and the sports hall every twenty minutes on weekdays. On Sundays, the service runs once an hour. A weekly travel card can be purchased from the ticket office or from the mobile ticketing application. The ticket office closes at 4.30 pm, although passengers can still buy single tickets from the driver. Bicycles may be left at the covered stands behind the station, but owners are advised to use their own locks.\n\nThe town has two recycling points for items that are not collected from homes. The larger site is on Station Road and accepts batteries, small electrical equipment, paper and glass. It is open from 10.00 am to 4.00 pm on weekdays and from 9.00 am to 1.00 pm on Saturdays. The smaller point outside the library accepts batteries and used mobile phones only. Residents should not leave large objects beside either collection point. Information about special collection days is published on the council website.\n\nFamilies with young children may be interested in the community centre on Park Avenue. It runs a free story session every Friday at 10.30 am, but children must be accompanied by an adult. The centre also has a small meeting room that local groups can book for evening activities. Bookings are handled by the reception team, and a refundable key deposit is required for groups using the room after 6.00 pm.\n\nVisitors who need step-free access should use the side entrance at the library and the main entrance at the sports hall. The swimming pool has a separate accessible changing room; staff can explain how to reserve it when a swimming session is booked. These details are intended to help residents plan a visit, but opening times may change on public holidays. The council recommends checking the latest notice before travelling.\n\nThe council's customer desk is located inside the town hall on Market Square. It is open from 9.00 am to 4.00 pm on weekdays, except Wednesday, when it closes at 1.00 pm. Residents can collect parking-permit forms there, but completed forms may also be posted. The desk does not issue library cards or sports memberships; those services are managed by the library and sports hall directly.",
+      "questions": [
+        {
+          "number": 1,
+          "prompt": "Where can new residents register with a doctor?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "At the library"
+            },
+            {
+              "value": "B",
+              "label": "At Northwood Health Centre"
+            },
+            {
+              "value": "C",
+              "label": "At the sports hall"
+            },
+            {
+              "value": "D",
+              "label": "At the town council"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 2,
+          "prompt": "On which day does the health centre open until midday only?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Friday"
+            },
+            {
+              "value": "B",
+              "label": "Saturday"
+            },
+            {
+              "value": "C",
+              "label": "Sunday"
+            },
+            {
+              "value": "D",
+              "label": "Monday"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 3,
+          "prompt": "What is needed to receive a free library card?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "A student card"
+            },
+            {
+              "value": "B",
+              "label": "Proof of address"
+            },
+            {
+              "value": "C",
+              "label": "A photograph"
+            },
+            {
+              "value": "D",
+              "label": "A membership fee"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 4,
+          "prompt": "The town library is situated on Mill Road.",
+          "type": "true_false_not_given",
+          "options": [
+            {
+              "value": "TRUE",
+              "label": "TRUE"
+            },
+            {
+              "value": "FALSE",
+              "label": "FALSE"
+            },
+            {
+              "value": "NOT GIVEN",
+              "label": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 5,
+          "prompt": "On which days does the library stay open until 8 pm?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Monday and Wednesday"
+            },
+            {
+              "value": "B",
+              "label": "Tuesday and Thursday"
+            },
+            {
+              "value": "C",
+              "label": "Friday and Saturday"
+            },
+            {
+              "value": "D",
+              "label": "Every weekday"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 6,
+          "prompt": "How much does one visit to the sports hall cost?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "£4.50"
+            },
+            {
+              "value": "B",
+              "label": "£5.00"
+            },
+            {
+              "value": "C",
+              "label": "£5.50"
+            },
+            {
+              "value": "D",
+              "label": "£6.00"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 7,
+          "prompt": "Who can receive a membership discount?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "All new residents"
+            },
+            {
+              "value": "B",
+              "label": "Students and people over sixty"
+            },
+            {
+              "value": "C",
+              "label": "Only families"
+            },
+            {
+              "value": "D",
+              "label": "Only council employees"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 8,
+          "prompt": "Where is the swimming pool?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Inside the library"
+            },
+            {
+              "value": "B",
+              "label": "Behind the sports hall"
+            },
+            {
+              "value": "C",
+              "label": "Opposite the health centre"
+            },
+            {
+              "value": "D",
+              "label": "Next to the bus station"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 9,
+          "prompt": "What is the monthly membership price for the community sports hall?",
+          "type": "short_answer",
+          "options": [],
+          "answer": "£24",
+          "wordLimit": "NO MORE THAN THREE WORDS"
+        },
+        {
+          "number": 10,
+          "prompt": "How often is the welcome meeting held?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Every week"
+            },
+            {
+              "value": "B",
+              "label": "Twice a month"
+            },
+            {
+              "value": "C",
+              "label": "Once a month"
+            },
+            {
+              "value": "D",
+              "label": "Once a year"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 11,
+          "prompt": "What time does the welcome meeting begin?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "5.30 pm"
+            },
+            {
+              "value": "B",
+              "label": "6.00 pm"
+            },
+            {
+              "value": "C",
+              "label": "6.30 pm"
+            },
+            {
+              "value": "D",
+              "label": "7.00 pm"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 12,
+          "prompt": "Residents must book a place before attending the monthly welcome meeting.",
+          "type": "true_false_not_given",
+          "options": [
+            {
+              "value": "TRUE",
+              "label": "TRUE"
+            },
+            {
+              "value": "FALSE",
+              "label": "FALSE"
+            },
+            {
+              "value": "NOT GIVEN",
+              "label": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 13,
+          "prompt": "Why is booking recommended?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "The meeting is expensive"
+            },
+            {
+              "value": "B",
+              "label": "Places are limited"
+            },
+            {
+              "value": "C",
+              "label": "The building is difficult to find"
+            },
+            {
+              "value": "D",
+              "label": "Only members can attend"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "IELTS General Reading · Section 2 · Staff development and leave",
+      "passage": "Riverside Design employs around eighty people and encourages staff to continue developing their professional skills. Every employee may request up to three paid training days each year. Courses should normally relate to the employee's current role or to a role they may reasonably move into within the company. Requests must be submitted to the line manager at least four weeks before the course begins. The company will usually pay the course fee directly, but travel and accommodation costs must be agreed in advance.\n\nNew employees receive an induction programme during their first two weeks. This includes an introduction to workplace safety, data protection, the staff handbook and the company's project management system. Employees who work remotely are expected to attend the first day in person, although later sessions may be completed online. A mentor is assigned to each new member of staff for the first three months.\n\nAnnual leave should be requested through the staff portal. Employees are advised not to make travel bookings until their manager has approved the dates. During particularly busy periods, such as the final two weeks before a major product launch, managers may limit the number of people taking leave at the same time. If an employee becomes ill, they should contact their manager before 9.30 am and record the absence in the portal. A medical certificate is required after three consecutive working days of illness.\n\nThe company also runs a monthly ideas meeting. Staff may suggest improvements to working methods, customer service or environmental practices. Suggestions are reviewed by a small committee, and the person who proposed an idea is invited to explain it at the next meeting.\n\nThe company reviews its training policy each January. Staff are invited to complete a short survey about skills they expect to need during the coming year. Managers use the results to identify common interests, such as software training, customer communication and project planning. The survey does not guarantee that every suggested course will be funded. Instead, the learning committee considers the likely benefit to the employee and the organisation, the total cost and whether a suitable internal session is available.\n\nEmployees who attend an approved external course must provide evidence of attendance when they return. They are also asked to share one useful idea with their team, either in a short presentation or in a written note. The company believes this helps make training more valuable because colleagues can learn from the experience without attending the same course. If a course is cancelled by the provider, the employee should contact the line manager before arranging an alternative.\n\nThe staff portal contains a calendar of internal workshops. Most sessions are held in the main meeting room, but some are delivered by video conference. Places are allocated on a first-come, first-served basis. Employees who register but later cannot attend should cancel their booking so that another person can take the place. A reminder is sent two days before each workshop. The learning team may repeat a popular session if enough employees are placed on a waiting list.\n\nThe company has separate arrangements for professional qualifications. An employee who wishes to study for a qualification relevant to their role may apply for partial financial support. The application must include the course details, expected examination dates and a short explanation of how the qualification will be used at work. Approval is not automatic, and the employee may be asked to discuss the plan with a manager. Where support is granted, the company normally pays the provider directly.\n\nThe policy is designed to make opportunities available across different teams. However, employees working on urgent projects may need to agree suitable dates with their manager. The company says that training should be planned early rather than treated as an interruption to normal work. Staff are encouraged to discuss development goals during their regular performance meetings, even if they are not ready to apply for a course.\n\nStaff who need to change an approved training date should contact the learning team as soon as possible. A replacement date must still be agreed with the line manager, particularly when the course involves travel or a fee. The company keeps a record of completed training so that employees do not need to submit the same certificate more than once.",
+      "questions": [
+        {
+          "number": 1,
+          "prompt": "How many paid training days may an employee request each year?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Two"
+            },
+            {
+              "value": "B",
+              "label": "Three"
+            },
+            {
+              "value": "C",
+              "label": "Four"
+            },
+            {
+              "value": "D",
+              "label": "Five"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 2,
+          "prompt": "What should a training course normally relate to?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "A personal hobby"
+            },
+            {
+              "value": "B",
+              "label": "The employee's current or possible future role"
+            },
+            {
+              "value": "C",
+              "label": "A family member's job"
+            },
+            {
+              "value": "D",
+              "label": "Any unrelated subject"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 3,
+          "prompt": "How early should a request be submitted?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "One week"
+            },
+            {
+              "value": "B",
+              "label": "Two weeks"
+            },
+            {
+              "value": "C",
+              "label": "Four weeks"
+            },
+            {
+              "value": "D",
+              "label": "Six weeks"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 4,
+          "prompt": "Employees may submit a training request less than four weeks before a course begins.",
+          "type": "true_false_not_given",
+          "options": [
+            {
+              "value": "TRUE",
+              "label": "TRUE"
+            },
+            {
+              "value": "FALSE",
+              "label": "FALSE"
+            },
+            {
+              "value": "NOT GIVEN",
+              "label": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 5,
+          "prompt": "When does the induction programme take place?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "During the first two weeks"
+            },
+            {
+              "value": "B",
+              "label": "After three months"
+            },
+            {
+              "value": "C",
+              "label": "At the end of the first year"
+            },
+            {
+              "value": "D",
+              "label": "Only when requested"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 6,
+          "prompt": "Which session must remote employees attend in person?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "The final session"
+            },
+            {
+              "value": "B",
+              "label": "The first day"
+            },
+            {
+              "value": "C",
+              "label": "The safety test only"
+            },
+            {
+              "value": "D",
+              "label": "The monthly ideas meeting"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 7,
+          "prompt": "How long is a mentor assigned to a new employee?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "One month"
+            },
+            {
+              "value": "B",
+              "label": "Two months"
+            },
+            {
+              "value": "C",
+              "label": "Three months"
+            },
+            {
+              "value": "D",
+              "label": "Six months"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 8,
+          "prompt": "Where should annual leave be requested?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "By telephone"
+            },
+            {
+              "value": "B",
+              "label": "Through the staff portal"
+            },
+            {
+              "value": "C",
+              "label": "By post"
+            },
+            {
+              "value": "D",
+              "label": "At the reception desk"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 9,
+          "prompt": "For how long is a mentor assigned to a new employee?",
+          "type": "short_answer",
+          "options": [],
+          "answer": "three months",
+          "wordLimit": "NO MORE THAN THREE WORDS"
+        },
+        {
+          "number": 10,
+          "prompt": "When may managers limit the number of employees taking leave?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "During a product launch period"
+            },
+            {
+              "value": "B",
+              "label": "Every Monday"
+            },
+            {
+              "value": "C",
+              "label": "During the induction programme"
+            },
+            {
+              "value": "D",
+              "label": "In the summer only"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 11,
+          "prompt": "By what time should an ill employee contact their manager?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "8.30 am"
+            },
+            {
+              "value": "B",
+              "label": "9.00 am"
+            },
+            {
+              "value": "C",
+              "label": "9.30 am"
+            },
+            {
+              "value": "D",
+              "label": "10.00 am"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 12,
+          "prompt": "Remote employees are allowed to complete every induction session online.",
+          "type": "true_false_not_given",
+          "options": [
+            {
+              "value": "TRUE",
+              "label": "TRUE"
+            },
+            {
+              "value": "FALSE",
+              "label": "FALSE"
+            },
+            {
+              "value": "NOT GIVEN",
+              "label": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 13,
+          "prompt": "Who reviews suggestions made at the monthly ideas meeting?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "The whole customer team"
+            },
+            {
+              "value": "B",
+              "label": "A small committee"
+            },
+            {
+              "value": "C",
+              "label": "Only the managing director"
+            },
+            {
+              "value": "D",
+              "label": "External consultants"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "IELTS General Reading · Section 3 · The volunteer repair project",
+      "passage": "When the Westford Community Trust launched its repair project, organisers expected residents to bring mainly small electrical appliances. Instead, the first six months revealed a much broader demand. Visitors arrived with bicycles, torn clothing, damaged toys, garden equipment and furniture that had been stored in sheds for years. The project therefore expanded its volunteer team to include people with different practical backgrounds. Rather than promising that every object could be repaired, the trust adopted a policy of explaining what was possible, what would be unsafe and what might cost more than replacement.\n\nThe project operates from a former railway warehouse that the council leases to the trust at a reduced rate. The building is accessible by bus and has a secure area for bicycles. Volunteers work in two-hour sessions, and visitors are asked to book a time slot so that the team can prepare suitable tools. Walk-in visitors are welcome when space allows, but priority is given to people who have booked. The project does not accept large household appliances because it lacks the lifting equipment and specialist testing facilities required for them.\n\nFunding remains a challenge. The trust receives a small annual grant, but this covers only rent and basic insurance. Tools are donated by local businesses, while replacement parts are usually paid for by visitors at cost price. A local college has offered to provide student volunteers, although they must complete a safety course before working with electrical equipment. The trust is also exploring a partnership with a housing association to run repair sessions in neighbourhoods where public transport is limited.\n\nOrganisers measure the project's success in several ways. They record the number of items repaired, but they also ask visitors whether they have learned a skill they can use again. Early feedback suggests that people are more willing to attempt simple repairs at home after attending a session. The trust believes this change in confidence may be as valuable as the reduction in waste.\n\nThe trust has introduced a simple booking system to make each session easier to organise. Visitors describe the item they hope to bring, including its approximate size and the problem they have noticed. This information helps volunteers decide whether the project has the right tools and whether a specialist should be present. The description is not treated as a promise that the item can be repaired. A volunteer checks the object in person before any work begins, and the visitor is asked to agree to the proposed approach.\n\nSafety rules are displayed at the entrance and explained to new volunteers. Everyone must wear suitable clothing and follow instructions for using shared tools. Children may attend with an adult, but they are not allowed to use powered equipment. The trust keeps a record of safety training and asks volunteers to report damaged tools immediately. If an item contains a battery or another component that requires special handling, it is placed in a designated area until an experienced volunteer can assess it.\n\nThe project has also developed links with local schools. Teachers sometimes bring small groups to observe a session and discuss how everyday objects are designed. Students are encouraged to think about why products fail, whether parts can be replaced and how materials might be reused. These visits are educational rather than practical repair sessions, and the school must arrange them in advance. The trust hopes that early discussion will help young people make informed choices as consumers.\n\nA separate team manages donations and records the source of tools. Items that are not suitable for repair work may be passed to another community organisation, provided they are safe and useful. The trust does not sell donated equipment for private profit. When replacement parts are needed, volunteers explain the likely cost before the visitor decides whether to continue. This policy is intended to avoid unexpected expenses and to make the process transparent.\n\nThe project is still learning how to measure its wider impact. Organisers compare attendance across seasons, collect feedback and note how many visitors return. They also speak with partner organisations about whether repair sessions are reaching neighbourhoods that have fewer local services. The trust accepts that these measures cannot prove every long-term benefit. They do, however, help the team decide where to hold future sessions and what kinds of support are most useful.\n\nVisitors are asked to arrive no more than ten minutes before their booking because the warehouse has limited waiting space. If someone cannot attend, they should cancel through the booking system or telephone the trust office. The team may offer the appointment to another resident. Donations are welcome, but the project does not require visitors to pay for volunteer time.",
+      "questions": [
+        {
+          "number": 1,
+          "prompt": "What did organisers initially expect residents to bring?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Furniture"
+            },
+            {
+              "value": "B",
+              "label": "Small electrical appliances"
+            },
+            {
+              "value": "C",
+              "label": "Bicycles"
+            },
+            {
+              "value": "D",
+              "label": "Clothing"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 2,
+          "prompt": "What other items did visitors bring?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Only computers"
+            },
+            {
+              "value": "B",
+              "label": "Bicycles, clothing and toys"
+            },
+            {
+              "value": "C",
+              "label": "Large washing machines"
+            },
+            {
+              "value": "D",
+              "label": "Food and books"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 3,
+          "prompt": "Why did the trust expand its volunteer team?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "It received fewer visitors"
+            },
+            {
+              "value": "B",
+              "label": "It needed a wider range of practical skills"
+            },
+            {
+              "value": "C",
+              "label": "The warehouse became smaller"
+            },
+            {
+              "value": "D",
+              "label": "The council requested it"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 4,
+          "prompt": "The Westford project accepts large household appliances.",
+          "type": "true_false_not_given",
+          "options": [
+            {
+              "value": "TRUE",
+              "label": "TRUE"
+            },
+            {
+              "value": "FALSE",
+              "label": "FALSE"
+            },
+            {
+              "value": "NOT GIVEN",
+              "label": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 5,
+          "prompt": "Where does the project operate?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "A former railway warehouse"
+            },
+            {
+              "value": "B",
+              "label": "A school gym"
+            },
+            {
+              "value": "C",
+              "label": "A public library"
+            },
+            {
+              "value": "D",
+              "label": "A shopping centre"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 6,
+          "prompt": "Why are visitors asked to book a time slot?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "To pay in advance"
+            },
+            {
+              "value": "B",
+              "label": "So volunteers can prepare suitable tools"
+            },
+            {
+              "value": "C",
+              "label": "To receive a free meal"
+            },
+            {
+              "value": "D",
+              "label": "To avoid speaking to volunteers"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 7,
+          "prompt": "When are walk-in visitors accepted?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "At any time"
+            },
+            {
+              "value": "B",
+              "label": "Only on weekends"
+            },
+            {
+              "value": "C",
+              "label": "When space allows"
+            },
+            {
+              "value": "D",
+              "label": "Never"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 8,
+          "prompt": "Which items does the project not accept?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Bicycles"
+            },
+            {
+              "value": "B",
+              "label": "Toys"
+            },
+            {
+              "value": "C",
+              "label": "Large household appliances"
+            },
+            {
+              "value": "D",
+              "label": "Clothing"
+            }
+          ],
+          "answer": "C",
+          "wordLimit": null
+        },
+        {
+          "number": 9,
+          "prompt": "What kind of building does the project use?",
+          "type": "short_answer",
+          "options": [],
+          "answer": "former railway warehouse",
+          "wordLimit": "NO MORE THAN THREE WORDS"
+        },
+        {
+          "number": 10,
+          "prompt": "Who donates tools to the project?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Local businesses"
+            },
+            {
+              "value": "B",
+              "label": "The railway company"
+            },
+            {
+              "value": "C",
+              "label": "Visitors from abroad"
+            },
+            {
+              "value": "D",
+              "label": "The housing association"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 11,
+          "prompt": "What must college student volunteers do before working with electrical equipment?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Pay a membership fee"
+            },
+            {
+              "value": "B",
+              "label": "Complete a safety course"
+            },
+            {
+              "value": "C",
+              "label": "Buy their own tools"
+            },
+            {
+              "value": "D",
+              "label": "Attend three repair sessions"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        },
+        {
+          "number": 12,
+          "prompt": "Organisers measure the project's success only by counting repaired objects.",
+          "type": "true_false_not_given",
+          "options": [
+            {
+              "value": "TRUE",
+              "label": "TRUE"
+            },
+            {
+              "value": "FALSE",
+              "label": "FALSE"
+            },
+            {
+              "value": "NOT GIVEN",
+              "label": "NOT GIVEN"
+            }
+          ],
+          "answer": "FALSE",
+          "wordLimit": null
+        },
+        {
+          "number": 13,
+          "prompt": "What do organisers measure besides the number of repaired items?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Whether visitors learn reusable skills"
+            },
+            {
+              "value": "B",
+              "label": "How much visitors spend on food"
+            },
+            {
+              "value": "C",
+              "label": "How many buses pass the building"
+            },
+            {
+              "value": "D",
+              "label": "The age of every object"
+            }
+          ],
+          "answer": "A",
+          "wordLimit": null
+        },
+        {
+          "number": 14,
+          "prompt": "What does the final paragraph suggest is valuable?",
+          "type": "multiple_choice",
+          "options": [
+            {
+              "value": "A",
+              "label": "Only the number of repairs"
+            },
+            {
+              "value": "B",
+              "label": "Visitors' increased confidence"
+            },
+            {
+              "value": "C",
+              "label": "The size of the warehouse"
+            },
+            {
+              "value": "D",
+              "label": "The price of replacement parts"
+            }
+          ],
+          "answer": "B",
+          "wordLimit": null
+        }
+      ]
+    }
+  ]
+}
