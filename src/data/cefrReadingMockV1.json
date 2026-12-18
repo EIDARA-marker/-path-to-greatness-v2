@@ -15,42 +15,48 @@
           "type": "short",
           "answer": "permission",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "q": "Gap 2: Volunteers meet every ______ morning.",
           "type": "short",
           "answer": "Saturday",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "q": "Gap 3: The garden produces fresh ______.",
           "type": "short",
           "answer": "vegetables",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "q": "Gap 4: Children learn how plants grow from ______.",
           "type": "short",
           "answer": "seeds",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "q": "Gap 5: The group collects ______ water.",
           "type": "short",
           "answer": "rain",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
         },
         {
           "q": "Gap 6: The local shop donates ______.",
           "type": "short",
           "answer": "seeds",
           "choices": [],
-          "explanationUz": "Javob matndagi dalilga asoslanadi."
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
         }
       ]
     },
@@ -412,47 +418,59 @@
       "passage": "In an environment engineered to reward rapid responses, sustained attention can appear inefficient. Yet complex tasks frequently demand the opposite: the willingness to remain with an unfamiliar problem long enough for its structure to emerge. This is not merely a matter of avoiding distraction. It involves selecting what deserves attention, tolerating uncertainty, and revising an initial interpretation when evidence contradicts it. The capacity to do so may be less visible than speed, but it is central to thoughtful decision-making.\n\nAttention is shaped by the environment in which a person works. Open offices, frequent messages and a constant stream of notifications can make it difficult to stay with one task. Some people respond by setting aside a period when they do not check messages. Others divide a large project into smaller stages and decide in advance what evidence they need. These approaches do not work equally well for everyone, but they make it easier to notice when attention has moved away from the main problem.\n\nSchools face a similar challenge. A lesson that moves quickly from one activity to another may keep students busy, yet it may leave little time to examine why an answer is correct. Teachers can encourage deeper attention by asking learners to explain their reasoning, compare different solutions and return to an idea after receiving feedback. The aim is not to make every task slow. It is to give important questions enough time for careful thought.\n\nDeliberate attention also involves recognising uncertainty. When information is incomplete, people may be tempted to accept the first explanation that seems reasonable. A more careful approach is to identify what is known, what remains unclear and what additional evidence would help. This can be especially important when decisions affect other people. In professional settings, teams may record assumptions and review them when new information becomes available.\n\nRest and recovery matter as well. Concentration is harder to maintain when people are tired or have no opportunity to pause. Short breaks can help someone return to a difficult task with a clearer view. The value of attention is therefore connected not only with personal discipline but also with the design of workplaces, classrooms and daily routines.",
       "questions": [
         {
-          "q": "What is the central claim?",
+          "q": "The capacity to remain with an unfamiliar problem is sustained ______.",
           "type": "short",
-          "answer": "Deep attention remains essential for complex tasks",
-          "explanationUz": "Murakkab vazifalarda davomli, chuqur e’tibor muhim."
+          "answer": "attention",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "Matnda murakkab vazifada davomli e’tibor zarurligi aytiladi."
         },
         {
-          "q": "What does 'tolerating uncertainty' imply here?",
+          "q": "Deliberate attention involves selecting what deserves attention, tolerating uncertainty and ______ an initial interpretation when evidence changes.",
           "type": "short",
-          "answer": "Accepting that understanding may not be immediate",
-          "explanationUz": "Natija darhol aniq bo‘lmasa ham o‘rganishni davom ettirish."
+          "answer": "revising",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "Muallif dalillar o‘zgarsa dastlabki talqinni qayta ko‘rib chiqishni ta’kidlaydi."
         },
         {
-          "q": "The author contrasts sustained attention with…",
+          "q": "Teachers can encourage deeper attention by asking learners to explain their ______.",
           "type": "short",
-          "answer": "Rapid responses",
-          "explanationUz": "Matn tez javob berish odati bilan chuqur e’tiborni solishtiradi."
+          "answer": "reasoning",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "O‘qituvchilar o‘quvchilardan javobining sababini tushuntirishni so‘rashi mumkin."
         },
         {
-          "q": "Why might a team record its assumptions during a project?",
+          "q": "Teams may record their ______ and review them when new information becomes available.",
           "type": "short",
-          "answer": "To review them when new information becomes available",
-          "explanationUz": "Taxminlar yangi ma’lumot paydo bo‘lganda qayta ko‘rib chiqilishi uchun yozib boriladi."
+          "answer": "assumptions",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "Jamoalar taxminlarini yozib, yangi ma’lumot kelganda qayta ko‘rib chiqishi mumkin."
         },
         {
-          "q": "Which ability supports thoughtful decisions?",
-          "answer": 0,
+          "q": "What does the passage suggest about deeper learning in schools?",
+          "type": "mcq",
+          "answer": 1,
           "choices": [
-            "Revising an idea when evidence changes",
-            "Responding immediately",
-            "Avoiding new ideas",
-            "Memorising everything"
+            "Moving quickly between activities always improves understanding",
+            "Students should have time to explain and compare ideas",
+            "Feedback should be avoided",
+            "Every classroom task should be slow"
           ],
-          "explanationUz": "Javob matn yoki audio mazmunidan olinadi."
+          "explanationUz": "Matnda fikrlash, yechimlarni taqqoslash va fikr-mulohazaga qaytish muhimligi aytiladi."
         },
         {
-          "q": "How can a short break help someone working on a difficult task?",
-          "answer": "It helps them return with a clearer view",
-          "explanationUz": "Qisqa tanaffusdan keyin odam murakkab vazifaga aniqroq fikr bilan qaytishi mumkin.",
-          "type": "short"
+          "q": "What can short breaks help a person do?",
+          "type": "mcq",
+          "answer": 1,
+          "choices": [
+            "Avoid difficult tasks completely",
+            "Return to a difficult task with a clearer view",
+            "Finish every task immediately",
+            "Work without planning"
+          ],
+          "explanationUz": "Qisqa tanaffusdan so‘ng murakkab vazifaga aniqroq fikr bilan qaytish mumkin."
         }
-      ]
+      ],
+      "instruction": "Read the passage. For questions 30–33, complete the summary using ONE WORD from the passage. For questions 34–35, choose the correct answer A, B, C or D."
     }
   ]
 }
