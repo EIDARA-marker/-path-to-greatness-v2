@@ -85,13 +85,13 @@ const cefrDatabaseMock: ExamMock = {
   const heading=part.questions.find(q=>q.type==="headings");
   const offset=cefrReadingMockV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
   return {
-   number:part.part,title:part.title,instruction:({1:"Read the text and complete each gap using ONE WORD from the passage.",2:"Read the notices and match each question to the correct notice (A–H).",3:"Choose the best heading for each paragraph. There are more headings than paragraphs.",4:"Read the passage and answer the multiple-choice and TRUE/FALSE/NOT GIVEN questions.",5:"Read the passage. Complete the summary using ONE WORD for questions 30–33, then answer the multiple-choice questions 34–35."} as Record<number,string>)[part.part],passage:part.passage,
+   number:part.part,title:part.title,instruction:({1:"Read the text and complete each gap using ONE WORD from the passage.",2:"Read the eight short texts. Match each text to one statement A–J. TWO statements are extra.",3:"Choose the best heading for each paragraph. There are more headings than paragraphs.",4:"Read the passage and answer the multiple-choice and TRUE/FALSE/NOT GIVEN questions.",5:"Read the passage. Complete the summary using ONE WORD for questions 30–33, then answer the multiple-choice questions 34–35."} as Record<number,string>)[part.part],passage:part.passage,
    optionsTitle:heading?"List of headings":undefined,
    options:heading?.choices?.map((text,index)=>({key:choiceLetter(index),text})),
    items:part.questions.map((q,index)=>{
     const type=q.type??(q.choices?.length?"mcq":"short");
     const kind=(type==="short"?"gap":type==="tfng"?"tfng":type==="matching"||type==="headings"?"letter":"mcq") as ExamItem["kind"];
-    const answer=type==="short"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
+    const answer=type==="short"||type==="matching"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
     const choices=type==="mcq"||type==="tfng"?q.choices:type==="matching"?q.choices:type==="headings"?q.choices?.map((_,i)=>choiceLetter(i)):undefined;
     return {n:offset+index+1,kind,text:q.q,choices,answer,wordLimit:q.wordLimit??(type==="short"?"ONE WORD":undefined)};
    })
