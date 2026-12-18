@@ -275,51 +275,51 @@
       "questions": [
         {
           "kind": "matching",
-          "q": "Which activity takes place in the evening and helps people practise languages?",
-          "answer": "A",
-          "explanationUz": "Language Café chorshanba kuni kechqurun bo‘ladi."
-        },
-        {
-          "kind": "matching",
-          "q": "Where can someone get affordable help with a bicycle?",
-          "answer": "B",
-          "explanationUz": "Bike Repair Corner ehtiyot qismlarni tannarxda beradi."
-        },
-        {
-          "kind": "matching",
-          "q": "Which activity needs volunteers to support young learners?",
-          "answer": "C",
-          "explanationUz": "Reading Buddies boshlang‘ich sinf bolalari bilan ishlaydi."
-        },
-        {
-          "kind": "matching",
-          "q": "Which event introduces visitors to important local buildings?",
+          "q": "Which statement matches text 1 (Town Heritage Walks)?",
           "answer": "D",
-          "explanationUz": "Town Heritage Walks shahar tarixiy binolarini ko‘rsatadi."
+          "explanationUz": "Town Heritage Walks tarixiy ko‘chalar va binolarni o‘rganishga yordam beradi."
         },
         {
           "kind": "matching",
-          "q": "Which group is suitable for someone new to outdoor walking?",
+          "q": "Which statement matches text 2 (Language Café)?",
+          "answer": "A",
+          "explanationUz": "Language Café ish yoki o‘qishdan keyin til mashq qilish uchun uchrashadi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which statement matches text 3 (Bike Repair Corner)?",
+          "answer": "B",
+          "explanationUz": "Bike Repair Corner velosiped ta’miri bo‘yicha arzon yordam beradi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which statement matches text 4 (First Steps Walking Club)?",
           "answer": "E",
-          "explanationUz": "First Steps Walking Club qisqa va oson yo‘nalishlardan foydalanadi."
+          "explanationUz": "First Steps Walking Club yangi sayr qiluvchilar uchun oson yo‘nalishlarni tanlaydi."
         },
         {
           "kind": "matching",
-          "q": "Where can people exchange books they have finished reading?",
-          "answer": "F",
-          "explanationUz": "Book Swap Saturday kitob almashtirish tadbiridir."
+          "q": "Which statement matches text 5 (Reading Buddies)?",
+          "answer": "C",
+          "explanationUz": "Reading Buddies boshlang‘ich sinf bolalariga kitob o‘qib beradigan ko‘ngillilarni qidiradi."
         },
         {
           "kind": "matching",
-          "q": "Which session teaches people to prepare balanced food?",
+          "q": "Which statement matches text 6 (Healthy Kitchen Sessions)?",
           "answer": "G",
-          "explanationUz": "Healthy Kitchen Sessions foydali ovqat tayyorlashni o‘rgatadi."
+          "explanationUz": "Healthy Kitchen Sessions foydali va hamyonbop ovqat tayyorlashni o‘rgatadi."
         },
         {
           "kind": "matching",
-          "q": "Which course teaches photography skills to beginners?",
+          "q": "Which statement matches text 7 (Book Swap Saturday)?",
+          "answer": "F",
+          "explanationUz": "Book Swap Saturday o‘qilgan kitoblarni boshqalariga almashtirish imkonini beradi."
+        },
+        {
+          "kind": "matching",
+          "q": "Which statement matches text 8 (Photography for Everyone)?",
           "answer": "H",
-          "explanationUz": "Photography for Everyone yangi boshlovchilar uchun."
+          "explanationUz": "Photography for Everyone yangi boshlovchilarga suratga olishni o‘rgatadi."
         }
       ]
     },
