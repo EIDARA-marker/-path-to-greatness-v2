@@ -27,10 +27,10 @@ const ieltsAcademicMock: ExamMock = {
    instruction: "Read the passage and answer all questions in this section.",
    passage: part.passage,
    optionsTitle: shared?.type === "matching_headings" ? "List of headings" : shared ? "Paragraph options" : undefined,
-   options: shared?.options?.map(option => ({key:option.value,text:option.label.replace(/^[A-H]\.\\s*/, "")})),
+   options: shared?.options?.map(option => ({key:option.value,text:option.label.replace(/^[A-H]\.\s*/, "")})),
    items: part.questions.map(q => ({
     n: q.number,
-    kind: q.type === "multiple_choice" ? "mcq" : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? "tfng" : q.type === "matching_headings" || q.type === "matching_information" ? "letter" : "gap",
+    kind: (q.type === "multiple_choice" ? "mcq" : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? "tfng" : q.type === "matching_headings" || q.type === "matching_information" ? "letter" : "gap") as ExamItem["kind"],
     text: q.prompt,
     choices: q.type === "multiple_choice" ? q.options?.map(option=>option.label) : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? q.options?.map(option=>option.value) : q.type === "matching_headings" || q.type === "matching_information" ? q.options?.map(option=>option.value) : undefined,
     answer: String(q.answer)
@@ -167,7 +167,7 @@ export default function ReadingExam({onBack}:Props){
      <div>
       <p>{item.text}</p>
       <small>Sizning javobingiz: <b>{given||"—"}</b></small>
-      {!ok&&<small className="rex-answer">To‘g‘ri javob: <b>{String(item.answer).split("|")[0]}</b></small>}
+      {!ok&&<small className="rex-answer">To‘g‘ri javob: <b>{answerLabel(item,partItem)}</b></small>}
      </div>
      {ok?<CheckCircle2 size={18}/>:<XCircle size={18}/>}
     </div>;})}
