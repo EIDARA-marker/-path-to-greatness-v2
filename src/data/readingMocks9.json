@@ -287,7 +287,7 @@
       "number": 3,
       "title": "Sarlavhalarni tanlash",
       "instruction": "Read the text about places along the old Silk Road and choose the correct heading for each paragraph (15–20) from the list of headings below. There are more headings than paragraphs.",
-      "optionsTitle": "Headings A–J",
+      "optionsTitle": "List of Headings A–H (two extra headings)",
       "options": [
         {
           "key": "A",
@@ -314,19 +314,11 @@
           "text": "A mountain pass used by caravans"
         },
         {
-          "key": "G",
-          "text": "A city destroyed by an earthquake"
-        },
-        {
           "key": "H",
           "text": "A place where different faiths met"
         },
         {
-          "key": "I",
-          "text": "A lake used for transport"
-        },
-        {
-          "key": "J",
+          "key": "G",
           "text": "A modern capital with ancient roots"
         }
       ],
@@ -344,9 +336,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "A"
         },
@@ -362,9 +352,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "D"
         },
@@ -380,9 +368,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "F"
         },
@@ -398,9 +384,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "E"
         },
@@ -416,9 +400,7 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
           "answer": "H"
         },
@@ -434,11 +416,9 @@
             "E",
             "F",
             "G",
-            "H",
-            "I",
-            "J"
+            "H"
           ],
-          "answer": "J"
+          "answer": "G"
         }
       ]
     },
