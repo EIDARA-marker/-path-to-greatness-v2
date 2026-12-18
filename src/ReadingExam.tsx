@@ -229,8 +229,8 @@ export default function ReadingExam({onBack}:Props){
    <div><small>{active.title}</small><h1>Natija: {score.correct}/{score.total} ({score.percent}%)</h1></div>
   </div>
   {active.id.startsWith("ielts-") ? <div className="rex-cefr">
-    <div className="rex-cefr-badge">{ieltsBand(score.correct).toFixed(1)}</div>
-    <div className="rex-cefr-info"><small>IELTS ACADEMIC READING · TAXMINIY BAND</small><h2>Band {ieltsBand(score.correct).toFixed(1)}</h2><p>{score.correct}/40 raw score asosida taxminiy konvertatsiya. Rasmiy IELTS band jadvali testga qarab biroz farq qilishi mumkin.</p></div>
+    <div className="rex-cefr-badge">{(active.track==="ielts-general"?ieltsGeneralBand(score.correct):ieltsBand(score.correct)).toFixed(1)}</div>
+    <div className="rex-cefr-info"><small>{active.track==="ielts-general"?"IELTS GENERAL TRAINING READING":"IELTS ACADEMIC READING"} · TAXMINIY BAND</small><h2>Band {(active.track==="ielts-general"?ieltsGeneralBand(score.correct):ieltsBand(score.correct)).toFixed(1)}</h2><p>{score.correct}/40 raw score asosidagi taxminiy konvertatsiya. Band chegaralari testga qarab biroz farq qilishi mumkin.</p></div>
    </div> : (()=>{const band=cefrOf(score.percent);const next=nextBandOf(score.percent);const need=next?Math.max(0,Math.ceil(next.min/100*score.total)-score.correct):0;return <>
     <div className="rex-cefr"><div className="rex-cefr-badge">{band.level}</div><div className="rex-cefr-info"><small>CEFR DARAJASI · TAXMINIY</small><h2>{band.level} — {band.label}</h2><p>{band.note}</p>{next?<p className="rex-cefr-next">Keyingi <b>{next.level}</b> darajaga {need} ta to‘g‘ri javob yetmayapti.</p>:<p className="rex-cefr-next">Eng yuqori darajaga yetdingiz 🎉</p>}</div></div>
     <div className="rex-scale">{CEFR_BANDS.map(item=><span key={item.level} className={item.level===band.level?"on":""} style={{flexGrow:item.level===band.level?1.6:1}}>{item.level}</span>)}</div>
@@ -286,7 +286,7 @@ export default function ReadingExam({onBack}:Props){
      <div className="rex-q-head"><span className="rex-q-num">{item.n}</span><p>{item.text}</p></div>
      {item.kind==="gap"&&<input className="rex-gap" value={answers[item.n]??""} onChange={e=>{
        const value=e.target.value;const limit=wordLimitCount(item.wordLimit);
-       if(limit&&value.trim()&&value.trim().split(/\\s+/).length>limit)return;
+       if(limit&&value.trim()&&value.trim().split(/\s+/).length>limit)return;
        setAnswers(a=>({...a,[item.n]:value}));
       }} placeholder={item.wordLimit?item.wordLimit:"Javobni yozing"} autoComplete="off"/>}
      {(item.kind==="mcq"||item.kind==="letter")&&<div className={item.kind==="letter"?"rex-letters":"rex-choices"}>
