@@ -29,7 +29,7 @@ const ieltsAcademicMock: ExamMock = {
    instruction: "Read the passage and answer all questions in this section.",
    passage: part.passage,
    optionsTitle: shared?.type === "matching_headings" ? "List of headings" : shared ? "Paragraph options" : undefined,
-   options: shared?.options?.map(option => ({key:option.value,text:option.label.replace(/^[A-H]\.\s*/, "")})),
+   options: shared?.options?.map(option => ({key:option.value,text:option.label.replace(/^([A-H]\.\s*|Paragraph\s+[A-H]\s*)/i, "")})),
    items: part.questions.map(q => ({
     n: q.number,
     kind: (q.type === "multiple_choice" ? "mcq" : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? "tfng" : q.type === "matching_headings" || q.type === "matching_information" ? "letter" : "gap") as ExamItem["kind"],
@@ -94,7 +94,7 @@ const totalItems=(mock:ExamMock)=>mock.parts.reduce((sum,part)=>sum+part.items.l
 const answerLabel=(item:ExamItem,part:ExamPart)=>{
  const answer=String(item.answer).split("|")[0];
  if(item.kind==="mcq"&&/^[A-J]$/.test(answer))return item.choices?.[answer.charCodeAt(0)-65]??answer;
- if(item.kind==="letter")return part.options?.find(option=>option.key===answer)?.text??answer;
+ if(item.kind==="letter"){const text=part.options?.find(option=>option.key===answer)?.text;return text?.trim()?text:answer;}
  return answer;
 };
 const ieltsBand=(correct:number)=>{
