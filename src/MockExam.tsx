@@ -15,6 +15,7 @@ import {
   XCircle
 } from "lucide-react";
 import { logMistake } from "./lib/mistakes";
+import ieltsReadingMock from "./data/ieltsReadingMock.json";
 import "./mock-exam.css";
 
 type Q = { q: string; options: string[]; answer: number };
@@ -49,19 +50,14 @@ const LISTENING: ListeningPart[] = [
   }
 ];
 
-const READING = {
-  title: "Reading · The rise of urban farming",
-  passage:
-    "For most of the last century, food production was seen as a rural activity. Cities imported almost everything they ate, and the land inside them was used for housing, offices and roads. In the past fifteen years, however, a quiet change has taken place. Rooftops, unused car parks and narrow strips of land between apartment blocks have started to produce vegetables, herbs and even fruit.\n\nSupporters of urban farming point to several benefits. The most obvious is the reduction in transport: a tomato grown on a roof two streets away does not need to travel four hundred kilometres in a refrigerated lorry. Freshness improves as well, because produce can be picked on the morning it is sold. Many projects also create work for local residents and give young people a first experience of practical science. In some neighbourhoods, community gardens have become meeting places where people who would otherwise never speak to each other share tools, advice and, occasionally, arguments about watering duties.\n\nThe picture is not entirely positive. Critics note that urban land is expensive, and the amount of food produced on a single roof is small compared with a commercial farm. Soil on old industrial sites may contain heavy metals, so growers must test it before planting anything edible. Rooftop gardens also need strong structures and reliable water supplies, which raises costs. Perhaps the strongest criticism is that urban farming is often described as a solution to hunger, while in practice it mostly supplies restaurants and relatively wealthy customers who can pay a premium for very fresh produce.\n\nMost researchers therefore treat urban farming as a useful addition rather than a replacement for conventional agriculture. Its value lies less in the volume of food it produces than in the way it changes how city dwellers think about what they eat, how it is grown and how far it has travelled.",
-  questions: [
-    { q: "How was food production usually described in the last century?", options: ["As a city activity", "As a rural activity", "As an industrial process", "As a scientific experiment"], answer: 1 },
-    { q: "According to the passage, what is the most obvious benefit of urban farming?", options: ["It is very profitable", "It reduces transport", "It creates new housing", "It lowers land prices"], answer: 1 },
-    { q: "Why must growers test soil on old industrial sites?", options: ["To measure its temperature", "Because it may contain heavy metals", "To check the colour", "To improve its taste"], answer: 1 },
-    { q: "What does the passage say about rooftop gardens?", options: ["They need no water", "They are always cheap", "They need strong structures", "They replace commercial farms"], answer: 2 },
-    { q: "What is the strongest criticism mentioned?", options: ["They produce too much food", "They mainly serve wealthier customers", "They damage city roads", "They attract too many tourists"], answer: 1 },
-    { q: "How do most researchers view urban farming?", options: ["As a replacement for farming", "As a useful addition", "As a waste of money", "As a temporary fashion"], answer: 1 }
-  ]
-};
+const READING = ieltsReadingMock;
+const readingQuestions = READING.parts.flatMap((part) => part.questions);
+const normalizeReadingAnswer = (value: unknown) =>
+  String(value ?? "").toLowerCase().trim().replace(/[’‘`]/g, "'").replace(/[.,!?;:]/g, "").replace(/\s+/g, " ");
+const isReadingCorrect = (question: (typeof readingQuestions)[number], picked: string | undefined) =>
+  Boolean(picked) && normalizeReadingAnswer(picked) === normalizeReadingAnswer(question.answer);
+const readingOptionLabel = (question: (typeof readingQuestions)[number], value: string | undefined) =>
+  question.options?.find((option) => option.value === value)?.label ?? value ?? "belgilanmagan";
 
 const WRITING = {
   prompt:
@@ -77,7 +73,7 @@ const SPEAKING = {
 
 const STAGES = ["intro", "listening", "reading", "writing", "speaking", "result"] as const;
 type Stage = (typeof STAGES)[number];
-const TOTAL_MINUTES = 75;
+const TOTAL_MINUTES = 165;
 
 const bandOf = (percent: number) => {
   if (percent >= 90) return 8.5;
@@ -130,7 +126,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
   const [stage, setStage] = useState<Stage>("intro");
   const [seconds, setSeconds] = useState(TOTAL_MINUTES * 60);
   const [lAnswers, setLAnswers] = useState<Record<string, number>>({});
-  const [rAnswers, setRAnswers] = useState<Record<number, number>>({});
+  const [rAnswers, setRAnswers] = useState<Record<number, string>>({});
   const [essay, setEssay] = useState("");
   const [speaking, setSpeaking] = useState<string[]>(["", "", "", "", ""]);
   const [playing, setPlaying] = useState<string | null>(null);
@@ -165,9 +161,9 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
     0
   );
   const listeningTotal = LISTENING.reduce((sum, part) => sum + part.questions.length, 0);
-  const readingScore = READING.questions.filter((q, i) => rAnswers[i] === q.answer).length;
+  const readingScore = readingQuestions.filter((q) => isReadingCorrect(q, rAnswers[q.number])).length;
   const writing = useMemo(() => writingFeedback(essay), [essay]);
-  const objectivePercent = Math.round(((listeningScore + readingScore) / (listeningTotal + READING.questions.length)) * 100);
+  const objectivePercent = Math.round(((listeningScore + readingScore) / (listeningTotal + readingQuestions.length)) * 100);
   const band = bandOf(objectivePercent);
 
   useEffect(() => {
@@ -188,19 +184,19 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
         });
       })
     );
-    READING.questions.forEach((q, i) => {
-      const picked = rAnswers[i];
-      if (picked === q.answer) return;
+    READING.parts.forEach((part) => part.questions.forEach((q) => {
+      const picked = rAnswers[q.number];
+      if (isReadingCorrect(q, picked)) return;
       logMistake({
         source: "Mock imtihon · Reading",
         level: "IELTS",
-        question: q.q,
-        options: q.options,
-        answer: q.options[q.answer],
-        picked: typeof picked === "number" ? q.options[picked] : undefined,
-        explanationUz: READING.title
+        question: q.prompt,
+        options: q.options?.map((option) => option.label) ?? [],
+        answer: readingOptionLabel(q, q.answer),
+        picked: q.options?.length ? readingOptionLabel(q, picked) : picked,
+        explanationUz: part.title
       });
-    });
+    }));
     try {
       const row: HistoryRow = { at: Date.now(), band, listening: listeningScore, reading: readingScore, words: writing.words };
       const next = [row, ...readHistory()].slice(0, 8);
@@ -283,7 +279,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
             <div className="mx-kpi">
               <small>READING</small>
-              <b>{READING.questions.length} savol</b>
+              <b>{readingQuestions.length} savol</b>
             </div>
             <div className="mx-kpi">
               <small>WRITING</small>
@@ -325,7 +321,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
                   <b>Taxminiy band: {row.band.toFixed(1)}</b>
                   <div className="mx-meta">
                     <span>Listening {row.listening}/{listeningTotal}</span>
-                    <span>Reading {row.reading}/{READING.questions.length}</span>
+                    <span>Reading {row.reading}/{readingQuestions.length}</span>
                     <span>Writing {row.words} so‘z</span>
                   </div>
                 </div>
@@ -426,21 +422,21 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
                 );
               })
             )}
-            {READING.questions.map((q, i) => {
-              const picked = rAnswers[i];
-              const ok = picked === q.answer;
+            {READING.parts.flatMap((part) => part.questions.map((q) => {
+              const picked = rAnswers[q.number];
+              const ok = isReadingCorrect(q, picked);
               return (
-                <div className="mx-row" key={`r-${i}`}>
-                  <small>READING</small>
-                  <b style={{ fontSize: 13.5 }}>{q.q}</b>
+                <div className="mx-row" key={`r-${q.number}`}>
+                  <small>READING · {part.title}</small>
+                  <b style={{ fontSize: 13.5 }}>{q.number}. {q.prompt}</b>
                   <div className="mx-meta" style={{ color: ok ? "#a5ff32" : "#ffb4b4" }}>
                     {ok ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
-                    <span>Sizning javob: {typeof picked === "number" ? q.options[picked] : "belgilanmagan"}</span>
+                    <span>Sizning javob: {q.options?.length ? readingOptionLabel(q, picked) : picked || "belgilanmagan"}</span>
                   </div>
-                  {!ok && <div className="mx-meta"><span>To‘g‘ri: {q.options[q.answer]}</span></div>}
+                  {!ok && <div className="mx-meta"><span>To‘g‘ri: {readingOptionLabel(q, q.answer)}</span></div>}
                 </div>
               );
-            })}
+            }))}
           </div>
         </div>
       </div>
@@ -505,31 +501,41 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
       {stage === "reading" && (
         <>
           <div className="mx-card">
-            <h2>
-              <BookOpen size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> Reading
-            </h2>
-            <p>Matnni o‘qing va savollarga javob bering. Taxminan 20 daqiqa ajrating.</p>
-            <div className="mx-passage">{READING.passage}</div>
+            <h2><BookOpen size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> IELTS Academic Reading</h2>
+            <p>60 daqiqa · 3 ta passage · 40 ta savol. Savol turlari imtihon formatida aralashtirilgan.</p>
+            <div className="mx-reading-progress">{readingQuestions.filter((q) => Boolean(rAnswers[q.number])).length}/40 javob belgilandi</div>
           </div>
-          <div className="mx-card">
-            <h2>{READING.title}</h2>
-            {READING.questions.map((q, i) => (
-              <div className="mx-q" key={i}>
-                <b>
-                  {i + 1}. {q.q}
-                </b>
-                {q.options.map((option, j) => (
-                  <button
-                    key={j}
-                    className={"mx-opt" + (rAnswers[i] === j ? " sel" : "")}
-                    onClick={() => setRAnswers((prev) => ({ ...prev, [i]: j }))}
-                  >
-                    {option}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
+          {READING.parts.map((part) => (
+            <section className="mx-card mx-reading-part" key={part.part}>
+              <h2>{part.title} · {part.questions.length} savol</h2>
+              <div className="mx-passage">{part.passage}</div>
+              {part.questions.map((q) => (
+                <div className="mx-q" key={q.number}>
+                  <small>QUESTION {q.number} · {q.type.replace(/_/g, " ").toUpperCase()}</small>
+                  <b>{q.prompt}</b>
+                  {q.options?.length ? (
+                    q.options.map((option) => (
+                      <button
+                        key={option.value}
+                        className={"mx-opt" + (rAnswers[q.number] === option.value ? " sel" : "")}
+                        onClick={() => setRAnswers((prev) => ({ ...prev, [q.number]: option.value }))}
+                      >
+                        {option.value}. {option.label.replace(/^[A-H]\.\s*/, "")}
+                      </button>
+                    ))
+                  ) : (
+                    <input
+                      className="mx-reading-input"
+                      value={rAnswers[q.number] ?? ""}
+                      onChange={(event) => setRAnswers((prev) => ({ ...prev, [q.number]: event.target.value }))}
+                      placeholder={q.wordLimit ? "Javobni yozing · " + q.wordLimit : "Javobingizni yozing"}
+                      autoComplete="off"
+                    />
+                  )}
+                </div>
+              ))}
+            </section>
+          ))}
           <div className="mx-actions">
             <button className="lime" onClick={() => setStage("writing")}>
               Writing qismiga o‘tish
