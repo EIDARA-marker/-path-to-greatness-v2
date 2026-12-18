@@ -45,7 +45,8 @@
           "text": "This ______ can help people who live in very dry areas.",
           "answer": "technology"
         }
-      ]
+      ],
+      "level": "B1"
     },
     {
       "number": 2,
@@ -281,7 +282,8 @@
           ],
           "answer": "A"
         }
-      ]
+      ],
+      "level": "B1"
     },
     {
       "number": 3,
@@ -420,7 +422,8 @@
           ],
           "answer": "B"
         }
-      ]
+      ],
+      "level": "B2"
     },
     {
       "number": 4,
@@ -531,7 +534,8 @@
           ],
           "answer": "No Information"
         }
-      ]
+      ],
+      "level": "B2"
     },
     {
       "number": 5,
@@ -587,7 +591,8 @@
           ],
           "answer": "B"
         }
-      ]
+      ],
+      "level": "C1"
     }
   ]
 }
