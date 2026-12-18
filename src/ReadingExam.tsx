@@ -22,6 +22,7 @@ const ieltsAcademicMock: ExamMock = {
  id: "ielts-academic-v50",
  title: "IELTS Academic · Full Reading v50",
  durationMin: 60,
+ track: "ielts-academic",
  parts: ieltsReadingMock.parts.map((part) => {
   const shared = part.questions.find((q) => (q.type === "matching_headings" || q.type === "matching_information") && q.options?.length);
   return {
@@ -79,11 +80,12 @@ const cefrDatabaseMock: ExamMock = {
  id:"cefr-database-v1",
  title:"CEFR Multilevel · Full Reading v1",
  durationMin:60,
+ track:"cefr",
  parts:cefrReadingMockV1.parts.map(part=>{
   const heading=part.questions.find(q=>q.type==="headings");
   const offset=cefrReadingMockV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
   return {
-   number:part.part,title:part.title,instruction:"Read the text and answer all questions in this part.",passage:part.passage,
+   number:part.part,title:part.title,instruction:({1:"Read the text and complete each gap using ONE WORD from the passage.",2:"Read the notices and match each question to the correct notice (A–H).",3:"Choose the best heading for each paragraph. There are more headings than paragraphs.",4:"Read the passage and answer the multiple-choice and TRUE/FALSE/NOT GIVEN questions.",5:"Read the passage and answer the comprehension questions. Use concise answers supported by the text."} as Record<number,string>)[part.part],passage:part.passage,
    optionsTitle:heading?"List of headings":undefined,
    options:heading?.choices?.map((text,index)=>({key:choiceLetter(index),text})),
    items:part.questions.map((q,index)=>{
@@ -100,6 +102,7 @@ const ieltsAcademicDatabaseMock: ExamMock = {
  id:"ielts-academic-v1",
  title:"IELTS Academic · Full Reading v1",
  durationMin:60,
+ track:"ielts-academic",
  parts:ieltsAcademicReadingV1.parts.map(part=>{
   const offset=ieltsAcademicReadingV1.parts.filter(p=>p.part<part.part).reduce((sum,p)=>sum+p.questions.length,0);
   return {
