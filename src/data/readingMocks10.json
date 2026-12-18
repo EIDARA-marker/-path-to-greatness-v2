@@ -45,7 +45,8 @@
           "text": "New beekeepers should plant more ______ before buying a hive.",
           "answer": "flowers"
         }
-      ]
+      ],
+      "level": "B1"
     },
     {
       "number": 2,
@@ -281,7 +282,8 @@
           ],
           "answer": "G"
         }
-      ]
+      ],
+      "level": "B1"
     },
     {
       "number": 3,
@@ -420,7 +422,8 @@
           ],
           "answer": "G"
         }
-      ]
+      ],
+      "level": "B2"
     },
     {
       "number": 4,
@@ -531,7 +534,8 @@
           ],
           "answer": "No Information"
         }
-      ]
+      ],
+      "level": "B2"
     },
     {
       "number": 5,
@@ -587,7 +591,8 @@
           ],
           "answer": "Screens"
         }
-      ]
+      ],
+      "level": "C1"
     }
   ]
 }
