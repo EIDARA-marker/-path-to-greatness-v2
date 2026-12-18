@@ -270,7 +270,7 @@ export default function ReadingExam({onBack}:Props){
   <header className="rex-bar">
    <div className="rex-bar-left">
     <button className="rex-back" onClick={()=>{setActive(null);setAnswers({});}}><ArrowLeft size={16}/> Chiqish</button>
-    <div><small>{active.id.startsWith("ielts-")?"IELTS ACADEMIC · READING":"MULTILEVEL · READING"}</small><b>{active.title}</b></div>
+    <div><small>{active.track==="ielts-general"?"IELTS GENERAL TRAINING · READING":active.id.startsWith("ielts-")?"IELTS ACADEMIC · READING":"MULTILEVEL · READING"}</small><b>{active.title}</b></div>
    </div>
    <div className="rex-bar-right">
     <span className={"rex-timer "+(remaining<300?"urgent":"")}><Clock size={15}/>{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</span>
