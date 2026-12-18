@@ -45,7 +45,8 @@
           "text": "There will be robots patrolling around and these ______ will not need sleep or rest.",
           "answer": "robots"
         }
-      ]
+      ],
+      "level": "B1"
     },
     {
       "number": 2,
@@ -281,7 +282,8 @@
           ],
           "answer": "B"
         }
-      ]
+      ],
+      "level": "B1"
     },
     {
       "number": 3,
@@ -420,7 +422,8 @@
           ],
           "answer": "A"
         }
-      ]
+      ],
+      "level": "B2"
     },
     {
       "number": 4,
@@ -506,7 +509,8 @@
           "text": "Urban farming currently provides most of the world's food supply.",
           "answer": "False"
         }
-      ]
+      ],
+      "level": "B2"
     },
     {
       "number": 5,
@@ -562,7 +566,8 @@
           ],
           "answer": "A"
         }
-      ]
+      ],
+      "level": "C1"
     }
   ]
 }
