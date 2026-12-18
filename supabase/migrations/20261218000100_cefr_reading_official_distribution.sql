@@ -1,3 +1,53 @@
+-- Keep the exam-bank mutation guards in the private schema.
+CREATE SCHEMA IF NOT EXISTS private;
+REVOKE ALL ON SCHEMA private FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION private.prevent_published_exam_mutation()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_set_id uuid;
+  v_status text;
+BEGIN
+  IF TG_TABLE_NAME='exam_question_sets' THEN
+    IF TG_OP='DELETE' AND OLD.status='published' THEN
+      RAISE EXCEPTION 'PUBLISHED_EXAM_SET_IMMUTABLE';
+    ELSIF TG_OP='UPDATE' AND OLD.status='published' THEN
+      IF NEW.status='retired' AND (to_jsonb(NEW)-'status')=(to_jsonb(OLD)-'status') THEN RETURN NEW; END IF;
+      RAISE EXCEPTION 'PUBLISHED_EXAM_SET_IMMUTABLE';
+    END IF;
+    IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
+  ELSIF TG_TABLE_NAME='exam_questions' THEN
+    v_set_id:=CASE WHEN TG_OP='DELETE' THEN OLD.set_id ELSE NEW.set_id END;
+  ELSE
+    IF TG_OP='DELETE' THEN
+      SELECT q.set_id INTO v_set_id FROM public.exam_questions q WHERE q.id=OLD.question_id;
+    ELSE
+      SELECT q.set_id INTO v_set_id FROM public.exam_questions q WHERE q.id=NEW.question_id;
+    END IF;
+  END IF;
+  SELECT status INTO v_status FROM public.exam_question_sets WHERE id=v_set_id;
+  IF v_status='published' THEN RAISE EXCEPTION 'PUBLISHED_EXAM_SET_IMMUTABLE'; END IF;
+  IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
+END;
+$function$;
+
+DO $$
+BEGIN
+  IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgname='exam_question_sets_immutable' AND tgrelid='public.exam_question_sets'::regclass) THEN
+    EXECUTE 'CREATE TRIGGER exam_question_sets_immutable BEFORE DELETE OR UPDATE ON public.exam_question_sets FOR EACH ROW EXECUTE FUNCTION private.prevent_published_exam_mutation()';
+  END IF;
+  IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgname='exam_questions_immutable' AND tgrelid='public.exam_questions'::regclass) THEN
+    EXECUTE 'CREATE TRIGGER exam_questions_immutable BEFORE INSERT OR DELETE OR UPDATE ON public.exam_questions FOR EACH ROW EXECUTE FUNCTION private.prevent_published_exam_mutation()';
+  END IF;
+  IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgname='exam_answer_keys_immutable' AND tgrelid='public.exam_answer_keys'::regclass) THEN
+    EXECUTE 'CREATE TRIGGER exam_answer_keys_immutable BEFORE INSERT OR DELETE OR UPDATE ON public.exam_answer_keys FOR EACH ROW EXECUTE FUNCTION private.prevent_published_exam_mutation()';
+  END IF;
+END $$;
+
 -- Correct the CEFR Multilevel Reading distribution to the published national paper format.
 -- Reading: Part 1=6, Part 2=8, Part 3=6, Part 4=9, Part 5=6 (35 total).
 CREATE OR REPLACE FUNCTION private.validate_exam_set_before_publish()
