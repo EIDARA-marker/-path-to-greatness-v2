@@ -3,6 +3,7 @@ import fs from "node:fs";
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../src/data/${name}`, import.meta.url), "utf8"));
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
+const wordCount = (text) => String(text ?? "").trim().split(/\\s+/).filter(Boolean).length;
 const validatePaper = (name, paper, expectedCounts, total, duration = 60) => {
   const parts = paper.parts ?? [];
   const counts = parts.map((part) => (part.items ?? part.questions ?? []).length);
@@ -38,13 +39,32 @@ validatePaper("CEFR Multilevel", cefr, [6, 8, 6, 9, 6], 35);
 const cefrMatching = cefr.parts[1].questions;
 check(cefr.parts[1].texts?.length === 8 && cefr.parts[1].options?.length === 10, "CEFR Part 2: expected eight texts and ten statements");
 check(cefrMatching.length === 8 && cefrMatching.every((q) => q.choices?.length === 10 && /^[A-J]$/.test(String(q.answer))), "CEFR Part 2: each text must match one of ten statements");
+check(cefr.parts[2].questions.find((q) => q.type === "headings")?.choices?.length === 8, "CEFR Part 3: expected eight headings for six paragraphs");
+check(cefr.parts[3].questions.filter((q) => q.type === "mcq").length === 4 && cefr.parts[3].questions.filter((q) => q.type === "tfng").length === 5, "CEFR Part 4: expected four MCQs and five TRUE/FALSE/NOT GIVEN items");
+check(cefr.parts[4].questions.filter((q) => q.type === "short").length === 4 && cefr.parts[4].questions.filter((q) => q.type === "mcq").length === 2, "CEFR Part 5: expected four summary gaps and two MCQs");
+const cefrWordCounts = [wordCount(cefr.parts[0].passage), cefr.parts[1].texts.reduce((sum, item) => sum + wordCount(item.body), 0), wordCount(cefr.parts[2].passage), wordCount(cefr.parts[3].passage), wordCount(cefr.parts[4].passage)];
+check(cefrWordCounts[0] >= 140 && cefrWordCounts[0] <= 160, "CEFR Part 1: expected about 150 words");
+check(cefrWordCounts[1] >= 250 && cefrWordCounts[1] <= 350, "CEFR Part 2: expected about 300 words");
+for (const [index, count] of cefrWordCounts.slice(2).entries()) check(count >= 550 && count <= 650, "CEFR Part " + (index + 3) + ": expected about 600 words, found " + count);
 
-validatePaper("IELTS Academic", read("ieltsAcademicReadingV1.json"), [13, 14, 13], 40);
-validatePaper("IELTS Academic v50", read("ieltsReadingMock.json"), [14, 14, 12], 40);
+const academic = read("ieltsAcademicReadingV1.json");
+const academicV50 = read("ieltsReadingMock.json");
+validatePaper("IELTS Academic", academic, [13, 14, 13], 40);
+validatePaper("IELTS Academic v50", academicV50, [14, 14, 12], 40);
+check(wordCount(academic.parts.map((part) => part.passage).join(" ")) >= 2150 && wordCount(academic.parts.map((part) => part.passage).join(" ")) <= 2750, "IELTS Academic v1: total text length must be 2,150–2,750 words");
+check(wordCount(academicV50.parts.map((part) => part.passage).join(" ")) >= 2150 && wordCount(academicV50.parts.map((part) => part.passage).join(" ")) <= 2750, "IELTS Academic v50: total text length must be 2,150–2,750 words");
 validatePaper("IELTS General Training", read("ieltsGeneralReadingV1.json"), [13, 13, 14], 40);
 
 for (let n = 5; n <= 10; n++) {
-  validatePaper(`CEFR practice mock ${n}`, read(`readingMocks${n}.json`), [6, 8, 6, 9, 6], 35);
+  const paper = read(`readingMocks${n}.json`);
+  validatePaper(`CEFR practice mock ${n}`, paper, [6, 8, 6, 9, 6], 35);
+  const [part1, part2, part3, part4, part5] = paper.parts;
+  check(part2.texts?.length === 8 && part2.options?.length === 10 && part2.items.every((q) => q.choices?.length === 10), `CEFR mock ${n} Part 2: expected eight texts and ten statements`);
+  check(part3.options?.length === 8 && part3.items.length === 6 && part3.items.every((q) => q.choices?.length === 8), `CEFR mock ${n} Part 3: expected six paragraphs and eight headings`);
+  check(part4.items.filter((q) => q.kind === "mcq").length === 4 && part4.items.filter((q) => q.kind === "tfng").length === 5, `CEFR mock ${n} Part 4: expected four MCQs and five TRUE/FALSE/NOT GIVEN items`);
+  check(part5.items.filter((q) => q.kind === "gap").length === 4 && part5.items.filter((q) => q.kind === "mcq").length === 2, `CEFR mock ${n} Part 5: expected four summary gaps and two MCQs`);
+  check(wordCount(part1.passage) >= 130 && wordCount(part1.passage) <= 190, `CEFR mock ${n} Part 1: text length outside expected range`);
+  check(part2.texts.reduce((sum, item) => sum + wordCount(item.body), 0) >= 250 && part2.texts.reduce((sum, item) => sum + wordCount(item.body), 0) <= 350, `CEFR mock ${n} Part 2: text length outside expected range`);
 }
 
 const practice = read("examSkillsBank.json").items.filter((item) => item.type === "reading");
