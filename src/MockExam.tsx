@@ -361,7 +361,7 @@ export default function MockExam({ onBack, onGoMistakes }: { onBack?: () => void
             </div>
             <div className="mx-kpi">
               <small>READING</small>
-              <b>{readingScore}/{READING.questions.length}</b>
+              <b>{readingScore}/{readingQuestions.length}</b>
             </div>
             <div className="mx-kpi">
               <small>WRITING</small>
