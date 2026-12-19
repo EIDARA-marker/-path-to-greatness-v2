@@ -65,6 +65,34 @@ as $function$
   end;
 $function$;
 
+create or replace function private.exam_answer_matches(p_response jsonb,p_answer jsonb)
+returns boolean
+language plpgsql
+immutable
+set search_path = ''
+as $function$
+declare
+  v_response text[];
+  v_answer text[];
+begin
+  if p_response is null or p_answer is null or p_response='null'::jsonb or p_answer='null'::jsonb then
+    return false;
+  end if;
+  if jsonb_typeof(p_response)='array' and jsonb_typeof(p_answer)='array' then
+    select coalesce(array_agg(lower(trim(value)) order by lower(trim(value))),array[]::text[])
+      into v_response from jsonb_array_elements_text(p_response);
+    select coalesce(array_agg(lower(trim(value)) order by lower(trim(value))),array[]::text[])
+      into v_answer from jsonb_array_elements_text(p_answer);
+    return v_response=v_answer;
+  end if;
+  if jsonb_typeof(p_response)='string' and jsonb_typeof(p_answer)='string' then
+    return regexp_replace(lower(trim(p_response #>> '{}')),'[[:space:]]+',' ','g')
+      = regexp_replace(lower(trim(p_answer #>> '{}')),'[[:space:]]+',' ','g');
+  end if;
+  return p_response=p_answer;
+end;
+$function$;
+
 create or replace function public.finish_full_exam(p_session_id uuid)
 returns jsonb
 language plpgsql
