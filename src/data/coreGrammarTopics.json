@@ -451,59 +451,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the correct article: ___ apple",
+          "question": "Choose the correct answer: My aunt is ___ engineer.",
           "options": [
             "a",
             "an",
             "the",
-            "no article"
+            "artiklsiz"
           ],
           "answer": "an",
-          "explanationUz": "Apple unli tovush bilan boshlanadi, shuning uchun an."
+          "explanationUz": "Kasbni bildiruvchi sanaladigan birlik ot oldidan a yoki an ishlatiladi. Engineer unli tovush bilan boshlangani uchun an kerak.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: She is ___ teacher.",
+          "question": "Choose the correct answer: We need ___ new sofa, but we haven't chosen one yet.",
           "options": [
-            "a",
             "an",
             "the",
-            "—"
+            "artiklsiz",
+            "a"
           ],
           "answer": "a",
-          "explanationUz": "Teacher undosh tovush bilan boshlanadi."
+          "explanationUz": "Hali tanlanmagan, noma’lum sanaladigan birlik narsa oldidan a ishlatiladi. Sofa undosh tovush bilan boshlanadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct phrase.",
+          "question": "Choose the correct answer: At noon, ___ sun was high in the sky.",
           "options": [
-            "an university",
-            "a university",
-            "the university (first mention)",
-            "an book"
+            "a",
+            "artiklsiz",
+            "the",
+            "an"
           ],
-          "answer": "a university",
-          "explanationUz": "University /juː/ undosh tovush bilan boshlanadi."
+          "answer": "the",
+          "explanationUz": "Sun yagona narsa sifatida tilga olinganda the bilan ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: He bought ___ orange.",
+          "question": "Choose the correct answer: In general, ___ cats sleep a lot.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "artiklsiz"
+          ],
+          "answer": "artiklsiz",
+          "explanationUz": "Umuman barcha mushuklar haqida gapirilmoqda. Umumiy ma’nodagi ko‘plik ot artiklsiz ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: ___ water is necessary for all life on Earth.",
+          "options": [
+            "An",
+            "Artiklsiz",
+            "A",
+            "The"
+          ],
+          "answer": "Artiklsiz",
+          "explanationUz": "Water sanalmaydigan ot bo‘lib, bu yerda umumiy ma’noda kelgan. Shu sababli artikl ishlatilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: My cousins live in ___ Canada.",
+          "options": [
+            "the",
+            "an",
+            "artiklsiz",
+            "a"
+          ],
+          "answer": "artiklsiz",
+          "explanationUz": "Canada kabi aksariyat mamlakat nomlari oldidan artikl qo‘yilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Our lesson lasts ___ hour.",
+          "options": [
+            "an",
+            "a",
+            "artiklsiz",
+            "the"
+          ],
+          "answer": "an",
+          "explanationUz": "Hour so‘zida h talaffuz qilinmaydi va so‘z unli tovush bilan boshlanadi. Shuning uchun an ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: They want to build ___ university in our town.",
+          "options": [
+            "the",
+            "artiklsiz",
+            "an",
+            "a"
+          ],
+          "answer": "a",
+          "explanationUz": "University so‘zi undosh «y» tovushi bilan boshlanadi. Noma’lum birlik ot oldidan tovushga qarab a tanlanadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: I bought a jacket yesterday.\nB: What colour is ___ jacket?",
           "options": [
             "a",
             "an",
             "the",
-            "some"
+            "artiklsiz"
           ],
-          "answer": "an",
-          "explanationUz": "Orange unli tovush bilan boshlanadi."
+          "answer": "the",
+          "explanationUz": "Jacket avval tilga olingan va endi ikkala suhbatdoshga ma’lum. Takror eslatilganda the ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         },
         {
-          "question": "Which phrase is correct?",
+          "question": "Complete the sentence: A: What do you usually do after school?\nB: I play ___ basketball.",
           "options": [
-            "a hour",
-            "an hour",
-            "a honest man",
-            "an European city"
+            "the",
+            "artiklsiz",
+            "a",
+            "an"
           ],
-          "answer": "an hour",
-          "explanationUz": "Hour so‘zida h talaffuz qilinmaydi, unli tovush bilan boshlanadi."
+          "answer": "artiklsiz",
+          "explanationUz": "Play fe’lidan keyin sport nomlari artiklsiz ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: What time do you usually eat ___ breakfast?\nB: At seven.",
+          "options": [
+            "an",
+            "a",
+            "artiklsiz",
+            "the"
+          ],
+          "answer": "artiklsiz",
+          "explanationUz": "Odatdagi ovqatlanish nomlari, jumladan breakfast, artiklsiz ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: It's raining. Have you got anything to keep us dry?\nB: Yes, I've got ___ umbrella in my bag.",
+          "options": [
+            "a",
+            "the",
+            "artiklsiz",
+            "an"
+          ],
+          "answer": "an",
+          "explanationUz": "Umbrella birinchi marta tilga olingan sanaladigan birlik ot. U unli tovush bilan boshlangani uchun an ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "She is a doctor.",
+            "He is an taxi driver.",
+            "My sister is an artist.",
+            "My brother is a pilot."
+          ],
+          "answer": "He is an taxi driver.",
+          "explanationUz": "Taxi undosh tovush bilan boshlanadi. Shuning uchun an emas, a taxi driver bo‘lishi kerak.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: Artikl xatosini tuzatgan variantni tanlang: “We saw a elephant at the zoo.”",
+          "options": [
+            "We saw elephant at the zoo.",
+            "We saw an elephant at the zoo.",
+            "We saw a an elephant at the zoo.",
+            "We saw an a elephant at the zoo."
+          ],
+          "answer": "We saw an elephant at the zoo.",
+          "explanationUz": "Elephant unli tovush bilan boshlanadigan sanaladigan birlik ot. Birinchi marta tilga olinganda an ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Bir xil velosiped nazarda tutilsin. Ikkinchi gapdagi artiklni tuzating: “I bought a bike. A bike was cheap.”",
+          "options": [
+            "I bought a bike. Bike was cheap.",
+            "I bought a bike. An bike was cheap.",
+            "I bought a bike. The bike was cheap.",
+            "I bought a bike. A the bike was cheap."
+          ],
+          "answer": "I bought a bike. The bike was cheap.",
+          "explanationUz": "Ikkinchi gapda avval aytilgan velosiped nazarda tutilgan. Ma’lum narsani qayta tilga olishda the ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Umuman choy haqida aytilgan gapni tuzating: “I like a tea.”",
+          "options": [
+            "I like tea.",
+            "I like an tea.",
+            "I like a the tea.",
+            "I like the a tea."
+          ],
+          "answer": "I like tea.",
+          "explanationUz": "Tea umumiy ma’noda sanalmaydigan ot. Bunday holatda artikl ishlatilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Artikl xatosini tuzating: “My father wears an uniform at work.”",
+          "options": [
+            "My father wears uniform at work.",
+            "My father wears a an uniform at work.",
+            "My father wears an a uniform at work.",
+            "My father wears a uniform at work."
+          ],
+          "answer": "My father wears a uniform at work.",
+          "explanationUz": "Uniform undosh «y» tovushi bilan boshlanadi. Harfga emas, tovushga qarab a ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni grammatik to‘g‘ri tartiblang: has / orange / she / an",
+          "options": [
+            "She an has orange.",
+            "She has an orange.",
+            "She has orange an.",
+            "An she has orange."
+          ],
+          "answer": "She has an orange.",
+          "explanationUz": "An artikli unli tovush bilan boshlanuvchi orange otidan oldin keladi. Sanaladigan birlik ot bu gapda artikl talab qiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni grammatik to‘g‘ri tartiblang: is / a / this / useful / tool",
+          "options": [
+            "This is useful a tool.",
+            "This a is useful tool.",
+            "This is a useful tool.",
+            "This is useful tool a."
+          ],
+          "answer": "This is a useful tool.",
+          "explanationUz": "Artikl otni aniqlovchi sifatdan oldin keladi. Useful undosh «y» tovushi bilan boshlangani uchun a ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni grammatik to‘g‘ri tartiblang: moon / bright / the / is / tonight",
+          "options": [
+            "The moon is bright tonight.",
+            "Moon is the bright tonight.",
+            "Moon the is bright tonight.",
+            "Moon is bright the tonight."
+          ],
+          "answer": "The moon is bright tonight.",
+          "explanationUz": "Moon yagona osmon jismi sifatida the bilan ishlatiladi. The artikli otdan oldin turadi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -965,59 +1170,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the correct sentence.",
+          "question": "Choose the correct answer: My sister ___ English every evening.",
           "options": [
-            "He play tennis.",
-            "He plays tennis.",
-            "He playing tennis.",
-            "He does plays tennis."
-          ],
-          "answer": "He plays tennis.",
-          "explanationUz": "He/she/it bilan fe’lga odatda -s qo‘shiladi."
-        },
-        {
-          "question": "Complete: I ___ English every day.",
-          "options": [
+            "study",
             "studies",
             "studying",
-            "study",
-            "am study"
+            "is study"
           ],
-          "answer": "study",
-          "explanationUz": "I bilan fe’lning asosiy shakli ishlatiladi."
+          "answer": "studies",
+          "explanationUz": "Present Simple’da uchinchi shaxs birlikdagi ega bilan undosh + y bilan tugagan fe’lning y harfi i ga o‘zgarib, -es qo‘shiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct form: She ___ to school by bus.",
+          "question": "Choose the correct answer: Our neighbours ___ their car every Sunday.",
           "options": [
-            "go",
-            "goes",
-            "going",
-            "is go"
+            "washes",
+            "washing",
+            "wash",
+            "does wash"
           ],
-          "answer": "goes",
-          "explanationUz": "Go fe’li he/she/it bilan goes bo‘ladi."
+          "answer": "wash",
+          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan fe’lning asosiy shakli ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Which sentence describes a routine?",
+          "question": "Choose the correct answer: The last bus ___ at ten every night.",
           "options": [
-            "I am sleeping now.",
-            "I usually walk to school.",
-            "I walked yesterday.",
-            "I will walk tomorrow."
+            "leave",
+            "leaving",
+            "is leave",
+            "leaves"
           ],
-          "answer": "I usually walk to school.",
-          "explanationUz": "Present Simple odatiy ishlarni ifodalaydi."
+          "answer": "leaves",
+          "explanationUz": "Jadval bo‘yicha takrorlanadigan harakat Present Simple’da ifodalanadi. Birlikdagi ega bilan fe’lga -s qo‘shiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: Water ___ at 100°C at sea level.",
+          "question": "Choose the correct answer: Daniel ___ eat meat.",
           "options": [
-            "boil",
-            "boils",
-            "boiling",
-            "is boil"
+            "don't",
+            "doesn't",
+            "isn't",
+            "not"
           ],
-          "answer": "boils",
-          "explanationUz": "Umumiy haqiqatda Present Simple ishlatiladi; water birlik."
+          "answer": "doesn't",
+          "explanationUz": "Present Simple’da uchinchi shaxs birlik uchun inkor shakli doesn't + asosiy fe’l orqali yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: ___ your parents work near here?",
+          "options": [
+            "Do",
+            "Does",
+            "Are",
+            "Is"
+          ],
+          "answer": "Do",
+          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan so‘roq gap boshida do ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: My uncle ___ two small shops.",
+          "options": [
+            "have",
+            "haves",
+            "having",
+            "has"
+          ],
+          "answer": "has",
+          "explanationUz": "Present Simple’da have fe’li uchinchi shaxs birlik bilan has shaklida ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The library ___ open on Mondays.",
+          "options": [
+            "don't",
+            "aren't",
+            "isn't",
+            "doesn't"
+          ],
+          "answer": "isn't",
+          "explanationUz": "Present Simple’da be fe’lining birlikdagi inkor shakli isn't bo‘ladi. Open bu gapda sifat vazifasida kelgan.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: How often does your cousin ___ you?",
+          "options": [
+            "visits",
+            "visit",
+            "visiting",
+            "to visit"
+          ],
+          "answer": "visit",
+          "explanationUz": "Present Simple so‘rog‘ida does dan keyin asosiy fe’lga -s qo‘shilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Does Malika walk to school?\nB: Yes, she ___.",
+          "options": [
+            "do",
+            "is",
+            "does",
+            "walk"
+          ],
+          "answer": "does",
+          "explanationUz": "Does bilan berilgan Present Simple savolining qisqa tasdiq javobida does ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Do you and Aziz play tennis?\nB: No, we ___.",
+          "options": [
+            "don't",
+            "doesn't",
+            "aren't",
+            "not"
+          ],
+          "answer": "don't",
+          "explanationUz": "Do bilan berilgan savolga we egasi bilan qisqa inkor javobi don't orqali yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: What does your father do after dinner?\nB: He ___ the dishes.",
+          "options": [
+            "wash",
+            "washs",
+            "washing",
+            "washes"
+          ],
+          "answer": "washes",
+          "explanationUz": "Present Simple’da he bilan -sh ga tugagan fe’lga -es qo‘shiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Where ___ your brother live?\nB: Near the station.",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "are"
+          ],
+          "answer": "does",
+          "explanationUz": "Present Simple maxsus so‘rog‘ida savol so‘zidan keyin does, so‘ng birlikdagi ega va asosiy fe’l keladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "She teaches maths.",
+            "They catch the early bus.",
+            "He go to work by bike.",
+            "I finish work at six."
+          ],
+          "answer": "He go to work by bike.",
+          "explanationUz": "Present Simple’da he bilan go emas, goes ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: Gapni inkor shakliga aylantiring: \"Sara speaks French.\"",
+          "options": [
+            "Sara doesn't speaks French.",
+            "Sara don't speak French.",
+            "Sara doesn't speak French.",
+            "Sara isn't speak French."
+          ],
+          "answer": "Sara doesn't speak French.",
+          "explanationUz": "Present Simple’da uchinchi shaxs birlikdagi inkor gap doesn't + asosiy fe’l shaklida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Gapni umumiy so‘roq shakliga aylantiring: \"The museum opens at nine.\"",
+          "options": [
+            "Does the museum open at nine?",
+            "Do the museum open at nine?",
+            "Does the museum opens at nine?",
+            "Is the museum open at nine does?"
+          ],
+          "answer": "Does the museum open at nine?",
+          "explanationUz": "Present Simple so‘rog‘i does + ega + asosiy fe’l tartibida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Egani \"He\" bilan almashtiring: \"I carry a bag to school.\"",
+          "options": [
+            "He carry a bag to school.",
+            "He carrys a bag to school.",
+            "He carrying a bag to school.",
+            "He carries a bag to school."
+          ],
+          "answer": "He carries a bag to school.",
+          "explanationUz": "Present Simple’da he bilan carry fe’lidagi y harfi i ga o‘zgarib, -es qo‘shiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Gapni tasdiq shakliga aylantiring: \"My cousins aren't busy on Fridays.\"",
+          "options": [
+            "My cousins is busy on Fridays.",
+            "My cousins are busy on Fridays.",
+            "My cousins be busy on Fridays.",
+            "My cousins am busy on Fridays."
+          ],
+          "answer": "My cousins are busy on Fridays.",
+          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan be fe’lining tasdiq shakli are bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: does / when / the lesson / start",
+          "options": [
+            "When the lesson does start?",
+            "Does when the lesson start?",
+            "When does the lesson start?",
+            "When does start the lesson?"
+          ],
+          "answer": "When does the lesson start?",
+          "explanationUz": "Present Simple maxsus so‘rog‘ida tartib: savol so‘zi + does + ega + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: never / he / eats / fish",
+          "options": [
+            "He never eats fish.",
+            "He eats never fish.",
+            "He never fish eats.",
+            "He fish never eats."
+          ],
+          "answer": "He never eats fish.",
+          "explanationUz": "Present Simple’da never takroriylik ravishi odatda ega va asosiy fe’l orasida keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: don't / we / watch / television",
+          "options": [
+            "We watch don't television.",
+            "We don't television watch.",
+            "Don't watch we television.",
+            "We don't watch television."
+          ],
+          "answer": "We don't watch television.",
+          "explanationUz": "Present Simple inkor gapida tartib: ega + don't + asosiy fe’l + to‘ldiruvchi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -1499,59 +1909,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the correct sentence.",
+          "question": "Choose the correct answer: My little sister can ___ her name.",
           "options": [
-            "He cans swim.",
-            "He can swim.",
-            "He can to swim.",
-            "He is can swim."
+            "write",
+            "writes",
+            "to write",
+            "writing"
           ],
-          "answer": "He can swim.",
-          "explanationUz": "Can dan keyin fe’lning asosiy shakli keladi."
+          "answer": "write",
+          "explanationUz": "Can dan keyin fe’lning asl shakli ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: ___ I borrow your pen?",
+          "question": "Choose the correct answer: Every visitor must ___ a ticket at the entrance.",
           "options": [
-            "Do",
-            "Am",
-            "Can",
-            "Does"
+            "shows",
+            "showing",
+            "show",
+            "to show"
+          ],
+          "answer": "show",
+          "explanationUz": "Must dan keyin fe’lga -s yoki -ing qo‘shilmaydi, to ham ishlatilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: You should ___ a warmer coat today.",
+          "options": [
+            "to wear",
+            "wear",
+            "wears",
+            "wore"
+          ],
+          "answer": "wear",
+          "explanationUz": "Should dan keyin fe’lning asl shakli keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: ___ your grandfather use a smartphone?",
+          "options": [
+            "Does can",
+            "Can to",
+            "Cans",
+            "Can"
           ],
           "answer": "Can",
-          "explanationUz": "Can ruxsat so‘rash uchun ishlatiladi."
+          "explanationUz": "Can bilan savol tuzilganda can egadan oldin keladi. Does yordamchi fe’li kerak emas.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct negative.",
+          "question": "Choose the correct answer: Leo has the ability to play the piano. He ___ play it very well.",
           "options": [
-            "She don't can drive.",
-            "She can't drive.",
-            "She can't to drive.",
-            "She isn't can drive."
+            "must",
+            "should",
+            "can",
+            "mustn’t"
           ],
-          "answer": "She can't drive.",
-          "explanationUz": "Can inkori can't + asosiy fe’l."
+          "answer": "can",
+          "explanationUz": "Can biror ishni qila olish, ya’ni qobiliyatni bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Which sentence expresses ability?",
+          "question": "Choose the correct answer: The sign says touching the paintings is forbidden. You ___ touch them.",
           "options": [
-            "Can I come in?",
-            "You can park here.",
-            "My brother can swim.",
-            "Can you help me?"
+            "don’t have to",
+            "mustn’t",
+            "can",
+            "should"
           ],
-          "answer": "My brother can swim.",
-          "explanationUz": "Bu gap qobiliyatni bildiradi."
+          "answer": "mustn’t",
+          "explanationUz": "Mustn’t taqiqni bildiradi. Don’t have to esa zarurat yo‘qligini anglatadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: They can ___ English.",
+          "question": "Choose the correct answer: The extra lesson is optional. You ___ attend it.",
           "options": [
-            "speaks",
-            "speaking",
-            "to speak",
-            "speak"
+            "must",
+            "mustn’t",
+            "can’t",
+            "don’t have to"
           ],
-          "answer": "speak",
-          "explanationUz": "Modal fe’ldan keyin to siz asosiy fe’l keladi."
+          "answer": "don’t have to",
+          "explanationUz": "Don’t have to biror ishni qilish shart emasligini bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: This is advice, not an order: you ___ take a short break.",
+          "options": [
+            "should",
+            "must",
+            "mustn’t",
+            "can’t"
+          ],
+          "answer": "should",
+          "explanationUz": "Should maslahat berish uchun ishlatiladi. Must kuchli majburiyatni bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Can you ride a bike?\nB: Yes, I ___.",
+          "options": [
+            "do",
+            "am",
+            "can",
+            "ride"
+          ],
+          "answer": "can",
+          "explanationUz": "Can bilan berilgan savolning qisqa javobida ham can ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Is a helmet required here?\nB: Yes. Under the safety rules, you ___ wear one.",
+          "options": [
+            "must",
+            "mustn’t",
+            "don’t have to",
+            "can’t"
+          ],
+          "answer": "must",
+          "explanationUz": "Must qoida bo‘yicha bajarilishi zarur bo‘lgan kuchli majburiyatni bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: My eyes hurt after using my phone.\nB: My advice is that you ___ use it so much.",
+          "options": [
+            "don’t have to",
+            "shouldn’t",
+            "can",
+            "must"
+          ],
+          "answer": "shouldn’t",
+          "explanationUz": "Shouldn’t biror ishni qilmaslik haqida maslahat berish uchun ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Can Nina open this heavy door by herself?\nB: No, she ___. She needs help.",
+          "options": [
+            "doesn’t",
+            "isn’t",
+            "shouldn’t",
+            "can’t"
+          ],
+          "answer": "can’t",
+          "explanationUz": "Can’t biror ishni qila olmaslikni bildiradi. Can bilan berilgan savolga inkor qisqa javobda can’t ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "She can dance well.",
+            "He cans speak English.",
+            "We can help you.",
+            "I can cook rice."
+          ],
+          "answer": "He cans speak English.",
+          "explanationUz": "Can barcha shaxslar bilan bir xil shaklda ishlatiladi. Unga -s qo‘shilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: “It is a good idea for you to drink more water.” Mazmunini should bilan to‘g‘ri qayta yozing.",
+          "options": [
+            "You should to drink more water.",
+            "You should drinking more water.",
+            "You should drink more water.",
+            "You shouldn’t drink more water."
+          ],
+          "answer": "You should drink more water.",
+          "explanationUz": "Should maslahatni bildiradi va undan keyin fe’lning asl shakli keladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “It is not necessary for us to book a table.” Mazmunini saqlagan variantni tanlang.",
+          "options": [
+            "We mustn’t book a table.",
+            "We don’t have to book a table.",
+            "We must book a table.",
+            "We can’t book a table."
+          ],
+          "answer": "We don’t have to book a table.",
+          "explanationUz": "Don’t have to zarurat yo‘qligini bildiradi. Mustn’t esa taqiq ma’nosini beradi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Parking here is forbidden.” Mazmunini must bilan to‘g‘ri qayta yozing.",
+          "options": [
+            "You must park here.",
+            "You mustn’t to park here.",
+            "You mustn’t parking here.",
+            "You mustn’t park here."
+          ],
+          "answer": "You mustn’t park here.",
+          "explanationUz": "Mustn’t taqiqni ifodalaydi. Undan keyin fe’lning asl shakli ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Are you able to carry this box?” Mazmunini can bilan to‘g‘ri qayta yozing.",
+          "options": [
+            "Can you carry this box?",
+            "Do you can carry this box?",
+            "Can you to carry this box?",
+            "You can carry this box?"
+          ],
+          "answer": "Can you carry this box?",
+          "explanationUz": "Can bilan oddiy so‘roq gapda tartib can + ega + asl fe’l bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: can / birds / fly",
+          "options": [
+            "Birds fly can.",
+            "Birds can fly.",
+            "Can fly birds.",
+            "Fly can birds."
+          ],
+          "answer": "Birds can fly.",
+          "explanationUz": "Darak gapda tartib ega + can + asl fe’l bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: must / we / follow / the rules",
+          "options": [
+            "We follow must the rules.",
+            "We must the rules follow.",
+            "We must follow the rules.",
+            "Must follow we the rules."
+          ],
+          "answer": "We must follow the rules.",
+          "explanationUz": "Must egadan keyin, asosiy fe’ldan oldin keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: Savol tuzing: should / what / I / do / ?",
+          "options": [
+            "What should I do?",
+            "What I should do?",
+            "Should what I do?",
+            "What do should I?"
+          ],
+          "answer": "What should I do?",
+          "explanationUz": "Maxsus so‘roq gapda so‘roq so‘zi + should + ega + asl fe’l tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -2300,59 +2915,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Complete: She ___ dinner now.",
+          "question": "Choose the correct answer: Look! The dog ___ under the fence.",
           "options": [
-            "cook",
-            "cooks",
-            "is cooking",
-            "cooking"
+            "is digging",
+            "are digging",
+            "is dig",
+            "digging"
           ],
-          "answer": "is cooking",
-          "explanationUz": "Present Continuous: is + verb-ing."
+          "answer": "is digging",
+          "explanationUz": "Hozir davom etayotgan harakat uchun is + V-ing ishlatiladi. The dog birlikdagi ega.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "Choose the correct answer: Please be quiet. I ___ to hear the announcement.",
           "options": [
-            "They are play football.",
-            "They playing football.",
-            "They are playing football.",
-            "They is playing football."
+            "am try",
+            "is trying",
+            "am trying",
+            "trying"
           ],
-          "answer": "They are playing football.",
-          "explanationUz": "They bilan are ishlatiladi."
+          "answer": "am trying",
+          "explanationUz": "Present Continuous zamonida I bilan am + V-ing ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Make a question: He is sleeping.",
+          "question": "Choose the correct answer: My parents ___ at a hotel while their house is being repaired.",
           "options": [
-            "Does he sleeping?",
-            "Is he sleeping?",
-            "Is sleeping he?",
-            "He is sleeping?"
+            "is staying",
+            "are staying",
+            "are stay",
+            "staying"
           ],
-          "answer": "Is he sleeping?",
-          "explanationUz": "Is egadan oldin keladi."
+          "answer": "are staying",
+          "explanationUz": "Vaqtinchalik holat Present Continuous bilan ifodalanadi. Ko‘plikdagi ega bilan are staying ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Which time phrase often signals Present Continuous?",
+          "question": "Choose the correct answer: Why ___ your coat indoors right now?",
           "options": [
-            "every Monday",
-            "usually",
-            "at the moment",
-            "never"
+            "you are wearing",
+            "are you wear",
+            "do you wearing",
+            "are you wearing"
           ],
-          "answer": "at the moment",
-          "explanationUz": "At the moment hozirgi jarayonni bildiradi."
+          "answer": "are you wearing",
+          "explanationUz": "Present Continuous so‘rog‘ida are egadan oldin, V-ing esa egadan keyin keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct form.",
+          "question": "Choose the correct answer: We ___ dinner at the moment; we are still cooking it.",
           "options": [
-            "I am knowing him.",
-            "I know him.",
-            "I knowing him.",
-            "I does know him."
+            "don't eating",
+            "aren't eating",
+            "isn't eating",
+            "aren't eat"
           ],
-          "answer": "I know him.",
-          "explanationUz": "Know odatda stative verb bo‘lib Continuous ishlatilmaydi."
+          "answer": "aren't eating",
+          "explanationUz": "We bilan inkor shakli are not + V-ing orqali yasaladi. Aren’t — are not ning qisqartmasi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The baby ___ on the sofa now.",
+          "options": [
+            "is lieing",
+            "is lies",
+            "is lying",
+            "is lie"
+          ],
+          "answer": "is lying",
+          "explanationUz": "Lie fe’liga -ing qo‘shilganda ie harflari y ga almashadi: lying.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Hurry up! The bus ___ away!",
+          "options": [
+            "is driving",
+            "is driveing",
+            "are driving",
+            "is drive"
+          ],
+          "answer": "is driving",
+          "explanationUz": "Drive fe’liga -ing qo‘shilganda oxirgi e tushadi. Birlikdagi ega bilan is ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Listen! Someone ___ at the door.",
+          "options": [
+            "are knocking",
+            "knocking",
+            "is knock",
+            "is knocking"
+          ],
+          "answer": "is knocking",
+          "explanationUz": "Someone birlik ma’nosida keladi, shuning uchun is + V-ing ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Can I speak to Aziz?\nB: Not right now. He ___ a shower.",
+          "options": [
+            "is have",
+            "are having",
+            "is having",
+            "having"
+          ],
+          "answer": "is having",
+          "explanationUz": "Ayni paytdagi harakat is + V-ing bilan ifodalanadi. Have fe’lining -ing shakli having bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Are the children playing outside?\nB: No, ___. It is too cold.",
+          "options": [
+            "they don't",
+            "they aren't",
+            "they isn't",
+            "they not"
+          ],
+          "answer": "they aren't",
+          "explanationUz": "Are bilan boshlangan Present Continuous savoliga qisqa inkor javobda aren’t ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Where is Malika?\nB: In the garden.\nA: What ___ there?\nB: She is watering the flowers.",
+          "options": [
+            "she is doing",
+            "does she doing",
+            "is she do",
+            "is she doing"
+          ],
+          "answer": "is she doing",
+          "explanationUz": "Maxsus so‘roqda tartib so‘roq so‘zi + is + ega + V-ing bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: You usually cycle to work. Why ___ today?\nB: My bike is broken.",
+          "options": [
+            "are you walking",
+            "you are walking",
+            "are you walk",
+            "do you walking"
+          ],
+          "answer": "are you walking",
+          "explanationUz": "Bugungi vaqtinchalik harakat Present Continuous bilan ifodalanadi. So‘roqda are egadan oldin keladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "I am washing the dishes.",
+            "The boys is climbing a tree.",
+            "She is feeding the cat.",
+            "You are carrying a heavy bag."
+          ],
+          "answer": "The boys is climbing a tree.",
+          "explanationUz": "The boys ko‘plikdagi ega bo‘lgani uchun is emas, are ishlatilishi kerak.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: “She paints pictures.” gapini hozir davom etayotgan harakatni bildiradigan shaklga o‘zgartiring.",
+          "options": [
+            "She is paint pictures now.",
+            "She painting pictures now.",
+            "She is painting pictures now.",
+            "She are painting pictures now."
+          ],
+          "answer": "She is painting pictures now.",
+          "explanationUz": "Hozir davom etayotgan harakat uchun she + is + V-ing qolipi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “They are using the computer.” gapini inkor shakliga o‘zgartiring.",
+          "options": [
+            "They are not using the computer.",
+            "They do not using the computer.",
+            "They not are using the computer.",
+            "They are not use the computer."
+          ],
+          "answer": "They are not using the computer.",
+          "explanationUz": "Present Continuous inkorida not yordamchi fe’ldan keyin qo‘yiladi: are not using.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Tom is fixing his bike.” gapini umumiy so‘roq shakliga o‘zgartiring.",
+          "options": [
+            "Does Tom fixing his bike?",
+            "Is fixing Tom his bike?",
+            "Is Tom fix his bike?",
+            "Is Tom fixing his bike?"
+          ],
+          "answer": "Is Tom fixing his bike?",
+          "explanationUz": "Umumiy so‘roq yasash uchun is egadan oldinga o‘tadi. Fe’lning -ing shakli saqlanadi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “I am learning English.” gapidagi egani “My sister” bilan almashtiring.",
+          "options": [
+            "My sister am learning English.",
+            "My sister is learning English.",
+            "My sister are learning English.",
+            "My sister is learn English."
+          ],
+          "answer": "My sister is learning English.",
+          "explanationUz": "My sister uchinchi shaxs birlik bo‘lgani uchun am o‘rniga is ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: are / the students / taking / a test",
+          "options": [
+            "The students taking are a test.",
+            "The students are a test taking.",
+            "The students are taking a test.",
+            "Taking the students are a test."
+          ],
+          "answer": "The students are taking a test.",
+          "explanationUz": "Darak gap tartibi ega + am/is/are + V-ing + to‘ldiruvchi shaklida bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘roq gap tuzing: where / going / are / you",
+          "options": [
+            "Where are you going?",
+            "Where you are going?",
+            "Where are going you?",
+            "Where going are you?"
+          ],
+          "answer": "Where are you going?",
+          "explanationUz": "Maxsus so‘roq tartibi where + are + ega + V-ing shaklida bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: not / I / listening / am / to music",
+          "options": [
+            "I not am listening to music.",
+            "I am listening not to music.",
+            "I listening am not to music.",
+            "I am not listening to music."
+          ],
+          "answer": "I am not listening to music.",
+          "explanationUz": "Present Continuous inkor gapida tartib I + am + not + V-ing bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -2389,59 +3209,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "I usually ___ tea, but today I ___ coffee.",
+          "question": "Choose the correct answer: My aunt usually ___ to work, but today she is taking the bus.",
           "options": [
-            "drink / am drinking",
-            "am drinking / drink",
-            "drinks / drinking",
-            "drink / drink"
+            "walks",
+            "is walking",
+            "walk",
+            "are walking"
           ],
-          "answer": "drink / am drinking",
-          "explanationUz": "Odat uchun Present Simple, bugungi vaqtinchalik holat uchun Continuous."
+          "answer": "walks",
+          "explanationUz": "“Usually” odatni bildiradi, shuning uchun Present Simple ishlatiladi. “My aunt” bilan fe’lga -s qo‘shiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the sentence about a routine.",
+          "question": "Choose the correct answer: Listen! Someone ___ at the door.",
           "options": [
-            "She is studying now.",
-            "She studies every evening.",
-            "She is staying here this week.",
-            "She is talking now."
+            "knocks",
+            "knock",
+            "is knocking",
+            "are knocking"
           ],
-          "answer": "She studies every evening.",
-          "explanationUz": "Every evening odatni ko‘rsatadi."
+          "answer": "is knocking",
+          "explanationUz": "“Listen!” harakat hozir bo‘layotganini ko‘rsatadi. Present Continuous shakli: is + fe’l-ing.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: Listen! The baby ___.",
+          "question": "Choose the correct answer: Water ___ at 100°C.",
           "options": [
-            "cries",
-            "is crying",
-            "cry",
-            "crying"
+            "is boiling",
+            "boils",
+            "boil",
+            "are boiling"
           ],
-          "answer": "is crying",
-          "explanationUz": "Listen! ayni paytdagi jarayonni bildiradi."
+          "answer": "boils",
+          "explanationUz": "Umumiy haqiqatlar Present Simple bilan ifodalanadi. “Water” bilan “boils” ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Which verb is usually not used in the continuous form?",
+          "question": "Choose the correct answer: We normally live in Samarkand, but we ___ with relatives in Tashkent this week.",
           "options": [
-            "run",
-            "write",
-            "believe",
-            "play"
+            "stay",
+            "stays",
+            "are staying",
+            "is staying"
           ],
-          "answer": "believe",
-          "explanationUz": "Believe odatda holat fe’li."
+          "answer": "are staying",
+          "explanationUz": "Bu haftadagi vaqtinchalik holat Present Continuous bilan ifodalanadi. “We” bilan “are staying” ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "Choose the correct answer: I ___ the answer to your question now.",
           "options": [
-            "He works from home this week.",
-            "He is working from home this week.",
-            "He work from home this week.",
-            "He working from home this week."
+            "am knowing",
+            "knows",
+            "is knowing",
+            "know"
           ],
-          "answer": "He is working from home this week.",
-          "explanationUz": "This week vaqtinchalik vaziyat."
+          "answer": "know",
+          "explanationUz": "“Know” holat fe’li bo‘lib, Continuous shaklida ishlatilmaydi. “Now” bo‘lsa ham “I know” deyiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Please be quiet. The baby ___ at the moment.",
+          "options": [
+            "sleeps",
+            "sleep",
+            "is sleeping",
+            "are sleeping"
+          ],
+          "answer": "is sleeping",
+          "explanationUz": "“At the moment” ayni paytdagi harakatni bildiradi. Present Continuous uchun “is sleeping” kerak.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: My brother ___ spicy food. He always chooses mild dishes.",
+          "options": [
+            "isn't liking",
+            "don't like",
+            "doesn't like",
+            "doesn't likes"
+          ],
+          "answer": "doesn't like",
+          "explanationUz": "“Like” holat fe’li Present Simple bilan ishlatiladi. “Doesn’t” dan keyin fe’lning asosiy shakli keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: How often ___ your grandparents?",
+          "options": [
+            "are you visiting",
+            "do you visit",
+            "does you visit",
+            "you are visiting"
+          ],
+          "answer": "do you visit",
+          "explanationUz": "“How often” odatiy harakatning takrorlanishini so‘raydi. Present Simple so‘rog‘ida “do you visit” ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Can I speak to Ali?\nB: Not right now. He ___ a shower.",
+          "options": [
+            "takes",
+            "take",
+            "is taking",
+            "are taking"
+          ],
+          "answer": "is taking",
+          "explanationUz": "Ali ayni paytda dush qabul qilyapti. Hozir davom etayotgan ish uchun Present Continuous ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: What does your mother do?\nB: She ___ at the local hospital. That's her permanent job.",
+          "options": [
+            "work",
+            "is working",
+            "are working",
+            "works"
+          ],
+          "answer": "works",
+          "explanationUz": "Doimiy ish Present Simple orqali ifodalanadi. “She” bilan “works” shakli ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Why are you buying so many vegetables these days?\nB: We ___ to eat healthier food this month.",
+          "options": [
+            "tries",
+            "are trying",
+            "is trying",
+            "try"
+          ],
+          "answer": "are trying",
+          "explanationUz": "Shu oy davom etayotgan vaqtinchalik urinish Present Continuous bilan ifodalanadi. “We” bilan “are trying” ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Would you like tea or coffee?\nB: I ___ some tea, please.",
+          "options": [
+            "am wanting",
+            "wants",
+            "want",
+            "is wanting"
+          ],
+          "answer": "want",
+          "explanationUz": "“Want” holat fe’li Continuous shaklida ishlatilmaydi. “I” bilan “want” shakli to‘g‘ri.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "I am loving this song.",
+            "She listens to music every evening.",
+            "They are playing the piano now.",
+            "He knows this singer."
+          ],
+          "answer": "I am loving this song.",
+          "explanationUz": "Bu qoida bo‘yicha “love” holat fe’li Continuous shaklida ishlatilmaydi. To‘g‘ri shakl: “I love this song.”",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: “He washes the car every Sunday.” Gapni hozir davom etayotgan ishga aylantiring; “every Sunday” o‘rniga “now” ishlating.",
+          "options": [
+            "He washes the car now.",
+            "He is washing the car now.",
+            "He washing the car now.",
+            "He is wash the car now."
+          ],
+          "answer": "He is washing the car now.",
+          "explanationUz": "Hozir davom etayotgan ish Present Continuous bilan ifodalanadi. “He” uchun shakl: is + washing.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “They are having breakfast now.” Gapni kundalik odatga aylantiring; “now” o‘rniga “at seven every morning” ishlating.",
+          "options": [
+            "They has breakfast at seven every morning.",
+            "They are have breakfast at seven every morning.",
+            "They having breakfast at seven every morning.",
+            "They have breakfast at seven every morning."
+          ],
+          "answer": "They have breakfast at seven every morning.",
+          "explanationUz": "Kundalik odat uchun Present Simple ishlatiladi. “They” bilan fe’lning “have” shakli keladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Sara is wearing a coat today.” Shu gapning to‘g‘ri so‘roq shaklini tanlang.",
+          "options": [
+            "Does Sara wearing a coat today?",
+            "Is Sara wear a coat today?",
+            "Is Sara wearing a coat today?",
+            "Does Sara is wearing a coat today?"
+          ],
+          "answer": "Is Sara wearing a coat today?",
+          "explanationUz": "Present Continuous so‘rog‘ida “is” egadan oldinga o‘tadi. Fe’lning -ing shakli saqlanadi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Ben plays tennis every Friday.” Shu gapning to‘g‘ri inkor shaklini tanlang.",
+          "options": [
+            "Ben doesn't play tennis every Friday.",
+            "Ben doesn't plays tennis every Friday.",
+            "Ben don't play tennis every Friday.",
+            "Ben isn't play tennis every Friday."
+          ],
+          "answer": "Ben doesn't play tennis every Friday.",
+          "explanationUz": "Present Simple inkorida birlikdagi uchinchi shaxs uchun “doesn’t” ishlatiladi. Undan keyin “play” asosiy shaklda keladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: doing / you / what / are / now",
+          "options": [
+            "What you are doing now?",
+            "What are you doing now?",
+            "What doing are you now?",
+            "What are doing you now?"
+          ],
+          "answer": "What are you doing now?",
+          "explanationUz": "Present Continuous so‘rog‘i tartibi: so‘roq so‘zi + am/is/are + ega + fe’l-ing.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: work / does / where / she",
+          "options": [
+            "Where she does work?",
+            "Where work does she?",
+            "Where does work she?",
+            "Where does she work?"
+          ],
+          "answer": "Where does she work?",
+          "explanationUz": "Present Simple so‘rog‘i tartibi: so‘roq so‘zi + does + ega + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: not / I / sleeping / am",
+          "options": [
+            "I not am sleeping.",
+            "I sleeping am not.",
+            "I am not sleeping.",
+            "I am sleeping not."
+          ],
+          "answer": "I am not sleeping.",
+          "explanationUz": "Present Continuous inkorida tartib: ega + am/is/are + not + fe’l-ing.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -2656,59 +3681,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Complete: I ___ see him yesterday.",
+          "question": "Choose the correct answer: We ___ our grandparents last Sunday.",
           "options": [
-            "didn't",
-            "don't",
+            "visited",
+            "visit",
+            "visits",
+            "visiting"
+          ],
+          "answer": "visited",
+          "explanationUz": "Last Sunday tugagan o‘tgan vaqtni bildiradi. Past Simple’da muntazam fe’lga -ed qo‘shiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Mum ___ a new coat yesterday.",
+          "options": [
+            "buy",
+            "bought",
+            "buys",
+            "buying"
+          ],
+          "answer": "bought",
+          "explanationUz": "Yesterday bilan Past Simple ishlatiladi. Buy fe’lining o‘tgan zamon shakli bought.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: I ___ at home all evening yesterday.",
+          "options": [
+            "were",
+            "am",
+            "was",
+            "be"
+          ],
+          "answer": "was",
+          "explanationUz": "Past Simple’da be fe’li I bilan was shaklida keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The shops ___ open when we arrived yesterday.",
+          "options": [
             "wasn't",
-            "doesn't"
+            "isn't",
+            "weren't",
+            "aren't"
           ],
-          "answer": "didn't",
-          "explanationUz": "Past Simple inkori didn't."
+          "answer": "weren't",
+          "explanationUz": "O‘tgan zamonda ko‘plikdagi ega bilan were ishlatiladi. Uning inkor shakli weren’t.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct question.",
+          "question": "Choose the correct answer: He didn't ___ the window last night.",
           "options": [
-            "Did she called you?",
-            "Does she call you yesterday?",
-            "Did she call you?",
-            "Was she call you?"
+            "closed",
+            "closing",
+            "closes",
+            "close"
           ],
-          "answer": "Did she call you?",
-          "explanationUz": "Did + ega + asosiy fe’l."
+          "answer": "close",
+          "explanationUz": "Past Simple inkor gapida didn’t dan keyin fe’lning asosiy shakli keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: Where ___ they go?",
+          "question": "Choose the correct answer: What time ___ the lesson start yesterday?",
           "options": [
             "does",
-            "do",
+            "was",
             "did",
             "were"
           ],
           "answer": "did",
-          "explanationUz": "O‘tmishdagi savolda did."
+          "explanationUz": "Past Simple so‘rog‘ida did yordamchi fe’li ishlatiladi. Asosiy fe’l start shaklida qoladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct short answer: Did you finish?",
+          "question": "Choose the correct answer: The baby ___ loudly for ten minutes last night.",
           "options": [
-            "Yes, I do.",
-            "Yes, I did.",
-            "Yes, I was.",
-            "Yes, I finished."
+            "cry",
+            "cryed",
+            "cries",
+            "cried"
           ],
-          "answer": "Yes, I did.",
-          "explanationUz": "Did savoliga did bilan qisqa javob."
+          "answer": "cried",
+          "explanationUz": "Undoshdan keyin y bilan tugagan muntazam fe’llarda y o‘rniga -ied yoziladi. Cry fe’lining Past Simple shakli cried.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Which sentence is correct?",
+          "question": "Choose the correct answer: Who ___ the kitchen yesterday? It looks very clean.",
           "options": [
-            "He didn't understood.",
-            "He not understand.",
-            "He didn't understand.",
-            "He doesn't understood."
+            "did cleaned",
+            "cleaned",
+            "clean",
+            "was clean"
           ],
-          "answer": "He didn't understand.",
-          "explanationUz": "Didn't dan keyin understand."
+          "answer": "cleaned",
+          "explanationUz": "Who ega vazifasida kelgan Past Simple so‘rog‘ida did ishlatilmaydi. Fe’l o‘tgan zamon shaklida keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Did you enjoy the concert last night?\nB: Yes, I ___.",
+          "options": [
+            "do",
+            "was",
+            "did",
+            "enjoy"
+          ],
+          "answer": "did",
+          "explanationUz": "Did bilan berilgan savolga qisqa tasdiq javobida ham did ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Were your parents tired after the journey?\nB: No, they ___.",
+          "options": [
+            "didn't",
+            "weren't",
+            "wasn't",
+            "aren't"
+          ],
+          "answer": "weren't",
+          "explanationUz": "Were bilan berilgan savolning qisqa inkor javobida weren’t ishlatiladi. They ko‘plikdagi egadir.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: How did you get to the airport yesterday?\nB: We ___ a taxi.",
+          "options": [
+            "take",
+            "taked",
+            "taking",
+            "took"
+          ],
+          "answer": "took",
+          "explanationUz": "Tugagan o‘tgan harakat uchun Past Simple ishlatiladi. Take fe’lining o‘tgan zamon shakli took.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Did Leo finish his homework last night?\nB: No. He ___ it because he was ill.",
+          "options": [
+            "didn't finish",
+            "didn't finished",
+            "doesn't finish",
+            "wasn't finish"
+          ],
+          "answer": "didn't finish",
+          "explanationUz": "Past Simple inkor shakli didn’t + asosiy fe’l orqali tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "She wrote three emails yesterday.",
+            "They didn't went to the beach.",
+            "Did you see the rainbow?",
+            "We were late for lunch."
+          ],
+          "answer": "They didn't went to the beach.",
+          "explanationUz": "Didn’t dan keyin o‘tgan zamon shakli emas, asosiy shakl keladi. Went o‘rniga go ishlatilishi kerak.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: “Sara drinks tea every morning.” gapini “yesterday morning” bilan Past Simple’da qayta yozing.",
+          "options": [
+            "Sara drink tea yesterday morning.",
+            "Sara drank tea yesterday morning.",
+            "Sara drunk tea yesterday morning.",
+            "Sara drinks tea yesterday morning."
+          ],
+          "answer": "Sara drank tea yesterday morning.",
+          "explanationUz": "Yesterday morning tugagan o‘tgan vaqtni bildiradi. Drink fe’lining Past Simple shakli drank.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “They found the key.” gapini Past Simple inkor shakliga aylantiring.",
+          "options": [
+            "They didn't found the key.",
+            "They weren't find the key.",
+            "They don't found the key.",
+            "They didn't find the key."
+          ],
+          "answer": "They didn't find the key.",
+          "explanationUz": "Past Simple inkorida didn’t ishlatiladi. Found asosiy find shakliga qaytadi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Omar worked on Saturday.” gapini Past Simple’da ha/yo‘q so‘rog‘iga aylantiring.",
+          "options": [
+            "Did Omar work on Saturday?",
+            "Did Omar worked on Saturday?",
+            "Was Omar work on Saturday?",
+            "Does Omar worked on Saturday?"
+          ],
+          "answer": "Did Omar work on Saturday?",
+          "explanationUz": "Past Simple so‘rog‘i did + ega + asosiy fe’l tartibida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “The film was interesting.” gapini Past Simple’da ha/yo‘q so‘rog‘iga aylantiring.",
+          "options": [
+            "Did the film was interesting?",
+            "Were the film interesting?",
+            "Was the film interesting?",
+            "Did the film be interesting?"
+          ],
+          "answer": "Was the film interesting?",
+          "explanationUz": "Be fe’li qatnashgan Past Simple so‘rog‘ida was egadan oldinga chiqadi. Did ishlatilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: did / you / where / stay / last summer / ?",
+          "options": [
+            "Where you did stay last summer?",
+            "Where did you stay last summer?",
+            "Where did stay you last summer?",
+            "Where you stay did last summer?"
+          ],
+          "answer": "Where did you stay last summer?",
+          "explanationUz": "Maxsus Past Simple so‘rog‘ida tartib: so‘roq so‘zi + did + ega + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: the / wasn't / yesterday / office / open / .",
+          "options": [
+            "The office open wasn't yesterday.",
+            "The wasn't office open yesterday.",
+            "The office wasn't open yesterday.",
+            "The office yesterday open wasn't."
+          ],
+          "answer": "The office wasn't open yesterday.",
+          "explanationUz": "Be fe’lining Past Simple inkor gapida ega + wasn’t + sifat tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: didn't / I / understand / the instructions / .",
+          "options": [
+            "I didn't understand the instructions.",
+            "I understand didn't the instructions.",
+            "Didn't I understand the instructions.",
+            "I didn't the instructions understand."
+          ],
+          "answer": "I didn't understand the instructions.",
+          "explanationUz": "Past Simple inkor darak gapida ega + didn’t + asosiy fe’l + to‘ldiruvchi tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -2745,59 +3975,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Complete: At 8 pm, I ___ a book.",
+          "question": "Choose the correct answer: At eight last night, I ___ for my English test.",
           "options": [
-            "read",
-            "was reading",
-            "am reading",
-            "were reading"
+            "was studying",
+            "were studying",
+            "was study",
+            "studying was"
           ],
-          "answer": "was reading",
-          "explanationUz": "I bilan was + -ing."
+          "answer": "was studying",
+          "explanationUz": "Past Continuous o‘tmishdagi muayyan paytda davom etayotgan harakatni bildiradi. I bilan was + V-ing ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "Choose the correct answer: The children ___ in the garden when it started to rain.",
           "options": [
-            "They was playing.",
-            "They were playing.",
-            "They are played.",
-            "They were play."
+            "was playing",
+            "were playing",
+            "were play",
+            "was played"
           ],
-          "answer": "They were playing.",
-          "explanationUz": "They bilan were ishlatiladi."
+          "answer": "were playing",
+          "explanationUz": "Ko‘plikdagi ega bilan were + V-ing ishlatiladi. O‘yin yomg‘ir boshlanganda davom etayotgan edi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Complete: She ___ when I called.",
+          "question": "Choose the correct answer: While Dad was cooking, Mum ___ the table.",
           "options": [
-            "was sleeping",
-            "were sleeping",
-            "sleep",
-            "is sleeping"
+            "were setting",
+            "was set",
+            "was setting",
+            "setting was"
           ],
-          "answer": "was sleeping",
-          "explanationUz": "She bilan was sleeping."
+          "answer": "was setting",
+          "explanationUz": "O‘tmishda bir vaqtda davom etgan harakatlar Past Continuous bilan ifodalanadi. Mum bilan was setting ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Make a question: You were studying.",
+          "question": "Choose the correct answer: We ___ TV at ten last night; we were already asleep.",
           "options": [
-            "Did you studying?",
-            "Were you studying?",
-            "Was you studying?",
-            "You were studying?"
+            "wasn't watching",
+            "weren't watch",
+            "not were watching",
+            "weren't watching"
           ],
-          "answer": "Were you studying?",
-          "explanationUz": "Were egadan oldinga chiqadi."
+          "answer": "weren't watching",
+          "explanationUz": "Past Continuous inkor shakli was/were + not + V-ing bilan yasaladi. We bilan weren't ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Which phrase fits Past Continuous?",
+          "question": "Choose the correct answer: ___ your brother working when you called him?",
           "options": [
-            "at this moment tomorrow",
-            "at 9 pm yesterday",
-            "every day",
-            "next year"
+            "Was",
+            "Were",
+            "Did",
+            "Does"
           ],
-          "answer": "at 9 pm yesterday",
-          "explanationUz": "O‘tmishdagi muayyan vaqt."
+          "answer": "Was",
+          "explanationUz": "Past Continuous so‘rog‘ida was yoki were egadan oldin keladi. Your brother birlik bo‘lgani uchun was tanlanadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: What ___ you doing at this time yesterday?",
+          "options": [
+            "was",
+            "did",
+            "were",
+            "are"
+          ],
+          "answer": "were",
+          "explanationUz": "O‘tmishdagi aniq paytda davom etgan harakat uchun Past Continuous ishlatiladi. You bilan were qo‘llanadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The dog ___ under the tree when I took this photo.",
+          "options": [
+            "were lying",
+            "was lying",
+            "was lie",
+            "was lay"
+          ],
+          "answer": "was lying",
+          "explanationUz": "Past Continuous uchun was + V-ing kerak. Lie fe’lining -ing shakli lying bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: At noon yesterday, the workers ___ the road outside our house.",
+          "options": [
+            "were repair",
+            "was repairing",
+            "repairing were",
+            "were repairing"
+          ],
+          "answer": "were repairing",
+          "explanationUz": "The workers ko‘plikdagi ega, shuning uchun were ishlatiladi. Davom etayotgan harakat were + V-ing shaklida beriladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Were you waiting for the bus at six?\nB: Yes, I ___.",
+          "options": [
+            "did",
+            "were",
+            "was",
+            "am"
+          ],
+          "answer": "was",
+          "explanationUz": "Past Continuous so‘rog‘iga qisqa javobda was yoki were qaytariladi. I bilan Yes, I was deyiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Was Sara using the computer when you arrived?\nB: No, she ___.",
+          "options": [
+            "wasn't",
+            "weren't",
+            "didn't",
+            "isn't"
+          ],
+          "answer": "wasn't",
+          "explanationUz": "Was bilan boshlangan so‘roqqa inkor qisqa javobda wasn't ishlatiladi. She birlikdagi ega hisoblanadi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Why didn't you hear the doorbell?\nB: I ___ to music with my headphones on at that moment.",
+          "options": [
+            "were listening",
+            "was listen",
+            "listening was",
+            "was listening"
+          ],
+          "answer": "was listening",
+          "explanationUz": "O‘sha paytda davom etayotgan harakat Past Continuous bilan beriladi. I bilan was listening ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: What were the twins doing when you saw them?\nB: They ___ their bikes.",
+          "options": [
+            "was riding",
+            "were riding",
+            "were ride",
+            "riding were"
+          ],
+          "answer": "were riding",
+          "explanationUz": "They bilan Past Continuous shakli were + V-ing bo‘ladi. Ride fe’liga -ing qo‘shilganda oxirgi e tushadi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "My parents were talking in the kitchen.",
+            "I was looking for my keys.",
+            "The boys was swimming in the pool.",
+            "She was washing her hands."
+          ],
+          "answer": "The boys was swimming in the pool.",
+          "explanationUz": "The boys ko‘plikdagi ega bo‘lgani uchun was emas, were ishlatiladi. To‘g‘ri shakl were swimming bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: Gapni Past Continuous shakliga o‘tkazing: \"He cleans his room.\"",
+          "options": [
+            "He was cleaning his room.",
+            "He were cleaning his room.",
+            "He was clean his room.",
+            "He cleaning was his room."
+          ],
+          "answer": "He was cleaning his room.",
+          "explanationUz": "He bilan Past Continuous was + V-ing shaklida yasaladi. Clean fe’li cleaning shakliga o‘tadi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Past Continuous zamonini saqlab, gapni inkor shakliga o‘tkazing: \"They were dancing.\"",
+          "options": [
+            "They didn't dancing.",
+            "They wasn't dancing.",
+            "They weren't dancing.",
+            "They weren't dance."
+          ],
+          "answer": "They weren't dancing.",
+          "explanationUz": "Past Continuous inkorida were dan keyin not qo‘shiladi. Were not qisqartirib weren't shaklida yoziladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Past Continuous zamonini saqlab, gapni so‘roq shakliga o‘tkazing: \"Anna was painting the door.\"",
+          "options": [
+            "Did Anna was painting the door?",
+            "Were Anna painting the door?",
+            "Was Anna paint the door?",
+            "Was Anna painting the door?"
+          ],
+          "answer": "Was Anna painting the door?",
+          "explanationUz": "Past Continuous so‘rog‘ida was egadan oldinga chiqariladi. Fe’lning -ing shakli saqlanadi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Ajratilgan harakatni so‘rash uchun What bilan savol tuzing: \"You were READING at midnight.\"",
+          "options": [
+            "What was you doing at midnight?",
+            "What were you doing at midnight?",
+            "What did you doing at midnight?",
+            "What were you do at midnight?"
+          ],
+          "answer": "What were you doing at midnight?",
+          "explanationUz": "Past Continuous maxsus so‘rog‘i What + were + you + V-ing tartibida tuziladi. Harakatni so‘rashda doing ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: was / the baby / sleeping",
+          "options": [
+            "The baby sleeping was.",
+            "Sleeping the baby was.",
+            "The baby was sleeping.",
+            "Was sleeping the baby."
+          ],
+          "answer": "The baby was sleeping.",
+          "explanationUz": "Past Continuous darak gapining tartibi ega + was/were + V-ing bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: not / we / were / laughing",
+          "options": [
+            "We were not laughing.",
+            "We not were laughing.",
+            "We laughing were not.",
+            "Were not we laughing."
+          ],
+          "answer": "We were not laughing.",
+          "explanationUz": "Past Continuous inkor gapida not yordamchi fe’ldan keyin keladi: we + were + not + V-ing.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlardan so‘roq gap tuzing: they / were / playing / chess",
+          "options": [
+            "Were playing they chess?",
+            "Playing were they chess?",
+            "Were they chess playing?",
+            "Were they playing chess?"
+          ],
+          "answer": "Were they playing chess?",
+          "explanationUz": "Past Continuous umumiy so‘rog‘ida were + ega + V-ing tartibi ishlatiladi. To‘ldiruvchi fe’ldan keyin keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -3012,59 +4447,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Complete: I think it ___ tomorrow.",
+          "question": "Choose the correct answer: I think our team ___ the match tomorrow.",
           "options": [
-            "rains",
-            "will rain",
-            "is rain",
-            "will raining"
+            "will win",
+            "will wins",
+            "will winning",
+            "will won"
           ],
-          "answer": "will rain",
-          "explanationUz": "Will dan keyin asosiy fe’l."
+          "answer": "will win",
+          "explanationUz": "Future Simple shakli will + fe’lning asosiy shaklidan tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "The phone is ringing. I ___ answer it.",
+          "question": "Choose the correct answer: She ___ be at home tonight; she will be at work.",
           "options": [
-            "am going",
-            "will",
-            "am",
-            "will to"
+            "will not",
+            "not will",
+            "does not will",
+            "will no"
           ],
-          "answer": "will",
-          "explanationUz": "Ayni paytda qabul qilingan qaror."
+          "answer": "will not",
+          "explanationUz": "Future Simple inkor shaklida not yordamchi will dan keyin keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct negative.",
+          "question": "Choose the correct answer: ___ you help me with this bag, please?",
           "options": [
-            "She won't be late.",
-            "She doesn't will be late.",
-            "She won't to be late.",
-            "She not will be late."
+            "Will",
+            "Do will",
+            "Are will",
+            "Will do"
           ],
-          "answer": "She won't be late.",
-          "explanationUz": "Will not = won't."
+          "answer": "Will",
+          "explanationUz": "Future Simple so‘rog‘ida will egadan oldin keladi. Bu shakl iltimos bildirish uchun ham ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct question.",
+          "question": "Choose the correct answer: Where ___ stay during their next holiday?",
           "options": [
-            "Will they come?",
-            "Do they will come?",
-            "Will come they?",
-            "Are they will come?"
+            "will they",
+            "they will",
+            "will they to",
+            "do they will"
           ],
-          "answer": "Will they come?",
-          "explanationUz": "Will egadan oldin keladi."
+          "answer": "will they",
+          "explanationUz": "Maxsus so‘roq tartibi: so‘roq so‘zi + will + ega + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Which use commonly fits 'will'?",
+          "question": "Choose the correct answer: I promise I ___ late again.",
           "options": [
-            "a fixed arrangement with a booked time",
-            "a spontaneous decision",
-            "a daily habit",
-            "an action happening now"
+            "won’t be",
+            "won’t am",
+            "won’t to be",
+            "won’t being"
           ],
-          "answer": "a spontaneous decision",
-          "explanationUz": "Will tezda qabul qilingan qaror uchun ishlatiladi."
+          "answer": "won’t be",
+          "explanationUz": "Won’t dan keyin be fe’lining asosiy shakli keladi. Future Simple va’da berishda ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: There ___ enough chairs for everyone tomorrow.",
+          "options": [
+            "will be",
+            "will are",
+            "will is",
+            "will being"
+          ],
+          "answer": "will be",
+          "explanationUz": "Kelajakda biror narsa mavjud bo‘lishini there will be shakli bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Both my brother and I ___ eighteen next year.",
+          "options": [
+            "will be",
+            "will am",
+            "will is",
+            "wills be"
+          ],
+          "answer": "will be",
+          "explanationUz": "Will barcha shaxslar bilan bir xil ishlatiladi. Undan keyin be asosiy shaklda keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Who ___ the door for us when we arrive?",
+          "options": [
+            "will open",
+            "will opens",
+            "will to open",
+            "will opened"
+          ],
+          "answer": "will open",
+          "explanationUz": "Who ega vazifasida kelganda undan keyin will + asosiy fe’l ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: The phone is ringing.\nB: Don’t get up. I ___ it.",
+          "options": [
+            "will answer",
+            "will to answer",
+            "will answering",
+            "will answers"
+          ],
+          "answer": "will answer",
+          "explanationUz": "Gapirish paytida qabul qilingan qaror will + asosiy fe’l bilan ifodalanadi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Will your parents come to the concert?\nB: Yes, ___.",
+          "options": [
+            "they will",
+            "they do",
+            "they are",
+            "they will come"
+          ],
+          "answer": "they will",
+          "explanationUz": "Will bilan berilgan savolga qisqa tasdiq javobi Yes, ega + will shaklida bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Will it snow tomorrow?\nB: No, ___.",
+          "options": [
+            "it won’t",
+            "it doesn’t",
+            "it isn’t",
+            "it not will"
+          ],
+          "answer": "it won’t",
+          "explanationUz": "Future Simple savoliga qisqa inkor javobida won’t ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: I can’t carry all these boxes.\nB: Don’t worry. ___ you.",
+          "options": [
+            "I’ll help",
+            "I’ll to help",
+            "I’ll helping",
+            "I’ll helps"
+          ],
+          "answer": "I’ll help",
+          "explanationUz": "I’ll — I will ning qisqartmasi; undan keyin asosiy fe’l keladi. Bu yerda yordam taklifi bildirilgan.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "He will washes the dishes.",
+            "We will clean the kitchen.",
+            "I will put the plates away.",
+            "They will dry the cups."
+          ],
+          "answer": "He will washes the dishes.",
+          "explanationUz": "Will dan keyin fe’lga -s yoki -es qo‘shilmaydi. To‘g‘ri shakl: will wash.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: “They will visit the museum.” gapini inkor shakliga o‘tkazing.",
+          "options": [
+            "They won’t visit the museum.",
+            "They won’t visited the museum.",
+            "They don’t will visit the museum.",
+            "They will visit not the museum."
+          ],
+          "answer": "They won’t visit the museum.",
+          "explanationUz": "Future Simple inkori will not yoki won’t + asosiy fe’l shaklida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Sara will cook dinner.” gapini umumiy so‘roq shakliga o‘tkazing.",
+          "options": [
+            "Will Sara cook dinner?",
+            "Does Sara will cook dinner?",
+            "Will Sara cooks dinner?",
+            "Will cook Sara dinner?"
+          ],
+          "answer": "Will Sara cook dinner?",
+          "explanationUz": "Umumiy so‘roq tartibi: will + ega + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “I will not tell anyone.” gapini qisqartma bilan qayta yozing.",
+          "options": [
+            "I won’t tell anyone.",
+            "I don’t tell anyone.",
+            "I’m not tell anyone.",
+            "I won’t to tell anyone."
+          ],
+          "answer": "I won’t tell anyone.",
+          "explanationUz": "Will not ning qisqartmasi won’t bo‘ladi. Asosiy fe’l o‘zgarmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “He plays tennis every Sunday.” gapini every Sunday o‘rniga next Sunday qo‘yib, Future Simple da yozing.",
+          "options": [
+            "He will play tennis next Sunday.",
+            "He will plays tennis next Sunday.",
+            "He will played tennis next Sunday.",
+            "He will to play tennis next Sunday."
+          ],
+          "answer": "He will play tennis next Sunday.",
+          "explanationUz": "Future Simple da will + asosiy fe’l ishlatiladi. Plays shakli play ga o‘zgaradi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: will / you / what / buy / ?",
+          "options": [
+            "What will you buy?",
+            "What you will buy?",
+            "Will what you buy?",
+            "What will buy you?"
+          ],
+          "answer": "What will you buy?",
+          "explanationUz": "Maxsus so‘roqda tartib: what + will + ega + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: not / the / will / baby / sleep / .",
+          "options": [
+            "The baby will not sleep.",
+            "The baby not will sleep.",
+            "The baby will sleep not.",
+            "The will baby not sleep."
+          ],
+          "answer": "The baby will not sleep.",
+          "explanationUz": "Future Simple inkor gapining tartibi: ega + will + not + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: be / will / ready / lunch / ?",
+          "options": [
+            "Will lunch be ready?",
+            "Will be lunch ready?",
+            "Lunch be will ready?",
+            "Be will lunch ready?"
+          ],
+          "answer": "Will lunch be ready?",
+          "explanationUz": "Be bilan Future Simple so‘rog‘i will + ega + be + sifat tartibida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -3186,48 +4826,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "A train is ___ than a bus.",
+          "question": "Choose the correct answer: My brother is ___ than I am.",
           "options": [
-            "fast",
+            "taller",
+            "tallest",
+            "more tall",
+            "the taller"
+          ],
+          "answer": "taller",
+          "explanationUz": "Qisqa sifatning qiyosiy darajasi -er bilan yasaladi. Ikki kishini solishtirishda than ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: This documentary is ___ than that cartoon.",
+          "options": [
+            "interesting",
+            "most interesting",
+            "more interesting",
+            "interestinger"
+          ],
+          "answer": "more interesting",
+          "explanationUz": "Uzun sifatlarning qiyosiy darajasi more yordamida yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Of all six runners, Ali is ___.",
+          "options": [
             "faster",
-            "more fast",
-            "fastest"
+            "the fastest",
+            "most fast",
+            "the faster"
           ],
-          "answer": "faster",
-          "explanationUz": "Fast qisqa sifat, -er oladi."
+          "answer": "the fastest",
+          "explanationUz": "Guruh ichidagi eng yuqori daraja uchun the va -est ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "This book is ___ interesting than that one.",
+          "question": "Choose the correct answer: This is ___ comfortable chair in the shop.",
           "options": [
-            "most",
             "more",
-            "much",
-            "many"
+            "the more",
+            "most",
+            "the most"
           ],
-          "answer": "more",
-          "explanationUz": "Interesting uzun sifat."
+          "answer": "the most",
+          "explanationUz": "Uzun sifatning orttirma darajasi the most bilan yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Good ning comparative shakli?",
+          "question": "Choose the correct answer: Your drawing is ___ than mine.",
           "options": [
-            "gooder",
+            "good",
             "best",
             "better",
             "more good"
           ],
           "answer": "better",
-          "explanationUz": "Good → better."
+          "explanationUz": "Good sifatining qiyosiy darajasi better bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct phrase.",
+          "question": "Choose the correct answer: Today's weather is ___ than yesterday's.",
           "options": [
-            "more easier",
-            "easier than",
-            "easyer than",
-            "most easy"
+            "badder",
+            "worse",
+            "worst",
+            "the worst"
           ],
-          "answer": "easier than",
-          "explanationUz": "Easy → easier, than bilan taqqoslanadi."
+          "answer": "worse",
+          "explanationUz": "Bad sifatining qiyosiy darajasi worse bo‘ladi. Than qiyoslashni bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: This box is as ___ as that one.",
+          "options": [
+            "heavier",
+            "heaviest",
+            "heavy",
+            "more heavy"
+          ],
+          "answer": "heavy",
+          "explanationUz": "As ... as tuzilmasida sifatning oddiy shakli ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Our new kitchen is ___ than our old one.",
+          "options": [
+            "biger",
+            "biggest",
+            "more bigger",
+            "bigger"
+          ],
+          "answer": "bigger",
+          "explanationUz": "Big sifatiga -er qo‘shilganda oxirgi g harfi ikkilantiriladi. More bilan -er birga ishlatilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: How do you feel now?\nB: I feel ___ than I did this morning.",
+          "options": [
+            "happy",
+            "happier",
+            "happiest",
+            "more happier"
+          ],
+          "answer": "happier",
+          "explanationUz": "Undosh va y bilan tugagan sifatga -er qo‘shilganda y harfi i ga o‘zgaradi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Is this hotel expensive?\nB: Yes, it is ___ hotel in our town.",
+          "options": [
+            "more expensive",
+            "the expensivest",
+            "the most expensive",
+            "most expensive"
+          ],
+          "answer": "the most expensive",
+          "explanationUz": "Expensive kabi uzun sifatlarning orttirma darajasida the most ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Do these bags weigh the same?\nB: Yes. Your bag is ___ mine.",
+          "options": [
+            "as heavy than",
+            "as heavier as",
+            "heavy as",
+            "as heavy as"
+          ],
+          "answer": "as heavy as",
+          "explanationUz": "Tenglikni ifodalash uchun as + oddiy sifat + as tuzilmasi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Is this a good restaurant?\nB: Yes! It is ___ restaurant in the village.",
+          "options": [
+            "the best",
+            "the better",
+            "the goodest",
+            "best"
+          ],
+          "answer": "the best",
+          "explanationUz": "Good sifatining orttirma darajasi best bo‘ladi. Bu gapda uning oldidan the qo‘yiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "This street is narrower than ours.",
+            "My coat is more warmer than yours.",
+            "Our school is the oldest building here.",
+            "This room is as bright as that one."
+          ],
+          "answer": "My coat is more warmer than yours.",
+          "explanationUz": "Qiyosiy darajada more va -er birga ishlatilmaydi. To‘g‘ri shakl warmer bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: A bus ticket costs $2. A train ticket costs $5. Ma’noni saqlagan to‘g‘ri gapni tanlang.",
+          "options": [
+            "A bus ticket is cheaper than a train ticket.",
+            "A bus ticket is cheapest than a train ticket.",
+            "A bus ticket is more cheaper than a train ticket.",
+            "A bus ticket is cheaper as a train ticket."
+          ],
+          "answer": "A bus ticket is cheaper than a train ticket.",
+          "explanationUz": "Cheap sifatining qiyosiy shakli cheaper bo‘ladi. Ikki narx than yordamida solishtiriladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Lola and Sara are both 12 years old. Ma’noni as ... as yordamida to‘g‘ri ifodalagan gapni tanlang.",
+          "options": [
+            "Lola is as older as Sara.",
+            "Lola is as old than Sara.",
+            "Lola is as old as Sara.",
+            "Lola is as oldest as Sara."
+          ],
+          "answer": "Lola is as old as Sara.",
+          "explanationUz": "Yoshlar teng bo‘lgani uchun as old as ishlatiladi. Bu tuzilmada sifat oddiy shaklda bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: No other mountain in this country is higher than Mount Z. Ma’noni saqlagan to‘g‘ri gapni tanlang.",
+          "options": [
+            "Mount Z is the higher mountain in this country.",
+            "Mount Z is the highest mountain in this country.",
+            "Mount Z is highest mountain in this country.",
+            "Mount Z is the most highest mountain in this country."
+          ],
+          "answer": "Mount Z is the highest mountain in this country.",
+          "explanationUz": "Barcha tog‘lar ichidagi eng baland tog‘ uchun the highest ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: The red car is more expensive than the white car. Ma’noni saqlab, less bilan qayta yozilgan to‘g‘ri gapni tanlang.",
+          "options": [
+            "The white car is less expensive as the red car.",
+            "The white car is less expensive than the red car.",
+            "The white car is less more expensive than the red car.",
+            "The white car is the less expensive than the red car."
+          ],
+          "answer": "The white car is less expensive than the red car.",
+          "explanationUz": "Kamroq darajani ifodalash uchun less + sifat + than ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: than / iron / gold / heavier / is",
+          "options": [
+            "Gold is than heavier iron.",
+            "Gold heavier is than iron.",
+            "Gold is heavier than iron.",
+            "Gold is heavier iron than."
+          ],
+          "answer": "Gold is heavier than iron.",
+          "explanationUz": "Qiyoslashda sifatning qiyosiy shaklidan keyin than va solishtirilayotgan narsa keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: month / July / the / hottest / is",
+          "options": [
+            "July is hottest the month.",
+            "July is the hottest month.",
+            "July the is hottest month.",
+            "July is the month hottest."
+          ],
+          "answer": "July is the hottest month.",
+          "explanationUz": "Orttirma darajada tartib the + sifatning -est shakli + ot ko‘rinishida bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: as / yours / is / mine / not / large / as",
+          "options": [
+            "Mine is not as large as yours.",
+            "Mine is as not large as yours.",
+            "Mine is not large as as yours.",
+            "Mine not is as large as yours."
+          ],
+          "answer": "Mine is not as large as yours.",
+          "explanationUz": "Teng emaslik uchun not as + oddiy sifat + as tuzilmasi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -4000,48 +5856,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "If I ___ time, I'll help you.",
+          "question": "Choose the correct answer: If you heat ice, it ___.",
           "options": [
-            "will have",
-            "have",
+            "melts",
+            "would melt",
+            "melted",
+            "would melted"
+          ],
+          "answer": "melts",
+          "explanationUz": "Zero conditional umumiy haqiqatni bildiradi: if + Present Simple, Present Simple.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: If water ___ cold enough, it turns into ice.",
+          "options": [
+            "gets",
+            "will get",
+            "would get",
+            "got"
+          ],
+          "answer": "gets",
+          "explanationUz": "Tabiat qonuni zero conditional bilan ifodalanadi. Ikkala qismda ham Present Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: As a general rule, if people don't drink enough water, they ___ thirsty.",
+          "options": [
+            "get",
+            "would get",
+            "got",
+            "would got"
+          ],
+          "answer": "get",
+          "explanationUz": "Umumiy qoida uchun zero conditional ishlatiladi: if + Present Simple, Present Simple.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: If it ___ tomorrow, we will cancel the picnic.",
+          "options": [
+            "rains",
+            "will rain",
+            "would rain",
+            "rained"
+          ],
+          "answer": "rains",
+          "explanationUz": "First conditional kelajakdagi real ehtimolni bildiradi. If qismida will emas, Present Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: If you finish your homework tonight, I ___ you to the cinema.",
+          "options": [
+            "will take",
+            "would take",
+            "took",
+            "would took"
+          ],
+          "answer": "will take",
+          "explanationUz": "First conditionalning asosiy qismida will + fe’l ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: We will miss the bus if we ___ now.",
+          "options": [
+            "don't leave",
+            "won't leave",
+            "wouldn't leave",
+            "didn't leave"
+          ],
+          "answer": "don't leave",
+          "explanationUz": "First conditionalda if qismi gap oxirida ham kelishi mumkin. Bu qismda Present Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: I don't have a car. If I ___ a car, I would drive to work.",
+          "options": [
             "had",
-            "having"
+            "have",
+            "will have",
+            "would have"
           ],
-          "answer": "have",
-          "explanationUz": "If qismida Present Simple."
+          "answer": "had",
+          "explanationUz": "Hozirgi xayoliy holat second conditional bilan beriladi. If qismida Past Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "If she studies, she ___ the exam.",
+          "question": "Choose the correct answer: If I were you, I ___ to the teacher.",
           "options": [
-            "passes",
-            "passed",
-            "will pass",
-            "passing"
+            "would talk",
+            "will talk",
+            "talk",
+            "talked"
           ],
-          "answer": "will pass",
-          "explanationUz": "Natija qismida will + verb."
+          "answer": "would talk",
+          "explanationUz": "If I were you maslahat berishda ishlatiladigan second conditional shaklidir. Asosiy qismda would + fe’l keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "Complete the sentence: A: Can you come tomorrow?\nB: Maybe. If I ___ work early, I'll come.",
           "options": [
-            "If it will snow, we will stay in.",
-            "If it snows, we will stay in.",
-            "If it snow, we stayed in.",
-            "If it snowed, we will stay in."
+            "finish",
+            "will finish",
+            "would finish",
+            "finished"
           ],
-          "answer": "If it snows, we will stay in.",
-          "explanationUz": "If qismida will ishlatilmaydi."
+          "answer": "finish",
+          "explanationUz": "Bu real kelajak ehtimoli, shuning uchun first conditional kerak. If qismida Present Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         },
         {
-          "question": "If you see Tom, ___ him to call me.",
+          "question": "Complete the sentence: A: Does this machine always work like this?\nB: Yes. If you press the green button, it ___.",
           "options": [
-            "tell",
-            "will tell",
-            "told",
-            "telling"
+            "starts",
+            "would start",
+            "started",
+            "would started"
           ],
-          "answer": "tell",
-          "explanationUz": "Natija qismida imperative ishlatish mumkin."
+          "answer": "starts",
+          "explanationUz": "Doim takrorlanadigan natija zero conditional bilan ifodalanadi. Har ikki qism Present Simple bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Why don't you buy that bike?\nB: I don't have enough money. If I had enough, I ___ it.",
+          "options": [
+            "would buy",
+            "will buy",
+            "buy",
+            "bought"
+          ],
+          "answer": "would buy",
+          "explanationUz": "Hozir amalga oshmayotgan xayoliy holat uchun second conditional ishlatiladi: if + Past Simple, would + fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Imagine you could live anywhere. Where would you live?\nB: If I ___ free to choose, I would live by the sea.",
+          "options": [
+            "were",
+            "am",
+            "will be",
+            "would be"
+          ],
+          "answer": "were",
+          "explanationUz": "Second conditionalda xayoliy holat uchun if qismida were ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "If she will arrive tomorrow, we will meet her at the station.",
+            "If I see Tom tomorrow, I will tell him.",
+            "If you heat butter, it melts.",
+            "If I had a boat, I would sail every weekend."
+          ],
+          "answer": "If she will arrive tomorrow, we will meet her at the station.",
+          "explanationUz": "First conditionalning if qismida kelajak uchun will ishlatilmaydi. To‘g‘ri shakl: If she arrives tomorrow.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: Ma’noni saqlagan shart gapni tanlang: Every time you put ice in the sun, it melts.",
+          "options": [
+            "If you put ice in the sun, it melts.",
+            "If you put ice in the sun, it would melts.",
+            "If you would put ice in the sun, it melts.",
+            "If you put ice in the sun, it melting."
+          ],
+          "answer": "If you put ice in the sun, it melts.",
+          "explanationUz": "Doim yuz beradigan natijani zero conditional ifodalaydi: if + Present Simple, Present Simple.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Ma’noni saqlagan shart gapni tanlang: Perhaps Sara will call tonight. In that case, I will invite her.",
+          "options": [
+            "If Sara would call tonight, I will invite her.",
+            "If Sara calls tonight, I will invite her.",
+            "If Sara will call tonight, I invite her.",
+            "If Sara called tonight, I will invited her."
+          ],
+          "answer": "If Sara calls tonight, I will invite her.",
+          "explanationUz": "Real kelajak ehtimoli first conditional bilan ifodalanadi. If qismida Present Simple, asosiy qismda will + fe’l keladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Ma’noni saqlagan shart gapni tanlang: I don't know French, so I can't read this book in French.",
+          "options": [
+            "If I know French, I would read this book in French.",
+            "If I would know French, I read this book in French.",
+            "If I knew French, I could read this book in French.",
+            "If I knew French, I can read this book in French."
+          ],
+          "answer": "If I knew French, I could read this book in French.",
+          "explanationUz": "Hozirgi haqiqatga zid holat uchun second conditional ishlatiladi. Natijadagi imkoniyatni would o‘rnida could ifodalashi mumkin.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Ma’noni saqlagan shart gapni tanlang: He doesn't have a garden, so he doesn't grow vegetables.",
+          "options": [
+            "If he has a garden, he would grow vegetables.",
+            "If he would have a garden, he grows vegetables.",
+            "If he had a garden, he will grows vegetables.",
+            "If he had a garden, he would grow vegetables."
+          ],
+          "answer": "If he had a garden, he would grow vegetables.",
+          "explanationUz": "Hozirgi haqiqatga zid xayoliy vaziyat second conditional bilan beriladi: if + Past Simple, would + fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: hungry / if / eat / I / I / am",
+          "options": [
+            "If I am hungry, I eat.",
+            "If am I hungry, I eat.",
+            "If I hungry am, eat I.",
+            "I eat if am hungry I."
+          ],
+          "answer": "If I am hungry, I eat.",
+          "explanationUz": "Zero conditionalning if qismida ega + kesim tartibi saqlanadi. Ikkala qismda ham Present Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: will / if / you / wait / I / are / late",
+          "options": [
+            "If you will are late, I wait.",
+            "If you are late, I will wait.",
+            "If are you late, I will wait.",
+            "If you are late, will wait I."
+          ],
+          "answer": "If you are late, I will wait.",
+          "explanationUz": "First conditionalda if + Present Simple va asosiy qismda ega + will + fe’l tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: would / if / travel / rich / I / I / were",
+          "options": [
+            "If I would were rich, I travel.",
+            "If were I rich, I would travel.",
+            "If I were rich, I would travel.",
+            "If I rich were, would travel I."
+          ],
+          "answer": "If I were rich, I would travel.",
+          "explanationUz": "Second conditionalda if + ega + were, asosiy qismda esa ega + would + fe’l tartibi keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -4296,37 +6368,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "She ___ finished her homework.",
+          "question": "Choose the correct answer: Mum ___ her keys, so she cannot open the door now.",
           "options": [
+            "has lost",
+            "has lose",
+            "have lost",
+            "has losing"
+          ],
+          "answer": "has lost",
+          "explanationUz": "Hozirgi natijasi bor harakat uchun Present Perfect ishlatiladi. Mum bilan has + V3 keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: My cousins ___ in this town since 2020.",
+          "options": [
+            "has lived",
+            "have lived",
+            "have live",
+            "are lived"
+          ],
+          "answer": "have lived",
+          "explanationUz": "O‘tmishda boshlanib, hozirgacha davom etgan holat Present Perfect bilan ifodalanadi. Ko‘plikdagi ega bilan have + V3 ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Have you ever ___ a horse?",
+          "options": [
+            "rode",
+            "ride",
+            "ridden",
+            "riding"
+          ],
+          "answer": "ridden",
+          "explanationUz": "Present Perfectda have dan keyin fe’lning V3 shakli keladi. Ride fe’lining V3 shakli ridden.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: We have known our neighbours ___ ten years.",
+          "options": [
+            "since",
+            "for",
+            "ago",
+            "during"
+          ],
+          "answer": "for",
+          "explanationUz": "Present Perfectda davomiylikni bildiruvchi vaqt oralig‘i oldidan for ishlatiladi. Since esa boshlanish nuqtasini bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: She has worked at this shop ___ March.",
+          "options": [
+            "for",
+            "ago",
+            "since",
+            "during"
+          ],
+          "answer": "since",
+          "explanationUz": "Present Perfectda harakatning boshlanish vaqtini ko‘rsatish uchun since ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: They haven't finished their homework ___.",
+          "options": [
+            "yet",
+            "ever",
+            "just",
+            "since"
+          ],
+          "answer": "yet",
+          "explanationUz": "Present Perfectning inkor gaplarida yet hali bajarilmagan ishni bildiradi va odatda gap oxirida keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: I ___ three emails so far today.",
+          "options": [
+            "have sent",
+            "have send",
+            "has sent",
+            "am sent"
+          ],
+          "answer": "have sent",
+          "explanationUz": "So far hozirgacha bajarilgan ishni bildiradi va Present Perfect bilan ishlatiladi. I bilan have + V3 keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: ___ your brother ever visited London?",
+          "options": [
+            "Have",
+            "Is",
+            "Has",
+            "Does"
+          ],
+          "answer": "Has",
+          "explanationUz": "Present Perfect so‘rog‘ida has egadan oldin keladi. Your brother birlikdagi ega.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Would you like some lunch?\nB: No, thanks. I ___ already eaten.",
+          "options": [
+            "am",
             "have",
             "has",
-            "is",
-            "was"
+            "do"
           ],
-          "answer": "has",
-          "explanationUz": "She bilan has ishlatiladi."
+          "answer": "have",
+          "explanationUz": "Already bilan bajarib bo‘lingan ish Present Perfect orqali ifodalanadi. I bilan have ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         },
         {
-          "question": "Choose the correct form.",
+          "question": "Complete the sentence: A: Is Anna here?\nB: No. She has ___ to the supermarket. She is still there.",
           "options": [
-            "have went",
-            "has gone",
-            "have go",
-            "has going"
+            "been",
+            "went",
+            "gone",
+            "go"
           ],
-          "answer": "has gone",
-          "explanationUz": "Go ning V3 shakli gone."
+          "answer": "gone",
+          "explanationUz": "Has gone to shaxs biror joyga ketganini va hali qaytmaganini bildiradi. Has been to borib qaytganlikni anglatadi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         },
         {
-          "question": "Which phrase commonly goes with Present Perfect?",
+          "question": "Complete the sentence: A: Have the children cleaned their room?\nB: Yes, ___.",
           "options": [
-            "yesterday",
-            "last year",
-            "so far",
-            "in 2019"
+            "they have",
+            "they has",
+            "they do",
+            "they are"
           ],
-          "answer": "so far",
-          "explanationUz": "So far hozirgacha bo‘lgan davrni bildiradi."
+          "answer": "they have",
+          "explanationUz": "Present Perfect so‘rog‘iga qisqa javobda have yoki has takrorlanadi. They bilan have ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: When did you buy your bike?\nB: I bought it in 2022. I ___ it since then.",
+          "options": [
+            "have had",
+            "has had",
+            "have have",
+            "am having"
+          ],
+          "answer": "have had",
+          "explanationUz": "Since then o‘tmishdan hozirgacha davom etgan egalikni bildiradi. Present Perfectda have fe’lining V3 shakli had bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "She has taken my pen.",
+            "We have seen this film.",
+            "He has wrote a letter.",
+            "They have made a cake."
+          ],
+          "answer": "He has wrote a letter.",
+          "explanationUz": "Has dan keyin V3 ishlatiladi. Write fe’lining V3 shakli written, wrote esa V2 shaklidir.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: Present Perfect yordamida ma’noni saqlang: This is my first visit to Rome.",
+          "options": [
+            "I have visited Rome many times.",
+            "I have never visited Rome before.",
+            "I haven't never visited Rome before.",
+            "I has never visited Rome before."
+          ],
+          "answer": "I have never visited Rome before.",
+          "explanationUz": "Have never + V3 hozirgacha bunday tajriba bo‘lmaganini bildiradi. Before bu yerda hozirgi tashrifdan oldingi davrni anglatadi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Present Perfect yordamida ma’noni saqlang: He started living here in 2019 and still lives here.",
+          "options": [
+            "He has lived here for 2019.",
+            "He have lived here since 2019.",
+            "He has lived here since 2019.",
+            "He has live here since 2019."
+          ],
+          "answer": "He has lived here since 2019.",
+          "explanationUz": "Hozirgacha davom etayotgan holat uchun has + V3 ishlatiladi. Boshlanish yili oldidan since keladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Present Perfect yordamida ma’noni saqlang: We finished the project a moment ago.",
+          "options": [
+            "We have just finished the project.",
+            "We has just finished the project.",
+            "We have just finish the project.",
+            "We haven't finished the project yet."
+          ],
+          "answer": "We have just finished the project.",
+          "explanationUz": "Present Perfectda just yaqindagina tugallangan ishni bildiradi. We bilan have + V3 ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Present Perfect yordamida ma’noni saqlang: The last time I saw Tom was Monday.",
+          "options": [
+            "I haven't seen Tom for Monday.",
+            "I hasn't seen Tom since Monday.",
+            "I haven't saw Tom since Monday.",
+            "I haven't seen Tom since Monday."
+          ],
+          "answer": "I haven't seen Tom since Monday.",
+          "explanationUz": "Haven't seen hozirgacha ko‘rmaganlikni bildiradi. Boshlanish kuni oldidan since ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: has / Lucy / already / left",
+          "options": [
+            "Lucy has already left.",
+            "Lucy already left has.",
+            "Lucy has left already has.",
+            "Has already Lucy left."
+          ],
+          "answer": "Lucy has already left.",
+          "explanationUz": "Present Perfect darak gapida ega + has + V3 tartibi ishlatiladi. Already odatda has va V3 orasida keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: you / have / ever / tried / sushi",
+          "options": [
+            "Have ever you tried sushi?",
+            "Have you ever tried sushi?",
+            "You tried have ever sushi?",
+            "Have you tried ever sushi?"
+          ],
+          "answer": "Have you ever tried sushi?",
+          "explanationUz": "Present Perfect so‘rog‘ida have + ega + V3 tartibi ishlatiladi. Ever egadan keyin, asosiy fe’ldan oldin keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: hasn't / the / train / arrived / yet",
+          "options": [
+            "The train arrived hasn't yet.",
+            "The hasn't train arrived yet.",
+            "The train hasn't arrived yet.",
+            "The train hasn't yet arrived yet."
+          ],
+          "answer": "The train hasn't arrived yet.",
+          "explanationUz": "Present Perfect inkor gapida ega + hasn't + V3 tartibi ishlatiladi. Yet odatda gap oxiriga qo‘yiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -4359,37 +6658,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "I ___ him yesterday.",
+          "question": "Choose the correct answer: We ___ our grandparents two days ago.",
           "options": [
-            "have seen",
-            "saw",
-            "has seen",
-            "see"
+            "visited",
+            "have visited",
+            "has visited",
+            "have visit"
           ],
-          "answer": "saw",
-          "explanationUz": "Yesterday bilan Past Simple."
+          "answer": "visited",
+          "explanationUz": "“Two days ago” aniq o‘tgan vaqtni bildiradi, shuning uchun Past Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Have you ever ___ to Japan?",
+          "question": "Choose the correct answer: She ___ in this town since 2020 and still lives here.",
           "options": [
-            "go",
-            "went",
-            "been",
-            "being"
+            "lived",
+            "has lived",
+            "have lived",
+            "has live"
           ],
-          "answer": "been",
-          "explanationUz": "Have been tajriba haqida."
+          "answer": "has lived",
+          "explanationUz": "“Since” bilan boshlangan va hozirgacha davom etayotgan holat uchun Present Perfect ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "Choose the correct answer: ___ you ever ridden a horse?",
           "options": [
-            "I have bought it last week.",
-            "I bought it last week.",
-            "I have buy it last week.",
-            "I buy it last week."
+            "Have",
+            "Did",
+            "Has",
+            "Do"
           ],
-          "answer": "I bought it last week.",
-          "explanationUz": "Last week tugagan vaqt."
+          "answer": "Have",
+          "explanationUz": "Hozirgacha bo‘lgan tajribani “ever” bilan so‘rashda Present Perfect ishlatiladi: have + ega + V3.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: My brother ___ his first car in 2019.",
+          "options": [
+            "has bought",
+            "have bought",
+            "bought",
+            "has buy"
+          ],
+          "answer": "bought",
+          "explanationUz": "“In 2019” tugagan o‘tgan vaqtni bildiradi. Bunda Past Simple shakli “bought” ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: I ___ three emails so far today.",
+          "options": [
+            "sent",
+            "have sent",
+            "has sent",
+            "have send"
+          ],
+          "answer": "have sent",
+          "explanationUz": "“So far today” bugun hozirgacha bajarilgan ishni bildiradi, shuning uchun Present Perfect kerak.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: When ___ you leave the office yesterday?",
+          "options": [
+            "have",
+            "has",
+            "did",
+            "had"
+          ],
+          "answer": "did",
+          "explanationUz": "Tugagan voqeaning vaqtini so‘rashda Past Simple ishlatiladi. So‘roq shakli: did + ega + V1.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: We ___ each other for ten years, and we are still close friends.",
+          "options": [
+            "knew",
+            "have known",
+            "has known",
+            "have knew"
+          ],
+          "answer": "have known",
+          "explanationUz": "Tanishlik o‘tmishda boshlanib, hozir ham davom etmoqda. Davomiylikni bildiruvchi “for” bilan Present Perfect ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: They ___ the museum last Saturday.",
+          "options": [
+            "haven’t visited",
+            "hasn’t visited",
+            "didn’t visit",
+            "didn’t visited"
+          ],
+          "answer": "didn’t visit",
+          "explanationUz": "“Last Saturday” bilan Past Simple ishlatiladi. Inkor shaklida “didn’t” dan keyin V1 keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Have you ever tried sushi?\nB: Yes, I ___ it on holiday last summer.",
+          "options": [
+            "have tried",
+            "tried",
+            "has tried",
+            "have try"
+          ],
+          "answer": "tried",
+          "explanationUz": "Javobda “last summer” orqali aniq o‘tgan vaqt ko‘rsatilgan. Shu sababli Past Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Is this your first visit to London?\nB: Yes, I ___ here before.",
+          "options": [
+            "didn’t be",
+            "haven’t been",
+            "hasn’t been",
+            "haven’t was"
+          ],
+          "answer": "haven’t been",
+          "explanationUz": "Hozirgacha bo‘lmagan tajriba Present Perfect bilan ifodalanadi. “Be” fe’lining V3 shakli “been”.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: How long has your sister had that bicycle?\nB: She ___ it since her birthday.",
+          "options": [
+            "had",
+            "have had",
+            "has had",
+            "has have"
+          ],
+          "answer": "has had",
+          "explanationUz": "Velosipedga egalik tug‘ilgan kunidan hozirgacha davom etmoqda. “Since” bilan bu holatda Present Perfect ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Did you see Leo at the party last night?\nB: No, he ___ there.",
+          "options": [
+            "hasn’t been",
+            "haven’t been",
+            "wasn’t",
+            "didn’t be"
+          ],
+          "answer": "wasn’t",
+          "explanationUz": "“Last night” tugagan vaqtni bildiradi. “Be” fe’lining Past Simple inkor shakli bu yerda “wasn’t”.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "I have finished my homework yesterday.",
+            "She has already washed the dishes.",
+            "We played tennis on Sunday.",
+            "Have you ever seen snow?"
+          ],
+          "answer": "I have finished my homework yesterday.",
+          "explanationUz": "“Yesterday” bilan Present Perfect ishlatilmaydi. To‘g‘ri shakl: “I finished my homework yesterday.”",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: “I started working here in 2022. I still work here.” Ma’noni saqlagan gapni tanlang.",
+          "options": [
+            "I worked here in 2022.",
+            "I have worked here since 2022.",
+            "I have worked here in 2022.",
+            "I didn’t work here in 2022."
+          ],
+          "answer": "I have worked here since 2022.",
+          "explanationUz": "O‘tmishda boshlanib, hozirgacha davom etayotgan ish Present Perfect bilan ifodalanadi. “Since” boshlanish vaqtini ko‘rsatadi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “This is my first flight.” Ma’noni saqlab, “never” bilan qayta yozilgan gapni tanlang.",
+          "options": [
+            "I never flew yesterday.",
+            "I have never flew before.",
+            "I have never flown before.",
+            "I did never flown before."
+          ],
+          "answer": "I have never flown before.",
+          "explanationUz": "Hozirgacha bo‘lmagan tajriba “have never + V3” bilan ifodalanadi. “Fly” fe’lining V3 shakli “flown”.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “She has cleaned the kitchen.” Vaqtni “an hour ago” deb o‘zgartirib, to‘g‘ri gapni tanlang.",
+          "options": [
+            "She has cleaned the kitchen an hour ago.",
+            "She have cleaned the kitchen an hour ago.",
+            "She did cleaned the kitchen an hour ago.",
+            "She cleaned the kitchen an hour ago."
+          ],
+          "answer": "She cleaned the kitchen an hour ago.",
+          "explanationUz": "“An hour ago” aniq o‘tgan vaqtni bildiradi. Present Perfect o‘rniga Past Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “You have visited Bukhara.” Shu tajriba haqida “ever” bilan to‘g‘ri so‘roq gapni tanlang.",
+          "options": [
+            "Did you ever visited Bukhara?",
+            "Have you ever visited Bukhara?",
+            "Have you ever visit Bukhara?",
+            "Has you ever visited Bukhara?"
+          ],
+          "answer": "Have you ever visited Bukhara?",
+          "explanationUz": "Tajriba haqidagi Present Perfect so‘rog‘i have/has + ega + ever + V3 tartibida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: has / just / Anna / arrived",
+          "options": [
+            "Anna just has arrived.",
+            "Anna has just arrived.",
+            "Anna has arrived just.",
+            "Anna arrived has just."
+          ],
+          "answer": "Anna has just arrived.",
+          "explanationUz": "Present Perfectda “just” odatda “has” va V3 orasida keladi: has just arrived.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: you / did / where / stay / last night",
+          "options": [
+            "Where you did stay last night?",
+            "Where did stay you last night?",
+            "Where did you stay last night?",
+            "Where you stay did last night?"
+          ],
+          "answer": "Where did you stay last night?",
+          "explanationUz": "Past Simple maxsus so‘rog‘i so‘roq so‘zi + did + ega + V1 tartibida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: finished / they / yet / haven’t",
+          "options": [
+            "They haven’t finished yet.",
+            "They finished haven’t yet.",
+            "They haven’t yet finished yet.",
+            "They yet finished haven’t."
+          ],
+          "answer": "They haven’t finished yet.",
+          "explanationUz": "Present Perfect inkorida ega + haven’t + V3 tartibi ishlatiladi. “Yet” odatda gap oxirida keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -4548,37 +7074,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "She ___ for two hours.",
+          "question": "Choose the correct answer: I ___ English for two hours, and I am still studying.",
           "options": [
-            "has been reading",
-            "have been read",
-            "is been reading",
-            "has reading"
+            "have been studying",
+            "have been study",
+            "has been studying",
+            "have studying"
           ],
-          "answer": "has been reading",
-          "explanationUz": "Has been + -ing."
+          "answer": "have been studying",
+          "explanationUz": "Present Perfect Continuous o‘tmishda boshlanib, hozir ham davom etayotgan harakatni bildiradi. I bilan have been + V-ing ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Use ___ for a starting point.",
+          "question": "Choose the correct answer: She ___ dinner since six o’clock, and it is not ready yet.",
           "options": [
-            "for",
-            "since",
-            "during",
-            "by"
+            "have been cooking",
+            "has cooking",
+            "has been cooking",
+            "has been cook"
           ],
-          "answer": "since",
-          "explanationUz": "Since boshlanish nuqtasi."
+          "answer": "has been cooking",
+          "explanationUz": "She bilan has been + V-ing ishlatiladi. Since harakat boshlangan vaqtni ko‘rsatadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "Choose the correct answer: The children ___ outside all morning, and they are still there.",
           "options": [
-            "I have been working since 9.",
-            "I have working for 9.",
-            "I has been working since 9.",
-            "I have been work since 9."
+            "has been playing",
+            "have been playing",
+            "have been played",
+            "have playing"
           ],
-          "answer": "I have been working since 9.",
-          "explanationUz": "Have been + verb-ing; since + start time."
+          "answer": "have been playing",
+          "explanationUz": "Ko‘plikdagi ega bilan have been + V-ing ishlatiladi. Bu shakl harakatning davomiyligini bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: It ___ heavily for the last three hours, and the streets are wet.",
+          "options": [
+            "has been rain",
+            "have been raining",
+            "has raining",
+            "has been raining"
+          ],
+          "answer": "has been raining",
+          "explanationUz": "It bilan has been + V-ing ishlatiladi. Present Perfect Continuous davom etgan harakat va uning hozirgi natijasini ifodalaydi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: My eyes hurt because I ___ at this screen all afternoon.",
+          "options": [
+            "have been looking",
+            "have been looked",
+            "has been looking",
+            "have looking"
+          ],
+          "answer": "have been looking",
+          "explanationUz": "Present Perfect Continuous davom etgan harakatning hozirgi natijasini tushuntirish uchun ishlatiladi. Qolip: have been + V-ing.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Tom ___ well recently, so he feels tired.",
+          "options": [
+            "has not been sleep",
+            "have not been sleeping",
+            "has not been sleeping",
+            "has been not sleeping"
+          ],
+          "answer": "has not been sleeping",
+          "explanationUz": "Present Perfect Continuous inkor shaklida not has yoki have dan keyin keladi. Tom bilan has not been sleeping ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: How long ___ for the bus?",
+          "options": [
+            "you have been waiting",
+            "have you been waiting",
+            "have you waiting",
+            "has you been waiting"
+          ],
+          "answer": "have you been waiting",
+          "explanationUz": "So‘roq gapda have egadan oldin keladi. Qolip: How long + have + ega + been + V-ing?",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Why ___ so much noise all evening?",
+          "options": [
+            "has the dog been make",
+            "the dog has been making",
+            "has been the dog making",
+            "has the dog been making"
+          ],
+          "answer": "has the dog been making",
+          "explanationUz": "Present Perfect Continuous so‘roq shaklida has + ega + been + V-ing tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Your hands are dirty!\nB: I ___ in the garden all morning.",
+          "options": [
+            "have been worked",
+            "have been working",
+            "has been working",
+            "have working"
+          ],
+          "answer": "have been working",
+          "explanationUz": "Qo‘llarning kirligi davom etgan ishning hozirgi natijasidir. Bunday holatda have been + V-ing ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Has Anna been practising the piano?\nB: Yes, she ___ since breakfast.",
+          "options": [
+            "have been practising",
+            "has practising",
+            "has been practise",
+            "has been practising"
+          ],
+          "answer": "has been practising",
+          "explanationUz": "She bilan has been + V-ing ishlatiladi. Since breakfast harakatning boshlanish nuqtasini bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: You look upset. What is wrong?\nB: We ___ to call Mum for an hour, but she is not answering.",
+          "options": [
+            "have been trying",
+            "have been try",
+            "has been trying",
+            "have trying"
+          ],
+          "answer": "have been trying",
+          "explanationUz": "Present Perfect Continuous bir muddat davomida takrorlanayotgan urinishni ham bildiradi. We bilan have been trying ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: ___ your brother been using my laptop?\nB: Yes, he has. He started an hour ago.",
+          "options": [
+            "Have",
+            "Is",
+            "Has",
+            "Does"
+          ],
+          "answer": "Has",
+          "explanationUz": "Present Perfect Continuous so‘rog‘i has yoki have bilan boshlanadi. Your brother birlikdagi ega bo‘lgani uchun has kerak.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "I have been cleaning my room.",
+            "She has been washing the dishes.",
+            "They has been painting the fence.",
+            "We have been moving the chairs."
+          ],
+          "answer": "They has been painting the fence.",
+          "explanationUz": "They bilan has emas, have ishlatiladi. To‘g‘ri shakl: They have been painting the fence.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: “I started running twenty minutes ago and I am still running.” Mazmunni Present Perfect Continuous bilan ifodalang.",
+          "options": [
+            "I have been running for twenty minutes.",
+            "I have been running since twenty minutes.",
+            "I has been running for twenty minutes.",
+            "I have been run for twenty minutes."
+          ],
+          "answer": "I have been running for twenty minutes.",
+          "explanationUz": "Hali davom etayotgan harakat have been + V-ing bilan ifodalanadi. Vaqt davomiyligi oldidan for ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Sara started teaching here in May and she still teaches here.” Mazmunni Present Perfect Continuous bilan ifodalang.",
+          "options": [
+            "Sara has been teaching here for May.",
+            "Sara have been teaching here since May.",
+            "Sara has been teaching here since May.",
+            "Sara has been teach here since May."
+          ],
+          "answer": "Sara has been teaching here since May.",
+          "explanationUz": "Hozirgacha davom etayotgan faoliyat has been + V-ing bilan ifodalanadi. Boshlanish vaqti oldidan since ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “They have been swimming for an hour.” Gapni Present Perfect Continuous inkor shakliga o‘zgartiring.",
+          "options": [
+            "They have been not swimming for an hour.",
+            "They do not have been swimming for an hour.",
+            "They have not swimming for an hour.",
+            "They have not been swimming for an hour."
+          ],
+          "answer": "They have not been swimming for an hour.",
+          "explanationUz": "Inkor shaklida not have dan keyin qo‘yiladi. Qolip: ega + have not been + V-ing.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: “Mike has been driving all day.” Gapni Present Perfect Continuous so‘roq shakliga o‘zgartiring.",
+          "options": [
+            "Does Mike has been driving all day?",
+            "Has Mike been driving all day?",
+            "Has been Mike driving all day?",
+            "Has Mike driving all day?"
+          ],
+          "answer": "Has Mike been driving all day?",
+          "explanationUz": "So‘roq shaklida has egadan oldinga o‘tadi. Been va V-ing esa egadan keyin qoladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: been / chess / have / playing / we",
+          "options": [
+            "We been have playing chess.",
+            "We have playing been chess.",
+            "We have been playing chess.",
+            "We playing have been chess."
+          ],
+          "answer": "We have been playing chess.",
+          "explanationUz": "Darak gap tartibi: ega + have + been + V-ing. Shu sababli have been playing birikmasi kerak.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: been / has / where / working / he / ?",
+          "options": [
+            "Where has he been working?",
+            "Where he has been working?",
+            "Where has been he working?",
+            "Where has he working been?"
+          ],
+          "answer": "Where has he been working?",
+          "explanationUz": "Maxsus so‘roq gap tartibi: so‘roq so‘zi + has + ega + been + V-ing.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: sleeping / not / I / been / have / well",
+          "options": [
+            "I not have been sleeping well.",
+            "I have sleeping not been well.",
+            "I been have not sleeping well.",
+            "I have not been sleeping well."
+          ],
+          "answer": "I have not been sleeping well.",
+          "explanationUz": "Present Perfect Continuous inkor gapida have not been + V-ing tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -5056,37 +7809,264 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "The classroom ___ every day.",
+          "question": "Choose the correct answer: These shoes ___ in Italy.",
           "options": [
-            "cleans",
-            "is cleaned",
-            "is cleaning",
-            "cleaned"
+            "are made",
+            "are make",
+            "made",
+            "is made"
           ],
-          "answer": "is cleaned",
-          "explanationUz": "Present Passive: is + V3."
+          "answer": "are made",
+          "explanationUz": "Hozirgi zamon majhul nisbatida are + fe’lning 3-shakli ishlatiladi. These shoes ko‘plikda.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "The road ___ last year.",
+          "question": "Choose the correct answer: The bridge ___ by local workers in 1990.",
           "options": [
-            "was repaired",
-            "is repaired",
-            "repaired",
-            "was repairing"
+            "was built",
+            "was build",
+            "built",
+            "were built"
           ],
-          "answer": "was repaired",
-          "explanationUz": "Past Passive: was + V3."
+          "answer": "was built",
+          "explanationUz": "O‘tgan zamon majhul nisbatida was/were + fe’lning 3-shakli ishlatiladi. The bridge birlikda bo‘lgani uchun was built to‘g‘ri.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct passive form.",
+          "question": "Choose the correct answer: The invitations will ___ by email tomorrow.",
           "options": [
-            "The meal cooked by Ali.",
-            "The meal was cooked by Ali.",
-            "The meal is cook by Ali.",
-            "The meal was cooking by Ali."
+            "be sent",
+            "be send",
+            "sent",
+            "been sent"
           ],
-          "answer": "The meal was cooked by Ali.",
-          "explanationUz": "Was + V3."
+          "answer": "be sent",
+          "explanationUz": "Kelasi zamon majhul nisbati will be + fe’lning 3-shakli bilan yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The broken window has already ___ by a worker.",
+          "options": [
+            "been replaced",
+            "be replaced",
+            "been replace",
+            "replaced"
+          ],
+          "answer": "been replaced",
+          "explanationUz": "Present Perfect majhul nisbatida has/have been + fe’lning 3-shakli ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: Spanish ___ in many countries.",
+          "options": [
+            "is spoken",
+            "is speak",
+            "speaks",
+            "are spoken"
+          ],
+          "answer": "is spoken",
+          "explanationUz": "Til ustida harakat bajarilgani uchun majhul nisbat ishlatiladi. Birlikdagi ega bilan is spoken qo‘llanadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The missing bags ___ by the police last night.",
+          "options": [
+            "were found",
+            "was found",
+            "were find",
+            "found"
+          ],
+          "answer": "were found",
+          "explanationUz": "O‘tgan zamon majhul nisbatida ko‘plikdagi ega bilan were ishlatiladi. Find fe’lining 3-shakli found.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: This picture was painted ___ my sister.",
+          "options": [
+            "by",
+            "at",
+            "to",
+            "of"
+          ],
+          "answer": "by",
+          "explanationUz": "Majhul nisbatda ishni bajargan shaxs by bilan ko‘rsatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: This medicine must ___ in a cool place.",
+          "options": [
+            "be kept",
+            "be keep",
+            "kept",
+            "been kept"
+          ],
+          "answer": "be kept",
+          "explanationUz": "Modal fe’ldan keyin majhul nisbat be + fe’lning 3-shakli bilan yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Who cleans the classrooms?\nB: They ___ by the school cleaners every evening.",
+          "options": [
+            "are cleaned",
+            "are cleaning",
+            "clean",
+            "is cleaned"
+          ],
+          "answer": "are cleaned",
+          "explanationUz": "Xonalar harakatni bajarmaydi, ular tozalanadi. Hozirgi zamonda ko‘plikdagi ega bilan are cleaned ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Why did you walk home?\nB: My bike ___ from outside the shop yesterday.",
+          "options": [
+            "was stolen",
+            "was steal",
+            "stole",
+            "were stolen"
+          ],
+          "answer": "was stolen",
+          "explanationUz": "O‘tgan zamondagi majhul harakat was + fe’lning 3-shakli bilan ifodalanadi. Steal fe’lining 3-shakli stolen.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: When will we know the winner?\nB: The result will ___ after lunch.",
+          "options": [
+            "be announced",
+            "be announce",
+            "announced",
+            "been announced"
+          ],
+          "answer": "be announced",
+          "explanationUz": "Will dan keyin majhul nisbat uchun be + fe’lning 3-shakli kerak.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Can I take the car now?\nB: Yes, it has just ___ by the mechanic.",
+          "options": [
+            "been repaired",
+            "been repair",
+            "be repaired",
+            "repaired"
+          ],
+          "answer": "been repaired",
+          "explanationUz": "Present Perfect majhul nisbati has been + fe’lning 3-shakli bilan yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
+          "options": [
+            "Breakfast is serve at seven.",
+            "The tables are cleaned after lunch.",
+            "The soup is made with fresh vegetables.",
+            "The plates are washed every evening."
+          ],
+          "answer": "Breakfast is serve at seven.",
+          "explanationUz": "Majhul nisbatda be dan keyin fe’lning 3-shakli kerak. Is serve o‘rniga is served bo‘lishi lozim.",
+          "source": "Battle Lab",
+          "sourceType": "error"
+        },
+        {
+          "question": "Choose the corrected sentence: Majhul nisbatdagi to‘g‘ri variantni tanlang: They sell fresh bread here every day.",
+          "options": [
+            "Fresh bread is sold here every day.",
+            "Fresh bread was sold here every day.",
+            "Fresh bread is sell here every day.",
+            "Fresh bread sells here every day."
+          ],
+          "answer": "Fresh bread is sold here every day.",
+          "explanationUz": "Present Simple majhul nisbatga o‘tganda is/are + 3-shakl ishlatiladi. Bread birlik ma’nosida bo‘lgani uchun is sold kerak.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Majhul nisbatdagi to‘g‘ri variantni tanlang: A farmer grew these tomatoes.",
+          "options": [
+            "These tomatoes are grown by a farmer.",
+            "These tomatoes were grown by a farmer.",
+            "These tomatoes were grew by a farmer.",
+            "These tomatoes was grown by a farmer."
+          ],
+          "answer": "These tomatoes were grown by a farmer.",
+          "explanationUz": "Past Simple majhul nisbatida ko‘plikdagi ega bilan were + 3-shakl ishlatiladi. Ishni bajargan shaxs by orqali beriladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Majhul nisbatdagi to‘g‘ri variantni tanlang: They will open the new hospital next week.",
+          "options": [
+            "The new hospital will opened next week.",
+            "The new hospital was opened next week.",
+            "The new hospital will be opened next week.",
+            "The new hospital will be open by them next week."
+          ],
+          "answer": "The new hospital will be opened next week.",
+          "explanationUz": "Will bilan majhul nisbat will be + fe’lning 3-shakli orqali yasaladi. Open fe’lining 3-shakli opened.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Majhul nisbatdagi to‘g‘ri variantni tanlang: Someone has taken my umbrella.",
+          "options": [
+            "My umbrella has took.",
+            "My umbrella has been take.",
+            "My umbrella has taken.",
+            "My umbrella has been taken."
+          ],
+          "answer": "My umbrella has been taken.",
+          "explanationUz": "Present Perfect majhul nisbatga o‘tganda has been + 3-shakl ishlatiladi. Bajaruvchi noma’lum bo‘lsa, uni ko‘rsatish shart emas.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: is / this / made / cheese / from / milk",
+          "options": [
+            "This cheese is made from milk.",
+            "This cheese made is from milk.",
+            "This is cheese from made milk.",
+            "This cheese from is milk made."
+          ],
+          "answer": "This cheese is made from milk.",
+          "explanationUz": "Majhul nisbatdagi darak gap tartibi: ega + be + fe’lning 3-shakli. Bu gapda this cheese dan keyin is made keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: the / when / windows / were / broken",
+          "options": [
+            "When the windows were broken?",
+            "When were the windows broken?",
+            "When broken were the windows?",
+            "When were broken the windows?"
+          ],
+          "answer": "When were the windows broken?",
+          "explanationUz": "Majhul nisbatdagi so‘roq gapda were egadan oldin keladi. Tartib: so‘roq so‘zi + were + ega + 3-shakl.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga qo‘ying: not / the / will / be / cancelled / meeting",
+          "options": [
+            "The meeting not will be cancelled.",
+            "The meeting will cancelled not be.",
+            "The meeting will not be cancelled.",
+            "The meeting be will not cancelled."
+          ],
+          "answer": "The meeting will not be cancelled.",
+          "explanationUz": "Kelasi zamon majhul nisbatining inkor shakli will not be + fe’lning 3-shakli bilan yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
