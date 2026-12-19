@@ -1,7 +1,6 @@
 import {useMemo,useState} from "react";
 import {ArrowLeft,BookOpen,CheckCircle2,FileText,PenLine,Send} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
-import {saveWritingSubmission} from "./lib/progress";
 import examSkills from "./data/examSkillsBank.json";
 
 type Track="CEFR"|"IELTS";
@@ -31,9 +30,22 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   if(count<(task.min??50)){setNotice("Javob so‘zlari yetarli emas. Tavsiya etilgan minimum: "+(task.min??50));return;}
   setBusy(true);setNotice("");setFeedback("");
   try{
-   let submissionId:number|null=null;
-   if(track==="CEFR"&&/^\\d+$/.test(String(task.id))) submissionId=await saveWritingSubmission(Number(task.id),answer);
    if(!supabaseClient)throw new Error("AI tekshiruvi uchun Supabase ulanishi kerak.");
+   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+   if(userError)throw userError;
+   if(!user)throw new Error("Yozuvni saqlash uchun tizimga kiring.");
+   const {data:submission,error:saveError}=await supabaseClient.from("writing_practice_submissions").insert({
+    user_id:user.id,
+    track,
+    task_key:String(task.id),
+    task_title:String(task.title??"Writing task"),
+    task_kind:String(task.kind??("CEFR · "+task.level)),
+    task_prompt:String(task.prompt??""),
+    response_text:answer.trim(),
+    word_count:count
+   }).select("id").single();
+   if(saveError)throw saveError;
+   const submissionId=Number(submission.id);
    const instruction=track==="IELTS"
     ? "Assess this IELTS Writing response using IELTS public band descriptors. Give an estimated overall band (0-9) and separate Task Achievement/Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy feedback. For Task 1, check overview and data selection; for Task 2, check position, argument development and examples. Do not pretend this is an official score."
     : "Assess this CEFR writing response. Give a cautious CEFR level estimate (A1-C2), task completion, organisation, vocabulary, grammar, specific corrections and 3 actionable improvements. Do not pretend this is an official certificate.";
@@ -41,7 +53,8 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    if(error)throw error;
    const result=String(data?.answer??"").trim();
    if(!result)throw new Error("AI tekshiruv javob qaytarmadi.");
-   if(submissionId!==null)await supabaseClient.from("writing_submissions").update({feedback:{text:result,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+   const {error:feedbackError}=await supabaseClient.from("writing_practice_submissions").update({feedback:{text:result,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+   if(feedbackError)throw feedbackError;
    setFeedback(result);setNotice("Javob tekshirildi.");setSubmitted(true);
   }catch(e:any){setNotice(e?.message??"Yuborishda xatolik yuz berdi.");}
   finally{setBusy(false);}
