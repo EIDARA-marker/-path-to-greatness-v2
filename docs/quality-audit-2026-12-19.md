@@ -171,3 +171,21 @@ PR #22 added required Speaking audio persistence:
 Build Check, application validation, and Vercel preview passed. Production deployment `dpl_DqwH42qbEGCBRc2iFqibKUTUHo75` reached READY; production returned HTTP 200 and the served Full Exam bundle contains both audio-save guards and the Writing minimum-length guard.
 
 Still not end-to-end verified: a signed-in learner recording and uploading audio on a real Android browser, delayed Speaking submission across a later session, and the actual AI evaluation/score/certificate flow. These require a real test account and a real microphone session; database and bundle inspection alone cannot prove them.
+
+## CEFR Multilevel Speaking v51 production correction — 2026-12-19
+
+PR #23 was merged as `ddba08b957ed6da7c4a08a95ba5dcf0ef162c5ba`. The live CEFR v50 Speaking bank had unrelated stimuli in all three parts and literal escaped newline characters. The Full Exam prompt style also collapsed line breaks.
+
+Migration `20261219000600_publish_cefr_speaking_v51.sql` is applied. Live database verification confirmed:
+- CEFR Multilevel v51 is published.
+- 76 records: 35 Listening, 35 Reading, 3 Writing, 3 Speaking.
+- Six Listening scripts and no missing objective answer keys.
+- All three Speaking prompts now have real line breaks and no unrelated stimulus.
+- The Full Exam start RPC requires CEFR v51 while retaining IELTS v52.
+- The frontend variant selector now uses CEFR v51 as its baseline.
+
+Vercel Production deployment `dpl_FwiBN7ybRhFgyWXwddtKFRaXHJZD` reached READY; the production app returned HTTP 200 and its served CSS contains the prompt line-break rule.
+
+## Next content-quality item identified
+
+IELTS Academic Reading v52 has 40 objective questions with answer keys and explanations, but the private `scoring_rubric.evidence` field is empty for all 40. This does not mean the answer keys are absent; the live checks found zero missing keys and zero multiple-choice keys outside their options. It does mean that the bank lacks a separate source-evidence field for a question-by-question editorial audit. Add passage-grounded evidence only after checking each answer against its passage; do not fabricate evidence from the explanation alone.
