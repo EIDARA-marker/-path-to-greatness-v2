@@ -111,3 +111,11 @@ Official IELTS format reference: https://www.ielts.org/take-a-test/test-types/ie
 - Added accepted-answer alias support for short-answer fields and order-independent multi-select scoring.
 
 The two new migrations were executed inside a single explicit database transaction and rolled back. The dry run returned `DRY_RUN_OK`; no v51 bank or schema change was left in the live database. Production remains on its existing state until the branch is reviewed, CI passes, and the frontend is ready to ship with the database migration.
+
+### Further implementation in progress
+
+- Added a script-aware admin import RPC. It accepts Listening scripts with speaker turns, permits TTS-only playback when no uploaded audio file exists, validates each Listening answer against its part transcript, and supports the task types rendered by the exam UI.
+- Updated the admin paper template so Listening/Reading question distributions follow the configured part counts and use varied task types instead of generating every question as multiple choice.
+- Updated exam variant selection to rotate through every published version from the track's baseline (CEFR v50+, IELTS v51+) rather than permanently pinning the app to one version.
+- Added a Speaking completion guard: the exam cannot finish while a recording is active or a transcript/recording has not been saved for every Speaking task.
+- The admin import RPC was exercised in a rolled-back transaction using the v50 non-Listening sections plus the corrected v51 Listening data. It created and validated a temporary 85-record IELTS variant; the transaction was rolled back afterward.
