@@ -1285,6 +1285,19 @@
           "explanationUz": "Present Simple’da never takroriylik ravishi odatda ega va asosiy fe’l orasida keladi.",
           "source": "Battle Lab",
           "sourceType": "order"
+        },
+        {
+          "question": "Choose the corrected sentence: Gapni tasdiq shakliga aylantiring: \"My cousins aren't busy on Fridays.\"",
+          "options": [
+            "My cousins is busy on Fridays.",
+            "My cousins are busy on Fridays.",
+            "My cousins be busy on Fridays.",
+            "My cousins am busy on Fridays."
+          ],
+          "answer": "My cousins are busy on Fridays.",
+          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan be fe’lining tasdiq shakli are bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
         }
       ]
     },
@@ -1402,19 +1415,6 @@
           "sourceType": "mcq"
         },
         {
-          "question": "Complete the sentence: A: Do you and Aziz play tennis?\nB: No, we ___.",
-          "options": [
-            "don't",
-            "doesn't",
-            "aren't",
-            "not"
-          ],
-          "answer": "don't",
-          "explanationUz": "Do bilan berilgan savolga we egasi bilan qisqa inkor javobi don't orqali yasaladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
           "question": "Choose the corrected sentence: Gapni inkor shakliga aylantiring: \"Sara speaks French.\"",
           "options": [
             "Sara doesn't speaks French.",
@@ -1424,19 +1424,6 @@
           ],
           "answer": "Sara doesn't speak French.",
           "explanationUz": "Present Simple’da uchinchi shaxs birlikdagi inkor gap doesn't + asosiy fe’l shaklida tuziladi.",
-          "source": "Battle Lab",
-          "sourceType": "transform"
-        },
-        {
-          "question": "Choose the corrected sentence: Gapni tasdiq shakliga aylantiring: \"My cousins aren't busy on Fridays.\"",
-          "options": [
-            "My cousins is busy on Fridays.",
-            "My cousins are busy on Fridays.",
-            "My cousins be busy on Fridays.",
-            "My cousins am busy on Fridays."
-          ],
-          "answer": "My cousins are busy on Fridays.",
-          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan be fe’lining tasdiq shakli are bo‘ladi.",
           "source": "Battle Lab",
           "sourceType": "transform"
         },
@@ -1569,15 +1556,15 @@
           "sourceType": "fill"
         },
         {
-          "question": "Complete the sentence: A: Where ___ your brother live?\nB: Near the station.",
+          "question": "Complete the sentence: A: Do you and Aziz play tennis?\nB: No, we ___.",
           "options": [
-            "do",
-            "does",
-            "is",
-            "are"
+            "don't",
+            "doesn't",
+            "aren't",
+            "not"
           ],
-          "answer": "does",
-          "explanationUz": "Present Simple maxsus so‘rog‘ida savol so‘zidan keyin does, so‘ng birlikdagi ega va asosiy fe’l keladi.",
+          "answer": "don't",
+          "explanationUz": "Do bilan berilgan savolga we egasi bilan qisqa inkor javobi don't orqali yasaladi.",
           "source": "Battle Lab",
           "sourceType": "fill"
         }
@@ -1695,6 +1682,19 @@
           "explanationUz": "Present Simple maxsus so‘rog‘ida tartib: savol so‘zi + does + ega + asosiy fe’l.",
           "source": "Battle Lab",
           "sourceType": "order"
+        },
+        {
+          "question": "Complete the sentence: A: Where ___ your brother live?\nB: Near the station.",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "are"
+          ],
+          "answer": "does",
+          "explanationUz": "Present Simple maxsus so‘rog‘ida savol so‘zidan keyin does, so‘ng birlikdagi ega va asosiy fe’l keladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         }
       ]
     },
