@@ -1,4 +1,4 @@
-import {useMemo,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
 import {ArrowLeft,BookOpen,CheckCircle2,FileText,PenLine,Send} from "lucide-react";
 import {supabaseClient} from "./lib/supabase";
 import examSkills from "./data/examSkillsBank.json";
@@ -20,6 +20,20 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
  const [feedback,setFeedback]=useState("");
  const [notice,setNotice]=useState("");
  const [submitted,setSubmitted]=useState(false);
+ const [history,setHistory]=useState<any[]>([]);
+ const [tasksHistoryLoading,setTasksHistoryLoading]=useState(false);
+ const loadHistory=async()=>{
+  if(!supabaseClient)return;
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user){setHistory([]);return;}
+  setTasksHistoryLoading(true);
+  const {data,error}=await supabaseClient.from("writing_practice_submissions")
+   .select("id,track,task_key,task_title,task_kind,response_text,word_count,feedback,submitted_at")
+   .eq("user_id",user.id).order("submitted_at",{ascending:false}).limit(10);
+  if(!error)setHistory(data??[]);
+  setTasksHistoryLoading(false);
+ };
+ useEffect(()=>{void loadHistory();},[]);
  const tasks=useMemo(()=>track==="CEFR"?cefrTasks.filter((t:any)=>level==="All"||t.level===level):ieltsTasks,[track,level]);
  const task=tasks.find((t:any)=>String(t.id)===taskId)??tasks[0];
  const count=answer.trim()?answer.trim().split(/\s+/).filter(Boolean).length:0;
@@ -55,8 +69,8 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    if(!result)throw new Error("AI tekshiruv javob qaytarmadi.");
    const {error:feedbackError}=await supabaseClient.from("writing_practice_submissions").update({feedback:{text:result,checked_at:new Date().toISOString()}}).eq("id",submissionId);
    if(feedbackError)throw feedbackError;
-   setFeedback(result);setNotice("Javob tekshirildi.");setSubmitted(true);
-  }catch(e:any){setNotice(e?.message??"Yuborishda xatolik yuz berdi.");}
+   setFeedback(result);setNotice("Javob tekshirildi.");setSubmitted(true);await loadHistory();
+  }catch(e:any){setNotice(e?.message??"Yuborishda xatolik yuz berdi.");void loadHistory();}
   finally{setBusy(false);}
  };
  return <div className="content narrow writing-practice">
@@ -65,6 +79,9 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   <p className="sub">CEFR va IELTS uchun alohida topshiriqlar, alohida baholash mezonlari.</p>
   <div className="tabs writing-track-tabs"><button className={track==="CEFR"?"sel":""} onClick={()=>changeTrack("CEFR")}>CEFR Writing</button><button className={track==="IELTS"?"sel":""} onClick={()=>changeTrack("IELTS")}>IELTS Writing</button></div>
   {track==="CEFR"? <div className="tabs">{["All","A2","B1","B2","C1"].map(x=><button key={x} className={level===x?"sel":""} onClick={()=>{setLevel(x);const first=cefrTasks.find((t:any)=>x==="All"||t.level===x);if(first)chooseTask(String(first.id));}}>{x}</button>)}</div>:<div className="writing-track-note"><b>IELTS format</b><p>Task 1 Academic, Task 1 General Training va Task 2 Essay — alohida format va mezonlarda tekshiriladi.</p></div>}
+  <details className="writing-history"><summary>Oxirgi yuborilgan javoblar {tasksHistoryLoading?"· yuklanmoqda":history.length?"("+history.length+")":""}</summary>
+   {history.length?<div className="writing-history-list">{history.map(row=><article key={row.id}><div><b>{row.task_title}</b><small>{row.track} · {row.word_count} so‘z · {new Date(row.submitted_at).toLocaleDateString()}</small></div><p>{row.feedback?.text?String(row.feedback.text).slice(0,240)+(String(row.feedback.text).length>240?"…":""):"AI bahosi hali saqlanmagan."}</p></article>)}</div>:<p className="sub">Hali saqlangan Writing javoblari yo‘q.</p>}
+  </details>
   <div className="writing-task-list">{tasks.map((t:any)=><button key={t.id} className={String(task?.id)===String(t.id)?"writing-task selected":"writing-task"} onClick={()=>chooseTask(String(t.id))}><span><FileText size={17}/></span><div><small>{t.kind??t.level}</small><b>{t.title}</b><small>{t.range??t.wordRange??"Writing task"}</small></div>{String(task?.id)===String(t.id)&&<CheckCircle2 size={18}/>}</button>)}</div>
   {task&&<section className="word writing-editor"><small className="purpletag">{task.kind??("CEFR · "+task.level)}</small><h2>{task.title}</h2><p className="writing-prompt">{task.prompt}</p><div className="writing-criteria"><b>Baholashda tekshiriladi</b><ul>{(task.criteria??[]).map((c:string)=><li key={c}>{c}</li>)}</ul></div><label className="field-label">Javobingiz<textarea value={answer} onChange={e=>{setAnswer(e.target.value);setFeedback("");setSubmitted(false);}} rows={12} placeholder="Write your answer in English..."/></label><div className="writing-word-count"><span>So‘zlar: <b>{count}</b></span><span>{task.range??task.wordRange??"Tavsiya etilgan hajm"}</span></div><button className="lime full" disabled={busy||!answer.trim()} onClick={submit}>{busy?"AI tekshirmoqda...":<><Send size={16}/> Yuborish va baholatish</>}</button>{notice&&<div className="notice">{notice}</div>}{feedback&&<div className="example writing-feedback"><b>{track==="IELTS"?"IELTS WRITING FEEDBACK":"CEFR WRITING FEEDBACK"}</b><p style={{whiteSpace:"pre-wrap"}}>{feedback}</p></div>}{submitted&&<button className="full" onClick={()=>{setAnswer("");setFeedback("");setNotice("");setSubmitted(false);}}>Yangi javob yozish</button>}</section>}
  </div>;
