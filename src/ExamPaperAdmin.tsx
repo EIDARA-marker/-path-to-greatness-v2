@@ -44,7 +44,6 @@ const makeTemplate=(track:Track)=>{
   const part=partIndex+1,type=readingType(part,i);
   const options=type==="multiple_choice"?mcOptions:
    type==="true_false_not_given"?["TRUE","FALSE","NOT GIVEN"]:
-   type==="yes_no_not_given"?["YES","NO","NOT GIVEN"]:
    ["matching","matching_headings","matching_information","matching_features","matching_sentence_endings","matching_people","matching_statements"].includes(type)?matchOptions:null;
   const metadata:Record<string,any>={passage_id:"passage-"+part};
   if(type==="matching"||type.startsWith("matching_"))metadata.option_group_title="Passage "+part+" options";
