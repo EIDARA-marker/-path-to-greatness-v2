@@ -29,20 +29,19 @@ declare
   v_counts integer[];
   v_min_words integer[];
   v_script text;
-  v_evidence text;
   v_stimulus text;
 begin
   if auth.uid() is null or not private.is_admin(auth.uid()) then
     raise exception 'ADMIN_REQUIRED';
   end if;
 
-  if p_track not in ('CEFR_MULTILEVEL','IELTS') then
+  if p_track is null or p_track not in ('CEFR_MULTILEVEL','IELTS') then
     raise exception 'INVALID_TRACK';
   end if;
-  if jsonb_typeof(p_questions)<>'array' then
+  if p_questions is null or jsonb_typeof(p_questions)<>'array' then
     raise exception 'QUESTIONS_MUST_BE_ARRAY';
   end if;
-  if jsonb_typeof(p_listening_scripts)<>'array' then
+  if p_listening_scripts is null or jsonb_typeof(p_listening_scripts)<>'array' then
     raise exception 'LISTENING_SCRIPTS_MUST_BE_ARRAY';
   end if;
 
@@ -215,9 +214,12 @@ begin
       and e->>'question_type'='multiple_choice'
       and (
         jsonb_typeof(e->'options')<>'array'
-        or jsonb_array_length(e->'options')<2
+        or case when jsonb_typeof(e->'options')='array' then jsonb_array_length(e->'options')<2 else true end
         or not exists(
-          select 1 from jsonb_array_elements(e->'options') option_row
+          select 1
+          from jsonb_array_elements(
+            case when jsonb_typeof(e->'options')='array' then e->'options' else '[]'::jsonb end
+          ) option_row
           where option_row->>'value'=e->>'answer'
         )
       )
