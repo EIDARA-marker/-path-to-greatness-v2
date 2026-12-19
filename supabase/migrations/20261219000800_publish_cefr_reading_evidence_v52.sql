@@ -44,7 +44,7 @@ begin
     (1,1,'Mosquitoes like some people more than others.'),
 (1,2,'This includes our natural body odour and smells from soaps.'),
 (1,3,'The researchers said mosquitoes preferred soap with a flowery smell.'),
-(1,4,'The researchers tested four popular brands of soap on mosquitoes.'),
+(1,4,'tested four popular brands of soap on mosquitoes.'),
 (1,5,'The researchers said mosquitoes preferred soap with a flowery smell.'),
 (1,6,'The diseases they carry kill 725,000'),
 (2,7,'Every month, we organize park and street clean-ups to keep our town green and clean.'),
