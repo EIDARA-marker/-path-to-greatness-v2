@@ -4,7 +4,7 @@ import "./shop-extra.css";
 import Champions from "./Champions";
 import {Crown,Flame,Shield,Star,Trophy,Zap,Medal} from "lucide-react";
 type Stat={user_id:string;xp:number;level:number;streak_days:number};
-type Player={id:string;username:string|null;display_name:string|null;avatar_url?:string|null;equipped_avatar_id?:string|null;equipped_frame_id?:string|null;equipped_badge_id?:string|null;equipped_title_id?:string|null;equipped_effect_id?:string|null;equipped_rect_frame_id?:string|null;equipped_name_style_id?:string|null;equipped_theme_id?:string|null;equipped_banner_id?:string|null};
+type Player={id:string;username:string|null;display_name:string|null;player_number?:string|null;avatar_url?:string|null;equipped_avatar_id?:string|null;equipped_frame_id?:string|null;equipped_badge_id?:string|null;equipped_title_id?:string|null;equipped_effect_id?:string|null;equipped_rect_frame_id?:string|null;equipped_name_style_id?:string|null;equipped_theme_id?:string|null;equipped_banner_id?:string|null};
 type ShopAsset={id:string;category:string;image_url:string|null;rarity?:string|null};
 const tier=(level:number)=>level>=50?{name:"LEGEND",label:"Afsonaviy",icon:"👑",className:"legend",next:0}:level>=30?{name:"MYTHIC",label:"Mif afsonasi",icon:"🔥",className:"mythic",next:50}:level>=20?{name:"GOLD",label:"Oltin jangchi",icon:"🏆",className:"gold",next:30}:level>=10?{name:"SILVER",label:"Kumush",icon:"🛡️",className:"silver",next:20}:{name:"ROOKIE",label:"Yangi boshlovchi",icon:"✦",className:"rookie",next:10};
 const xpFloor=(level:number)=>Math.max(0,(level-1)*100);
@@ -26,7 +26,7 @@ export default function Profile({onSignOut}:{onSignOut?:()=>void}){
    if(live){setUserId(user.id);setProfile(fallback);}
    const [statRes,profileRes,leaderRes,assetRes]=await Promise.all([
     supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").eq("user_id",user.id).maybeSingle(),
-    supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").eq("id",user.id).maybeSingle(),
+    supabaseClient.from("profiles").select("id,username,display_name,player_number,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").eq("id",user.id).maybeSingle(),
     supabaseClient.from("learner_stats").select("user_id,xp,level,streak_days").order("xp",{ascending:false}).limit(50),
     supabaseClient.from("shop_items").select("id,category,image_url,rarity")
    ]);
@@ -39,7 +39,7 @@ export default function Profile({onSignOut}:{onSignOut?:()=>void}){
    else{
     const leaderRows=leaderRes.data??[];
     const ids=[...new Set([...leaderRows.map((x:any)=>x.user_id),user.id])];
-    const {data:profiles}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").in("id",ids);
+    const {data:profiles}=await supabaseClient.from("profiles").select("id,username,display_name,player_number,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").in("id",ids);
     if(!live)return;
     const byId=Object.fromEntries((profiles??[]).map((p:any)=>[p.id,p]));
     setProfile({...fallback,...(byId[user.id]??profileRes.data??{})});
@@ -69,7 +69,7 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
   try{
    const {data,error}=await supabaseClient.from("profiles").upsert({
     id:userId,username:nickname,display_name:profile?.display_name||nickname
-   },{onConflict:"id"}).select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").single();
+   },{onConflict:"id"}).select("id,username,display_name,player_number,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_rect_frame_id,equipped_name_style_id,equipped_theme_id,equipped_banner_id").single();
    if(error)throw error;
    setProfile(prev=>({...((prev??{}) as Player),...data}));
    setNicknameDraft(data.username??nickname);setEditingNickname(false);
@@ -81,6 +81,11 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
    else if(message.toLowerCase().includes("duplicate key"))setNicknameNotice("Bu nickname band. Boshqasini tanlang.");
    else setNicknameNotice(message||"Nickname saqlanmadi.");
   }finally{setNicknameBusy(false);}
+ };
+ const copyPlayerId=async()=>{
+  if(!profile?.player_number)return;
+  try{await navigator.clipboard.writeText(profile.player_number);setNicknameNotice("Player ID nusxalandi.");}
+  catch{setNicknameNotice("Player ID: "+profile.player_number);}
  };
  const assetSrc=(id?:string|null)=>id?(shopAssets[id]?.image_url||"/shop/items/"+id+".svg"):"";
  const avatarSrc=profile?.equipped_avatar_id?assetSrc(profile.equipped_avatar_id):profile?.avatar_url;
@@ -94,6 +99,7 @@ const rankTier=(()=>{let i=0;RANK_TIERS.forEach((r,k)=>{if(currentLevel>=r.min)i
   <div className="profile-title"><div><small className="limeText">QUESTHUBE · PLAYER IDENTITY</small><h1>Mening profilim</h1><p className="sub">Har bir dars, g‘alaba va XP sizning darajangizni oshiradi.</p></div><div className="profile-actions"><Trophy size={30}/>{onSignOut&&<button className="profile-signout" onClick={onSignOut}>Log out</button>}</div></div>
   {notice&&<div className="notice">{notice}</div>}
   {busy?<div className="profile-loading">Profil yuklanmoqda…</div>:<><section className={"profile-hero "+t.className}><div className="profile-hero-bg" aria-hidden="true">{profile?.equipped_banner_id&&<img className="profile-banner" src={bannerSrc} alt=""/>}{profile?.equipped_theme_id&&<span className="profile-theme-layer" style={{backgroundImage:"linear-gradient(135deg,rgba(7,11,18,.5),rgba(7,11,18,.78)),url("+themeSrc+")",backgroundSize:"cover",backgroundPosition:"center"}}/>}</div><div className="profile-medallion">{profile?.equipped_rect_frame_id&&<img className="profile-medallion-rect" src={rectFrameSrc} alt="" aria-hidden="true"/>}<div className={"profile-medallion-circle "+rarityClass(profile?.equipped_frame_id)}><div className="profile-avatar-wrap">{avatarSrc?<img src={avatarSrc} alt="Avatar"/>:<span>✦</span>}</div>{profile?.equipped_frame_id&&<img className="profile-medallion-ring" src={frameSrc} alt="" aria-hidden="true"/>}{profile?.equipped_effect_id&&<img className="profile-medallion-effect" src={effectSrc} alt="" aria-hidden="true"/>}</div></div><div className="profile-main-info"><small>{t.name} RANK</small><div className="profile-rank"><img src={"/shop/items/rank-"+rankTier.current.key+".svg"} alt=""/><span><b>{rankTier.current.label}</b><small>{rankTier.next?`${rankTier.next.label} darajasigacha ${Math.max(0,rankTier.next.min-currentLevel)} level`:"Eng yuqori daraja"}</small></span></div><div className="profile-name-row"><h2 className={profile?.equipped_name_style_id??undefined}>{profile?.username||displayName(profile??undefined)}</h2><PlayerMark level={currentLevel}/><button type="button" className="profile-nickname-toggle" onClick={()=>{setEditingNickname(v=>!v);setNicknameNotice("");setNicknameDraft(profile?.username??"");}}>{editingNickname?"Yopish":"Nickname"}</button></div>
+  <div className="profile-player-id"><span>PLAYER ID</span><b>{profile?.player_number||"Yuklanmoqda…"}</b><button type="button" disabled={!profile?.player_number} onClick={copyPlayerId}>Nusxalash</button></div>
   {editingNickname&&<div className="profile-nickname-editor"><label htmlFor="profile-nickname">Yangi nickname</label><input id="profile-nickname" value={nicknameDraft} maxLength={24} autoComplete="off" onChange={e=>setNicknameDraft(e.target.value)}/><small>3–24 belgi: faqat a–z, 0–9 va _. Birinchi nickname bepul, keyingi o‘zgartirishlar 100 DC.</small><div className="profile-nickname-actions"><button type="button" disabled={nicknameBusy} onClick={saveNickname}>{nicknameBusy?"Saqlanmoqda…":"Saqlash"}</button><button type="button" disabled={nicknameBusy} onClick={()=>{setEditingNickname(false);setNicknameDraft(profile?.username??"");}}>Bekor qilish</button></div></div>}
   {nicknameNotice&&<p className="profile-nickname-notice">{nicknameNotice}</p>}
   <p>{titleNames[profile?.equipped_title_id||""]||profile?.equipped_title_id||t.label}</p>{profile?.equipped_badge_id&&<div className="profile-equipped-badge">{badgeSrc&&<img src={badgeSrc} alt=""/>}{badgeNames[profile.equipped_badge_id]||profile.equipped_badge_id}</div>}<div className="profile-level-line"><b>LEVEL {currentLevel}</b><strong>{stats.xp.toLocaleString()} XP</strong></div><div className="profile-xp-track"><i style={{width:progress+"%"}}/></div><small>{Math.max(0,ceiling-stats.xp)} XP keyingi levelgacha</small></div><div className="profile-stats"><div><Flame/><b>{stats.streak_days}</b><small>Kunlik streak</small></div><div><Medal/><b>#{myRank||"—"}</b><small>XP reytingi</small></div></div></section>
