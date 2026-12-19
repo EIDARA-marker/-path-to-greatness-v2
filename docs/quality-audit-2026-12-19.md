@@ -225,3 +225,13 @@ Migration `20261219000900_publish_cefr_listening_evidence_v53.sql` is applied. L
 - Zero missing objective answer keys.
 - The Full Exam start RPC requires CEFR v53 and IELTS v53.
 - Build Check and application validation passed; Vercel preview reached READY. Production deployment is being checked.
+
+## Player profile identity improvements — 2026-12-19
+
+PR #27 was merged as `69b38a8ab453f7c2e4fda1ace96de5f535da5e3a` and added an editable nickname field. It uses the existing authenticated-owner profile policy and the existing database trigger, which allows the first nickname free and charges 100 DC for later changes. Duplicate names and insufficient DC are surfaced to the user.
+
+PR #28 was merged as `947d7e2560730543a355c8e60b85a8809361c5a4` and displays the permanent numeric Player ID on the profile with a copy action. The ID remains server-generated and immutable. Live database check found all nine existing profiles have valid numeric Player IDs.
+
+Production deployment `dpl_F8E6xdBh8c9htncCSqFnzF89hTFN` reached READY; the production app returned HTTP 200 and the served profile bundle contains the nickname editor and Player ID display.
+
+Remaining related gap: the database already contains reserved Admin Player IDs and Super Admin assignment RPCs, but the AdminUsers interface does not yet expose the assignment workflow.
