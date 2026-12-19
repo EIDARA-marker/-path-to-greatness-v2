@@ -23,6 +23,14 @@ begin
     return v_response=v_answer;
   end if;
 
+  if jsonb_typeof(p_response)='string' and jsonb_typeof(p_answer)='array' then
+    return exists (
+      select 1 from jsonb_array_elements_text(p_answer) accepted(value)
+      where regexp_replace(lower(trim(p_response #>> '{}')),'[[:space:]]+',' ','g')
+        = regexp_replace(lower(trim(accepted.value)),'[[:space:]]+',' ','g')
+    );
+  end if;
+
   if jsonb_typeof(p_response)='string' and jsonb_typeof(p_answer)='string' then
     return regexp_replace(lower(trim(p_response #>> '{}')),'[[:space:]]+',' ','g')
       = regexp_replace(lower(trim(p_answer #>> '{}')),'[[:space:]]+',' ','g');
