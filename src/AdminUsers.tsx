@@ -3,6 +3,7 @@ import {supabaseClient} from "./lib/supabase";
 import {Search,RefreshCw,Gift,ShieldCheck} from "lucide-react";
 
 type Row={user_id:string;username:string|null;display_name:string|null;email:string;xp:number;level:number;plan:string|null;plan_expires_at:string|null;role:string|null};
+type ReservedId={player_number:string;assigned_to:string|null};
 
 const roleLabels:Record<string,string>={admin:"Admin",moderator:"Moderator",super_admin:"Super admin"};
 const ghost:CSSProperties={background:"transparent",border:"1px solid #3a2f5e",borderRadius:10,padding:"8px 12px",color:"#d7cff0",cursor:"pointer",font:"inherit",fontSize:13,display:"inline-flex",alignItems:"center",gap:6};
@@ -19,6 +20,11 @@ export default function AdminUsers(){
  const [xp,setXp]=useState("");
  const [role,setRole]=useState("keep");
  const [reason,setReason]=useState("");
+ const [currentPlayerNumber,setCurrentPlayerNumber]=useState("");
+ const [reservedIds,setReservedIds]=useState<ReservedId[]>([]);
+ const [reservedAccess,setReservedAccess]=useState(false);
+ const [reservedChoice,setReservedChoice]=useState("");
+ const [idBusy,setIdBusy]=useState(false);
 
  const search=useCallback(async(value:string)=>{
   if(!supabaseClient){setNotice("Supabase sozlamalari topilmadi.");return;}
@@ -31,10 +37,38 @@ export default function AdminUsers(){
 
  useEffect(()=>{void search("");},[search]);
 
+ const loadPlayerIdInfo=async(userId:string)=>{
+  if(!supabaseClient)return;
+  setIdBusy(true);setReservedAccess(false);setReservedIds([]);setReservedChoice("");
+  const [profileRes,reservedRes]=await Promise.all([
+   supabaseClient.from("profiles").select("player_number").eq("id",userId).maybeSingle(),
+   supabaseClient.rpc("list_admin_reserved_player_ids")
+  ]);
+  if(!profileRes.error)setCurrentPlayerNumber(profileRes.data?.player_number??"");
+  if(!reservedRes.error){
+   const items=(reservedRes.data??[]) as ReservedId[];
+   setReservedAccess(true);setReservedIds(items);
+   const usable=items.filter(item=>!item.assigned_to||item.assigned_to===userId);
+   setReservedChoice(usable[0]?.player_number??"");
+  }
+  setIdBusy(false);
+ };
  const choose=(row:Row)=>{
   setSelected(row);setPlan("keep");setRole("keep");
   setDays("30");setQc("");setXp("");setReason("");
   setNotice("");
+  setCurrentPlayerNumber("");void loadPlayerIdInfo(row.user_id);
+ };
+ const assignReservedPlayerId=async()=>{
+  if(!supabaseClient||!selected||!reservedChoice)return;
+  setIdBusy(true);setNotice("");
+  const {data,error}=await supabaseClient.rpc("admin_assign_player_id",{
+   p_user_id:selected.user_id,p_player_number:reservedChoice
+  });
+  if(error){setNotice("Player ID berilmadi: "+error.message);setIdBusy(false);return;}
+  setCurrentPlayerNumber(data?.player_number??reservedChoice);
+  setNotice("Player ID "+(data?.player_number??reservedChoice)+" foydalanuvchiga biriktirildi.");
+  await loadPlayerIdInfo(selected.user_id);
  };
 
  const grant=async()=>{
@@ -58,12 +92,13 @@ export default function AdminUsers(){
  };
 
  const active=selected?rows.find(r=>r.user_id===selected.user_id)??selected:null;
+ const assignableReservedIds=reservedIds.filter(item=>!item.assigned_to||item.assigned_to===active?.user_id);
 
  return <div style={{display:"grid",gap:14}}>
   <div className="example" style={{display:"grid",gap:10}}>
    <b style={{display:"flex",alignItems:"center",gap:8}}><Search size={16}/> Foydalanuvchini topish</b>
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-    <input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")void search(query);}} placeholder="Email, username yoki ID" style={{flex:1,minWidth:200,padding:"10px 12px",borderRadius:10}}/>
+    <input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")void search(query);}} placeholder="Email, username yoki Player ID" style={{flex:1,minWidth:200,padding:"10px 12px",borderRadius:10}}/>
     <button className="lime" disabled={busy} onClick={()=>void search(query)}>Qidirish</button>
     <button style={ghost} disabled={busy} onClick={()=>{setQuery("");void search("");}}><RefreshCw size={16}/> Hammasi</button>
    </div>
@@ -85,6 +120,12 @@ export default function AdminUsers(){
   </div>
 
   {active&&<div className="example" style={{display:"grid",gap:10}}>
+   {reservedAccess&&<section style={{display:"grid",gap:8,padding:12,border:"1px solid rgba(165,255,50,.25)",borderRadius:12,background:"rgba(165,255,50,.04)"}}>
+    <b style={{display:"flex",alignItems:"center",gap:8}}><ShieldCheck size={16}/> Super Admin · Reserved Player ID</b>
+    <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}><small>Hozirgi Player ID:</small><strong style={{fontFamily:"monospace"}}>{currentPlayerNumber||"—"}</strong></div>
+    {assignableReservedIds.length>0?<><label style={{display:"grid",gap:5}}><span>Biriktiriladigan maxsus ID</span><select value={reservedChoice} onChange={e=>setReservedChoice(e.target.value)}>{assignableReservedIds.map(item=><option key={item.player_number} value={item.player_number}>{item.player_number}{item.assigned_to===active.user_id?" · shu foydalanuvchiga biriktirilgan":" · bo‘sh"}</option>)}</select></label><button className="lime" disabled={idBusy||!reservedChoice||reservedChoice===currentPlayerNumber} onClick={()=>void assignReservedPlayerId()}>{idBusy?"Biriktirilmoqda…":"Player ID biriktirish"}</button></>:<small>Hozircha bo‘sh Admin ID yo‘q.</small>}
+    <small>Bu amal faqat Super Admin huquqi bilan bajariladi. Biriktirilgan Player ID doimiy.</small>
+   </section>}
    <b style={{display:"flex",alignItems:"center",gap:8}}><Gift size={16}/> {active.username||active.email} ga sovg‘a berish</b>
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
     <button style={ghost} onClick={()=>{setPlan("pro");setDays("30");}}>Pro · 30 kun</button>
