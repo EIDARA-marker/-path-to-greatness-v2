@@ -559,3 +559,20 @@
 .profile-player-id button{border:1px solid rgba(165,255,50,.28);border-radius:7px;background:rgba(165,255,50,.08);color:var(--lime,#a5ff32);padding:5px 8px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
 .profile-player-id button:disabled{opacity:.5;cursor:wait}
 @media(max-width:560px){.profile-player-id{margin:8px auto 12px}}
+
+/* Special Player ID marketplace */
+.shop-player-ids{display:grid;gap:14px;margin:14px 0 22px;padding:16px;border:1px solid rgba(165,255,50,.2);border-radius:16px;background:linear-gradient(135deg,rgba(165,255,50,.07),rgba(13,20,30,.92) 48%,rgba(40,80,120,.12))}
+.shop-player-ids-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.shop-player-ids-heading small{font-size:9px;letter-spacing:.14em;font-weight:900;color:var(--lime,#a5ff32)}
+.shop-player-ids-heading h2{margin:4px 0;font-size:20px}
+.shop-player-ids-heading p{margin:0;max-width:470px;color:#aab7c7;font-size:12px;line-height:1.5}
+.shop-player-id-current{display:grid;gap:5px;justify-items:end;padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(5,9,15,.5)}
+.shop-player-id-current small{color:#93a1b3;font-size:8px}
+.shop-player-id-current b{font:800 16px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:#fff}
+.shop-player-id-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.shop-player-id-card{display:grid;gap:8px;justify-items:center;padding:12px 8px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(5,9,15,.58)}
+.shop-player-id-card>b{font:900 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:#f4f8ff}
+.shop-player-id-card>small{display:flex;align-items:center;gap:4px;color:#c8b8ff;font-size:10px;font-weight:800}
+.shop-player-id-card>button{width:100%;border:1px solid rgba(165,255,50,.3);border-radius:8px;background:rgba(165,255,50,.1);color:var(--lime,#a5ff32);padding:7px 5px;font:inherit;font-size:10px;font-weight:900;cursor:pointer}
+.shop-player-id-card>button:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:520px){.shop-player-ids{padding:12px}.shop-player-ids-heading{flex-direction:column}.shop-player-id-current{justify-items:start}.shop-player-id-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
