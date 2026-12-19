@@ -1209,32 +1209,6 @@
           "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct answer: Daniel ___ eat meat.",
-          "options": [
-            "don't",
-            "doesn't",
-            "isn't",
-            "not"
-          ],
-          "answer": "doesn't",
-          "explanationUz": "Present Simple’da uchinchi shaxs birlik uchun inkor shakli doesn't + asosiy fe’l orqali yasaladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: ___ your parents work near here?",
-          "options": [
-            "Do",
-            "Does",
-            "Are",
-            "Is"
-          ],
-          "answer": "Do",
-          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan so‘roq gap boshida do ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
           "question": "Choose the correct answer: My uncle ___ two small shops.",
           "options": [
             "have",
@@ -1246,58 +1220,6 @@
           "explanationUz": "Present Simple’da have fe’li uchinchi shaxs birlik bilan has shaklida ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: The library ___ open on Mondays.",
-          "options": [
-            "don't",
-            "aren't",
-            "isn't",
-            "doesn't"
-          ],
-          "answer": "isn't",
-          "explanationUz": "Present Simple’da be fe’lining birlikdagi inkor shakli isn't bo‘ladi. Open bu gapda sifat vazifasida kelgan.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: How often does your cousin ___ you?",
-          "options": [
-            "visits",
-            "visit",
-            "visiting",
-            "to visit"
-          ],
-          "answer": "visit",
-          "explanationUz": "Present Simple so‘rog‘ida does dan keyin asosiy fe’lga -s qo‘shilmaydi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Complete the sentence: A: Does Malika walk to school?\nB: Yes, she ___.",
-          "options": [
-            "do",
-            "is",
-            "does",
-            "walk"
-          ],
-          "answer": "does",
-          "explanationUz": "Does bilan berilgan Present Simple savolining qisqa tasdiq javobida does ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
-          "question": "Complete the sentence: A: Do you and Aziz play tennis?\nB: No, we ___.",
-          "options": [
-            "don't",
-            "doesn't",
-            "aren't",
-            "not"
-          ],
-          "answer": "don't",
-          "explanationUz": "Do bilan berilgan savolga we egasi bilan qisqa inkor javobi don't orqali yasaladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
         },
         {
           "question": "Complete the sentence: A: What does your father do after dinner?\nB: He ___ the dishes.",
@@ -1313,19 +1235,6 @@
           "sourceType": "fill"
         },
         {
-          "question": "Complete the sentence: A: Where ___ your brother live?\nB: Near the station.",
-          "options": [
-            "do",
-            "does",
-            "is",
-            "are"
-          ],
-          "answer": "does",
-          "explanationUz": "Present Simple maxsus so‘rog‘ida savol so‘zidan keyin does, so‘ng birlikdagi ega va asosiy fe’l keladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
           "question": "Identify the grammatical error: Qaysi gap grammatik jihatdan noto‘g‘ri?",
           "options": [
             "She teaches maths.",
@@ -1337,19 +1246,6 @@
           "explanationUz": "Present Simple’da he bilan go emas, goes ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "error"
-        },
-        {
-          "question": "Choose the corrected sentence: Gapni inkor shakliga aylantiring: \"Sara speaks French.\"",
-          "options": [
-            "Sara doesn't speaks French.",
-            "Sara don't speak French.",
-            "Sara doesn't speak French.",
-            "Sara isn't speak French."
-          ],
-          "answer": "Sara doesn't speak French.",
-          "explanationUz": "Present Simple’da uchinchi shaxs birlikdagi inkor gap doesn't + asosiy fe’l shaklida tuziladi.",
-          "source": "Battle Lab",
-          "sourceType": "transform"
         },
         {
           "question": "Choose the corrected sentence: Gapni umumiy so‘roq shakliga aylantiring: \"The museum opens at nine.\"",
@@ -1378,32 +1274,6 @@
           "sourceType": "transform"
         },
         {
-          "question": "Choose the corrected sentence: Gapni tasdiq shakliga aylantiring: \"My cousins aren't busy on Fridays.\"",
-          "options": [
-            "My cousins is busy on Fridays.",
-            "My cousins are busy on Fridays.",
-            "My cousins be busy on Fridays.",
-            "My cousins am busy on Fridays."
-          ],
-          "answer": "My cousins are busy on Fridays.",
-          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan be fe’lining tasdiq shakli are bo‘ladi.",
-          "source": "Battle Lab",
-          "sourceType": "transform"
-        },
-        {
-          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: does / when / the lesson / start",
-          "options": [
-            "When the lesson does start?",
-            "Does when the lesson start?",
-            "When does the lesson start?",
-            "When does start the lesson?"
-          ],
-          "answer": "When does the lesson start?",
-          "explanationUz": "Present Simple maxsus so‘rog‘ida tartib: savol so‘zi + does + ega + asosiy fe’l.",
-          "source": "Battle Lab",
-          "sourceType": "order"
-        },
-        {
           "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: never / he / eats / fish",
           "options": [
             "He never eats fish.",
@@ -1413,19 +1283,6 @@
           ],
           "answer": "He never eats fish.",
           "explanationUz": "Present Simple’da never takroriylik ravishi odatda ega va asosiy fe’l orasida keladi.",
-          "source": "Battle Lab",
-          "sourceType": "order"
-        },
-        {
-          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: don't / we / watch / television",
-          "options": [
-            "We watch don't television.",
-            "We don't television watch.",
-            "Don't watch we television.",
-            "We don't watch television."
-          ],
-          "answer": "We don't watch television.",
-          "explanationUz": "Present Simple inkor gapida tartib: ega + don't + asosiy fe’l + to‘ldiruvchi.",
           "source": "Battle Lab",
           "sourceType": "order"
         }
@@ -1517,6 +1374,84 @@
           ],
           "answer": "I don't understand.",
           "explanationUz": "I bilan Present Simple inkori don't + verb."
+        },
+        {
+          "question": "Choose the correct answer: Daniel ___ eat meat.",
+          "options": [
+            "don't",
+            "doesn't",
+            "isn't",
+            "not"
+          ],
+          "answer": "doesn't",
+          "explanationUz": "Present Simple’da uchinchi shaxs birlik uchun inkor shakli doesn't + asosiy fe’l orqali yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The library ___ open on Mondays.",
+          "options": [
+            "don't",
+            "aren't",
+            "isn't",
+            "doesn't"
+          ],
+          "answer": "isn't",
+          "explanationUz": "Present Simple’da be fe’lining birlikdagi inkor shakli isn't bo‘ladi. Open bu gapda sifat vazifasida kelgan.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Do you and Aziz play tennis?\nB: No, we ___.",
+          "options": [
+            "don't",
+            "doesn't",
+            "aren't",
+            "not"
+          ],
+          "answer": "don't",
+          "explanationUz": "Do bilan berilgan savolga we egasi bilan qisqa inkor javobi don't orqali yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Choose the corrected sentence: Gapni inkor shakliga aylantiring: \"Sara speaks French.\"",
+          "options": [
+            "Sara doesn't speaks French.",
+            "Sara don't speak French.",
+            "Sara doesn't speak French.",
+            "Sara isn't speak French."
+          ],
+          "answer": "Sara doesn't speak French.",
+          "explanationUz": "Present Simple’da uchinchi shaxs birlikdagi inkor gap doesn't + asosiy fe’l shaklida tuziladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the corrected sentence: Gapni tasdiq shakliga aylantiring: \"My cousins aren't busy on Fridays.\"",
+          "options": [
+            "My cousins is busy on Fridays.",
+            "My cousins are busy on Fridays.",
+            "My cousins be busy on Fridays.",
+            "My cousins am busy on Fridays."
+          ],
+          "answer": "My cousins are busy on Fridays.",
+          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan be fe’lining tasdiq shakli are bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: don't / we / watch / television",
+          "options": [
+            "We watch don't television.",
+            "We don't television watch.",
+            "Don't watch we television.",
+            "We don't watch television."
+          ],
+          "answer": "We don't watch television.",
+          "explanationUz": "Present Simple inkor gapida tartib: ega + don't + asosiy fe’l + to‘ldiruvchi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -1606,6 +1541,45 @@
           ],
           "answer": "Where does he live?",
           "explanationUz": "Does savol boshqaruvchisi, asosiy fe’l live."
+        },
+        {
+          "question": "Choose the correct answer: ___ your parents work near here?",
+          "options": [
+            "Do",
+            "Does",
+            "Are",
+            "Is"
+          ],
+          "answer": "Do",
+          "explanationUz": "Present Simple’da ko‘plikdagi ega bilan so‘roq gap boshida do ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Does Malika walk to school?\nB: Yes, she ___.",
+          "options": [
+            "do",
+            "is",
+            "does",
+            "walk"
+          ],
+          "answer": "does",
+          "explanationUz": "Does bilan berilgan Present Simple savolining qisqa tasdiq javobida does ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Where ___ your brother live?\nB: Near the station.",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "are"
+          ],
+          "answer": "does",
+          "explanationUz": "Present Simple maxsus so‘rog‘ida savol so‘zidan keyin does, so‘ng birlikdagi ega va asosiy fe’l keladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         }
       ]
     },
@@ -1695,6 +1669,32 @@
           ],
           "answer": "Who",
           "explanationUz": "Who shaxs haqida so‘raydi."
+        },
+        {
+          "question": "Choose the correct answer: How often does your cousin ___ you?",
+          "options": [
+            "visits",
+            "visit",
+            "visiting",
+            "to visit"
+          ],
+          "answer": "visit",
+          "explanationUz": "Present Simple so‘rog‘ida does dan keyin asosiy fe’lga -s qo‘shilmaydi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: does / when / the lesson / start",
+          "options": [
+            "When the lesson does start?",
+            "Does when the lesson start?",
+            "When does the lesson start?",
+            "When does start the lesson?"
+          ],
+          "answer": "When does the lesson start?",
+          "explanationUz": "Present Simple maxsus so‘rog‘ida tartib: savol so‘zi + does + ega + asosiy fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
