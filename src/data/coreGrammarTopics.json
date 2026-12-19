@@ -176,9 +176,9 @@
       "title": "A1: Object pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Object pronouns fe’l yoki predlogdan keyin kelib, harakat kimga yoki nimaga qaratilganini bildiradi.",
+      "explanationUz": "Object pronouns — ish-harakat kimga yoki nimaga qaratilganini bildiradigan olmoshlar. Ular odatda fe’ldan keyin yoki predlogdan keyin keladi. Ega o‘rnida I/he/she/we/they ishlatilsa, to‘ldiruvchi o‘rnida me/him/her/us/them ishlatiladi. Masalan, “She knows him” gapida she — ishni bajaruvchi, him esa harakat yo‘naltirilgan shaxs. Object pronoun ortidan odatda yana ot qo‘yilmaydi.",
       "structure": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
-      "whenToUse": "Fe’lning to‘ldiruvchisi yoki predlogdan keyingi olmosh sifatida.",
+      "whenToUse": "Fe’l kimni yoki nimani qamrab olayotganini aytganda, shuningdek to, for, with, about kabi predloglardan keyin ishlatiladi.",
       "examples": [
         {
           "en": "She called me.",
@@ -260,9 +260,9 @@
       "title": "A1: Possessive adjectives",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Possessive adjectives biror narsa kimga tegishli ekanini bildiradi va ot oldidan ishlatiladi.",
+      "explanationUz": "Possessive adjectives biror narsa kimga tegishli ekanini bildiradi va doimo ot bilan birga keladi. Shakllari: my, your, his, her, its, our, their. Ular otning oldidan joylashadi: “my book”, “their house”. My — mine bilan bir xil emas: my dan keyin ot keladi, mine esa otning o‘rnini bosadi. Its egalikni bildiradi, it’s esa it is yoki it has qisqartmasidir.",
       "structure": "my, your, his, her, its, our, their + noun.",
-      "whenToUse": "Egalikni ot bilan birga ko‘rsatganda.",
+      "whenToUse": "Shaxs yoki narsaning egaligini ot bilan birga ko‘rsatganda; possessive adjective otning bevosita oldidan ishlatiladi.",
       "examples": [
         {
           "en": "This is my bag.",
@@ -344,9 +344,9 @@
       "title": "A1: Possessive pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Possessive pronouns egalikni bildiradi, lekin undan keyin ot kelmaydi. U otli birikmani almashtiradi.",
+      "explanationUz": "Possessive pronouns egalikni bildiradi va otli birikmani takrorlamasdan almashtiradi. Asosiy shakllari: mine, yours, his, hers, ours, theirs. Ulardan keyin ot kelmaydi: “This book is mine.” My book — to‘g‘ri, mine book — noto‘g‘ri. My/your/her kabi possessive adjectives otdan oldin keladi, mine/yours/hers esa mustaqil ishlatiladi.",
       "structure": "mine, yours, his, hers, ours, theirs.",
-      "whenToUse": "Otni takrorlamasdan egalikni aytganda.",
+      "whenToUse": "Narsa kimga tegishli ekanini aytib, otni qayta takrorlamaslik uchun; ko‘pincha be fe’lidan keyin mustaqil keladi.",
       "examples": [
         {
           "en": "This book is mine.",
@@ -9686,7 +9686,8 @@
           "answer": "contractions",
           "explanationUz": "Qisqartmalar norasmiy nutqda ko‘p."
         }
-      ]
+      ],
+      "whenToUse": "Rasmiy xat, akademik matn, kundalik suhbat yoki do‘stona yozishmada auditoriya va vaziyatga mos grammatik shaklni tanlash kerak bo‘lganda."
     },
     {
       "id": 138,
@@ -9748,7 +9749,8 @@
           "answer": "more flexible and interactive",
           "explanationUz": "Og‘zaki nutq interaktiv."
         }
-      ]
+      ],
+      "whenToUse": "Tabiiy suhbatni tinglash yoki tuzishda, gapiruvchi fikrini qayta boshlaganda, qisqartirganda yoki suhbatni discourse marker va tag question bilan boshqarganda."
     },
     {
       "id": 139,
@@ -9810,7 +9812,8 @@
           "answer": "support logical flow",
           "explanationUz": "Cohesion mantiqni qo‘llaydi."
         }
-      ]
+      ],
+      "whenToUse": "Bir nechta gap yoki paragrafni mantiqan bog‘lash, oldingi ma’lumotga ishora qilish va matn bo‘ylab mavzuni izchil rivojlantirish kerak bo‘lganda."
     },
     {
       "id": 140,
@@ -9872,7 +9875,8 @@
           "answer": "unintended",
           "explanationUz": "Maqsadsiz noaniqlik kamaytiriladi."
         }
-      ]
+      ],
+      "whenToUse": "Gap yoki matn ikki xil ma’noda tushunilishi mumkin bo‘lsa, noaniqlik sababini aniqlash va fikrni aniqroq qayta tuzish kerak bo‘lganda."
     },
     {
       "id": 141,
@@ -9934,7 +9938,8 @@
           "answer": "the process/result is foregrounded",
           "explanationUz": "Jarayon yoki natija muhim."
         }
-      ]
+      ],
+      "whenToUse": "Ilmiy maqola, hisobot, rasmiy esse yoki akademik taqdimot yozishda aniq, xolis va ehtiyotkor grammatik ifoda talab qilinganda."
     }
   ]
 }
