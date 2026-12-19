@@ -221,7 +221,7 @@ begin
   where s.track=p_track
     and s.ielts_module is not distinct from v_module
     and s.status='published'
-    and s.version=v_required_version
+    and s.version>=v_required_version
     and (
       select array[
         count(*) filter(where q.stage='listening')::integer,
@@ -252,6 +252,7 @@ begin
         and done.status='completed'
         and done.question_set_version=s.version
     )
+  order by s.version asc
   limit 1;
 
   if not found then
@@ -260,7 +261,7 @@ begin
       where s.track=p_track
         and s.ielts_module is not distinct from v_module
         and s.status='published'
-        and s.version=v_required_version
+        and s.version>=v_required_version
     ) then
       raise exception 'ALL_VARIANTS_COMPLETED';
     end if;
