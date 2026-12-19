@@ -9,6 +9,7 @@ type Item={id:string;category:string;name:string;description_uz:string;price_qc:
 type Owned={item_id:string;is_equipped:boolean;quantity:number};
 type Chest={id:string;name:string;description_uz:string|null;price_dc:number;image_url:string|null;rarity?:Rarity|null};
 type MyChest={id:number;chest_id:string;opened_at:string|null;reward:any};
+type PlayerIdItem={player_number:string;price_dc:number};
 
 const RARITY:Record<Rarity,{label:string;short:string}>={common:{label:"Oddiy",short:"Common"},rare:{label:"Noyob",short:"Rare"},epic:{label:"Juda noyob",short:"Epic"},legendary:{label:"Afsonaviy",short:"Legendary"},mythic:{label:"Eng noyob",short:"Mythic"}};
 const RARITY_ORDER:Rarity[]=["common","rare","epic","legendary","mythic"];
@@ -34,6 +35,7 @@ function ItemArt({item}:{item:Item}){
 
 export default function Shop(){
  const [allItems,setAllItems]=useState<Item[]>([]),[owned,setOwned]=useState<Owned[]>([]),[chests,setChests]=useState<Chest[]>([]),[myChests,setMyChests]=useState<MyChest[]>([]);
+ const [playerIds,setPlayerIds]=useState<PlayerIdItem[]>([]),[currentPlayerNumber,setCurrentPlayerNumber]=useState("");
  const [qc,setQc]=useState(0),[dc,setDc]=useState(0),[level,setLevel]=useState(1),[isAdmin,setIsAdmin]=useState(false),[profileLook,setProfileLook]=useState<any>(null);
  const [view,setView]=useState<"shop"|"chests"|"quests"|"inventory">("shop"),[category,setCategory]=useState("all"),[rarityFilter,setRarityFilter]=useState<"all"|Rarity>("all"),[search,setSearch]=useState("");
  const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[previewItem,setPreviewItem]=useState<Item|null>(null),[openingChest,setOpeningChest]=useState<MyChest|null>(null),[rewardResult,setRewardResult]=useState<any|null>(null);const [reel,setReel]=useState<Item[]>([]);const [reelIndex,setReelIndex]=useState(0);const [chestReel,setChestReel]=useState(false);
@@ -48,25 +50,27 @@ export default function Shop(){
    supabaseClient.from("learner_stats").select("level").eq("user_id",user.id).maybeSingle(),
    supabaseClient.rpc("current_user_is_admin"),
    supabaseClient.from("user_chests").select("id,chest_id,opened_at,reward").eq("user_id",user.id).order("id",{ascending:false}).limit(50),
-   supabaseClient.from("profiles").select("id,username,display_name,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_rect_frame_id,equipped_theme_id,equipped_banner_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_name_style_id").eq("id",user.id).maybeSingle()
+   supabaseClient.from("profiles").select("id,username,display_name,player_number,avatar_url,equipped_avatar_id,equipped_frame_id,equipped_rect_frame_id,equipped_theme_id,equipped_banner_id,equipped_badge_id,equipped_title_id,equipped_effect_id,equipped_name_style_id").eq("id",user.id).maybeSingle()
   ]);
   if(wallet.error)setNotice("Hamyonni yuklashda xatolik: "+wallet.error.message);else{setQc(wallet.data?.qc_balance??0);setDc(wallet.data?.dc_balance??0);}
   if(inventory.error)setNotice("Inventarni yuklashda xatolik: "+inventory.error.message);else setOwned(inventory.data??[]);
   if(!stats.error)setLevel(stats.data?.level??1);
   if(!admin.error)setIsAdmin(admin.data===true);
   if(!chestRows.error)setMyChests(chestRows.data??[]);
-  if(!profileRow.error)setProfileLook(profileRow.data??null);
+  if(!profileRow.error){setProfileLook(profileRow.data??null);setCurrentPlayerNumber(profileRow.data?.player_number??"");}
  },[]);
 
  const loadCatalog=useCallback(async()=>{
   if(!supabaseClient){setLoading(false);return;}
   setLoading(true);setNotice("");
-  const [items,chestRes]=await Promise.all([
+  const [items,chestRes,playerIdRes]=await Promise.all([
    supabaseClient.from("shop_items").select("id,category,name,description_uz,price_qc,price_dc,is_active,image_url,is_limited,stock_remaining,rarity,unlock_level,frame_shape"),
-   supabaseClient.from("shop_chests").select("id,name,description_uz,price_dc,image_url,rarity").eq("is_active",true).order("price_dc")
+   supabaseClient.from("shop_chests").select("id,name,description_uz,price_dc,image_url,rarity").eq("is_active",true).order("price_dc"),
+   supabaseClient.rpc("list_shop_player_ids")
   ]);
   if(items.error)setNotice("Do‘konni yuklashda xatolik: "+items.error.message);else setAllItems(items.data??[]);
   if(!chestRes.error)setChests(chestRes.data??[]);
+  if(!playerIdRes.error)setPlayerIds((playerIdRes.data??[]) as PlayerIdItem[]);
   await refreshAccount();setLoading(false);
  },[refreshAccount]);
 
@@ -151,6 +155,20 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   if(error)setNotice(error.message.includes("Not enough DC")?"DC yetarli emas. “QC → DC” bilan almashtiring.":error.message);
   else setNotice(`“${chest.name}” sotib olindi. Uni “Sandiqlar” bo‘limida ochishingiz mumkin.`);
   await refreshAccount();setBusy(false);
+ }
+
+ async function buyPlayerId(playerNumber:string){
+  if(!supabaseClient||busy)return;
+  setBusy(true);setNotice("");
+  const {data,error}=await supabaseClient.rpc("shop_purchase_player_id",{p_player_number:playerNumber});
+  if(error){
+   setNotice(error.message.includes("Not enough DC")?"DC yetarli emas. 100 QC → 10 DC almashtiring.":error.message);
+   setBusy(false);return;
+  }
+  await loadCatalog();
+  setCurrentPlayerNumber(data?.player_number??playerNumber);
+  setNotice("Maxsus Player ID "+(data?.player_number??playerNumber)+" sotib olindi. "+(data?.dc_spent??0)+" DC sarflandi.");
+  setBusy(false);
  }
 
  const spinReel=async(target:number,total=1300)=>{
@@ -240,6 +258,10 @@ const filtered=useMemo(()=>shopItems.filter(item=>
   {notice&&<div className="notice">{notice}</div>}
 
   {view==="shop"&&<>
+   <section className="shop-player-ids">
+    <div className="shop-player-ids-heading"><div><small>PLAYER ID MARKET</small><h2>Maxsus Player ID</h2><p>Bo‘sh raqamli ID’ni DC orqali xarid qiling. Xariddan so‘ng profilingizga biriktiriladi.</p></div><div className="shop-player-id-current"><small>HOZIRGI ID</small><b>{currentPlayerNumber||"—"}</b></div></div>
+    {playerIds.length?<div className="shop-player-id-grid">{playerIds.map(item=><article className="shop-player-id-card" key={item.player_number}><b>{item.player_number}</b><small><Gem size={13}/>{item.price_dc.toLocaleString()} DC</small><button disabled={busy||dc<item.price_dc} onClick={()=>void buyPlayerId(item.player_number)}>{busy?"Kutilmoqda…":dc>=item.price_dc?"Sotib olish":"DC yetarli emas"}</button></article>)}</div>:<div className="shop-empty">Hozircha sotuvda maxsus Player ID yo‘q.</div>}
+   </section>
    <div className="shop-hero">
     <img className="shop-hero-bg" src="/shop/art/shop-hero.jpg" alt=""/>
     <div className="shop-hero-copy">
