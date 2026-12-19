@@ -83,3 +83,31 @@ Do not merge this audit branch or deploy it as a production release until implem
 - Run deterministic cases for all four skill scores, missing AI feedback, CEFR conversion boundaries, IELTS band boundaries, and multi-select answer order.
 - Complete a full CEFR and IELTS attempt in the browser and confirm that the persisted final result matches the visible report.
 - Verify that certificate data uses the final four-skill result and never presents a platform estimate as an official certificate.
+
+## Live Supabase cross-check
+
+The connected `path-to-greatness` database was inspected read-only. Its published IELTS Academic v50 bank has 40 Listening questions and four populated audio scripts, but the question-to-audio mapping is wrong:
+
+- Part 1 audio is about enrolling on a photography course; its linked questions ask about university accommodation, a conference, and a research library.
+- Part 2 audio is a tour of a sculpture park; its linked questions ask about a coastal field study, a research placement, and conference administration.
+- Part 3 audio is a community-garden research discussion; its linked questions refer to professional-development sessions and conference presentations.
+- Part 4 audio is a lecture about urban trees; its linked questions refer to a museum research project.
+
+The same v50 IELTS Listening bank stores all 40 questions as multiple choice even though the audio instructions call for form completion, map labelling, and note completion in several parts. This is a content integrity blocker: the audio and question set cannot be treated as one valid test.
+
+The published CEFR v50 Listening set was also inspected. Its six audio parts and 35 questions were coherent on the reviewed question/script mapping, with short-dialogue MCQ, note completion, speaker matching, facilities matching, and lecture notes.
+
+IELTS Academic Reading v50 has 40 questions across three passages. The passages contain approximately 766, 792, and 774 words (about 2,332 total), and the bank includes varied reading task types. This passes the broad official total-length and task-variety checks, but a full answer-evidence editorial pass is still required.
+
+Official IELTS format reference: https://www.ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening
+
+## IELTS Listening v51 correction prepared
+
+- Added `supabase/seed_data/ielts_academic_listening_v51.json` with 40 questions aligned to the existing four IELTS audio scripts.
+- New Listening distribution: Part 1 form completion (10); Part 2 map labelling (5) plus multiple choice (5); Part 3 multiple choice (10); Part 4 note completion (10).
+- Every objective answer includes a private evidence phrase in its scoring rubric. The migration verifies that evidence occurs in the corresponding audio script before publishing.
+- Added a migration that clones the already-reviewed Reading/Writing/Speaking sections from v50, inserts the corrected Listening section, validates the 85-record structure and publishes v51.
+- Updated `start_full_exam` so CEFR continues to use v50 while IELTS uses v51, and updated the frontend variant counter accordingly.
+- Added accepted-answer alias support for short-answer fields and order-independent multi-select scoring.
+
+The two new migrations were executed inside a single explicit database transaction and rolled back. The dry run returned `DRY_RUN_OK`; no v51 bank or schema change was left in the live database. Production remains on its existing state until the branch is reviewed, CI passes, and the frontend is ready to ship with the database migration.
