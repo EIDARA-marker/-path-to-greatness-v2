@@ -203,3 +203,14 @@ Migration `20261219000700_publish_ielts_reading_evidence_v53.sql` is applied. Pr
 - Full Exam start RPC requires CEFR v51 and IELTS v53.
 
 Vercel Production deployment `dpl_GB5Xn289qU3SmZvGjpFC22ZHvom3` reached READY. The production app returned HTTP 200, and its served Full Exam bundle selects IELTS v53 and CEFR v51.
+
+## CEFR Multilevel Reading v52 production correction — 2026-12-19
+
+PR #25 was merged as `6afeda7fec271676f525665b5d5f06ee8bdb0580`. Editorial review of the Christopher Wren passage found three incorrect answer keys in v51: Q26, Q27 and Q28.
+
+Migration `20261219000800_publish_cefr_reading_evidence_v52.sql` is applied. Production verification confirmed:
+- CEFR Multilevel v52 is published with 76 records: 35 Listening, 35 Reading, 3 Writing, 3 Speaking.
+- All 35 Reading answer keys have passage-grounded evidence; zero evidence mismatches and zero missing objective keys.
+- Wren passage corrections: Q26 FALSE, Q27 TRUE, Q28 FALSE, with explanations.
+- Full Exam start RPC now requires CEFR v52 while retaining IELTS v53.
+- Vercel Production deployment `dpl_Fn1AbJCiXZbqWnaP2yGBtUM5E4HB` reached READY; production returned HTTP 200 and the served bundle selects CEFR v52 and IELTS v53.
