@@ -178,8 +178,24 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    if(missing.length){setNotice("Writing bo‘limidagi barcha topshiriqlarga javob yozing. Bo‘sh javob AI bahosini bermaydi.");return;}
   }
   if(stage==="speaking"){
+   if(recordingQuestionId){
+    setNotice("Avval faol ovoz yozuvini to‘xtating, so‘ng javobni saqlang.");
+    return;
+   }
    const missing=stageQuestions.filter(q=>!String(transcripts[q.id]??answers[q.id]?.transcript??"").trim());
-   if(missing.length){setNotice("Speaking bo‘limidagi barcha topshiriqlar uchun javob transkriptini kiriting. Ovoz yozuvi bilan birga matn ham kerak.");return;}
+   if(missing.length){
+    setNotice("Speaking bo‘limidagi barcha topshiriqlar uchun transkript kerak. Ovoz yozuvi bilan birga matn ham bo‘lishi lozim.");
+    return;
+   }
+   const unsaved=stageQuestions.filter(q=>{
+    const current=String(transcripts[q.id]??answers[q.id]?.transcript??"").trim();
+    const saved=String(answers[q.id]?.transcript??"").trim();
+    return !saved||saved!==current||Boolean(blobs.current[q.id]);
+   });
+   if(unsaved.length){
+    setNotice("Imtihonni tugatishdan oldin har bir Speaking Part uchun “Javobni saqlash” tugmasini bosing. Saqlanmagan transkript yoki ovoz yozuvi natijaga kiritilmaydi.");
+    return;
+   }
   }
   setBusy(true);setNotice("");stopAllMedia();
   try{
@@ -195,7 +211,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    await loadSession(session.id);
   }catch(e:any){setNotice(e.message??"Keyingi bo‘limga o‘tib bo‘lmadi.");}
   finally{setBusy(false);}
- },[session,stage,flushAnswers,evaluateStage,loadSession]);
+ },[session,stage,flushAnswers,evaluateStage,loadSession,recordingQuestionId]);
 
  useEffect(()=>{
   if(!session||!isActive||seconds!==0||!session.stage_deadline||Date.now()<new Date(session.stage_deadline).getTime())return;
