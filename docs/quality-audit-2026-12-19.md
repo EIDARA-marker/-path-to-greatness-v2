@@ -119,3 +119,13 @@ The two new migrations were executed inside a single explicit database transacti
 - Updated exam variant selection to rotate through every published version from the track's baseline (CEFR v50+, IELTS v51+) rather than permanently pinning the app to one version.
 - Added a Speaking completion guard: the exam cannot finish while a recording is active or a transcript/recording has not been saved for every Speaking task.
 - The admin import RPC was exercised in a rolled-back transaction using the v50 non-Listening sections plus the corrected v51 Listening data. It created and validated a temporary 85-record IELTS variant; the transaction was rolled back afterward.
+
+## Supabase RPC security review
+
+The live database linter reported 26 `SECURITY DEFINER` functions executable by `anon`. Inspection showed that most are user-specific mutations, admin actions, or internal trigger/helper functions; several already check `auth.uid()`, but exposing them as anonymous RPC endpoints is unnecessary.
+
+Added `20261219000400_restrict_anon_security_definer_rpcs.sql`:
+- Revokes direct API execution from internal trigger/helper functions.
+- Restricts user-specific and admin RPCs to authenticated callers, preserving their existing in-function ownership/admin checks.
+- Keeps only four read-only endpoints public: current season, leaderboard, season board, and certificate verification.
+- A transaction-only check confirmed the anonymous SECURITY DEFINER list falls from 26 to those four public read endpoints. The transaction was rolled back; the live database permissions are unchanged.
