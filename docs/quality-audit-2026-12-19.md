@@ -129,3 +129,15 @@ Added `20261219000400_restrict_anon_security_definer_rpcs.sql`:
 - Restricts user-specific and admin RPCs to authenticated callers, preserving their existing in-function ownership/admin checks.
 - Keeps only four read-only endpoints public: current season, leaderboard, season board, and certificate verification.
 - A transaction-only check confirmed the anonymous SECURITY DEFINER list falls from 26 to those four public read endpoints. The transaction was rolled back; the live database permissions are unchanged.
+
+## IELTS Academic v52 — Writing and Speaking corrections
+
+The live v51 paper still had two format gaps: Writing Task 1 described a line graph without rendering one, and Speaking Parts 1 and 3 each presented only one broad prompt rather than a set of interview/discussion questions.
+
+Prepared v52 as a new immutable paper:
+- Writing Task 1 now has a rendered line graph with four commuter categories and two years; the chart renderer scales its vertical axis dynamically and displays the unit.
+- Speaking Part 1 now contains two familiar-topic groups with six short interview questions.
+- Speaking Part 2 now contains a full cue card with bullet prompts and the one-minute preparation / one-to-two-minute long-turn instruction.
+- Speaking Part 3 now contains five follow-up discussion questions.
+- Listening and Reading are copied unchanged from the validated v51 paper.
+- The v52 migration was executed in a transaction and rolled back; the dry run confirmed 85 records (40 Listening, 40 Reading, 2 Writing, 3 Speaking) and one rendered Writing chart. Production remains on v51 until this follow-up is reviewed and deployed.
