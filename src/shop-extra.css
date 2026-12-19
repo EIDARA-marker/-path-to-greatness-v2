@@ -538,3 +538,17 @@
 
 .shop-profile-preview-effect{position:absolute;inset:-24%;width:148%;height:148%;object-fit:contain;pointer-events:none;z-index:2;animation:previewGlow 3s ease-in-out infinite alternate}
 .shop-profile-preview-identity{position:relative;z-index:3}
+
+
+/* Profile nickname editor */
+.profile-nickname-toggle{border:1px solid rgba(165,255,50,.35);background:rgba(165,255,50,.08);color:var(--lime,#a5ff32);border-radius:9px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.profile-nickname-editor{display:grid;gap:8px;max-width:360px;margin:10px 0;padding:12px;border:1px solid rgba(165,255,50,.2);border-radius:12px;background:rgba(5,9,15,.72)}
+.profile-nickname-editor label{font-size:12px;font-weight:800;color:#dce7f1}
+.profile-nickname-editor input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #344253;border-radius:9px;background:#0d141e;color:#fff;padding:10px 12px;font:inherit}
+.profile-nickname-editor small,.profile-nickname-notice{font-size:11px;line-height:1.5;color:#aab7c7}
+.profile-nickname-actions{display:flex;gap:8px;flex-wrap:wrap}
+.profile-nickname-actions button{border:1px solid #3a4656;border-radius:8px;background:#1a2431;color:#f3f6fa;padding:8px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.profile-nickname-actions button:first-child{background:#a5ff32;color:#10150a;border-color:#a5ff32}
+.profile-nickname-actions button:disabled{opacity:.55;cursor:wait}
+.profile-nickname-notice{margin:5px 0;color:#c7f29a}
+@media(max-width:560px){.profile-nickname-editor{margin:10px auto}.profile-nickname-actions{justify-content:center}}
