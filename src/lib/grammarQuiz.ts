@@ -1,0 +1,168 @@
+export type GrammarQuizQuestion = {
+  question: string;
+  options: string[];
+  answer: string;
+  explanationUz: string;
+};
+
+type GrammarExample = { en?: string; uz?: string };
+type GrammarTopic = {
+  id?: number | string;
+  title?: string;
+  level?: string;
+  explanationUz?: string;
+  structure?: string;
+  whenToUse?: string;
+  examples?: GrammarExample[];
+  quiz?: GrammarQuizQuestion[];
+};
+
+const clean = (value: unknown) => String(value ?? "").trim();
+const unique = (values: string[]) => [...new Set(values.map(clean).filter(Boolean))];
+
+function stableOrder(values: string[], seed: string): string[] {
+  const hash = (value: string) => {
+    let result = 2166136261;
+    for (let i = 0; i < value.length; i += 1) {
+      result ^= value.charCodeAt(i);
+      result = Math.imul(result, 16777619);
+    }
+    return result >>> 0;
+  };
+  return [...values].sort((a, b) => hash(seed + a) - hash(seed + b));
+}
+
+function makeQuestion(
+  question: string,
+  answer: string,
+  pool: string[],
+  explanationUz: string,
+  seed: string,
+): GrammarQuizQuestion | null {
+  const alternatives = stableOrder(unique(pool).filter((item) => item !== answer), seed).slice(0, 3);
+  if (!answer || alternatives.length < 3) return null;
+  const options = stableOrder([answer, ...alternatives], seed + ":options");
+  return { question, options, answer, explanationUz };
+}
+
+export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): GrammarQuizQuestion[] {
+  const topic = topics[topicIndex];
+  if (!topic) return [];
+  const title = clean(topic.title) || "Ushbu grammatika mavzusi";
+  const examples = (topic.examples ?? []).filter((example) => clean(example.en) && clean(example.uz));
+  const otherTopics = topics.filter((item, index) => index !== topicIndex);
+  const allExamples = otherTopics.flatMap((item) => item.examples ?? []);
+  const otherTitles = otherTopics.map((item) => clean(item.title)).filter(Boolean);
+  const otherStructures = otherTopics.map((item) => clean(item.structure)).filter(Boolean);
+  const otherUses = otherTopics.map((item) => clean(item.whenToUse)).filter(Boolean);
+  const otherExplanations = otherTopics.map((item) => clean(item.explanationUz)).filter(Boolean);
+  const quiz: GrammarQuizQuestion[] = [];
+  const seen = new Set<string>();
+  const add = (item: GrammarQuizQuestion | null) => {
+    if (!item || quiz.length >= 20 || seen.has(item.question)) return;
+    seen.add(item.question);
+    quiz.push(item);
+  };
+
+  for (const item of topic.quiz ?? []) {
+    if (quiz.length >= 20) break;
+    const question = clean(item.question);
+    const answer = clean(item.answer);
+    const options = unique(item.options ?? []);
+    if (question && answer && options.includes(answer) && options.length >= 4) {
+      add({ question, options: options.slice(0, 4), answer, explanationUz: clean(item.explanationUz) });
+    }
+  }
+
+  examples.forEach((example, index) => {
+    const en = clean(example.en);
+    const uz = clean(example.uz);
+    const englishDistractors = allExamples.map((item) => clean(item.en)).filter(Boolean);
+    const uzbekDistractors = allExamples.map((item) => clean(item.uz)).filter(Boolean);
+    add(makeQuestion(
+      `“${uz}” tarjimasiga mos inglizcha gapni tanlang.`,
+      en,
+      englishDistractors,
+      `To‘g‘ri javob: “${en}”. Bu misol “${title}” mavzusini ko‘rsatadi.`,
+      `${topic.id}:en-uz:${index}`,
+    ));
+    add(makeQuestion(
+      `“${en}” gapining to‘g‘ri o‘zbekcha tarjimasini tanlang.`,
+      uz,
+      uzbekDistractors,
+      `“${en}” — “${uz}”.`,
+      `${topic.id}:uz-en:${index}`,
+    ));
+    add(makeQuestion(
+      `Qaysi gap “${title}” grammatik mavzusiga misol bo‘ladi?`,
+      en,
+      englishDistractors,
+      `Bu gap “${title}” qoidasining amaliy misolidir.`,
+      `${topic.id}:example:${index}`,
+    ));
+    add(makeQuestion(
+      `“${en}” gapida qaysi grammatika mavzusi qo‘llangan?`,
+      title,
+      otherTitles,
+      `Gapdagi qoida: “${title}”.`,
+      `${topic.id}:identify:${index}`,
+    ));
+  });
+
+  if (clean(topic.structure)) {
+    add(makeQuestion(
+      `“${title}” mavzusining to‘g‘ri grammatik qolipini tanlang.`,
+      clean(topic.structure),
+      otherStructures,
+      `“${title}” uchun asosiy qolip: ${clean(topic.structure)}`,
+      `${topic.id}:structure`,
+    ));
+    add(makeQuestion(
+      `Darsdagi “${title}” qoidasiga mos tuzilma qaysi?`,
+      clean(topic.structure),
+      otherStructures,
+      `Ushbu mavzuda quyidagi tuzilma ishlatiladi: ${clean(topic.structure)}`,
+      `${topic.id}:structure-2`,
+    ));
+  }
+  if (clean(topic.whenToUse)) {
+    add(makeQuestion(
+      `“${title}” qoidasi qaysi vaziyatda ishlatiladi?`,
+      clean(topic.whenToUse),
+      otherUses,
+      clean(topic.whenToUse),
+      `${topic.id}:usage`,
+    ));
+    add(makeQuestion(
+      `Qaysi izoh “${title}” mavzusining qo‘llanishini to‘g‘ri tushuntiradi?`,
+      clean(topic.whenToUse),
+      otherUses,
+      clean(topic.whenToUse),
+      `${topic.id}:usage-2`,
+    ));
+  }
+  if (clean(topic.explanationUz)) {
+    add(makeQuestion(
+      `“${title}” mavzusining to‘g‘ri izohini tanlang.`,
+      clean(topic.explanationUz),
+      otherExplanations,
+      clean(topic.explanationUz),
+      `${topic.id}:explanation`,
+    ));
+  }
+
+  // Every topic in the curriculum has at least three examples. These final
+  // variants check recognition and rule application without changing the lesson.
+  examples.forEach((example, index) => {
+    const en = clean(example.en);
+    add(makeQuestion(
+      `Quyidagi gaplardan qaysi biri “${title}” qoidasini amalda ko‘rsatadi? (${index + 1}-misol)`,
+      en,
+      allExamples.map((item) => clean(item.en)).filter(Boolean),
+      `“${en}” ushbu mavzu uchun berilgan misollardan biridir.`,
+      `${topic.id}:application:${index}`,
+    ));
+  });
+
+  return quiz.slice(0, 20);
+}
