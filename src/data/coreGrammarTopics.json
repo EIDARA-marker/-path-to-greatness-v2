@@ -477,19 +477,6 @@
           "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct answer: At noon, ___ sun was high in the sky.",
-          "options": [
-            "a",
-            "artiklsiz",
-            "the",
-            "an"
-          ],
-          "answer": "the",
-          "explanationUz": "Sun yagona narsa sifatida tilga olinganda the bilan ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
           "question": "Choose the correct answer: In general, ___ cats sleep a lot.",
           "options": [
             "the",
@@ -553,19 +540,6 @@
           "explanationUz": "University so‘zi undosh «y» tovushi bilan boshlanadi. Noma’lum birlik ot oldidan tovushga qarab a tanlanadi.",
           "source": "Battle Lab",
           "sourceType": "mcq"
-        },
-        {
-          "question": "Complete the sentence: A: I bought a jacket yesterday.\nB: What colour is ___ jacket?",
-          "options": [
-            "a",
-            "an",
-            "the",
-            "artiklsiz"
-          ],
-          "answer": "the",
-          "explanationUz": "Jacket avval tilga olingan va endi ikkala suhbatdoshga ma’lum. Takror eslatilganda the ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
         },
         {
           "question": "Complete the sentence: A: What do you usually do after school?\nB: I play ___ basketball.",
@@ -793,6 +767,32 @@
           ],
           "answer": "my car",
           "explanationUz": "Egalik sifatdoshi my bilan the/a birga ishlatilmaydi."
+        },
+        {
+          "question": "Choose the correct answer: At noon, ___ sun was high in the sky.",
+          "options": [
+            "a",
+            "artiklsiz",
+            "the",
+            "an"
+          ],
+          "answer": "the",
+          "explanationUz": "Sun yagona narsa sifatida tilga olinganda the bilan ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: I bought a jacket yesterday.\nB: What colour is ___ jacket?",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "artiklsiz"
+          ],
+          "answer": "the",
+          "explanationUz": "Jacket avval tilga olingan va endi ikkala suhbatdoshga ma’lum. Takror eslatilganda the ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         }
       ]
     },
@@ -1974,45 +1974,6 @@
           "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct answer: The sign says touching the paintings is forbidden. You ___ touch them.",
-          "options": [
-            "don’t have to",
-            "mustn’t",
-            "can",
-            "should"
-          ],
-          "answer": "mustn’t",
-          "explanationUz": "Mustn’t taqiqni bildiradi. Don’t have to esa zarurat yo‘qligini anglatadi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: The extra lesson is optional. You ___ attend it.",
-          "options": [
-            "must",
-            "mustn’t",
-            "can’t",
-            "don’t have to"
-          ],
-          "answer": "don’t have to",
-          "explanationUz": "Don’t have to biror ishni qilish shart emasligini bildiradi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: This is advice, not an order: you ___ take a short break.",
-          "options": [
-            "should",
-            "must",
-            "mustn’t",
-            "can’t"
-          ],
-          "answer": "should",
-          "explanationUz": "Should maslahat berish uchun ishlatiladi. Must kuchli majburiyatni bildiradi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
           "question": "Complete the sentence: A: Can you ride a bike?\nB: Yes, I ___.",
           "options": [
             "do",
@@ -2022,32 +1983,6 @@
           ],
           "answer": "can",
           "explanationUz": "Can bilan berilgan savolning qisqa javobida ham can ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
-          "question": "Complete the sentence: A: Is a helmet required here?\nB: Yes. Under the safety rules, you ___ wear one.",
-          "options": [
-            "must",
-            "mustn’t",
-            "don’t have to",
-            "can’t"
-          ],
-          "answer": "must",
-          "explanationUz": "Must qoida bo‘yicha bajarilishi zarur bo‘lgan kuchli majburiyatni bildiradi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
-          "question": "Complete the sentence: A: My eyes hurt after using my phone.\nB: My advice is that you ___ use it so much.",
-          "options": [
-            "don’t have to",
-            "shouldn’t",
-            "can",
-            "must"
-          ],
-          "answer": "shouldn’t",
-          "explanationUz": "Shouldn’t biror ishni qilmaslik haqida maslahat berish uchun ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "fill"
         },
@@ -3556,6 +3491,58 @@
           ],
           "answer": "enjoy",
           "explanationUz": "Did dan keyin asosiy fe’l ishlatiladi."
+        },
+        {
+          "question": "Choose the correct answer: We ___ our grandparents last Sunday.",
+          "options": [
+            "visited",
+            "visit",
+            "visits",
+            "visiting"
+          ],
+          "answer": "visited",
+          "explanationUz": "Last Sunday tugagan o‘tgan vaqtni bildiradi. Past Simple’da muntazam fe’lga -ed qo‘shiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The shops ___ open when we arrived yesterday.",
+          "options": [
+            "wasn't",
+            "isn't",
+            "weren't",
+            "aren't"
+          ],
+          "answer": "weren't",
+          "explanationUz": "O‘tgan zamonda ko‘plikdagi ega bilan were ishlatiladi. Uning inkor shakli weren’t.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the corrected sentence: “Sara drinks tea every morning.” gapini “yesterday morning” bilan Past Simple’da qayta yozing.",
+          "options": [
+            "Sara drink tea yesterday morning.",
+            "Sara drank tea yesterday morning.",
+            "Sara drunk tea yesterday morning.",
+            "Sara drinks tea yesterday morning."
+          ],
+          "answer": "Sara drank tea yesterday morning.",
+          "explanationUz": "Yesterday morning tugagan o‘tgan vaqtni bildiradi. Drink fe’lining Past Simple shakli drank.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: the / wasn't / yesterday / office / open / .",
+          "options": [
+            "The office open wasn't yesterday.",
+            "The wasn't office open yesterday.",
+            "The office wasn't open yesterday.",
+            "The office yesterday open wasn't."
+          ],
+          "answer": "The office wasn't open yesterday.",
+          "explanationUz": "Be fe’lining Past Simple inkor gapida ega + wasn’t + sifat tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
@@ -3645,6 +3632,32 @@
           ],
           "answer": "He didn't go out.",
           "explanationUz": "Didn't + go."
+        },
+        {
+          "question": "Choose the correct answer: Mum ___ a new coat yesterday.",
+          "options": [
+            "buy",
+            "bought",
+            "buys",
+            "buying"
+          ],
+          "answer": "bought",
+          "explanationUz": "Yesterday bilan Past Simple ishlatiladi. Buy fe’lining o‘tgan zamon shakli bought.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: The baby ___ loudly for ten minutes last night.",
+          "options": [
+            "cry",
+            "cryed",
+            "cries",
+            "cried"
+          ],
+          "answer": "cried",
+          "explanationUz": "Undoshdan keyin y bilan tugagan muntazam fe’llarda y o‘rniga -ied yoziladi. Cry fe’lining Past Simple shakli cried.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         }
       ]
     },
@@ -3681,32 +3694,6 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the correct answer: We ___ our grandparents last Sunday.",
-          "options": [
-            "visited",
-            "visit",
-            "visits",
-            "visiting"
-          ],
-          "answer": "visited",
-          "explanationUz": "Last Sunday tugagan o‘tgan vaqtni bildiradi. Past Simple’da muntazam fe’lga -ed qo‘shiladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: Mum ___ a new coat yesterday.",
-          "options": [
-            "buy",
-            "bought",
-            "buys",
-            "buying"
-          ],
-          "answer": "bought",
-          "explanationUz": "Yesterday bilan Past Simple ishlatiladi. Buy fe’lining o‘tgan zamon shakli bought.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
           "question": "Choose the correct answer: I ___ at home all evening yesterday.",
           "options": [
             "were",
@@ -3716,19 +3703,6 @@
           ],
           "answer": "was",
           "explanationUz": "Past Simple’da be fe’li I bilan was shaklida keladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: The shops ___ open when we arrived yesterday.",
-          "options": [
-            "wasn't",
-            "isn't",
-            "weren't",
-            "aren't"
-          ],
-          "answer": "weren't",
-          "explanationUz": "O‘tgan zamonda ko‘plikdagi ega bilan were ishlatiladi. Uning inkor shakli weren’t.",
           "source": "Battle Lab",
           "sourceType": "mcq"
         },
@@ -3755,19 +3729,6 @@
           ],
           "answer": "did",
           "explanationUz": "Past Simple so‘rog‘ida did yordamchi fe’li ishlatiladi. Asosiy fe’l start shaklida qoladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: The baby ___ loudly for ten minutes last night.",
-          "options": [
-            "cry",
-            "cryed",
-            "cries",
-            "cried"
-          ],
-          "answer": "cried",
-          "explanationUz": "Undoshdan keyin y bilan tugagan muntazam fe’llarda y o‘rniga -ied yoziladi. Cry fe’lining Past Simple shakli cried.",
           "source": "Battle Lab",
           "sourceType": "mcq"
         },
@@ -3850,19 +3811,6 @@
           "sourceType": "error"
         },
         {
-          "question": "Choose the corrected sentence: “Sara drinks tea every morning.” gapini “yesterday morning” bilan Past Simple’da qayta yozing.",
-          "options": [
-            "Sara drink tea yesterday morning.",
-            "Sara drank tea yesterday morning.",
-            "Sara drunk tea yesterday morning.",
-            "Sara drinks tea yesterday morning."
-          ],
-          "answer": "Sara drank tea yesterday morning.",
-          "explanationUz": "Yesterday morning tugagan o‘tgan vaqtni bildiradi. Drink fe’lining Past Simple shakli drank.",
-          "source": "Battle Lab",
-          "sourceType": "transform"
-        },
-        {
           "question": "Choose the corrected sentence: “They found the key.” gapini Past Simple inkor shakliga aylantiring.",
           "options": [
             "They didn't found the key.",
@@ -3911,19 +3859,6 @@
           ],
           "answer": "Where did you stay last summer?",
           "explanationUz": "Maxsus Past Simple so‘rog‘ida tartib: so‘roq so‘zi + did + ega + asosiy fe’l.",
-          "source": "Battle Lab",
-          "sourceType": "order"
-        },
-        {
-          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: the / wasn't / yesterday / office / open / .",
-          "options": [
-            "The office open wasn't yesterday.",
-            "The wasn't office open yesterday.",
-            "The office wasn't open yesterday.",
-            "The office yesterday open wasn't."
-          ],
-          "answer": "The office wasn't open yesterday.",
-          "explanationUz": "Be fe’lining Past Simple inkor gapida ega + wasn’t + sifat tartibi ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "order"
         },
@@ -4852,32 +4787,6 @@
           "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct answer: Of all six runners, Ali is ___.",
-          "options": [
-            "faster",
-            "the fastest",
-            "most fast",
-            "the faster"
-          ],
-          "answer": "the fastest",
-          "explanationUz": "Guruh ichidagi eng yuqori daraja uchun the va -est ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: This is ___ comfortable chair in the shop.",
-          "options": [
-            "more",
-            "the more",
-            "most",
-            "the most"
-          ],
-          "answer": "the most",
-          "explanationUz": "Uzun sifatning orttirma darajasi the most bilan yasaladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
           "question": "Choose the correct answer: Your drawing is ___ than mine.",
           "options": [
             "good",
@@ -4943,19 +4852,6 @@
           "sourceType": "fill"
         },
         {
-          "question": "Complete the sentence: A: Is this hotel expensive?\nB: Yes, it is ___ hotel in our town.",
-          "options": [
-            "more expensive",
-            "the expensivest",
-            "the most expensive",
-            "most expensive"
-          ],
-          "answer": "the most expensive",
-          "explanationUz": "Expensive kabi uzun sifatlarning orttirma darajasida the most ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
           "question": "Complete the sentence: A: Do these bags weigh the same?\nB: Yes. Your bag is ___ mine.",
           "options": [
             "as heavy than",
@@ -4965,19 +4861,6 @@
           ],
           "answer": "as heavy as",
           "explanationUz": "Tenglikni ifodalash uchun as + oddiy sifat + as tuzilmasi ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
-          "question": "Complete the sentence: A: Is this a good restaurant?\nB: Yes! It is ___ restaurant in the village.",
-          "options": [
-            "the best",
-            "the better",
-            "the goodest",
-            "best"
-          ],
-          "answer": "the best",
-          "explanationUz": "Good sifatining orttirma darajasi best bo‘ladi. Bu gapda uning oldidan the qo‘yiladi.",
           "source": "Battle Lab",
           "sourceType": "fill"
         },
@@ -5030,19 +4913,6 @@
           ],
           "answer": "Mount Z is the highest mountain in this country.",
           "explanationUz": "Barcha tog‘lar ichidagi eng baland tog‘ uchun the highest ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "transform"
-        },
-        {
-          "question": "Choose the corrected sentence: The red car is more expensive than the white car. Ma’noni saqlab, less bilan qayta yozilgan to‘g‘ri gapni tanlang.",
-          "options": [
-            "The white car is less expensive as the red car.",
-            "The white car is less expensive than the red car.",
-            "The white car is less more expensive than the red car.",
-            "The white car is the less expensive than the red car."
-          ],
-          "answer": "The white car is less expensive than the red car.",
-          "explanationUz": "Kamroq darajani ifodalash uchun less + sifat + than ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "transform"
         },
@@ -5158,6 +5028,71 @@
           ],
           "answer": "He is the tallest in the class.",
           "explanationUz": "Superlative oldidan the ishlatiladi."
+        },
+        {
+          "question": "Choose the correct answer: Of all six runners, Ali is ___.",
+          "options": [
+            "faster",
+            "the fastest",
+            "most fast",
+            "the faster"
+          ],
+          "answer": "the fastest",
+          "explanationUz": "Guruh ichidagi eng yuqori daraja uchun the va -est ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: This is ___ comfortable chair in the shop.",
+          "options": [
+            "more",
+            "the more",
+            "most",
+            "the most"
+          ],
+          "answer": "the most",
+          "explanationUz": "Uzun sifatning orttirma darajasi the most bilan yasaladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Is this hotel expensive?\nB: Yes, it is ___ hotel in our town.",
+          "options": [
+            "more expensive",
+            "the expensivest",
+            "the most expensive",
+            "most expensive"
+          ],
+          "answer": "the most expensive",
+          "explanationUz": "Expensive kabi uzun sifatlarning orttirma darajasida the most ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Is this a good restaurant?\nB: Yes! It is ___ restaurant in the village.",
+          "options": [
+            "the best",
+            "the better",
+            "the goodest",
+            "best"
+          ],
+          "answer": "the best",
+          "explanationUz": "Good sifatining orttirma darajasi best bo‘ladi. Bu gapda uning oldidan the qo‘yiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Choose the corrected sentence: The red car is more expensive than the white car. Ma’noni saqlab, less bilan qayta yozilgan to‘g‘ri gapni tanlang.",
+          "options": [
+            "The white car is less expensive as the red car.",
+            "The white car is less expensive than the red car.",
+            "The white car is less more expensive than the red car.",
+            "The white car is the less expensive than the red car."
+          ],
+          "answer": "The white car is less expensive than the red car.",
+          "explanationUz": "Kamroq darajani ifodalash uchun less + sifat + than ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
         }
       ]
     },
@@ -5306,6 +5241,32 @@
           ],
           "answer": "She must go.",
           "explanationUz": "Must shaxsga qarab o‘zgarmaydi."
+        },
+        {
+          "question": "Choose the correct answer: The sign says touching the paintings is forbidden. You ___ touch them.",
+          "options": [
+            "don’t have to",
+            "mustn’t",
+            "can",
+            "should"
+          ],
+          "answer": "mustn’t",
+          "explanationUz": "Mustn’t taqiqni bildiradi. Don’t have to esa zarurat yo‘qligini anglatadi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Is a helmet required here?\nB: Yes. Under the safety rules, you ___ wear one.",
+          "options": [
+            "must",
+            "mustn’t",
+            "don’t have to",
+            "can’t"
+          ],
+          "answer": "must",
+          "explanationUz": "Must qoida bo‘yicha bajarilishi zarur bo‘lgan kuchli majburiyatni bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         }
       ]
     },
@@ -5380,6 +5341,19 @@
           ],
           "answer": "mustn't",
           "explanationUz": "Mustn't taqiqni bildiradi."
+        },
+        {
+          "question": "Choose the correct answer: The extra lesson is optional. You ___ attend it.",
+          "options": [
+            "must",
+            "mustn’t",
+            "can’t",
+            "don’t have to"
+          ],
+          "answer": "don’t have to",
+          "explanationUz": "Don’t have to biror ishni qilish shart emasligini bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
         }
       ]
     },
@@ -5454,6 +5428,32 @@
           ],
           "answer": "base verb",
           "explanationUz": "Should dan keyin to siz asosiy fe’l."
+        },
+        {
+          "question": "Choose the correct answer: This is advice, not an order: you ___ take a short break.",
+          "options": [
+            "should",
+            "must",
+            "mustn’t",
+            "can’t"
+          ],
+          "answer": "should",
+          "explanationUz": "Should maslahat berish uchun ishlatiladi. Must kuchli majburiyatni bildiradi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: My eyes hurt after using my phone.\nB: My advice is that you ___ use it so much.",
+          "options": [
+            "don’t have to",
+            "shouldn’t",
+            "can",
+            "must"
+          ],
+          "answer": "shouldn’t",
+          "explanationUz": "Shouldn’t biror ishni qilmaslik haqida maslahat berish uchun ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
         }
       ]
     },
@@ -5824,37 +5824,7 @@
           ],
           "answer": "feel",
           "explanationUz": "People ko‘plik, feel."
-        }
-      ]
-    },
-    {
-      "id": 48,
-      "title": "A2: First conditional",
-      "level": "A2",
-      "category": "core_grammar",
-      "explanationUz": "First Conditional kelajakda ro‘y berishi mumkin bo‘lgan real yoki ehtimoliy vaziyat va uning natijasini ifodalaydi. If qismida Present Simple, natija qismida will + asosiy fe’l ishlatiladi. If qismida odatda will ishlatilmaydi. Natija qismida can, may yoki imperative ham kelishi mumkin.",
-      "structure": "If + Present Simple, will + base verb. Example: If it rains, we will stay home.",
-      "whenToUse": "Kelajakda shart bajarilsa, qanday natija bo‘lishini aytganda.",
-      "examples": [
-        {
-          "en": "If it rains, we will stay at home.",
-          "uz": "Yomg‘ir yog‘sa, uyda qolamiz."
         },
-        {
-          "en": "If you study, you will pass the test.",
-          "uz": "O‘qisang, testdan o‘tasan."
-        },
-        {
-          "en": "I'll call you if I arrive early.",
-          "uz": "Erta yetib borsam, senga qo‘ng‘iroq qilaman."
-        }
-      ],
-      "commonMistakes": [
-        "If it will rain, we will stay home — odatiy First Conditional da xato; If it rains, we will stay home — to‘g‘ri.",
-        "If you study, you pass the test — umumiy natija bo‘lsa mumkin; kelajak natijasi uchun will pass."
-      ],
-      "contentStatus": "lesson_written",
-      "quiz": [
         {
           "question": "Choose the correct answer: If you heat ice, it ___.",
           "options": [
@@ -5895,6 +5865,62 @@
           "sourceType": "mcq"
         },
         {
+          "question": "Complete the sentence: A: Does this machine always work like this?\nB: Yes. If you press the green button, it ___.",
+          "options": [
+            "starts",
+            "would start",
+            "started",
+            "would started"
+          ],
+          "answer": "starts",
+          "explanationUz": "Doim takrorlanadigan natija zero conditional bilan ifodalanadi. Har ikki qism Present Simple bo‘ladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Choose the corrected sentence: Ma’noni saqlagan shart gapni tanlang: Every time you put ice in the sun, it melts.",
+          "options": [
+            "If you put ice in the sun, it melts.",
+            "If you put ice in the sun, it would melts.",
+            "If you would put ice in the sun, it melts.",
+            "If you put ice in the sun, it melting."
+          ],
+          "answer": "If you put ice in the sun, it melts.",
+          "explanationUz": "Doim yuz beradigan natijani zero conditional ifodalaydi: if + Present Simple, Present Simple.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "title": "A2: First conditional",
+      "level": "A2",
+      "category": "core_grammar",
+      "explanationUz": "First Conditional kelajakda ro‘y berishi mumkin bo‘lgan real yoki ehtimoliy vaziyat va uning natijasini ifodalaydi. If qismida Present Simple, natija qismida will + asosiy fe’l ishlatiladi. If qismida odatda will ishlatilmaydi. Natija qismida can, may yoki imperative ham kelishi mumkin.",
+      "structure": "If + Present Simple, will + base verb. Example: If it rains, we will stay home.",
+      "whenToUse": "Kelajakda shart bajarilsa, qanday natija bo‘lishini aytganda.",
+      "examples": [
+        {
+          "en": "If it rains, we will stay at home.",
+          "uz": "Yomg‘ir yog‘sa, uyda qolamiz."
+        },
+        {
+          "en": "If you study, you will pass the test.",
+          "uz": "O‘qisang, testdan o‘tasan."
+        },
+        {
+          "en": "I'll call you if I arrive early.",
+          "uz": "Erta yetib borsam, senga qo‘ng‘iroq qilaman."
+        }
+      ],
+      "commonMistakes": [
+        "If it will rain, we will stay home — odatiy First Conditional da xato; If it rains, we will stay home — to‘g‘ri.",
+        "If you study, you pass the test — umumiy natija bo‘lsa mumkin; kelajak natijasi uchun will pass."
+      ],
+      "contentStatus": "lesson_written",
+      "quiz": [
+        {
           "question": "Choose the correct answer: If it ___ tomorrow, we will cancel the picnic.",
           "options": [
             "rains",
@@ -5934,32 +5960,6 @@
           "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct answer: I don't have a car. If I ___ a car, I would drive to work.",
-          "options": [
-            "had",
-            "have",
-            "will have",
-            "would have"
-          ],
-          "answer": "had",
-          "explanationUz": "Hozirgi xayoliy holat second conditional bilan beriladi. If qismida Past Simple ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
-          "question": "Choose the correct answer: If I were you, I ___ to the teacher.",
-          "options": [
-            "would talk",
-            "will talk",
-            "talk",
-            "talked"
-          ],
-          "answer": "would talk",
-          "explanationUz": "If I were you maslahat berishda ishlatiladigan second conditional shaklidir. Asosiy qismda would + fe’l keladi.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
           "question": "Complete the sentence: A: Can you come tomorrow?\nB: Maybe. If I ___ work early, I'll come.",
           "options": [
             "finish",
@@ -5969,45 +5969,6 @@
           ],
           "answer": "finish",
           "explanationUz": "Bu real kelajak ehtimoli, shuning uchun first conditional kerak. If qismida Present Simple ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
-          "question": "Complete the sentence: A: Does this machine always work like this?\nB: Yes. If you press the green button, it ___.",
-          "options": [
-            "starts",
-            "would start",
-            "started",
-            "would started"
-          ],
-          "answer": "starts",
-          "explanationUz": "Doim takrorlanadigan natija zero conditional bilan ifodalanadi. Har ikki qism Present Simple bo‘ladi.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
-          "question": "Complete the sentence: A: Why don't you buy that bike?\nB: I don't have enough money. If I had enough, I ___ it.",
-          "options": [
-            "would buy",
-            "will buy",
-            "buy",
-            "bought"
-          ],
-          "answer": "would buy",
-          "explanationUz": "Hozir amalga oshmayotgan xayoliy holat uchun second conditional ishlatiladi: if + Past Simple, would + fe’l.",
-          "source": "Battle Lab",
-          "sourceType": "fill"
-        },
-        {
-          "question": "Complete the sentence: A: Imagine you could live anywhere. Where would you live?\nB: If I ___ free to choose, I would live by the sea.",
-          "options": [
-            "were",
-            "am",
-            "will be",
-            "would be"
-          ],
-          "answer": "were",
-          "explanationUz": "Second conditionalda xayoliy holat uchun if qismida were ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "fill"
         },
@@ -6023,19 +5984,6 @@
           "explanationUz": "First conditionalning if qismida kelajak uchun will ishlatilmaydi. To‘g‘ri shakl: If she arrives tomorrow.",
           "source": "Battle Lab",
           "sourceType": "error"
-        },
-        {
-          "question": "Choose the corrected sentence: Ma’noni saqlagan shart gapni tanlang: Every time you put ice in the sun, it melts.",
-          "options": [
-            "If you put ice in the sun, it melts.",
-            "If you put ice in the sun, it would melts.",
-            "If you would put ice in the sun, it melts.",
-            "If you put ice in the sun, it melting."
-          ],
-          "answer": "If you put ice in the sun, it melts.",
-          "explanationUz": "Doim yuz beradigan natijani zero conditional ifodalaydi: if + Present Simple, Present Simple.",
-          "source": "Battle Lab",
-          "sourceType": "transform"
         },
         {
           "question": "Choose the corrected sentence: Ma’noni saqlagan shart gapni tanlang: Perhaps Sara will call tonight. In that case, I will invite her.",
@@ -6099,19 +6047,6 @@
           ],
           "answer": "If you are late, I will wait.",
           "explanationUz": "First conditionalda if + Present Simple va asosiy qismda ega + will + fe’l tartibi ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "order"
-        },
-        {
-          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: would / if / travel / rich / I / I / were",
-          "options": [
-            "If I would were rich, I travel.",
-            "If were I rich, I would travel.",
-            "If I were rich, I would travel.",
-            "If I rich were, would travel I."
-          ],
-          "answer": "If I were rich, I would travel.",
-          "explanationUz": "Second conditionalda if + ega + were, asosiy qismda esa ega + would + fe’l tartibi keladi.",
           "source": "Battle Lab",
           "sourceType": "order"
         }
@@ -7714,6 +7649,71 @@
           ],
           "answer": "If + past, would + base verb",
           "explanationUz": "Second Conditional qolipi."
+        },
+        {
+          "question": "Choose the correct answer: I don't have a car. If I ___ a car, I would drive to work.",
+          "options": [
+            "had",
+            "have",
+            "will have",
+            "would have"
+          ],
+          "answer": "had",
+          "explanationUz": "Hozirgi xayoliy holat second conditional bilan beriladi. If qismida Past Simple ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct answer: If I were you, I ___ to the teacher.",
+          "options": [
+            "would talk",
+            "will talk",
+            "talk",
+            "talked"
+          ],
+          "answer": "would talk",
+          "explanationUz": "If I were you maslahat berishda ishlatiladigan second conditional shaklidir. Asosiy qismda would + fe’l keladi.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Complete the sentence: A: Why don't you buy that bike?\nB: I don't have enough money. If I had enough, I ___ it.",
+          "options": [
+            "would buy",
+            "will buy",
+            "buy",
+            "bought"
+          ],
+          "answer": "would buy",
+          "explanationUz": "Hozir amalga oshmayotgan xayoliy holat uchun second conditional ishlatiladi: if + Past Simple, would + fe’l.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Complete the sentence: A: Imagine you could live anywhere. Where would you live?\nB: If I ___ free to choose, I would live by the sea.",
+          "options": [
+            "were",
+            "am",
+            "will be",
+            "would be"
+          ],
+          "answer": "were",
+          "explanationUz": "Second conditionalda xayoliy holat uchun if qismida were ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "fill"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartiblang: would / if / travel / rich / I / I / were",
+          "options": [
+            "If I would were rich, I travel.",
+            "If were I rich, I would travel.",
+            "If I were rich, I would travel.",
+            "If I rich were, would travel I."
+          ],
+          "answer": "If I were rich, I would travel.",
+          "explanationUz": "Second conditionalda if + ega + were, asosiy qismda esa ega + would + fe’l tartibi keladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
         }
       ]
     },
