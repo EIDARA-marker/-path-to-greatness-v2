@@ -214,3 +214,14 @@ Migration `20261219000800_publish_cefr_reading_evidence_v52.sql` is applied. Pro
 - Wren passage corrections: Q26 FALSE, Q27 TRUE, Q28 FALSE, with explanations.
 - Full Exam start RPC now requires CEFR v52 while retaining IELTS v53.
 - Vercel Production deployment `dpl_Fn1AbJCiXZbqWnaP2yGBtUM5E4HB` reached READY; production returned HTTP 200 and the served bundle selects CEFR v52 and IELTS v53.
+
+## CEFR Multilevel Listening v53 production correction — 2026-12-19
+
+PR #26 was merged as `06f100fb65726aa7910c2be189c6b234e810bb1f`. The CEFR v52 Listening bank had 35 answer keys across six coherent scripts, but no separate audio-evidence phrases.
+
+Migration `20261219000900_publish_cefr_listening_evidence_v53.sql` is applied. Live Supabase verification confirmed:
+- CEFR Multilevel v53 is published with 76 records: 35 Listening, 35 Reading, 3 Writing, 3 Speaking.
+- All 35 Listening answers have script-grounded evidence; all 35 Reading answers retain passage-grounded evidence.
+- Zero missing objective answer keys.
+- The Full Exam start RPC requires CEFR v53 and IELTS v53.
+- Build Check and application validation passed; Vercel preview reached READY. Production deployment is being checked.
