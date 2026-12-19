@@ -65,3 +65,21 @@ Human editorial review and runtime tests remain necessary.
 ## Release policy
 
 Do not merge this audit branch or deploy it as a production release until implementation and tests are complete. A successful TypeScript/Vite build alone is not proof of exam compliance or working persistence.
+
+## Implementation progress
+
+### Completed in this branch
+
+- Added `supabase/migrations/20261219000100_fix_full_exam_result_scoring.sql`.
+- Final exam results now include Listening, Reading, Writing, and Speaking scores, a four-skill score array, and an overall score when both AI-scored skills have valid machine-readable scores.
+- Added the CEFR raw-score conversion and IELTS Listening/Reading band conversion on the database side, aligned with the existing FullExam frontend conversion tables.
+- Added normalized answer matching for objective questions, including order-independent multi-select arrays.
+- Missing or invalid AI scores are reported as an incomplete AI assessment rather than silently treated as zero.
+- The PR remains a draft. The migration has not been applied to the live Supabase project, and browser-level exam tests are still outstanding.
+
+### Verification still required for this change
+
+- Apply the migration to a non-production Supabase environment and verify it compiles.
+- Run deterministic cases for all four skill scores, missing AI feedback, CEFR conversion boundaries, IELTS band boundaries, and multi-select answer order.
+- Complete a full CEFR and IELTS attempt in the browser and confirm that the persisted final result matches the visible report.
+- Verify that certificate data uses the final four-skill result and never presents a platform estimate as an official certificate.
