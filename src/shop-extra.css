@@ -552,3 +552,10 @@
 .profile-nickname-actions button:disabled{opacity:.55;cursor:wait}
 .profile-nickname-notice{margin:5px 0;color:#c7f29a}
 @media(max-width:560px){.profile-nickname-editor{margin:10px auto}.profile-nickname-actions{justify-content:center}}
+
+.profile-player-id{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0 12px;padding:8px 10px;width:max-content;max-width:100%;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(5,9,15,.55)}
+.profile-player-id span{font-size:9px;letter-spacing:.12em;font-weight:900;color:#91a0b3}
+.profile-player-id b{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:#eef5ff}
+.profile-player-id button{border:1px solid rgba(165,255,50,.28);border-radius:7px;background:rgba(165,255,50,.08);color:var(--lime,#a5ff32);padding:5px 8px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.profile-player-id button:disabled{opacity:.5;cursor:wait}
+@media(max-width:560px){.profile-player-id{margin:8px auto 12px}}
