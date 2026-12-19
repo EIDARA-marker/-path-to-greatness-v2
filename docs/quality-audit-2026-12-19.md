@@ -189,3 +189,17 @@ Vercel Production deployment `dpl_FwiBN7ybRhFgyWXwddtKFRaXHJZD` reached READY; t
 ## Next content-quality item identified
 
 IELTS Academic Reading v52 has 40 objective questions with answer keys and explanations, but the private `scoring_rubric.evidence` field is empty for all 40. This does not mean the answer keys are absent; the live checks found zero missing keys and zero multiple-choice keys outside their options. It does mean that the bank lacks a separate source-evidence field for a question-by-question editorial audit. Add passage-grounded evidence only after checking each answer against its passage; do not fabricate evidence from the explanation alone.
+
+## IELTS Academic Reading v53 production correction — 2026-12-19
+
+PR #24 was merged as `c9363edb08ad17477a22536e65539a019752e949`. The v52 Reading bank had 40 answer keys and explanations, but no separate passage-evidence field. Editorial checking also found one unsupported answer: Part 3 Question 40 named water quality as an authority-measured indicator, while the passage listed waste volumes, employment stability, local purchasing and public attitudes.
+
+Migration `20261219000700_publish_ielts_reading_evidence_v53.sql` is applied. Production checks confirmed:
+- IELTS Academic v53 is published with 85 records: 40 Listening, 40 Reading, 2 Writing, 3 Speaking.
+- All 40 Reading keys have a separate evidence phrase.
+- Every evidence phrase is present in its corresponding passage; zero mismatches.
+- No missing Listening/Reading answer keys.
+- Part 3 Question 40 now accepts `waste volumes`.
+- Full Exam start RPC requires CEFR v51 and IELTS v53.
+
+Vercel Production deployment `dpl_GB5Xn289qU3SmZvGjpFC22ZHvom3` reached READY. The production app returned HTTP 200, and its served Full Exam bundle selects IELTS v53 and CEFR v51.
