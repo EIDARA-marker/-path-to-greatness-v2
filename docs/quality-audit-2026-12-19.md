@@ -245,3 +245,15 @@ PR #29 was merged as `8412bbded9a3ae73cd828d96e9f7c9b8336d99f0`.
 - The database search migration `20261219001000_admin_search_player_id.sql` is applied.
 
 Validation: Build Check and application validation passed; Vercel preview and Production reached READY. A transaction-only test found one account by its numeric Player ID and successfully assigned a reserved ID using a Super Admin claim; the transaction was rolled back. The production AdminPanel bundle contains the reserved-ID panel and assignment action.
+
+## Shop Player ID market — 2026-12-19
+
+PR #30 was merged as `71a8e789ebb30c3c5d9627e0ab9f3c573930d4df`. The Shop now reads the available special IDs from `list_shop_player_ids`, displays DC prices and the current Player ID, and purchases through `shop_purchase_player_id`. A transaction-only purchase test returned success with the expected DC debit and was rolled back. Production deployment `dpl_4WKHF8mLEA7BJ8afJThK5sFF3fMe` reached READY; the production Shop bundle contains the marketplace and RPC calls.
+
+## Writing Practice persistence — 2026-12-19
+
+PR #31 was merged as `837629ed673634662728cfd1ddaa03ccfcb8eafd`. The old WritingPractice code only attempted to save CEFR tasks with numeric IDs, but current CEFR task IDs are strings; IELTS practice responses were not persisted. The new `writing_practice_submissions` table stores CEFR and IELTS task metadata, learner response, word count and AI feedback. The UI also shows the latest ten saved submissions.
+
+PR #32 was merged as `15c4a7c995f037e65b06dc978df3608f6dddb424` to revoke `anon` and `public` table/sequence privileges. Live Supabase checks confirm anonymous SELECT/INSERT are false while authenticated SELECT/INSERT remain true. Both migrations are applied.
+
+**Production deployment status:** the frontend change from PR #31 is not yet live. Vercel's deployment API returned HTTP 402 `api-deployments-free-per-day` with a 24-hour retry window after more than 100 deployments. The Vercel CLI fallback is not installed in the available runtime. No preview deployment was promoted because preview and production build-time environment variables may differ. The user must wait for the quota reset or resolve the Vercel plan/billing limit, then deploy main commit `15c4a7c995f037e65b06dc978df3608f6dddb424` to Production.
