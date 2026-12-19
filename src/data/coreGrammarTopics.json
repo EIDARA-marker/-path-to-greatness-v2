@@ -3506,19 +3506,6 @@
           "sourceType": "mcq"
         },
         {
-          "question": "Choose the correct answer: The shops ___ open when we arrived yesterday.",
-          "options": [
-            "wasn't",
-            "isn't",
-            "weren't",
-            "aren't"
-          ],
-          "answer": "weren't",
-          "explanationUz": "O‘tgan zamonda ko‘plikdagi ega bilan were ishlatiladi. Uning inkor shakli weren’t.",
-          "source": "Battle Lab",
-          "sourceType": "mcq"
-        },
-        {
           "question": "Choose the corrected sentence: “Sara drinks tea every morning.” gapini “yesterday morning” bilan Past Simple’da qayta yozing.",
           "options": [
             "Sara drink tea yesterday morning.",
@@ -3530,19 +3517,6 @@
           "explanationUz": "Yesterday morning tugagan o‘tgan vaqtni bildiradi. Drink fe’lining Past Simple shakli drank.",
           "source": "Battle Lab",
           "sourceType": "transform"
-        },
-        {
-          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: the / wasn't / yesterday / office / open / .",
-          "options": [
-            "The office open wasn't yesterday.",
-            "The wasn't office open yesterday.",
-            "The office wasn't open yesterday.",
-            "The office yesterday open wasn't."
-          ],
-          "answer": "The office wasn't open yesterday.",
-          "explanationUz": "Be fe’lining Past Simple inkor gapida ega + wasn’t + sifat tartibi ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "order"
         }
       ]
     },
@@ -3872,6 +3846,32 @@
           ],
           "answer": "I didn't understand the instructions.",
           "explanationUz": "Past Simple inkor darak gapida ega + didn’t + asosiy fe’l + to‘ldiruvchi tartibi ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "order"
+        },
+        {
+          "question": "Choose the correct answer: The shops ___ open when we arrived yesterday.",
+          "options": [
+            "wasn't",
+            "isn't",
+            "weren't",
+            "aren't"
+          ],
+          "answer": "weren't",
+          "explanationUz": "O‘tgan zamonda ko‘plikdagi ega bilan were ishlatiladi. Uning inkor shakli weren’t.",
+          "source": "Battle Lab",
+          "sourceType": "mcq"
+        },
+        {
+          "question": "Choose the correct word order: So‘zlarni to‘g‘ri tartibga keltiring: the / wasn't / yesterday / office / open / .",
+          "options": [
+            "The office open wasn't yesterday.",
+            "The wasn't office open yesterday.",
+            "The office wasn't open yesterday.",
+            "The office yesterday open wasn't."
+          ],
+          "answer": "The office wasn't open yesterday.",
+          "explanationUz": "Be fe’lining Past Simple inkor gapida ega + wasn’t + sifat tartibi ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "order"
         }
@@ -4954,6 +4954,19 @@
           "explanationUz": "Teng emaslik uchun not as + oddiy sifat + as tuzilmasi ishlatiladi.",
           "source": "Battle Lab",
           "sourceType": "order"
+        },
+        {
+          "question": "Choose the corrected sentence: The red car is more expensive than the white car. Ma’noni saqlab, less bilan qayta yozilgan to‘g‘ri gapni tanlang.",
+          "options": [
+            "The white car is less expensive as the red car.",
+            "The white car is less expensive than the red car.",
+            "The white car is less more expensive than the red car.",
+            "The white car is the less expensive than the red car."
+          ],
+          "answer": "The white car is less expensive than the red car.",
+          "explanationUz": "Kamroq darajani ifodalash uchun less + sifat + than ishlatiladi.",
+          "source": "Battle Lab",
+          "sourceType": "transform"
         }
       ]
     },
@@ -5080,19 +5093,6 @@
           "explanationUz": "Good sifatining orttirma darajasi best bo‘ladi. Bu gapda uning oldidan the qo‘yiladi.",
           "source": "Battle Lab",
           "sourceType": "fill"
-        },
-        {
-          "question": "Choose the corrected sentence: The red car is more expensive than the white car. Ma’noni saqlab, less bilan qayta yozilgan to‘g‘ri gapni tanlang.",
-          "options": [
-            "The white car is less expensive as the red car.",
-            "The white car is less expensive than the red car.",
-            "The white car is less more expensive than the red car.",
-            "The white car is the less expensive than the red car."
-          ],
-          "answer": "The white car is less expensive than the red car.",
-          "explanationUz": "Kamroq darajani ifodalash uchun less + sifat + than ishlatiladi.",
-          "source": "Battle Lab",
-          "sourceType": "transform"
         }
       ]
     },
