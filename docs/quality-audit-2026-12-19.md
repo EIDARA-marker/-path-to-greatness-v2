@@ -235,3 +235,13 @@ PR #28 was merged as `947d7e2560730543a355c8e60b85a8809361c5a4` and displays the
 Production deployment `dpl_F8E6xdBh8c9htncCSqFnzF89hTFN` reached READY; the production app returned HTTP 200 and the served profile bundle contains the nickname editor and Player ID display.
 
 Remaining related gap: the database already contains reserved Admin Player IDs and Super Admin assignment RPCs, but the AdminUsers interface does not yet expose the assignment workflow.
+
+## Reserved Player ID administration — 2026-12-19
+
+PR #29 was merged as `8412bbded9a3ae73cd828d96e9f7c9b8336d99f0`.
+- Added a Super Admin-only reserved Player ID assignment panel in AdminUsers.
+- The panel loads the selected account's current Player ID, lists available reserved IDs, and calls the existing `admin_assign_player_id` RPC.
+- Extended `admin_find_users` to match the numeric `profiles.player_number` field.
+- The database search migration `20261219001000_admin_search_player_id.sql` is applied.
+
+Validation: Build Check and application validation passed; Vercel preview and Production reached READY. A transaction-only test found one account by its numeric Player ID and successfully assigned a reserved ID using a Super Admin claim; the transaction was rolled back. The production AdminPanel bundle contains the reserved-ID panel and assignment action.
