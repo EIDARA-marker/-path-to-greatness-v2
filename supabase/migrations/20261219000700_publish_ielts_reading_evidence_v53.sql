@@ -70,7 +70,7 @@ begin
 (2,24,'In organisations where employees are punished for admitting uncertainty, people may hide mistakes and avoid asking questions.'),
 (2,25,'A platform may record course completion without showing whether a skill has improved,'),
 (2,26,'Some organisations have responded by giving teams protected time for learning and by recognising mentoring as part of an employee''s workload.'),
-(2,27,'Job shadowing allows a learner to observe how a task is performed,),
+(2,27,'Job shadowing allows a learner to observe how a task is performed,'),
 (2,28,'More useful evaluation combines several forms of evidence: observed performance, the quality of completed work, feedback from colleagues and, where appropriate, changes in service outcomes.'),
 (3,29,'Dunes are particularly fragile because their plants help hold loose material in place.'),
 (3,30,'Dunes are particularly fragile because their plants help hold loose material in place.'),
