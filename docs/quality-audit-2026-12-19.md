@@ -141,3 +141,19 @@ Prepared v52 as a new immutable paper:
 - Speaking Part 3 now contains five follow-up discussion questions.
 - Listening and Reading are copied unchanged from the validated v51 paper.
 - The v52 migration was executed in a transaction and rolled back; the dry run confirmed 85 records (40 Listening, 40 Reading, 2 Writing, 3 Speaking) and one rendered Writing chart. Production remains on v51 until this follow-up is reviewed and deployed.
+
+## Production release verification — 2026-12-19
+
+Follow-up PR #20 was merged as `6248884d131835f0e3aefd1f0112cb5812f102c0`. Vercel Production deployment `dpl_6gJh52GQqTwzdUZMgur2K79gPTQi` reached `READY`; the production alias returned HTTP 200 and served the updated Full Exam bundle with the dynamic Writing chart renderer.
+
+Supabase migration `20261219000500_publish_ielts_writing_speaking_v52.sql` is recorded as applied. Post-deploy database checks confirmed:
+- IELTS Academic v52 is `published`.
+- 85 records: 40 Listening, 40 Reading, 2 Writing, 3 Speaking.
+- Four Listening scripts; no missing objective answer keys.
+- One Writing Task 1 chart payload.
+- The Full Exam start RPC selects IELTS v52.
+- Only the four intended read-only SECURITY DEFINER RPCs remain executable by `anon`.
+
+The v52 Speaking prompts were read back from the live database and confirmed: six Part 1 interview questions, a Part 2 cue card with 60-second preparation and 120-second response settings, and five Part 3 discussion questions.
+
+This confirms deployment and database content, not a complete end-to-end authenticated learner test. Audio recording, upload, AI marking, certificate issuance, and mobile-browser playback still require signed-in user-path testing.
