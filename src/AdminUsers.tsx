@@ -98,7 +98,7 @@ export default function AdminUsers(){
   <div className="example" style={{display:"grid",gap:10}}>
    <b style={{display:"flex",alignItems:"center",gap:8}}><Search size={16}/> Foydalanuvchini topish</b>
    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-    <input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")void search(query);}} placeholder="Email, username yoki ID" style={{flex:1,minWidth:200,padding:"10px 12px",borderRadius:10}}/>
+    <input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")void search(query);}} placeholder="Email, username yoki Player ID" style={{flex:1,minWidth:200,padding:"10px 12px",borderRadius:10}}/>
     <button className="lime" disabled={busy} onClick={()=>void search(query)}>Qidirish</button>
     <button style={ghost} disabled={busy} onClick={()=>{setQuery("");void search("");}}><RefreshCw size={16}/> Hammasi</button>
    </div>
