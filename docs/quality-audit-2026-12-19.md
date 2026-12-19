@@ -157,3 +157,17 @@ Supabase migration `20261219000500_publish_ielts_writing_speaking_v52.sql` is re
 The v52 Speaking prompts were read back from the live database and confirmed: six Part 1 interview questions, a Part 2 cue card with 60-second preparation and 120-second response settings, and five Part 3 discussion questions.
 
 This confirms deployment and database content, not a complete end-to-end authenticated learner test. Audio recording, upload, AI marking, certificate issuance, and mobile-browser playback still require signed-in user-path testing.
+
+## Further Full Exam hardening — 2026-12-19
+
+PR #21 added IELTS Writing minimum-length validation: Task 1 requires at least 150 words and Task 2 at least 250 words. The guard is bypassed only after the official section deadline so automatic submission cannot become stuck. Build and application validation passed; Production deployment `dpl_ESosBTXTHWRchR2b4yKnsMKPp83S` reached READY. The production Full Exam bundle was checked for the word-count guard and deadline bypass.
+
+PR #22 added required Speaking audio persistence:
+- A Speaking part cannot be saved without an audio recording or an already-saved audio path.
+- The full Speaking stage cannot be completed until every part has both a saved recording and transcript.
+- Recorder MIME selection now chooses a browser-supported WebM, MP4, or OGG type accepted by the private `speaking-recordings` bucket.
+- The AI still assesses the transcript for language content only; pronunciation is not claimed to be scored from transcript text.
+
+Build Check, application validation, and Vercel preview passed. Production deployment `dpl_DqwH42qbEGCBRc2iFqibKUTUHo75` reached READY; production returned HTTP 200 and the served Full Exam bundle contains both audio-save guards and the Writing minimum-length guard.
+
+Still not end-to-end verified: a signed-in learner recording and uploading audio on a real Android browser, delayed Speaking submission across a later session, and the actual AI evaluation/score/certificate flow. These require a real test account and a real microphone session; database and bundle inspection alone cannot prove them.
