@@ -110,7 +110,8 @@
         }
       ],
       "commonMistakes": [
-        "Subject va object shakllarini almashtirish: me go (xato), I go (to‘g‘ri)."
+        "Subject va object shakllarini almashtirish: me go (xato), I go (to‘g‘ri).",
+        "Har bir ega olmoshini fe’l shakliga moslang: he/she/it bilan Present Simple’da odatda -s/-es qo‘shiladi."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -194,7 +195,8 @@
         }
       ],
       "commonMistakes": [
-        "I saw he (xato); I saw him (to‘g‘ri)."
+        "I saw he (xato); I saw him (to‘g‘ri).",
+        "Predlogdan keyin subject pronoun emas, object pronoun ishlatiladi: between you and me."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -278,7 +280,8 @@
         }
       ],
       "commonMistakes": [
-        "my book o‘rniga mine book deyish; mine ot bilan ishlatilmaydi."
+        "my book o‘rniga mine book deyish; mine ot bilan ishlatilmaydi.",
+        "Its egalikni bildiradi; it’s esa it is yoki it has qisqartmasi. Ularni aralashtirmang."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -362,7 +365,8 @@
         }
       ],
       "commonMistakes": [
-        "This is mine book — xato. This is my book yoki This book is mine — to‘g‘ri."
+        "This is mine book — xato. This is my book yoki This book is mine — to‘g‘ri.",
+        "Hers, ours va theirs dan keyin ot qo‘shmang; ular otli birikmani almashtiradi."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -446,7 +450,8 @@
         }
       ],
       "commonMistakes": [
-        "a hour (xato); an hour (to‘g‘ri). Artikl harfga emas, tovushga qarab tanlanadi."
+        "a hour (xato); an hour (to‘g‘ri). Artikl harfga emas, tovushga qarab tanlanadi.",
+        "Unli harf bilan boshlanishiga qarab emas, birinchi tovushga qarab a/an tanlang: a university, an hour."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -530,7 +535,8 @@
         }
       ],
       "commonMistakes": [
-        "Umumiy ma’nodagi plural/countable va uncountable otlar oldiga asossiz the qo‘yish."
+        "Umumiy ma’nodagi plural/countable va uncountable otlar oldiga asossiz the qo‘yish.",
+        "The ni umumiy ma’nodagi plural va uncountable otlar oldidan avtomatik qo‘ymang: Books are useful; Water is essential."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -614,7 +620,8 @@
         }
       ],
       "commonMistakes": [
-        "childs (xato) — children (to‘g‘ri); informations odatda ishlatilmaydi, information sanalmaydigan ot."
+        "childs (xato) — children (to‘g‘ri); informations odatda ishlatilmaydi, information sanalmaydigan ot.",
+        "Ko‘plikdagi ot bilan plural fe’lni moslang: The children are, the child is."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -698,7 +705,8 @@
         }
       ],
       "commonMistakes": [
-        "These book (xato) — these books (to‘g‘ri)."
+        "These book (xato) — these books (to‘g‘ri).",
+        "This/that bilan birlik, these/those bilan ko‘plikdagi ot ishlating."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -782,7 +790,8 @@
         }
       ],
       "commonMistakes": [
-        "There is two books (xato) — There are two books (to‘g‘ri)."
+        "There is two books (xato) — There are two books (to‘g‘ri).",
+        "There is/are dan keyingi asosiy ot soniga e’tibor bering: There is some water; There are some bottles."
       ],
       "contentStatus": "lesson_written",
       "quiz": [
@@ -9686,7 +9695,8 @@
           "answer": "contractions",
           "explanationUz": "Qisqartmalar norasmiy nutqda ko‘p."
         }
-      ]
+      ],
+      "whenToUse": "Rasmiy xat, akademik matn, ish yozishmalari va norasmiy suhbatda auditoriya hamda vaziyatga mos grammatik shakl tanlashda."
     },
     {
       "id": 138,
@@ -9748,7 +9758,8 @@
           "answer": "more flexible and interactive",
           "explanationUz": "Og‘zaki nutq interaktiv."
         }
-      ]
+      ],
+      "whenToUse": "Kundalik suhbat, intervyu, munozara va spontan nutqda fikrni tabiiy bog‘lash, tuzatish, aniqlashtirish yoki suhbatdosh bilan aloqa o‘rnatishda."
     },
     {
       "id": 139,
@@ -9810,7 +9821,8 @@
           "answer": "support logical flow",
           "explanationUz": "Cohesion mantiqni qo‘llaydi."
         }
-      ]
+      ],
+      "whenToUse": "Uzun matn, esse, hisobot va nutqda gaplar orasidagi ma’no bog‘lanishini saqlash, mavzuni izchil rivojlantirish va takrorlarni boshqarishda."
     },
     {
       "id": 140,
@@ -9872,7 +9884,8 @@
           "answer": "unintended",
           "explanationUz": "Maqsadsiz noaniqlik kamaytiriladi."
         }
-      ]
+      ],
+      "whenToUse": "Gap yoki matn bir nechta ma’noda tushunilishi mumkin bo‘lganda, noaniqlikni aniqlash va kerakli talqinni aniq ifodalashda."
     },
     {
       "id": 141,
@@ -9934,7 +9947,8 @@
           "answer": "the process/result is foregrounded",
           "explanationUz": "Jarayon yoki natija muhim."
         }
-      ]
+      ],
+      "whenToUse": "Ilmiy maqola, akademik esse, rasmiy hisobot va dalillarga asoslangan yozuvlarda fikrni aniq, ehtiyotkor va mantiqan izchil bayon qilishda."
     }
   ]
 }
