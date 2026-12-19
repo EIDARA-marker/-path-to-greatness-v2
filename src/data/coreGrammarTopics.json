@@ -172,6 +172,83 @@
           ],
           "answer": "happy",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “happy” — mos keladi."
+        },
+        {
+          "question": "A1: Be (am/is/are): Select the rule that describes the lesson:",
+          "options": [
+            "Subject + had + V3. Negative: hadn't + V3. Question: Had + subject + V3?",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Negative: subject + didn't + base verb. Question: Did + subject + base verb? Short answer: Yes, I did. / No, I didn't.",
+            "main clause + to/in order to/so as to + base verb."
+          ],
+          "answer": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+          "explanationUz": "To‘g‘ri qoida: I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+        },
+        {
+          "question": "A1: Be (am/is/are): Which form should a learner use here?",
+          "options": [
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+            "told/asked/ordered + object + to + base verb; negative: + not to + base verb."
+          ],
+          "answer": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+          "explanationUz": "To‘g‘ri qoida: I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+        },
+        {
+          "question": "A1: Be (am/is/are): Identify the correct grammar pattern:",
+          "options": [
+            "Present Perfect: have/has + V3. Past Simple: V2; use with a finished past time.",
+            "said (that) + reported clause; told + object + reported clause.",
+            "wish + subject + Past Simple; wish + were for unreal present states.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+          ],
+          "answer": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+          "explanationUz": "To‘g‘ri qoida: I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+        },
+        {
+          "question": "A1: Be (am/is/are): Which structure is taught in this lesson?",
+          "options": [
+            "If + had + V3, would have + V3.",
+            "verb-ing clause; V3 clause; having + V3 clause.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Present: am/is/are + V3. Past: was/were + V3."
+          ],
+          "answer": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+          "explanationUz": "To‘g‘ri qoida: I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+        },
+        {
+          "question": "A1: Be (am/is/are): Choose the accurate rule:",
+          "options": [
+            "It + be + focus + that/who + clause; What + clause + be + focus.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Subject + will have + V3.",
+            "to have + V3; modal + have + V3."
+          ],
+          "answer": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+          "explanationUz": "To‘g‘ri qoida: I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+        },
+        {
+          "question": "A1: Be (am/is/are): Select the correct grammatical structure:",
+          "options": [
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Negative adverbial + auxiliary + subject + main verb. Example: Never have I seen ...",
+            "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+            "having + V3; having been + V3; being + V3; while/when + participle clause."
+          ],
+          "answer": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+          "explanationUz": "To‘g‘ri qoida: I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+        },
+        {
+          "question": "A1: Be (am/is/are): Which option gives the lesson's main pattern?",
+          "options": [
+            "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "recommend/demand/insist + that + subject + base verb; it is essential that + subject + base verb.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
+          ],
+          "answer": "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+          "explanationUz": "To‘g‘ri qoida: I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?"
         }
       ]
     },
@@ -410,6 +487,17 @@
           ],
           "answer": "English",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “English” — mos keladi."
+        },
+        {
+          "question": "A1: Subject pronouns: Which option gives the lesson's main pattern?",
+          "options": [
+            "reference + lexical chains + logical connectors + consistent topic progression.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
+            "Ellipsis: omit recoverable words. Substitution: so/not/do/one(s)/that/those + context."
+          ],
+          "answer": "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
+          "explanationUz": "To‘g‘ri qoida: I, you, he, she, it, we, they — fe’ldan oldin keladi."
         }
       ]
     },
@@ -604,6 +692,61 @@
           ],
           "answer": "me",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “me” — mos keladi."
+        },
+        {
+          "question": "A1: Object pronouns: Identify the correct grammar pattern:",
+          "options": [
+            "must/can't + base verb; may/might/could + base verb; be likely/unlikely to + verb.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+            "wish + subject + had + V3."
+          ],
+          "answer": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+          "explanationUz": "To‘g‘ri qoida: me, you, him, her, it, us, them. Subject + verb + object pronoun."
+        },
+        {
+          "question": "A1: Object pronouns: Which structure is taught in this lesson?",
+          "options": [
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+            "Past condition → present result: If + had V3, would + base verb. Present condition → past result: If + Past Simple, would have + V3.",
+            "active: noun + verb-ing; passive: noun + V3; selected cases: noun + to-infinitive.",
+            "Ellipsis: omit recoverable words. Substitution: so/not/do/one(s)/that/those + context."
+          ],
+          "answer": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+          "explanationUz": "To‘g‘ri qoida: me, you, him, her, it, us, them. Subject + verb + object pronoun."
+        },
+        {
+          "question": "A1: Object pronouns: Choose the accurate rule:",
+          "options": [
+            "having + V3; passive: having been + V3.",
+            "Fronted object/complement + subject + verb, where appropriate.",
+            "noun phrase + appositive noun phrase; non-defining apposition uses commas.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun."
+          ],
+          "answer": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+          "explanationUz": "To‘g‘ri qoida: me, you, him, her, it, us, them. Subject + verb + object pronoun."
+        },
+        {
+          "question": "A1: Object pronouns: Select the correct grammatical structure:",
+          "options": [
+            "noun/pronoun + participle/adjective/noun phrase, main clause.",
+            "It is not that + clause; What matters is + focus; The point is that + clause.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+            "It + passive reporting verb + that-clause; subject + passive reporting verb + to-infinitive/to have + V3."
+          ],
+          "answer": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+          "explanationUz": "To‘g‘ri qoida: me, you, him, her, it, us, them. Subject + verb + object pronoun."
+        },
+        {
+          "question": "A1: Object pronouns: Which option gives the lesson's main pattern?",
+          "options": [
+            "choose grammar and vocabulary according to formality, audience and communicative purpose.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+            "It seems/appears that...; may/might/could + verb; tend to + verb; be likely to + verb; arguably/to some extent + claim.",
+            "So + adjective + be + subject + that...; Such + be + noun phrase + that...; neither/nor + auxiliary + subject."
+          ],
+          "answer": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
+          "explanationUz": "To‘g‘ri qoida: me, you, him, her, it, us, them. Subject + verb + object pronoun."
         }
       ]
     },
@@ -1036,6 +1179,72 @@
           ],
           "answer": "This",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “This” — mos keladi."
+        },
+        {
+          "question": "A1: Possessive pronouns: Which form should a learner use here?",
+          "options": [
+            "mine, yours, his, hers, ours, theirs.",
+            "noun, who/which + extra information, main clause.",
+            "have/get + object + V3; have + person + base verb; get + person + to + verb.",
+            "much/far + comparative; the + comparative ..., the + comparative ...; more and more + adjective."
+          ],
+          "answer": "mine, yours, his, hers, ours, theirs.",
+          "explanationUz": "To‘g‘ri qoida: mine, yours, his, hers, ours, theirs."
+        },
+        {
+          "question": "A1: Possessive pronouns: Identify the correct grammar pattern:",
+          "options": [
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+            "past → present: if + Past Perfect, would/could + base verb; present → past: if + Past Simple, would/could have + V3.",
+            "mine, yours, his, hers, ours, theirs."
+          ],
+          "answer": "mine, yours, his, hers, ours, theirs.",
+          "explanationUz": "To‘g‘ri qoida: mine, yours, his, hers, ours, theirs."
+        },
+        {
+          "question": "A1: Possessive pronouns: Which structure is taught in this lesson?",
+          "options": [
+            "verb/adjective → noun (decide→decision; effective→effectiveness; analyse→analysis).",
+            "to read, to write and to analyse; both + noun + and + noun; not only + clause + but also + clause.",
+            "mine, yours, his, hers, ours, theirs.",
+            "modal + have + V3."
+          ],
+          "answer": "mine, yours, his, hers, ours, theirs.",
+          "explanationUz": "To‘g‘ri qoida: mine, yours, his, hers, ours, theirs."
+        },
+        {
+          "question": "A1: Possessive pronouns: Choose the accurate rule:",
+          "options": [
+            "modal + base verb; modal + have + V3; semi-modal expressions such as be supposed to, be bound to.",
+            "mine, yours, his, hers, ours, theirs.",
+            "fronted negative/restrictive phrase + auxiliary + subject + verb.",
+            "sentence; however/nevertheless, sentence. Consequently, sentence. In contrast, sentence."
+          ],
+          "answer": "mine, yours, his, hers, ours, theirs.",
+          "explanationUz": "To‘g‘ri qoida: mine, yours, his, hers, ours, theirs."
+        },
+        {
+          "question": "A1: Possessive pronouns: Select the correct grammatical structure:",
+          "options": [
+            "mine, yours, his, hers, ours, theirs.",
+            "preposition + which/whom; whose + noun; whereby + clause; noun + in which/at which...",
+            "omit repeated/recoverable material while retaining a clear parallel structure.",
+            "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit."
+          ],
+          "answer": "mine, yours, his, hers, ours, theirs.",
+          "explanationUz": "To‘g‘ri qoida: mine, yours, his, hers, ours, theirs."
+        },
+        {
+          "question": "A1: Possessive pronouns: Which option gives the lesson's main pattern?",
+          "options": [
+            "Should + subject + base verb; Were + subject + to-infinitive; Had + subject + V3.",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "I/You/We/They have got + noun. He/She/It has got + noun. Negative: haven't got / hasn't got. Question: Have/Has + subject + got ...?",
+            "mine, yours, his, hers, ours, theirs."
+          ],
+          "answer": "mine, yours, his, hers, ours, theirs.",
+          "explanationUz": "To‘g‘ri qoida: mine, yours, his, hers, ours, theirs."
         }
       ]
     },
@@ -1497,6 +1706,83 @@
           ],
           "answer": "sun",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “sun” — mos keladi."
+        },
+        {
+          "question": "A1: The definite article: Select the rule that describes the lesson:",
+          "options": [
+            "make/let + object + base verb; help + object + (to) base verb.",
+            "Negative adverbial + auxiliary + subject + main verb. Example: Never have I seen ...",
+            "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+            "the + singular/plural noun. the sun; the book on the desk; the tallest."
+          ],
+          "answer": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+          "explanationUz": "To‘g‘ri qoida: the + singular/plural noun. the sun; the book on the desk; the tallest."
+        },
+        {
+          "question": "A1: The definite article: Which form should a learner use here?",
+          "options": [
+            "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+            "Present Perfect → Past Perfect; will → would; can → could; today → that day; tomorrow → the next day."
+          ],
+          "answer": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+          "explanationUz": "To‘g‘ri qoida: the + singular/plural noun. the sun; the book on the desk; the tallest."
+        },
+        {
+          "question": "A1: The definite article: Identify the correct grammar pattern:",
+          "options": [
+            "adjective/noun/verb + preposition + noun/pronoun/gerund.",
+            "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "It's time + Past Simple; would rather + subject + Past Simple; wish/if only + Past Perfect."
+          ],
+          "answer": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+          "explanationUz": "To‘g‘ri qoida: the + singular/plural noun. the sun; the book on the desk; the tallest."
+        },
+        {
+          "question": "A1: The definite article: Which structure is taught in this lesson?",
+          "options": [
+            "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "verb + object + to-infinitive; verb + preposition + gerund; verb + that-clause.",
+            "if it weren't for + noun; had it not been for + noun; as if/as though + past or past perfect; suppose + clause."
+          ],
+          "answer": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+          "explanationUz": "To‘g‘ri qoida: the + singular/plural noun. the sun; the book on the desk; the tallest."
+        },
+        {
+          "question": "A1: The definite article: Choose the accurate rule:",
+          "options": [
+            "reference + lexical chains + logical connectors + consistent topic progression.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
+            "the + singular/plural noun. the sun; the book on the desk; the tallest."
+          ],
+          "answer": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+          "explanationUz": "To‘g‘ri qoida: the + singular/plural noun. the sun; the book on the desk; the tallest."
+        },
+        {
+          "question": "A1: The definite article: Select the correct grammatical structure:",
+          "options": [
+            "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+            "Do/Does + subject + base verb + ...? Short answers: Yes, I do. / No, she doesn't.",
+            "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+            "independent clause + coordinator + independent clause; main clause + subordinate clause(s)."
+          ],
+          "answer": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+          "explanationUz": "To‘g‘ri qoida: the + singular/plural noun. the sun; the book on the desk; the tallest."
+        },
+        {
+          "question": "A1: The definite article: Which option gives the lesson's main pattern?",
+          "options": [
+            "many + plural countable noun; much + uncountable noun; a lot of + either type.",
+            "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+            "thematic progression + lexical chains + reference/substitution + logical connectors.",
+            "I/You/We/They + base verb. He/She/It + verb-s/es. Example: I work; she works."
+          ],
+          "answer": "the + singular/plural noun. the sun; the book on the desk; the tallest.",
+          "explanationUz": "To‘g‘ri qoida: the + singular/plural noun. the sun; the book on the desk; the tallest."
         }
       ]
     },
@@ -1735,6 +2021,17 @@
           ],
           "answer": "two",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “two” — mos keladi."
+        },
+        {
+          "question": "A1: Singular and plural nouns: Which option gives the lesson's main pattern?",
+          "options": [
+            "book → books; bus → buses; child → children; man → men.",
+            "mine, yours, his, hers, ours, theirs.",
+            "like/love/hate + noun OR like/love/hate + verb-ing",
+            "I/He/She/It + was + verb-ing. You/We/They + were + verb-ing. Negative: wasn't/weren't + verb-ing."
+          ],
+          "answer": "book → books; bus → buses; child → children; man → men.",
+          "explanationUz": "To‘g‘ri qoida: book → books; bus → buses; child → children; man → men."
         }
       ]
     },
@@ -1907,6 +2204,83 @@
           ],
           "answer": "are",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “are” — mos keladi."
+        },
+        {
+          "question": "A1: This/that/these/those: Select the rule that describes the lesson:",
+          "options": [
+            "noun/pronoun + participle/adjective/noun phrase, main clause.",
+            "this + singular; that + singular; these + plural; those + plural.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "It + passive reporting verb + that-clause; subject + passive reporting verb + to-infinitive/to have + V3."
+          ],
+          "answer": "this + singular; that + singular; these + plural; those + plural.",
+          "explanationUz": "To‘g‘ri qoida: this + singular; that + singular; these + plural; those + plural."
+        },
+        {
+          "question": "A1: This/that/these/those: Which form should a learner use here?",
+          "options": [
+            "this + singular; that + singular; these + plural; those + plural.",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+            "It seems/appears that...; may/might/could + verb; tend to + verb; be likely to + verb; arguably/to some extent + claim.",
+            "So + adjective + be + subject + that...; Such + be + noun phrase + that...; neither/nor + auxiliary + subject."
+          ],
+          "answer": "this + singular; that + singular; these + plural; those + plural.",
+          "explanationUz": "To‘g‘ri qoida: this + singular; that + singular; these + plural; those + plural."
+        },
+        {
+          "question": "A1: This/that/these/those: Identify the correct grammar pattern:",
+          "options": [
+            "wish + would + verb; wish + could + verb; wish + Past Simple; wish + Past Perfect.",
+            "that + subject + base verb; if I/he/she were + complement.",
+            "to-infinitive clause; -ing clause; -ed participle clause; perfect non-finite forms.",
+            "this + singular; that + singular; these + plural; those + plural."
+          ],
+          "answer": "this + singular; that + singular; these + plural; those + plural.",
+          "explanationUz": "To‘g‘ri qoida: this + singular; that + singular; these + plural; those + plural."
+        },
+        {
+          "question": "A1: This/that/these/those: Which structure is taught in this lesson?",
+          "options": [
+            "passive + optional by-phrase; be/get + V3; be + preposition + V3.",
+            "mine, yours, his, hers, ours, theirs.",
+            "this + singular; that + singular; these + plural; those + plural.",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+          ],
+          "answer": "this + singular; that + singular; these + plural; those + plural.",
+          "explanationUz": "To‘g‘ri qoida: this + singular; that + singular; these + plural; those + plural."
+        },
+        {
+          "question": "A1: This/that/these/those: Choose the accurate rule:",
+          "options": [
+            "Base verb + ... . Negative: Don't + base verb + ... . Polite form: Please + imperative.",
+            "this + singular; that + singular; these + plural; those + plural.",
+            "past form for politeness/distance; historical present for vivid narrative; present simple for headlines/commentary.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun."
+          ],
+          "answer": "this + singular; that + singular; these + plural; those + plural.",
+          "explanationUz": "To‘g‘ri qoida: this + singular; that + singular; these + plural; those + plural."
+        },
+        {
+          "question": "A1: This/that/these/those: Select the correct grammatical structure:",
+          "options": [
+            "this + singular; that + singular; these + plural; those + plural.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Wh-word + do/does + subject + base verb? Example: Where do you live?",
+            "Present Simple: subject + base verb(-s). Present Continuous: subject + am/is/are + verb-ing."
+          ],
+          "answer": "this + singular; that + singular; these + plural; those + plural.",
+          "explanationUz": "To‘g‘ri qoida: this + singular; that + singular; these + plural; those + plural."
+        },
+        {
+          "question": "A1: This/that/these/those: Which option gives the lesson's main pattern?",
+          "options": [
+            "Subject + don't/doesn't + base verb + ...",
+            "Determiner + adjective + noun; subject + be + adjective.",
+            "too + adjective/adverb; adjective/adverb + enough; enough + noun; too + adjective + to-infinitive.",
+            "this + singular; that + singular; these + plural; those + plural."
+          ],
+          "answer": "this + singular; that + singular; these + plural; those + plural.",
+          "explanationUz": "To‘g‘ri qoida: this + singular; that + singular; these + plural; those + plural."
         }
       ]
     },
@@ -10058,6 +10432,28 @@
           ],
           "answer": "Students",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “Students” — mos keladi."
+        },
+        {
+          "question": "A2: Must/mustn't: Select the correct grammatical structure:",
+          "options": [
+            "verb/adjective → noun (decide→decision; effective→effectiveness; analyse→analysis).",
+            "subject + must + base verb; subject + mustn't + base verb.",
+            "wish + subject + Past Simple; wish + were for unreal present states.",
+            "modal + have + V3."
+          ],
+          "answer": "subject + must + base verb; subject + mustn't + base verb.",
+          "explanationUz": "To‘g‘ri qoida: subject + must + base verb; subject + mustn't + base verb."
+        },
+        {
+          "question": "A2: Must/mustn't: Which option gives the lesson's main pattern?",
+          "options": [
+            "subject + must + base verb; subject + mustn't + base verb.",
+            "verb-ing clause; V3 clause; having + V3 clause.",
+            "fronted negative/restrictive phrase + auxiliary + subject + verb.",
+            "sentence; however/nevertheless, sentence. Consequently, sentence. In contrast, sentence."
+          ],
+          "answer": "subject + must + base verb; subject + mustn't + base verb.",
+          "explanationUz": "To‘g‘ri qoida: subject + must + base verb; subject + mustn't + base verb."
         }
       ]
     },
@@ -10253,6 +10649,61 @@
           ],
           "answer": "at",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “at” — mos keladi."
+        },
+        {
+          "question": "A2: Have to/don't have to: Identify the correct grammar pattern:",
+          "options": [
+            "Present Perfect: have/has + V3. Past Simple: V2; use with a finished past time.",
+            "said (that) + reported clause; told + object + reported clause.",
+            "wish + subject + Past Simple; wish + were for unreal present states.",
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb."
+          ],
+          "answer": "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+          "explanationUz": "To‘g‘ri qoida: I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb."
+        },
+        {
+          "question": "A2: Have to/don't have to: Which structure is taught in this lesson?",
+          "options": [
+            "If + had + V3, would have + V3.",
+            "verb-ing clause; V3 clause; having + V3 clause.",
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+            "Present: am/is/are + V3. Past: was/were + V3."
+          ],
+          "answer": "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+          "explanationUz": "To‘g‘ri qoida: I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb."
+        },
+        {
+          "question": "A2: Have to/don't have to: Choose the accurate rule:",
+          "options": [
+            "It + be + focus + that/who + clause; What + clause + be + focus.",
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+            "Subject + will have + V3.",
+            "to have + V3; modal + have + V3."
+          ],
+          "answer": "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+          "explanationUz": "To‘g‘ri qoida: I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb."
+        },
+        {
+          "question": "A2: Have to/don't have to: Select the correct grammatical structure:",
+          "options": [
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+            "Negative adverbial + auxiliary + subject + main verb. Example: Never have I seen ...",
+            "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+            "having + V3; having been + V3; being + V3; while/when + participle clause."
+          ],
+          "answer": "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+          "explanationUz": "To‘g‘ri qoida: I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb."
+        },
+        {
+          "question": "A2: Have to/don't have to: Which option gives the lesson's main pattern?",
+          "options": [
+            "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "recommend/demand/insist + that + subject + base verb; it is essential that + subject + base verb.",
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb."
+          ],
+          "answer": "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+          "explanationUz": "To‘g‘ri qoida: I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb."
         }
       ]
     },
@@ -10404,6 +10855,105 @@
           ],
           "answer": "late",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “late” — mos keladi."
+        },
+        {
+          "question": "A2: Should/shouldn't: Which grammatical pattern matches this lesson?",
+          "options": [
+            "Present Simple: subject + base verb(-s). Present Continuous: subject + am/is/are + verb-ing.",
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "Wh-word + do/does + subject + base verb? Example: Where do you live?"
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Choose the correct structure for this topic:",
+          "options": [
+            "Present Perfect: have/has + V3. Past Simple: V2; use with a finished past time.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "Determiner + adjective + noun; subject + be + adjective.",
+            "too + adjective/adverb; adjective/adverb + enough; enough + noun; too + adjective + to-infinitive."
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Select the rule that describes the lesson:",
+          "options": [
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "short adjective + -er + than; more + long adjective + than; irregular: good→better, bad→worse.",
+            "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+            "Present: am/is/are + V3. Past: was/were + V3."
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Which form should a learner use here?",
+          "options": [
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+            "If + Past Simple, would + base verb. Example: If I had time, I would travel.",
+            "Subject + will have + V3.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Identify the correct grammar pattern:",
+          "options": [
+            "make/let + object + base verb; help + object + (to) base verb.",
+            "Negative adverbial + auxiliary + subject + main verb. Example: Never have I seen ...",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "Subject + will be + verb-ing. Negative: won't be + verb-ing. Question: Will + subject + be + verb-ing?"
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Which structure is taught in this lesson?",
+          "options": [
+            "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "must/may/might/could/can't + base verb or be + adjective/noun.",
+            "Present Perfect → Past Perfect; will → would; can → could; today → that day; tomorrow → the next day."
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Choose the accurate rule:",
+          "options": [
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "modal + be + V3; past: modal + have been + V3.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "It's time + Past Simple; would rather + subject + Past Simple; wish/if only + Past Perfect."
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Select the correct grammatical structure:",
+          "options": [
+            "must/can't + base verb; may/might/could + base verb; be likely/unlikely to + verb.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "verb + object + to-infinitive; verb + preposition + gerund; verb + that-clause.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
+        },
+        {
+          "question": "A2: Should/shouldn't: Which option gives the lesson's main pattern?",
+          "options": [
+            "reference + lexical chains + logical connectors + consistent topic progression.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "Ellipsis: omit recoverable words. Substitution: so/not/do/one(s)/that/those + context."
+          ],
+          "answer": "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+          "explanationUz": "To‘g‘ri qoida: subject + should/shouldn't + base verb; question: Should + subject + base verb?"
         }
       ]
     },
@@ -11066,6 +11616,94 @@
           ],
           "answer": "learning",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “learning” — mos keladi."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Choose the correct structure for this topic:",
+          "options": [
+            "will + base verb; be going to + base verb; am/is/are + verb-ing; Present Simple for timetables.",
+            "Subject + had been + verb-ing.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "If + Present Simple, will + base verb. Example: If it rains, we will stay home."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Select the rule that describes the lesson:",
+          "options": [
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "Past time setting + subject + would + base verb.",
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Which form should a learner use here?",
+          "options": [
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "noun, who/which + extra information, main clause.",
+            "have/get + object + V3; have + person + base verb; get + person + to + verb.",
+            "much/far + comparative; the + comparative ..., the + comparative ...; more and more + adjective."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Identify the correct grammar pattern:",
+          "options": [
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+            "past → present: if + Past Perfect, would/could + base verb; present → past: if + Past Simple, would/could have + V3.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Which structure is taught in this lesson?",
+          "options": [
+            "verb/adjective → noun (decide→decision; effective→effectiveness; analyse→analysis).",
+            "to read, to write and to analyse; both + noun + and + noun; not only + clause + but also + clause.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "modal + have + V3."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Choose the accurate rule:",
+          "options": [
+            "modal + base verb; modal + have + V3; semi-modal expressions such as be supposed to, be bound to.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "fronted negative/restrictive phrase + auxiliary + subject + verb.",
+            "sentence; however/nevertheless, sentence. Consequently, sentence. In contrast, sentence."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Select the correct grammatical structure:",
+          "options": [
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "preposition + which/whom; whose + noun; whereby + clause; noun + in which/at which...",
+            "omit repeated/recoverable material while retaining a clear parallel structure.",
+            "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+        },
+        {
+          "question": "A2: Gerund and infinitive basics: Which option gives the lesson's main pattern?",
+          "options": [
+            "Should + subject + base verb; Were + subject + to-infinitive; Had + subject + V3.",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "There is + singular/uncountable; There are + plural. Questions: Is there…? Are there…?",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
+          ],
+          "answer": "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+          "explanationUz": "To‘g‘ri qoida: verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do."
         }
       ]
     },
@@ -11272,6 +11910,50 @@
           ],
           "answer": "teacher",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “teacher” — mos keladi."
+        },
+        {
+          "question": "A2: Object + infinitive: Which structure is taught in this lesson?",
+          "options": [
+            "Should + subject + base verb; Were + subject + to-infinitive; Had + subject + V3.",
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+            "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+            "having + V3; having been + V3; being + V3; while/when + participle clause."
+          ],
+          "answer": "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+          "explanationUz": "To‘g‘ri qoida: verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)"
+        },
+        {
+          "question": "A2: Object + infinitive: Choose the accurate rule:",
+          "options": [
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "recommend/demand/insist + that + subject + base verb; it is essential that + subject + base verb.",
+            "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis."
+          ],
+          "answer": "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+          "explanationUz": "To‘g‘ri qoida: verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)"
+        },
+        {
+          "question": "A2: Object + infinitive: Select the correct grammatical structure:",
+          "options": [
+            "adjective/noun/verb + preposition + noun/pronoun/gerund.",
+            "that/whether/wh-word + clause; fused relative: what/whatever/whoever + clause.",
+            "a + consonant sound; an + vowel sound. a book, an apple, an hour.",
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)"
+          ],
+          "answer": "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+          "explanationUz": "To‘g‘ri qoida: verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)"
+        },
+        {
+          "question": "A2: Object + infinitive: Which option gives the lesson's main pattern?",
+          "options": [
+            "my, your, his, her, its, our, their + noun.",
+            "Base verb + ... . Negative: Don't + base verb + ... . Polite form: Please + imperative.",
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+            "if it weren't for + noun; had it not been for + noun; as if/as though + past or past perfect; suppose + clause."
+          ],
+          "answer": "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+          "explanationUz": "To‘g‘ri qoida: verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)"
         }
       ]
     },
@@ -12018,6 +12700,50 @@
           ],
           "answer": "listened",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “listened” — mos keladi."
+        },
+        {
+          "question": "A2: When/while/before/after: Which structure is taught in this lesson?",
+          "options": [
+            "passive + optional by-phrase; be/get + V3; be + preposition + V3.",
+            "mine, yours, his, hers, ours, theirs.",
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+          ],
+          "answer": "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+          "explanationUz": "To‘g‘ri qoida: when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will."
+        },
+        {
+          "question": "A2: When/while/before/after: Choose the accurate rule:",
+          "options": [
+            "Do/Does + subject + verb? / Am-Is-Are + subject ...? / Can + subject + verb?",
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+            "past form for politeness/distance; historical present for vivid narrative; present simple for headlines/commentary.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun."
+          ],
+          "answer": "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+          "explanationUz": "To‘g‘ri qoida: when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will."
+        },
+        {
+          "question": "A2: When/while/before/after: Select the correct grammatical structure:",
+          "options": [
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Do/Does + subject + base verb + ...? Short answers: Yes, I do. / No, she doesn't.",
+            "Subject + am/is/are + verb-ing. Negative: am not/isn't/aren't + verb-ing. Question: Am/Is/Are + subject + verb-ing?"
+          ],
+          "answer": "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+          "explanationUz": "To‘g‘ri qoida: when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will."
+        },
+        {
+          "question": "A2: When/while/before/after: Which option gives the lesson's main pattern?",
+          "options": [
+            "I/You/We/They + base verb. He/She/It + verb-s/es. Example: I work; she works.",
+            "many + plural countable noun; much + uncountable noun; a lot of + either type.",
+            "the + short adjective-est; the most + long adjective; irregular: the best/the worst.",
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will."
+          ],
+          "answer": "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+          "explanationUz": "To‘g‘ri qoida: when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will."
         }
       ]
     },
@@ -12474,6 +13200,50 @@
           ],
           "answer": "carefully",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “carefully” — mos keladi."
+        },
+        {
+          "question": "A2: Adverbs of manner: Which structure is taught in this lesson?",
+          "options": [
+            "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+            "that/whether/wh-word + clause; fused relative: what/whatever/whoever + clause.",
+            "a + consonant sound; an + vowel sound. a book, an apple, an hour.",
+            "like/love/hate + noun OR like/love/hate + verb-ing"
+          ],
+          "answer": "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+          "explanationUz": "To‘g‘ri qoida: verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast."
+        },
+        {
+          "question": "A2: Adverbs of manner: Choose the accurate rule:",
+          "options": [
+            "my, your, his, her, its, our, their + noun.",
+            "Base verb + ... . Negative: Don't + base verb + ... . Polite form: Please + imperative.",
+            "Affirmative: subject + irregular past form. Negative: subject + didn't + base verb. Question: Did + subject + base verb?",
+            "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast."
+          ],
+          "answer": "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+          "explanationUz": "To‘g‘ri qoida: verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast."
+        },
+        {
+          "question": "A2: Adverbs of manner: Select the correct grammatical structure:",
+          "options": [
+            "Present Simple: subject + base verb(-s). Present Continuous: subject + am/is/are + verb-ing.",
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+            "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+            "Wh-word + do/does + subject + base verb? Example: Where do you live?"
+          ],
+          "answer": "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+          "explanationUz": "To‘g‘ri qoida: verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast."
+        },
+        {
+          "question": "A2: Adverbs of manner: Which option gives the lesson's main pattern?",
+          "options": [
+            "Present Perfect: have/has + V3. Past Simple: V2; use with a finished past time.",
+            "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+            "Determiner + adjective + noun; subject + be + adjective.",
+            "too + adjective/adverb; adjective/adverb + enough; enough + noun; too + adjective + to-infinitive."
+          ],
+          "answer": "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
+          "explanationUz": "To‘g‘ri qoida: verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast."
         }
       ]
     },
@@ -13466,6 +14236,94 @@
           ],
           "answer": "arrived",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “arrived” — mos keladi."
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Choose the correct structure for this topic:",
+          "options": [
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+            "to read, to write and to analyse; both + noun + and + noun; not only + clause + but also + clause.",
+            "past form for politeness/distance; historical present for vivid narrative; present simple for headlines/commentary.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun."
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Select the rule that describes the lesson:",
+          "options": [
+            "modal + base verb; modal + have + V3; semi-modal expressions such as be supposed to, be bound to.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Do/Does + subject + base verb + ...? Short answers: Yes, I do. / No, she doesn't.",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Which form should a learner use here?",
+          "options": [
+            "I/You/We/They + base verb. He/She/It + verb-s/es. Example: I work; she works.",
+            "many + plural countable noun; much + uncountable noun; a lot of + either type.",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+            "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit."
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Identify the correct grammar pattern:",
+          "options": [
+            "Subject + am/is/are + verb-ing + future time expression.",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+            "There is + singular/uncountable; There are + plural. Questions: Is there…? Are there…?",
+            "a/an + singular countable noun; number + plural countable noun; some/much + uncountable noun."
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Which structure is taught in this lesson?",
+          "options": [
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+            "Subject + be + preposition of place + noun. Example: The keys are on the table.",
+            "Subject + am/is/are + going to + base verb. Negative: isn't/aren't/am not going to. Question: Am/Is/Are + subject + going to ...?",
+            "If + Present Simple, Present Simple. Example: If you heat ice, it melts."
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Choose the accurate rule:",
+          "options": [
+            "I/He/She/It + was + verb-ing. You/We/They + were + verb-ing. Negative: wasn't/weren't + verb-ing.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "Past time setting + subject + would + base verb.",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Select the correct grammatical structure:",
+          "options": [
+            "Subject + had + V3. Negative: hadn't + V3. Question: Had + subject + V3?",
+            "noun, who/which + extra information, main clause.",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+            "Past general ability: subject + could + base verb. Polite request: Could + subject + base verb ...?"
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+        },
+        {
+          "question": "B1: Present perfect with just/already/yet: Which option gives the lesson's main pattern?",
+          "options": [
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+            "Have/Has + subject + ever + V3? Subject + have/has + never + V3.",
+            "told/asked/ordered + object + to + base verb; negative: + not to + base verb."
+          ],
+          "answer": "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?",
+          "explanationUz": "To‘g‘ri qoida: have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
         }
       ]
     },
@@ -14234,6 +15092,28 @@
           ],
           "answer": "tennis",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “tennis” — mos keladi."
+        },
+        {
+          "question": "B1: Used to: Select the correct grammatical structure:",
+          "options": [
+            "Subject + have/has been + V3.",
+            "Past condition → present result: If + had V3, would + base verb. Present condition → past result: If + Past Simple, would have + V3.",
+            "active: noun + verb-ing; passive: noun + V3; selected cases: noun + to-infinitive.",
+            "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?"
+          ],
+          "answer": "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?",
+          "explanationUz": "To‘g‘ri qoida: Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?"
+        },
+        {
+          "question": "B1: Used to: Which option gives the lesson's main pattern?",
+          "options": [
+            "having + V3; passive: having been + V3.",
+            "Fronted object/complement + subject + verb, where appropriate.",
+            "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?",
+            "Subject + will have been + verb-ing + duration."
+          ],
+          "answer": "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?",
+          "explanationUz": "To‘g‘ri qoida: Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?"
         }
       ]
     },
@@ -15973,6 +16853,61 @@
           ],
           "answer": "schools",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “schools” — mos keladi."
+        },
+        {
+          "question": "B1: Present perfect passive: Identify the correct grammar pattern:",
+          "options": [
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+            "past → present: if + Past Perfect, would/could + base verb; present → past: if + Past Simple, would/could have + V3.",
+            "Subject + have/has been + V3."
+          ],
+          "answer": "Subject + have/has been + V3.",
+          "explanationUz": "To‘g‘ri qoida: Subject + have/has been + V3."
+        },
+        {
+          "question": "B1: Present perfect passive: Which structure is taught in this lesson?",
+          "options": [
+            "verb/adjective → noun (decide→decision; effective→effectiveness; analyse→analysis).",
+            "to read, to write and to analyse; both + noun + and + noun; not only + clause + but also + clause.",
+            "Subject + have/has been + V3.",
+            "modal + have + V3."
+          ],
+          "answer": "Subject + have/has been + V3.",
+          "explanationUz": "To‘g‘ri qoida: Subject + have/has been + V3."
+        },
+        {
+          "question": "B1: Present perfect passive: Choose the accurate rule:",
+          "options": [
+            "modal + base verb; modal + have + V3; semi-modal expressions such as be supposed to, be bound to.",
+            "Subject + have/has been + V3.",
+            "fronted negative/restrictive phrase + auxiliary + subject + verb.",
+            "sentence; however/nevertheless, sentence. Consequently, sentence. In contrast, sentence."
+          ],
+          "answer": "Subject + have/has been + V3.",
+          "explanationUz": "To‘g‘ri qoida: Subject + have/has been + V3."
+        },
+        {
+          "question": "B1: Present perfect passive: Select the correct grammatical structure:",
+          "options": [
+            "Subject + have/has been + V3.",
+            "preposition + which/whom; whose + noun; whereby + clause; noun + in which/at which...",
+            "omit repeated/recoverable material while retaining a clear parallel structure.",
+            "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit."
+          ],
+          "answer": "Subject + have/has been + V3.",
+          "explanationUz": "To‘g‘ri qoida: Subject + have/has been + V3."
+        },
+        {
+          "question": "B1: Present perfect passive: Which option gives the lesson's main pattern?",
+          "options": [
+            "Should + subject + base verb; Were + subject + to-infinitive; Had + subject + V3.",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "There is + singular/uncountable; There are + plural. Questions: Is there…? Are there…?",
+            "Subject + have/has been + V3."
+          ],
+          "answer": "Subject + have/has been + V3.",
+          "explanationUz": "To‘g‘ri qoida: Subject + have/has been + V3."
         }
       ]
     },
@@ -16385,6 +17320,94 @@
           ],
           "answer": "called",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “called” — mos keladi."
+        },
+        {
+          "question": "B1: Reported questions: Choose the correct structure for this topic:",
+          "options": [
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+            "will + base verb; be going to + base verb; am/is/are + verb-ing; Present Simple for timetables.",
+            "Subject + will have + V3.",
+            "to have + V3; modal + have + V3."
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+        },
+        {
+          "question": "B1: Reported questions: Select the rule that describes the lesson:",
+          "options": [
+            "make/let + object + base verb; help + object + (to) base verb.",
+            "Negative adverbial + auxiliary + subject + main verb. Example: Never have I seen ...",
+            "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+        },
+        {
+          "question": "B1: Reported questions: Which form should a learner use here?",
+          "options": [
+            "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+            "Present Perfect → Past Perfect; will → would; can → could; today → that day; tomorrow → the next day."
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+        },
+        {
+          "question": "B1: Reported questions: Identify the correct grammar pattern:",
+          "options": [
+            "adjective/noun/verb + preposition + noun/pronoun/gerund.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "It's time + Past Simple; would rather + subject + Past Simple; wish/if only + Past Perfect."
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+        },
+        {
+          "question": "B1: Reported questions: Which structure is taught in this lesson?",
+          "options": [
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "verb + object + to-infinitive; verb + preposition + gerund; verb + that-clause.",
+            "if it weren't for + noun; had it not been for + noun; as if/as though + past or past perfect; suppose + clause."
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+        },
+        {
+          "question": "B1: Reported questions: Choose the accurate rule:",
+          "options": [
+            "reference + lexical chains + logical connectors + consistent topic progression.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+        },
+        {
+          "question": "B1: Reported questions: Select the correct grammatical structure:",
+          "options": [
+            "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+            "Subject + don't/doesn't + base verb + ...",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+            "independent clause + coordinator + independent clause; main clause + subordinate clause(s)."
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+        },
+        {
+          "question": "B1: Reported questions: Which option gives the lesson's main pattern?",
+          "options": [
+            "Affirmative: some + plural/uncountable noun. Negative/question: any + plural/uncountable noun. Offer: Would you like some ...?",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+            "thematic progression + lexical chains + reference/substitution + logical connectors.",
+            "I/You/We/They have got + noun. He/She/It has got + noun. Negative: haven't got / hasn't got. Question: Have/Has + subject + got ...?"
+          ],
+          "answer": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
+          "explanationUz": "To‘g‘ri qoida: asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
         }
       ]
     },
@@ -17569,6 +18592,72 @@
           ],
           "answer": "have",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “have” — mos keladi."
+        },
+        {
+          "question": "B1: Modals of obligation and advice: Which form should a learner use here?",
+          "options": [
+            "my, your, his, her, its, our, their + noun.",
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+            "verb + object + to-infinitive; verb + preposition + gerund; verb + that-clause.",
+            "if it weren't for + noun; had it not been for + noun; as if/as though + past or past perfect; suppose + clause."
+          ],
+          "answer": "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+          "explanationUz": "To‘g‘ri qoida: must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
+        },
+        {
+          "question": "B1: Modals of obligation and advice: Identify the correct grammar pattern:",
+          "options": [
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
+            "Wh-word + do/does + subject + base verb? Example: Where do you live?"
+          ],
+          "answer": "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+          "explanationUz": "To‘g‘ri qoida: must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
+        },
+        {
+          "question": "B1: Modals of obligation and advice: Which structure is taught in this lesson?",
+          "options": [
+            "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+            "Subject + don't/doesn't + base verb + ...",
+            "Determiner + adjective + noun; subject + be + adjective.",
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
+          ],
+          "answer": "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+          "explanationUz": "To‘g‘ri qoida: must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
+        },
+        {
+          "question": "B1: Modals of obligation and advice: Choose the accurate rule:",
+          "options": [
+            "Affirmative: some + plural/uncountable noun. Negative/question: any + plural/uncountable noun. Offer: Would you like some ...?",
+            "short adjective + -er + than; more + long adjective + than; irregular: good→better, bad→worse.",
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+            "I/You/We/They have got + noun. He/She/It has got + noun. Negative: haven't got / hasn't got. Question: Have/Has + subject + got ...?"
+          ],
+          "answer": "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+          "explanationUz": "To‘g‘ri qoida: must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
+        },
+        {
+          "question": "B1: Modals of obligation and advice: Select the correct grammatical structure:",
+          "options": [
+            "If + Present Simple, will + base verb. Example: If it rains, we will stay home.",
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+            "at + clock time; on + day/date; in + month/year/season/part of day.",
+            "Subject + will + base verb. Negative: won't + base verb. Question: Will + subject + base verb?"
+          ],
+          "answer": "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+          "explanationUz": "To‘g‘ri qoida: must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
+        },
+        {
+          "question": "B1: Modals of obligation and advice: Which option gives the lesson's main pattern?",
+          "options": [
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+            "Background: was/were + verb-ing. Completed event: Past Simple. Example: I was reading when the phone rang.",
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+            "Past time setting + subject + would + base verb."
+          ],
+          "answer": "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+          "explanationUz": "To‘g‘ri qoida: must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional."
         }
       ]
     },
@@ -19547,6 +20636,28 @@
           ],
           "answer": "She",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “She” — mos keladi."
+        },
+        {
+          "question": "B2: Wish + past perfect: Select the correct grammatical structure:",
+          "options": [
+            "verb/adjective → noun (decide→decision; effective→effectiveness; analyse→analysis).",
+            "wish + subject + had + V3.",
+            "Past condition → present result: If + had V3, would + base verb. Present condition → past result: If + Past Simple, would have + V3.",
+            "modal + have + V3."
+          ],
+          "answer": "wish + subject + had + V3.",
+          "explanationUz": "To‘g‘ri qoida: wish + subject + had + V3."
+        },
+        {
+          "question": "B2: Wish + past perfect: Which option gives the lesson's main pattern?",
+          "options": [
+            "wish + subject + had + V3.",
+            "verb-ing clause; V3 clause; having + V3 clause.",
+            "fronted negative/restrictive phrase + auxiliary + subject + verb.",
+            "sentence; however/nevertheless, sentence. Consequently, sentence. In contrast, sentence."
+          ],
+          "answer": "wish + subject + had + V3.",
+          "explanationUz": "To‘g‘ri qoida: wish + subject + had + V3."
         }
       ]
     },
@@ -19731,6 +20842,72 @@
           ],
           "answer": "he",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “he” — mos keladi."
+        },
+        {
+          "question": "B2: If only: Which form should a learner use here?",
+          "options": [
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "I/you/we/they have to; he/she/it has to. Negative: don't/doesn't have to + base verb.",
+            "Have/Has + subject + ever + V3? Subject + have/has + never + V3.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+          ],
+          "answer": "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+          "explanationUz": "To‘g‘ri qoida: If only + Past Simple / Past Perfect / would + base verb, according to meaning."
+        },
+        {
+          "question": "B2: If only: Identify the correct grammar pattern:",
+          "options": [
+            "Subject + have/has + V3. Negative: haven't/hasn't + V3. Question: Have/Has + subject + V3?",
+            "Subject + have/has been + V3.",
+            "Past condition → present result: If + had V3, would + base verb. Present condition → past result: If + Past Simple, would have + V3.",
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning."
+          ],
+          "answer": "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+          "explanationUz": "To‘g‘ri qoida: If only + Past Simple / Past Perfect / would + base verb, according to meaning."
+        },
+        {
+          "question": "B2: If only: Which structure is taught in this lesson?",
+          "options": [
+            "Subject + will have been + verb-ing + duration.",
+            "verb-ing clause; V3 clause; having + V3 clause.",
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "First: If + Present Simple, will + base verb. Second: If + Past Simple, would + base verb."
+          ],
+          "answer": "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+          "explanationUz": "To‘g‘ri qoida: If only + Past Simple / Past Perfect / would + base verb, according to meaning."
+        },
+        {
+          "question": "B2: If only: Choose the accurate rule:",
+          "options": [
+            "It + be + focus + that/who + clause; What + clause + be + focus.",
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "Subject + had been + verb-ing.",
+            "to have + V3; modal + have + V3."
+          ],
+          "answer": "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+          "explanationUz": "To‘g‘ri qoida: If only + Past Simple / Past Perfect / would + base verb, according to meaning."
+        },
+        {
+          "question": "B2: If only: Select the correct grammatical structure:",
+          "options": [
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "Negative adverbial + auxiliary + subject + main verb. Example: Never have I seen ...",
+            "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+            "having + V3; having been + V3; being + V3; while/when + participle clause."
+          ],
+          "answer": "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+          "explanationUz": "To‘g‘ri qoida: If only + Past Simple / Past Perfect / would + base verb, according to meaning."
+        },
+        {
+          "question": "B2: If only: Which option gives the lesson's main pattern?",
+          "options": [
+            "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "recommend/demand/insist + that + subject + base verb; it is essential that + subject + base verb.",
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning."
+          ],
+          "answer": "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+          "explanationUz": "To‘g‘ri qoida: If only + Past Simple / Past Perfect / would + base verb, according to meaning."
         }
       ]
     },
@@ -19970,6 +21147,17 @@
           ],
           "answer": "have",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “have” — mos keladi."
+        },
+        {
+          "question": "B2: Passive with modals: Which option gives the lesson's main pattern?",
+          "options": [
+            "reference + lexical chains + logical connectors + consistent topic progression.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "modal + be + V3; past: modal + have been + V3.",
+            "Ellipsis: omit recoverable words. Substitution: so/not/do/one(s)/that/those + context."
+          ],
+          "answer": "modal + be + V3; past: modal + have been + V3.",
+          "explanationUz": "To‘g‘ri qoida: modal + be + V3; past: modal + have been + V3."
         }
       ]
     },
@@ -20621,6 +21809,105 @@
           ],
           "answer": "us",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “us” — mos keladi."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Which grammatical pattern matches this lesson?",
+          "options": [
+            "Subject + am/is/are + verb-ing + future time expression.",
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+            "If + Past Simple, would + base verb. Example: If I had time, I would travel.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Choose the correct structure for this topic:",
+          "options": [
+            "Subject + will be + verb-ing. Negative: won't be + verb-ing. Question: Will + subject + be + verb-ing?",
+            "make/let + object + base verb; help + object + (to) base verb.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "If + Present Simple, Present Simple. Example: If you heat ice, it melts."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Select the rule that describes the lesson:",
+          "options": [
+            "Present Perfect → Past Perfect; will → would; can → could; today → that day; tomorrow → the next day.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?",
+            "must/may/might/could/can't + base verb or be + adjective/noun."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Which form should a learner use here?",
+          "options": [
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "noun + who/which/that + clause; object pronoun may be omitted.",
+            "modal + be + V3; past: modal + have been + V3.",
+            "much/far + comparative; the + comparative ..., the + comparative ...; more and more + adjective."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Identify the correct grammar pattern:",
+          "options": [
+            "wish + subject + had + V3.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+            "past → present: if + Past Perfect, would/could + base verb; present → past: if + Past Simple, would/could have + V3.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Which structure is taught in this lesson?",
+          "options": [
+            "verb/adjective → noun (decide→decision; effective→effectiveness; analyse→analysis).",
+            "to read, to write and to analyse; both + noun + and + noun; not only + clause + but also + clause.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "modal + have + V3."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Choose the accurate rule:",
+          "options": [
+            "modal + base verb; modal + have + V3; semi-modal expressions such as be supposed to, be bound to.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "fronted negative/restrictive phrase + auxiliary + subject + verb.",
+            "sentence; however/nevertheless, sentence. Consequently, sentence. In contrast, sentence."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Select the correct grammatical structure:",
+          "options": [
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "preposition + which/whom; whose + noun; whereby + clause; noun + in which/at which...",
+            "omit repeated/recoverable material while retaining a clear parallel structure.",
+            "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+        },
+        {
+          "question": "B2: Reporting verbs patterns: Which option gives the lesson's main pattern?",
+          "options": [
+            "Should + subject + base verb; Were + subject + to-infinitive; Had + subject + V3.",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "There is + singular/uncountable; There are + plural. Questions: Is there…? Are there…?",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
+          ],
+          "answer": "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+          "explanationUz": "To‘g‘ri qoida: admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause."
         }
       ]
     },
@@ -21011,6 +22298,116 @@
           ],
           "answer": "photo",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “photo” — mos keladi."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: undefined",
+          "options": [
+            "Subject + have/has + V3. Negative: haven't/hasn't + V3. Question: Have/Has + subject + V3?",
+            "Subject + have/has been + V3.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "too + adjective/adverb; adjective/adverb + enough; enough + noun; too + adjective + to-infinitive."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Which grammatical pattern matches this lesson?",
+          "options": [
+            "Subject + will have been + verb-ing + duration.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "person + who/that + verb; thing + which/that + clause.",
+            "First: If + Present Simple, will + base verb. Second: If + Past Simple, would + base verb."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Choose the correct structure for this topic:",
+          "options": [
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "will + base verb; be going to + base verb; am/is/are + verb-ing; Present Simple for timetables.",
+            "Subject + had been + verb-ing.",
+            "to have + V3; modal + have + V3."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Select the rule that describes the lesson:",
+          "options": [
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "has/have been + V3; is/are being + V3; modal + have been + V3; to be + V3.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Which form should a learner use here?",
+          "options": [
+            "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "have/get + object + V3; have + person + base verb; get + person + to + verb."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Identify the correct grammar pattern:",
+          "options": [
+            "adjective/noun/verb + preposition + noun/pronoun/gerund.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "It's time + Past Simple; would rather + subject + Past Simple; wish/if only + Past Perfect."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Which structure is taught in this lesson?",
+          "options": [
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "verb + object + to-infinitive; verb + preposition + gerund; verb + that-clause.",
+            "if it weren't for + noun; had it not been for + noun; as if/as though + past or past perfect; suppose + clause."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Choose the accurate rule:",
+          "options": [
+            "reference + lexical chains + logical connectors + consistent topic progression.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Select the correct grammatical structure:",
+          "options": [
+            "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+            "Subject + don't/doesn't + base verb + ...",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "independent clause + coordinator + independent clause; main clause + subordinate clause(s)."
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+        },
+        {
+          "question": "B2: Gerund vs infinitive advanced: Which option gives the lesson's main pattern?",
+          "options": [
+            "Affirmative: some + plural/uncountable noun. Negative/question: any + plural/uncountable noun. Offer: Would you like some ...?",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+            "thematic progression + lexical chains + reference/substitution + logical connectors.",
+            "I/You/We/They have got + noun. He/She/It has got + noun. Negative: haven't got / hasn't got. Question: Have/Has + subject + got ...?"
+          ],
+          "answer": "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern.",
+          "explanationUz": "To‘g‘ri qoida: stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
         }
       ]
     },
@@ -22739,6 +24136,28 @@
           ],
           "answer": "The",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “The” — mos keladi."
+        },
+        {
+          "question": "B2: Articles with abstract nouns: Select the correct grammatical structure:",
+          "options": [
+            "Subject + am/is/are + verb-ing + future time expression.",
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+            "If + Past Simple, would + base verb. Example: If I had time, I would travel.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun."
+          ],
+          "answer": "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+          "explanationUz": "To‘g‘ri qoida: general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun."
+        },
+        {
+          "question": "B2: Articles with abstract nouns: Which option gives the lesson's main pattern?",
+          "options": [
+            "Subject + will be + verb-ing. Negative: won't be + verb-ing. Question: Will + subject + be + verb-ing?",
+            "make/let + object + base verb; help + object + (to) base verb.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+            "If + Present Simple, Present Simple. Example: If you heat ice, it melts."
+          ],
+          "answer": "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+          "explanationUz": "To‘g‘ri qoida: general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun."
         }
       ]
     },
@@ -22890,6 +24309,105 @@
           ],
           "answer": "time",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “time” — mos keladi."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Which grammatical pattern matches this lesson?",
+          "options": [
+            "passive + optional by-phrase; be/get + V3; be + preposition + V3.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "past → present: if + Past Perfect, would/could + base verb; present → past: if + Past Simple, would/could have + V3.",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Choose the correct structure for this topic:",
+          "options": [
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "to read, to write and to analyse; both + noun + and + noun; not only + clause + but also + clause.",
+            "past form for politeness/distance; historical present for vivid narrative; present simple for headlines/commentary.",
+            "me, you, him, her, it, us, them. Subject + verb + object pronoun."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Select the rule that describes the lesson:",
+          "options": [
+            "modal + base verb; modal + have + V3; semi-modal expressions such as be supposed to, be bound to.",
+            "I am; he/she/it is; you/we/they are. Inkor: am not / isn't / aren't. Savol: Am/Is/Are + subject?",
+            "Do/Does + subject + base verb + ...? Short answers: Yes, I do. / No, she doesn't.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Which form should a learner use here?",
+          "options": [
+            "I/You/We/They + base verb. He/She/It + verb-s/es. Example: I work; she works.",
+            "many + plural countable noun; much + uncountable noun; a lot of + either type.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Identify the correct grammar pattern:",
+          "options": [
+            "Subject + am/is/are + verb-ing + future time expression.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "There is + singular/uncountable; There are + plural. Questions: Is there…? Are there…?",
+            "a/an + singular countable noun; number + plural countable noun; some/much + uncountable noun."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Which structure is taught in this lesson?",
+          "options": [
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "Subject + be + preposition of place + noun. Example: The keys are on the table.",
+            "Subject + am/is/are + going to + base verb. Negative: isn't/aren't/am not going to. Question: Am/Is/Are + subject + going to ...?",
+            "If + Present Simple, Present Simple. Example: If you heat ice, it melts."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Choose the accurate rule:",
+          "options": [
+            "I/He/She/It + was + verb-ing. You/We/They + were + verb-ing. Negative: wasn't/weren't + verb-ing.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Select the correct grammatical structure:",
+          "options": [
+            "Subject + have/has been + verb-ing.",
+            "noun + who/which/that + clause; object pronoun may be omitted.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "Past general ability: subject + could + base verb. Polite request: Could + subject + base verb ...?"
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
+        },
+        {
+          "question": "B2: Determiners and quantifiers: Which option gives the lesson's main pattern?",
+          "options": [
+            "wish + subject + had + V3.",
+            "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+            "Have/Has + subject + ever + V3? Subject + have/has + never + V3.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+          ],
+          "answer": "each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable.",
+          "explanationUz": "To‘g‘ri qoida: each/every + singular noun; both/all + plural; few/a few + plural countable; little/a little + uncountable."
         }
       ]
     },
@@ -23574,6 +25092,72 @@
           ],
           "answer": "was",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “was” — mos keladi."
+        },
+        {
+          "question": "B2: Purpose and result clauses: Which form should a learner use here?",
+          "options": [
+            "Subject + frequency adverb + main verb. With be: Subject + am/is/are + frequency adverb.",
+            "Background: was/were + verb-ing. Completed event: Past Simple. Example: I was reading when the phone rang.",
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
+          ],
+          "answer": "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+          "explanationUz": "To‘g‘ri qoida: purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
+        },
+        {
+          "question": "B2: Purpose and result clauses: Identify the correct grammar pattern:",
+          "options": [
+            "main clause + to/in order to/so as to + base verb.",
+            "Subject + had + V3. Negative: hadn't + V3. Question: Had + subject + V3?",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+            "Negative: subject + didn't + base verb. Question: Did + subject + base verb? Short answer: Yes, I did. / No, I didn't."
+          ],
+          "answer": "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+          "explanationUz": "To‘g‘ri qoida: purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
+        },
+        {
+          "question": "B2: Purpose and result clauses: Which structure is taught in this lesson?",
+          "options": [
+            "told/asked/ordered + object + to + base verb; negative: + not to + base verb.",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+          ],
+          "answer": "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+          "explanationUz": "To‘g‘ri qoida: purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
+        },
+        {
+          "question": "B2: Purpose and result clauses: Choose the accurate rule:",
+          "options": [
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+            "Present Perfect: have/has + V3. Past Simple: V2; use with a finished past time.",
+            "said (that) + reported clause; told + object + reported clause.",
+            "wish + subject + Past Simple; wish + were for unreal present states."
+          ],
+          "answer": "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+          "explanationUz": "To‘g‘ri qoida: purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
+        },
+        {
+          "question": "B2: Purpose and result clauses: Select the correct grammatical structure:",
+          "options": [
+            "Present: am/is/are + V3. Past: was/were + V3.",
+            "If + had + V3, would have + V3.",
+            "verb-ing clause; V3 clause; having + V3 clause.",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
+          ],
+          "answer": "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+          "explanationUz": "To‘g‘ri qoida: purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
+        },
+        {
+          "question": "B2: Purpose and result clauses: Which option gives the lesson's main pattern?",
+          "options": [
+            "to have + V3; modal + have + V3.",
+            "Fronted object/complement + subject + verb, where appropriate.",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+            "Subject + will have + V3."
+          ],
+          "answer": "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+          "explanationUz": "To‘g‘ri qoida: purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that."
         }
       ]
     },
@@ -24541,6 +26125,39 @@
           ],
           "answer": "more",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “more” — mos keladi."
+        },
+        {
+          "question": "C1: Fronting and emphasis: Choose the accurate rule:",
+          "options": [
+            "Fronted object/complement + subject + verb, where appropriate.",
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+            "It's time + Past Simple; would rather + subject + Past Simple; wish/if only + Past Perfect."
+          ],
+          "answer": "Fronted object/complement + subject + verb, where appropriate.",
+          "explanationUz": "To‘g‘ri qoida: Fronted object/complement + subject + verb, where appropriate."
+        },
+        {
+          "question": "C1: Fronting and emphasis: Select the correct grammatical structure:",
+          "options": [
+            "modal + have + V3.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "verb + object + to-infinitive; verb + preposition + gerund; verb + that-clause.",
+            "Fronted object/complement + subject + verb, where appropriate."
+          ],
+          "answer": "Fronted object/complement + subject + verb, where appropriate.",
+          "explanationUz": "To‘g‘ri qoida: Fronted object/complement + subject + verb, where appropriate."
+        },
+        {
+          "question": "C1: Fronting and emphasis: Which option gives the lesson's main pattern?",
+          "options": [
+            "reference + lexical chains + logical connectors + consistent topic progression.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "Fronted object/complement + subject + verb, where appropriate.",
+            "Ellipsis: omit recoverable words. Substitution: so/not/do/one(s)/that/those + context."
+          ],
+          "answer": "Fronted object/complement + subject + verb, where appropriate.",
+          "explanationUz": "To‘g‘ri qoida: Fronted object/complement + subject + verb, where appropriate."
         }
       ]
     },
@@ -25486,6 +27103,61 @@
           ],
           "answer": "information",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “information” — mos keladi."
+        },
+        {
+          "question": "C1: Advanced conditionals: Identify the correct grammar pattern:",
+          "options": [
+            "It + passive reporting verb + that-clause; subject + passive reporting verb + to-infinitive/to have + V3.",
+            "preposition + which/whom; whose + noun; whereby + clause; noun + in which/at which...",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+          ],
+          "answer": "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+          "explanationUz": "To‘g‘ri qoida: Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause."
+        },
+        {
+          "question": "C1: Advanced conditionals: Which structure is taught in this lesson?",
+          "options": [
+            "Should + subject + base verb; Were + subject + to-infinitive; Had + subject + V3.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+            "having + V3; having been + V3; being + V3; while/when + participle clause."
+          ],
+          "answer": "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+          "explanationUz": "To‘g‘ri qoida: Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause."
+        },
+        {
+          "question": "C1: Advanced conditionals: Choose the accurate rule:",
+          "options": [
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "modal + have + V3; needn't have + V3; should/ought to have + V3.",
+            "recommend/demand/insist + that + subject + base verb; it is essential that + subject + base verb.",
+            "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis."
+          ],
+          "answer": "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+          "explanationUz": "To‘g‘ri qoida: Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause."
+        },
+        {
+          "question": "C1: Advanced conditionals: Select the correct grammatical structure:",
+          "options": [
+            "adjective/noun/verb + preposition + noun/pronoun/gerund.",
+            "that/whether/wh-word + clause; fused relative: what/whatever/whoever + clause.",
+            "a + consonant sound; an + vowel sound. a book, an apple, an hour.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause."
+          ],
+          "answer": "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+          "explanationUz": "To‘g‘ri qoida: Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause."
+        },
+        {
+          "question": "C1: Advanced conditionals: Which option gives the lesson's main pattern?",
+          "options": [
+            "my, your, his, her, its, our, their + noun.",
+            "Base verb + ... . Negative: Don't + base verb + ... . Polite form: Please + imperative.",
+            "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+            "if it weren't for + noun; had it not been for + noun; as if/as though + past or past perfect; suppose + clause."
+          ],
+          "answer": "Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause.",
+          "explanationUz": "To‘g‘ri qoida: Should + subject + verb; Were + subject + to-infinitive; Had + subject + V3; provided/as long as/unless + clause."
         }
       ]
     },
@@ -28909,6 +30581,83 @@
           ],
           "answer": "Kingdom",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “Kingdom” — mos keladi."
+        },
+        {
+          "question": "C1: Advanced article usage: Select the rule that describes the lesson:",
+          "options": [
+            "Subject + am/is/are + verb-ing + future time expression.",
+            "when/while/before/after + clause. Future time clause: when + Present Simple, main clause + will.",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+            "a/an + singular countable noun; number + plural countable noun; some/much + uncountable noun."
+          ],
+          "answer": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+          "explanationUz": "To‘g‘ri qoida: the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+        },
+        {
+          "question": "C1: Advanced article usage: Which form should a learner use here?",
+          "options": [
+            "Subject + will be + verb-ing. Negative: won't be + verb-ing. Question: Will + subject + be + verb-ing?",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+            "Subject + am/is/are + going to + base verb. Negative: isn't/aren't/am not going to. Question: Am/Is/Are + subject + going to ...?",
+            "If + Present Simple, Present Simple. Example: If you heat ice, it melts."
+          ],
+          "answer": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+          "explanationUz": "To‘g‘ri qoida: the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+        },
+        {
+          "question": "C1: Advanced article usage: Identify the correct grammar pattern:",
+          "options": [
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "Affirmative: used to + base verb. Negative: didn't use to + base verb. Question: Did + subject + use to + base verb?",
+            "must/may/might/could/can't + base verb or be + adjective/noun."
+          ],
+          "answer": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+          "explanationUz": "To‘g‘ri qoida: the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+        },
+        {
+          "question": "C1: Advanced article usage: Which structure is taught in this lesson?",
+          "options": [
+            "Subject + have/has been + verb-ing.",
+            "noun + who/which/that + clause; object pronoun may be omitted.",
+            "modal + be + V3; past: modal + have been + V3.",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+          ],
+          "answer": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+          "explanationUz": "To‘g‘ri qoida: the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+        },
+        {
+          "question": "C1: Advanced article usage: Choose the accurate rule:",
+          "options": [
+            "wish + subject + had + V3.",
+            "must/can't + base verb; may/might/could + base verb; be likely/unlikely to + verb.",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+            "asked + if/whether + subject + verb; asked + Wh-word + subject + verb."
+          ],
+          "answer": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+          "explanationUz": "To‘g‘ri qoida: the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+        },
+        {
+          "question": "C1: Advanced article usage: Select the correct grammatical structure:",
+          "options": [
+            "Ellipsis: omit recoverable words. Substitution: so/not/do/one(s)/that/those + context.",
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+            "Past condition → present result: If + had V3, would + base verb. Present condition → past result: If + Past Simple, would have + V3.",
+            "active: noun + verb-ing; passive: noun + V3; selected cases: noun + to-infinitive."
+          ],
+          "answer": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+          "explanationUz": "To‘g‘ri qoida: the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
+        },
+        {
+          "question": "C1: Advanced article usage: Which option gives the lesson's main pattern?",
+          "options": [
+            "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+            "having + V3; passive: having been + V3.",
+            "Fronted object/complement + subject + verb, where appropriate.",
+            "noun phrase + appositive noun phrase; non-defining apposition uses commas."
+          ],
+          "answer": "the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference.",
+          "explanationUz": "To‘g‘ri qoida: the + rivers/seas/oceans/mountain ranges; no article + most cities/languages/individual peaks; the + specific reference."
         }
       ]
     },
@@ -30648,6 +32397,17 @@
           ],
           "answer": "first",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “first” — mos keladi."
+        },
+        {
+          "question": "C2: Advanced ellipsis: Which option gives the lesson's main pattern?",
+          "options": [
+            "Affirmative: some + plural/uncountable noun. Negative/question: any + plural/uncountable noun. Offer: Would you like some ...?",
+            "omit repeated/recoverable material while retaining a clear parallel structure.",
+            "thematic progression + lexical chains + reference/substitution + logical connectors.",
+            "I/You/We/They have got + noun. He/She/It has got + noun. Negative: haven't got / hasn't got. Question: Have/Has + subject + got ...?"
+          ],
+          "answer": "omit repeated/recoverable material while retaining a clear parallel structure.",
+          "explanationUz": "To‘g‘ri qoida: omit repeated/recoverable material while retaining a clear parallel structure."
         }
       ]
     },
@@ -31387,6 +33147,17 @@
           ],
           "answer": "years",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “years” — mos keladi."
+        },
+        {
+          "question": "C2: Nuanced tense and aspect choices: Which option gives the lesson's main pattern?",
+          "options": [
+            "I/He/She/It + was + verb-ing. You/We/They + were + verb-ing. Negative: wasn't/weren't + verb-ing.",
+            "verb + gerund: enjoy doing, avoid doing. Verb + infinitive: want to do, decide to do.",
+            "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+            "like/love/hate + noun OR like/love/hate + verb-ing"
+          ],
+          "answer": "choose tense + aspect according to time reference, completion, duration and viewpoint.",
+          "explanationUz": "To‘g‘ri qoida: choose tense + aspect according to time reference, completion, duration and viewpoint."
         }
       ]
     },
@@ -32854,6 +34625,39 @@
           ],
           "answer": "consider",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “consider” — mos keladi."
+        },
+        {
+          "question": "C2: Stylistic word order: Choose the accurate rule:",
+          "options": [
+            "Subject + have/has + V3. Negative: haven't/hasn't + V3. Question: Have/Has + subject + V3?",
+            "Subject + have/has been + V3.",
+            "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis.",
+            "too + adjective/adverb; adjective/adverb + enough; enough + noun; too + adjective + to-infinitive."
+          ],
+          "answer": "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis.",
+          "explanationUz": "To‘g‘ri qoida: theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis."
+        },
+        {
+          "question": "C2: Stylistic word order: Select the correct grammatical structure:",
+          "options": [
+            "Subject + will have been + verb-ing + duration.",
+            "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis.",
+            "person + who/that + verb; thing + which/that + clause.",
+            "First: If + Present Simple, will + base verb. Second: If + Past Simple, would + base verb."
+          ],
+          "answer": "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis.",
+          "explanationUz": "To‘g‘ri qoida: theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis."
+        },
+        {
+          "question": "C2: Stylistic word order: Which option gives the lesson's main pattern?",
+          "options": [
+            "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis.",
+            "will + base verb; be going to + base verb; am/is/are + verb-ing; Present Simple for timetables.",
+            "Subject + had been + verb-ing.",
+            "stop/remember/forget/regret/try + gerund or infinitive, with meaning depending on the pattern."
+          ],
+          "answer": "theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis.",
+          "explanationUz": "To‘g‘ri qoida: theme before rheme; end-focus for new information; extraposition with it; fronting/inversion for emphasis."
         }
       ]
     },
@@ -33070,6 +34874,39 @@
           ],
           "answer": "indicate",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “indicate” — mos keladi."
+        },
+        {
+          "question": "C2: Register and grammar choices: Choose the accurate rule:",
+          "options": [
+            "must/have to + base verb; should + base verb; mustn't = prohibited; don't have to = optional.",
+            "choose grammar and vocabulary according to formality, audience and communicative purpose.",
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+            "Past time setting + subject + would + base verb."
+          ],
+          "answer": "choose grammar and vocabulary according to formality, audience and communicative purpose.",
+          "explanationUz": "To‘g‘ri qoida: choose grammar and vocabulary according to formality, audience and communicative purpose."
+        },
+        {
+          "question": "C2: Register and grammar choices: Select the correct grammatical structure:",
+          "options": [
+            "choose grammar and vocabulary according to formality, audience and communicative purpose.",
+            "Subject + had + V3. Negative: hadn't + V3. Question: Had + subject + V3?",
+            "noun, who/which + extra information, main clause.",
+            "have/get + object + V3; have + person + base verb; get + person + to + verb."
+          ],
+          "answer": "choose grammar and vocabulary according to formality, audience and communicative purpose.",
+          "explanationUz": "To‘g‘ri qoida: choose grammar and vocabulary according to formality, audience and communicative purpose."
+        },
+        {
+          "question": "C2: Register and grammar choices: Which option gives the lesson's main pattern?",
+          "options": [
+            "told/asked/ordered + object + to + base verb; negative: + not to + base verb.",
+            "If only + Past Simple / Past Perfect / would + base verb, according to meaning.",
+            "general abstract noun: no article; specific reference: the + noun; countable instance: a/an + noun.",
+            "choose grammar and vocabulary according to formality, audience and communicative purpose."
+          ],
+          "answer": "choose grammar and vocabulary according to formality, audience and communicative purpose.",
+          "explanationUz": "To‘g‘ri qoida: choose grammar and vocabulary according to formality, audience and communicative purpose."
         }
       ],
       "whenToUse": "Rasmiy xat, akademik matn, kundalik suhbat yoki do‘stona yozishmada auditoriya va vaziyatga mos grammatik shaklni tanlash kerak bo‘lganda."
@@ -33254,6 +35091,72 @@
           ],
           "answer": "to",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “to” — mos keladi."
+        },
+        {
+          "question": "C2: Spoken grammar and discourse: Which form should a learner use here?",
+          "options": [
+            "Subject + frequency adverb + main verb. With be: Subject + am/is/are + frequency adverb.",
+            "Background: was/were + verb-ing. Completed event: Past Simple. Example: I was reading when the phone rang.",
+            "verb + object + to + base verb: I want you to listen. (Compare make/let + object + base verb.)",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
+          ],
+          "answer": "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+          "explanationUz": "To‘g‘ri qoida: discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
+        },
+        {
+          "question": "C2: Spoken grammar and discourse: Identify the correct grammar pattern:",
+          "options": [
+            "main clause + to/in order to/so as to + base verb.",
+            "Subject + had + V3. Negative: hadn't + V3. Question: Had + subject + V3?",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "Negative: subject + didn't + base verb. Question: Did + subject + base verb? Short answer: Yes, I did. / No, I didn't."
+          ],
+          "answer": "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+          "explanationUz": "To‘g‘ri qoida: discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
+        },
+        {
+          "question": "C2: Spoken grammar and discourse: Which structure is taught in this lesson?",
+          "options": [
+            "told/asked/ordered + object + to + base verb; negative: + not to + base verb.",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "subject + should/shouldn't + base verb; question: Should + subject + base verb?",
+            "have/has + just/already + V3; haven't/hasn't + V3 + yet; Have/Has + subject + V3 + yet?"
+          ],
+          "answer": "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+          "explanationUz": "To‘g‘ri qoida: discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
+        },
+        {
+          "question": "C2: Spoken grammar and discourse: Choose the accurate rule:",
+          "options": [
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "Present Perfect: have/has + V3. Past Simple: V2; use with a finished past time.",
+            "said (that) + reported clause; told + object + reported clause.",
+            "wish + subject + Past Simple; wish + were for unreal present states."
+          ],
+          "answer": "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+          "explanationUz": "To‘g‘ri qoida: discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
+        },
+        {
+          "question": "C2: Spoken grammar and discourse: Select the correct grammatical structure:",
+          "options": [
+            "Present: am/is/are + V3. Past: was/were + V3.",
+            "If + had + V3, would have + V3.",
+            "verb-ing clause; V3 clause; having + V3 clause.",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
+          ],
+          "answer": "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+          "explanationUz": "To‘g‘ri qoida: discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
+        },
+        {
+          "question": "C2: Spoken grammar and discourse: Which option gives the lesson's main pattern?",
+          "options": [
+            "to have + V3; modal + have + V3.",
+            "It + be + focus + that/who + clause; What + clause + be + focus.",
+            "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+            "Subject + will have + V3."
+          ],
+          "answer": "discourse markers + repair/reformulation + tags + ellipsis + vague expressions.",
+          "explanationUz": "To‘g‘ri qoida: discourse markers + repair/reformulation + tags + ellipsis + vague expressions."
         }
       ],
       "whenToUse": "Tabiiy suhbatni tinglash yoki tuzishda, gapiruvchi fikrini qayta boshlaganda, qisqartirganda yoki suhbatni discourse marker va tag question bilan boshqarganda."
@@ -33743,6 +35646,17 @@
           ],
           "answer": "and",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “and” — mos keladi."
+        },
+        {
+          "question": "C2: Ambiguity and grammatical nuance: Which option gives the lesson's main pattern?",
+          "options": [
+            "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit.",
+            "having + V3; passive: having been + V3.",
+            "Fronted object/complement + subject + verb, where appropriate.",
+            "noun phrase + appositive noun phrase; non-defining apposition uses commas."
+          ],
+          "answer": "identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit.",
+          "explanationUz": "To‘g‘ri qoida: identify ambiguous modifier/reference/scope; restructure to make the intended reading explicit."
         }
       ],
       "whenToUse": "Gap yoki matn ikki xil ma’noda tushunilishi mumkin bo‘lsa, noaniqlik sababini aniqlash va fikrni aniqroq qayta tuzish kerak bo‘lganda."
@@ -33971,6 +35885,28 @@
           ],
           "answer": "data",
           "explanationUz": "Darsdagi namuna gapdan olingan. Ushbu bo‘shliqqa gapning asl grammatik shakli — “data” — mos keladi."
+        },
+        {
+          "question": "C2: Grammar for formal and academic register: Select the correct grammatical structure:",
+          "options": [
+            "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+            "admit/deny + -ing; promise/agree + to-infinitive; advise/warn + object + to-infinitive; suggest + -ing/that-clause.",
+            "purpose: so that + clause / in order to + verb; result: so + adj/adv + that / such + noun phrase + that.",
+            "It seems/appears that...; may/might/could + verb; tend to + verb; be likely to + verb; arguably/to some extent + claim."
+          ],
+          "answer": "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+          "explanationUz": "To‘g‘ri qoida: precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism."
+        },
+        {
+          "question": "C2: Grammar for formal and academic register: Which option gives the lesson's main pattern?",
+          "options": [
+            "much/far + comparative; the + comparative ..., the + comparative ...; more and more + adjective.",
+            "wish + would + verb; wish + could + verb; wish + Past Simple; wish + Past Perfect.",
+            "that + subject + base verb; if I/he/she were + complement.",
+            "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism."
+          ],
+          "answer": "precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism.",
+          "explanationUz": "To‘g‘ri qoida: precise clauses + controlled subordination + appropriate passive/nominalisation + hedging + parallelism."
         }
       ],
       "whenToUse": "Ilmiy maqola, hisobot, rasmiy esse yoki akademik taqdimot yozishda aniq, xolis va ehtiyotkor grammatik ifoda talab qilinganda."
