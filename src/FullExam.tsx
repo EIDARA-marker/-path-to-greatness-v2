@@ -177,6 +177,20 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   if(stage==="writing"){
    const missing=stageQuestions.filter(q=>q.question_type==="writing_task"&&!String(answers[q.id]??"").trim());
    if(missing.length){setNotice("Writing bo‘limidagi barcha topshiriqlarga javob yozing. Bo‘sh javob AI bahosini bermaydi.");return;}
+   const belowMinimum=stageQuestions.filter(q=>{
+    if(q.question_type!=="writing_task")return false;
+    const minimum=Number(q.metadata?.min_words??0);
+    return minimum>0&&countWords(String(answers[q.id]??""))<minimum;
+   });
+   if(belowMinimum.length){
+    const details=belowMinimum.map(q=>{
+     const minimum=Number(q.metadata?.min_words??0);
+     const actual=countWords(String(answers[q.id]??""));
+     return (q.metadata?.task_label??("Task "+q.part_number))+": "+actual+"/"+minimum+" words";
+    }).join(" · ");
+    setNotice("Rasmiy IELTS minimum so‘z soni bajarilmadi: "+details+". Javobni to‘ldiring.");
+    return;
+   }
   }
   if(stage==="speaking"){
    if(recordingQuestionId){
