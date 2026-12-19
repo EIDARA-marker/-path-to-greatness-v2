@@ -135,19 +135,9 @@ begin
   where session_id=p_session_id;
 
   select
-    count(*) filter(where q.stage='listening' and (
-      r.response=k.answer or (
-        jsonb_typeof(r.response)='string' and jsonb_typeof(k.answer)='string'
-        and lower(trim(r.response #>> '{}'))=lower(trim(k.answer #>> '{}'))
-      )
-    )),
+    count(*) filter(where q.stage='listening' and private.exam_answer_matches(r.response,k.answer)),
     count(*) filter(where q.stage='listening'),
-    count(*) filter(where q.stage='reading' and (
-      r.response=k.answer or (
-        jsonb_typeof(r.response)='string' and jsonb_typeof(k.answer)='string'
-        and lower(trim(r.response #>> '{}'))=lower(trim(k.answer #>> '{}'))
-      )
-    )),
+    count(*) filter(where q.stage='reading' and private.exam_answer_matches(r.response,k.answer)),
     count(*) filter(where q.stage='reading')
   into v_listening_correct,v_listening_total,v_reading_correct,v_reading_total
   from public.exam_questions q
