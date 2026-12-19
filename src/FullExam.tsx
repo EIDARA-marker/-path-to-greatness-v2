@@ -105,7 +105,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const next:any={};
   (["CEFR_MULTILEVEL","IELTS"] as Track[]).forEach(t=>{
    const requiredVersion=t==="IELTS"?51:50;
-   const versions=[...new Set((sets??[]).filter((x:any)=>x.track===t&&Number(x.version)===requiredVersion).map((x:any)=>Number(x.version)))].sort((a,b)=>a-b);
+   const versions=[...new Set((sets??[]).filter((x:any)=>x.track===t&&Number(x.version)>=requiredVersion).map((x:any)=>Number(x.version)))].sort((a,b)=>a-b);
    const trackRows=(rows??[]).filter((x:any)=>x.track===t);
    const doneVersions=[...new Set(trackRows.map((x:any)=>Number(x.question_set_version)).filter((v:number)=>versions.includes(v)))];
    const attemptCounts=new Map<number,number>();
