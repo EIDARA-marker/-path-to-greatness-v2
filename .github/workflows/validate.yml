@@ -20,3 +20,5 @@ jobs:
         run: npm run build
       - name: Validate all Reading banks and exam formats
         run: npm run validate:reading
+      - name: Validate complete Grammar curriculum
+        run: npm run validate:grammar
