@@ -20,10 +20,14 @@ for (const topic of topics) {
   seenTitles.add(topic.title);
 
   if (!levels.includes(topic.level)) errors.push(`${label}: missing or invalid CEFR level.`);
-  for (const field of ["explanationUz", "structure", "whenToUse"]) {
-    if (typeof topic[field] !== "string" || topic[field].trim().length < 10) {
-      errors.push(`${label}: missing or too-short ${field}.`);
-    }
+  if (typeof topic.explanationUz !== "string" || topic.explanationUz.trim().length < 140) {
+    errors.push(`${label}: Uzbek explanation is too brief; add a clear meaning and important distinctions.`);
+  }
+  if (typeof topic.structure !== "string" || topic.structure.trim().length < 10) {
+    errors.push(`${label}: missing or too-short structure.`);
+  }
+  if (typeof topic.whenToUse !== "string" || topic.whenToUse.trim().length < 55) {
+    errors.push(`${label}: usage note is too brief; explain the context in which the rule is used.`);
   }
   if (topic.contentStatus !== "lesson_written") errors.push(`${label}: lesson is not marked lesson_written.`);
   if (!Array.isArray(topic.examples) || topic.examples.length < 3) {
