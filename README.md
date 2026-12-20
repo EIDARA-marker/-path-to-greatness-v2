@@ -23,12 +23,12 @@ A user should be able to learn, practice, enter competitions, improve their stan
 - Node.js 20+
 - `npm install`
 - `npm run dev`
-- Production build: `npm run build`
+- Production build: `npm run build\n- Grammar curriculum check: `npm run validate:grammar``
 
 ## Frontend
 - Home dashboard (currently demo stats)
 - Vocabulary card view (1000-item dataset)
-- Grammar catalog (141 topics; 10 have full Uzbek explanations)
+- Grammar catalog (141 complete Uzbek lessons across A1–C2; each includes explanation, structure, usage, examples, common mistakes, and a 20-question generated test)
 - Reading, Speaking, Writing practice pages (original practice material)
 - Review schedule preview (interval policy only; personal queue not wired yet)
 - Shop catalog (25 cosmetic/virtual items; no purchase flow yet)
@@ -37,7 +37,7 @@ A user should be able to learn, practice, enter competitions, improve their stan
 
 ## Supabase database status (seeded)
 - Vocabulary: 10 units / 1000 words
-- Grammar: 141 topics (10 published with lesson explanations)
+- Grammar: all 141 topics published; all 141 have Uzbek explanations and at least three bilingual examples; 520 authored grammar quiz questions are stored in the database
 - Reading: 4 passages with question data stored in `vocabulary_notes`
 - Speaking: 4 prompts
 - Writing: 4 tasks
@@ -58,7 +58,7 @@ A user should be able to learn, practice, enter competitions, improve their stan
 - Shop purchases, wallet/transaction history, equip/inventory
 - Writing submission persistence and scoring
 - Speaking recording and evaluation
-- AI features (planned after core system)
+- Grammar practice now uses interactive questions with immediate feedback; the 20-question lesson test requires at least 16 correct answers
 - Latest CI build for the newest commits is not confirmed yet
 
 ## Data provenance
