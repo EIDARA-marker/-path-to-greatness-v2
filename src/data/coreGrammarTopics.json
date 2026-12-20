@@ -92,9 +92,9 @@
       "title": "A1: Subject pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Subject pronoun gapda ish-harakatni bajaruvchi shaxs yoki narsani bildiradi. Otni takrorlamaslik uchun ishlatiladi.",
+      "explanationUz": "Subject pronouns gapning egasini, ya’ni ish-harakatni bajaruvchi shaxs yoki narsani bildiradi. Ular odatda fe’ldan oldin keladi va bir xil otni qayta-qayta ishlatmaslikka yordam beradi. I — men, you — sen/siz, he — u (erkak), she — u (ayol), it — u (narsa yoki hayvon), we — biz, they — ular. Ega olmoshini tanlashda shaxs va birlik-ko‘plikka e’tibor bering.",
       "structure": "I, you, he, she, it, we, they — fe’ldan oldin keladi.",
-      "whenToUse": "Gapning egasini ko‘rsatganda.",
+      "whenToUse": "Gapda kim yoki nima ish-harakatni bajarayotganini ko‘rsatganda, avval aytilgan otni takrorlamaslikda va fe’lni to‘g‘ri shaxsga moslashda ishlatiladi.",
       "examples": [
         {
           "en": "Ali is here. He is happy.",
@@ -177,9 +177,9 @@
       "title": "A1: Object pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Object pronouns fe’l yoki predlogdan keyin kelib, harakat kimga yoki nimaga qaratilganini bildiradi.",
+      "explanationUz": "Object pronouns harakat kimga yoki nimaga qaratilganini bildiradi. Ular ko‘pincha fe’ldan keyin yoki to, for, with, between kabi predloglardan keyin keladi. Subject pronouns (I, he, she, we, they) gap egasi bo‘lsa, object pronouns (me, him, her, us, them) to‘ldiruvchi vazifasini bajaradi. Shuning uchun “She called I” emas, “She called me” deyiladi.",
       "structure": "me, you, him, her, it, us, them. Subject + verb + object pronoun.",
-      "whenToUse": "Fe’lning to‘ldiruvchisi yoki predlogdan keyingi olmosh sifatida.",
+      "whenToUse": "Fe’lning ta’siri kimga yoki nimaga qaratilganini aytganda, shuningdek predlogdan keyin shaxs yoki narsani ko‘rsatganda ishlatiladi.",
       "examples": [
         {
           "en": "She called me.",
@@ -262,9 +262,9 @@
       "title": "A1: Possessive adjectives",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Possessive adjectives biror narsa kimga tegishli ekanini bildiradi va ot oldidan ishlatiladi.",
+      "explanationUz": "Possessive adjectives biror narsa kimga tegishli ekanini bildiradi va doimo otdan oldin keladi. I → my, you → your, he → his, she → her, it → its, we → our, they → their. Ular mustaqil turmaydi: “my book” to‘g‘ri, “mine book” noto‘g‘ri. Its egalikni bildiradi, it’s esa it is yoki it has qisqartmasidir.",
       "structure": "my, your, his, her, its, our, their + noun.",
-      "whenToUse": "Egalikni ot bilan birga ko‘rsatganda.",
+      "whenToUse": "Egalikni bildiruvchi so‘zdan keyin otni ham aytish kerak bo‘lganda, masalan “mening kitobim” yoki “ularning uyi” kabi birikmalarda ishlatiladi.",
       "examples": [
         {
           "en": "This is my bag.",
@@ -347,9 +347,9 @@
       "title": "A1: Possessive pronouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Possessive pronouns egalikni bildiradi, lekin undan keyin ot kelmaydi. U otli birikmani almashtiradi.",
+      "explanationUz": "Possessive pronouns egalikni bildiradi va otli birikmaning o‘rnini egallaydi. Mine, yours, his, hers, ours, theirs shakllari ishlatiladi; ulardan keyin ot kelmaydi. “This is my book” gapini “This book is mine” deb aytish mumkin. My/your/our kabi possessive adjectives otdan oldin keladi, mine/yours/ours esa otni takrorlamaydi.",
       "structure": "mine, yours, his, hers, ours, theirs.",
-      "whenToUse": "Otni takrorlamasdan egalikni aytganda.",
+      "whenToUse": "Narsa kimga tegishli ekanini aytib, otni qayta takrorlamaslik yoki egalikni mustaqil ta’kidlash kerak bo‘lganda ishlatiladi.",
       "examples": [
         {
           "en": "This book is mine.",
@@ -602,9 +602,9 @@
       "title": "A1: Singular and plural nouns",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "Ko‘p otlarning ko‘pligi -s qo‘shish bilan yasaladi. -s, -sh, -ch, -x bilan tugagan ayrim otlarga -es qo‘shiladi. Ba’zi otlar irregular shaklga ega.",
+      "explanationUz": "Singular noun bitta odam yoki narsani, plural noun esa ikki yoki undan ortiq odam yoki narsani bildiradi. Ko‘p otlarga -s qo‘shiladi (book → books), -s, -sh, -ch, -x bilan tugagan ayrim otlarga -es qo‘shiladi (bus → buses). Undosh + y bilan tugagan otlarda y → ies bo‘ladi (city → cities). Ba’zi otlar esa irregular: man → men, child → children. Har bir otning ko‘plik shaklini qoida bo‘yicha tekshiring.",
       "structure": "book → books; bus → buses; child → children; man → men.",
-      "whenToUse": "Bir nechta odam yoki narsani bildirganda.",
+      "whenToUse": "Bitta yoki bir nechta odam, hayvon, joy va narsani farqlashda, otni gapdagi son va fe’l bilan moslashtirishda ishlatiladi.",
       "examples": [
         {
           "en": "Two books are on the table.",
@@ -687,9 +687,9 @@
       "title": "A1: This/that/these/those",
       "level": "A1",
       "category": "core_grammar",
-      "explanationUz": "This/these yaqin narsalarni, that/those uzoq narsalarni ko‘rsatadi. This va that birlik, these va those ko‘plik bilan ishlatiladi.",
+      "explanationUz": "This, that, these va those ko‘rsatish olmoshlari bo‘lib, narsa yoki odamning gapiruvchiga yaqin-uzoqligini va sonini bildiradi. This — yaqin birlik, that — uzoq birlik, these — yaqin ko‘plik, those — uzoq ko‘plik. Ular otdan oldin kelishi yoki ot o‘rnida mustaqil ishlatilishi mumkin: “These books are new” va “Those are mine”. Ko‘plik shakllari bilan ko‘plikdagi fe’l ishlatiladi.",
       "structure": "this + singular; that + singular; these + plural; those + plural.",
-      "whenToUse": "Narsani masofa va soniga qarab ko‘rsatganda.",
+      "whenToUse": "Biror odam yoki narsani masofa (yaqin yoki uzoq) va soniga (bitta yoki ko‘p) qarab aniq ko‘rsatish, tanishtirish yoki boshqalardan ajratish kerak bo‘lganda ishlatiladi.",
       "examples": [
         {
           "en": "This is my pen.",
@@ -5230,9 +5230,9 @@
       "title": "B1: Reported questions",
       "level": "B1",
       "category": "core_grammar",
-      "explanationUz": "Reported questions savolning mazmunini bilvosita yetkazadi. Yes/No savollar if yoki whether bilan, Wh- savollar esa o‘z savol so‘zi bilan boshlanadi. So‘z tartibi oddiy darak gap tartibiga o‘tadi; do/does/did yordamchilari odatda tushib qoladi va savol belgisi ishlatilmaydi.",
+      "explanationUz": "Reported questions birov bergan savolni aynan takrorlamasdan, bilvosita yetkazish uchun ishlatiladi. Yes/No savollar if yoki whether bilan boshlanadi; Wh- savollarda what, where, why, when kabi so‘roq so‘zi saqlanadi. Eng muhim qoida: bilvosita savolda so‘z tartibi oddiy darak gap tartibiga o‘tadi (subject + verb), shuning uchun do/does/did odatda ishlatilmaydi va gap oxiriga savol belgisi qo‘yilmaydi. Masalan: “Where does he live?” → She asked where he lived.",
       "structure": "asked + if/whether + subject + verb; asked + Wh-word + subject + verb.",
-      "whenToUse": "Birov bergan savolni bilvosita yetkazganda.",
+      "whenToUse": "Suhbatda, hikoya yoki hisobotda boshqa odam so‘ragan narsani bilvosita bayon qilganda, ayniqsa savolni aynan keltirmasdan mazmunini yetkazishda ishlatiladi.",
       "examples": [
         {
           "en": "'Are you ready?' → He asked if I was ready.",
