@@ -774,7 +774,7 @@
       "category": "core_grammar",
       "explanationUz": "There is/there are biror joyda narsa yoki odam mavjudligini aytish uchun ishlatiladi. There is birlik va sanalmaydigan ot bilan, there are ko‘plik bilan ishlatiladi.",
       "structure": "There is + singular/uncountable; There are + plural. Questions: Is there…? Are there…?",
-      "whenToUse": "Joyda mavjud narsalarni aytish yoki so‘rashda.",
+      "whenToUse": "Biror joyda odam yoki narsa borligini, yo‘qligini yoki mavjudligini aytish va so‘rashda ishlatiladi. There is birlikdagi ot bilan, there are esa ko‘plikdagi ot bilan qo‘llanadi.",
       "examples": [
         {
           "en": "There is a book on the desk.",
@@ -1838,7 +1838,7 @@
       "category": "core_grammar",
       "explanationUz": "Vaqt predloglaridan at aniq soat va qisqa vaqt nuqtalari bilan, on kun va sanalar bilan, in oylar, yillar, fasllar va kun qismlari bilan ishlatiladi. Masalan: at 7 o'clock, on Monday, in July, in 2026, in the morning. Last, next, every, this kabi so‘zlardan oldin odatda predlog qo‘yilmaydi.",
       "structure": "at + clock time; on + day/date; in + month/year/season/part of day.",
-      "whenToUse": "Voqea qachon sodir bo‘lishini aniq ko‘rsatganda.",
+      "whenToUse": "Harakat yoki voqeaning vaqtini ko‘rsatganda ishlatiladi: at — aniq soat, on — kun va sana, in — oy, yil va kunning ayrim qismlari bilan. Vaqt birligiga qarab predlog tanlanadi.",
       "examples": [
         {
           "en": "The lesson starts at nine.",
@@ -3173,7 +3173,7 @@
       "category": "core_grammar",
       "explanationUz": "Comparative sifat ikki odam, narsa yoki joyni taqqoslaydi. Qisqa sifatlarga odatda -er qo‘shiladi, uzun sifatlardan oldin more ishlatiladi. Than taqqoslashning ikkinchi qismini kiritadi. Ba’zi shakllar noto‘g‘ri: good → better, bad → worse.",
       "structure": "short adjective + -er + than; more + long adjective + than; irregular: good→better, bad→worse.",
-      "whenToUse": "Ikki narsa yoki shaxsning xususiyatini solishtirganda.",
+      "whenToUse": "Ikki odam, narsa yoki holatning bir xil xususiyatini qiyoslaganda ishlatiladi. Qisqa sifatlarda odatda -er, uzun sifatlardagi qiyosda esa more ishlatiladi; than ko‘pincha solishtirilayotgan ikkinchi tomonni ko‘rsatadi.",
       "examples": [
         {
           "en": "My bag is heavier than yours.",
@@ -3395,7 +3395,7 @@
       "category": "core_grammar",
       "explanationUz": "Must kuchli majburiyat yoki qat’iy zaruratni, mustn't esa qat’iy taqiqni bildiradi. Must dan keyin fe’lning asosiy shakli keladi. Mustn't 'shart emas' degani emas; 'mumkin emas/taqiqlanadi' ma’nosini beradi. Must barcha shaxslar bilan o‘zgarmaydi.",
       "structure": "subject + must + base verb; subject + mustn't + base verb.",
-      "whenToUse": "Qat’iy qoida, majburiyat yoki taqiqni aytganda.",
+      "whenToUse": "Qat’iy qoida yoki zarur majburiyatni bildirishda must, bajarish taqiqlanganini aytishda mustn't ishlatiladi. Mustn't “shart emas” degani emas; “shart emas” ma’nosi needn't yoki don't have to bilan beriladi.",
       "examples": [
         {
           "en": "You must wear a seat belt.",
@@ -4209,7 +4209,7 @@
       "category": "core_grammar",
       "explanationUz": "Adverbs of manner ish-harakat qanday bajarilishini bildiradi va ko‘pincha fe’ldan keyin keladi. Ko‘p ravishlar sifatga -ly qo‘shish orqali yasaladi: careful → carefully. Lekin good → well, fast → fast kabi istisnolar bor. Be va linking verbs dan keyin odatda sifat ishlatiladi: She looks happy.",
       "structure": "verb + adverb; adjective + -ly → adverb. Irregular: good → well; fast → fast.",
-      "whenToUse": "Harakat qanday bajarilayotganini tasvirlaganda.",
+      "whenToUse": "Harakatning qanday, qanchalik tez yoki qanday usulda bajarilishini tasvirlaganda ishlatiladi. Adverb of manner ko‘pincha fe’ldan keyin keladi; ko‘p ravishlar sifatga -ly qo‘shish orqali yasaladi, lekin istisnolar ham bor.",
       "examples": [
         {
           "en": "She speaks English clearly.",
@@ -4980,7 +4980,7 @@
       "category": "core_grammar",
       "explanationUz": "First Conditional real yoki mumkin bo‘lgan kelajak shartini, Second Conditional esa xayoliy yoki ehtimoli past hozirgi/kelajak vaziyatni bildiradi. First: if + Present Simple, will + verb. Second: if + Past Simple, would + verb. Zamon shakli vaqtning o‘zi emas, vaziyatning reallik darajasini ko‘rsatadi.",
       "structure": "First: If + Present Simple, will + base verb. Second: If + Past Simple, would + base verb.",
-      "whenToUse": "Real ehtimol bilan xayoliy vaziyatni farqlashda.",
+      "whenToUse": "Birinchi conditional real yoki mumkin bo‘lgan kelajak shartini, second conditional esa hozirgi yoki kelajakdagi noreal, xayoliy vaziyatni ifodalaganda ishlatiladi. Vaziyatning real ehtimol darajasiga qarab tanlanadi.",
       "examples": [
         {
           "en": "If I have time, I'll call you.",
@@ -7122,7 +7122,7 @@
       "category": "core_grammar",
       "explanationUz": "Concession kutilgan natijaga zid holatni ko‘rsatadi. Although/even though dan keyin ega va fe’l qatnashgan clause keladi; despite/in spite of dan keyin ot, olmosh yoki gerund keladi. Despite the fact that dan keyin to‘liq clause ishlatish mumkin. Although va but ni bitta oddiy gapda ortiqcha qo‘shmang.",
       "structure": "although/even though + subject + verb; despite/in spite of + noun or verb-ing.",
-      "whenToUse": "Qarama-qarshilik yoki kutilmagan natijani bog‘laganda.",
+      "whenToUse": "Kutilgan natijaga zid holatni yoki qarama-qarshilikni ifodalaganda ishlatiladi. Although/even though dan keyin ega va kesimli gap keladi, despite dan keyin esa ot, olmosh yoki gerund ishlatiladi.",
       "examples": [
         {
           "en": "Although it was raining, we went for a walk.",
