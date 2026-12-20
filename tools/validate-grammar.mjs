@@ -1,0 +1,68 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const file = path.resolve("src/data/coreGrammarTopics.json");
+const data = JSON.parse(fs.readFileSync(file, "utf8"));
+const topics = Array.isArray(data.topics) ? data.topics : [];
+const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const errors = [];
+const seenIds = new Set();
+const seenTitles = new Set();
+
+if (topics.length !== 141) errors.push(`Expected 141 grammar topics, found ${topics.length}.`);
+
+for (const topic of topics) {
+  const label = topic.title || `topic ${topic.id ?? "unknown"}`;
+  if (!Number.isInteger(Number(topic.id)) || Number(topic.id) <= 0) errors.push(`${label}: invalid id.`);
+  if (seenIds.has(String(topic.id))) errors.push(`${label}: duplicate id.`);
+  seenIds.add(String(topic.id));
+  if (seenTitles.has(topic.title)) errors.push(`${label}: duplicate title.`);
+  seenTitles.add(topic.title);
+
+  if (!levels.includes(topic.level)) errors.push(`${label}: missing or invalid CEFR level.`);
+  for (const field of ["explanationUz", "structure", "whenToUse"]) {
+    if (typeof topic[field] !== "string" || topic[field].trim().length < 10) {
+      errors.push(`${label}: missing or too-short ${field}.`);
+    }
+  }
+  if (topic.contentStatus !== "lesson_written") errors.push(`${label}: lesson is not marked lesson_written.`);
+  if (!Array.isArray(topic.examples) || topic.examples.length < 3) {
+    errors.push(`${label}: at least three bilingual examples are required.`);
+  } else {
+    topic.examples.forEach((example, index) => {
+      if (!example.en?.trim() || !example.uz?.trim()) errors.push(`${label}: example ${index + 1} is incomplete.`);
+    });
+  }
+  if (!Array.isArray(topic.commonMistakes) || topic.commonMistakes.length < 1) {
+    errors.push(`${label}: common mistakes are missing.`);
+  }
+  if (!Array.isArray(topic.quiz) || topic.quiz.length < 3) {
+    errors.push(`${label}: at least three authored quiz questions are required.`);
+  } else {
+    const questionSet = new Set();
+    topic.quiz.forEach((question, index) => {
+      const q = `${label}, quiz ${index + 1}`;
+      if (!question.question?.trim()) errors.push(`${q}: question text is missing.`);
+      if (!Array.isArray(question.options) || question.options.length < 4) errors.push(`${q}: four answer options are required.`);
+      if (!question.options?.includes(question.answer)) errors.push(`${q}: answer is not present in options.`);
+      if (!question.explanationUz?.trim()) errors.push(`${q}: Uzbek answer explanation is missing.`);
+      if (questionSet.has(question.question)) errors.push(`${q}: duplicate question.`);
+      questionSet.add(question.question);
+    });
+  }
+}
+
+for (const level of levels) {
+  if (!topics.some((topic) => topic.level === level)) errors.push(`No grammar topics found for ${level}.`);
+}
+
+if (errors.length) {
+  console.error(`Grammar validation failed with ${errors.length} issue(s):`);
+  errors.forEach((error) => console.error(`- ${error}`));
+  process.exit(1);
+}
+
+const distribution = Object.fromEntries(levels.map((level) => [level, topics.filter((topic) => topic.level === level).length]));
+console.log(`Grammar validation passed: ${topics.length} complete lessons across A1–C2.`);
+console.log(`CEFR distribution: ${Object.entries(distribution).map(([level, count]) => `${level} ${count}`).join(", ")}.`);
+console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bilingual examples, common mistakes, and valid authored questions.");
