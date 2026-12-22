@@ -12495,15 +12495,15 @@
           "explanationUz": "That narsalar uchun relative pronoun bo‘la oladi."
         },
         {
-          "question": "A library is a place ___ people borrow books.",
+          "question": "The woman ___ I met at the conference is a scientist.",
           "options": [
-            "where",
             "who",
             "which",
+            "where",
             "when"
           ],
-          "answer": "where",
-          "explanationUz": "Where joyni bildiradi; bu savol who/which/that mavzusida emas, lekin relative clause bilan mos."
+          "answer": "who",
+          "explanationUz": "Woman odam; who ishlatiladi."
         },
         {
           "question": "The cake ___ she made was delicious.",
@@ -12561,15 +12561,15 @@
           "explanationUz": "Which narsalar uchun ishlatiladi."
         },
         {
-          "question": "The restaurant ___ we had dinner was very busy.",
+          "question": "The museum ___ we visited yesterday has a new exhibition.",
           "options": [
-            "where",
-            "who",
             "which",
-            "whose"
+            "who",
+            "whose",
+            "when"
           ],
-          "answer": "where",
-          "explanationUz": "Where joyni bildiradi."
+          "answer": "which",
+          "explanationUz": "Museum — narsa sifatida kelgan; which mos."
         },
         {
           "question": "The car ___ is parked outside belongs to my aunt.",
