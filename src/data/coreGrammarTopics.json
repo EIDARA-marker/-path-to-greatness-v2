@@ -25397,7 +25397,7 @@
             "the subject's number"
           ],
           "answer": "the position of an element",
-          "explanationUz": "Fronting elementni gap boshiga chiqaradi."
+          "explanationUz": "Fronting gapda odatda keyin keladigan bo‘lakni oldinga chiqaradi; bu yerda elementning joylashuvi o‘zgaradi."
         },
         {
           "question": "Choose a fronted structure.",
@@ -25408,7 +25408,7 @@
             "She likes music."
           ],
           "answer": "This book, I really enjoyed.",
-          "explanationUz": "Obyekt gap boshiga chiqarilgan."
+          "explanationUz": "This book oldinga chiqarilgan to‘ldiruvchi bo‘lib, undan keyin vergul va I really enjoyed asosiy gap keladi."
         },
         {
           "question": "Fronting is often used for ___.",
@@ -25419,7 +25419,7 @@
             "negation only"
           ],
           "answer": "emphasis",
-          "explanationUz": "Urg‘u va diskurs tuzilishi."
+          "explanationUz": "Fronting ko‘pincha ma’lum bo‘lakka urg‘u berish yoki uni qarama-qarshi qo‘yish uchun ishlatiladi."
         },
         {
           "question": "Rarely ___ such a convincing argument.",
@@ -25430,7 +25430,7 @@
             "heard I"
           ],
           "answer": "have I heard",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Rarely gap boshida kelganda yordamchi fe’l egadan oldinga chiqadi: have I heard."
         },
         {
           "question": "Into the room ___ the chief inspector.",
@@ -25441,7 +25441,7 @@
             "has walked"
           ],
           "answer": "walked",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Joy yo‘nalishi ifodasi Into the room oldinga chiqqani uchun hikoya uslubida fe’l egadan oldin keladi: walked the chief inspector."
         },
         {
           "question": "This problem, ___, requires immediate attention.",
@@ -25452,7 +25452,7 @@
             "is however"
           ],
           "answer": "however serious",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "However serious sifat birikmasi oldinga chiqarilib, problem ning qanchalik jiddiyligini ta’kidlaydi."
         },
         {
           "question": "At no point ___ that the data were incomplete.",
@@ -25463,7 +25463,7 @@
             "admitted they"
           ],
           "answer": "did they admit",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "At no point gap boshida inkor ma’nosini beradi; Past Simple da did + subject + base verb tartibi kerak."
         },
         {
           "question": "So difficult ___ that few candidates completed it.",
@@ -25474,7 +25474,7 @@
             "the test did"
           ],
           "answer": "was the test",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "So + adjective gap boshida kelganda inversion yuz beradi: so difficult was the test."
         },
         {
           "question": "Only after the meeting ___ the real purpose.",
@@ -25485,7 +25485,7 @@
             "understood we"
           ],
           "answer": "did we understand",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Only after ... gap boshida kelganda inversion ishlatiladi; did we understand — Past Simple savol tartibidagi yordamchi fe’l."
         },
         {
           "question": "What I find particularly troubling ___ the lack of evidence.",
@@ -25496,7 +25496,7 @@
             "were"
           ],
           "answer": "is",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "What I find particularly troubling ega ergash gapidan keyin birlik kesim is keladi."
         },
         {
           "question": "Not only ___ the deadline, but she also exceeded expectations.",
@@ -25507,7 +25507,7 @@
             "she did met"
           ],
           "answer": "did she meet",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Not only gap boshida kelgani uchun inversion kerak: did she meet; keyingi but also qismi parallel fikrni davom ettiradi."
         },
         {
           "question": "Under no circumstances ___ confidential information.",
@@ -25518,7 +25518,7 @@
             "share you"
           ],
           "answer": "should you share",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Under no circumstances inkor cheklovini gap boshiga chiqaradi; modal should egadan oldin keladi."
         },
         {
           "question": "The more carefully the issue is examined, ___ it becomes.",
@@ -25529,7 +25529,7 @@
             "the clearest"
           ],
           "answer": "the clearer",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "The more ..., the ... qolipi ikki holat orasidagi bog‘liqlikni ko‘rsatadi; the clearer qiyosiy daraja kerak."
         },
         {
           "question": "Little ___ that the decision would change everything.",
@@ -25540,7 +25540,7 @@
             "knew they"
           ],
           "answer": "did they know",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Little gap boshida 'deyarli bilmasdi' ma’nosida inkor urg‘usini beradi; did they know inversion ishlatiladi."
         },
         {
           "question": "Particularly impressive ___ her ability to explain complex ideas.",
@@ -25551,7 +25551,7 @@
             "have"
           ],
           "answer": "was",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Particularly impressive sifat birikmasi oldinga chiqarilgan; o‘tgan zamondagi birlik ega uchun was ishlatiladi."
         },
         {
           "question": "Across the valley ___ a narrow railway line.",
@@ -25562,7 +25562,7 @@
             "run it"
           ],
           "answer": "runs",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Across the valley joy ifodasi oldinga chiqqan; tasviriy gapda runs fe’li narrow railway line egasidan oldin keladi."
         },
         {
           "question": "Not until the final chapter ___ the mystery.",
@@ -25573,7 +25573,7 @@
             "explained the author"
           ],
           "answer": "did the author explain",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Not until ... gap boshida kelganda inversion talab qiladi; did the author explain to‘g‘ri tartib."
         },
         {
           "question": "Such ___ the demand that extra staff were hired.",
@@ -25584,7 +25584,7 @@
             "has"
           ],
           "answer": "was",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Such + be + subject qolipi daraja yoki holatni ta’kidlaydi; Such was the demand grammatik tuzilmasi."
         },
         {
           "question": "Among the documents ___ a previously unseen letter.",
@@ -25595,7 +25595,7 @@
             "being"
           ],
           "answer": "was",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "Among the documents joy bildiruvchi birikmasidan keyin inversion mumkin; birlikdagi a previously unseen letter uchun was ishlatiladi."
         },
         {
           "question": "On no account ___ the alarm without permission.",
@@ -25606,7 +25606,7 @@
             "touch you"
           ],
           "answer": "must you touch",
-          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+          "explanationUz": "On no account gap boshida kelgan inkor taqiqdir; must modal fe’li you egasidan oldin keladi."
         }
       ]
     },
@@ -25647,7 +25647,7 @@
             "realised I"
           ],
           "answer": "did I realise",
-          "explanationUz": "Only then gap boshida inversion."
+          "explanationUz": "Only then vaqt birikmasi gap boshiga chiqqanda inversion ishlatiladi; did I realise Past Simple shaklidir."
         },
         {
           "question": "Under no circumstances ___ leave the door open.",
@@ -25658,7 +25658,7 @@
             "do you should"
           ],
           "answer": "should you",
-          "explanationUz": "Under no circumstances + auxiliary + subject."
+          "explanationUz": "Under no circumstances qat’iy taqiqni bildiradi; modal should egadan oldin keladi."
         },
         {
           "question": "Which phrase normally triggers inversion when fronted?",
@@ -25669,7 +25669,7 @@
             "The book"
           ],
           "answer": "Not until",
-          "explanationUz": "Not until gap boshida inversion talab qiladi."
+          "explanationUz": "Not until gap boshida kelganda keyingi bosh gapda inversion talab qiladi."
         },
         {
           "question": "Never ___ such dedication from a young team.",
@@ -25680,7 +25680,7 @@
             "did I seen"
           ],
           "answer": "have I seen",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Never inkor ma’nosida gap boshiga chiqqani uchun have yordamchi fe’li I egasidan oldin keladi."
         },
         {
           "question": "Hardly ___ down when the phone rang.",
@@ -25691,7 +25691,7 @@
             "did I sat"
           ],
           "answer": "had I sat",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Hardly ... when qolipi Past Perfect inversion bilan tuziladi: had I sat down."
         },
         {
           "question": "No sooner ___ the station than it began to rain.",
@@ -25702,7 +25702,7 @@
             "did we left"
           ],
           "answer": "had we left",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "No sooner ... than qolipi birinchi harakat tugashi bilan ikkinchisi sodir bo‘lganini bildiradi; had we left inversion ishlatiladi."
         },
         {
           "question": "Not only ___ late, but he had also forgotten the documents.",
@@ -25713,7 +25713,7 @@
             "he did arrived"
           ],
           "answer": "did he arrive",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Not only gap boshida kelganda Past Simple uchun did + subject + base verb tartibi kerak."
         },
         {
           "question": "Under no circumstances ___ the password to anyone.",
@@ -25724,7 +25724,7 @@
             "reveal you"
           ],
           "answer": "should you reveal",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Under no circumstances gap boshidagi inkor ibora bo‘lib, should you reveal inversionini talab qiladi."
         },
         {
           "question": "Only when the results arrived ___ the scale of the problem.",
@@ -25735,7 +25735,7 @@
             "realised we"
           ],
           "answer": "did we realise",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Only when ... gap boshida kelganda asosiy gapda did we realise tartibi ishlatiladi."
         },
         {
           "question": "Seldom ___ so much support from the public.",
@@ -25746,7 +25746,7 @@
             "receives a project"
           ],
           "answer": "does a project receive",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Seldom gap boshida kelgani uchun inversion kerak; birlikdagi a project bilan does yordamchi fe’li ishlatiladi."
         },
         {
           "question": "Little ___ how difficult the journey would be.",
@@ -25757,7 +25757,7 @@
             "knew she"
           ],
           "answer": "did she know",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Little gap boshida kelib bilmaslikni ta’kidlaydi; did she know inversion ishlatiladi."
         },
         {
           "question": "Not until the lights went out ___ there was a problem.",
@@ -25768,7 +25768,7 @@
             "noticed we"
           ],
           "answer": "did we notice",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Not until ... gap boshida kelganda asosiy gapda did we notice tartibi qo‘llanadi."
         },
         {
           "question": "Rarely ___ a speaker hold the audience's attention so well.",
@@ -25779,7 +25779,7 @@
             "did I heard"
           ],
           "answer": "have I heard",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Rarely gap boshida kelgan; Present Perfect yordamchi have I egadan oldin keladi."
         },
         {
           "question": "Barely ___ the door when the visitors arrived.",
@@ -25790,7 +25790,7 @@
             "did they opened"
           ],
           "answer": "had they opened",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Barely ... when qolipi Past Perfect inversion bilan tuziladi: had they opened."
         },
         {
           "question": "At no time ___ permission to publish the figures.",
@@ -25801,7 +25801,7 @@
             "did the team given"
           ],
           "answer": "was the team given",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "At no time inkor vaqt birikmasi bo‘lib, passive gapda was the team given tartibini talab qiladi."
         },
         {
           "question": "Only by working together ___ a solution.",
@@ -25812,7 +25812,7 @@
             "find we can"
           ],
           "answer": "can we find",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Only by ... gap boshida kelganda inversion ishlatiladi; can we find modal + subject + verb tartibidir."
         },
         {
           "question": "So unexpected ___ that nobody spoke.",
@@ -25823,7 +25823,7 @@
             "the announcement did"
           ],
           "answer": "was the announcement",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "So + adjective gap boshida kelganda inversion yuz beradi: so unexpected was the announcement."
         },
         {
           "question": "Nowhere else ___ such a wide range of courses.",
@@ -25834,7 +25834,7 @@
             "find you"
           ],
           "answer": "will you find",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Nowhere else gap boshida kelgani uchun will you find inversioni ishlatiladi."
         },
         {
           "question": "Not once ___ about the change in schedule.",
@@ -25845,7 +25845,7 @@
             "complained he"
           ],
           "answer": "did he complain",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Not once inkor iborasi gap boshiga chiqqanda did he complain tartibi talab qilinadi."
         },
         {
           "question": "Had I known about the delay, ___ earlier.",
@@ -25856,7 +25856,7 @@
             "I will have left"
           ],
           "answer": "I would have left",
-          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Had I known — If I had known ning shart mayli inversion shakli; natija qismida I would have left ishlatiladi."
         }
       ]
     },
@@ -25897,7 +25897,7 @@
             "that"
           ],
           "answer": "so",
-          "explanationUz": "Think so fikrni almashtiradi."
+          "explanationUz": "Think so oldingi gapdagi fikrni takrorlamasdan tasdiqlaydi; so butun 'it will work' mazmunining o‘rnini bosadi."
         },
         {
           "question": "I like the large ___ better.",
@@ -25908,7 +25908,7 @@
             "it"
           ],
           "answer": "ones",
-          "explanationUz": "Ones ko‘plik sanaladigan ot o‘rnida."
+          "explanationUz": "Ones ko‘plikdagi sanaladigan otni takrorlamaslik uchun ishlatiladi; large ones — katta buyumlar."
         },
         {
           "question": "Ellipsis means ___.",
@@ -25919,7 +25919,7 @@
             "making a passive"
           ],
           "answer": "omitting recoverable words",
-          "explanationUz": "Ellipsis takroriy bo‘lakni tushiradi."
+          "explanationUz": "Ellipsis gapdan ma’nosi kontekstdan tiklanadigan so‘zlarni tushirib qoldirishdir."
         },
         {
           "question": "I enjoyed the first lecture, and my colleagues did ___.",
@@ -25930,7 +25930,7 @@
             "such"
           ],
           "answer": "too",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Did too oldingi enjoyed fe’lini takrorlamasdan 'ham' ma’nosini beradi."
         },
         {
           "question": "She can speak French, and so ___ her brother.",
@@ -25941,7 +25941,7 @@
             "has"
           ],
           "answer": "can",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "So + auxiliary + subject qolipi oldingi gapdagi qobiliyatni tasdiqlaydi; can her brother — akasi ham gapira oladi."
         },
         {
           "question": "I thought the task would be difficult, but it wasn't ___.",
@@ -25952,7 +25952,7 @@
             "enough"
           ],
           "answer": "so",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Wasn't so iborasi oldingi difficult sifat darajasini takrorlamasdan bildiradi."
         },
         {
           "question": "They wanted to leave early, but we didn't ___.",
@@ -25963,7 +25963,7 @@
             "did"
           ],
           "answer": "want",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Didn't want to leave gapida want to leave oldingi fe’l birikmasining takrorini oldini oladi."
         },
         {
           "question": "He ordered the vegetarian meal, and I did ___ .",
@@ -25974,7 +25974,7 @@
             "neither"
           ],
           "answer": "too",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Did too oldingi ordered fe’lini takrorlamaydi va 'men ham buyurtma qildim' ma’nosini beradi."
         },
         {
           "question": "I haven't finished the report, and neither ___ my assistant.",
@@ -25985,7 +25985,7 @@
             "does"
           ],
           "answer": "has",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Neither + auxiliary + subject inkor fikrga qo‘shilishni bildiradi; assistant birlik bo‘lgani uchun has ishlatiladi."
         },
         {
           "question": "The blue design is more practical than the red ___.",
@@ -25996,7 +25996,7 @@
             "that"
           ],
           "answer": "one",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "One birlikdagi sanaladigan ot design o‘rnini bosadi; red one — qizil dizayn."
         },
         {
           "question": "Some students chose history; others chose geography. The latter subject was less popular than the ___.",
@@ -26007,7 +26007,7 @@
             "other"
           ],
           "answer": "former",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Latter ikkinchi tilga olingan predmetni bildiradi; former esa birinchi predmet — history."
         },
         {
           "question": "We expected the room to be larger, but it wasn't ___.",
@@ -26018,7 +26018,7 @@
             "so"
           ],
           "answer": "so",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Wasn't so oldingi larger darajasini qayta aytmasdan taqqoslashni yakunlaydi."
         },
         {
           "question": "She didn't attend the meeting, and I didn't ___.",
@@ -26029,7 +26029,7 @@
             "neither"
           ],
           "answer": "either",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Didn't either oldingi inkor gapga qo‘shilishni bildiradi; yordamchi didn't takrorlanadi."
         },
         {
           "question": "They promised to help, and they actually did ___.",
@@ -26040,7 +26040,7 @@
             "that"
           ],
           "answer": "so",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Did so promised to help harakatini takrorlamasdan, ular va’dasini bajarganini bildiradi."
         },
         {
           "question": "I prefer the earlier train to the later ___.",
@@ -26051,7 +26051,7 @@
             "them"
           ],
           "answer": "one",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "One train so‘zini qayta ishlatmaslik uchun birlikdagi ot o‘rnida keladi."
         },
         {
           "question": "He is more experienced than I ___.",
@@ -26062,7 +26062,7 @@
             "was"
           ],
           "answer": "am",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Am so‘zi be fe’lini takrorlamaydi; than I am — than I am experienced qisqartmasi."
         },
         {
           "question": "The first proposal was rejected, but the second ___.",
@@ -26073,7 +26073,7 @@
             "has"
           ],
           "answer": "was",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Was oldingi was rejected tuzilmasini takrorlamasdan ikkinchi taklif ham rad etilganini bildiradi."
         },
         {
           "question": "We can either postpone the launch or ___ it online.",
@@ -26084,7 +26084,7 @@
             "take"
           ],
           "answer": "hold",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Either ... or parallel infinitive tuzilmasini talab qiladi; to postpone bilan hold bir xil shaklda keladi."
         },
         {
           "question": "She said she would call, and she ___.",
@@ -26095,7 +26095,7 @@
             "was"
           ],
           "answer": "did",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Did oldingi would call mazmunidagi call fe’lini takrorlamaydi; va’da qilingan harakat bajarilganini bildiradi."
         },
         {
           "question": "I don't like the new policy, and neither ___ my colleagues.",
@@ -26106,7 +26106,7 @@
             "have"
           ],
           "answer": "do",
-          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+          "explanationUz": "Neither + auxiliary + subject inkor fikrga qo‘shilishni bildiradi; colleagues ko‘plik bo‘lgani uchun do ishlatiladi."
         }
       ]
     },
@@ -26147,7 +26147,7 @@
             "decided"
           ],
           "answer": "decision",
-          "explanationUz": "Decide → decision."
+          "explanationUz": "Decide fe’lining ot shakli decision; -sion qo‘shimchasi fe’lni otga aylantiradi."
         },
         {
           "question": "The noun form of 'efficient' is ___.",
@@ -26158,7 +26158,7 @@
             "effect"
           ],
           "answer": "efficiency",
-          "explanationUz": "Efficient → efficiency."
+          "explanationUz": "Efficient sifatidan efficiency oti yasaladi; -cy qo‘shimchasi sifat ma’nosini otga o‘tkazadi."
         },
         {
           "question": "Nominalisation is common in ___.",
@@ -26169,7 +26169,7 @@
             "questions only"
           ],
           "answer": "academic/formal writing",
-          "explanationUz": "Rasmiy va akademik uslub."
+          "explanationUz": "Nominalisation akademik va rasmiy yozuvda fikrni ixcham, mavhum va rasmiy ifodalashga yordam beradi."
         },
         {
           "question": "The committee decided to ___ the proposal until more evidence was available.",
@@ -26180,7 +26180,7 @@
             "postponing"
           ],
           "answer": "postpone",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Decided to dan keyin infinitive keladi; postpone bu yerda qo‘mitaning keyingi harakatini bildiruvchi fe’l."
         },
         {
           "question": "The rapid ___ of the city has created housing pressures.",
@@ -26191,7 +26191,7 @@
             "expanding"
           ],
           "answer": "expansion",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Rapid sifatidan keyin ot kerak; expansion city ning tez kengayishini nomlaydi."
         },
         {
           "question": "We need to ___ the results before drawing conclusions.",
@@ -26202,7 +26202,7 @@
             "analysed"
           ],
           "answer": "analyse",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Need to dan keyin fe’lning boshlang‘ich shakli keladi; analyse — natijalarni tahlil qilish harakati."
         },
         {
           "question": "Her explanation led to a clearer ___ of the issue.",
@@ -26213,7 +26213,7 @@
             "understandable"
           ],
           "answer": "understanding",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Clearer sifatidan keyin understanding oti kelib, masalani yaxshiroq anglash ma’nosini beradi."
         },
         {
           "question": "The organisation aims to ___ access to education.",
@@ -26224,7 +26224,7 @@
             "improving"
           ],
           "answer": "improve",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Aim to dan keyin infinitive ishlatiladi; improve ta’limga kirish imkonini yaxshilash harakati."
         },
         {
           "question": "The sudden ___ of the service caused confusion.",
@@ -26235,7 +26235,7 @@
             "discontinuing"
           ],
           "answer": "discontinuation",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Sudden sifatidan keyin ot kerak; discontinuation xizmatning to‘xtatilishini nomlaydi."
         },
         {
           "question": "The board gave its ___ to the revised plan.",
@@ -26246,7 +26246,7 @@
             "approving"
           ],
           "answer": "approval",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Give its ... to birikmasida ot talab qilinadi; approval — rejani ma’qullash."
         },
         {
           "question": "The team will ___ the new system next month.",
@@ -26257,7 +26257,7 @@
             "implementing"
           ],
           "answer": "implement",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Will dan keyin infinitive keladi; implement yangi tizimni joriy etish harakatidir."
         },
         {
           "question": "A careful ___ of the evidence is essential.",
@@ -26268,7 +26268,7 @@
             "evaluated"
           ],
           "answer": "evaluation",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "A careful ... of birikmasida sifatdan keyin ot kerak; evaluation dalillarni baholash jarayoni."
         },
         {
           "question": "The government announced a ___ in public spending.",
@@ -26279,7 +26279,7 @@
             "reducing"
           ],
           "answer": "reduction",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "A ... in public spending qolipida artikldan keyin ot keladi; reduction xarajatlarning kamayishini bildiradi."
         },
         {
           "question": "The manager asked for a detailed ___ of the incident.",
@@ -26290,7 +26290,7 @@
             "described"
           ],
           "answer": "description",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Detailed sifatidan keyin ot kerak; description hodisaning batafsil bayonidir."
         },
         {
           "question": "The new rules will ___ safety in the workplace.",
@@ -26301,7 +26301,7 @@
             "enhancing"
           ],
           "answer": "enhance",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Will dan keyin infinitive keladi; enhance ish joyidagi xavfsizlikni kuchaytirish harakati."
         },
         {
           "question": "There has been a significant ___ in demand.",
@@ -26312,7 +26312,7 @@
             "increasement"
           ],
           "answer": "increase",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Significant sifatidan keyin ot kerak; increase talab miqdorining oshishini nomlaydi."
         },
         {
           "question": "The report provides a full ___ of the findings.",
@@ -26323,7 +26323,7 @@
             "explained"
           ],
           "answer": "explanation",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Full sifatidan keyin ot kerak; explanation natijalarni tushuntirish mazmunini bildiradi."
         },
         {
           "question": "They hope to ___ the process by removing unnecessary steps.",
@@ -26334,7 +26334,7 @@
             "simplified"
           ],
           "answer": "simplify",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Hope to dan keyin infinitive keladi; simplify jarayonni soddalashtirish harakatidir."
         },
         {
           "question": "The ___ of the old bridge will take two years.",
@@ -26345,7 +26345,7 @@
             "replaced"
           ],
           "answer": "replacement",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "The ... of birikmasida ot kerak; replacement eski ko‘prikning almashtirilishini nomlaydi."
         },
         {
           "question": "The company intends to ___ its operations internationally.",
@@ -26356,7 +26356,7 @@
             "expansive"
           ],
           "answer": "expand",
-          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+          "explanationUz": "Intends to dan keyin infinitive keladi; expand kompaniya faoliyatini kengaytirish harakatidir."
         }
       ]
     },
@@ -26397,7 +26397,7 @@
             "Did"
           ],
           "answer": "Should",
-          "explanationUz": "Should + subject conditional inversion."
+          "explanationUz": "Should + subject + infinitive shart gapdagi if ning formal inversion shakli; Should you need assistance = If you need assistance."
         },
         {
           "question": "___ I known earlier, I would have helped.",
@@ -26408,7 +26408,7 @@
             "Have"
           ],
           "answer": "Had",
-          "explanationUz": "Had + subject + V3."
+          "explanationUz": "Had + subject + V3 shart gapdagi if ning inversion shakli; Had I known = If I had known."
         },
         {
           "question": "'Provided that' is closest in meaning to ___.",
@@ -26419,7 +26419,7 @@
             "therefore"
           ],
           "answer": "on condition that",
-          "explanationUz": "Provided that shart bildiradi."
+          "explanationUz": "Provided that sharti 'on condition that' bilan bir xil — muayyan shart bajarilgan taqdirdagina."
         },
         {
           "question": "If you ___ me earlier, I could have helped.",
@@ -26430,7 +26430,7 @@
             "would have told"
           ],
           "answer": "had told",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If + Past Perfect o‘tmishdagi noreal shartni bildiradi; had told bilan yordam berish imkoniyati oldinroq bo‘lgan bo‘lardi."
         },
         {
           "question": "Were the company ___ its prices, demand might fall.",
@@ -26441,7 +26441,7 @@
             "raising"
           ],
           "answer": "to raise",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "Were + subject + to-infinitive ehtimoli past yoki rasmiy shartni bildiradi; were the company to raise its prices."
         },
         {
           "question": "If it ___ for your advice, I would have made a serious mistake.",
@@ -26452,7 +26452,7 @@
             "weren't"
           ],
           "answer": "hadn't been",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If it hadn't been for + noun phrase o‘tmishdagi to‘siq bo‘lmaganda natija boshqacha bo‘lishini bildiradi."
         },
         {
           "question": "Should you ___ any difficulties, contact the support team.",
@@ -26463,7 +26463,7 @@
             "to encounter"
           ],
           "answer": "encounter",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "Should you + infinitive rasmiy shart inversionidir; encounter fe’li should dan keyin asosiy shaklda keladi."
         },
         {
           "question": "If the data were more reliable, we ___ a firmer conclusion.",
@@ -26474,7 +26474,7 @@
             "had reached"
           ],
           "answer": "could reach",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If + Past Simple noreal hozirgi shartni bildiradi; could reach hozirgi ehtimoliy natijadir."
         },
         {
           "question": "Had they checked the figures, the error ___.",
@@ -26485,7 +26485,7 @@
             "had avoided"
           ],
           "answer": "would have been avoided",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "Had they checked ... sharti Past Perfect inversionida; would have been avoided o‘tmishdagi passive natijani bildiradi."
         },
         {
           "question": "If I were in your position, I ___ the offer.",
@@ -26496,7 +26496,7 @@
             "would have accepted"
           ],
           "answer": "would accept",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If I were ... maslahat yoki noreal holat; would accept hozirgi/kelajakdagi natijani ifodalaydi."
         },
         {
           "question": "Unless the weather improves, the event ___.",
@@ -26507,7 +26507,7 @@
             "would have cancelled"
           ],
           "answer": "will be cancelled",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "Unless if ... not ma’nosini beradi; shart bajarilmasa, kelajakda will be cancelled sodir bo‘ladi."
         },
         {
           "question": "If she ___ the warning, she wouldn't be in trouble now.",
@@ -26518,7 +26518,7 @@
             "would have followed"
           ],
           "answer": "had followed",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "Had followed o‘tmishdagi bajarilmagan shart; wouldn't be in trouble now hozirgi natijani bildiradi."
         },
         {
           "question": "Suppose you ___ the opportunity, what would you do?",
@@ -26529,7 +26529,7 @@
             "had giving"
           ],
           "answer": "were given",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "Suppose + subject + were given noreal yoki tasavvuriy vaziyatni ochadi; passive shakl given ishlatiladi."
         },
         {
           "question": "If the alarm had worked, the staff ___ immediately.",
@@ -26540,7 +26540,7 @@
             "will respond"
           ],
           "answer": "would have responded",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If + Past Perfect o‘tmishdagi shart; would have responded o‘sha paytdagi ehtimoliy natijadir."
         },
         {
           "question": "But for his quick action, the situation ___ much worse.",
@@ -26551,7 +26551,7 @@
             "had been"
           ],
           "answer": "would have been",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "But for + noun phrase 'agar ... bo‘lmaganida' ma’nosida; would have been o‘tmishdagi natijani bildiradi."
         },
         {
           "question": "If the instructions ___ clearer, fewer people would make mistakes.",
@@ -26562,7 +26562,7 @@
             "would be"
           ],
           "answer": "were",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If + Past Simple hozirgi noreal shartni bildiradi; were clearer grammatik jihatdan mos shakl."
         },
         {
           "question": "Take an umbrella in case it ___.",
@@ -26573,7 +26573,7 @@
             "rained"
           ],
           "answer": "rains",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "In case kelajakdagi ehtimoliy holatga tayyorgarlikni bildiradi; undan keyin Present Simple rains ishlatiladi."
         },
         {
           "question": "If you should ___ the manager, please pass on this message.",
@@ -26584,7 +26584,7 @@
             "to see"
           ],
           "answer": "see",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If you should + infinitive rasmiy ehtimoliy shartni bildiradi; see fe’li should dan keyin asosiy shaklda keladi."
         },
         {
           "question": "Were I ___ the decision, I would consider every option.",
@@ -26595,7 +26595,7 @@
             "made"
           ],
           "answer": "to make",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "Were I to make — If I were to make ning inversion shakli; rasmiy noreal shartni ifodalaydi."
         },
         {
           "question": "If he hadn't missed the train, he ___ here by now.",
@@ -26606,7 +26606,7 @@
             "had been"
           ],
           "answer": "would be",
-          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+          "explanationUz": "If he hadn't missed ... o‘tmishdagi shart hozirgi natijaga ta’sir qiladi; would be here mixed conditional natijasidir."
         }
       ]
     },
@@ -26647,7 +26647,7 @@
             "is"
           ],
           "answer": "would be",
-          "explanationUz": "O‘tmish sharti, hozirgi natija."
+          "explanationUz": "O‘tmishdagi mashq qilmaganlik hozirgi kasbiy holatga ta’sir qiladi; If + Past Perfect, would be + complement."
         },
         {
           "question": "If he were more careful, he ___ that error yesterday.",
@@ -26658,7 +26658,7 @@
             "avoids"
           ],
           "answer": "would have avoided",
-          "explanationUz": "Hozirgi xususiyat, o‘tmish natijasi."
+          "explanationUz": "Hozirgi ehtiyotsizlik o‘tmishdagi xatoga olib kelgan bo‘lardi; If + Past Simple, would have avoided."
         },
         {
           "question": "Mixed conditionals require attention to ___.",
@@ -26669,7 +26669,7 @@
             "plural endings"
           ],
           "answer": "time reference in both clauses",
-          "explanationUz": "Har ikki qismning vaqtiga qarang."
+          "explanationUz": "Mixed conditionalda shart va natija turli vaqtga tegishli bo‘lishi mumkin; har ikki gap bo‘lagining vaqtini aniqlash muhim."
         },
         {
           "question": "If I had accepted that job, I ___ in London now.",
@@ -26680,7 +26680,7 @@
             "had lived"
           ],
           "answer": "would be living",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Jobni qabul qilmagan o‘tmish qarori hozir Londonda yashash holatiga ta’sir qiladi; would be living."
         },
         {
           "question": "If she were more organised, she ___ the deadline yesterday.",
@@ -26691,7 +26691,7 @@
             "hadn't missed"
           ],
           "answer": "wouldn't have missed",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Hozirgi tartibsizlik o‘tmishda muddatni o‘tkazib yuborishga olib kelgan bo‘lardi; wouldn't have missed."
         },
         {
           "question": "If they ___ the map, they wouldn't be lost now.",
@@ -26702,7 +26702,7 @@
             "would have followed"
           ],
           "answer": "had followed",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "If + Past Perfect o‘tmishdagi shartni, wouldn't be lost now esa hozirgi natijani bildiradi."
         },
         {
           "question": "If he had studied medicine, he ___ a doctor today.",
@@ -26713,7 +26713,7 @@
             "is"
           ],
           "answer": "would be",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Had studied medicine o‘tmishdagi shart; would be a doctor today hozirgi taxminiy natija."
         },
         {
           "question": "If I weren't afraid of heights, I ___ on that flight last week.",
@@ -26724,7 +26724,7 @@
             "had travelled"
           ],
           "answer": "would have travelled",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Weren't afraid hozirgi xususiyatni, would have travelled last week esa o‘tmishdagi natijani bildiradi."
         },
         {
           "question": "If the road hadn't flooded, we ___ at the office now.",
@@ -26735,7 +26735,7 @@
             "had been"
           ],
           "answer": "would be",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Hadn't flooded o‘tmishdagi shart; would be at the office now hozirgi natijani ko‘rsatadi."
         },
         {
           "question": "If you had told me the truth, I ___ you now.",
@@ -26746,7 +26746,7 @@
             "trusted"
           ],
           "answer": "would trust",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Had told me o‘tmishdagi harakat; would trust you now hozirgi munosabatni bildiradi."
         },
         {
           "question": "If she spoke Spanish, she ___ the interview yesterday.",
@@ -26757,7 +26757,7 @@
             "had handled"
           ],
           "answer": "could have handled",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Spoke Spanish hozirgi qobiliyat; could have handled yesterday esa o‘tmishdagi ehtimoliy natija."
         },
         {
           "question": "If I hadn't lost my passport, I ___ abroad at present.",
@@ -26768,7 +26768,7 @@
             "am"
           ],
           "answer": "would be",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Hadn't lost my passport o‘tmishdagi shart; would be abroad at present hozirgi natija."
         },
         {
           "question": "If he were less careless, he ___ that mistake last night.",
@@ -26779,7 +26779,7 @@
             "hadn't made"
           ],
           "answer": "wouldn't have made",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Were less careless hozirgi xususiyat; wouldn't have made last night o‘tmishdagi natijani ifodalaydi."
         },
         {
           "question": "If they had invested earlier, their business ___ much larger now.",
@@ -26790,7 +26790,7 @@
             "is"
           ],
           "answer": "would be",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Had invested earlier o‘tmishdagi shart; would be much larger now hozirgi biznes holatini bildiradi."
         },
         {
           "question": "If I knew her number, I ___ her yesterday.",
@@ -26801,7 +26801,7 @@
             "had called"
           ],
           "answer": "would have called",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Knew her number hozirgi noreal shart; would have called yesterday o‘tmishdagi natijadir."
         },
         {
           "question": "If the team were fitter, they ___ the match last weekend.",
@@ -26812,7 +26812,7 @@
             "had won"
           ],
           "answer": "might have won",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Were fitter hozirgi holat; might have won last weekend o‘tmishdagi ehtimoliy natijadir."
         },
         {
           "question": "If you had taken the course, you ___ these skills now.",
@@ -26823,7 +26823,7 @@
             "have had"
           ],
           "answer": "would have",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Had taken the course o‘tmishdagi shart; would have these skills now hozirgi natijani bildiradi."
         },
         {
           "question": "If he weren't so shy, he ___ a speech at the event last month.",
@@ -26834,7 +26834,7 @@
             "had given"
           ],
           "answer": "would have given",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Weren't so shy hozirgi xususiyat; would have given last month o‘tmishdagi natijani ifodalaydi."
         },
         {
           "question": "If the weather had been better, we ___ outside now.",
@@ -26845,7 +26845,7 @@
             "had sat"
           ],
           "answer": "would be sitting",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Had been better o‘tmishdagi shart; would be sitting outside now hozirgi natijani bildiradi."
         },
         {
           "question": "If I had more experience, I ___ for that position last year.",
@@ -26856,7 +26856,7 @@
             "had applied"
           ],
           "answer": "would have applied",
-          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+          "explanationUz": "Had more experience hozirgi noreal shart; would have applied last year o‘tmishdagi natijadir."
         }
       ]
     },
