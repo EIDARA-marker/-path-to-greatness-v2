@@ -27670,6 +27670,193 @@
           ],
           "answer": "careful academic writing",
           "explanationUz": "Hedging ilmiy xolislik va ehtiyotkorlikni saqlaydi."
+        },
+        {
+          "question": "The results ___ indicate a link, although further research is needed.",
+          "options": [
+            "may",
+            "must",
+            "cannot",
+            "will certainly"
+          ],
+          "answer": "may",
+          "explanationUz": "May ehtimolni bildiradi va xulosani qat’iy qilmaydi."
+        },
+        {
+          "question": "Which expression signals limited certainty?",
+          "options": [
+            "It is undeniable that",
+            "There is little doubt that",
+            "It appears that",
+            "This proves that"
+          ],
+          "answer": "It appears that",
+          "explanationUz": "It appears that dalilga asoslangan, ammo ehtiyotkor fikrni bildiradi."
+        },
+        {
+          "question": "The decline could ___ partly by seasonal factors.",
+          "options": [
+            "explain",
+            "be explained",
+            "explaining",
+            "have explain"
+          ],
+          "answer": "be explained",
+          "explanationUz": "Could be explained modal fe’lidan keyin majhul nisbatning asosiy shakli keladi."
+        },
+        {
+          "question": "The evidence is ___ conclusive.",
+          "options": [
+            "far from",
+            "absolutely",
+            "undoubtedly",
+            "perfectly"
+          ],
+          "answer": "far from",
+          "explanationUz": "Far from conclusive dalil hali to‘liq isbotlamaganini bildiradi."
+        },
+        {
+          "question": "Which sentence is most appropriately hedged for an academic report?",
+          "options": [
+            "This proves the policy works.",
+            "The policy might improve access.",
+            "The policy always improves access.",
+            "The policy unquestionably works."
+          ],
+          "answer": "The policy might improve access.",
+          "explanationUz": "Might ehtimolni ifodalaydi; akademik matnda ortiqcha qat’iylikdan qochadi."
+        },
+        {
+          "question": "The findings appear ___ with earlier studies.",
+          "options": [
+            "consistent",
+            "consistently",
+            "consistency",
+            "to consistency"
+          ],
+          "answer": "consistent",
+          "explanationUz": "Appear sifat bilan kelib, holatni ehtiyotkor bayon qiladi."
+        },
+        {
+          "question": "There is ___ evidence to support the claim.",
+          "options": [
+            "some",
+            "absolute",
+            "undeniable",
+            "certainly"
+          ],
+          "answer": "some",
+          "explanationUz": "Some evidence dalil borligini aytadi, ammo uning kuchini oshirib ko‘rsatmaydi."
+        },
+        {
+          "question": "The difference may well ___ due to sampling methods.",
+          "options": [
+            "be",
+            "being",
+            "been",
+            "to be"
+          ],
+          "answer": "be",
+          "explanationUz": "May well dan keyin fe’lning asosiy shakli be ishlatiladi."
+        },
+        {
+          "question": "Which phrase weakens an overgeneralised claim?",
+          "options": [
+            "in every case",
+            "to some extent",
+            "without exception",
+            "always"
+          ],
+          "answer": "to some extent",
+          "explanationUz": "To some extent da’voning qamrovini cheklaydi."
+        },
+        {
+          "question": "The proposal is not necessarily ___ to succeed.",
+          "options": [
+            "bound",
+            "likelying",
+            "must",
+            "certain"
+          ],
+          "answer": "bound",
+          "explanationUz": "Not necessarily bound to succeed muvaffaqiyatni kafolatlamasligini bildiradi."
+        },
+        {
+          "question": "It would seem ___ the figures were misinterpreted.",
+          "options": [
+            "that",
+            "what",
+            "which",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "It would seem that tuzilmasi ehtiyotkor xulosa kiritadi."
+        },
+        {
+          "question": "The trend is ___ associated with higher costs.",
+          "options": [
+            "potentially",
+            "certain",
+            "inevitably",
+            "undeniably"
+          ],
+          "answer": "potentially",
+          "explanationUz": "Potentially bog‘liqlik ehtimolini bildiradi."
+        },
+        {
+          "question": "Which is the most cautious conclusion?",
+          "options": [
+            "The cause is X.",
+            "X is the only cause.",
+            "X may be one contributing factor.",
+            "X certainly caused everything."
+          ],
+          "answer": "X may be one contributing factor.",
+          "explanationUz": "May be va one contributing factor iboralari da’voni cheklaydi."
+        },
+        {
+          "question": "The figures ___ to suggest a gradual recovery.",
+          "options": [
+            "seem",
+            "insist",
+            "guarantee",
+            "prove certainly"
+          ],
+          "answer": "seem",
+          "explanationUz": "Seem to suggest qat’iy isbot emas, kuzatilgan taassurotni beradi."
+        },
+        {
+          "question": "It is ___ possible that other variables affected the outcome.",
+          "options": [
+            "entirely",
+            "barely never",
+            "certain",
+            "impossible"
+          ],
+          "answer": "entirely",
+          "explanationUz": "Entirely possible ehtimolni tan oladi, lekin uni fakt deb ko‘rsatmaydi."
+        },
+        {
+          "question": "The sample was relatively small; ___, the results should be treated cautiously.",
+          "options": [
+            "therefore",
+            "nevertheless",
+            "in contrast",
+            "for instance"
+          ],
+          "answer": "therefore",
+          "explanationUz": "Therefore oldingi cheklovdan kelib chiqadigan ehtiyotkor xulosani bog‘laydi."
+        },
+        {
+          "question": "Which phrase indicates that a statement is based on current knowledge?",
+          "options": [
+            "As far as we know",
+            "It is a fact that",
+            "No one can deny",
+            "Under all circumstances"
+          ],
+          "answer": "As far as we know",
+          "explanationUz": "As far as we know bilim chegarasini ochiq ko‘rsatadi."
         }
       ]
     },
@@ -27733,6 +27920,193 @@
           ],
           "answer": "the implied subject does not match",
           "explanationUz": "Yashirin ega mos kelmasligi."
+        },
+        {
+          "question": "___ the instructions carefully, she began the experiment.",
+          "options": [
+            "Having read",
+            "Having reading",
+            "Read having",
+            "To having read"
+          ],
+          "answer": "Having read",
+          "explanationUz": "Having + past participle oldin tugagan faol ishni bildiradi."
+        },
+        {
+          "question": "___ by the unexpected result, the researchers repeated the test.",
+          "options": [
+            "Surprising",
+            "Surprised",
+            "Having surprise",
+            "To surprise"
+          ],
+          "answer": "Surprised",
+          "explanationUz": "Surprised past participle bu yerda researchers holatini bildiradi."
+        },
+        {
+          "question": "The documents ___, the committee proceeded to the vote.",
+          "options": [
+            "having been checked",
+            "having checked",
+            "were checking",
+            "to check"
+          ],
+          "answer": "having been checked",
+          "explanationUz": "Having been checked majhul shakl: hujjatlar tekshirilgan."
+        },
+        {
+          "question": "___ all the evidence, the judge reached a decision.",
+          "options": [
+            "Considering",
+            "Considered by",
+            "Having consider",
+            "To considering"
+          ],
+          "answer": "Considering",
+          "explanationUz": "Considering + object bir vaqtdagi faol harakat yoki sababni bildiradi."
+        },
+        {
+          "question": "Which sentence avoids a dangling participle?",
+          "options": [
+            "Walking home, the rain began.",
+            "Walking home, I saw the old theatre.",
+            "Walking home, the street was empty.",
+            "Walking home, the bus arrived."
+          ],
+          "answer": "Walking home, I saw the old theatre.",
+          "explanationUz": "Participial clause egasi asosiy gap egasi I bilan bir xil."
+        },
+        {
+          "question": "___ the deadline, the team requested an extension.",
+          "options": [
+            "Having missed",
+            "Having miss",
+            "Missed having",
+            "To missed"
+          ],
+          "answer": "Having missed",
+          "explanationUz": "Having missed oldin sodir bo‘lgan sabab harakatini bildiradi."
+        },
+        {
+          "question": "The proposal, ___ in detail, was finally approved.",
+          "options": [
+            "having been reviewed",
+            "having reviewed",
+            "reviewing",
+            "to reviewing"
+          ],
+          "answer": "having been reviewed",
+          "explanationUz": "Having been reviewed majhul participle clause bo‘lib, proposalga tegishli."
+        },
+        {
+          "question": "___ no further questions, the chair ended the meeting.",
+          "options": [
+            "There being",
+            "Being there",
+            "There having",
+            "It being have"
+          ],
+          "answer": "There being",
+          "explanationUz": "There being no... mustaqil participle konstruksiyasidir."
+        },
+        {
+          "question": "___ from the hill, the village looked peaceful.",
+          "options": [
+            "Seen",
+            "Seeing",
+            "Having see",
+            "To seeing"
+          ],
+          "answer": "Seen",
+          "explanationUz": "Seen from... qisqartirilgan majhul relative/participle konstruksiyasi."
+        },
+        {
+          "question": "___ the figures twice, he noticed a calculation error.",
+          "options": [
+            "Having checked",
+            "Having been checked",
+            "Checked having",
+            "To have checking"
+          ],
+          "answer": "Having checked",
+          "explanationUz": "Having checked faol va oldin bajarilgan ishni ko‘rsatadi."
+        },
+        {
+          "question": "The machine ___, production was able to resume.",
+          "options": [
+            "having been repaired",
+            "having repaired",
+            "repairing",
+            "to repair"
+          ],
+          "answer": "having been repaired",
+          "explanationUz": "Machine ta’mirlangan, shu sabab majhul perfect participle ishlatiladi."
+        },
+        {
+          "question": "___ in several languages, the guide attracted international visitors.",
+          "options": [
+            "Written",
+            "Writing",
+            "Having write",
+            "To writing"
+          ],
+          "answer": "Written",
+          "explanationUz": "Written in... guide haqida majhul ma’noni beradi."
+        },
+        {
+          "question": "Which form expresses an earlier completed action?",
+          "options": [
+            "Having completed",
+            "Completing",
+            "To complete",
+            "Complete"
+          ],
+          "answer": "Having completed",
+          "explanationUz": "Having + V3 asosiy gapdagi harakatdan oldin tugagan ishni bildiradi."
+        },
+        {
+          "question": "___ the risks, they decided not to proceed.",
+          "options": [
+            "Having considered",
+            "Having been considered",
+            "Considered having",
+            "To considered"
+          ],
+          "answer": "Having considered",
+          "explanationUz": "They risksni o‘zlari ko‘rib chiqqan: faol perfect participle."
+        },
+        {
+          "question": "The data ___, the analyst prepared a summary.",
+          "options": [
+            "having been collected",
+            "having collected",
+            "collecting",
+            "to collect"
+          ],
+          "answer": "having been collected",
+          "explanationUz": "Data yig‘ilgan; majhul perfect participle kerak."
+        },
+        {
+          "question": "___ exhausted, the climbers stopped for the night.",
+          "options": [
+            "Feeling",
+            "Felt by",
+            "Having feel",
+            "To felt"
+          ],
+          "answer": "Feeling",
+          "explanationUz": "Feeling exhausted ega bo‘lgan climbersning holatini tasvirlaydi."
+        },
+        {
+          "question": "The speaker paused, ___ his notes before continuing.",
+          "options": [
+            "having consulted",
+            "having been consulted",
+            "consulted having",
+            "to consulted"
+          ],
+          "answer": "having consulted",
+          "explanationUz": "Having consulted speakerning davom etishdan oldingi faol harakatidir."
         }
       ]
     },
@@ -27796,6 +28170,193 @@
           ],
           "answer": "background information",
           "explanationUz": "Fon, sabab yoki vaqt ma’nosi."
+        },
+        {
+          "question": "The weather being favourable, the event ___.",
+          "options": [
+            "continued",
+            "continuing",
+            "to continue",
+            "continue"
+          ],
+          "answer": "continued",
+          "explanationUz": "Absolute clause sabab yoki fon holatini beradi; asosiy gapda finite fe’l kerak."
+        },
+        {
+          "question": "All things ___ equal, the cheaper option is preferable.",
+          "options": [
+            "being",
+            "been",
+            "are being",
+            "to be"
+          ],
+          "answer": "being",
+          "explanationUz": "All things being equal turg‘un absolute iboradir."
+        },
+        {
+          "question": "Her hands trembling, she ___ the letter.",
+          "options": [
+            "opened",
+            "opening",
+            "to open",
+            "open"
+          ],
+          "answer": "opened",
+          "explanationUz": "Her hands trembling absolute clause; asosiy gapda opened ishlatiladi."
+        },
+        {
+          "question": "The meeting over, the participants ___ the room.",
+          "options": [
+            "left",
+            "leaving",
+            "to leave",
+            "leave"
+          ],
+          "answer": "left",
+          "explanationUz": "The meeting over vaqtni bildiruvchi absolute clause."
+        },
+        {
+          "question": "Which sentence contains an absolute construction?",
+          "options": [
+            "Because it rained, we stayed inside.",
+            "The rain having stopped, we went out.",
+            "When the rain stopped, we went out.",
+            "It stopped raining and we left."
+          ],
+          "answer": "The rain having stopped, we went out.",
+          "explanationUz": "The rain having stopped mustaqil ega va participle bilan absolute clause."
+        },
+        {
+          "question": "Nobody having objected, the plan ___.",
+          "options": [
+            "was approved",
+            "approving",
+            "to approve",
+            "approve"
+          ],
+          "answer": "was approved",
+          "explanationUz": "Nobody having objected oldingi holatni bildiradi; asosiy gap majhul nisbatda."
+        },
+        {
+          "question": "The task completed, the students ___ their books.",
+          "options": [
+            "put away",
+            "putting away",
+            "to put away",
+            "puts away"
+          ],
+          "answer": "put away",
+          "explanationUz": "The task completed tugallangan holatni bildiruvchi absolute clause."
+        },
+        {
+          "question": "Weather permitting, the match ___.",
+          "options": [
+            "will take place",
+            "taking place",
+            "to take place",
+            "take place"
+          ],
+          "answer": "will take place",
+          "explanationUz": "Weather permitting shartga yaqin absolute ibora; asosiy gapda will take place."
+        },
+        {
+          "question": "The lights having gone out, the audience ___ silent.",
+          "options": [
+            "fell",
+            "falling",
+            "to fall",
+            "fall"
+          ],
+          "answer": "fell",
+          "explanationUz": "Having gone out oldin sodir bo‘lgan hodisani, fell esa asosiy gapni bildiradi."
+        },
+        {
+          "question": "Which option correctly completes the sentence? The guests having arrived, dinner ___.",
+          "options": [
+            "was served",
+            "serving",
+            "to serve",
+            "serve"
+          ],
+          "answer": "was served",
+          "explanationUz": "Asosiy gapda finite passive verb was served kerak."
+        },
+        {
+          "question": "His voice low, the professor ___ the final point.",
+          "options": [
+            "explained",
+            "explaining",
+            "to explain",
+            "explain"
+          ],
+          "answer": "explained",
+          "explanationUz": "His voice low absolute clause; explained asosiy gapning finite fe’li."
+        },
+        {
+          "question": "The evidence being insufficient, the case ___.",
+          "options": [
+            "was dismissed",
+            "dismissing",
+            "to dismiss",
+            "dismiss"
+          ],
+          "answer": "was dismissed",
+          "explanationUz": "Being insufficient sabab holatini beradi; case majhul nisbatda."
+        },
+        {
+          "question": "The sun having set, we ___ for shelter.",
+          "options": [
+            "headed",
+            "heading",
+            "to head",
+            "head"
+          ],
+          "answer": "headed",
+          "explanationUz": "Having set asosiy harakatdan oldingi vaqtni ko‘rsatadi."
+        },
+        {
+          "question": "Which phrase is a common absolute construction?",
+          "options": [
+            "Generally speaking",
+            "That being said",
+            "In my opinion",
+            "As a result"
+          ],
+          "answer": "That being said",
+          "explanationUz": "That being said mustaqil absolute participle iborasi sifatida ishlatiladi."
+        },
+        {
+          "question": "The children asleep, the parents ___ quietly.",
+          "options": [
+            "talked",
+            "talking",
+            "to talk",
+            "talk"
+          ],
+          "answer": "talked",
+          "explanationUz": "The children asleep ega va sifat bilan tuzilgan absolute clause."
+        },
+        {
+          "question": "The documents ready, the lawyer ___ the hearing.",
+          "options": [
+            "began",
+            "beginning",
+            "to begin",
+            "begin"
+          ],
+          "answer": "began",
+          "explanationUz": "The documents ready tayyor holatni bildiradi; began asosiy finite fe’l."
+        },
+        {
+          "question": "There being no alternative, the team ___ the original plan.",
+          "options": [
+            "accepted",
+            "accepting",
+            "to accept",
+            "accept"
+          ],
+          "answer": "accepted",
+          "explanationUz": "There being no alternative sababni bildiruvchi absolute construction."
         }
       ]
     },
@@ -27859,6 +28420,193 @@
           ],
           "answer": "a method or means",
           "explanationUz": "Whereby vosita yoki usulni bildiradi."
+        },
+        {
+          "question": "The proposal, the details of ___ remain unclear, was postponed.",
+          "options": [
+            "which",
+            "that",
+            "what",
+            "whom"
+          ],
+          "answer": "which",
+          "explanationUz": "Predlogdan keyin narsa uchun which ishlatiladi."
+        },
+        {
+          "question": "The scientist, ___ findings changed the field, received an award.",
+          "options": [
+            "whose",
+            "who",
+            "whom",
+            "which"
+          ],
+          "answer": "whose",
+          "explanationUz": "Whose egalikni bildiradi va findings otini aniqlaydi."
+        },
+        {
+          "question": "The only route by ___ we could reach the village was blocked.",
+          "options": [
+            "which",
+            "that",
+            "where",
+            "what"
+          ],
+          "answer": "which",
+          "explanationUz": "By predlogidan keyin which keladi; that predlogdan keyin ishlatilmaydi."
+        },
+        {
+          "question": "The report, parts of ___ were missing, had to be rewritten.",
+          "options": [
+            "which",
+            "that",
+            "whose",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Parts of which nisbiy olmoshning predlogli tuzilmasidir."
+        },
+        {
+          "question": "The candidate to ___ the panel spoke declined the offer.",
+          "options": [
+            "whom",
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": "whom",
+          "explanationUz": "To predlogidan keyin shaxs uchun whom ishlatiladi."
+        },
+        {
+          "question": "The year in ___ the building was completed is disputed.",
+          "options": [
+            "which",
+            "that",
+            "when",
+            "what"
+          ],
+          "answer": "which",
+          "explanationUz": "In which rasmiy relative clause; predlog + which ishlatiladi."
+        },
+        {
+          "question": "The manager, ___ I had expected to support the idea, opposed it.",
+          "options": [
+            "whom",
+            "which",
+            "whose",
+            "where"
+          ],
+          "answer": "whom",
+          "explanationUz": "Verguldan keyingi non-defining clause’da object whom ishlatilishi mumkin."
+        },
+        {
+          "question": "The reason for ___ she resigned was never made public.",
+          "options": [
+            "which",
+            "that",
+            "what",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "For which rasmiy uslubda reason bilan ishlatiladi."
+        },
+        {
+          "question": "The book, the author of ___ won a major prize, became popular.",
+          "options": [
+            "which",
+            "that",
+            "who",
+            "whom"
+          ],
+          "answer": "which",
+          "explanationUz": "The author of which narsa — book — bilan bog‘langan."
+        },
+        {
+          "question": "The person with ___ you were speaking is my supervisor.",
+          "options": [
+            "whom",
+            "which",
+            "whose",
+            "where"
+          ],
+          "answer": "whom",
+          "explanationUz": "With predlogidan keyin shaxs uchun whom ishlatiladi."
+        },
+        {
+          "question": "The island, ___ lies off the northern coast, is uninhabited.",
+          "options": [
+            "which",
+            "what",
+            "where",
+            "whose"
+          ],
+          "answer": "which",
+          "explanationUz": "Which non-defining relative clause’da islandni izohlaydi."
+        },
+        {
+          "question": "The issue about ___ they disagreed remains unresolved.",
+          "options": [
+            "which",
+            "that",
+            "what",
+            "whose"
+          ],
+          "answer": "which",
+          "explanationUz": "About predlogidan keyin which keladi."
+        },
+        {
+          "question": "The colleague whose desk is near mine is the one ___ published the article.",
+          "options": [
+            "who",
+            "whom",
+            "which",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Bu gapda who relative clause ichida ega vazifasida."
+        },
+        {
+          "question": "The town in ___ she grew up has changed considerably.",
+          "options": [
+            "which",
+            "where",
+            "that",
+            "what"
+          ],
+          "answer": "which",
+          "explanationUz": "In which — in + which; rasmiy relative clause shakli."
+        },
+        {
+          "question": "The documents, all of ___ were confidential, were returned.",
+          "options": [
+            "which",
+            "that",
+            "whom",
+            "whose"
+          ],
+          "answer": "which",
+          "explanationUz": "All of which tuzilmasi narsalar uchun ishlatiladi."
+        },
+        {
+          "question": "The speaker, ___ remarks were widely quoted, later clarified her position.",
+          "options": [
+            "whose",
+            "who",
+            "whom",
+            "which"
+          ],
+          "answer": "whose",
+          "explanationUz": "Whose remarks egalik munosabatini ko‘rsatadi."
+        },
+        {
+          "question": "The method by ___ the samples were analysed is widely accepted.",
+          "options": [
+            "which",
+            "that",
+            "what",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "By which predlogli relative clause’da methodga ishora qiladi."
         }
       ]
     },
@@ -27922,6 +28670,193 @@
           ],
           "answer": "My friend, a keen runner, arrived.",
           "explanationUz": "Keen runner friendni qayta izohlaydi."
+        },
+        {
+          "question": "'The capital, Tashkent, is the country's largest city.' Tashkent is ___.",
+          "options": [
+            "an appositive",
+            "a direct object",
+            "a relative pronoun",
+            "a verb phrase"
+          ],
+          "answer": "an appositive",
+          "explanationUz": "Tashkent capital so‘zini qayta nomlab, aniqlashtiradi."
+        },
+        {
+          "question": "Which sentence uses non-essential apposition correctly?",
+          "options": [
+            "My brother a doctor works here.",
+            "My brother, a doctor, works here.",
+            "My brother is a doctor, works here.",
+            "My brother, works here a doctor."
+          ],
+          "answer": "My brother, a doctor, works here.",
+          "explanationUz": "A doctor brother haqida qo‘shimcha izoh; vergullar bilan ajratiladi."
+        },
+        {
+          "question": "In 'Dr Patel, the lead researcher, presented the findings', the phrase 'the lead researcher' is ___.",
+          "options": [
+            "an appositive",
+            "a predicate verb",
+            "an adverbial",
+            "a conjunction"
+          ],
+          "answer": "an appositive",
+          "explanationUz": "The lead researcher Dr Patelni boshqa nom bilan izohlaydi."
+        },
+        {
+          "question": "Choose the correctly punctuated restrictive apposition.",
+          "options": [
+            "The poet, Maya Angelou wrote...",
+            "The poet Maya Angelou wrote...",
+            "The poet Maya, Angelou wrote...",
+            "The poet Maya Angelou, wrote..."
+          ],
+          "answer": "The poet Maya Angelou wrote...",
+          "explanationUz": "Poet Maya Angelou birikmasida ism zarur aniqlovchi bo‘lib, vergul qo‘yilmaydi."
+        },
+        {
+          "question": "'A skilled negotiator, the ambassador resolved the dispute.' The opening phrase is ___.",
+          "options": [
+            "an appositive phrase",
+            "a question tag",
+            "a finite clause",
+            "a phrasal verb"
+          ],
+          "answer": "an appositive phrase",
+          "explanationUz": "A skilled negotiator ambassadorni qayta tavsiflaydigan appositive phrase."
+        },
+        {
+          "question": "Which noun phrase is in apposition to 'the novelist'?",
+          "options": [
+            "the novelist who arrived",
+            "the novelist, a former journalist,",
+            "the novelist writes daily",
+            "the novelist's book"
+          ],
+          "answer": "the novelist, a former journalist,",
+          "explanationUz": "A former journalist novelist haqida qo‘shimcha ma’lumot beradi."
+        },
+        {
+          "question": "My only concern, the cost of transport, remains unresolved. The appositive is ___.",
+          "options": [
+            "My only concern",
+            "the cost of transport",
+            "remains unresolved",
+            "only"
+          ],
+          "answer": "the cost of transport",
+          "explanationUz": "The cost of transport my only concernni aniqroq nomlaydi."
+        },
+        {
+          "question": "Which sentence contains a sentence-level appositive?",
+          "options": [
+            "The road was narrow.",
+            "The plan failed, a result nobody had predicted.",
+            "The plan that failed was expensive.",
+            "They planned carefully."
+          ],
+          "answer": "The plan failed, a result nobody had predicted.",
+          "explanationUz": "A result nobody had predicted butun oldingi fikrni izohlaydi."
+        },
+        {
+          "question": "In 'We visited Samarkand, an ancient city on the Silk Road', the appositive is ___.",
+          "options": [
+            "We visited",
+            "Samarkand",
+            "an ancient city on the Silk Road",
+            "on the Silk Road"
+          ],
+          "answer": "an ancient city on the Silk Road",
+          "explanationUz": "Bu birikma Samarkandni qayta nomlab, qo‘shimcha izoh beradi."
+        },
+        {
+          "question": "Which punctuation is standard for a non-essential appositive?",
+          "options": [
+            "Parenthetical commas",
+            "A question mark",
+            "A semicolon inside the noun",
+            "No punctuation in every case"
+          ],
+          "answer": "Parenthetical commas",
+          "explanationUz": "Non-essential appositive odatda ikki tomondan vergul bilan ajratiladi."
+        },
+        {
+          "question": "Her ambition, to become a surgeon, shaped her studies. The infinitive phrase is ___.",
+          "options": [
+            "an appositive",
+            "a finite relative clause",
+            "a passive construction",
+            "a conditional clause"
+          ],
+          "answer": "an appositive",
+          "explanationUz": "To become a surgeon ambition mazmunini izohlab beradi."
+        },
+        {
+          "question": "Which option correctly identifies apposition?",
+          "options": [
+            "Two nouns referring to the same person or thing",
+            "A verb followed by an object",
+            "An adjective modifying an adverb",
+            "A clause expressing a condition"
+          ],
+          "answer": "Two nouns referring to the same person or thing",
+          "explanationUz": "Appositionda ikki ot yoki ot birikmasi bir referentni bildiradi."
+        },
+        {
+          "question": "The committee chair, Professor Evans, opened the session. 'Professor Evans' is ___.",
+          "options": [
+            "an appositive",
+            "the indirect object",
+            "the main verb",
+            "a conjunction"
+          ],
+          "answer": "an appositive",
+          "explanationUz": "Professor Evans committee chair lavozimini egallagan shaxsni nomlaydi."
+        },
+        {
+          "question": "Which sentence has an appositive that renames the object?",
+          "options": [
+            "They appointed Lina, an experienced engineer.",
+            "Lina works as an engineer.",
+            "The engineer arrived early.",
+            "They appointed her yesterday."
+          ],
+          "answer": "They appointed Lina, an experienced engineer.",
+          "explanationUz": "An experienced engineer Lina obyektini qayta nomlaydi."
+        },
+        {
+          "question": "The river, a major source of irrigation, supports local farms. The appositive describes ___.",
+          "options": [
+            "the river",
+            "irrigation",
+            "local farms",
+            "supports"
+          ],
+          "answer": "the river",
+          "explanationUz": "A major source of irrigation river haqida qo‘shimcha ma’lumot beradi."
+        },
+        {
+          "question": "Which version makes 'a celebrated architect' non-essential information?",
+          "options": [
+            "Zaha Hadid a celebrated architect designed...",
+            "Zaha Hadid, a celebrated architect, designed...",
+            "Zaha, Hadid a celebrated architect designed...",
+            "Zaha Hadid designed, a celebrated architect..."
+          ],
+          "answer": "Zaha Hadid, a celebrated architect, designed...",
+          "explanationUz": "Ikki vergul appositive izohni asosiy gapdan ajratadi."
+        },
+        {
+          "question": "In 'One issue remains: the lack of reliable data', the phrase after the colon functions as ___.",
+          "options": [
+            "an explanatory appositive",
+            "a relative pronoun",
+            "a passive verb",
+            "a time clause"
+          ],
+          "answer": "an explanatory appositive",
+          "explanationUz": "The lack of reliable data issue so‘zining mazmunini izohlaydi."
         }
       ]
     },
