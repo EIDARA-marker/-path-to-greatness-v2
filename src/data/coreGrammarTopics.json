@@ -3858,6 +3858,171 @@
           ],
           "answer": "Are they happy?",
           "explanationUz": "They bilan are ishlatiladi."
+        },
+        {
+          "question": "___ you from Uzbekistan?",
+          "options": [
+            "Are",
+            "Do",
+            "Does",
+            "Is"
+          ],
+          "answer": "Are",
+          "explanationUz": "Be fe’li bilan yes/no savol tuziladi."
+        },
+        {
+          "question": "___ she speak German?",
+          "options": [
+            "Is",
+            "Do",
+            "Does",
+            "Has"
+          ],
+          "answer": "Does",
+          "explanationUz": "Present Simple’da she bilan does ishlatiladi."
+        },
+        {
+          "question": "Choose the correct yes/no question.",
+          "options": [
+            "You are ready?",
+            "Are you ready?",
+            "Do you are ready?",
+            "Is you ready?"
+          ],
+          "answer": "Are you ready?",
+          "explanationUz": "Be fe’li egadan oldinga chiqadi."
+        },
+        {
+          "question": "___ they live in this city?",
+          "options": [
+            "Does",
+            "Are",
+            "Do",
+            "Is"
+          ],
+          "answer": "Do",
+          "explanationUz": "They bilan Present Simple savolida do ishlatiladi."
+        },
+        {
+          "question": "Choose the correct short answer: 'Is Tom at home?'",
+          "options": [
+            "Yes, he does.",
+            "Yes, he is.",
+            "Yes, he do.",
+            "Yes, he has."
+          ],
+          "answer": "Yes, he is.",
+          "explanationUz": "Is savoliga is bilan javob beriladi."
+        },
+        {
+          "question": "Short answer to 'Do you like tea?'",
+          "options": [
+            "Yes, I am.",
+            "Yes, I do.",
+            "Yes, I like.",
+            "Yes, I does."
+          ],
+          "answer": "Yes, I do.",
+          "explanationUz": "Do savoliga do bilan qisqa javob."
+        },
+        {
+          "question": "___ your parents work here?",
+          "options": [
+            "Does",
+            "Do",
+            "Are",
+            "Is"
+          ],
+          "answer": "Do",
+          "explanationUz": "Parents ko‘plik, do ishlatiladi."
+        },
+        {
+          "question": "Choose the correct question about the weather.",
+          "options": [
+            "Does it cold?",
+            "Is it cold?",
+            "Do it cold?",
+            "Are it cold?"
+          ],
+          "answer": "Is it cold?",
+          "explanationUz": "Cold sifat, shuning uchun be fe’li kerak."
+        },
+        {
+          "question": "___ your brother got a laptop?",
+          "options": [
+            "Have",
+            "Has",
+            "Do",
+            "Is"
+          ],
+          "answer": "Has",
+          "explanationUz": "Have got tuzilmasida birlik ega bilan has."
+        },
+        {
+          "question": "Choose the correct short answer: 'Can Sara swim?'",
+          "options": [
+            "Yes, she does.",
+            "Yes, she can.",
+            "Yes, she is.",
+            "Yes, she has."
+          ],
+          "answer": "Yes, she can.",
+          "explanationUz": "Can savoliga can bilan javob beriladi."
+        },
+        {
+          "question": "___ we need to book a table?",
+          "options": [
+            "Are",
+            "Does",
+            "Do",
+            "Is"
+          ],
+          "answer": "Do",
+          "explanationUz": "We bilan Present Simple savolida do."
+        },
+        {
+          "question": "Which question asks about possession?",
+          "options": [
+            "Are you a student?",
+            "Have you got a pen?",
+            "Do you study?",
+            "Can you read?"
+          ],
+          "answer": "Have you got a pen?",
+          "explanationUz": "Have you got egalikni so‘raydi."
+        },
+        {
+          "question": "Choose the correct short answer: 'Are they busy?'",
+          "options": [
+            "No, they don't.",
+            "No, they aren't.",
+            "No, they isn't.",
+            "No, they haven't."
+          ],
+          "answer": "No, they aren't.",
+          "explanationUz": "Are they savoliga aren't bilan inkor javob."
+        },
+        {
+          "question": "___ the shop open on Sundays?",
+          "options": [
+            "Does",
+            "Do",
+            "Is",
+            "Has"
+          ],
+          "answer": "Does",
+          "explanationUz": "Open fe’li bilan odat haqida Present Simple savoli."
+        },
+        {
+          "question": "Choose the correct yes/no question. (A1: Yes/no questions)",
+          "options": [
+            "Does your sister likes art?",
+            "Do your sister like art?",
+            "Does your sister like art?",
+            "Is your sister like art?"
+          ],
+          "answer": "Does your sister like art?",
+          "explanationUz": "Does dan keyin like oddiy shaklda."
         }
       ]
     },
@@ -3947,6 +4112,171 @@
           ],
           "answer": "Turn left here.",
           "explanationUz": "Bu ko‘rsatma beruvchi buyruq gap."
+        },
+        {
+          "question": "___ the door, please.",
+          "options": [
+            "Opens",
+            "Opening",
+            "Open",
+            "To open"
+          ],
+          "answer": "Open",
+          "explanationUz": "Buyruq gapda fe’lning oddiy shakli ishlatiladi."
+        },
+        {
+          "question": "Choose the negative imperative.",
+          "options": [
+            "Not touch the glass.",
+            "Don't touch the glass.",
+            "Doesn't touch the glass.",
+            "You don't touching the glass."
+          ],
+          "answer": "Don't touch the glass.",
+          "explanationUz": "Inkor buyruq Don't + fe’l bilan tuziladi."
+        },
+        {
+          "question": "___ quiet during the test.",
+          "options": [
+            "Be",
+            "Are",
+            "Do",
+            "Being"
+          ],
+          "answer": "Be",
+          "explanationUz": "Be quiet — sifat bilan buyruq."
+        },
+        {
+          "question": "Choose the polite instruction.",
+          "options": [
+            "Please sit down.",
+            "You sits down please.",
+            "Please sitting down.",
+            "Does sit down."
+          ],
+          "answer": "Please sit down.",
+          "explanationUz": "Please buyruqni muloyim qiladi."
+        },
+        {
+          "question": "Complete: ___ run in the corridor.",
+          "options": [
+            "Not",
+            "No",
+            "Don't",
+            "Doesn't"
+          ],
+          "answer": "Don't",
+          "explanationUz": "Don't + fe’l inkor buyruq."
+        },
+        {
+          "question": "Which sign gives an imperative instruction?",
+          "options": [
+            "The door is open.",
+            "Keep off the grass.",
+            "The grass is green.",
+            "People are outside."
+          ],
+          "answer": "Keep off the grass.",
+          "explanationUz": "Keep off — buyruq shakli."
+        },
+        {
+          "question": "___ your name at the top of the page.",
+          "options": [
+            "Write",
+            "Writes",
+            "Writing",
+            "To writing"
+          ],
+          "answer": "Write",
+          "explanationUz": "Ega aytilmagan buyruqda fe’l boshida keladi."
+        },
+        {
+          "question": "Choose the correct instruction. (A1: Imperatives)",
+          "options": [
+            "Turn left at the next street.",
+            "Turns left at the next street.",
+            "Turning left at the next street.",
+            "To turn left at the next street."
+          ],
+          "answer": "Turn left at the next street.",
+          "explanationUz": "Buyruq fe’lning asosiy shakli bilan boshlanadi."
+        },
+        {
+          "question": "___ careful with that hot pan.",
+          "options": [
+            "Do",
+            "Be",
+            "Are",
+            "Have"
+          ],
+          "answer": "Be",
+          "explanationUz": "Be + adjective buyruq tuzilmasi."
+        },
+        {
+          "question": "Which sentence is a negative command?",
+          "options": [
+            "You aren't late.",
+            "Don't be late.",
+            "You don't late.",
+            "Not be late."
+          ],
+          "answer": "Don't be late.",
+          "explanationUz": "Don't be + sifat buyruq inkori."
+        },
+        {
+          "question": "Complete the instruction: ___ your hands before eating.",
+          "options": [
+            "Wash",
+            "Washes",
+            "Washing",
+            "Washed"
+          ],
+          "answer": "Wash",
+          "explanationUz": "Buyruqda wash asosiy shaklda keladi."
+        },
+        {
+          "question": "Choose the correct classroom command.",
+          "options": [
+            "Listen to the recording.",
+            "Listens to the recording.",
+            "Listening to the recording.",
+            "Are listen to the recording."
+          ],
+          "answer": "Listen to the recording.",
+          "explanationUz": "Listen — buyruq shakli."
+        },
+        {
+          "question": "___ forget to bring your notebook.",
+          "options": [
+            "Doesn't",
+            "Not",
+            "Don't",
+            "Aren't"
+          ],
+          "answer": "Don't",
+          "explanationUz": "Don't forget — salbiy buyruq."
+        },
+        {
+          "question": "Choose the correct instruction with 'please'.",
+          "options": [
+            "Please don't be noisy.",
+            "Please doesn't be noisy.",
+            "Please not noisy.",
+            "Please aren't noisy."
+          ],
+          "answer": "Please don't be noisy.",
+          "explanationUz": "Please + don't be + sifat."
+        },
+        {
+          "question": "Which imperative gives advice?",
+          "options": [
+            "Take an umbrella; it may rain.",
+            "You took an umbrella.",
+            "She takes an umbrella.",
+            "An umbrella is blue."
+          ],
+          "answer": "Take an umbrella; it may rain.",
+          "explanationUz": "Take fe’li maslahat-buyruq vazifasida."
         }
       ]
     },
@@ -4036,6 +4366,171 @@
           ],
           "answer": "speak",
           "explanationUz": "Modal fe’ldan keyin to siz asosiy fe’l keladi."
+        },
+        {
+          "question": "I ___ speak three languages.",
+          "options": [
+            "cans",
+            "can",
+            "am can",
+            "do can"
+          ],
+          "answer": "can",
+          "explanationUz": "Can barcha shaxslar bilan bir xil shaklda ishlatiladi."
+        },
+        {
+          "question": "Choose the negative form of 'She can drive'.",
+          "options": [
+            "She doesn't can drive.",
+            "She can't drive.",
+            "She isn't can drive.",
+            "She not can drive."
+          ],
+          "answer": "She can't drive.",
+          "explanationUz": "Can inkori can't."
+        },
+        {
+          "question": "___ you help me, please?",
+          "options": [
+            "Do",
+            "Are",
+            "Can",
+            "Have"
+          ],
+          "answer": "Can",
+          "explanationUz": "Can iltimos yoki imkoniyatni so‘rashda ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence. (A1: Can for ability and permission)",
+          "options": [
+            "He can to swim.",
+            "He cans swim.",
+            "He can swim.",
+            "He is can swim."
+          ],
+          "answer": "He can swim.",
+          "explanationUz": "Can dan keyin to‘siz asosiy fe’l keladi."
+        },
+        {
+          "question": "Complete: Birds ___ fly.",
+          "options": [
+            "can",
+            "cans",
+            "are can",
+            "do can"
+          ],
+          "answer": "can",
+          "explanationUz": "Can qobiliyatni bildiradi."
+        },
+        {
+          "question": "Choose the correct question about ability.",
+          "options": [
+            "Does she can sing?",
+            "Can she sing?",
+            "Is she can sing?",
+            "Can sings she?"
+          ],
+          "answer": "Can she sing?",
+          "explanationUz": "Can savolda egadan oldinga chiqadi."
+        },
+        {
+          "question": "We ___ park here; it is allowed.",
+          "options": [
+            "can",
+            "cans",
+            "are",
+            "does"
+          ],
+          "answer": "can",
+          "explanationUz": "Can ruxsatni ham ifodalaydi."
+        },
+        {
+          "question": "Choose the correct short answer: 'Can they come?'",
+          "options": [
+            "Yes, they do.",
+            "Yes, they are.",
+            "Yes, they can.",
+            "Yes, they have."
+          ],
+          "answer": "Yes, they can.",
+          "explanationUz": "Can savoliga can bilan javob beriladi."
+        },
+        {
+          "question": "My little brother ___ ride a bike yet.",
+          "options": [
+            "can't",
+            "doesn't can",
+            "isn't can",
+            "not can"
+          ],
+          "answer": "can't",
+          "explanationUz": "Can't qobiliyat yo‘qligini bildiradi."
+        },
+        {
+          "question": "Which sentence asks for permission politely?",
+          "options": [
+            "Can I use your phone?",
+            "Do I use your phone?",
+            "Am I use your phone?",
+            "I can use your phone?"
+          ],
+          "answer": "Can I use your phone?",
+          "explanationUz": "Can I...? ruxsat so‘rashda ishlatiladi."
+        },
+        {
+          "question": "Choose the correct form with they.",
+          "options": [
+            "They can plays chess.",
+            "They can play chess.",
+            "They cans play chess.",
+            "They can to play chess."
+          ],
+          "answer": "They can play chess.",
+          "explanationUz": "Modal fe’ldan keyin play oddiy shaklda."
+        },
+        {
+          "question": "Complete: ___ I open the window?",
+          "options": [
+            "Do",
+            "Am",
+            "Can",
+            "Have"
+          ],
+          "answer": "Can",
+          "explanationUz": "Can I...? ruxsat so‘rash."
+        },
+        {
+          "question": "Which sentence expresses inability?",
+          "options": [
+            "He can speak French.",
+            "He can't hear the music.",
+            "Can he hear us?",
+            "He is hearing music."
+          ],
+          "answer": "He can't hear the music.",
+          "explanationUz": "Can't qobiliyat yoki imkon yo‘qligini bildiradi."
+        },
+        {
+          "question": "Choose the correct negative question.",
+          "options": [
+            "Can't you stay a little longer?",
+            "Don't you can stay?",
+            "Aren't you can stay?",
+            "Can't stay you?"
+          ],
+          "answer": "Can't you stay a little longer?",
+          "explanationUz": "Inkor modal savolda can't egadan oldin keladi."
+        },
+        {
+          "question": "Complete: A fish ___ swim, but it ___ walk.",
+          "options": [
+            "can / can't",
+            "can't / can",
+            "does / doesn't",
+            "is / isn't"
+          ],
+          "answer": "can / can't",
+          "explanationUz": "Can qobiliyat borligini, can't yo‘qligini bildiradi."
         }
       ]
     },
@@ -4125,6 +4620,171 @@
           ],
           "answer": "getting up",
           "explanationUz": "Like + gerund odatiy faoliyatni ifodalaydi."
+        },
+        {
+          "question": "I enjoy ___ books in the evening.",
+          "options": [
+            "read",
+            "reads",
+            "reading",
+            "to reading"
+          ],
+          "answer": "reading",
+          "explanationUz": "Enjoy fe’lidan keyin gerund (-ing) keladi."
+        },
+        {
+          "question": "She likes ___ to music.",
+          "options": [
+            "listen",
+            "listening",
+            "listens",
+            "listened"
+          ],
+          "answer": "listening",
+          "explanationUz": "Like + gerund faoliyatga yoqtirishni bildiradi."
+        },
+        {
+          "question": "Choose the correct sentence. (A1: Like/love/hate + noun or -ing)",
+          "options": [
+            "He hates get up early.",
+            "He hates getting up early.",
+            "He hate getting up early.",
+            "He hating to get up early."
+          ],
+          "answer": "He hates getting up early.",
+          "explanationUz": "Hate dan keyin gerund ishlatilishi mumkin."
+        },
+        {
+          "question": "I love ___ football with my friends.",
+          "options": [
+            "play",
+            "playing",
+            "plays",
+            "played"
+          ],
+          "answer": "playing",
+          "explanationUz": "Love + -ing tabiiy tuzilma."
+        },
+        {
+          "question": "Which noun completes the sentence? 'They like ___.'",
+          "options": [
+            "music",
+            "to music",
+            "musics",
+            "musicing"
+          ],
+          "answer": "music",
+          "explanationUz": "Like dan keyin ot ham kelishi mumkin."
+        },
+        {
+          "question": "Choose the correct form after 'enjoy'.",
+          "options": [
+            "to cook",
+            "cooking",
+            "cook",
+            "cooks"
+          ],
+          "answer": "cooking",
+          "explanationUz": "Enjoy dan keyin to-infinitive emas, gerund."
+        },
+        {
+          "question": "My sister doesn't like ___ early.",
+          "options": [
+            "wake up",
+            "waking up",
+            "wakes up",
+            "to waking up"
+          ],
+          "answer": "waking up",
+          "explanationUz": "Like dan keyin waking up gerund shakli."
+        },
+        {
+          "question": "Choose the correct sentence about preferences.",
+          "options": [
+            "I love play tennis.",
+            "I loves playing tennis.",
+            "I love playing tennis.",
+            "I loving play tennis."
+          ],
+          "answer": "I love playing tennis.",
+          "explanationUz": "I bilan love, undan keyin playing."
+        },
+        {
+          "question": "We hate ___ in long queues.",
+          "options": [
+            "wait",
+            "waiting",
+            "waits",
+            "to waiting"
+          ],
+          "answer": "waiting",
+          "explanationUz": "Hate + gerund ishlatiladi."
+        },
+        {
+          "question": "Complete: Do you like ___? — Yes, I do.",
+          "options": [
+            "dance",
+            "dancing",
+            "dances",
+            "danced"
+          ],
+          "answer": "dancing",
+          "explanationUz": "Like + -ing faoliyat haqida so‘raydi."
+        },
+        {
+          "question": "Which sentence uses a noun after 'like'?",
+          "options": [
+            "I like apples.",
+            "I like to apples.",
+            "I likes appleing.",
+            "I liking apples."
+          ],
+          "answer": "I like apples.",
+          "explanationUz": "Like dan keyin apples oti kelgan."
+        },
+        {
+          "question": "He enjoys ___ new people.",
+          "options": [
+            "meet",
+            "meeting",
+            "meets",
+            "to meeting"
+          ],
+          "answer": "meeting",
+          "explanationUz": "Enjoy + gerund."
+        },
+        {
+          "question": "Choose the correct negative sentence.",
+          "options": [
+            "She doesn't like cooking.",
+            "She doesn't likes cooking.",
+            "She not like cooking.",
+            "She isn't like cooking."
+          ],
+          "answer": "She doesn't like cooking.",
+          "explanationUz": "Doesn't dan keyin like, so‘ng cooking."
+        },
+        {
+          "question": "Complete: My friends love ___ games together.",
+          "options": [
+            "play",
+            "plays",
+            "playing",
+            "played"
+          ],
+          "answer": "playing",
+          "explanationUz": "Love + gerund faoliyatni bildiradi."
+        },
+        {
+          "question": "Which sentence is correct? (A1: Like/love/hate + noun or -ing)",
+          "options": [
+            "I hate to waiting.",
+            "I hates waiting.",
+            "I hate waiting.",
+            "I hating wait."
+          ],
+          "answer": "I hate waiting.",
+          "explanationUz": "I hate + gerund shakli."
         }
       ]
     },
@@ -4214,6 +4874,171 @@
           ],
           "answer": "Sometimes",
           "explanationUz": "Sometimes — ba’zan."
+        },
+        {
+          "question": "I ___ get up at six, but not every day.",
+          "options": [
+            "never",
+            "usually",
+            "am",
+            "does"
+          ],
+          "answer": "usually",
+          "explanationUz": "Usually odatning tez-tezligini bildiradi."
+        },
+        {
+          "question": "Choose the correct position: 'She is late.'",
+          "options": [
+            "She always is late.",
+            "She is always late.",
+            "Always she is late.",
+            "She late is always."
+          ],
+          "answer": "She is always late.",
+          "explanationUz": "Be fe’lidan keyin frequency adverb keladi."
+        },
+        {
+          "question": "He ___ goes to bed after midnight; it happens every night.",
+          "options": [
+            "never",
+            "usually",
+            "always",
+            "sometimes"
+          ],
+          "answer": "always",
+          "explanationUz": "Every night doimiylikni bildiradi."
+        },
+        {
+          "question": "We ___ eat out because we prefer home cooking.",
+          "options": [
+            "often",
+            "rarely",
+            "always",
+            "usually"
+          ],
+          "answer": "rarely",
+          "explanationUz": "Rarely kamdan-kam takrorlanishni bildiradi."
+        },
+        {
+          "question": "Choose the correct sentence. (A1: Adverbs of frequency)",
+          "options": [
+            "I go usually to school by bus.",
+            "I usually go to school by bus.",
+            "Usually I go always to school.",
+            "I go to usually school by bus."
+          ],
+          "answer": "I usually go to school by bus.",
+          "explanationUz": "Asosiy fe’ldan oldin usually keladi."
+        },
+        {
+          "question": "She is ___ tired after training.",
+          "options": [
+            "often",
+            "does",
+            "every",
+            "always is"
+          ],
+          "answer": "often",
+          "explanationUz": "Be fe’lidan keyin often keladi."
+        },
+        {
+          "question": "Which adverb means '0% of the time'?",
+          "options": [
+            "always",
+            "often",
+            "sometimes",
+            "never"
+          ],
+          "answer": "never",
+          "explanationUz": "Never hech qachon degani."
+        },
+        {
+          "question": "Complete: They visit their grandparents ___ Sunday.",
+          "options": [
+            "usually",
+            "usually on",
+            "on usually",
+            "usual"
+          ],
+          "answer": "usually on",
+          "explanationUz": "Usually chastotani, on Sunday vaqtni bildiradi."
+        },
+        {
+          "question": "Choose the correct word order. (A1: Adverbs of frequency)",
+          "options": [
+            "He drinks often coffee.",
+            "He often drinks coffee.",
+            "Often he drinks always coffee.",
+            "He drinks coffee often always."
+          ],
+          "answer": "He often drinks coffee.",
+          "explanationUz": "Often asosiy fe’ldan oldin keladi."
+        },
+        {
+          "question": "I ___ watch TV; only once or twice a month.",
+          "options": [
+            "always",
+            "usually",
+            "hardly ever",
+            "every day"
+          ],
+          "answer": "hardly ever",
+          "explanationUz": "Hardly ever juda kam degani."
+        },
+        {
+          "question": "Choose the correct sentence with 'be'.",
+          "options": [
+            "They never are angry.",
+            "They are never angry.",
+            "They never angry are.",
+            "Never they are angry always."
+          ],
+          "answer": "They are never angry.",
+          "explanationUz": "Never be fe’lidan keyin joylashadi."
+        },
+        {
+          "question": "How ___ do you practise English? — Every day.",
+          "options": [
+            "often",
+            "long",
+            "much",
+            "many"
+          ],
+          "answer": "often",
+          "explanationUz": "How often chastotani so‘raydi."
+        },
+        {
+          "question": "Complete: My dad ___ cooks dinner; Mum usually does.",
+          "options": [
+            "rarely",
+            "always",
+            "every",
+            "oftenly"
+          ],
+          "answer": "rarely",
+          "explanationUz": "Rarely kamdan-kam degani; oftenly noto‘g‘ri."
+        },
+        {
+          "question": "Choose the most natural position for 'sometimes'.",
+          "options": [
+            "I sometimes walk to school.",
+            "I walk sometimes to school.",
+            "I walk to school sometimes always.",
+            "Sometimes I am walk to school."
+          ],
+          "answer": "I sometimes walk to school.",
+          "explanationUz": "Sometimes odatda asosiy fe’ldan oldin keladi."
+        },
+        {
+          "question": "Which phrase expresses a frequency of once each week?",
+          "options": [
+            "every day",
+            "twice a day",
+            "once a week",
+            "never"
+          ],
+          "answer": "once a week",
+          "explanationUz": "Once a week haftada bir marta degani."
         }
       ]
     },
