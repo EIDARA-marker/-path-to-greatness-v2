@@ -66,9 +66,15 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
   const quiz: GrammarQuizQuestion[] = [];
   const seen = new Set<string>();
   const add = (item: GrammarQuizQuestion | null) => {
-    if (!item || quiz.length >= 20 || seen.has(item.question)) return;
-    seen.add(item.question);
-    quiz.push(item);
+    if (!item || quiz.length >= 20) return;
+    const question = clean(item.question);
+    const answer = clean(item.answer);
+    const options = unique(item.options ?? []);
+    const explanationUz = clean(item.explanationUz);
+    if (!question || seen.has(question) || options.length !== 4) return;
+    if (options.filter((option) => option === answer).length !== 1 || !explanationUz) return;
+    seen.add(question);
+    quiz.push({ question, options, answer, explanationUz });
   };
 
   for (const item of topic.quiz ?? []) {
