@@ -8684,6 +8684,171 @@
           ],
           "answer": "a spontaneous decision",
           "explanationUz": "Will tezda qabul qilingan qaror uchun ishlatiladi."
+        },
+        {
+          "question": "I think it ___ rain tomorrow.",
+          "options": [
+            "will",
+            "is",
+            "does",
+            "has"
+          ],
+          "answer": "will",
+          "explanationUz": "Will fikr yoki taxmin asosidagi bashorat uchun ishlatiladi."
+        },
+        {
+          "question": "The phone is ringing. I ___ answer it.",
+          "options": [
+            "will",
+            "am going",
+            "do",
+            "have"
+          ],
+          "answer": "will",
+          "explanationUz": "Ayni paytda qabul qilingan qaror uchun will."
+        },
+        {
+          "question": "She probably ___ pass the exam.",
+          "options": [
+            "will",
+            "is",
+            "does",
+            "has"
+          ],
+          "answer": "will",
+          "explanationUz": "Probably bilan kelajak taxminida will ishlatiladi."
+        },
+        {
+          "question": "I promise I ___ tell anyone your secret.",
+          "options": [
+            "won't",
+            "don't",
+            "amn't",
+            "haven't"
+          ],
+          "answer": "won't",
+          "explanationUz": "Won't will ning inkor shakli."
+        },
+        {
+          "question": "___ you help me with this bag, please?",
+          "options": [
+            "Will",
+            "Do",
+            "Are",
+            "Have"
+          ],
+          "answer": "Will",
+          "explanationUz": "Will you...? iltimos so‘rashda ishlatiladi."
+        },
+        {
+          "question": "Choose the correct negative sentence.",
+          "options": [
+            "He will not comes.",
+            "He won't come.",
+            "He doesn't will come.",
+            "He won't coming."
+          ],
+          "answer": "He won't come.",
+          "explanationUz": "Won't dan keyin fe’lning asosiy shakli."
+        },
+        {
+          "question": "I think our team ___ win the final.",
+          "options": [
+            "will",
+            "is",
+            "does",
+            "has"
+          ],
+          "answer": "will",
+          "explanationUz": "Kelajakdagi fikr-bashorat uchun will."
+        },
+        {
+          "question": "Don't worry. I ___ carry those books for you.",
+          "options": [
+            "will",
+            "am",
+            "do",
+            "have"
+          ],
+          "answer": "will",
+          "explanationUz": "Yordam taklif qilish uchun will."
+        },
+        {
+          "question": "What do you think ___ happen next?",
+          "options": [
+            "will",
+            "is",
+            "does",
+            "has"
+          ],
+          "answer": "will",
+          "explanationUz": "What do you think will happen? kelajak taxmini."
+        },
+        {
+          "question": "She ___ probably be at home this evening.",
+          "options": [
+            "will",
+            "does",
+            "is",
+            "has"
+          ],
+          "answer": "will",
+          "explanationUz": "Probably bilan will + asosiy fe’l."
+        },
+        {
+          "question": "Choose the correct short answer: 'Will they come?'",
+          "options": [
+            "Yes, they do.",
+            "Yes, they are.",
+            "Yes, they will.",
+            "Yes, they have."
+          ],
+          "answer": "Yes, they will.",
+          "explanationUz": "Will savoliga will bilan javob beriladi."
+        },
+        {
+          "question": "I ___ forget your birthday. I promise.",
+          "options": [
+            "won't",
+            "don't",
+            "am not",
+            "haven't"
+          ],
+          "answer": "won't",
+          "explanationUz": "Va’da berishda won't forget."
+        },
+        {
+          "question": "Maybe we ___ see you at the weekend.",
+          "options": [
+            "will",
+            "are",
+            "did",
+            "have"
+          ],
+          "answer": "will",
+          "explanationUz": "Maybe bilan kelajak ehtimoli will orqali ifodalanadi."
+        },
+        {
+          "question": "Which sentence makes a prediction?",
+          "options": [
+            "The train leaves at six.",
+            "I am studying now.",
+            "I think prices will rise next year.",
+            "I visited London last year."
+          ],
+          "answer": "I think prices will rise next year.",
+          "explanationUz": "Will kelajak haqidagi taxminni bildiradi."
+        },
+        {
+          "question": "The doorbell is ringing. I ___ get it.",
+          "options": [
+            "will",
+            "am going",
+            "do",
+            "have"
+          ],
+          "answer": "will",
+          "explanationUz": "Spontan qaror uchun will ishlatiladi."
         }
       ]
     },
