@@ -16420,6 +16420,193 @@
           ],
           "answer": "told me that",
           "explanationUz": "Tell dan keyin object keladi."
+        },
+        {
+          "question": "She said, “I am tired.” → She said that she ___ tired.",
+          "options": [
+            "is",
+            "was",
+            "has been",
+            "will be"
+          ],
+          "answer": "was",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: was."
+        },
+        {
+          "question": "Tom said, “I have finished my homework.” → Tom said that he ___ his homework.",
+          "options": [
+            "finished",
+            "has finished",
+            "had finished",
+            "was finishing"
+          ],
+          "answer": "had finished",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: had finished."
+        },
+        {
+          "question": "Anna said, “I will call you.” → Anna said that she ___ me.",
+          "options": [
+            "will call",
+            "would call",
+            "calls",
+            "called"
+          ],
+          "answer": "would call",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: would call."
+        },
+        {
+          "question": "He said, “I can swim.” → He said that he ___ swim.",
+          "options": [
+            "can",
+            "could",
+            "may",
+            "will"
+          ],
+          "answer": "could",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: could."
+        },
+        {
+          "question": "They said, “We are watching TV.” → They said that they ___ TV.",
+          "options": [
+            "are watching",
+            "were watching",
+            "watched",
+            "have watched"
+          ],
+          "answer": "were watching",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: were watching."
+        },
+        {
+          "question": "Mia said, “I bought a new phone.” → Mia said that she ___ a new phone.",
+          "options": [
+            "buys",
+            "has bought",
+            "had bought",
+            "would buy"
+          ],
+          "answer": "had bought",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: had bought."
+        },
+        {
+          "question": "He said, “I must leave now.” → He said that he ___ leave then.",
+          "options": [
+            "must",
+            "had to",
+            "has to",
+            "will have to"
+          ],
+          "answer": "had to",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: had to."
+        },
+        {
+          "question": "Sara said, “I don't like coffee.” → Sara said that she ___ coffee.",
+          "options": [
+            "doesn't like",
+            "didn't like",
+            "hadn't liked",
+            "wouldn't like"
+          ],
+          "answer": "didn't like",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: didn't like."
+        },
+        {
+          "question": "“We have lived here for years,” they said. → They said they ___ there for years.",
+          "options": [
+            "have lived",
+            "lived",
+            "had lived",
+            "are living"
+          ],
+          "answer": "had lived",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: had lived."
+        },
+        {
+          "question": "He said, “I may be late.” → He said that he ___ be late.",
+          "options": [
+            "may",
+            "might",
+            "can",
+            "will"
+          ],
+          "answer": "might",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: might."
+        },
+        {
+          "question": "The teacher said, “Water boils at 100°C.” → The teacher said that water ___ at 100°C.",
+          "options": [
+            "boiled",
+            "boils",
+            "had boiled",
+            "would boil"
+          ],
+          "answer": "boils",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: boils."
+        },
+        {
+          "question": "Lucy said, “I saw Mark yesterday.” → Lucy said that she ___ Mark the day before.",
+          "options": [
+            "saw",
+            "has seen",
+            "had seen",
+            "would see"
+          ],
+          "answer": "had seen",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: had seen."
+        },
+        {
+          "question": "He said, “I am going to study medicine.” → He said that he ___ medicine.",
+          "options": [
+            "is going to study",
+            "was going to study",
+            "will study",
+            "studies"
+          ],
+          "answer": "was going to study",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: was going to study."
+        },
+        {
+          "question": "They said, “We cannot come.” → They said that they ___ come.",
+          "options": [
+            "can't",
+            "couldn't",
+            "wouldn't",
+            "haven't"
+          ],
+          "answer": "couldn't",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: couldn't."
+        },
+        {
+          "question": "“I need some help,” he said. → He said that he ___ some help.",
+          "options": [
+            "needs",
+            "needed",
+            "has needed",
+            "will need"
+          ],
+          "answer": "needed",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: needed."
+        },
+        {
+          "question": "She said, “I was sleeping.” → She said that she ___ sleeping.",
+          "options": [
+            "is",
+            "has been",
+            "had been",
+            "would be"
+          ],
+          "answer": "had been",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: had been."
+        },
+        {
+          "question": "He said, “I have never visited Rome.” → He said that he ___ Rome.",
+          "options": [
+            "has never visited",
+            "never visited",
+            "had never visited",
+            "would never visit"
+          ],
+          "answer": "had never visited",
+          "explanationUz": "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda zamon va olmoshlar mos ravishda orqaga siljiydi. Bu yerda mos shakl: had never visited."
         }
       ]
     },
@@ -16483,6 +16670,193 @@
           ],
           "answer": "if/whether",
           "explanationUz": "Yes/No savollar if/whether bilan."
+        },
+        {
+          "question": "“Where do you live?” she asked me. → She asked me where I ___.",
+          "options": [
+            "live",
+            "lived",
+            "did I live",
+            "had lived"
+          ],
+          "answer": "lived",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: lived."
+        },
+        {
+          "question": "“Are you busy?” he asked. → He asked me if I ___ busy.",
+          "options": [
+            "am",
+            "was",
+            "were I",
+            "have been"
+          ],
+          "answer": "was",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: was."
+        },
+        {
+          "question": "“What time does the train leave?” she asked. → She asked what time the train ___.",
+          "options": [
+            "does leave",
+            "left",
+            "did leave",
+            "will leave"
+          ],
+          "answer": "left",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: left."
+        },
+        {
+          "question": "“Have you seen my keys?” Tom asked. → Tom asked whether I ___ his keys.",
+          "options": [
+            "have seen",
+            "saw",
+            "had seen",
+            "see"
+          ],
+          "answer": "had seen",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: had seen."
+        },
+        {
+          "question": "“Can you help me?” she asked. → She asked if I ___ help her.",
+          "options": [
+            "can",
+            "could",
+            "will",
+            "am able"
+          ],
+          "answer": "could",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: could."
+        },
+        {
+          "question": "“Why are you crying?” he asked her. → He asked her why she ___.",
+          "options": [
+            "is crying",
+            "was crying",
+            "has cried",
+            "cries"
+          ],
+          "answer": "was crying",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: was crying."
+        },
+        {
+          "question": "“Did they arrive on time?” Mum asked. → Mum asked whether they ___ on time.",
+          "options": [
+            "arrived",
+            "had arrived",
+            "have arrived",
+            "did arrive"
+          ],
+          "answer": "had arrived",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: had arrived."
+        },
+        {
+          "question": "“Will you join us?” they asked. → They asked if I ___ them.",
+          "options": [
+            "will join",
+            "would join",
+            "joined",
+            "join"
+          ],
+          "answer": "would join",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: would join."
+        },
+        {
+          "question": "“Who is your teacher?” he asked me. → He asked me who my teacher ___.",
+          "options": [
+            "is",
+            "was",
+            "has been",
+            "will be"
+          ],
+          "answer": "was",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: was."
+        },
+        {
+          "question": "“Do you like this song?” she asked. → She asked whether I ___ that song.",
+          "options": [
+            "like",
+            "liked",
+            "do like",
+            "had liked"
+          ],
+          "answer": "liked",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: liked."
+        },
+        {
+          "question": "“How long have you lived here?” he asked. → He asked how long I ___ there.",
+          "options": [
+            "have lived",
+            "lived",
+            "had lived",
+            "was living"
+          ],
+          "answer": "had lived",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: had lived."
+        },
+        {
+          "question": "“Were you at home?” she asked. → She asked if I ___ at home.",
+          "options": [
+            "am",
+            "was",
+            "had been",
+            "would be"
+          ],
+          "answer": "had been",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: had been."
+        },
+        {
+          "question": "“What are they doing?” he asked. → He asked what they ___.",
+          "options": [
+            "are doing",
+            "were doing",
+            "did",
+            "have done"
+          ],
+          "answer": "were doing",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: were doing."
+        },
+        {
+          "question": "“May I use your phone?” the boy asked. → The boy asked if he ___ use my phone.",
+          "options": [
+            "may",
+            "might",
+            "can",
+            "will"
+          ],
+          "answer": "might",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: might."
+        },
+        {
+          "question": "“Where did you buy it?” Anna asked. → Anna asked where I ___ it.",
+          "options": [
+            "buy",
+            "bought",
+            "had bought",
+            "have bought"
+          ],
+          "answer": "had bought",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: had bought."
+        },
+        {
+          "question": "“Is the shop open?” I asked. → I asked whether the shop ___ open.",
+          "options": [
+            "is",
+            "was",
+            "has been",
+            "will"
+          ],
+          "answer": "was",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: was."
+        },
+        {
+          "question": "“Why didn't you call me?” he asked. → He asked why I ___ him.",
+          "options": [
+            "didn't call",
+            "hadn't called",
+            "don't call",
+            "haven't called"
+          ],
+          "answer": "hadn't called",
+          "explanationUz": "O‘zlashtirma so‘roqda yordamchi fe’l odatdagi darak gap tartibida keladi; zamon va olmosh ham moslashtiriladi. Javob: hadn't called."
         }
       ]
     },
@@ -16546,6 +16920,193 @@
           ],
           "answer": "She asked me to wait.",
           "explanationUz": "Ask + object + to-infinitive."
+        },
+        {
+          "question": "The teacher said to us, “Open your books.” → The teacher told us ___ our books.",
+          "options": [
+            "open",
+            "to open",
+            "opening",
+            "opened"
+          ],
+          "answer": "to open",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to open."
+        },
+        {
+          "question": "Mum said to me, “Don't touch the oven.” → Mum told me ___ the oven.",
+          "options": [
+            "don't touch",
+            "not touch",
+            "not to touch",
+            "to not touching"
+          ],
+          "answer": "not to touch",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: not to touch."
+        },
+        {
+          "question": "He said to her, “Please wait here.” → He asked her ___ there.",
+          "options": [
+            "wait",
+            "to wait",
+            "waiting",
+            "waited"
+          ],
+          "answer": "to wait",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to wait."
+        },
+        {
+          "question": "The officer said, “Move back!” → The officer ordered them ___.",
+          "options": [
+            "move back",
+            "moving back",
+            "to move back",
+            "moved back"
+          ],
+          "answer": "to move back",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to move back."
+        },
+        {
+          "question": "She said to me, “Don't be late.” → She told me ___ late.",
+          "options": [
+            "not to be",
+            "don't be",
+            "to not being",
+            "not be"
+          ],
+          "answer": "not to be",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: not to be."
+        },
+        {
+          "question": "Dad said, “Turn off the lights.” → Dad told us ___ the lights.",
+          "options": [
+            "turn off",
+            "to turn off",
+            "turning off",
+            "turned off"
+          ],
+          "answer": "to turn off",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to turn off."
+        },
+        {
+          "question": "The doctor said to him, “Take this medicine twice a day.” → The doctor advised him ___ that medicine twice a day.",
+          "options": [
+            "take",
+            "taking",
+            "to take",
+            "took"
+          ],
+          "answer": "to take",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to take."
+        },
+        {
+          "question": "The guide said, “Stay together.” → The guide told the group ___ together.",
+          "options": [
+            "stay",
+            "to stay",
+            "staying",
+            "stayed"
+          ],
+          "answer": "to stay",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to stay."
+        },
+        {
+          "question": "She said, “Please don't make noise.” → She asked us ___ noise.",
+          "options": [
+            "not make",
+            "not to make",
+            "to not making",
+            "don't make"
+          ],
+          "answer": "not to make",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: not to make."
+        },
+        {
+          "question": "The coach said, “Run faster.” → The coach encouraged the players ___.",
+          "options": [
+            "run faster",
+            "running faster",
+            "to run faster",
+            "ran faster"
+          ],
+          "answer": "to run faster",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to run faster."
+        },
+        {
+          "question": "He said to me, “Remember to lock the door.” → He reminded me ___ the door.",
+          "options": [
+            "lock",
+            "to lock",
+            "locking",
+            "locked"
+          ],
+          "answer": "to lock",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to lock."
+        },
+        {
+          "question": "The teacher said, “Write your names here.” → The teacher instructed us ___ our names there.",
+          "options": [
+            "write",
+            "writing",
+            "to write",
+            "wrote"
+          ],
+          "answer": "to write",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to write."
+        },
+        {
+          "question": "She said to him, “Don't forget your passport.” → She reminded him ___ his passport.",
+          "options": [
+            "not forget",
+            "not to forget",
+            "to not forgetting",
+            "didn't forget"
+          ],
+          "answer": "not to forget",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: not to forget."
+        },
+        {
+          "question": "The sign said, “Keep off the grass.” → The sign warned people ___ on the grass.",
+          "options": [
+            "not walk",
+            "not to walk",
+            "to not walking",
+            "didn't walk"
+          ],
+          "answer": "not to walk",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: not to walk."
+        },
+        {
+          "question": "He said, “Please help me.” → He asked me ___.",
+          "options": [
+            "help him",
+            "to help him",
+            "helping him",
+            "helped him"
+          ],
+          "answer": "to help him",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to help him."
+        },
+        {
+          "question": "The librarian said, “Be quiet.” → The librarian told the children ___.",
+          "options": [
+            "be quiet",
+            "being quiet",
+            "to be quiet",
+            "were quiet"
+          ],
+          "answer": "to be quiet",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: to be quiet."
+        },
+        {
+          "question": "Maya said to us, “Don't wait for me.” → Maya told us ___ for her.",
+          "options": [
+            "not wait",
+            "not to wait",
+            "to not waiting",
+            "didn't wait"
+          ],
+          "answer": "not to wait",
+          "explanationUz": "Buyruq va iltimos o‘zlashtirma gapda odatda tell/ask/order + object + (not) to-infinitive bilan beriladi. Javob: not to wait."
         }
       ]
     },
@@ -16609,6 +17170,193 @@
           ],
           "answer": "normally not used",
           "explanationUz": "Defining clause zarur ma’lumot."
+        },
+        {
+          "question": "The woman ___ lives next door is a doctor.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: who."
+        },
+        {
+          "question": "This is the book ___ I told you about.",
+          "options": [
+            "who",
+            "where",
+            "that",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: that."
+        },
+        {
+          "question": "The café ___ we had lunch was very busy.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "whose"
+          ],
+          "answer": "where",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: where."
+        },
+        {
+          "question": "A mechanic is someone ___ repairs cars.",
+          "options": [
+            "which",
+            "whose",
+            "who",
+            "where"
+          ],
+          "answer": "who",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: who."
+        },
+        {
+          "question": "The phone ___ I bought yesterday is already broken.",
+          "options": [
+            "who",
+            "where",
+            "that",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: that."
+        },
+        {
+          "question": "That's the student ___ project won the prize.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "where"
+          ],
+          "answer": "whose",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: whose."
+        },
+        {
+          "question": "The village ___ my grandparents live is very small.",
+          "options": [
+            "which",
+            "where",
+            "who",
+            "whose"
+          ],
+          "answer": "where",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: where."
+        },
+        {
+          "question": "I prefer films ___ have a surprising ending.",
+          "options": [
+            "who",
+            "where",
+            "that",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: that."
+        },
+        {
+          "question": "The man ___ you met yesterday is my uncle.",
+          "options": [
+            "which",
+            "whose",
+            "where",
+            "who"
+          ],
+          "answer": "who",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: who."
+        },
+        {
+          "question": "A library is a place ___ you can borrow books.",
+          "options": [
+            "who",
+            "that",
+            "where",
+            "whose"
+          ],
+          "answer": "where",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: where."
+        },
+        {
+          "question": "The jacket ___ she is wearing looks expensive.",
+          "options": [
+            "who",
+            "where",
+            "which",
+            "whose"
+          ],
+          "answer": "which",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: which."
+        },
+        {
+          "question": "People ___ work hard often achieve their goals.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: who."
+        },
+        {
+          "question": "The house ___ roof is red belongs to my aunt.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "whose"
+          ],
+          "answer": "whose",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: whose."
+        },
+        {
+          "question": "Is there anything ___ I can do to help?",
+          "options": [
+            "who",
+            "that",
+            "where",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: that."
+        },
+        {
+          "question": "The restaurant ___ serves Italian food is closed today.",
+          "options": [
+            "who",
+            "where",
+            "whose",
+            "which"
+          ],
+          "answer": "which",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: which."
+        },
+        {
+          "question": "I know a boy ___ can speak five languages.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: who."
+        },
+        {
+          "question": "The day ___ we first met was unforgettable.",
+          "options": [
+            "who",
+            "where",
+            "when",
+            "whose"
+          ],
+          "answer": "when",
+          "explanationUz": "Aniqlovchi relative clause otni aniqlaydi va vergul bilan ajratilmaydi. Odam uchun who, narsa uchun which/that, joy uchun where, egalik uchun whose ishlatiladi. Javob: when."
         }
       ]
     },
@@ -16672,6 +17420,193 @@
           ],
           "answer": "commas",
           "explanationUz": "Qo‘shimcha ma’lumot vergul bilan ajratiladi."
+        },
+        {
+          "question": "My brother, ___ lives in Canada, is visiting us.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": "who",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: who."
+        },
+        {
+          "question": "Paris, ___ is the capital of France, attracts many tourists.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "Mr Brown, ___ teaches us maths, is very patient.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: who."
+        },
+        {
+          "question": "The Eiffel Tower, ___ was built in the nineteenth century, is famous worldwide.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "My laptop, ___ I bought last year, needs a new battery.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "whose"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "Sam, ___ father is a pilot, wants to travel the world.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "where"
+          ],
+          "answer": "whose",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: whose."
+        },
+        {
+          "question": "Our school library, ___ was renovated recently, is now much larger.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "The Nile, ___ flows through several countries, is one of the world's longest rivers.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "My aunt, ___ lives near the sea, grows beautiful flowers.",
+          "options": [
+            "that",
+            "who",
+            "where",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: who."
+        },
+        {
+          "question": "The film, ___ we watched last night, won several awards.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "whose"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "Oxford University, ___ was founded many centuries ago, is well known.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "My neighbour, ___ name is David, works at the hospital.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "where"
+          ],
+          "answer": "whose",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: whose."
+        },
+        {
+          "question": "The museum, ___ is closed on Mondays, has a new exhibition.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "Our teacher, ___ speaks three languages, studied abroad.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": "who",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: who."
+        },
+        {
+          "question": "The old bridge, ___ crosses the river, is being repaired.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
+        },
+        {
+          "question": "My cousin, ___ I haven't seen for years, is coming tomorrow.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: who."
+        },
+        {
+          "question": "Mount Fuji, ___ is in Japan, is a popular climbing destination.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "where"
+          ],
+          "answer": "which",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi; bu turda that ishlatilmaydi. Javob: which."
         }
       ]
     },
