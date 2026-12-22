@@ -2141,7 +2141,7 @@
           "explanationUz": "Gapiruvchining qo‘lida turgan yaqin birlik narsa uchun this."
         },
         {
-          "question": "Which pair refers to near plural things?",
+          "question": "Which pair refers to plural things, both near and far?",
           "options": [
             "this / that",
             "these / those",
@@ -2149,7 +2149,7 @@
             "it / they"
           ],
           "answer": "these / those",
-          "explanationUz": "These yaqin ko‘plik, those uzoq ko‘plik uchun."
+          "explanationUz": "These yaqin turgan ko‘plikdagi narsalar, those esa uzoqdagi ko‘plikdagi narsalar uchun ishlatiladi. Ikkalasi ham ko‘plikni bildiradi."
         },
         {
           "question": "Complete: ___ is my house across the street.",
@@ -15147,7 +15147,7 @@
             "would"
           ],
           "answer": "will",
-          "explanationUz": "Ayni paytda qabul qilingan qaror."
+          "explanationUz": "Ayni paytda, telefon jiringlayotganda, qaror qabul qilinyapti. Spontan qaror uchun will ishlatiladi."
         },
         {
           "question": "We have booked a table. We ___ at seven.",
@@ -15158,7 +15158,7 @@
             "had dinner"
           ],
           "answer": "are having dinner",
-          "explanationUz": "Oldindan kelishilgan reja."
+          "explanationUz": "Stol oldindan band qilingan va vaqt kelishilgan. Rejalashtirilgan uchrashuv uchun Present Continuous (are having) mos."
         },
         {
           "question": "The timetable says the bus ___ at 8.",
@@ -15169,7 +15169,7 @@
             "leave"
           ],
           "answer": "leaves",
-          "explanationUz": "Jadval uchun Present Simple."
+          "explanationUz": "Transport jadvali belgilangan vaqtni bildiradi. Rasmiy jadval va dasturlarda Present Simple ishlatiladi."
         },
         {
           "question": "Look at those dark clouds! It ___ soon.",
@@ -15180,7 +15180,7 @@
             "is raining"
           ],
           "answer": "is going to rain",
-          "explanationUz": "To‘g‘ri javob: “is going to rain”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Qorong‘i bulutlar yomg‘ir yog‘ishiga hozirgi dalil bo‘lib turibdi. Dalilga asoslangan bashorat: be going to + verb."
         },
         {
           "question": "The train ___ at 7:15 tomorrow morning.",
@@ -15191,7 +15191,7 @@
             "left"
           ],
           "answer": "leaves",
-          "explanationUz": "To‘g‘ri javob: “leaves”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Train jadvaldagi qatnovni bildiradi. Rasmiy jadval uchun Present Simple: leaves."
         },
         {
           "question": "I think our team ___ the match.",
@@ -15202,7 +15202,7 @@
             "is going to winning"
           ],
           "answer": "will win",
-          "explanationUz": "To‘g‘ri javob: “will win”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "I think bilan shaxsiy fikrga asoslangan bashorat berilyapti. Will + asosiy fe’l ishlatiladi."
         },
         {
           "question": "We ___ the dentist at 4 p.m.; the appointment is booked.",
@@ -15213,7 +15213,7 @@
             "have seen"
           ],
           "answer": "are seeing",
-          "explanationUz": "To‘g‘ri javob: “are seeing”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Appointment oldindan belgilangan, aniq kelishuv. Shu sababli Present Continuous (are seeing) tanlanadi."
         },
         {
           "question": "Be careful! You ___ that glass.",
@@ -15224,7 +15224,7 @@
             "drop"
           ],
           "answer": "are going to drop",
-          "explanationUz": "To‘g‘ri javob: “are going to drop”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Be careful va ko‘rinib turgan xavf yaqinlashayotgan hodisaga dalil. Be going to + verb ishlatiladi."
         },
         {
           "question": "This time next week, I ___ in London.",
@@ -15235,7 +15235,7 @@
             "was"
           ],
           "answer": "will be",
-          "explanationUz": "To‘g‘ri javob: “will be”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "This time next week kelajakdagi muayyan paytni ko‘rsatadi. Future Simple: will be."
         },
         {
           "question": "According to the timetable, the lesson ___ at nine.",
@@ -15246,7 +15246,7 @@
             "has started"
           ],
           "answer": "starts",
-          "explanationUz": "To‘g‘ri javob: “starts”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "According to the timetable jadvalga asoslangan kelajak voqeasini bildiradi. Present Simple: starts."
         },
         {
           "question": "I promise I ___ you with your project.",
@@ -15257,7 +15257,7 @@
             "am going to helping"
           ],
           "answer": "will help",
-          "explanationUz": "To‘g‘ri javob: “will help”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "I promise va’da berish nutq paytida qabul qilinadi; will help va’da uchun mos."
         },
         {
           "question": "They have bought the tickets. They ___ to Samarkand on Friday.",
@@ -15268,7 +15268,7 @@
             "have travelled"
           ],
           "answer": "are travelling",
-          "explanationUz": "To‘g‘ri javob: “are travelling”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Chiptalar sotib olingan — safar kelishuvi tayyor. Kelishilgan reja uchun are travelling ishlatiladi."
         },
         {
           "question": "She has decided: she ___ medicine at university.",
@@ -15279,7 +15279,7 @@
             "is study"
           ],
           "answer": "is going to study",
-          "explanationUz": "To‘g‘ri javob: “is going to study”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "She has decided oldindan qabul qilingan niyatni bildiradi. Be going to + verb kelajak rejasini ifodalaydi."
         },
         {
           "question": "Don't worry. I ___ anyone your secret.",
@@ -15290,7 +15290,7 @@
             "haven't told"
           ],
           "answer": "won't tell",
-          "explanationUz": "To‘g‘ri javob: “won't tell”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Don't worry — bu yerda hozir berilayotgan va’da. Won't tell va’da yoki qat’iy qarorni bildiradi."
         },
         {
           "question": "The film ___ at 8:30, so let's arrive early.",
@@ -15301,7 +15301,7 @@
             "has begun"
           ],
           "answer": "begins",
-          "explanationUz": "To‘g‘ri javob: “begins”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Film boshlanish vaqti dasturda belgilangan. Jadvaldagi voqea uchun Present Simple: begins."
         },
         {
           "question": "What ___ you ___ this weekend? Have you made any plans?",
@@ -15312,7 +15312,7 @@
             "have / do"
           ],
           "answer": "are / doing",
-          "explanationUz": "To‘g‘ri javob: “are / doing”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Have you made any plans? savoli kelishilgan reja haqida. Present Continuous savol shakli: are you doing."
         },
         {
           "question": "I can't meet you tonight because I ___ my cousins.",
@@ -15323,7 +15323,7 @@
             "visited"
           ],
           "answer": "am visiting",
-          "explanationUz": "To‘g‘ri javob: “am visiting”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Tonight uchun oldindan tuzilgan shaxsiy reja aytilmoqda. Present Continuous: am visiting."
         },
         {
           "question": "Maybe people ___ more electric cars in the future.",
@@ -15334,7 +15334,7 @@
             "are using yesterday"
           ],
           "answer": "will use",
-          "explanationUz": "To‘g‘ri javob: “will use”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Maybe va I think ma’nosidagi taxmin kelajak bashoratidir. Will use mos shakl."
         },
         {
           "question": "Watch out! That cyclist ___ into the wall.",
@@ -15345,7 +15345,7 @@
             "has crash"
           ],
           "answer": "is going to crash",
-          "explanationUz": "To‘g‘ri javob: “is going to crash”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Watch out va ko‘rinib turgan xavf dalilga asoslangan bashoratni bildiradi: is going to crash."
         },
         {
           "question": "The school year ___ next Monday, according to the calendar.",
@@ -15356,7 +15356,7 @@
             "started"
           ],
           "answer": "starts",
-          "explanationUz": "To‘g‘ri javob: “starts”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "According to the calendar rasmiy kalendar/jadvalni bildiradi. Bunday kelajak voqealarida Present Simple: starts."
         }
       ]
     },
@@ -16147,7 +16147,7 @@
             "were"
           ],
           "answer": "have",
-          "explanationUz": "Documents ko‘plik, have been."
+          "explanationUz": "Documents ko‘plikdagi ega, shuning uchun have been ishlatiladi; bu Present Perfect Passive qolipi."
         },
         {
           "question": "The window has been ___.",
@@ -16158,7 +16158,7 @@
             "breaking"
           ],
           "answer": "broken",
-          "explanationUz": "Passive shaklda V3."
+          "explanationUz": "Passive voice’da has been dan keyin fe’lning uchinchi shakli (V3) keladi. Break fe’lining V3 shakli broken."
         },
         {
           "question": "Choose the correct sentence.",
@@ -16169,7 +16169,7 @@
             "The room has been clean."
           ],
           "answer": "The room has been cleaned.",
-          "explanationUz": "Has been + V3."
+          "explanationUz": "Birlikdagi the room bilan has ishlatiladi; Present Perfect Passive: has been + cleaned (V3)."
         },
         {
           "question": "The report ___ already.",
@@ -16180,7 +16180,7 @@
             "was finish"
           ],
           "answer": "has been finished",
-          "explanationUz": "To‘g‘ri javob: “has been finished”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Report birlik, shu sababli has been ishlatiladi. Been dan keyin finish fe’lining V3 shakli finished keladi."
         },
         {
           "question": "The rooms ___ yet.",
@@ -16191,7 +16191,7 @@
             "wasn't clean"
           ],
           "answer": "haven't been cleaned",
-          "explanationUz": "To‘g‘ri javob: “haven't been cleaned”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Rooms ko‘plik va gap inkor shaklida. Have not been + V3 qolipi: haven't been cleaned."
         },
         {
           "question": "The new bridge ___ recently.",
@@ -16202,7 +16202,7 @@
             "is been opened"
           ],
           "answer": "has been opened",
-          "explanationUz": "To‘g‘ri javob: “has been opened”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Bridge birlik, shuning uchun has been; recently hozirgi natijaga bog‘langan Present Perfect Passive’ni qo‘llab-quvvatlaydi."
         },
         {
           "question": "My laptop ___, so I can't use it.",
@@ -16213,7 +16213,7 @@
             "is repaired yesterday"
           ],
           "answer": "has been repaired",
-          "explanationUz": "To‘g‘ri javob: “has been repaired”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Laptop birlikdagi ega. Present Perfect Passive shakli has been + repaired; gapda natija hozir ham muhim."
         },
         {
           "question": "Several mistakes ___ in this essay.",
@@ -16224,7 +16224,7 @@
             "was finding"
           ],
           "answer": "have been found",
-          "explanationUz": "To‘g‘ri javob: “have been found”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Several mistakes ko‘plik, shu sababli have been ishlatiladi. Found — find fe’lining V3 shakli."
         },
         {
           "question": "The invitations ___ to all the guests.",
@@ -16235,7 +16235,7 @@
             "was sent"
           ],
           "answer": "have been sent",
-          "explanationUz": "To‘g‘ri javob: “have been sent”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Invitations ko‘plikdagi ega: have been sent. Passive shaklda yuboruvchi emas, taklifnomalar markazda turibdi."
         },
         {
           "question": "The problem ___ yet.",
@@ -16246,7 +16246,7 @@
             "isn't solve"
           ],
           "answer": "hasn't been solved",
-          "explanationUz": "To‘g‘ri javob: “hasn't been solved”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Problem birlik va hali yechilmagan. Inkor shakli hasn't been + V3: solved."
         },
         {
           "question": "A new sports centre ___ in our town.",
@@ -16257,7 +16257,7 @@
             "was been built"
           ],
           "answer": "has been built",
-          "explanationUz": "To‘g‘ri javob: “has been built”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "A new sports centre birlik, shuning uchun has been built ishlatiladi. Built — build fe’lining V3 shakli."
         },
         {
           "question": "The results ___ on the school website.",
@@ -16268,7 +16268,7 @@
             "was publish"
           ],
           "answer": "have been published",
-          "explanationUz": "To‘g‘ri javob: “have been published”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Results ko‘plik, shu sababli have been published. Been dan keyin published (V3) keladi."
         },
         {
           "question": "This book ___ into twenty languages.",
@@ -16279,7 +16279,7 @@
             "is been translate"
           ],
           "answer": "has been translated",
-          "explanationUz": "To‘g‘ri javob: “has been translated”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Book birlikdagi ega: has been translated. Translated — translate fe’lining V3 shakli."
         },
         {
           "question": "The kitchen ___ recently.",
@@ -16290,7 +16290,7 @@
             "was paint"
           ],
           "answer": "has been painted",
-          "explanationUz": "To‘g‘ri javob: “has been painted”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Kitchen birlik, shuning uchun has been painted. Recently bajarilgan ishning hozirgi natijasini ko‘rsatadi."
         },
         {
           "question": "The tickets ___, so we can enter now.",
@@ -16301,7 +16301,7 @@
             "are been bought"
           ],
           "answer": "have been bought",
-          "explanationUz": "To‘g‘ri javob: “have been bought”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Tickets ko‘plik: have been bought. Bought — buy fe’lining V3 shakli."
         },
         {
           "question": "The package ___ yet.",
@@ -16312,7 +16312,7 @@
             "wasn't deliver"
           ],
           "answer": "hasn't been delivered",
-          "explanationUz": "To‘g‘ri javob: “hasn't been delivered”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Package birlik va yet bilan hali yetkazilmagan holat bildirilgan. Inkor qolipi hasn't been delivered."
         },
         {
           "question": "All the questions ___ carefully.",
@@ -16323,7 +16323,7 @@
             "is been checked"
           ],
           "answer": "have been checked",
-          "explanationUz": "To‘g‘ri javob: “have been checked”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "All the questions ko‘plik, shu sababli have been checked. Passive qolip: have been + V3."
         },
         {
           "question": "The computer ___, and it works again.",
@@ -16334,7 +16334,7 @@
             "was been fixed"
           ],
           "answer": "has been fixed",
-          "explanationUz": "To‘g‘ri javob: “has been fixed”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Computer birlik: has been fixed. Natija hozir ko‘rinib turibdi — kompyuter yana ishlayapti."
         },
         {
           "question": "The decision ___ by the committee.",
@@ -16345,7 +16345,7 @@
             "is been made"
           ],
           "answer": "has been made",
-          "explanationUz": "To‘g‘ri javob: “has been made”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Decision birlik, shuning uchun has been made ishlatiladi. Made — make fe’lining V3 shakli."
         },
         {
           "question": "The missing documents ___ at last.",
@@ -16356,7 +16356,7 @@
             "was found"
           ],
           "answer": "have been found",
-          "explanationUz": "To‘g‘ri javob: “have been found”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "explanationUz": "Documents ko‘plik, shuning uchun have been found. Found — find fe’lining V3 shakli."
         }
       ]
     },
@@ -17647,7 +17647,7 @@
             "does"
           ],
           "answer": "must",
-          "explanationUz": "Kuchli xulosa: must have + V3 (past deduction); wet ground dalil."
+          "explanationUz": "Must have + V3 o‘tgan hodisa haqida hozirgi dalilga asoslangan kuchli xulosani bildiradi. Wet ground yomg‘ir yog‘ganiga dalil."
         },
         {
           "question": "He ___ be at school; I just saw him at home.",
@@ -17658,7 +17658,7 @@
             "should"
           ],
           "answer": "can't",
-          "explanationUz": "Dalilga ko‘ra imkonsiz."
+          "explanationUz": "Uni hozir uyda ko‘rganingiz maktabda emasligini ko‘rsatadi. Can't + verb imkonsizlik haqidagi xulosani beradi."
         },
         {
           "question": "Which modal shows possibility?",
@@ -17669,7 +17669,7 @@
             "have to"
           ],
           "answer": "might",
-          "explanationUz": "Might ehtimolni bildiradi."
+          "explanationUz": "Might aniq bo‘lmagan ehtimolni bildiradi; gapda imkoniyat bor, lekin ishonchli dalil yetarli emas."
         },
         {
           "question": "She isn't answering her phone. She ___ be asleep.",
@@ -17680,7 +17680,7 @@
             "should"
           ],
           "answer": "might",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+          "explanationUz": "Telefoniga javob bermayotgani uning uxlayotgan bo‘lishi mumkinligini ko‘rsatadi, ammo buni tasdiqlamaydi. Might ehtimolni bildiradi."
         },
         {
           "question": "The lights are on and I can hear voices. They ___ be at home.",
@@ -17691,7 +17691,7 @@
             "would"
           ],
           "answer": "must",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+          "explanationUz": "Chiroq yonib, ovozlar eshitilayotgani ularning uyda ekaniga kuchli dalil. Must kuchli xulosa beradi."
         },
         {
           "question": "He has just eaten a huge meal. He ___ be hungry.",
@@ -17702,7 +17702,7 @@
             "should"
           ],
           "answer": "can't",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+          "explanationUz": "U hozirgina ko‘p ovqat yegan. Shu dalilga ko‘ra och bo‘lishi ehtimoldan yiroq: can't be hungry."
         },
         {
           "question": "That ___ be John's car; his is blue.",
@@ -17713,7 +17713,7 @@
             "might"
           ],
           "answer": "can't",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+          "explanationUz": "Johnning mashinasi ko‘k ekani aytilgan, ko‘rsatilayotgan mashina esa boshqa rangda. Can't bu xulosaning imkonsizligini bildiradi."
         },
         {
           "question": "She knows five languages. She ___ be very clever.",
@@ -17724,7 +17724,7 @@
             "would"
           ],
           "answer": "must",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+          "explanationUz": "Besh tilni bilishi uning juda aqlli ekaniga kuchli dalil sifatida berilgan. Must kuchli xulosa bildiradi."
         },
         {
           "question": "I'm not sure where Tom is. He ___ be in the library.",
@@ -17735,10 +17735,10 @@
             "has to"
           ],
           "answer": "might",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+          "explanationUz": "Tom qayerdaligi noma’lum, kutubxonada bo‘lishi mumkin xolos. Might ehtimolni ifodalaydi."
         },
         {
-          "question": "You ___ be tired after such a long journey.",
+          "question": "You have driven for twelve hours without a break. You ___ be exhausted.",
           "options": [
             "must",
             "can't",
@@ -17746,7 +17746,7 @@
             "needn't"
           ],
           "answer": "must",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+          "explanationUz": "12 soat tanaffussiz haydash kuchli dalil. Must + be charchoq haqidagi kuchli xulosani bildiradi."
         },
         {
           "question": "This answer ___ be correct; the calculation is wrong.",
@@ -17757,21 +17757,21 @@
             "could"
           ],
           "answer": "can't",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+          "explanationUz": "Hisob-kitob noto‘g‘ri bo‘lsa, javob to‘g‘ri bo‘la olmaydi. Can't imkonsizlikni bildiradi."
         },
         {
-          "question": "They ___ be on holiday; all the shops are closed.",
+          "question": "Their house is empty and their suitcases are gone. They ___ be on holiday.",
           "options": [
             "must",
             "might",
             "can't",
             "should"
           ],
-          "answer": "might",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+          "answer": "must",
+          "explanationUz": "Uy bo‘sh va chamadonlar olib ketilgan — ta’tilda ekaniga kuchli dalillar bor. Must + be kuchli xulosa beradi."
         },
         {
-          "question": "He ___ be the new teacher. I recognise him from last year.",
+          "question": "He ___ be the new teacher; I taught him in my class last year.",
           "options": [
             "must",
             "can't",
@@ -17779,10 +17779,10 @@
             "should"
           ],
           "answer": "can't",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+          "explanationUz": "O‘tgan yili unga dars berganingiz bu odam yangi o‘qituvchi emasligini ko‘rsatadi. Can't + be imkonsizlikni bildiradi."
         },
         {
-          "question": "The ground is wet. It ___ have rained during the night.",
+          "question": "The garden is covered in fresh snow. It ___ have snowed overnight.",
           "options": [
             "must",
             "can't",
@@ -17790,18 +17790,18 @@
             "would"
           ],
           "answer": "must",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+          "explanationUz": "Must have snowed overnight o‘tgan tunda qor yog‘ganini hozirgi dalil — yangi qor qoplamasi — orqali xulosa qiladi."
         },
         {
-          "question": "She ___ be at work today; it's a public holiday.",
+          "question": "She ___ be at work today; her office is closed for the public holiday.",
           "options": [
             "must",
             "might",
-            "has to",
+            "can't",
             "should"
           ],
-          "answer": "might",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+          "answer": "can't",
+          "explanationUz": "Ofis bayram kuni yopiq. Shu sababli uning ishda bo‘lishi mumkin emas: can't be at work."
         },
         {
           "question": "That noise ___ be the wind; all the windows are closed.",
@@ -17812,7 +17812,7 @@
             "might"
           ],
           "answer": "can't",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+          "explanationUz": "Derazalar yopiq bo‘lsa, eshitilgan shovqin shamol bo‘lishi ehtimoldan yiroq. Can't imkonsizlik xulosasini beradi."
         },
         {
           "question": "He looks very young. He ___ be over thirty.",
@@ -17823,7 +17823,7 @@
             "should"
           ],
           "answer": "can't",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+          "explanationUz": "Yosh ko‘rinishi uning 30 dan katta emasligi haqidagi taxminni qo‘llab-quvvatlaydi. Can't be over thirty — imkonsizlik xulosasi."
         },
         {
           "question": "I don't know why she's late. She ___ be stuck in traffic.",
@@ -17834,7 +17834,7 @@
             "has to"
           ],
           "answer": "might",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+          "explanationUz": "Uning kechikish sababi noma’lum; tirbandlikda qolgan bo‘lishi mumkin. Might ehtimolni bildiradi."
         },
         {
           "question": "You have studied all week. You ___ know the answers.",
@@ -17845,7 +17845,7 @@
             "would"
           ],
           "answer": "must",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+          "explanationUz": "Bir hafta davomida o‘qiganligi javoblarni bilishiga kuchli dalil sifatida berilgan. Must kuchli xulosa beradi."
         },
         {
           "question": "This bag ___ belong to Sara; her name is written inside.",
@@ -17856,7 +17856,7 @@
             "shouldn't"
           ],
           "answer": "must",
-          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+          "explanationUz": "Ichida Sara ismi yozilgani sumka unga tegishli ekaniga kuchli dalil. Must belong to qat’iy xulosani bildiradi."
         }
       ]
     },
