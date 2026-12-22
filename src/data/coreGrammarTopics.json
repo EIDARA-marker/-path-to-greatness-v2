@@ -12677,6 +12677,182 @@
           ],
           "answer": "delicious",
           "explanationUz": "Smell linking verb, undan keyin sifat keladi."
+        },
+        {
+          "question": "The children played ___ in the garden.",
+          "options": [
+            "happy",
+            "happily",
+            "happiness",
+            "happier"
+          ],
+          "answer": "happily",
+          "explanationUz": "Play harakatini happily ravishi tasvirlaydi."
+        },
+        {
+          "question": "Please speak ___; I can't hear you.",
+          "options": [
+            "loud",
+            "loudly",
+            "loudness",
+            "louderly"
+          ],
+          "answer": "loudly",
+          "explanationUz": "Speak fe'lini loud­ly ravishi tasvirlaydi."
+        },
+        {
+          "question": "He answered the question ___.",
+          "options": [
+            "correct",
+            "correctly",
+            "correction",
+            "correctness"
+          ],
+          "answer": "correctly",
+          "explanationUz": "Answer fe'lidan keyin ravish ishlatiladi."
+        },
+        {
+          "question": "The old man walked ___.",
+          "options": [
+            "slow",
+            "slowly",
+            "slowness",
+            "slowerly"
+          ],
+          "answer": "slowly",
+          "explanationUz": "Slow + -ly = slowly."
+        },
+        {
+          "question": "She sings ___.",
+          "options": [
+            "beautiful",
+            "beautifully",
+            "beauty",
+            "beautify"
+          ],
+          "answer": "beautifully",
+          "explanationUz": "Sing harakatini beautifully tasvirlaydi."
+        },
+        {
+          "question": "The students listened ___.",
+          "options": [
+            "careful",
+            "carefully",
+            "care",
+            "carefulness"
+          ],
+          "answer": "carefully",
+          "explanationUz": "Listen fe'lini carefully ravishi tasvirlaydi."
+        },
+        {
+          "question": "He opened the box ___.",
+          "options": [
+            "gentle",
+            "gently",
+            "gentleness",
+            "gentler"
+          ],
+          "answer": "gently",
+          "explanationUz": "Gentle + -ly = gently."
+        },
+        {
+          "question": "The dog barked ___.",
+          "options": [
+            "noisy",
+            "noisily",
+            "noise",
+            "noisier"
+          ],
+          "answer": "noisily",
+          "explanationUz": "Noisy so‘zida y → i, keyin -ly: noisily."
+        },
+        {
+          "question": "She smiled ___.",
+          "options": [
+            "friendly",
+            "friend",
+            "in a friendly way",
+            "friendship"
+          ],
+          "answer": "in a friendly way",
+          "explanationUz": "Friendly odatda ravish sifatida ishlatilmaydi; in a friendly way tabiiy."
+        },
+        {
+          "question": "The team worked ___.",
+          "options": [
+            "hard",
+            "hardly",
+            "hardness",
+            "harderly"
+          ],
+          "answer": "hard",
+          "explanationUz": "Hard ravish bo‘lib ham shaklini o‘zgartirmaydi."
+        },
+        {
+          "question": "He can speak English ___.",
+          "options": [
+            "fluent",
+            "fluently",
+            "fluency",
+            "more fluent"
+          ],
+          "answer": "fluently",
+          "explanationUz": "Fluent sifatidan fluently ravishi yasaladi."
+        },
+        {
+          "question": "The teacher explained the rule ___.",
+          "options": [
+            "patient",
+            "patiently",
+            "patience",
+            "patients"
+          ],
+          "answer": "patiently",
+          "explanationUz": "Explain fe'lini patiently ravishi tasvirlaydi."
+        },
+        {
+          "question": "Which word is the adverb in this sentence: “They waited quietly”?",
+          "options": [
+            "They",
+            "waited",
+            "quietly",
+            "sentence"
+          ],
+          "answer": "quietly",
+          "explanationUz": "Quietly qanday kutishganini bildiradi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She drives careful.",
+            "She drives carefully.",
+            "She carefully driver.",
+            "She driving carefully."
+          ],
+          "answer": "She drives carefully.",
+          "explanationUz": "Drive fe'lini carefully ravishi tasvirlaydi."
+        },
+        {
+          "question": "The baby was sleeping ___.",
+          "options": [
+            "peaceful",
+            "peacefully",
+            "peace",
+            "peacefulness"
+          ],
+          "answer": "peacefully",
+          "explanationUz": "Sleep harakatini peacefully ravishi tasvirlaydi."
+        },
+        {
+          "question": "He finished the exercise ___.",
+          "options": [
+            "easy",
+            "easily",
+            "easiness",
+            "easier"
+          ],
+          "answer": "easily",
+          "explanationUz": "Easy so‘zida y → i, keyin -ly: easily."
         }
       ]
     },
@@ -12740,6 +12916,193 @@
           ],
           "answer": "so far",
           "explanationUz": "So far hozirgacha bo‘lgan davrni bildiradi."
+        },
+        {
+          "question": "I ___ lived here for five years.",
+          "options": [
+            "have",
+            "has",
+            "am",
+            "did"
+          ],
+          "answer": "have",
+          "explanationUz": "I bilan have + V3 ishlatiladi."
+        },
+        {
+          "question": "They have ___ their tickets online.",
+          "options": [
+            "buy",
+            "bought",
+            "buying",
+            "buys"
+          ],
+          "answer": "bought",
+          "explanationUz": "Buy fe'lining V3 shakli bought."
+        },
+        {
+          "question": "He ___ never tried sushi.",
+          "options": [
+            "have",
+            "has",
+            "is",
+            "was"
+          ],
+          "answer": "has",
+          "explanationUz": "He bilan has never + V3."
+        },
+        {
+          "question": "We haven't ___ the new teacher yet.",
+          "options": [
+            "meet",
+            "met",
+            "meeting",
+            "meets"
+          ],
+          "answer": "met",
+          "explanationUz": "Meet fe'lining V3 shakli met."
+        },
+        {
+          "question": "Choose the correct Present Perfect sentence.",
+          "options": [
+            "She has finished her work.",
+            "She have finished her work.",
+            "She has finish her work.",
+            "She is finished her work."
+          ],
+          "answer": "She has finished her work.",
+          "explanationUz": "She + has + V3 tuzilishi."
+        },
+        {
+          "question": "___ you ever visited this museum?",
+          "options": [
+            "Have",
+            "Has",
+            "Did",
+            "Are"
+          ],
+          "answer": "Have",
+          "explanationUz": "Have + you + V3 savol shakli."
+        },
+        {
+          "question": "My brother has ___ to London twice.",
+          "options": [
+            "be",
+            "been",
+            "being",
+            "was"
+          ],
+          "answer": "been",
+          "explanationUz": "Be fe'lining V3 shakli been."
+        },
+        {
+          "question": "I have not ___ that book.",
+          "options": [
+            "read",
+            "reading",
+            "reads",
+            "reader"
+          ],
+          "answer": "read",
+          "explanationUz": "Read fe'lining V3 yozilishi read."
+        },
+        {
+          "question": "The train has already ___.",
+          "options": [
+            "leave",
+            "left",
+            "leaving",
+            "leaves"
+          ],
+          "answer": "left",
+          "explanationUz": "Leave fe'lining V3 shakli left."
+        },
+        {
+          "question": "How long ___ she worked here?",
+          "options": [
+            "have",
+            "has",
+            "did",
+            "is"
+          ],
+          "answer": "has",
+          "explanationUz": "She bilan has ishlatiladi."
+        },
+        {
+          "question": "We ___ known each other since 2020.",
+          "options": [
+            "have",
+            "has",
+            "are",
+            "did"
+          ],
+          "answer": "have",
+          "explanationUz": "We bilan have known."
+        },
+        {
+          "question": "He has ___ his phone; he can't find it.",
+          "options": [
+            "lose",
+            "lost",
+            "losing",
+            "loses"
+          ],
+          "answer": "lost",
+          "explanationUz": "Lose fe'lining V3 shakli lost."
+        },
+        {
+          "question": "Which time expression fits Present Perfect?",
+          "options": [
+            "two days ago",
+            "in 2015",
+            "recently",
+            "yesterday morning"
+          ],
+          "answer": "recently",
+          "explanationUz": "Recently hozirgi vaqt bilan bog‘liq yaqindagi ishni bildiradi."
+        },
+        {
+          "question": "She hasn't called me ___.",
+          "options": [
+            "already",
+            "yet",
+            "ever",
+            "just"
+          ],
+          "answer": "yet",
+          "explanationUz": "Yet inkor gaplarda odatda oxirida keladi."
+        },
+        {
+          "question": "The students have ___ the test.",
+          "options": [
+            "take",
+            "took",
+            "taken",
+            "taking"
+          ],
+          "answer": "taken",
+          "explanationUz": "Take fe'lining V3 shakli taken."
+        },
+        {
+          "question": "I ___ never seen snow in real life.",
+          "options": [
+            "have",
+            "has",
+            "am",
+            "was"
+          ],
+          "answer": "have",
+          "explanationUz": "I bilan have never seen."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Has Tom arrived?",
+            "Have Tom arrived?",
+            "Did Tom has arrived?",
+            "Is Tom arrive?"
+          ],
+          "answer": "Has Tom arrived?",
+          "explanationUz": "Tom birlik; Has + subject + V3."
         }
       ]
     },
@@ -12803,6 +13166,193 @@
           ],
           "answer": "I bought it last week.",
           "explanationUz": "Last week tugagan vaqt."
+        },
+        {
+          "question": "We ___ to Samarkand last summer.",
+          "options": [
+            "went",
+            "have gone",
+            "has gone",
+            "go"
+          ],
+          "answer": "went",
+          "explanationUz": "Last summer tugagan vaqt, Past Simple."
+        },
+        {
+          "question": "She has ___ her keys, so she can't open the door.",
+          "options": [
+            "lost",
+            "lose",
+            "losing",
+            "loses"
+          ],
+          "answer": "lost",
+          "explanationUz": "Hozirgi natija muhim; Present Perfect + V3."
+        },
+        {
+          "question": "I ___ that film three days ago.",
+          "options": [
+            "watched",
+            "have watched",
+            "has watched",
+            "watch"
+          ],
+          "answer": "watched",
+          "explanationUz": "Three days ago aniq tugagan vaqt."
+        },
+        {
+          "question": "They ___ already eaten, so they aren't hungry now.",
+          "options": [
+            "have",
+            "did",
+            "are",
+            "were"
+          ],
+          "answer": "have",
+          "explanationUz": "Hozirgi natija bor; have eaten."
+        },
+        {
+          "question": "He ___ his homework yesterday evening.",
+          "options": [
+            "finished",
+            "has finished",
+            "have finished",
+            "finishes"
+          ],
+          "answer": "finished",
+          "explanationUz": "Yesterday evening bilan Past Simple."
+        },
+        {
+          "question": "Have you ever ___ a famous person?",
+          "options": [
+            "meet",
+            "met",
+            "meeting",
+            "meets"
+          ],
+          "answer": "met",
+          "explanationUz": "Have you ever + V3."
+        },
+        {
+          "question": "I ___ my first phone when I was twelve.",
+          "options": [
+            "got",
+            "have got",
+            "has got",
+            "get"
+          ],
+          "answer": "got",
+          "explanationUz": "When I was twelve tugagan o‘tmish davri."
+        },
+        {
+          "question": "My parents have ___ in this town since 2018.",
+          "options": [
+            "lived",
+            "live",
+            "living",
+            "lives"
+          ],
+          "answer": "lived",
+          "explanationUz": "Since 2018 hozirgacha davom etadi; Present Perfect."
+        },
+        {
+          "question": "Which sentence uses a finished past time?",
+          "options": [
+            "I visited Rome in 2022.",
+            "I have visited Rome.",
+            "I have just visited Rome.",
+            "I have never visited Rome."
+          ],
+          "answer": "I visited Rome in 2022.",
+          "explanationUz": "In 2022 aniq tugagan vaqt."
+        },
+        {
+          "question": "She ___ three emails this morning, and it is still morning.",
+          "options": [
+            "has written",
+            "wrote yesterday",
+            "writes",
+            "is write"
+          ],
+          "answer": "has written",
+          "explanationUz": "Vaqt oralig‘i hali tugamagan; Present Perfect ishlatilishi mumkin."
+        },
+        {
+          "question": "We ___ the match on Saturday.",
+          "options": [
+            "won",
+            "have won",
+            "has won",
+            "win"
+          ],
+          "answer": "won",
+          "explanationUz": "On Saturday bu yerda tugagan vaqt."
+        },
+        {
+          "question": "I can't find my wallet. I think I ___ it.",
+          "options": [
+            "have lost",
+            "lost it yesterday",
+            "lose",
+            "am losing yesterday"
+          ],
+          "answer": "have lost",
+          "explanationUz": "Yo‘qolishning hozirgi natijasi muhim."
+        },
+        {
+          "question": "When ___ you buy your laptop?",
+          "options": [
+            "did",
+            "have",
+            "has",
+            "do"
+          ],
+          "answer": "did",
+          "explanationUz": "When bilan aniq o‘tgan vaqt so‘ralganda did ishlatiladi."
+        },
+        {
+          "question": "He has worked here ___ he left university.",
+          "options": [
+            "since",
+            "for",
+            "ago",
+            "last"
+          ],
+          "answer": "since",
+          "explanationUz": "Since dan keyin boshlanish nuqtasi keladi."
+        },
+        {
+          "question": "They ___ each other at school in 2019.",
+          "options": [
+            "met",
+            "have met",
+            "has met",
+            "meet"
+          ],
+          "answer": "met",
+          "explanationUz": "In 2019 tugagan vaqt."
+        },
+        {
+          "question": "I ___ never eaten Korean food, but I'd like to try it.",
+          "options": [
+            "have",
+            "did",
+            "was",
+            "am"
+          ],
+          "answer": "have",
+          "explanationUz": "Hayotiy tajriba uchun Present Perfect."
+        },
+        {
+          "question": "Choose the correct pair.",
+          "options": [
+            "I saw her yesterday. / I have seen her before.",
+            "I have seen her yesterday. / I saw her before.",
+            "I see her yesterday. / I has seen her before.",
+            "I have saw her yesterday. / I seen her before."
+          ],
+          "answer": "I saw her yesterday. / I have seen her before.",
+          "explanationUz": "Yesterday Past Simple; before tajriba ma'nosida Present Perfect."
         }
       ]
     },
@@ -12866,6 +13416,193 @@
           ],
           "answer": "Have you ever tried it?",
           "explanationUz": "Ever have/has va V3 orasida keladi."
+        },
+        {
+          "question": "Have you ___ ridden a horse?",
+          "options": [
+            "ever",
+            "never",
+            "yet",
+            "since"
+          ],
+          "answer": "ever",
+          "explanationUz": "Ever tajriba haqidagi savollarda ishlatiladi."
+        },
+        {
+          "question": "He has ___ been abroad; this is his first trip.",
+          "options": [
+            "never",
+            "ever",
+            "yet",
+            "already"
+          ],
+          "answer": "never",
+          "explanationUz": "Never — hech qachon."
+        },
+        {
+          "question": "I don't think we've ___ met before.",
+          "options": [
+            "ever",
+            "never",
+            "for",
+            "since"
+          ],
+          "answer": "ever",
+          "explanationUz": "Ever bu inkor ma'noli fikrda ham “biror marta” ma'nosida."
+        },
+        {
+          "question": "Has your sister ___ tried skiing?",
+          "options": [
+            "ever",
+            "never",
+            "already",
+            "yesterday"
+          ],
+          "answer": "ever",
+          "explanationUz": "Have/has + subject + ever + V3."
+        },
+        {
+          "question": "They have ___ visited the science museum, although they want to.",
+          "options": [
+            "never",
+            "ever",
+            "just",
+            "yet"
+          ],
+          "answer": "never",
+          "explanationUz": "Never — hozirgacha biror marta qilmagan."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "Have you ever eaten mango?",
+            "Have ever you eaten mango?",
+            "Did you ever eaten mango?",
+            "Have you never eat mango?"
+          ],
+          "answer": "Have you ever eaten mango?",
+          "explanationUz": "Ever yordamchi fe'l va asosiy ega orasida joylashadi."
+        },
+        {
+          "question": "I've ___ seen such a beautiful sunset.",
+          "options": [
+            "never",
+            "ever",
+            "yet",
+            "for"
+          ],
+          "answer": "never",
+          "explanationUz": "Never tajriba bo‘lmaganini bildiradi."
+        },
+        {
+          "question": "___ he ever spoken to a celebrity?",
+          "options": [
+            "Has",
+            "Have",
+            "Did",
+            "Does"
+          ],
+          "answer": "Has",
+          "explanationUz": "He bilan Has + ever + V3."
+        },
+        {
+          "question": "We have never ___ in a tent.",
+          "options": [
+            "slept",
+            "sleep",
+            "sleeping",
+            "sleeps"
+          ],
+          "answer": "slept",
+          "explanationUz": "Sleep fe'lining V3 shakli slept."
+        },
+        {
+          "question": "Have they ever ___ a marathon?",
+          "options": [
+            "run",
+            "ran",
+            "running",
+            "runs"
+          ],
+          "answer": "run",
+          "explanationUz": "Run fe'lining V3 shakli run."
+        },
+        {
+          "question": "She has ___ tried Indian food, so she wants to taste it.",
+          "options": [
+            "never",
+            "ever",
+            "already",
+            "since"
+          ],
+          "answer": "never",
+          "explanationUz": "Never — hali hech qachon tatib ko‘rmagan."
+        },
+        {
+          "question": "Which question asks about life experience?",
+          "options": [
+            "Have you ever flown in a helicopter?",
+            "Did you fly yesterday?",
+            "Are you flying tomorrow?",
+            "Do you fly every week?"
+          ],
+          "answer": "Have you ever flown in a helicopter?",
+          "explanationUz": "Ever bilan Present Perfect hayotiy tajribani so‘raydi."
+        },
+        {
+          "question": "I have ___ heard that song before.",
+          "options": [
+            "never",
+            "ever",
+            "yet",
+            "ago"
+          ],
+          "answer": "never",
+          "explanationUz": "Never inkor ma'nosini beradi."
+        },
+        {
+          "question": "Has your teacher ever ___ to Canada?",
+          "options": [
+            "been",
+            "be",
+            "being",
+            "was"
+          ],
+          "answer": "been",
+          "explanationUz": "Have/has been to — biror joyda bo‘lib qaytgan tajriba."
+        },
+        {
+          "question": "They've never ___ snow before.",
+          "options": [
+            "seen",
+            "see",
+            "saw",
+            "seeing"
+          ],
+          "answer": "seen",
+          "explanationUz": "See fe'lining V3 shakli seen."
+        },
+        {
+          "question": "Have you ___ used this computer?",
+          "options": [
+            "ever",
+            "never",
+            "already",
+            "for"
+          ],
+          "answer": "ever",
+          "explanationUz": "Savolda ever tajriba haqida so‘raydi."
+        },
+        {
+          "question": "I have never ___ such a difficult question.",
+          "options": [
+            "answered",
+            "answer",
+            "answering",
+            "answers"
+          ],
+          "answer": "answered",
+          "explanationUz": "Never + have + V3."
         }
       ]
     },
@@ -12929,6 +13666,193 @@
           ],
           "answer": "already",
           "explanationUz": "Already bajarilgan ishni bildiradi."
+        },
+        {
+          "question": "The bus has ___ arrived; it came a minute ago.",
+          "options": [
+            "just",
+            "yet",
+            "ever",
+            "since"
+          ],
+          "answer": "just",
+          "explanationUz": "Just yaqinda sodir bo‘lgan ishni bildiradi."
+        },
+        {
+          "question": "Have you finished your project ___?",
+          "options": [
+            "yet",
+            "already",
+            "just",
+            "never"
+          ],
+          "answer": "yet",
+          "explanationUz": "Yet savol oxirida ishlatiladi."
+        },
+        {
+          "question": "I've ___ sent the email, so you can check it now.",
+          "options": [
+            "already",
+            "yet",
+            "ever",
+            "for"
+          ],
+          "answer": "already",
+          "explanationUz": "Already ish kutilganidan oldin bajarilganini bildiradi."
+        },
+        {
+          "question": "She hasn't replied to my message ___.",
+          "options": [
+            "yet",
+            "already",
+            "just",
+            "ever"
+          ],
+          "answer": "yet",
+          "explanationUz": "Inkor gapda yet oxirida keladi."
+        },
+        {
+          "question": "We've ___ started the lesson; please take your seats.",
+          "options": [
+            "just",
+            "yet",
+            "never",
+            "since"
+          ],
+          "answer": "just",
+          "explanationUz": "Just — dars hozirgina boshlandi."
+        },
+        {
+          "question": "Has the parcel arrived ___?",
+          "options": [
+            "yet",
+            "already",
+            "just",
+            "ever"
+          ],
+          "answer": "yet",
+          "explanationUz": "Yet savolning oxirida keladi."
+        },
+        {
+          "question": "He has ___ finished dinner, so he isn't hungry.",
+          "options": [
+            "already",
+            "yet",
+            "ever",
+            "for"
+          ],
+          "answer": "already",
+          "explanationUz": "Already bajarilgan ishni ko‘rsatadi."
+        },
+        {
+          "question": "I have ___ cleaned my room. I finished a moment ago.",
+          "options": [
+            "just",
+            "yet",
+            "never",
+            "since"
+          ],
+          "answer": "just",
+          "explanationUz": "A moment ago ma'nosi uchun just."
+        },
+        {
+          "question": "They haven't chosen a date ___.",
+          "options": [
+            "yet",
+            "already",
+            "just",
+            "ever"
+          ],
+          "answer": "yet",
+          "explanationUz": "Hali tanlamaganlik: haven't + V3 + yet."
+        },
+        {
+          "question": "We have ___ booked the hotel, so there's no need to book it again.",
+          "options": [
+            "already",
+            "yet",
+            "ever",
+            "since"
+          ],
+          "answer": "already",
+          "explanationUz": "Already — bron qilish bajarilgan."
+        },
+        {
+          "question": "The film has ___ begun; we haven't missed much.",
+          "options": [
+            "just",
+            "yet",
+            "ever",
+            "for"
+          ],
+          "answer": "just",
+          "explanationUz": "Just yaqinda boshlanganini bildiradi."
+        },
+        {
+          "question": "Have you called your parents ___?",
+          "options": [
+            "yet",
+            "already",
+            "just",
+            "never"
+          ],
+          "answer": "yet",
+          "explanationUz": "Savol oxirida yet ishlatiladi."
+        },
+        {
+          "question": "Choose the correct word order.",
+          "options": [
+            "I have just finished.",
+            "I just have finished yesterday.",
+            "I have finished just.",
+            "Just I have finished."
+          ],
+          "answer": "I have just finished.",
+          "explanationUz": "Just have va V3 orasida keladi."
+        },
+        {
+          "question": "She has already ___ the invitation.",
+          "options": [
+            "accepted",
+            "accept",
+            "accepting",
+            "accepts"
+          ],
+          "answer": "accepted",
+          "explanationUz": "Already dan keyin have/has + V3."
+        },
+        {
+          "question": "We haven't had breakfast ___.",
+          "options": [
+            "yet",
+            "already",
+            "just",
+            "ever"
+          ],
+          "answer": "yet",
+          "explanationUz": "Yet inkor gap oxirida keladi."
+        },
+        {
+          "question": "The guests have ___ arrived, so please welcome them.",
+          "options": [
+            "just",
+            "yet",
+            "never",
+            "for"
+          ],
+          "answer": "just",
+          "explanationUz": "Just yaqinda kelganini bildiradi."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "Have you finished your work yet?",
+            "Have you yet finished your work yesterday?",
+            "Have you finish your work yet?",
+            "Did you have finished your work yet?"
+          ],
+          "answer": "Have you finished your work yet?",
+          "explanationUz": "Present Perfect savolida yet gap oxirida keladi."
         }
       ]
     },
