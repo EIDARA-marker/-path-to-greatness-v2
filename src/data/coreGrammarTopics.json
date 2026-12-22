@@ -2588,6 +2588,171 @@
           ],
           "answer": "has",
           "explanationUz": "My sister = she, shuning uchun has got."
+        },
+        {
+          "question": "Complete: I ___ got a new bicycle.",
+          "options": [
+            "has",
+            "have",
+            "having",
+            "had"
+          ],
+          "answer": "have",
+          "explanationUz": "I bilan have got ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence about possession.",
+          "options": [
+            "She have got blue eyes.",
+            "She has got blue eyes.",
+            "She got has blue eyes.",
+            "She having got blue eyes."
+          ],
+          "answer": "She has got blue eyes.",
+          "explanationUz": "She bilan has got ishlatiladi."
+        },
+        {
+          "question": "Make a question: They have got a dog.",
+          "options": [
+            "Do they got a dog?",
+            "Have they got a dog?",
+            "Has they got a dog?",
+            "They have got a dog?"
+          ],
+          "answer": "Have they got a dog?",
+          "explanationUz": "Have egadan oldinga chiqadi."
+        },
+        {
+          "question": "Choose the negative form of 'He has got a car'.",
+          "options": [
+            "He hasn't got a car.",
+            "He don't got a car.",
+            "He hasn't get a car.",
+            "He not has got a car."
+          ],
+          "answer": "He hasn't got a car.",
+          "explanationUz": "Has got inkori hasn't got."
+        },
+        {
+          "question": "Complete: ___ your school got a library?",
+          "options": [
+            "Have",
+            "Has",
+            "Do",
+            "Are"
+          ],
+          "answer": "Has",
+          "explanationUz": "Your school birlik, shuning uchun has."
+        },
+        {
+          "question": "Complete: We ___ got enough time.",
+          "options": [
+            "hasn't",
+            "haven't",
+            "aren't",
+            "doesn't"
+          ],
+          "answer": "haven't",
+          "explanationUz": "We bilan haven't got ishlatiladi."
+        },
+        {
+          "question": "Short answer to 'Has Mia got a sister?'",
+          "options": [
+            "Yes, she have.",
+            "Yes, she has.",
+            "Yes, she is.",
+            "Yes, she got."
+          ],
+          "answer": "Yes, she has.",
+          "explanationUz": "Has savoliga has bilan javob beriladi."
+        },
+        {
+          "question": "Which sentence expresses possession correctly?",
+          "options": [
+            "I am got a phone.",
+            "I have got a phone.",
+            "I has got a phone.",
+            "I having a phone."
+          ],
+          "answer": "I have got a phone.",
+          "explanationUz": "Have got egalikni bildiradi."
+        },
+        {
+          "question": "Complete: My parents ___ got a small garden.",
+          "options": [
+            "has",
+            "have",
+            "is",
+            "does"
+          ],
+          "answer": "have",
+          "explanationUz": "My parents ko‘plik, have ishlatiladi."
+        },
+        {
+          "question": "Choose the question about your brother.",
+          "options": [
+            "Have your brother got a bike?",
+            "Has your brother got a bike?",
+            "Does your brother has got a bike?",
+            "Is your brother got a bike?"
+          ],
+          "answer": "Has your brother got a bike?",
+          "explanationUz": "Your brother birlik, has got bilan savol tuziladi."
+        },
+        {
+          "question": "Complete: She ___ got any brothers.",
+          "options": [
+            "haven't",
+            "hasn't",
+            "isn't",
+            "don't"
+          ],
+          "answer": "hasn't",
+          "explanationUz": "She bilan hasn't got ishlatiladi."
+        },
+        {
+          "question": "The house ___ got three bedrooms.",
+          "options": [
+            "have",
+            "has",
+            "having",
+            "are"
+          ],
+          "answer": "has",
+          "explanationUz": "The house birlikdagi ega."
+        },
+        {
+          "question": "Choose the correct plural possession sentence.",
+          "options": [
+            "The students has got books.",
+            "The students have got books.",
+            "The students is got books.",
+            "The students got have books."
+          ],
+          "answer": "The students have got books.",
+          "explanationUz": "Ko‘plikdagi ega bilan have got."
+        },
+        {
+          "question": "Complete: ___ they got your address?",
+          "options": [
+            "Has",
+            "Have",
+            "Does",
+            "Are"
+          ],
+          "answer": "Have",
+          "explanationUz": "They bilan have got savoli tuziladi."
+        },
+        {
+          "question": "Choose the correct negative sentence with I.",
+          "options": [
+            "I haven't got your number.",
+            "I hasn't got your number.",
+            "I don't have got your number.",
+            "I not got your number."
+          ],
+          "answer": "I haven't got your number.",
+          "explanationUz": "I bilan haven't got to‘g‘ri."
         }
       ]
     },
@@ -2677,6 +2842,171 @@
           ],
           "answer": "boils",
           "explanationUz": "Umumiy haqiqatda Present Simple ishlatiladi; water birlik."
+        },
+        {
+          "question": "My father ___ to work by bus every day.",
+          "options": [
+            "go",
+            "goes",
+            "going",
+            "is go"
+          ],
+          "answer": "goes",
+          "explanationUz": "He/she/it bilan fe’lga -s qo‘shiladi."
+        },
+        {
+          "question": "Choose the correct routine sentence.",
+          "options": [
+            "They plays chess on Fridays.",
+            "They play chess on Fridays.",
+            "They playing chess on Fridays.",
+            "They does play chess on Fridays."
+          ],
+          "answer": "They play chess on Fridays.",
+          "explanationUz": "They bilan fe’lning oddiy shakli ishlatiladi."
+        },
+        {
+          "question": "Water ___ at 100°C.",
+          "options": [
+            "boil",
+            "boils",
+            "boiling",
+            "is boil"
+          ],
+          "answer": "boils",
+          "explanationUz": "Umumiy faktlar Present Simple’da aytiladi."
+        },
+        {
+          "question": "My sister ___ English at school.",
+          "options": [
+            "study",
+            "studies",
+            "studying",
+            "is study"
+          ],
+          "answer": "studies",
+          "explanationUz": "Study undosh + y bilan tugagani uchun studies."
+        },
+        {
+          "question": "We ___ dinner at seven.",
+          "options": [
+            "has",
+            "have",
+            "having",
+            "haves"
+          ],
+          "answer": "have",
+          "explanationUz": "We bilan have ishlatiladi."
+        },
+        {
+          "question": "Which sentence describes a daily habit?",
+          "options": [
+            "I am eating now.",
+            "I eat breakfast at 7 every day.",
+            "I ate breakfast yesterday.",
+            "I will eat later."
+          ],
+          "answer": "I eat breakfast at 7 every day.",
+          "explanationUz": "Every day muntazam odatni bildiradi."
+        },
+        {
+          "question": "The train ___ at 8:30 each morning.",
+          "options": [
+            "leave",
+            "leaves",
+            "leaving",
+            "is leave"
+          ],
+          "answer": "leaves",
+          "explanationUz": "The train birlik, fe’lga -s qo‘shiladi."
+        },
+        {
+          "question": "Choose the correct spelling of the verb after 'she'.",
+          "options": [
+            "watchs",
+            "watchies",
+            "watches",
+            "watch"
+          ],
+          "answer": "watches",
+          "explanationUz": "Watch fe’liga -es qo‘shiladi."
+        },
+        {
+          "question": "My friends ___ football after school.",
+          "options": [
+            "plays",
+            "play",
+            "playing",
+            "is play"
+          ],
+          "answer": "play",
+          "explanationUz": "My friends ko‘plik, play ishlatiladi."
+        },
+        {
+          "question": "Choose the correct general fact.",
+          "options": [
+            "The sun rise in the east.",
+            "The sun rises in the east.",
+            "The sun is rise in the east.",
+            "The sun rising in the east."
+          ],
+          "answer": "The sun rises in the east.",
+          "explanationUz": "Doimiy fakt uchun Present Simple."
+        },
+        {
+          "question": "He ___ his homework after lunch.",
+          "options": [
+            "do",
+            "does",
+            "doing",
+            "is do"
+          ],
+          "answer": "does",
+          "explanationUz": "He bilan do fe’li does shaklida bo‘ladi."
+        },
+        {
+          "question": "The baby ___ when it is hungry.",
+          "options": [
+            "cry",
+            "cries",
+            "crying",
+            "crys"
+          ],
+          "answer": "cries",
+          "explanationUz": "Cry undosh + y bilan tugaydi: cries."
+        },
+        {
+          "question": "I ___ in a small town.",
+          "options": [
+            "lives",
+            "live",
+            "living",
+            "am live"
+          ],
+          "answer": "live",
+          "explanationUz": "I bilan live oddiy shaklda keladi."
+        },
+        {
+          "question": "Our teacher ___ grammar clearly.",
+          "options": [
+            "explain",
+            "explains",
+            "explaining",
+            "do explains"
+          ],
+          "answer": "explains",
+          "explanationUz": "Our teacher birlik, explains ishlatiladi."
+        },
+        {
+          "question": "Birds ___ in the sky.",
+          "options": [
+            "flies",
+            "fly",
+            "flying",
+            "is fly"
+          ],
+          "answer": "fly",
+          "explanationUz": "Birds ko‘plik, fly shakli ishlatiladi."
         }
       ]
     },
@@ -2766,6 +3096,171 @@
           ],
           "answer": "I don't understand.",
           "explanationUz": "I bilan Present Simple inkori don't + verb."
+        },
+        {
+          "question": "Choose the negative form of 'I like coffee'.",
+          "options": [
+            "I not like coffee.",
+            "I don't like coffee.",
+            "I doesn't like coffee.",
+            "I amn't like coffee."
+          ],
+          "answer": "I don't like coffee.",
+          "explanationUz": "I bilan don't + fe’lning oddiy shakli."
+        },
+        {
+          "question": "She ___ work on Sundays.",
+          "options": [
+            "don't",
+            "doesn't",
+            "isn't",
+            "not"
+          ],
+          "answer": "doesn't",
+          "explanationUz": "She bilan doesn't ishlatiladi."
+        },
+        {
+          "question": "Choose the correct negative sentence.",
+          "options": [
+            "He doesn't plays tennis.",
+            "He don't play tennis.",
+            "He doesn't play tennis.",
+            "He not play tennis."
+          ],
+          "answer": "He doesn't play tennis.",
+          "explanationUz": "Doesn't dan keyin fe’l oddiy shaklda keladi."
+        },
+        {
+          "question": "They ___ live near the station.",
+          "options": [
+            "doesn't",
+            "don't",
+            "isn't",
+            "aren't"
+          ],
+          "answer": "don't",
+          "explanationUz": "They bilan don't ishlatiladi."
+        },
+        {
+          "question": "Make 'Tom studies French' negative.",
+          "options": [
+            "Tom don't study French.",
+            "Tom doesn't studies French.",
+            "Tom doesn't study French.",
+            "Tom isn't study French."
+          ],
+          "answer": "Tom doesn't study French.",
+          "explanationUz": "Doesn't dan keyin studies emas, study keladi."
+        },
+        {
+          "question": "My cat ___ eat vegetables.",
+          "options": [
+            "don't",
+            "doesn't",
+            "isn't",
+            "not"
+          ],
+          "answer": "doesn't",
+          "explanationUz": "My cat birlik, doesn't ishlatiladi."
+        },
+        {
+          "question": "Choose the correct negative form with we.",
+          "options": [
+            "We doesn't need help.",
+            "We don't need help.",
+            "We not need help.",
+            "We aren't need help."
+          ],
+          "answer": "We don't need help.",
+          "explanationUz": "We bilan don't + need."
+        },
+        {
+          "question": "Anna ___ watch TV in the morning.",
+          "options": [
+            "don't",
+            "doesn't",
+            "isn't",
+            "aren't"
+          ],
+          "answer": "doesn't",
+          "explanationUz": "Anna birlikdagi ega."
+        },
+        {
+          "question": "Choose the correct sentence with understand.",
+          "options": [
+            "I doesn't understand.",
+            "I don't understands.",
+            "I don't understand.",
+            "I am not understand."
+          ],
+          "answer": "I don't understand.",
+          "explanationUz": "Don't dan keyin understand oddiy shaklda."
+        },
+        {
+          "question": "Make 'The shop opens at nine' negative.",
+          "options": [
+            "The shop don't open at nine.",
+            "The shop doesn't opens at nine.",
+            "The shop doesn't open at nine.",
+            "The shop isn't open at nine every day."
+          ],
+          "answer": "The shop doesn't open at nine.",
+          "explanationUz": "Doesn't + asosiy fe’l."
+        },
+        {
+          "question": "You ___ have to bring food.",
+          "options": [
+            "doesn't",
+            "don't",
+            "isn't",
+            "not"
+          ],
+          "answer": "don't",
+          "explanationUz": "You bilan don't ishlatiladi."
+        },
+        {
+          "question": "My brother ___ speak Spanish.",
+          "options": [
+            "don't",
+            "doesn't",
+            "not",
+            "isn't"
+          ],
+          "answer": "doesn't",
+          "explanationUz": "My brother birlik, doesn't speak."
+        },
+        {
+          "question": "Which auxiliary makes a negative with we?",
+          "options": [
+            "doesn't",
+            "don't",
+            "isn't",
+            "hasn't"
+          ],
+          "answer": "don't",
+          "explanationUz": "We bilan don't ishlatiladi."
+        },
+        {
+          "question": "The children ___ go to bed late.",
+          "options": [
+            "doesn't",
+            "don't",
+            "isn't",
+            "aren't"
+          ],
+          "answer": "don't",
+          "explanationUz": "The children ko‘plik, don't."
+        },
+        {
+          "question": "Choose the correct sentence about Sarah.",
+          "options": [
+            "Sarah doesn't drink tea.",
+            "Sarah don't drinks tea.",
+            "Sarah doesn't drinks tea.",
+            "Sarah not drink tea."
+          ],
+          "answer": "Sarah doesn't drink tea.",
+          "explanationUz": "Doesn't dan keyin drink oddiy shaklda."
         }
       ]
     },
@@ -2855,6 +3350,171 @@
           ],
           "answer": "Where does he live?",
           "explanationUz": "Does savol boshqaruvchisi, asosiy fe’l live."
+        },
+        {
+          "question": "___ you play the guitar?",
+          "options": [
+            "Does",
+            "Do",
+            "Are",
+            "Is"
+          ],
+          "answer": "Do",
+          "explanationUz": "You bilan Do yordamchi fe’li ishlatiladi."
+        },
+        {
+          "question": "___ your mother drive?",
+          "options": [
+            "Do",
+            "Does",
+            "Is",
+            "Has"
+          ],
+          "answer": "Does",
+          "explanationUz": "Your mother birlik, Does ishlatiladi."
+        },
+        {
+          "question": "Choose the correct question about his hobby.",
+          "options": [
+            "Does he likes music?",
+            "Do he like music?",
+            "Does he like music?",
+            "Is he like music?"
+          ],
+          "answer": "Does he like music?",
+          "explanationUz": "Does dan keyin fe’lning oddiy shakli keladi."
+        },
+        {
+          "question": "Make a question: They work here.",
+          "options": [
+            "Are they work here?",
+            "Do they work here?",
+            "Does they work here?",
+            "They do work here?"
+          ],
+          "answer": "Do they work here?",
+          "explanationUz": "They bilan Do + subject + verb."
+        },
+        {
+          "question": "Where ___ she live?",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "has"
+          ],
+          "answer": "does",
+          "explanationUz": "She bilan does ishlatiladi."
+        },
+        {
+          "question": "Choose the correct word order.",
+          "options": [
+            "Do often you read?",
+            "Often do read you?",
+            "Do you often read?",
+            "You do read often?"
+          ],
+          "answer": "Do you often read?",
+          "explanationUz": "Savolda Do + ega + often + fe’l tartibi."
+        },
+        {
+          "question": "What time ___ the lesson start?",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "has"
+          ],
+          "answer": "does",
+          "explanationUz": "The lesson birlik, does kerak."
+        },
+        {
+          "question": "Which question agrees with 'your friends'?",
+          "options": [
+            "Do your friends likes football?",
+            "Does your friends like football?",
+            "Do your friends like football?",
+            "Are your friends like football?"
+          ],
+          "answer": "Do your friends like football?",
+          "explanationUz": "Your friends ko‘plik, Do ishlatiladi."
+        },
+        {
+          "question": "___ he usually walk to school?",
+          "options": [
+            "Do",
+            "Does",
+            "Is",
+            "Has"
+          ],
+          "answer": "Does",
+          "explanationUz": "He bilan Does yordamchi fe’li."
+        },
+        {
+          "question": "Choose the question for 'You need a ticket'.",
+          "options": [
+            "Are you need a ticket?",
+            "Do you need a ticket?",
+            "Does you need a ticket?",
+            "You need do a ticket?"
+          ],
+          "answer": "Do you need a ticket?",
+          "explanationUz": "Need asosiy fe’l bo‘lsa do yordamchisi kerak."
+        },
+        {
+          "question": "How often ___ they visit their grandparents?",
+          "options": [
+            "does",
+            "do",
+            "are",
+            "is"
+          ],
+          "answer": "do",
+          "explanationUz": "They bilan do ishlatiladi."
+        },
+        {
+          "question": "Choose the correct question about the bus.",
+          "options": [
+            "Does the bus stop here?",
+            "Do the bus stop here?",
+            "Is the bus stop here?",
+            "Does the bus stops here?"
+          ],
+          "answer": "Does the bus stop here?",
+          "explanationUz": "Does dan keyin stop oddiy shaklda."
+        },
+        {
+          "question": "Make a question: Maria speaks Italian.",
+          "options": [
+            "Do Maria speak Italian?",
+            "Does Maria speaks Italian?",
+            "Does Maria speak Italian?",
+            "Is Maria speak Italian?"
+          ],
+          "answer": "Does Maria speak Italian?",
+          "explanationUz": "Does + Maria + speak."
+        },
+        {
+          "question": "Why ___ your brother study at night?",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "has"
+          ],
+          "answer": "does",
+          "explanationUz": "Your brother birlikdagi ega."
+        },
+        {
+          "question": "Choose the correct question about the machine.",
+          "options": [
+            "Do it works?",
+            "Does it work?",
+            "Is it work?",
+            "Does it works?"
+          ],
+          "answer": "Does it work?",
+          "explanationUz": "It bilan does; fe’l work shaklida qoladi."
         }
       ]
     },
@@ -2944,6 +3604,171 @@
           ],
           "answer": "Who",
           "explanationUz": "Who shaxs haqida so‘raydi."
+        },
+        {
+          "question": "___ is your English teacher?",
+          "options": [
+            "Where",
+            "Who",
+            "When",
+            "Why"
+          ],
+          "answer": "Who",
+          "explanationUz": "Who shaxs haqida so‘raydi."
+        },
+        {
+          "question": "___ do you usually get up?",
+          "options": [
+            "What time",
+            "Who",
+            "Whose",
+            "Which one"
+          ],
+          "answer": "What time",
+          "explanationUz": "What time vaqtni so‘raydi."
+        },
+        {
+          "question": "Choose the question about a place.",
+          "options": [
+            "When do you live?",
+            "Where do you live?",
+            "Who do you live?",
+            "Why do you live?"
+          ],
+          "answer": "Where do you live?",
+          "explanationUz": "Where joyni so‘raydi."
+        },
+        {
+          "question": "___ are you learning English? — To study abroad.",
+          "options": [
+            "Who",
+            "Where",
+            "Why",
+            "When"
+          ],
+          "answer": "Why",
+          "explanationUz": "Why sabab yoki maqsadni so‘raydi."
+        },
+        {
+          "question": "___ colour do you prefer, blue or green?",
+          "options": [
+            "Who",
+            "Which",
+            "Where",
+            "When"
+          ],
+          "answer": "Which",
+          "explanationUz": "Which cheklangan tanlovdan birini so‘raydi."
+        },
+        {
+          "question": "___ does the film begin?",
+          "options": [
+            "What time",
+            "How many",
+            "Whose",
+            "Who"
+          ],
+          "answer": "What time",
+          "explanationUz": "Boshlanish vaqtini so‘rash uchun what time."
+        },
+        {
+          "question": "Choose the correct question about your sister's age.",
+          "options": [
+            "How old are your sister?",
+            "How old is your sister?",
+            "How many old is your sister?",
+            "What old is your sister?"
+          ],
+          "answer": "How old is your sister?",
+          "explanationUz": "How old yoshni so‘raydi; sister birlik."
+        },
+        {
+          "question": "___ book is this? — It is Daniel's.",
+          "options": [
+            "Who",
+            "Whose",
+            "Which",
+            "What"
+          ],
+          "answer": "Whose",
+          "explanationUz": "Whose egalikni so‘raydi."
+        },
+        {
+          "question": "Choose the correct question about student quantity.",
+          "options": [
+            "How much students are there?",
+            "How many students are there?",
+            "How often students are there?",
+            "How long students are there?"
+          ],
+          "answer": "How many students are there?",
+          "explanationUz": "Countable ko‘plikdagi students bilan how many."
+        },
+        {
+          "question": "___ do you go to the gym? — Twice a week.",
+          "options": [
+            "How often",
+            "How long",
+            "How far",
+            "How old"
+          ],
+          "answer": "How often",
+          "explanationUz": "How often takrorlanish chastotasini so‘raydi."
+        },
+        {
+          "question": "Choose the question about duration.",
+          "options": [
+            "How long is the lesson?",
+            "How many is the lesson?",
+            "How often is the lesson?",
+            "How old is the lesson?"
+          ],
+          "answer": "How long is the lesson?",
+          "explanationUz": "How long davomiylikni so‘raydi."
+        },
+        {
+          "question": "___ is your birthday? — In May.",
+          "options": [
+            "Who",
+            "When",
+            "Where",
+            "Whose"
+          ],
+          "answer": "When",
+          "explanationUz": "When vaqt yoki sanani so‘raydi."
+        },
+        {
+          "question": "Choose the grammatically correct question about meaning.",
+          "options": [
+            "What does this word mean?",
+            "What do this word means?",
+            "What is this word mean?",
+            "What this word does mean?"
+          ],
+          "answer": "What does this word mean?",
+          "explanationUz": "Does bilan asosiy fe’l mean shaklida qoladi."
+        },
+        {
+          "question": "___ are those shoes? — They are £40.",
+          "options": [
+            "How much",
+            "How many",
+            "How often",
+            "How long"
+          ],
+          "answer": "How much",
+          "explanationUz": "Narxni so‘rash uchun how much."
+        },
+        {
+          "question": "Choose the question about your uncle's job.",
+          "options": [
+            "What do your uncle do?",
+            "What does your uncle do?",
+            "What is your uncle do?",
+            "What your uncle does?"
+          ],
+          "answer": "What does your uncle do?",
+          "explanationUz": "Does + your uncle + do."
         }
       ]
     },
