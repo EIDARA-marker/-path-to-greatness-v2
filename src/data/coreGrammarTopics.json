@@ -25170,6 +25170,193 @@
           ],
           "answer": "focus on one part",
           "explanationUz": "Cleft urg‘u beradi."
+        },
+        {
+          "question": "___ surprised me most was her calm reaction.",
+          "options": [
+            "That",
+            "What",
+            "Which",
+            "It"
+          ],
+          "answer": "What",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It was John ___ first noticed the error.",
+          "options": [
+            "which",
+            "who",
+            "whom",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "What I need ___ a little more time.",
+          "options": [
+            "are",
+            "have",
+            "is",
+            "were"
+          ],
+          "answer": "is",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It was not until midnight ___ the train arrived.",
+          "options": [
+            "when",
+            "which",
+            "that",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "The reason I called ___ that I needed advice.",
+          "options": [
+            "was",
+            "were",
+            "have",
+            "being"
+          ],
+          "answer": "was",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It is the lack of preparation ___ causes most problems.",
+          "options": [
+            "what",
+            "that",
+            "who",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "What matters most ___ how you respond to feedback.",
+          "options": [
+            "are",
+            "is",
+            "have",
+            "were"
+          ],
+          "answer": "is",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It was in the library ___ they found the missing book.",
+          "options": [
+            "where",
+            "which",
+            "that",
+            "who"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "All ___ I want is an honest explanation.",
+          "options": [
+            "which",
+            "whose",
+            "that",
+            "what"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It was her determination ___ impressed the judges.",
+          "options": [
+            "what",
+            "who",
+            "that",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "What the report demonstrates ___ the need for reform.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have"
+          ],
+          "answer": "is",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It was because the road was closed ___ we arrived late.",
+          "options": [
+            "which",
+            "that",
+            "what",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "The person ___ I spoke to was the director.",
+          "options": [
+            "which",
+            "whose",
+            "who",
+            "where"
+          ],
+          "answer": "who",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "What makes this method effective ___ its simplicity.",
+          "options": [
+            "are",
+            "is",
+            "have",
+            "were"
+          ],
+          "answer": "is",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It wasn't the cost ___ concerned us, but the delay.",
+          "options": [
+            "what",
+            "that",
+            "who",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "It is patience ___ you need most in this situation.",
+          "options": [
+            "what",
+            "who",
+            "that",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+        },
+        {
+          "question": "What they failed to explain ___ why the figures changed.",
+          "options": [
+            "were",
+            "are",
+            "is",
+            "have"
+          ],
+          "answer": "is",
+          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
         }
       ]
     },
@@ -25233,6 +25420,193 @@
           ],
           "answer": "emphasis",
           "explanationUz": "Urg‘u va diskurs tuzilishi."
+        },
+        {
+          "question": "Rarely ___ such a convincing argument.",
+          "options": [
+            "I have heard",
+            "have I heard",
+            "I heard have",
+            "heard I"
+          ],
+          "answer": "have I heard",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Into the room ___ the chief inspector.",
+          "options": [
+            "walked",
+            "did walk",
+            "walking",
+            "has walked"
+          ],
+          "answer": "walked",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "This problem, ___, requires immediate attention.",
+          "options": [
+            "however",
+            "however serious",
+            "serious however",
+            "is however"
+          ],
+          "answer": "however serious",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "At no point ___ that the data were incomplete.",
+          "options": [
+            "they admitted",
+            "did they admit",
+            "they did admitted",
+            "admitted they"
+          ],
+          "answer": "did they admit",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "So difficult ___ that few candidates completed it.",
+          "options": [
+            "the test was",
+            "was the test",
+            "did the test",
+            "the test did"
+          ],
+          "answer": "was the test",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Only after the meeting ___ the real purpose.",
+          "options": [
+            "we understood",
+            "did we understand",
+            "we did understood",
+            "understood we"
+          ],
+          "answer": "did we understand",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "What I find particularly troubling ___ the lack of evidence.",
+          "options": [
+            "are",
+            "is",
+            "have",
+            "were"
+          ],
+          "answer": "is",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Not only ___ the deadline, but she also exceeded expectations.",
+          "options": [
+            "she met",
+            "did she meet",
+            "met she",
+            "she did met"
+          ],
+          "answer": "did she meet",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Under no circumstances ___ confidential information.",
+          "options": [
+            "you should share",
+            "should you share",
+            "you share should",
+            "share you"
+          ],
+          "answer": "should you share",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "The more carefully the issue is examined, ___ it becomes.",
+          "options": [
+            "clearer",
+            "the clearer",
+            "clearest",
+            "the clearest"
+          ],
+          "answer": "the clearer",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Little ___ that the decision would change everything.",
+          "options": [
+            "they knew",
+            "did they know",
+            "they did knew",
+            "knew they"
+          ],
+          "answer": "did they know",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Particularly impressive ___ her ability to explain complex ideas.",
+          "options": [
+            "were",
+            "are",
+            "was",
+            "have"
+          ],
+          "answer": "was",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Across the valley ___ a narrow railway line.",
+          "options": [
+            "runs",
+            "does run",
+            "running",
+            "run it"
+          ],
+          "answer": "runs",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Not until the final chapter ___ the mystery.",
+          "options": [
+            "the author explained",
+            "did the author explain",
+            "the author did explained",
+            "explained the author"
+          ],
+          "answer": "did the author explain",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Such ___ the demand that extra staff were hired.",
+          "options": [
+            "was",
+            "were",
+            "did",
+            "has"
+          ],
+          "answer": "was",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "Among the documents ___ a previously unseen letter.",
+          "options": [
+            "were",
+            "was",
+            "have",
+            "being"
+          ],
+          "answer": "was",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
+        },
+        {
+          "question": "On no account ___ the alarm without permission.",
+          "options": [
+            "you must touch",
+            "must you touch",
+            "you touch must",
+            "touch you"
+          ],
+          "answer": "must you touch",
+          "explanationUz": "Fronting and emphasis: gap boshiga ko‘chirilgan cheklovchi iboralar ko‘pincha yordamchi fe’l va ega inversiyasini talab qiladi."
         }
       ]
     },
@@ -25296,6 +25670,193 @@
           ],
           "answer": "Not until",
           "explanationUz": "Not until gap boshida inversion talab qiladi."
+        },
+        {
+          "question": "Never ___ such dedication from a young team.",
+          "options": [
+            "I have seen",
+            "have I seen",
+            "I saw have",
+            "did I seen"
+          ],
+          "answer": "have I seen",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Hardly ___ down when the phone rang.",
+          "options": [
+            "I had sat",
+            "had I sat",
+            "I sat had",
+            "did I sat"
+          ],
+          "answer": "had I sat",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "No sooner ___ the station than it began to rain.",
+          "options": [
+            "we had left",
+            "had we left",
+            "we left had",
+            "did we left"
+          ],
+          "answer": "had we left",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Not only ___ late, but he had also forgotten the documents.",
+          "options": [
+            "he arrived",
+            "did he arrive",
+            "arrived he",
+            "he did arrived"
+          ],
+          "answer": "did he arrive",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Under no circumstances ___ the password to anyone.",
+          "options": [
+            "you should reveal",
+            "should you reveal",
+            "you reveal should",
+            "reveal you"
+          ],
+          "answer": "should you reveal",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Only when the results arrived ___ the scale of the problem.",
+          "options": [
+            "we realised",
+            "did we realise",
+            "we did realised",
+            "realised we"
+          ],
+          "answer": "did we realise",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Seldom ___ so much support from the public.",
+          "options": [
+            "a project receives",
+            "does a project receive",
+            "a project receive",
+            "receives a project"
+          ],
+          "answer": "does a project receive",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Little ___ how difficult the journey would be.",
+          "options": [
+            "she knew",
+            "did she know",
+            "she did knew",
+            "knew she"
+          ],
+          "answer": "did she know",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Not until the lights went out ___ there was a problem.",
+          "options": [
+            "we noticed",
+            "did we notice",
+            "we did noticed",
+            "noticed we"
+          ],
+          "answer": "did we notice",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Rarely ___ a speaker hold the audience's attention so well.",
+          "options": [
+            "I have heard",
+            "have I heard",
+            "I heard have",
+            "did I heard"
+          ],
+          "answer": "have I heard",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Barely ___ the door when the visitors arrived.",
+          "options": [
+            "they had opened",
+            "had they opened",
+            "they opened had",
+            "did they opened"
+          ],
+          "answer": "had they opened",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "At no time ___ permission to publish the figures.",
+          "options": [
+            "the team was given",
+            "was the team given",
+            "the team did given",
+            "did the team given"
+          ],
+          "answer": "was the team given",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Only by working together ___ a solution.",
+          "options": [
+            "we can find",
+            "can we find",
+            "we find can",
+            "find we can"
+          ],
+          "answer": "can we find",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "So unexpected ___ that nobody spoke.",
+          "options": [
+            "the announcement was",
+            "was the announcement",
+            "did the announcement",
+            "the announcement did"
+          ],
+          "answer": "was the announcement",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Nowhere else ___ such a wide range of courses.",
+          "options": [
+            "you will find",
+            "will you find",
+            "you find will",
+            "find you"
+          ],
+          "answer": "will you find",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Not once ___ about the change in schedule.",
+          "options": [
+            "he complained",
+            "did he complain",
+            "he did complained",
+            "complained he"
+          ],
+          "answer": "did he complain",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Had I known about the delay, ___ earlier.",
+          "options": [
+            "I would leave",
+            "I would have left",
+            "would I left",
+            "I will have left"
+          ],
+          "answer": "I would have left",
+          "explanationUz": "Inversion: never, hardly, no sooner, not until kabi inkor/cheklovchi birliklar boshida yordamchi fe’l egadan oldin keladi."
         }
       ]
     },
@@ -25359,6 +25920,193 @@
           ],
           "answer": "omitting recoverable words",
           "explanationUz": "Ellipsis takroriy bo‘lakni tushiradi."
+        },
+        {
+          "question": "I enjoyed the first lecture, and my colleagues did ___.",
+          "options": [
+            "also",
+            "too",
+            "so",
+            "such"
+          ],
+          "answer": "too",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "She can speak French, and so ___ her brother.",
+          "options": [
+            "does",
+            "can",
+            "is",
+            "has"
+          ],
+          "answer": "can",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "I thought the task would be difficult, but it wasn't ___.",
+          "options": [
+            "so",
+            "such",
+            "too",
+            "enough"
+          ],
+          "answer": "so",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "They wanted to leave early, but we didn't ___.",
+          "options": [
+            "want",
+            "wanted",
+            "do",
+            "did"
+          ],
+          "answer": "want",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "He ordered the vegetarian meal, and I did ___ .",
+          "options": [
+            "also",
+            "either",
+            "too",
+            "neither"
+          ],
+          "answer": "too",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "I haven't finished the report, and neither ___ my assistant.",
+          "options": [
+            "has",
+            "have",
+            "did",
+            "does"
+          ],
+          "answer": "has",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "The blue design is more practical than the red ___.",
+          "options": [
+            "one",
+            "ones",
+            "it",
+            "that"
+          ],
+          "answer": "one",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "Some students chose history; others chose geography. The latter subject was less popular than the ___.",
+          "options": [
+            "first",
+            "former",
+            "one",
+            "other"
+          ],
+          "answer": "former",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "We expected the room to be larger, but it wasn't ___.",
+          "options": [
+            "one",
+            "it",
+            "that",
+            "so"
+          ],
+          "answer": "so",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "She didn't attend the meeting, and I didn't ___.",
+          "options": [
+            "too",
+            "either",
+            "also",
+            "neither"
+          ],
+          "answer": "either",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "They promised to help, and they actually did ___.",
+          "options": [
+            "so",
+            "such",
+            "it",
+            "that"
+          ],
+          "answer": "so",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "I prefer the earlier train to the later ___.",
+          "options": [
+            "one",
+            "ones",
+            "it",
+            "them"
+          ],
+          "answer": "one",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "He is more experienced than I ___.",
+          "options": [
+            "am",
+            "do",
+            "have",
+            "was"
+          ],
+          "answer": "am",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "The first proposal was rejected, but the second ___.",
+          "options": [
+            "one was",
+            "was",
+            "did",
+            "has"
+          ],
+          "answer": "was",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "We can either postpone the launch or ___ it online.",
+          "options": [
+            "do",
+            "make",
+            "hold",
+            "take"
+          ],
+          "answer": "hold",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "She said she would call, and she ___.",
+          "options": [
+            "did",
+            "does",
+            "has",
+            "was"
+          ],
+          "answer": "did",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
+        },
+        {
+          "question": "I don't like the new policy, and neither ___ my colleagues.",
+          "options": [
+            "do",
+            "does",
+            "are",
+            "have"
+          ],
+          "answer": "do",
+          "explanationUz": "Ellipsis and substitution: takrorni oldini olish uchun do/so/one/too/either kabi almashtiruvchi birliklar ishlatiladi."
         }
       ]
     },
@@ -25422,6 +26170,193 @@
           ],
           "answer": "academic/formal writing",
           "explanationUz": "Rasmiy va akademik uslub."
+        },
+        {
+          "question": "The committee decided to ___ the proposal until more evidence was available.",
+          "options": [
+            "postpone",
+            "postponement",
+            "postponed",
+            "postponing"
+          ],
+          "answer": "postpone",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The rapid ___ of the city has created housing pressures.",
+          "options": [
+            "expand",
+            "expansive",
+            "expansion",
+            "expanding"
+          ],
+          "answer": "expansion",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "We need to ___ the results before drawing conclusions.",
+          "options": [
+            "analysis",
+            "analytical",
+            "analyse",
+            "analysed"
+          ],
+          "answer": "analyse",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "Her explanation led to a clearer ___ of the issue.",
+          "options": [
+            "understand",
+            "understanding",
+            "understood",
+            "understandable"
+          ],
+          "answer": "understanding",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The organisation aims to ___ access to education.",
+          "options": [
+            "improvement",
+            "improve",
+            "improved",
+            "improving"
+          ],
+          "answer": "improve",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The sudden ___ of the service caused confusion.",
+          "options": [
+            "discontinue",
+            "discontinued",
+            "discontinuation",
+            "discontinuing"
+          ],
+          "answer": "discontinuation",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The board gave its ___ to the revised plan.",
+          "options": [
+            "approve",
+            "approval",
+            "approved",
+            "approving"
+          ],
+          "answer": "approval",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The team will ___ the new system next month.",
+          "options": [
+            "implementation",
+            "implement",
+            "implemented",
+            "implementing"
+          ],
+          "answer": "implement",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "A careful ___ of the evidence is essential.",
+          "options": [
+            "evaluate",
+            "evaluation",
+            "evaluative",
+            "evaluated"
+          ],
+          "answer": "evaluation",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The government announced a ___ in public spending.",
+          "options": [
+            "reduce",
+            "reduction",
+            "reduced",
+            "reducing"
+          ],
+          "answer": "reduction",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The manager asked for a detailed ___ of the incident.",
+          "options": [
+            "describe",
+            "description",
+            "descriptive",
+            "described"
+          ],
+          "answer": "description",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The new rules will ___ safety in the workplace.",
+          "options": [
+            "enhancement",
+            "enhance",
+            "enhanced",
+            "enhancing"
+          ],
+          "answer": "enhance",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "There has been a significant ___ in demand.",
+          "options": [
+            "increase",
+            "increasing",
+            "increased",
+            "increasement"
+          ],
+          "answer": "increase",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The report provides a full ___ of the findings.",
+          "options": [
+            "explain",
+            "explanation",
+            "explanatory",
+            "explained"
+          ],
+          "answer": "explanation",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "They hope to ___ the process by removing unnecessary steps.",
+          "options": [
+            "simplification",
+            "simple",
+            "simplify",
+            "simplified"
+          ],
+          "answer": "simplify",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The ___ of the old bridge will take two years.",
+          "options": [
+            "replace",
+            "replacement",
+            "replacing",
+            "replaced"
+          ],
+          "answer": "replacement",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
+        },
+        {
+          "question": "The company intends to ___ its operations internationally.",
+          "options": [
+            "expansion",
+            "expand",
+            "expanded",
+            "expansive"
+          ],
+          "answer": "expand",
+          "explanationUz": "Nominalisation: fe’l yoki sifat ot shakliga o‘tadi; gap tuzilishi va ma’no mosligi saqlanadi."
         }
       ]
     },
