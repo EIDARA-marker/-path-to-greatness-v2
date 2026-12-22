@@ -27897,7 +27897,7 @@
             "To analysed"
           ],
           "answer": "Having analysed",
-          "explanationUz": "Oldin tugagan faol harakat."
+          "explanationUz": "Having analysed + object faol perfect participle bo‘lib, tahlil hisobot yozilishidan oldin tugaganini bildiradi."
         },
         {
           "question": "___ informed, we took another route.",
@@ -27908,7 +27908,7 @@
             "Been"
           ],
           "answer": "Having been",
-          "explanationUz": "Passive perfect participle."
+          "explanationUz": "Having been informed majhul perfect participle: we xabarni olgan, ya’ni bizga xabar berilgan edi."
         },
         {
           "question": "A dangling participle occurs when ___.",
@@ -27919,7 +27919,7 @@
             "there is a comma"
           ],
           "answer": "the implied subject does not match",
-          "explanationUz": "Yashirin ega mos kelmasligi."
+          "explanationUz": "Dangling participle da qisqartirilgan ergash bo‘lakning anglashiladigan egasi asosiy gap egasiga mos kelmaydi."
         },
         {
           "question": "___ the instructions carefully, she began the experiment.",
@@ -27930,7 +27930,7 @@
             "To having read"
           ],
           "answer": "Having read",
-          "explanationUz": "Having + past participle oldin tugagan faol ishni bildiradi."
+          "explanationUz": "Having read + object oldin tugagan faol ishni bildiradi; she ikkala harakatning ham egasidir."
         },
         {
           "question": "___ by the unexpected result, the researchers repeated the test.",
@@ -27941,7 +27941,7 @@
             "To surprise"
           ],
           "answer": "Surprised",
-          "explanationUz": "Surprised past participle bu yerda researchers holatini bildiradi."
+          "explanationUz": "Surprised past participle tadqiqotchilarning holatini bildiradi; ular natijadan hayratlangan, natija hayratlantiruvchi emas."
         },
         {
           "question": "The documents ___, the committee proceeded to the vote.",
@@ -27952,7 +27952,7 @@
             "to check"
           ],
           "answer": "having been checked",
-          "explanationUz": "Having been checked majhul shakl: hujjatlar tekshirilgan."
+          "explanationUz": "Having been checked majhul perfect participle; hujjatlar tekshiruvni bajarmaydi, tekshiruv ularga nisbatan bajarilgan."
         },
         {
           "question": "___ all the evidence, the judge reached a decision.",
@@ -27963,7 +27963,7 @@
             "To considering"
           ],
           "answer": "Considering",
-          "explanationUz": "Considering + object bir vaqtdagi faol harakat yoki sababni bildiradi."
+          "explanationUz": "Considering all the evidence faol participle clause bo‘lib, judge dalillarni hisobga olgan holda qaror chiqargan."
         },
         {
           "question": "Which sentence avoids a dangling participle?",
@@ -27974,7 +27974,7 @@
             "Walking home, the bus arrived."
           ],
           "answer": "Walking home, I saw the old theatre.",
-          "explanationUz": "Participial clause egasi asosiy gap egasi I bilan bir xil."
+          "explanationUz": "Walking home bo‘lagining egasi I; asosiy gapdagi I ham teatrni ko‘rgan shaxs, shuning uchun dangling participle yo‘q."
         },
         {
           "question": "___ the deadline, the team requested an extension.",
@@ -27985,7 +27985,7 @@
             "To missed"
           ],
           "answer": "Having missed",
-          "explanationUz": "Having missed oldin sodir bo‘lgan sabab harakatini bildiradi."
+          "explanationUz": "Having missed the deadline oldin sodir bo‘lgan faol harakatni bildiradi; jamoa muddatni o‘tkazib yuborgach uzaytirish so‘ragan."
         },
         {
           "question": "The proposal, ___ in detail, was finally approved.",
@@ -27996,7 +27996,7 @@
             "to reviewing"
           ],
           "answer": "having been reviewed",
-          "explanationUz": "Having been reviewed majhul participle clause bo‘lib, proposalga tegishli."
+          "explanationUz": "Having been reviewed majhul perfect participle proposal ga tegishli; taklif avval ko‘rib chiqilgan, keyin tasdiqlangan."
         },
         {
           "question": "___ no further questions, the chair ended the meeting.",
@@ -28007,7 +28007,7 @@
             "It being have"
           ],
           "answer": "There being",
-          "explanationUz": "There being no... mustaqil participle konstruksiyasidir."
+          "explanationUz": "There being no further questions mustaqil ega-kesimli absolute construction bo‘lib, there mavjudlikni bildiradi."
         },
         {
           "question": "___ from the hill, the village looked peaceful.",
@@ -28018,7 +28018,7 @@
             "To seeing"
           ],
           "answer": "Seen",
-          "explanationUz": "Seen from... qisqartirilgan majhul relative/participle konstruksiyasi."
+          "explanationUz": "Seen from the hill qisqartirilgan majhul tuzilma; village tepalikdan qaralganda tinch ko‘ringan."
         },
         {
           "question": "___ the figures twice, he noticed a calculation error.",
@@ -28029,7 +28029,7 @@
             "To have checking"
           ],
           "answer": "Having checked",
-          "explanationUz": "Having checked faol va oldin bajarilgan ishni ko‘rsatadi."
+          "explanationUz": "Having checked the figures he ning oldin bajargan ishini bildiradi; xatoni sezish undan keyin sodir bo‘lgan."
         },
         {
           "question": "The machine ___, production was able to resume.",
@@ -28040,7 +28040,7 @@
             "to repair"
           ],
           "answer": "having been repaired",
-          "explanationUz": "Machine ta’mirlangan, shu sabab majhul perfect participle ishlatiladi."
+          "explanationUz": "Having been repaired mashina ta’mirlanganini bildiradi; ishlab chiqarish qayta boshlanishidan oldin ta’mir tugagan."
         },
         {
           "question": "___ in several languages, the guide attracted international visitors.",
@@ -28051,7 +28051,7 @@
             "To writing"
           ],
           "answer": "Written",
-          "explanationUz": "Written in... guide haqida majhul ma’noni beradi."
+          "explanationUz": "Written in several languages guide ga tegishli majhul participle clause; qo‘llanma bir necha tilda yozilgan."
         },
         {
           "question": "Which form expresses an earlier completed action?",
@@ -28062,7 +28062,7 @@
             "Complete"
           ],
           "answer": "Having completed",
-          "explanationUz": "Having + V3 asosiy gapdagi harakatdan oldin tugagan ishni bildiradi."
+          "explanationUz": "Having completed + object oldin tugallangan faol harakatni bildiruvchi perfect participle shaklidir."
         },
         {
           "question": "___ the risks, they decided not to proceed.",
@@ -28073,7 +28073,7 @@
             "To considered"
           ],
           "answer": "Having considered",
-          "explanationUz": "They risksni o‘zlari ko‘rib chiqqan: faol perfect participle."
+          "explanationUz": "Having considered the risks faol perfect participle; qaror qabul qilishdan oldin ular xavflarni baholagan."
         },
         {
           "question": "The data ___, the analyst prepared a summary.",
@@ -28084,7 +28084,7 @@
             "to collect"
           ],
           "answer": "having been collected",
-          "explanationUz": "Data yig‘ilgan; majhul perfect participle kerak."
+          "explanationUz": "Having been collected data ga nisbatan bajarilgan harakatni bildiradi; ma’lumotlar yig‘ilgach tahlilchi xulosa tayyorlagan."
         },
         {
           "question": "___ exhausted, the climbers stopped for the night.",
@@ -28095,7 +28095,7 @@
             "To felt"
           ],
           "answer": "Feeling",
-          "explanationUz": "Feeling exhausted ega bo‘lgan climbersning holatini tasvirlaydi."
+          "explanationUz": "Feeling exhausted climbers ning o‘z holatini ifodalaydi; participle clause egasi asosiy gap egasi bilan bir xil."
         },
         {
           "question": "The speaker paused, ___ his notes before continuing.",
@@ -28106,7 +28106,7 @@
             "to consulted"
           ],
           "answer": "having consulted",
-          "explanationUz": "Having consulted speakerning davom etishdan oldingi faol harakatidir."
+          "explanationUz": "Having consulted his notes speakerning pauzadan oldin yoki davomida qaydlarini ko‘rib chiqqanini bildiradi; ega speaker."
         }
       ]
     },
@@ -28147,7 +28147,7 @@
             "to leave"
           ],
           "answer": "left",
-          "explanationUz": "Absolute clause fon vaqtini bildiradi."
+          "explanationUz": "The meeting having ended mustaqil ega meeting va perfect participle bilan fon vaqtini beradi; asosiy gapda finite left kerak."
         },
         {
           "question": "Which is an absolute clause?",
@@ -28158,7 +28158,7 @@
             "She likes reading."
           ],
           "answer": "The weather being cold, we stayed in.",
-          "explanationUz": "O‘z egasi: the weather."
+          "explanationUz": "Absolute clause o‘z egasiga ega: the weather being cold; bu ega asosiy gapdagi we dan farq qiladi."
         },
         {
           "question": "Absolute clauses usually add ___.",
@@ -28169,7 +28169,7 @@
             "a direct quotation"
           ],
           "answer": "background information",
-          "explanationUz": "Fon, sabab yoki vaqt ma’nosi."
+          "explanationUz": "Absolute clause asosiy gapga vaqt, sabab yoki vaziyat kabi fon ma’lumotini qo‘shadi."
         },
         {
           "question": "The weather being favourable, the event ___.",
@@ -28180,7 +28180,7 @@
             "continue"
           ],
           "answer": "continued",
-          "explanationUz": "Absolute clause sabab yoki fon holatini beradi; asosiy gapda finite fe’l kerak."
+          "explanationUz": "The weather being favourable sabab/fon holatini beradi; event haqidagi asosiy gap finite past fe’l continued bilan tugaydi."
         },
         {
           "question": "All things ___ equal, the cheaper option is preferable.",
@@ -28191,7 +28191,7 @@
             "to be"
           ],
           "answer": "being",
-          "explanationUz": "All things being equal turg‘un absolute iboradir."
+          "explanationUz": "All things being equal turg‘un absolute ibora bo‘lib, boshqa shartlar o‘zgarmasa degan ma’noni beradi."
         },
         {
           "question": "Her hands trembling, she ___ the letter.",
@@ -28202,7 +28202,7 @@
             "open"
           ],
           "answer": "opened",
-          "explanationUz": "Her hands trembling absolute clause; asosiy gapda opened ishlatiladi."
+          "explanationUz": "Her hands trembling alohida ega va participle bilan holatni beradi; she esa opened harakatining egasi."
         },
         {
           "question": "The meeting over, the participants ___ the room.",
@@ -28213,7 +28213,7 @@
             "leave"
           ],
           "answer": "left",
-          "explanationUz": "The meeting over vaqtni bildiruvchi absolute clause."
+          "explanationUz": "The meeting over qisqa absolute clause bo‘lib, yig‘ilish tugaganidan keyingi vaqtni bildiradi."
         },
         {
           "question": "Which sentence contains an absolute construction?",
@@ -28224,7 +28224,7 @@
             "It stopped raining and we left."
           ],
           "answer": "The rain having stopped, we went out.",
-          "explanationUz": "The rain having stopped mustaqil ega va participle bilan absolute clause."
+          "explanationUz": "The rain having stopped da rain o‘z egasi, having stopped esa undan oldin tugagan harakat; bu absolute construction."
         },
         {
           "question": "Nobody having objected, the plan ___.",
@@ -28235,7 +28235,7 @@
             "approve"
           ],
           "answer": "was approved",
-          "explanationUz": "Nobody having objected oldingi holatni bildiradi; asosiy gap majhul nisbatda."
+          "explanationUz": "Nobody having objected oldingi holatni bildiradi; asosiy gapda plan was approved majhul finite kesimdir."
         },
         {
           "question": "The task completed, the students ___ their books.",
@@ -28246,7 +28246,7 @@
             "puts away"
           ],
           "answer": "put away",
-          "explanationUz": "The task completed tugallangan holatni bildiruvchi absolute clause."
+          "explanationUz": "The task completed mustaqil ega-task va past participle orqali ish tugaganini bildiradi; keyingi harakat students ga tegishli."
         },
         {
           "question": "Weather permitting, the match ___.",
@@ -28257,7 +28257,7 @@
             "take place"
           ],
           "answer": "will take place",
-          "explanationUz": "Weather permitting shartga yaqin absolute ibora; asosiy gapda will take place."
+          "explanationUz": "Weather permitting turg‘un absolute ibora bo‘lib, ob-havo imkon bersa degan shartni bildiradi."
         },
         {
           "question": "The lights having gone out, the audience ___ silent.",
@@ -28268,7 +28268,7 @@
             "fall"
           ],
           "answer": "fell",
-          "explanationUz": "Having gone out oldin sodir bo‘lgan hodisani, fell esa asosiy gapni bildiradi."
+          "explanationUz": "The lights having gone out oldin sodir bo‘lgan hodisa; fell esa audience ning keyingi holatini bildiruvchi finite fe’l."
         },
         {
           "question": "Which option correctly completes the sentence? The guests having arrived, dinner ___.",
@@ -28279,7 +28279,7 @@
             "serve"
           ],
           "answer": "was served",
-          "explanationUz": "Asosiy gapda finite passive verb was served kerak."
+          "explanationUz": "The guests having arrived fon vaqtini beradi; dinner was served asosiy gapning majhul finite kesimidir."
         },
         {
           "question": "His voice low, the professor ___ the final point.",
@@ -28290,7 +28290,7 @@
             "explain"
           ],
           "answer": "explained",
-          "explanationUz": "His voice low absolute clause; explained asosiy gapning finite fe’li."
+          "explanationUz": "His voice low absolute clause bo‘lib, professorning gapirish paytidagi ovoz holatini tasvirlaydi."
         },
         {
           "question": "The evidence being insufficient, the case ___.",
@@ -28301,7 +28301,7 @@
             "dismiss"
           ],
           "answer": "was dismissed",
-          "explanationUz": "Being insufficient sabab holatini beradi; case majhul nisbatda."
+          "explanationUz": "The evidence being insufficient sabab holatini bildiradi; case was dismissed asosiy gapning passive past shaklidir."
         },
         {
           "question": "The sun having set, we ___ for shelter.",
@@ -28312,7 +28312,7 @@
             "head"
           ],
           "answer": "headed",
-          "explanationUz": "Having set asosiy harakatdan oldingi vaqtni ko‘rsatadi."
+          "explanationUz": "The sun having set quyosh botishi oldin sodir bo‘lganini ko‘rsatadi; we keyin boshpana tomon yo‘l olgan."
         },
         {
           "question": "Which phrase is a common absolute construction?",
@@ -28323,7 +28323,7 @@
             "As a result"
           ],
           "answer": "That being said",
-          "explanationUz": "That being said mustaqil absolute participle iborasi sifatida ishlatiladi."
+          "explanationUz": "That being said oldingi fikrni hisobga olib, keyingi fikrga o‘tishda ishlatiladigan keng tarqalgan absolute iboradir."
         },
         {
           "question": "The children asleep, the parents ___ quietly.",
@@ -28334,7 +28334,7 @@
             "talk"
           ],
           "answer": "talked",
-          "explanationUz": "The children asleep ega va sifat bilan tuzilgan absolute clause."
+          "explanationUz": "The children asleep mustaqil ega va sifat bilan tuzilgan; parents talked esa asosiy gapning finite kesimi."
         },
         {
           "question": "The documents ready, the lawyer ___ the hearing.",
@@ -28345,7 +28345,7 @@
             "begin"
           ],
           "answer": "began",
-          "explanationUz": "The documents ready tayyor holatni bildiradi; began asosiy finite fe’l."
+          "explanationUz": "The documents ready holatni bildiruvchi absolute clause; lawyer began asosiy gapdagi o‘tgan zamon kesimidir."
         },
         {
           "question": "There being no alternative, the team ___ the original plan.",
@@ -28356,7 +28356,7 @@
             "accept"
           ],
           "answer": "accepted",
-          "explanationUz": "There being no alternative sababni bildiruvchi absolute construction."
+          "explanationUz": "There being no alternative mavjudlikni bildiruvchi absolute construction; bu holat jamoaning rejani qabul qilishiga sabab bo‘lgan."
         }
       ]
     },
@@ -28397,7 +28397,7 @@
             "whose"
           ],
           "answer": "whom",
-          "explanationUz": "Predlogdan keyin rasmiy object pronoun whom."
+          "explanationUz": "To predlogi ortidan shaxsni bildiruvchi rasmiy object pronoun whom keladi; who predlogdan keyin bu qolipda ishlatilmaydi."
         },
         {
           "question": "The company ___ products we use is expanding.",
@@ -28408,7 +28408,7 @@
             "where"
           ],
           "answer": "whose",
-          "explanationUz": "Whose egalikni bildiradi."
+          "explanationUz": "Whose egalikni bildiradi va undan keyin company ga tegishli products oti keladi."
         },
         {
           "question": "'Whereby' is used to introduce ___.",
@@ -28419,7 +28419,7 @@
             "a direct question"
           ],
           "answer": "a method or means",
-          "explanationUz": "Whereby vosita yoki usulni bildiradi."
+          "explanationUz": "Whereby nisbiy bog‘lovchisi vosita, usul yoki mexanizmni anglatadi; ko‘pincha 'which/that way' mazmunida."
         },
         {
           "question": "The proposal, the details of ___ remain unclear, was postponed.",
@@ -28430,7 +28430,7 @@
             "whom"
           ],
           "answer": "which",
-          "explanationUz": "Predlogdan keyin narsa uchun which ishlatiladi."
+          "explanationUz": "Of predlogidan keyin proposal ga tegishli details uchun which ishlatiladi; vergullar non-defining izohni ko‘rsatadi."
         },
         {
           "question": "The scientist, ___ findings changed the field, received an award.",
@@ -28441,7 +28441,7 @@
             "which"
           ],
           "answer": "whose",
-          "explanationUz": "Whose egalikni bildiradi va findings otini aniqlaydi."
+          "explanationUz": "Whose findings olimga tegishli topilmalarni bildiradi; whose dan keyin egalik qilinayotgan ot keladi."
         },
         {
           "question": "The only route by ___ we could reach the village was blocked.",
@@ -28452,7 +28452,7 @@
             "what"
           ],
           "answer": "which",
-          "explanationUz": "By predlogidan keyin which keladi; that predlogdan keyin ishlatilmaydi."
+          "explanationUz": "By predlogidan keyin narsa yoki yo‘l uchun which ishlatiladi; formal relative clause da by which to‘g‘ri."
         },
         {
           "question": "The report, parts of ___ were missing, had to be rewritten.",
@@ -28463,7 +28463,7 @@
             "where"
           ],
           "answer": "which",
-          "explanationUz": "Parts of which nisbiy olmoshning predlogli tuzilmasidir."
+          "explanationUz": "Parts of which tuzilmasida which oldingi report ga qaytadi; all/parts + of + which rasmiy shakldir."
         },
         {
           "question": "The candidate to ___ the panel spoke declined the offer.",
@@ -28474,7 +28474,7 @@
             "whose"
           ],
           "answer": "whom",
-          "explanationUz": "To predlogidan keyin shaxs uchun whom ishlatiladi."
+          "explanationUz": "To predlogidan keyin candidate shaxs bo‘lgani uchun whom object shakli ishlatiladi."
         },
         {
           "question": "The year in ___ the building was completed is disputed.",
@@ -28485,7 +28485,7 @@
             "what"
           ],
           "answer": "which",
-          "explanationUz": "In which rasmiy relative clause; predlog + which ishlatiladi."
+          "explanationUz": "In which vaqtni bildiruvchi year so‘ziga bog‘langan rasmiy relative clause tuzilmasidir."
         },
         {
           "question": "The manager, ___ I had expected to support the idea, opposed it.",
@@ -28496,7 +28496,7 @@
             "where"
           ],
           "answer": "whom",
-          "explanationUz": "Verguldan keyingi non-defining clause’da object whom ishlatilishi mumkin."
+          "explanationUz": "Whom bu yerda expected fe’lining to‘ldiruvchisi; non-defining clause vergul bilan ajratilgan."
         },
         {
           "question": "The reason for ___ she resigned was never made public.",
@@ -28507,7 +28507,7 @@
             "where"
           ],
           "answer": "which",
-          "explanationUz": "For which rasmiy uslubda reason bilan ishlatiladi."
+          "explanationUz": "For which reason bilan bog‘liq rasmiy nisbiy tuzilma; which oldingi reason so‘ziga qaytadi."
         },
         {
           "question": "The book, the author of ___ won a major prize, became popular.",
@@ -28518,7 +28518,7 @@
             "whom"
           ],
           "answer": "which",
-          "explanationUz": "The author of which narsa — book — bilan bog‘langan."
+          "explanationUz": "The author of which birikmasi book ga tegishli muallifni bildiradi; which narsaga ishora qiladi."
         },
         {
           "question": "The person with ___ you were speaking is my supervisor.",
@@ -28529,7 +28529,7 @@
             "where"
           ],
           "answer": "whom",
-          "explanationUz": "With predlogidan keyin shaxs uchun whom ishlatiladi."
+          "explanationUz": "With predlogidan keyin speaking fe’lining shaxs to‘ldiruvchisi whom ishlatiladi."
         },
         {
           "question": "The island, ___ lies off the northern coast, is uninhabited.",
@@ -28540,7 +28540,7 @@
             "whose"
           ],
           "answer": "which",
-          "explanationUz": "Which non-defining relative clause’da islandni izohlaydi."
+          "explanationUz": "Which non-defining clause ichida island haqida qo‘shimcha ma’lumot beradi; vergullar izohni ajratadi."
         },
         {
           "question": "The issue about ___ they disagreed remains unresolved.",
@@ -28551,7 +28551,7 @@
             "whose"
           ],
           "answer": "which",
-          "explanationUz": "About predlogidan keyin which keladi."
+          "explanationUz": "About predlogidan keyin issue narsasiga qaytish uchun which ishlatiladi."
         },
         {
           "question": "The colleague whose desk is near mine is the one ___ published the article.",
@@ -28562,7 +28562,7 @@
             "whose"
           ],
           "answer": "who",
-          "explanationUz": "Bu gapda who relative clause ichida ega vazifasida."
+          "explanationUz": "Who relative clause ichida published fe’lining egasi; shaxsni ega sifatida bildiradi."
         },
         {
           "question": "The town in ___ she grew up has changed considerably.",
@@ -28573,7 +28573,7 @@
             "what"
           ],
           "answer": "which",
-          "explanationUz": "In which — in + which; rasmiy relative clause shakli."
+          "explanationUz": "In which she grew up rasmiy shakl; which town so‘ziga qaytadi va in predlogi bilan keladi."
         },
         {
           "question": "The documents, all of ___ were confidential, were returned.",
@@ -28584,7 +28584,7 @@
             "whose"
           ],
           "answer": "which",
-          "explanationUz": "All of which tuzilmasi narsalar uchun ishlatiladi."
+          "explanationUz": "All of which oldingi documents so‘ziga qaytadi; ko‘plikdagi narsalar uchun which ishlatiladi."
         },
         {
           "question": "The speaker, ___ remarks were widely quoted, later clarified her position.",
@@ -28595,7 +28595,7 @@
             "which"
           ],
           "answer": "whose",
-          "explanationUz": "Whose remarks egalik munosabatini ko‘rsatadi."
+          "explanationUz": "Whose remarks egalikni bildiradi; remarks speakerga tegishli ekanini ko‘rsatadi."
         },
         {
           "question": "The method by ___ the samples were analysed is widely accepted.",
@@ -28606,7 +28606,7 @@
             "where"
           ],
           "answer": "which",
-          "explanationUz": "By which predlogli relative clause’da methodga ishora qiladi."
+          "explanationUz": "By which samples were analysed usulni bildiruvchi rasmiy relative clause; which method so‘ziga qaytadi."
         }
       ]
     },
@@ -28647,7 +28647,7 @@
             "a question tag"
           ],
           "answer": "an appositive",
-          "explanationUz": "A doctor my auntni izohlaydi."
+          "explanationUz": "A doctor my aunt haqida qo‘shimcha nomlovchi ma’lumot beradi; ikki ot birikmasi bir shaxsni anglatadi."
         },
         {
           "question": "In non-defining apposition, the phrase is usually set off by ___.",
@@ -28658,7 +28658,7 @@
             "no punctuation"
           ],
           "answer": "commas",
-          "explanationUz": "Qo‘shimcha izoh vergul bilan ajratiladi."
+          "explanationUz": "Non-defining appositive zarur bo‘lmagan qo‘shimcha izoh bo‘lgani uchun odatda ikki tomondan vergul bilan ajratiladi."
         },
         {
           "question": "Which is apposition?",
@@ -28669,7 +28669,7 @@
             "They have arrived."
           ],
           "answer": "My friend, a keen runner, arrived.",
-          "explanationUz": "Keen runner friendni qayta izohlaydi."
+          "explanationUz": "A keen runner my friendni qayta nomlaydi va uning xususiyatini qo‘shimcha izohlaydi."
         },
         {
           "question": "'The capital, Tashkent, is the country's largest city.' Tashkent is ___.",
@@ -28680,7 +28680,7 @@
             "a verb phrase"
           ],
           "answer": "an appositive",
-          "explanationUz": "Tashkent capital so‘zini qayta nomlab, aniqlashtiradi."
+          "explanationUz": "Tashkent capital so‘zining aynan qaysi joy ekanini nomlaydi; bu appositive vergullar orasida kelgan."
         },
         {
           "question": "Which sentence uses non-essential apposition correctly?",
@@ -28691,7 +28691,7 @@
             "My brother, works here a doctor."
           ],
           "answer": "My brother, a doctor, works here.",
-          "explanationUz": "A doctor brother haqida qo‘shimcha izoh; vergullar bilan ajratiladi."
+          "explanationUz": "A doctor brother haqida qo‘shimcha ma’lumot; gapning asosiy mazmuni usiz ham to‘liq, shuning uchun vergullar kerak."
         },
         {
           "question": "In 'Dr Patel, the lead researcher, presented the findings', the phrase 'the lead researcher' is ___.",
@@ -28702,7 +28702,7 @@
             "a conjunction"
           ],
           "answer": "an appositive",
-          "explanationUz": "The lead researcher Dr Patelni boshqa nom bilan izohlaydi."
+          "explanationUz": "The lead researcher Dr Patelni boshqa nom bilan izohlaydi; ikkala birlik bir shaxsni bildiradi."
         },
         {
           "question": "Choose the correctly punctuated restrictive apposition.",
@@ -28713,7 +28713,7 @@
             "The poet Maya Angelou, wrote..."
           ],
           "answer": "The poet Maya Angelou wrote...",
-          "explanationUz": "Poet Maya Angelou birikmasida ism zarur aniqlovchi bo‘lib, vergul qo‘yilmaydi."
+          "explanationUz": "Maya Angelou ism-sharifi poet so‘zini aniqlash uchun zarur; restrictive apposition vergul bilan ajratilmaydi."
         },
         {
           "question": "'A skilled negotiator, the ambassador resolved the dispute.' The opening phrase is ___.",
@@ -28724,7 +28724,7 @@
             "a phrasal verb"
           ],
           "answer": "an appositive phrase",
-          "explanationUz": "A skilled negotiator ambassadorni qayta tavsiflaydigan appositive phrase."
+          "explanationUz": "A skilled negotiator ambassadorni boshqa otli birikma bilan qayta nomlaydi; bu appositive phrase."
         },
         {
           "question": "Which noun phrase is in apposition to 'the novelist'?",
@@ -28735,7 +28735,7 @@
             "the novelist's book"
           ],
           "answer": "the novelist, a former journalist,",
-          "explanationUz": "A former journalist novelist haqida qo‘shimcha ma’lumot beradi."
+          "explanationUz": "A former journalist the novelist haqida qo‘shimcha ma’lumot beradi va ayni shaxsni qayta tavsiflaydi."
         },
         {
           "question": "My only concern, the cost of transport, remains unresolved. The appositive is ___.",
@@ -28746,7 +28746,7 @@
             "only"
           ],
           "answer": "the cost of transport",
-          "explanationUz": "The cost of transport my only concernni aniqroq nomlaydi."
+          "explanationUz": "The cost of transport my only concern iborasining mazmunini aniqroq nomlaydi; bu appositive."
         },
         {
           "question": "Which sentence contains a sentence-level appositive?",
@@ -28757,7 +28757,7 @@
             "They planned carefully."
           ],
           "answer": "The plan failed, a result nobody had predicted.",
-          "explanationUz": "A result nobody had predicted butun oldingi fikrni izohlaydi."
+          "explanationUz": "A result nobody had predicted oldingi butun gap natijasini qayta nomlaydi; sentence-level apposition."
         },
         {
           "question": "In 'We visited Samarkand, an ancient city on the Silk Road', the appositive is ___.",
@@ -28768,7 +28768,7 @@
             "on the Silk Road"
           ],
           "answer": "an ancient city on the Silk Road",
-          "explanationUz": "Bu birikma Samarkandni qayta nomlab, qo‘shimcha izoh beradi."
+          "explanationUz": "An ancient city on the Silk Road Samarkandni qayta nomlab, joy haqida izoh beradi."
         },
         {
           "question": "Which punctuation is standard for a non-essential appositive?",
@@ -28779,7 +28779,7 @@
             "No punctuation in every case"
           ],
           "answer": "Parenthetical commas",
-          "explanationUz": "Non-essential appositive odatda ikki tomondan vergul bilan ajratiladi."
+          "explanationUz": "Non-essential appositive odatda ikki parenthetical comma bilan ajratiladi; olib tashlansa ham asosiy gap grammatik qoladi."
         },
         {
           "question": "Her ambition, to become a surgeon, shaped her studies. The infinitive phrase is ___.",
@@ -28790,7 +28790,7 @@
             "a conditional clause"
           ],
           "answer": "an appositive",
-          "explanationUz": "To become a surgeon ambition mazmunini izohlab beradi."
+          "explanationUz": "To become a surgeon ambition so‘zining mazmunini ochib beradi; infinitive phrase appositive vazifasida."
         },
         {
           "question": "Which option correctly identifies apposition?",
@@ -28801,7 +28801,7 @@
             "A clause expressing a condition"
           ],
           "answer": "Two nouns referring to the same person or thing",
-          "explanationUz": "Appositionda ikki ot yoki ot birikmasi bir referentni bildiradi."
+          "explanationUz": "Appositionda ikki ot yoki ot birikmasi bir odam, joy yoki narsani qayta nomlaydi."
         },
         {
           "question": "The committee chair, Professor Evans, opened the session. 'Professor Evans' is ___.",
@@ -28812,7 +28812,7 @@
             "a conjunction"
           ],
           "answer": "an appositive",
-          "explanationUz": "Professor Evans committee chair lavozimini egallagan shaxsni nomlaydi."
+          "explanationUz": "Professor Evans committee chair kimligini aniqlab, lavozim egasini qayta nomlaydi."
         },
         {
           "question": "Which sentence has an appositive that renames the object?",
@@ -28823,7 +28823,7 @@
             "They appointed her yesterday."
           ],
           "answer": "They appointed Lina, an experienced engineer.",
-          "explanationUz": "An experienced engineer Lina obyektini qayta nomlaydi."
+          "explanationUz": "An experienced engineer Lina obyektini qayta nomlaydi; ikkala ifoda bir shaxsga tegishli."
         },
         {
           "question": "The river, a major source of irrigation, supports local farms. The appositive describes ___.",
@@ -28834,7 +28834,7 @@
             "supports"
           ],
           "answer": "the river",
-          "explanationUz": "A major source of irrigation river haqida qo‘shimcha ma’lumot beradi."
+          "explanationUz": "A major source of irrigation river haqida qo‘shimcha ma’lumot beradi; appositive river ni tasvirlaydi."
         },
         {
           "question": "Which version makes 'a celebrated architect' non-essential information?",
@@ -28845,7 +28845,7 @@
             "Zaha Hadid designed, a celebrated architect..."
           ],
           "answer": "Zaha Hadid, a celebrated architect, designed...",
-          "explanationUz": "Ikki vergul appositive izohni asosiy gapdan ajratadi."
+          "explanationUz": "Zaha Hadid, a celebrated architect, shaklida ikki vergul qo‘shimcha biografik izohni ajratadi."
         },
         {
           "question": "In 'One issue remains: the lack of reliable data', the phrase after the colon functions as ___.",
@@ -28856,7 +28856,7 @@
             "a time clause"
           ],
           "answer": "an explanatory appositive",
-          "explanationUz": "The lack of reliable data issue so‘zining mazmunini izohlaydi."
+          "explanationUz": "The lack of reliable data issue so‘zining mazmunini ochib beruvchi izohlovchi appositive hisoblanadi."
         }
       ]
     },
@@ -29397,7 +29397,7 @@
             "to read, writing, analysed"
           ],
           "answer": "reading, writing, analysing",
-          "explanationUz": "Uchala element -ing shaklida."
+          "explanationUz": "Reading, writing, analysing uchalasi ham gerund bo‘lib, ro‘yxatda bir xil grammatik shakl saqlangan."
         },
         {
           "question": "Either we leave now or ___ later.",
@@ -29408,7 +29408,7 @@
             "returned"
           ],
           "answer": "we return",
-          "explanationUz": "Either/or da clause shakllari parallel."
+          "explanationUz": "Either we leave now or we return later ikki tomonda ham ega va finite fe’l bor; clause parallelizmi saqlangan."
         },
         {
           "question": "Parallelism improves ___.",
@@ -29419,7 +29419,7 @@
             "article use only"
           ],
           "answer": "grammatical balance and clarity",
-          "explanationUz": "Parallelizm ravonlik va aniqlik beradi."
+          "explanationUz": "Parallelism bir xil grammatik shakllarni muvofiqlashtirib, gapning muvozanati va tushunarliligini oshiradi."
         },
         {
           "question": "The role requires analysing data, writing reports, and ___ presentations.",
@@ -29430,7 +29430,7 @@
             "delivered"
           ],
           "answer": "delivering",
-          "explanationUz": "Ro‘yxatdagi uchala faoliyat -ing shaklida parallel."
+          "explanationUz": "Analysing, writing va delivering uchala gerund bir xil vazifada kelib, ro‘yxatni parallel qiladi."
         },
         {
           "question": "She wanted not only to revise the draft but also ___ the references.",
@@ -29441,7 +29441,7 @@
             "check"
           ],
           "answer": "to check",
-          "explanationUz": "Not only... but also tuzilmasida infinitiv shakllar parallel bo‘ladi."
+          "explanationUz": "Not only to revise ... but also to check ... ikki tomonda ham to-infinitive ishlatib, shaklni tenglashtiradi."
         },
         {
           "question": "The policy aims to reduce waste, improve safety, and ___ costs.",
@@ -29452,7 +29452,7 @@
             "to lowering"
           ],
           "answer": "lower",
-          "explanationUz": "Uchala maqsad bir xil bare infinitive shaklida."
+          "explanationUz": "Reduce, improve va lower uchala fe’l to maqsadidan keyin bare infinitive shaklida keladi."
         },
         {
           "question": "Which sentence maintains parallel structure?",
@@ -29463,7 +29463,7 @@
             "He enjoys hike, swim, and cycling."
           ],
           "answer": "He enjoys hiking, swimming, and cycling.",
-          "explanationUz": "Uchala fe’l ham gerund shaklida kelgan."
+          "explanationUz": "Enjoys dan keyingi hiking, swimming, cycling uchalasi gerund bo‘lib, parallel ro‘yxat hosil qiladi."
         },
         {
           "question": "The manager was praised for her clarity, patience, and ___.",
@@ -29474,7 +29474,7 @@
             "to be fair"
           ],
           "answer": "fairness",
-          "explanationUz": "Clarity va patience otlari bilan fairness ham ot shaklida parallel."
+          "explanationUz": "Clarity va patience otlari bilan fairness ham ot bo‘lib, uchala fazilat grammatik jihatdan teng."
         },
         {
           "question": "The course teaches students how to research, how to evaluate sources, and how to ___.",
@@ -29485,7 +29485,7 @@
             "to citing evidence"
           ],
           "answer": "cite evidence",
-          "explanationUz": "How to dan keyin uchala parallel bo‘lak infinitiv bilan tuzilgan."
+          "explanationUz": "How to research, how to evaluate va how to cite uchala infinitive tuzilmasi bir xil qolipda."
         },
         {
           "question": "He is responsible for recruiting staff, training them, and ___ their performance.",
@@ -29496,7 +29496,7 @@
             "evaluation"
           ],
           "answer": "evaluating",
-          "explanationUz": "For predlogidan keyingi parallel gerundlar ishlatiladi."
+          "explanationUz": "Responsible for dan keyin gerund keladi; recruiting, training va evaluating parallel bo‘laklardir."
         },
         {
           "question": "The new system is faster, more reliable, and ___.",
@@ -29507,7 +29507,7 @@
             "easy maintaining"
           ],
           "answer": "easier to maintain",
-          "explanationUz": "Uchta sifat darajasi parallel ravishda sifatli tavsif beradi."
+          "explanationUz": "Faster, more reliable va easier to maintain uchala sifatli tavsif tizimning xususiyatlarini parallel beradi."
         },
         {
           "question": "They decided to postpone the launch rather than ___ an unfinished product.",
@@ -29518,7 +29518,7 @@
             "to releasing"
           ],
           "answer": "release",
-          "explanationUz": "Rather than dan keyin bu tuzilmada bare infinitive ishlatiladi."
+          "explanationUz": "Rather than bu gapda to postpone bilan qarama-qarshi qo‘yilgan bare infinitive release ni talab qiladi."
         },
         {
           "question": "Which revision makes the list parallel? 'The job involves planning, budgeting, and to supervise teams.'",
@@ -29529,7 +29529,7 @@
             "plan, budget, and supervising teams"
           ],
           "answer": "planning, budgeting, and supervising teams",
-          "explanationUz": "Uchala element ham gerund shaklida bir xil grammatik vazifani bajaradi."
+          "explanationUz": "Planning, budgeting, supervising uchala -ing shakli bo‘lib, involves fe’liga parallel to‘ldiruvchi bo‘ladi."
         },
         {
           "question": "The report is intended for policymakers, researchers, and ___.",
@@ -29540,7 +29540,7 @@
             "general"
           ],
           "answer": "the general public",
-          "explanationUz": "Policymakers va researchers kabi otli guruh bilan otli birikma parallel."
+          "explanationUz": "Policymakers, researchers va the general public uchalasi ham odamlar guruhini bildiruvchi otli birikmalar."
         },
         {
           "question": "She is admired both for her expertise and for ___.",
@@ -29551,7 +29551,7 @@
             "honestly"
           ],
           "answer": "her integrity",
-          "explanationUz": "Both for... and for dan keyin ikkala tomonda ham ot birikmasi keladi."
+          "explanationUz": "Both for her expertise and for her integrity ikki tomonda ham for + ot birikmasi ishlatilgan."
         },
         {
           "question": "The committee must decide whether to expand the programme, reduce its cost, or ___.",
@@ -29562,7 +29562,7 @@
             "to cancelling it"
           ],
           "answer": "cancel it",
-          "explanationUz": "Whether to dan keyingi variantlar bir xil fe’l shaklida."
+          "explanationUz": "Whether to expand, reduce or cancel uchala fe’l ham parallel infinitive mazmunida keladi; to birinchi fe’ldan oldin berilgan."
         },
         {
           "question": "The speaker spoke confidently, clearly, and ___.",
@@ -29573,7 +29573,7 @@
             "more persuade"
           ],
           "answer": "persuasively",
-          "explanationUz": "Confidently va clearly ravish; uchinchi element ham ravish bo‘lishi kerak."
+          "explanationUz": "Confidently, clearly va persuasively uchalasi ham ravish bo‘lib, spoke fe’lini bir xil usulda tavsiflaydi."
         },
         {
           "question": "Not only did the plan save time, but it also ___ errors.",
@@ -29584,7 +29584,7 @@
             "reduction"
           ],
           "answer": "reduced",
-          "explanationUz": "Not only did inversiyasidan keyin asosiy fe’lning bare shakli, ikkinchi qismda past simple reduced."
+          "explanationUz": "Not only did ... qismida did yordamchi fe’lidan keyin save bare shaklida; ikkinchi qismda past simple reduced keladi."
         },
         {
           "question": "The aim is to improve access, ensure fairness, and ___ public trust.",
@@ -29595,7 +29595,7 @@
             "strength"
           ],
           "answer": "strengthen",
-          "explanationUz": "Uchala maqsad infinitivning to siz shaklida parallel."
+          "explanationUz": "Improve, ensure va strengthen uchala bare infinitive bo‘lib, to improve maqsad tuzilmasiga parallel."
         },
         {
           "question": "The findings were clear, concise, and ___.",
@@ -29606,7 +29606,7 @@
             "well support"
           ],
           "answer": "well supported",
-          "explanationUz": "Clear va concise sifatlari bilan well supported sifatli birikma parallel."
+          "explanationUz": "Clear, concise va well supported uchalasi findings ni tavsiflovchi sifat yoki sifatli birikma vazifasida."
         }
       ]
     },
@@ -29647,7 +29647,7 @@
             "for"
           ],
           "answer": "from",
-          "explanationUz": "Prevent + object + from + gerund."
+          "explanationUz": "Prevent + object + from + gerund qolipi; from predlogi entering gerundini kiritadi."
         },
         {
           "question": "The tool enables users ___ errors.",
@@ -29658,7 +29658,7 @@
             "detected"
           ],
           "answer": "to detect",
-          "explanationUz": "Enable + object + to-infinitive."
+          "explanationUz": "Enable + object + to-infinitive qolipi; users to detect — foydalanuvchilarga aniqlash imkonini beradi."
         },
         {
           "question": "She insisted ___ the decision.",
@@ -29669,7 +29669,7 @@
             "reviewed"
           ],
           "answer": "on reviewing",
-          "explanationUz": "Insist on + gerund."
+          "explanationUz": "Insist on dan keyin on predlogi va gerund keladi; reviewing qarorni qayta ko‘rib chiqishdir."
         },
         {
           "question": "The new rules require employees ___ their identity.",
@@ -29680,7 +29680,7 @@
             "verified"
           ],
           "answer": "to verify",
-          "explanationUz": "Require + object + to-infinitive tuzilmasi ishlatiladi."
+          "explanationUz": "Require + object + to-infinitive; employees to verify their identity talab qilingan harakatni bildiradi."
         },
         {
           "question": "She was accused ___ confidential information.",
@@ -29691,7 +29691,7 @@
             "leak"
           ],
           "answer": "of leaking",
-          "explanationUz": "Accuse someone of + gerund shaklida keladi."
+          "explanationUz": "Accuse someone of + gerund/passive gerund qolipi; of leaking maxfiy ma’lumotni sizdirishda ayblash."
         },
         {
           "question": "They encouraged him ___ for the scholarship.",
@@ -29702,7 +29702,7 @@
             "to applying"
           ],
           "answer": "to apply",
-          "explanationUz": "Encourage + object + to-infinitive."
+          "explanationUz": "Encourage + object + to-infinitive; him to apply stipendiyaga topshirishga undashdir."
         },
         {
           "question": "I distinctly remember ___ that building as a child.",
@@ -29713,7 +29713,7 @@
             "visited"
           ],
           "answer": "visiting",
-          "explanationUz": "Remember doing oldin sodir bo‘lgan ishni eslashni bildiradi."
+          "explanationUz": "Remember doing avval sodir bo‘lgan tajribani eslashni bildiradi; visiting bolalikdagi tashrifdir."
         },
         {
           "question": "Please remember ___ the application before Friday.",
@@ -29724,7 +29724,7 @@
             "to submitting"
           ],
           "answer": "to submit",
-          "explanationUz": "Remember to do kelajakdagi vazifani unutmaslikni bildiradi."
+          "explanationUz": "Remember to do bajarilishi kerak bo‘lgan kelajak vazifasini unutmaslikni bildiradi; to submit arizani yuborish."
         },
         {
           "question": "The witness denied ___ the document.",
@@ -29735,7 +29735,7 @@
             "signed"
           ],
           "answer": "signing",
-          "explanationUz": "Deny dan keyin gerund ishlatiladi."
+          "explanationUz": "Deny dan keyin gerund ishlatiladi; signing hujjatni imzolaganini inkor etish mazmunida."
         },
         {
           "question": "The company is considering ___ its headquarters.",
@@ -29746,7 +29746,7 @@
             "relocated"
           ],
           "answer": "relocating",
-          "explanationUz": "Consider + gerund tuzilmasi ishlatiladi."
+          "explanationUz": "Consider + gerund qolipi; relocating kompaniya ko‘chishni ko‘rib chiqayotganini bildiradi."
         },
         {
           "question": "He managed ___ the problem without assistance.",
@@ -29757,7 +29757,7 @@
             "to solving"
           ],
           "answer": "to solve",
-          "explanationUz": "Manage dan keyin to-infinitive keladi."
+          "explanationUz": "Manage + to-infinitive qiyinchilikka qaramay natijaga erishishni bildiradi; to solve to‘g‘ri pattern."
         },
         {
           "question": "The teacher let the students ___ their own topics.",
@@ -29768,7 +29768,7 @@
             "chosen"
           ],
           "answer": "choose",
-          "explanationUz": "Let + object + bare infinitive."
+          "explanationUz": "Let + object + bare infinitive; let the students choose — to siz fe’l shakli keladi."
         },
         {
           "question": "The report needs ___ before publication.",
@@ -29779,7 +29779,7 @@
             "to checking"
           ],
           "answer": "to be checked",
-          "explanationUz": "Need + passive infinitive: to be checked."
+          "explanationUz": "Need + to be + past participle majhul infinitive; hisobotni kimdir tekshirishi kerak."
         },
         {
           "question": "She resented ___ excluded from the discussion.",
@@ -29790,7 +29790,7 @@
             "been"
           ],
           "answer": "being",
-          "explanationUz": "Resent dan keyin gerund; majhul ma’noda being excluded."
+          "explanationUz": "Resent + gerund; being excluded majhul gerund bo‘lib, chetlatilganidan norozi bo‘lishni bildiradi."
         },
         {
           "question": "They persuaded the board ___ the proposal.",
@@ -29801,7 +29801,7 @@
             "to reconsidering"
           ],
           "answer": "to reconsider",
-          "explanationUz": "Persuade + object + to-infinitive."
+          "explanationUz": "Persuade + object + to-infinitive; board ni taklifni qayta ko‘rib chiqishga ko‘ndirish."
         },
         {
           "question": "I regret ___ you that your application was unsuccessful.",
@@ -29812,7 +29812,7 @@
             "to informing"
           ],
           "answer": "to inform",
-          "explanationUz": "Regret to do noxush xabarni hozir aytishdan oldingi afsusni bildiradi."
+          "explanationUz": "Regret to inform rasmiy noxush xabarni hozir yetkazishdan oldingi afsusni bildiradi; regret informing esa oldingi xatti-harakatga afsus bo‘lardi."
         },
         {
           "question": "He regrets ___ the opportunity when it was offered.",
@@ -29823,7 +29823,7 @@
             "missed"
           ],
           "answer": "missing",
-          "explanationUz": "Regret doing oldingi qilingan ish uchun afsuslanishni bildiradi."
+          "explanationUz": "Regret missing o‘tmishda imkoniyatni boy berganidan afsuslanishni bildiradi; gerund oldingi hodisaga ishora qiladi."
         },
         {
           "question": "The suspect was seen ___ the building shortly after midnight.",
@@ -29834,7 +29834,7 @@
             "to leaving"
           ],
           "answer": "leaving",
-          "explanationUz": "See + object + -ing davom etayotgan harakatni ko‘rsatadi."
+          "explanationUz": "See + object + -ing harakatni davom etayotgan paytda kuzatishni bildiradi; leaving shu ma’noni beradi."
         },
         {
           "question": "We would prefer you ___ the matter privately.",
@@ -29845,7 +29845,7 @@
             "discussed"
           ],
           "answer": "discuss",
-          "explanationUz": "Prefer + object + bare infinitive bu subjunctive qolipda ishlatiladi."
+          "explanationUz": "Would prefer + object + bare infinitive subjunctive qolipida keladi; you discuss — siz muhokama qilishingizni afzal ko‘rish."
         },
         {
           "question": "The delay resulted in the team ___ the final deadline.",
@@ -29856,7 +29856,7 @@
             "missed"
           ],
           "answer": "missing",
-          "explanationUz": "Result in predlogidan keyin gerund keladi."
+          "explanationUz": "Result in predlogidan keyin gerund keladi; missing deadline kechikishning natijasidir."
         }
       ]
     },
@@ -29897,7 +29897,7 @@
             "—"
           ],
           "answer": "The",
-          "explanationUz": "Daryo nomi oldidan the."
+          "explanationUz": "Amazon daryo nomi bo‘lgani uchun oldidan the ishlatiladi; daryolar nomi odatda the bilan keladi."
         },
         {
           "question": "___ Mount Fuji is in Japan.",
@@ -29908,7 +29908,7 @@
             "—"
           ],
           "answer": "—",
-          "explanationUz": "Yakka tog‘ cho‘qqisi oldidan artikl yo‘q."
+          "explanationUz": "Mount Fuji alohida tog‘ cho‘qqisi nomi; bunday nomlar odatda artiklsiz ishlatiladi."
         },
         {
           "question": "Which normally takes 'the'?",
@@ -29919,7 +29919,7 @@
             "Mount Everest"
           ],
           "answer": "the Alps",
-          "explanationUz": "Tog‘ tizmalari bilan the."
+          "explanationUz": "Alps tog‘ tizmasi nomi bo‘lib, tog‘ tizmalari oldidan the qo‘yiladi."
         },
         {
           "question": "She was appointed ___ director of the research centre.",
@@ -29930,7 +29930,7 @@
             "the"
           ],
           "answer": "—",
-          "explanationUz": "Appoint + lavozim nomi bilan ko‘pincha artiklsiz ishlatiladi."
+          "explanationUz": "Appoint someone director qolipida lavozim shaxsning vazifasi sifatida kelganda ko‘pincha artikl tushiriladi."
         },
         {
           "question": "He plays ___ piano exceptionally well.",
@@ -29941,7 +29941,7 @@
             "—"
           ],
           "answer": "the",
-          "explanationUz": "Musiqa asboblarini chalish haqida gapirganda the ishlatiladi."
+          "explanationUz": "Play the piano musiqa asbobini chalish ma’nosidagi an’anaviy qolip bo‘lib, the talab qiladi."
         },
         {
           "question": "They had ___ breakfast before leaving.",
@@ -29952,7 +29952,7 @@
             "the"
           ],
           "answer": "—",
-          "explanationUz": "Breakfast kabi ovqat nomlari umumiy ma’noda artiklsiz keladi."
+          "explanationUz": "Have breakfast ovqatlanish nomi umumiy ma’noda kelganda artiklsiz ishlatiladi."
         },
         {
           "question": "___ United Kingdom consists of four countries.",
@@ -29963,7 +29963,7 @@
             "—"
           ],
           "answer": "The",
-          "explanationUz": "United Kingdom nomi oldidan the ishlatiladi."
+          "explanationUz": "The United Kingdom davlat nomi tarkibidagi Kingdom sababli the bilan keladi."
         },
         {
           "question": "She hopes to study at ___ university in Canada.",
@@ -29974,7 +29974,7 @@
             "—"
           ],
           "answer": "a",
-          "explanationUz": "University /juː/ undosh tovush bilan boshlanadi, shu sabab a ishlatiladi."
+          "explanationUz": "University /juː/ undosh tovush bilan boshlanadi; artikl yozuvga emas, talaffuzga qarab a bo‘ladi."
         },
         {
           "question": "It was ___ honest mistake.",
@@ -29985,7 +29985,7 @@
             "—"
           ],
           "answer": "an",
-          "explanationUz": "Honest so‘zida h talaffuz qilinmaydi; unli tovush sabab an keladi."
+          "explanationUz": "Honest so‘zida h talaffuz qilinmaydi va unli tovush bilan boshlanadi; an ishlatiladi."
         },
         {
           "question": "___ Mount Everest is the world's highest mountain above sea level.",
@@ -29996,7 +29996,7 @@
             "An"
           ],
           "answer": "—",
-          "explanationUz": "Ko‘pchilik alohida tog‘ cho‘qqilari nomi artiklsiz ishlatiladi."
+          "explanationUz": "Mount Everest alohida cho‘qqi nomi; yakka tog‘ nomlari odatda artiklsiz keladi."
         },
         {
           "question": "We crossed ___ Atlantic Ocean by ship.",
@@ -30007,7 +30007,7 @@
             "—"
           ],
           "answer": "the",
-          "explanationUz": "Okean nomlari oldidan the ishlatiladi."
+          "explanationUz": "Atlantic Ocean okean nomi; okeanlar oldidan the ishlatiladi."
         },
         {
           "question": "She has been learning ___ French for three years.",
@@ -30018,7 +30018,7 @@
             "an"
           ],
           "answer": "—",
-          "explanationUz": "Til nomlari umumiy ma’noda artiklsiz keladi."
+          "explanationUz": "French til nomi umumiy ma’noda artiklsiz keladi."
         },
         {
           "question": "He works as ___ engineer in a renewable-energy company.",
@@ -30029,7 +30029,7 @@
             "—"
           ],
           "answer": "an",
-          "explanationUz": "Engineer unli tovush bilan boshlanadi, kasb oldidan an ishlatiladi."
+          "explanationUz": "Engineer kasb nomi birlikda sanaladigan ot; unli tovush bilan boshlangani uchun an kerak."
         },
         {
           "question": "___ rich should contribute to public services.",
@@ -30040,7 +30040,7 @@
             "—"
           ],
           "answer": "The",
-          "explanationUz": "The + sifat butun ijtimoiy guruhni bildiradi: the rich."
+          "explanationUz": "The rich qolipi the + adjective orqali butun ijtimoiy guruhni bildiradi."
         },
         {
           "question": "We usually go to ___ school by bus, but today we visited the building as tourists.",
@@ -30051,7 +30051,7 @@
             "an"
           ],
           "answer": "the",
-          "explanationUz": "Muayyan bino sifatida nazarda tutilgan school oldidan the ishlatiladi."
+          "explanationUz": "Bu gapda school o‘qish faoliyati emas, turist sifatida ko‘rilgan aniq bino; shu sabab the school ishlatiladi."
         },
         {
           "question": "She was elected ___ president of the association.",
@@ -30062,7 +30062,7 @@
             "the"
           ],
           "answer": "—",
-          "explanationUz": "Elected + lavozim nomi odatda artiklsiz ishlatiladi."
+          "explanationUz": "Elect + object + president qolipida lavozim unvon sifatida artiklsiz keladi."
         },
         {
           "question": "I need ___ information about the application process.",
@@ -30073,7 +30073,7 @@
             "the"
           ],
           "answer": "—",
-          "explanationUz": "Information sanalmaydigan ot; umumiy ma’noda a/an olmaydi."
+          "explanationUz": "Information sanalmaydigan ot; umumiy ma’noda a/an bilan ishlatilmaydi."
         },
         {
           "question": "This is ___ most reliable source available.",
@@ -30084,7 +30084,7 @@
             "—"
           ],
           "answer": "the",
-          "explanationUz": "Most + sifatning orttirma darajasi oldidan the ishlatiladi."
+          "explanationUz": "Most reliable orttirma daraja bo‘lib, aniq eng yuqori darajani ko‘rsatganda the ishlatiladi."
         },
         {
           "question": "They live in ___ Netherlands.",
@@ -30095,7 +30095,7 @@
             "—"
           ],
           "answer": "the",
-          "explanationUz": "Netherlands ko‘plik shaklidagi davlat nomi bo‘lib, the bilan ishlatiladi."
+          "explanationUz": "The Netherlands ko‘plik shaklidagi mamlakat nomi sifatida the bilan keladi."
         },
         {
           "question": "After lunch, we visited ___ British Museum.",
@@ -30106,7 +30106,7 @@
             "—"
           ],
           "answer": "the",
-          "explanationUz": "Mashhur muzey nomi oldidan the ishlatiladi."
+          "explanationUz": "The British Museum mashhur muassasa nomi; rasmiy nomida the ishlatiladi."
         }
       ]
     },
