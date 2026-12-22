@@ -33920,6 +33920,193 @@
           ],
           "answer": "at the end",
           "explanationUz": "Uzun bo‘lak gap oxiriga joylashadi."
+        },
+        {
+          "question": "Rarely ___ such a convincing explanation.",
+          "options": [
+            "have I heard",
+            "I have heard",
+            "heard I have",
+            "I heard have"
+          ],
+          "answer": "have I heard",
+          "explanationUz": "Rarely gap boshida kelganda subject va auxiliary inversiyasi ishlatiladi."
+        },
+        {
+          "question": "Not only ___ the deadline, but she also exceeded the target.",
+          "options": [
+            "did she meet",
+            "she met",
+            "met she",
+            "she did met"
+          ],
+          "answer": "did she meet",
+          "explanationUz": "Not only boshida kelganda yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Only after the review ___ the seriousness of the error.",
+          "options": [
+            "did we realise",
+            "we realised",
+            "we did realised",
+            "realised we"
+          ],
+          "answer": "did we realise",
+          "explanationUz": "Only + adverbial boshida kelsa, bosh gapda subject-auxiliary inversion bo‘ladi."
+        },
+        {
+          "question": "Into the room ___ three senior investigators.",
+          "options": [
+            "walked",
+            "did walked",
+            "walking",
+            "were walk"
+          ],
+          "answer": "walked",
+          "explanationUz": "Joyni bildiruvchi fronted phrase bilan hikoyaviy inversionda fe’l egadan oldin kelishi mumkin."
+        },
+        {
+          "question": "So persuasive ___ that the panel approved the proposal immediately.",
+          "options": [
+            "was her argument",
+            "her argument was",
+            "did her argument",
+            "her argument did"
+          ],
+          "answer": "was her argument",
+          "explanationUz": "So + adjective boshida kelganida inversion: so persuasive was..."
+        },
+        {
+          "question": "Under no circumstances ___ confidential files externally.",
+          "options": [
+            "should you share",
+            "you should share",
+            "you share should",
+            "share you should"
+          ],
+          "answer": "should you share",
+          "explanationUz": "Under no circumstances kabi inkor ma’noli ibora boshida inversion talab qiladi."
+        },
+        {
+          "question": "The report, ___, was accepted by the board.",
+          "options": [
+            "which was unusually detailed",
+            "that unusually detailed",
+            "being it unusually detailed",
+            "what unusually detailed"
+          ],
+          "answer": "which was unusually detailed",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi."
+        },
+        {
+          "question": "What the committee needs is not more data ___ clearer interpretation.",
+          "options": [
+            "but",
+            "although",
+            "whereas",
+            "unless"
+          ],
+          "answer": "but",
+          "explanationUz": "Not ... but parallel contrast orqali ikki unsur qarama-qarshi qo‘yiladi."
+        },
+        {
+          "question": "The more carefully the evidence is examined, ___.",
+          "options": [
+            "the less likely the claim appears",
+            "the claim less likely appears",
+            "less likely does the claim",
+            "the claim appears least"
+          ],
+          "answer": "the less likely the claim appears",
+          "explanationUz": "The ... the ... comparative correlative tuzilmasi parallel qiyosni beradi."
+        },
+        {
+          "question": "Little ___ that the decision would have such consequences.",
+          "options": [
+            "did they realise",
+            "they realised",
+            "they did realised",
+            "realised they"
+          ],
+          "answer": "did they realise",
+          "explanationUz": "Little boshida kelganida past simple inversion uchun did ishlatiladi."
+        },
+        {
+          "question": "At no point ___ that the figures had been altered.",
+          "options": [
+            "did he claim",
+            "he claimed",
+            "he did claimed",
+            "claimed he"
+          ],
+          "answer": "did he claim",
+          "explanationUz": "At no point inkor cheklovi sabab yordamchi fe’l egadan oldinga chiqadi."
+        },
+        {
+          "question": "The proposal was rejected, as ___ the earlier version.",
+          "options": [
+            "had been",
+            "was it",
+            "it had",
+            "had it"
+          ],
+          "answer": "had been",
+          "explanationUz": "As had been the earlier version — oldingi passive kesimni takrorlamaslik uchun inversion/ellipsis."
+        },
+        {
+          "question": "Such ___ of the evidence that further analysis was unavoidable.",
+          "options": [
+            "was the complexity",
+            "the complexity was",
+            "did the complexity",
+            "complexity did"
+          ],
+          "answer": "was the complexity",
+          "explanationUz": "Such + be + subject + that natijaviy, formal inversion qolipi."
+        },
+        {
+          "question": "He spoke quietly, and ___ everyone in the room.",
+          "options": [
+            "so did",
+            "so everyone did",
+            "so spoke",
+            "did so"
+          ],
+          "answer": "so did",
+          "explanationUz": "So + auxiliary + subject boshqa subyekt ham shu ishni qilganini bildiradi."
+        },
+        {
+          "question": "The explanation was neither clear ___ convincing.",
+          "options": [
+            "nor",
+            "or",
+            "and",
+            "but"
+          ],
+          "answer": "nor",
+          "explanationUz": "Neither ... nor parallel ikki inkor unsurini bog‘laydi."
+        },
+        {
+          "question": "Much ___, the revised policy failed to address the central issue.",
+          "options": [
+            "as it improved",
+            "although it improved",
+            "despite it improved",
+            "it improved as"
+          ],
+          "answer": "as it improved",
+          "explanationUz": "Much as + clause concessive ma’noda 'qanchalik ... bo‘lmasin' degani."
+        },
+        {
+          "question": "On the far side of the valley ___ a small research station.",
+          "options": [
+            "stood",
+            "did stood",
+            "standing",
+            "was stand"
+          ],
+          "answer": "stood",
+          "explanationUz": "Joy iborasi oldinga chiqarilganda intransitive verb-subject inversion uslubiy urg‘u beradi."
         }
       ]
     },
@@ -33982,6 +34169,193 @@
           ],
           "answer": "contractions",
           "explanationUz": "Qisqartmalar norasmiy nutqda ko‘p."
+        },
+        {
+          "question": "Which sentence best suits a formal academic report?",
+          "options": [
+            "The results were kinda surprising.",
+            "The results were unexpectedly significant.",
+            "The results were super weird.",
+            "The results were a bit crazy."
+          ],
+          "answer": "The results were unexpectedly significant.",
+          "explanationUz": "Formal registerda neytral va aniq ravish tanlanadi; norasmiy so‘zlardan qochiladi."
+        },
+        {
+          "question": "In a formal email, which request is most appropriately phrased?",
+          "options": [
+            "Send me the file now.",
+            "Could you please forward the file at your convenience?",
+            "Gimme the file.",
+            "You gotta send it."
+          ],
+          "answer": "Could you please forward the file at your convenience?",
+          "explanationUz": "Could you please va at your convenience muloyim formal so‘rov yaratadi."
+        },
+        {
+          "question": "Which feature is most typical of legal or administrative register?",
+          "options": [
+            "precise defined terminology",
+            "frequent slang",
+            "vague references",
+            "unfinished clauses"
+          ],
+          "answer": "precise defined terminology",
+          "explanationUz": "Huquqiy va ma’muriy matnlarda aniqlik uchun belgilangan terminlar ishlatiladi."
+        },
+        {
+          "question": "Choose the most suitable wording for a scientific paper.",
+          "options": [
+            "We found out that the drug worked.",
+            "The analysis indicated an association.",
+            "The drug was pretty good.",
+            "It was a huge win."
+          ],
+          "answer": "The analysis indicated an association.",
+          "explanationUz": "Indicated an association ehtiyotkor va ilmiy uslubga mos ifoda."
+        },
+        {
+          "question": "Which contraction is least suitable in a highly formal report?",
+          "options": [
+            "cannot",
+            "doesn't",
+            "is not",
+            "will not"
+          ],
+          "answer": "doesn't",
+          "explanationUz": "Formal matnda qisqartmalar (doesn't) odatda to‘liq shaklga almashtiriladi."
+        },
+        {
+          "question": "A formal register generally favours ___ over vague expressions.",
+          "options": [
+            "specific terminology",
+            "filler words",
+            "slang",
+            "imprecise pronouns"
+          ],
+          "answer": "specific terminology",
+          "explanationUz": "Aniq terminlar ma’noni ravshan qiladi va noaniqlikni kamaytiradi."
+        },
+        {
+          "question": "Which sentence uses appropriate hedging?",
+          "options": [
+            "This proves the theory in every case.",
+            "The findings may indicate a possible relationship.",
+            "This is definitely always true.",
+            "There is no doubt whatsoever."
+          ],
+          "answer": "The findings may indicate a possible relationship.",
+          "explanationUz": "May indicate ehtiyotkor xulosa bo‘lib, dalil chegarasini tan oladi."
+        },
+        {
+          "question": "In a customer-support reply, which opening is most professional?",
+          "options": [
+            "Hey, what's up?",
+            "Thank you for contacting us.",
+            "Yo, tell me.",
+            "Listen here."
+          ],
+          "answer": "Thank you for contacting us.",
+          "explanationUz": "Minnatdorchilik bilan boshlangan neytral murojaat professional registerga mos."
+        },
+        {
+          "question": "Which phrase is more appropriate in a formal report than in casual conversation?",
+          "options": [
+            "a substantial proportion",
+            "loads of",
+            "a bunch of",
+            "tons of"
+          ],
+          "answer": "a substantial proportion",
+          "explanationUz": "A substantial proportion miqdorni rasmiy va aniq ifodalaydi."
+        },
+        {
+          "question": "Which sentence avoids an overly categorical academic claim?",
+          "options": [
+            "All studies prove this.",
+            "This result is consistent with the possibility that...",
+            "Everyone knows this is true.",
+            "It can never be otherwise."
+          ],
+          "answer": "This result is consistent with the possibility that...",
+          "explanationUz": "Consistent with the possibility akademik ehtiyotkorlikni saqlaydi."
+        },
+        {
+          "question": "Which wording is most concise and formal?",
+          "options": [
+            "Due to the fact that the sample was small...",
+            "Because the sample was small...",
+            "On account of the fact that...",
+            "For the reason that..."
+          ],
+          "answer": "Because the sample was small...",
+          "explanationUz": "Because ortiqcha so‘zsiz sababni ifodalaydi."
+        },
+        {
+          "question": "A report addressed to specialists may appropriately use technical terminology because of its ___.",
+          "options": [
+            "audience",
+            "font size",
+            "page number",
+            "publication date only"
+          ],
+          "answer": "audience",
+          "explanationUz": "Register tanlovi o‘quvchining bilim darajasi va ehtiyojiga mos bo‘lishi kerak."
+        },
+        {
+          "question": "Which expression is most suitable for a formal disagreement?",
+          "options": [
+            "You're totally wrong.",
+            "I would question the assumption that...",
+            "That's nonsense.",
+            "No way."
+          ],
+          "answer": "I would question the assumption that...",
+          "explanationUz": "I would question muloyim, professional e’tiroz bildiradi."
+        },
+        {
+          "question": "Which sentence is most appropriate for an informal message to a close friend?",
+          "options": [
+            "I am writing to formally request your attendance.",
+            "Fancy meeting up later?",
+            "Your presence is hereby requested.",
+            "Please be advised that..."
+          ],
+          "answer": "Fancy meeting up later?",
+          "explanationUz": "Close friendga oddiy, suhbatga xos ifoda mos; rasmiy qoliplar ortiqcha."
+        },
+        {
+          "question": "In academic writing, nominalisation is useful when it ___.",
+          "options": [
+            "helps package processes as concepts",
+            "makes every sentence longer",
+            "replaces all verbs",
+            "hides the main point"
+          ],
+          "answer": "helps package processes as concepts",
+          "explanationUz": "Nominalisation jarayonni tushuncha sifatida ixcham ifodalashga yordam beradi, lekin me’yorida."
+        },
+        {
+          "question": "Which phrase is overly informal for a research article?",
+          "options": [
+            "the findings suggest",
+            "the data indicate",
+            "a lot of stuff",
+            "the evidence supports"
+          ],
+          "answer": "a lot of stuff",
+          "explanationUz": "Stuff noaniq va norasmiy; research article aniq otlarni talab qiladi."
+        },
+        {
+          "question": "A writer should choose register primarily according to ___.",
+          "options": [
+            "purpose, audience and context",
+            "personal preference alone",
+            "sentence length",
+            "the number of paragraphs"
+          ],
+          "answer": "purpose, audience and context",
+          "explanationUz": "Register maqsad, auditoriya va kommunikativ vaziyatga mos tanlanadi."
         }
       ],
       "whenToUse": "Rasmiy xat, akademik matn, ish yozishmalari va norasmiy suhbatda auditoriya hamda vaziyatga mos grammatik shakl tanlashda."
@@ -34045,6 +34419,193 @@
           ],
           "answer": "more flexible and interactive",
           "explanationUz": "Og‘zaki nutq interaktiv."
+        },
+        {
+          "question": "In conversation, 'Well, I—actually, I agree' is an example of ___.",
+          "options": [
+            "self-repair",
+            "passive reporting",
+            "fronting",
+            "nominalisation"
+          ],
+          "answer": "self-repair",
+          "explanationUz": "So‘zlovchi gap davomida fikrini qayta tuzatishi self-repair deyiladi."
+        },
+        {
+          "question": "The expression 'you know' can function as ___.",
+          "options": [
+            "a discourse marker",
+            "a passive auxiliary",
+            "a relative clause",
+            "a tense marker"
+          ],
+          "answer": "a discourse marker",
+          "explanationUz": "You know suhbatda tinglovchi bilan aloqa va umumiy bilimni tekshirish uchun ishlatilishi mumkin."
+        },
+        {
+          "question": "'Anyway, let's return to the main point' uses anyway to ___.",
+          "options": [
+            "manage a topic shift",
+            "mark the past perfect",
+            "form a question tag",
+            "show possession"
+          ],
+          "answer": "manage a topic shift",
+          "explanationUz": "Anyway suhbatni boshqa yo‘nalishga burish yoki mavzuga qaytarishda ishlaydi."
+        },
+        {
+          "question": "Which tag question is standard after 'Nobody called'?",
+          "options": [
+            "did they?",
+            "didn't nobody?",
+            "did he?",
+            "wasn't it?"
+          ],
+          "answer": "did they?",
+          "explanationUz": "Nobody inkor olmoshi bo‘lgani uchun tag odatda ijobiy va they bilan keladi."
+        },
+        {
+          "question": "'Let's take a break, shall we?' uses a tag to ___.",
+          "options": [
+            "make a suggestion inclusive",
+            "ask about a past event",
+            "express prohibition",
+            "report speech"
+          ],
+          "answer": "make a suggestion inclusive",
+          "explanationUz": "Let's bilan taklifdan keyin shall we? ishlatiladi."
+        },
+        {
+          "question": "In spoken English, 'Sort of' may be used to ___.",
+          "options": [
+            "soften or approximate a statement",
+            "form the passive voice",
+            "mark future perfect",
+            "introduce a defining relative clause"
+          ],
+          "answer": "soften or approximate a statement",
+          "explanationUz": "Sort of norasmiy nutqda fikrni yumshatadi yoki to‘liq aniq emasligini ko‘rsatadi."
+        },
+        {
+          "question": "A speaker's 'I mean' often signals ___.",
+          "options": [
+            "clarification or reformulation",
+            "a conditional clause",
+            "a passive agent",
+            "a plural subject"
+          ],
+          "answer": "clarification or reformulation",
+          "explanationUz": "I mean oldingi fikrni izohlash yoki qayta ifodalash uchun ishlatiladi."
+        },
+        {
+          "question": "Which response is a typical conversational backchannel?",
+          "options": [
+            "Mm-hm, I see.",
+            "The report was submitted.",
+            "Had I known.",
+            "To whom it may concern."
+          ],
+          "answer": "Mm-hm, I see.",
+          "explanationUz": "Backchannel tinglayotganini va suhbatni davom ettirishga tayyorligini bildiradi."
+        },
+        {
+          "question": "'You finished the task, didn't you?' has a positive statement followed by ___.",
+          "options": [
+            "a negative tag",
+            "a positive tag",
+            "a relative clause",
+            "an imperative"
+          ],
+          "answer": "a negative tag",
+          "explanationUz": "Ijobiy darak gapdan keyin odatda inkor question tag keladi."
+        },
+        {
+          "question": "'It's a bit complicated, isn't it?' may be used to ___.",
+          "options": [
+            "invite agreement or engagement",
+            "give a direct order",
+            "mark a completed past action",
+            "introduce a noun clause"
+          ],
+          "answer": "invite agreement or engagement",
+          "explanationUz": "Tag question suhbatdoshni fikrga qo‘shilishga yoki javob berishga undaydi."
+        },
+        {
+          "question": "In spontaneous speech, a false start is ___.",
+          "options": [
+            "beginning an utterance and then restarting it",
+            "a completed passive sentence",
+            "a formal written heading",
+            "a type of relative pronoun"
+          ],
+          "answer": "beginning an utterance and then restarting it",
+          "explanationUz": "False start — so‘zlovchi gapni boshlaydi, keyin uni qayta tuzadi."
+        },
+        {
+          "question": "'Right, so what happened next?' uses right to ___.",
+          "options": [
+            "signal transition and organise discourse",
+            "show possession",
+            "mark a past participle",
+            "form a conditional"
+          ],
+          "answer": "signal transition and organise discourse",
+          "explanationUz": "Right suhbatda keyingi bosqichga o‘tishni bildiruvchi discourse marker bo‘lishi mumkin."
+        },
+        {
+          "question": "Which tag is commonly used after 'I'm late'?",
+          "options": [
+            "aren't I?",
+            "amn't I?",
+            "isn't I?",
+            "don't I?"
+          ],
+          "answer": "aren't I?",
+          "explanationUz": "Standard Englishda I am uchun tasdiq gapdagi tag shakli aren't I? hisoblanadi."
+        },
+        {
+          "question": "'Not that I remember' is a conversational way to ___.",
+          "options": [
+            "qualify or limit a response",
+            "make a strong command",
+            "report a future plan",
+            "form a passive clause"
+          ],
+          "answer": "qualify or limit a response",
+          "explanationUz": "Bu ibora javobni xotira chegarasi bilan ehtiyotkor cheklaydi."
+        },
+        {
+          "question": "'The thing is, we have very little time' uses the thing is to ___.",
+          "options": [
+            "introduce an explanation or central point",
+            "form a question tag",
+            "mark a relative clause",
+            "show past habit"
+          ],
+          "answer": "introduce an explanation or central point",
+          "explanationUz": "The thing is suhbatda asosiy sabab yoki muhim fikrni kiritadi."
+        },
+        {
+          "question": "In spoken interaction, overlapping speech can indicate ___.",
+          "options": [
+            "simultaneous participation",
+            "a passive construction",
+            "tense agreement",
+            "a defining clause"
+          ],
+          "answer": "simultaneous participation",
+          "explanationUz": "Overlap ikki yoki undan ortiq suhbatdoshning nutqi bir vaqtda davom etishini anglatadi."
+        },
+        {
+          "question": "'Would you mind opening the window?' is grammatically a question but pragmatically ___.",
+          "options": [
+            "a polite request",
+            "a past prediction",
+            "a statement of fact",
+            "a prohibition"
+          ],
+          "answer": "a polite request",
+          "explanationUz": "Would you mind + -ing shakli muloyim iltimosni ifodalaydi."
         }
       ],
       "whenToUse": "Kundalik suhbat, intervyu, munozara va spontan nutqda fikrni tabiiy bog‘lash, tuzatish, aniqlashtirish yoki suhbatdosh bilan aloqa o‘rnatishda."
@@ -34108,6 +34669,193 @@
           ],
           "answer": "support logical flow",
           "explanationUz": "Cohesion mantiqni qo‘llaydi."
+        },
+        {
+          "question": "A text that begins with a general topic and gradually introduces new information in each sentence illustrates ___.",
+          "options": [
+            "linear thematic progression",
+            "random word order",
+            "tense backshift",
+            "subject-verb inversion"
+          ],
+          "answer": "linear thematic progression",
+          "explanationUz": "Linear progressionda oldingi gap remasi keyingi gapning temasiga aylanishi mumkin."
+        },
+        {
+          "question": "Repeated reference to the same topic at the start of successive clauses is ___.",
+          "options": [
+            "constant-theme progression",
+            "passive chaining",
+            "modal concord",
+            "ellipsis"
+          ],
+          "answer": "constant-theme progression",
+          "explanationUz": "Constant theme patternida bir tema bir necha gap davomida saqlanadi."
+        },
+        {
+          "question": "Which device most clearly creates lexical cohesion?",
+          "options": [
+            "repeating related terms such as 'doctor', 'patient' and 'treatment'",
+            "changing every noun randomly",
+            "using only one tense",
+            "removing all pronouns"
+          ],
+          "answer": "repeating related terms such as 'doctor', 'patient' and 'treatment'",
+          "explanationUz": "Bir semantik maydondagi so‘zlar matn bo‘ylab leksik bog‘liqlik hosil qiladi."
+        },
+        {
+          "question": "In 'The proposal was expensive. This concerned the board', this refers to ___.",
+          "options": [
+            "the preceding proposition or situation",
+            "only the nearest adjective",
+            "the board",
+            "a future event"
+          ],
+          "answer": "the preceding proposition or situation",
+          "explanationUz": "Demonstrative this oldingi gapdagi butun vaziyatga ishora qilishi mumkin."
+        },
+        {
+          "question": "Which connector best signals a contrast between two claims?",
+          "options": [
+            "Nevertheless",
+            "Furthermore",
+            "Similarly",
+            "For example"
+          ],
+          "answer": "Nevertheless",
+          "explanationUz": "Nevertheless oldingi fikrga zid yoki kutilmagan natijani kiritadi."
+        },
+        {
+          "question": "A cohesive device that points back to an earlier expression is called ___.",
+          "options": [
+            "anaphoric reference",
+            "cataphoric reference",
+            "subject inversion",
+            "nominalisation"
+          ],
+          "answer": "anaphoric reference",
+          "explanationUz": "Anaphora matndagi oldingi elementga qayta ishora qiladi."
+        },
+        {
+          "question": "In 'Before she spoke, Anna checked her notes', the pronoun she is cataphoric because it ___.",
+          "options": [
+            "refers forward to Anna",
+            "refers back to Anna",
+            "has no referent",
+            "replaces the verb"
+          ],
+          "answer": "refers forward to Anna",
+          "explanationUz": "Cataphoric reference olmoshning referenti keyinroq kelishini anglatadi."
+        },
+        {
+          "question": "Which pair forms a clear lexical chain?",
+          "options": [
+            "rain, storm, rainfall, flood",
+            "table, purple, quickly, seven",
+            "although, because, under, very",
+            "run, yesterday, the, and"
+          ],
+          "answer": "rain, storm, rainfall, flood",
+          "explanationUz": "Bu so‘zlar ob-havo va suv hodisalari semantik maydoniga mansub."
+        },
+        {
+          "question": "The phrase 'the former' is cohesive when it ___.",
+          "options": [
+            "refers to the first of two previously mentioned items",
+            "introduces an unrelated new topic",
+            "marks a future action",
+            "replaces a conjunction"
+          ],
+          "answer": "refers to the first of two previously mentioned items",
+          "explanationUz": "The former oldin sanalgan ikki unsurdan birinchisiga qayta ishora qiladi."
+        },
+        {
+          "question": "Which sentence best maintains a clear topic chain?",
+          "options": [
+            "The engine was inspected. It was then tested under load.",
+            "The engine was inspected. Purple was quickly because.",
+            "It was tested. The engine, however, although.",
+            "Under load, because the engine and."
+          ],
+          "answer": "The engine was inspected. It was then tested under load.",
+          "explanationUz": "It olmoshi engine ga aniq qaytadi va gaplar orasidagi mavzuni saqlaydi."
+        },
+        {
+          "question": "A conjunction such as 'therefore' primarily expresses ___.",
+          "options": [
+            "a result or inference",
+            "a concession",
+            "a comparison of size",
+            "a time reference only"
+          ],
+          "answer": "a result or inference",
+          "explanationUz": "Therefore oldingi fikrdan kelib chiqadigan natija yoki xulosani bildiradi."
+        },
+        {
+          "question": "In a text, substitution with 'one' or 'do so' helps avoid ___.",
+          "options": [
+            "unnecessary repetition",
+            "all reference",
+            "logical sequence",
+            "sentence boundaries"
+          ],
+          "answer": "unnecessary repetition",
+          "explanationUz": "One va do so oldin aytilgan ot yoki harakatni qayta takrorlashdan saqlaydi."
+        },
+        {
+          "question": "Which expression signals exemplification?",
+          "options": [
+            "For instance",
+            "In contrast",
+            "As a result",
+            "On the other hand"
+          ],
+          "answer": "For instance",
+          "explanationUz": "For instance keyingi ma’lumot oldingi fikrga misol ekanini bildiradi."
+        },
+        {
+          "question": "A paragraph's cohesive links should support ___.",
+          "options": [
+            "logical relationships between ideas",
+            "random topic changes",
+            "grammatical errors",
+            "unnecessary repetition"
+          ],
+          "answer": "logical relationships between ideas",
+          "explanationUz": "Cohesion vositalari fikrlar orasidagi mantiqiy aloqani ravshanlashtiradi."
+        },
+        {
+          "question": "Thematic progression is mainly concerned with how a text organises ___.",
+          "options": [
+            "given and new information",
+            "only verb endings",
+            "punctuation marks",
+            "the number of syllables"
+          ],
+          "answer": "given and new information",
+          "explanationUz": "Tema odatda ma’lum nuqtani, rema esa yangi axborotni rivojlantiradi."
+        },
+        {
+          "question": "Which phrase most clearly signals concession?",
+          "options": [
+            "Even so",
+            "In addition",
+            "For example",
+            "As a consequence"
+          ],
+          "answer": "Even so",
+          "explanationUz": "Even so oldingi holatga qaramay boshqa natija yuz berganini bildiradi."
+        },
+        {
+          "question": "A pronoun with an unclear antecedent weakens cohesion because the reader cannot identify ___.",
+          "options": [
+            "what the pronoun refers to",
+            "the sentence tense",
+            "the word's syllable count",
+            "the paragraph font"
+          ],
+          "answer": "what the pronoun refers to",
+          "explanationUz": "Referent noaniq bo‘lsa, o‘quvchi olmosh qaysi shaxs yoki narsani anglatishini bilmaydi."
         }
       ],
       "whenToUse": "Uzun matn, esse, hisobot va nutqda gaplar orasidagi ma’no bog‘lanishini saqlash, mavzuni izchil rivojlantirish va takrorlarni boshqarishda."
@@ -34171,6 +34919,193 @@
           ],
           "answer": "unintended",
           "explanationUz": "Maqsadsiz noaniqlik kamaytiriladi."
+        },
+        {
+          "question": "In 'Every student read a book', the sentence may be ambiguous because ___.",
+          "options": [
+            "the scope of every and a can vary",
+            "read has no tense",
+            "student is a mass noun",
+            "the article is missing"
+          ],
+          "answer": "the scope of every and a can vary",
+          "explanationUz": "Scope farqi: har bir talaba bir xil kitobni yoki har biri boshqa kitobni o‘qigan bo‘lishi mumkin."
+        },
+        {
+          "question": "'Old men and women were invited' may be ambiguous because old can modify ___.",
+          "options": [
+            "men only or both men and women",
+            "women only in every reading",
+            "invited only",
+            "the subject pronoun"
+          ],
+          "answer": "men only or both men and women",
+          "explanationUz": "Adjective attachment qaysi otlar guruhiga tegishli ekanini noaniq qoldiradi."
+        },
+        {
+          "question": "In 'I didn't say he stole the money', stress placement can change ___.",
+          "options": [
+            "which part of the proposition is denied or contrasted",
+            "the verb's spelling",
+            "the subject's number",
+            "the sentence's punctuation"
+          ],
+          "answer": "which part of the proposition is denied or contrasted",
+          "explanationUz": "Prosodic stress turli so‘zlarga tushib, inkor yoki kontrast fokusini o‘zgartiradi."
+        },
+        {
+          "question": "'Visiting relatives can be tiring' is structurally ambiguous because visiting may be ___.",
+          "options": [
+            "a gerund or a participle modifier",
+            "a modal auxiliary",
+            "a finite past verb",
+            "a preposition"
+          ],
+          "answer": "a gerund or a participle modifier",
+          "explanationUz": "Visiting relatives ega bo‘lgan gerund phrase yoki relativesni aniqlovchi participle sifatida talqin qilinishi mumkin."
+        },
+        {
+          "question": "In 'The professor discussed the student's paper', the apostrophe marks ___.",
+          "options": [
+            "a possessive relation",
+            "a plural verb",
+            "a passive agent",
+            "a question tag"
+          ],
+          "answer": "a possessive relation",
+          "explanationUz": "Student's paper egalik munosabatini ko‘rsatadi; kontekst mualliflik yoki tegishlilikni aniqlaydi."
+        },
+        {
+          "question": "'They are ready' contains potential reference ambiguity because they may refer to ___.",
+          "options": [
+            "different groups identified by context",
+            "only one fixed noun",
+            "the verb are",
+            "a future time"
+          ],
+          "answer": "different groups identified by context",
+          "explanationUz": "They referenti grammatik shakldan emas, oldingi kontekst yoki vaziyatdan aniqlanadi."
+        },
+        {
+          "question": "Which revision removes the ambiguity in 'She saw the man with a telescope' if the man had the telescope?",
+          "options": [
+            "She saw the man who was holding a telescope.",
+            "Using a telescope, she saw the man.",
+            "She saw with the man a telescope.",
+            "The man saw her telescope."
+          ],
+          "answer": "She saw the man who was holding a telescope.",
+          "explanationUz": "Relative clause telescope man bilan bog‘liqligini ochiq ko‘rsatadi."
+        },
+        {
+          "question": "In 'Not all applicants passed', the sentence means ___.",
+          "options": [
+            "some applicants may have failed",
+            "no applicant passed",
+            "every applicant passed",
+            "all applicants failed"
+          ],
+          "answer": "some applicants may have failed",
+          "explanationUz": "Not all inkori barcha odamlar emas, kamida ayrimlari o‘tmaganini bildiradi."
+        },
+        {
+          "question": "'All that glitters is not gold' can be misunderstood if the reader assigns the wrong scope to ___.",
+          "options": [
+            "not",
+            "all",
+            "that",
+            "gold"
+          ],
+          "answer": "not",
+          "explanationUz": "Inkorning scope'i all bilan qanday bog‘langaniga qarab talqin o‘zgaradi."
+        },
+        {
+          "question": "Which sentence clearly distinguishes the two possible meanings of 'The chicken is ready to eat'?",
+          "options": [
+            "The chicken is ready to be eaten.",
+            "The chicken is ready eating.",
+            "The chicken ready to eat it.",
+            "Ready the chicken is to eat."
+          ],
+          "answer": "The chicken is ready to be eaten.",
+          "explanationUz": "Passive infinitive to be eaten taom sifatidagi chicken talqinini aniq qiladi."
+        },
+        {
+          "question": "A garden-path sentence temporarily misleads the reader because ___.",
+          "options": [
+            "the initial structure encourages an incorrect parse",
+            "it contains no verbs",
+            "every word has two spellings",
+            "it is always ungrammatical"
+          ],
+          "answer": "the initial structure encourages an incorrect parse",
+          "explanationUz": "Garden-path gap boshidagi sintaktik tahlil o‘quvchini vaqtincha noto‘g‘ri talqinga olib boradi."
+        },
+        {
+          "question": "In 'The old train station was renovated', old most naturally modifies ___.",
+          "options": [
+            "train station",
+            "only train",
+            "renovated",
+            "the subject's age"
+          ],
+          "answer": "train station",
+          "explanationUz": "Old sifatining birikmadagi qamrovi train station ot birikmasini aniqlaydi."
+        },
+        {
+          "question": "'More people visited the museum than the gallery' may involve ellipsis of ___.",
+          "options": [
+            "visited",
+            "people",
+            "museum",
+            "than"
+          ],
+          "answer": "visited",
+          "explanationUz": "Than dan keyingi qismda visited fe’li kontekstdan tiklanib tushirib qoldirilgan."
+        },
+        {
+          "question": "Which punctuation best clarifies a non-restrictive relative clause?",
+          "options": [
+            "Commas around the clause",
+            "No punctuation in every case",
+            "A question mark",
+            "An apostrophe"
+          ],
+          "answer": "Commas around the clause",
+          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va odatda vergul bilan ajratiladi."
+        },
+        {
+          "question": "A quantifier's scope determines ___.",
+          "options": [
+            "which elements it applies to",
+            "the word's pronunciation",
+            "the sentence's tense",
+            "the clause's voice"
+          ],
+          "answer": "which elements it applies to",
+          "explanationUz": "Scope quantifier miqdori qaysi guruh yoki hodisalarga taalluqli ekanini belgilaydi."
+        },
+        {
+          "question": "In 'The manager said the assistant was late', ambiguity may concern ___.",
+          "options": [
+            "who was late if the context is unclear",
+            "the tense of said only",
+            "whether manager is plural",
+            "the spelling of assistant"
+          ],
+          "answer": "who was late if the context is unclear",
+          "explanationUz": "Kontekst yoki prosodiya yetarli bo‘lmasa, reported clause ichidagi referent talqini noaniq bo‘lishi mumkin."
+        },
+        {
+          "question": "Which version makes it clear that the manager, not the assistant, was late?",
+          "options": [
+            "The manager, who was late, said the assistant had arrived.",
+            "The manager said the assistant was late.",
+            "The assistant told the manager late.",
+            "The manager said, late assistant."
+          ],
+          "answer": "The manager, who was late, said the assistant had arrived.",
+          "explanationUz": "Who was late non-defining clause managerga bog‘lanib, referentni aniq qiladi."
         }
       ],
       "whenToUse": "Gap yoki matn bir nechta ma’noda tushunilishi mumkin bo‘lganda, noaniqlikni aniqlash va kerakli talqinni aniq ifodalashda."
@@ -34234,6 +35169,193 @@
           ],
           "answer": "the process/result is foregrounded",
           "explanationUz": "Jarayon yoki natija muhim."
+        },
+        {
+          "question": "Which sentence appropriately reports a cautious research conclusion?",
+          "options": [
+            "The results prove beyond doubt that the treatment works.",
+            "The results suggest that the treatment may be effective.",
+            "The treatment is obviously perfect.",
+            "Everyone can see the treatment works."
+          ],
+          "answer": "The results suggest that the treatment may be effective.",
+          "explanationUz": "Suggest va may ilmiy xulosada dalil chegarasini saqlovchi hedging vositalari."
+        },
+        {
+          "question": "Which construction is most suitable for describing a method in an academic report?",
+          "options": [
+            "The samples were stored at 4°C.",
+            "We chucked the samples in a fridge.",
+            "The samples got put somewhere cold.",
+            "We kept the stuff cool."
+          ],
+          "answer": "The samples were stored at 4°C.",
+          "explanationUz": "Passive voice va aniq harorat metodologik bayonga mos keladi."
+        },
+        {
+          "question": "Which sentence uses an appropriate impersonal structure?",
+          "options": [
+            "It can be argued that the policy requires revision.",
+            "I totally think the policy is bad.",
+            "You know the policy is wrong.",
+            "The policy is, like, not good."
+          ],
+          "answer": "It can be argued that the policy requires revision.",
+          "explanationUz": "It can be argued impersonal akademik uslubda muallif fikrini ehtiyotkor beradi."
+        },
+        {
+          "question": "Choose the most precise academic verb.",
+          "options": [
+            "The data demonstrate a consistent pattern.",
+            "The data do a pattern.",
+            "The data make a thing.",
+            "The data are super clear."
+          ],
+          "answer": "The data demonstrate a consistent pattern.",
+          "explanationUz": "Demonstrate dalilning naqshni ko‘rsatishini aniq ifodalaydi."
+        },
+        {
+          "question": "Which phrase is appropriate when evidence is limited?",
+          "options": [
+            "The available evidence appears to indicate...",
+            "It is definitely certain that...",
+            "This always proves...",
+            "There is absolutely no possibility..."
+          ],
+          "answer": "The available evidence appears to indicate...",
+          "explanationUz": "Appears to indicate cheklangan dalilga mos ehtiyotkor ifoda."
+        },
+        {
+          "question": "In formal academic writing, a source's claim should be distinguished from ___.",
+          "options": [
+            "the writer's own interpretation",
+            "the paragraph number",
+            "the font choice",
+            "the article's word count"
+          ],
+          "answer": "the writer's own interpretation",
+          "explanationUz": "Manba bayoni va muallif talqini aniq ajratilishi akademik aniqlik uchun zarur."
+        },
+        {
+          "question": "Which sentence avoids an unsupported universal claim?",
+          "options": [
+            "The findings may not apply to every population.",
+            "This is true for all people everywhere.",
+            "The result can never vary.",
+            "Every case is identical."
+          ],
+          "answer": "The findings may not apply to every population.",
+          "explanationUz": "May not apply umumlashtirish chegarasini ochiq ko‘rsatadi."
+        },
+        {
+          "question": "Which noun phrase is most suitable in an academic discussion?",
+          "options": [
+            "a statistically significant difference",
+            "a really big change thing",
+            "loads of difference",
+            "a crazy result"
+          ],
+          "answer": "a statistically significant difference",
+          "explanationUz": "Terminologik noun phrase natijani o‘lchovli va aniq tasvirlaydi."
+        },
+        {
+          "question": "Which connector best introduces a limitation?",
+          "options": [
+            "However",
+            "Furthermore",
+            "For example",
+            "Similarly"
+          ],
+          "answer": "However",
+          "explanationUz": "However oldingi ijobiy natijaga qarama-qarshi cheklovni kiritadi."
+        },
+        {
+          "question": "Which sentence uses a suitable passive construction for a procedure?",
+          "options": [
+            "The questionnaire was distributed to participants.",
+            "We gave out the forms and stuff.",
+            "People got the thing.",
+            "The team, like, sent it."
+          ],
+          "answer": "The questionnaire was distributed to participants.",
+          "explanationUz": "Was distributed metodologiyada jarayon va obyektga fokus beradi."
+        },
+        {
+          "question": "Which expression is most appropriate for defining a term?",
+          "options": [
+            "For the purposes of this study, X refers to...",
+            "X is kinda like...",
+            "You know what X is.",
+            "X means stuff."
+          ],
+          "answer": "For the purposes of this study, X refers to...",
+          "explanationUz": "For the purposes of this study aniq operatsion ta’rif beradi."
+        },
+        {
+          "question": "Which wording presents a correlation without claiming causation?",
+          "options": [
+            "X was associated with Y.",
+            "X definitely caused Y.",
+            "Y happened only because of X.",
+            "X proves why Y exists."
+          ],
+          "answer": "X was associated with Y.",
+          "explanationUz": "Associated with bog‘liqlikni bildiradi, sababiylikni asossiz da’vo qilmaydi."
+        },
+        {
+          "question": "Which form is grammatically appropriate after 'The aim of this study is'?",
+          "options": [
+            "to examine the relationship",
+            "examining the relationship to",
+            "examine the relationship to",
+            "the relationship examined"
+          ],
+          "answer": "to examine the relationship",
+          "explanationUz": "Aim is dan keyin maqsadni ifodalovchi to-infinitive tabiiy keladi."
+        },
+        {
+          "question": "Which sentence maintains formal academic register?",
+          "options": [
+            "A further analysis is required to determine the underlying mechanism.",
+            "We need to dig into what's going on.",
+            "Let's figure the thing out.",
+            "The whole thing is pretty confusing."
+          ],
+          "answer": "A further analysis is required to determine the underlying mechanism.",
+          "explanationUz": "A further analysis is required rasmiy va xolis bayon."
+        },
+        {
+          "question": "Which phrase appropriately signals a tentative interpretation?",
+          "options": [
+            "One possible explanation is that...",
+            "The only explanation is certainly...",
+            "It is impossible to disagree that...",
+            "This proves once and for all..."
+          ],
+          "answer": "One possible explanation is that...",
+          "explanationUz": "One possible explanation noaniqlikni tan oladi va muqobil talqinlarga joy qoldiradi."
+        },
+        {
+          "question": "Which sentence uses parallel structure in an academic list?",
+          "options": [
+            "The study aimed to identify, compare and evaluate the outcomes.",
+            "The study aimed to identify, comparison and evaluating outcomes.",
+            "The study aimed identifying, to compare and evaluation.",
+            "The study aimed identification, compare and to evaluate."
+          ],
+          "answer": "The study aimed to identify, compare and evaluate the outcomes.",
+          "explanationUz": "Identify, compare, evaluate — uchala fe’l ham parallel infinitive shaklida."
+        },
+        {
+          "question": "Which wording is preferable when describing a study's scope?",
+          "options": [
+            "The analysis is limited to adult participants.",
+            "The analysis is about people and stuff.",
+            "We looked at everyone, sort of.",
+            "The study covers absolutely everything."
+          ],
+          "answer": "The analysis is limited to adult participants.",
+          "explanationUz": "Limited to adult participants qamrov chegarasini aniq va rasmiy belgilaydi."
         }
       ],
       "whenToUse": "Ilmiy maqola, akademik esse, rasmiy hisobot va dalillarga asoslangan yozuvlarda fikrni aniq, ehtiyotkor va mantiqan izchil bayon qilishda."
