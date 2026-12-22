@@ -8938,6 +8938,171 @@
           ],
           "answer": "is seeing",
           "explanationUz": "She + is + verb-ing kelajakdagi kelishuvni bildiradi."
+        },
+        {
+          "question": "We ___ meeting Alex at the station at six.",
+          "options": [
+            "are",
+            "is",
+            "do",
+            "will"
+          ],
+          "answer": "are",
+          "explanationUz": "Oldindan kelishilgan reja uchun Present Continuous."
+        },
+        {
+          "question": "I'm ___ my dentist tomorrow afternoon.",
+          "options": [
+            "see",
+            "seeing",
+            "saw",
+            "seen"
+          ],
+          "answer": "seeing",
+          "explanationUz": "Kelishilgan kelajak rejasida am/is/are + -ing."
+        },
+        {
+          "question": "What time ___ you leaving tomorrow?",
+          "options": [
+            "do",
+            "are",
+            "is",
+            "will"
+          ],
+          "answer": "are",
+          "explanationUz": "You bilan are leaving savoli."
+        },
+        {
+          "question": "They ___ flying to Rome next Monday.",
+          "options": [
+            "is",
+            "are",
+            "do",
+            "will"
+          ],
+          "answer": "are",
+          "explanationUz": "They ko‘plik, are flying."
+        },
+        {
+          "question": "She isn't ___ us for dinner tonight.",
+          "options": [
+            "join",
+            "joins",
+            "joining",
+            "joined"
+          ],
+          "answer": "joining",
+          "explanationUz": "Inkor Present Continuous: isn't + joining."
+        },
+        {
+          "question": "___ he coming to the meeting this evening?",
+          "options": [
+            "Does",
+            "Is",
+            "Do",
+            "Will"
+          ],
+          "answer": "Is",
+          "explanationUz": "Is + subject + verb-ing."
+        },
+        {
+          "question": "We ___ having a party on Saturday; the invitations are ready.",
+          "options": [
+            "are",
+            "is",
+            "do",
+            "will"
+          ],
+          "answer": "are",
+          "explanationUz": "Aniq kelishilgan reja."
+        },
+        {
+          "question": "I ___ not working this weekend.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "do"
+          ],
+          "answer": "am",
+          "explanationUz": "I bilan am not working."
+        },
+        {
+          "question": "Who ___ you meeting after class?",
+          "options": [
+            "do",
+            "are",
+            "is",
+            "will"
+          ],
+          "answer": "are",
+          "explanationUz": "Present Continuous savolida are + subject."
+        },
+        {
+          "question": "Our train ___ leaving at 10:30 tomorrow morning.",
+          "options": [
+            "are",
+            "is",
+            "does",
+            "will"
+          ],
+          "answer": "is",
+          "explanationUz": "Jadvaldagi aniq kelishuv uchun is leaving."
+        },
+        {
+          "question": "Choose the sentence about a fixed arrangement.",
+          "options": [
+            "I meet him yesterday.",
+            "I'm meeting him at the café at five.",
+            "I meet him every day.",
+            "I met him next week."
+          ],
+          "answer": "I'm meeting him at the café at five.",
+          "explanationUz": "Aniq kelishilgan uchrashuv Present Continuous."
+        },
+        {
+          "question": "They ___ staying with us next weekend.",
+          "options": [
+            "is",
+            "are",
+            "do",
+            "did"
+          ],
+          "answer": "are",
+          "explanationUz": "They bilan are staying."
+        },
+        {
+          "question": "___ you using the car tomorrow evening?",
+          "options": [
+            "Do",
+            "Are",
+            "Is",
+            "Have"
+          ],
+          "answer": "Are",
+          "explanationUz": "Kelajakdagi kelishuv haqida are you using."
+        },
+        {
+          "question": "My sister ___ starting her new job on Monday.",
+          "options": [
+            "am",
+            "are",
+            "is",
+            "does"
+          ],
+          "answer": "is",
+          "explanationUz": "My sister birlik, is starting."
+        },
+        {
+          "question": "We aren't ___ the early bus tomorrow.",
+          "options": [
+            "take",
+            "takes",
+            "taking",
+            "took"
+          ],
+          "answer": "taking",
+          "explanationUz": "Aren't dan keyin verb-ing."
         }
       ]
     },
@@ -9012,6 +9177,171 @@
           ],
           "answer": "easier than",
           "explanationUz": "Easy → easier, than bilan taqqoslanadi."
+        },
+        {
+          "question": "A train is usually ___ than a bus.",
+          "options": [
+            "fast",
+            "faster",
+            "fastest",
+            "more fast"
+          ],
+          "answer": "faster",
+          "explanationUz": "Qisqa sifatga -er qo‘shiladi."
+        },
+        {
+          "question": "This exercise is ___ than the previous one.",
+          "options": [
+            "easy",
+            "easier",
+            "easiest",
+            "more easy"
+          ],
+          "answer": "easier",
+          "explanationUz": "Undosh + y: y → ier."
+        },
+        {
+          "question": "My new phone is ___ expensive than my old one.",
+          "options": [
+            "less",
+            "least",
+            "little",
+            "few"
+          ],
+          "answer": "less",
+          "explanationUz": "Less + adjective qiyosiy kamayishni bildiradi."
+        },
+        {
+          "question": "Choose the correct comparison.",
+          "options": [
+            "This bag is more heavy than that one.",
+            "This bag is heavier than that one.",
+            "This bag is heaviest than that one.",
+            "This bag is heavy than that one."
+          ],
+          "answer": "This bag is heavier than that one.",
+          "explanationUz": "Heavy ning qiyosiy shakli heavier."
+        },
+        {
+          "question": "Today is ___ than yesterday.",
+          "options": [
+            "hot",
+            "hotter",
+            "hottest",
+            "more hot"
+          ],
+          "answer": "hotter",
+          "explanationUz": "Qisqa unli + undoshda oxirgi undosh ikki marta yoziladi."
+        },
+        {
+          "question": "A bicycle is usually ___ than a car.",
+          "options": [
+            "cheap",
+            "cheaper",
+            "cheapest",
+            "more cheap"
+          ],
+          "answer": "cheaper",
+          "explanationUz": "Cheap + er."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "My brother is taller than me.",
+            "My brother is tallest than me.",
+            "My brother is more tall than me.",
+            "My brother taller me."
+          ],
+          "answer": "My brother is taller than me.",
+          "explanationUz": "Tall ning qiyosiy shakli taller; than bilan keladi."
+        },
+        {
+          "question": "This route is ___ than the motorway.",
+          "options": [
+            "dangerous",
+            "dangerouser",
+            "more dangerous",
+            "most dangerous"
+          ],
+          "answer": "more dangerous",
+          "explanationUz": "Uzun sifatlar oldidan more ishlatiladi."
+        },
+        {
+          "question": "Your answer is ___ than mine.",
+          "options": [
+            "good",
+            "better",
+            "best",
+            "more good"
+          ],
+          "answer": "better",
+          "explanationUz": "Good ning irregular comparative shakli better."
+        },
+        {
+          "question": "The weather is getting ___.",
+          "options": [
+            "cold",
+            "colder",
+            "coldest",
+            "more coldest"
+          ],
+          "answer": "colder",
+          "explanationUz": "Get + comparative o‘zgarishni bildiradi."
+        },
+        {
+          "question": "This chair is ___ comfortable than that one.",
+          "options": [
+            "many",
+            "more",
+            "most",
+            "much"
+          ],
+          "answer": "more",
+          "explanationUz": "More comfortable — uzun sifatning qiyosiy shakli."
+        },
+        {
+          "question": "Choose the correct form of 'bad'.",
+          "options": [
+            "badder",
+            "worse",
+            "worst",
+            "more bad"
+          ],
+          "answer": "worse",
+          "explanationUz": "Bad ning comparative shakli worse."
+        },
+        {
+          "question": "My town is ___ crowded than the capital.",
+          "options": [
+            "less",
+            "least",
+            "few",
+            "little"
+          ],
+          "answer": "less",
+          "explanationUz": "Less crowded — kamroq gavjum."
+        },
+        {
+          "question": "A plane is generally ___ than a train.",
+          "options": [
+            "quick",
+            "quicker",
+            "quickest",
+            "more quick"
+          ],
+          "answer": "quicker",
+          "explanationUz": "Quick + er."
+        },
+        {
+          "question": "This test is ___ difficult than I expected.",
+          "options": [
+            "much",
+            "many",
+            "most",
+            "more"
+          ],
+          "answer": "more",
+          "explanationUz": "More difficult qiyosiy birikmasi."
         }
       ]
     },
@@ -9086,6 +9416,171 @@
           ],
           "answer": "He is the tallest in the class.",
           "explanationUz": "Superlative oldidan the ishlatiladi."
+        },
+        {
+          "question": "Mount Everest is the ___ mountain in the world.",
+          "options": [
+            "higher",
+            "highest",
+            "high",
+            "more high"
+          ],
+          "answer": "highest",
+          "explanationUz": "The bilan superlative -est."
+        },
+        {
+          "question": "This is the ___ film I've ever seen.",
+          "options": [
+            "funny",
+            "funnier",
+            "funniest",
+            "most funny"
+          ],
+          "answer": "funniest",
+          "explanationUz": "Funny: y → iest."
+        },
+        {
+          "question": "She is the ___ student in our class.",
+          "options": [
+            "more careful",
+            "most careful",
+            "carefuler",
+            "carefulest"
+          ],
+          "answer": "most careful",
+          "explanationUz": "Uzun sifatlarda the most ishlatiladi."
+        },
+        {
+          "question": "That was the ___ day of my life.",
+          "options": [
+            "good",
+            "better",
+            "best",
+            "most good"
+          ],
+          "answer": "best",
+          "explanationUz": "Good ning superlative shakli best."
+        },
+        {
+          "question": "February is usually the ___ month of the year.",
+          "options": [
+            "short",
+            "shorter",
+            "shortest",
+            "most short"
+          ],
+          "answer": "shortest",
+          "explanationUz": "Qisqa sifatga -est qo‘shiladi."
+        },
+        {
+          "question": "Which is the ___ building in your city?",
+          "options": [
+            "tall",
+            "taller",
+            "tallest",
+            "more tall"
+          ],
+          "answer": "tallest",
+          "explanationUz": "The tallest superlative shakli."
+        },
+        {
+          "question": "This is the ___ expensive item in the shop.",
+          "options": [
+            "more",
+            "most",
+            "much",
+            "many"
+          ],
+          "answer": "most",
+          "explanationUz": "The most expensive — eng qimmat."
+        },
+        {
+          "question": "It was the ___ question in the whole test.",
+          "options": [
+            "easy",
+            "easier",
+            "easiest",
+            "most easy"
+          ],
+          "answer": "easiest",
+          "explanationUz": "Easy ning superlative shakli easiest."
+        },
+        {
+          "question": "Who is the ___ person in your family?",
+          "options": [
+            "old",
+            "older",
+            "oldest",
+            "more old"
+          ],
+          "answer": "oldest",
+          "explanationUz": "The oldest — eng yoshi katta."
+        },
+        {
+          "question": "That restaurant serves the ___ pizza in town.",
+          "options": [
+            "bad",
+            "worse",
+            "worst",
+            "baddest"
+          ],
+          "answer": "worst",
+          "explanationUz": "Bad ning superlative shakli worst."
+        },
+        {
+          "question": "This is one of the ___ beaches in the country.",
+          "options": [
+            "beautiful",
+            "more beautiful",
+            "most beautiful",
+            "beautifullest"
+          ],
+          "answer": "most beautiful",
+          "explanationUz": "One of the + the most + adjective + plural noun."
+        },
+        {
+          "question": "The Nile is one of the ___ rivers in the world.",
+          "options": [
+            "long",
+            "longer",
+            "longest",
+            "most long"
+          ],
+          "answer": "longest",
+          "explanationUz": "One of the longest rivers."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "She is the most young in the group.",
+            "She is the youngest in the group.",
+            "She is younger in the group.",
+            "She is the younger in the group."
+          ],
+          "answer": "She is the youngest in the group.",
+          "explanationUz": "Young ning superlative shakli youngest."
+        },
+        {
+          "question": "This is the ___ hotel we've stayed in.",
+          "options": [
+            "comfortable",
+            "comfortabler",
+            "most comfortable",
+            "more comfortable"
+          ],
+          "answer": "most comfortable",
+          "explanationUz": "Uzun sifat bilan most ishlatiladi."
+        },
+        {
+          "question": "Of the three routes, this one is the ___.",
+          "options": [
+            "safe",
+            "safer",
+            "safest",
+            "more safe"
+          ],
+          "answer": "safest",
+          "explanationUz": "Uch yoki undan ko‘p variant ichida superlative."
         }
       ]
     },
@@ -9160,6 +9655,171 @@
           ],
           "answer": "quickly enough",
           "explanationUz": "Enough ravishdan keyin keladi."
+        },
+        {
+          "question": "There is ___ sugar in my tea. I can't drink it.",
+          "options": [
+            "too much",
+            "too many",
+            "enough",
+            "many"
+          ],
+          "answer": "too much",
+          "explanationUz": "Too much sanalmaydigan ot bilan ortiqcha miqdor."
+        },
+        {
+          "question": "These shoes aren't big ___.",
+          "options": [
+            "too",
+            "enough",
+            "much",
+            "many"
+          ],
+          "answer": "enough",
+          "explanationUz": "Adjective + enough: big enough."
+        },
+        {
+          "question": "The bag is ___ heavy for me to carry.",
+          "options": [
+            "enough",
+            "too",
+            "many",
+            "much"
+          ],
+          "answer": "too",
+          "explanationUz": "Too + adjective ortiqcha darajani bildiradi."
+        },
+        {
+          "question": "We haven't got ___ chairs for everyone.",
+          "options": [
+            "too",
+            "enough",
+            "much too",
+            "very"
+          ],
+          "answer": "enough",
+          "explanationUz": "Enough + noun: enough chairs."
+        },
+        {
+          "question": "There are ___ people in this small room.",
+          "options": [
+            "too much",
+            "too many",
+            "enough much",
+            "much enough"
+          ],
+          "answer": "too many",
+          "explanationUz": "Too many sanaladigan ko‘plik ot bilan."
+        },
+        {
+          "question": "I'm not old ___ to drive a car.",
+          "options": [
+            "too",
+            "enough",
+            "many",
+            "much"
+          ],
+          "answer": "enough",
+          "explanationUz": "Adjective dan keyin enough keladi."
+        },
+        {
+          "question": "The coffee is ___ hot to drink now.",
+          "options": [
+            "enough",
+            "too",
+            "many",
+            "much"
+          ],
+          "answer": "too",
+          "explanationUz": "Too hot — ichish uchun haddan tashqari issiq."
+        },
+        {
+          "question": "Do we have ___ time to finish the project?",
+          "options": [
+            "too",
+            "enough",
+            "many",
+            "few"
+          ],
+          "answer": "enough",
+          "explanationUz": "Enough time — yetarli vaqt."
+        },
+        {
+          "question": "There is ___ noise here to study.",
+          "options": [
+            "too many",
+            "too much",
+            "enough many",
+            "many"
+          ],
+          "answer": "too much",
+          "explanationUz": "Noise sanalmaydi; too much noise."
+        },
+        {
+          "question": "This box isn't strong ___ to hold the books.",
+          "options": [
+            "too",
+            "enough",
+            "many",
+            "much"
+          ],
+          "answer": "enough",
+          "explanationUz": "Strong enough — yetarlicha mustahkam."
+        },
+        {
+          "question": "The test was ___ difficult for most students.",
+          "options": [
+            "too",
+            "enough",
+            "many",
+            "much enough"
+          ],
+          "answer": "too",
+          "explanationUz": "Too difficult — haddan tashqari qiyin."
+        },
+        {
+          "question": "We have ___ food for all the guests.",
+          "options": [
+            "enough",
+            "too",
+            "many",
+            "few"
+          ],
+          "answer": "enough",
+          "explanationUz": "Enough food — hamma uchun yetarli ovqat."
+        },
+        {
+          "question": "He speaks ___ quietly; I can't hear him.",
+          "options": [
+            "too",
+            "enough",
+            "many",
+            "much enough"
+          ],
+          "answer": "too",
+          "explanationUz": "Too quietly — haddan tashqari past ovozda."
+        },
+        {
+          "question": "Are you strong ___ to lift this suitcase?",
+          "options": [
+            "too",
+            "enough",
+            "many",
+            "much"
+          ],
+          "answer": "enough",
+          "explanationUz": "Strong enough tuzilmasi."
+        },
+        {
+          "question": "There are ___ mistakes in this paragraph.",
+          "options": [
+            "too much",
+            "too many",
+            "enough much",
+            "much too"
+          ],
+          "answer": "too many",
+          "explanationUz": "Mistakes sanaladigan ko‘plik ot."
         }
       ]
     },
@@ -9234,6 +9894,171 @@
           ],
           "answer": "She must go.",
           "explanationUz": "Must shaxsga qarab o‘zgarmaydi."
+        },
+        {
+          "question": "You ___ wear a seat belt in a car.",
+          "options": [
+            "must",
+            "mustn't",
+            "don't have",
+            "shouldn't to"
+          ],
+          "answer": "must",
+          "explanationUz": "Must kuchli majburiyatni bildiradi."
+        },
+        {
+          "question": "You ___ use your phone during the exam.",
+          "options": [
+            "must",
+            "mustn't",
+            "don't must",
+            "not must"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Mustn't taqiqni bildiradi."
+        },
+        {
+          "question": "Choose the correct sentence. (A2: Must/mustn't)",
+          "options": [
+            "She must to study.",
+            "She must studies.",
+            "She must study.",
+            "She must studying."
+          ],
+          "answer": "She must study.",
+          "explanationUz": "Must dan keyin to‘siz asosiy fe’l keladi."
+        },
+        {
+          "question": "We ___ be quiet in the library.",
+          "options": [
+            "must",
+            "mustn't",
+            "must to",
+            "are must"
+          ],
+          "answer": "must",
+          "explanationUz": "Must qoida yoki majburiyatni bildiradi."
+        },
+        {
+          "question": "You ___ touch that wire; it's dangerous.",
+          "options": [
+            "must",
+            "mustn't",
+            "don't must",
+            "should"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Mustn't xavfli ishni taqiqlaydi."
+        },
+        {
+          "question": "___ I finish this form today?",
+          "options": [
+            "Must",
+            "Do must",
+            "Am must",
+            "Have must"
+          ],
+          "answer": "Must",
+          "explanationUz": "Must savolda egadan oldin keladi."
+        },
+        {
+          "question": "Visitors ___ show their tickets at the entrance.",
+          "options": [
+            "must",
+            "mustn't",
+            "must to",
+            "are must"
+          ],
+          "answer": "must",
+          "explanationUz": "Must talab qilinadigan qoidani bildiradi."
+        },
+        {
+          "question": "You ___ park here. It's a no-parking area.",
+          "options": [
+            "must",
+            "mustn't",
+            "must to",
+            "don't must"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Taqiq uchun mustn't."
+        },
+        {
+          "question": "He ___ forget to take his medicine.",
+          "options": [
+            "must",
+            "mustn't",
+            "doesn't must",
+            "isn't must"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Bu gapda unutmaslik taqiq/qat’iy ogohlantirish: mustn't forget."
+        },
+        {
+          "question": "Which sentence expresses an obligation?",
+          "options": [
+            "You must complete the form.",
+            "You mustn't complete the form.",
+            "You can completing the form.",
+            "You are complete the form."
+          ],
+          "answer": "You must complete the form.",
+          "explanationUz": "Must + verb majburiyatni ifodalaydi."
+        },
+        {
+          "question": "Students ___ bring dictionaries; they are provided.",
+          "options": [
+            "must",
+            "mustn't",
+            "don't must",
+            "must to"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Bu savolda taqiq ma’nosi bo‘lishi uchun: Students mustn't bring dictionaries; they are provided."
+        },
+        {
+          "question": "You ___ feed the animals at the zoo.",
+          "options": [
+            "must",
+            "mustn't",
+            "don't must",
+            "not must"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Hayvonlarni boqish taqiqlangan bo‘lsa mustn't ishlatiladi."
+        },
+        {
+          "question": "Choose the correct negative form.",
+          "options": [
+            "I mustn't to leave.",
+            "I don't must leave.",
+            "I mustn't leave.",
+            "I not must leave."
+          ],
+          "answer": "I mustn't leave.",
+          "explanationUz": "Mustn't dan keyin asosiy fe’l."
+        },
+        {
+          "question": "We ___ follow the safety instructions.",
+          "options": [
+            "must",
+            "mustn't",
+            "must to",
+            "are must"
+          ],
+          "answer": "must",
+          "explanationUz": "Must qoidaga rioya qilish majburiyatini bildiradi."
+        },
+        {
+          "question": "Which modal is used to state a strict rule?",
+          "options": [
+            "must",
+            "might",
+            "could",
+            "would"
+          ],
+          "answer": "must",
+          "explanationUz": "Must qat’iy qoida yoki majburiyatni bildiradi."
         }
       ]
     },
