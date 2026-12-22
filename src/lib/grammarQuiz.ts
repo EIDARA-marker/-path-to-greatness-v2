@@ -32,6 +32,13 @@ function stableOrder(values: string[], seed: string): string[] {
   return [...values].sort((a, b) => hash(seed + a) - hash(seed + b));
 }
 
+function otherExamplesFor(topic: GrammarTopic, topics: GrammarTopic[], topicIndex: number): string[] {
+  return topics
+    .filter((item, index) => index !== topicIndex && item.level === topic.level)
+    .flatMap((item) => (item.examples ?? []).map((example) => clean(example.en)))
+    .filter(Boolean);
+}
+
 function makeQuestion(
   question: string,
   answer: string,
@@ -154,16 +161,34 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
     ));
   }
 
-  // Every topic in the curriculum has at least three examples. These final
-  // variants check recognition and rule application without changing the lesson.
+  // Build a balanced practice set from verified lesson material. Keep authored
+  // questions first, then add distinct evidence-based checks. Do not invent
+  // grammatical transformations when the lesson has not supplied the needed rule.
   examples.forEach((example, index) => {
     const en = clean(example.en);
+    const uz = clean(example.uz);
     add(makeQuestion(
-      `Quyidagi gaplardan qaysi biri “${title}” qoidasini amalda ko‘rsatadi? (${index + 1}-misol)`,
+      `“${uz}” mazmunini ifodalovchi to‘g‘ri inglizcha gap qaysi?`,
       en,
       allExamples.map((item) => clean(item.en)).filter(Boolean),
-      `“${en}” ushbu mavzu uchun berilgan misollardan biridir.`,
-      `${topic.id}:application:${index}`,
+      `“${en}” — “${uz}”. Ushbu misol “${title}” qoidasini ko‘rsatadi.`,
+      `${topic.id}:meaning-check:${index}`,
+    ));
+  });
+
+  // Use the topic's own examples and common mistakes to produce additional
+  // checks, rather than borrowing unrelated explanations from other CEFR levels.
+  (topic.commonMistakes ?? []).forEach((mistake, index) => {
+    const text = clean(mistake);
+    const correctMatch = text.match(/(?:to‘g‘risi|to'g'risi|to‘g‘ri|correct(?: form)?\s*[:—-])\s*([^;.)]+)/i);
+    const answer = clean(correctMatch?.[1]);
+    if (!answer) return;
+    add(makeQuestion(
+      `Quyidagi xatoni “${title}” qoidasiga muvofiq qanday tuzatish kerak? ${text}`,
+      answer,
+      examples.map((item) => clean(item.en)).filter(Boolean).concat(otherExamplesFor(topic, topics, topicIndex)),
+      `To‘g‘ri shakl: ${answer}. ${text}`,
+      `${topic.id}:mistake:${index}`,
     ));
   });
 
