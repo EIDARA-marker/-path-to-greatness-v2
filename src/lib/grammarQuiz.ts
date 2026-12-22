@@ -58,7 +58,10 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
   if (!topic) return [];
   const title = clean(topic.title) || "Ushbu grammatika mavzusi";
   const examples = (topic.examples ?? []).filter((example) => clean(example.en) && clean(example.uz));
-  // Distractors must come from the same CEFR band. Mixing A1 answers with C1/C2\n  // explanations makes beginner tests artificially easy and pedagogically invalid.\n  const otherTopics = topics.filter((item, index) => index !== topicIndex && item.level === topic.level);\n  const allExamples = otherTopics.flatMap((item) => item.examples ?? []);
+  // Distractors must come from the same CEFR band. Mixing A1 answers with C1/C2
+  // explanations makes beginner tests artificially easy and pedagogically invalid.
+  const otherTopics = topics.filter((item, index) => index !== topicIndex && item.level === topic.level);
+  const allExamples = otherTopics.flatMap((item) => item.examples ?? []);
   const otherTitles = otherTopics.map((item) => clean(item.title)).filter(Boolean);
   const otherStructures = otherTopics.map((item) => clean(item.structure)).filter(Boolean);
   const otherUses = otherTopics.map((item) => clean(item.whenToUse)).filter(Boolean);
