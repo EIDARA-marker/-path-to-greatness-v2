@@ -1334,6 +1334,171 @@
           ],
           "answer": "an hour",
           "explanationUz": "Hour so‘zida h talaffuz qilinmaydi, unli tovush bilan boshlanadi."
+        },
+        {
+          "question": "Complete: She wants ___ egg for breakfast.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "Egg unli tovush bilan boshlanadi, shuning uchun an."
+        },
+        {
+          "question": "Choose the correct phrase. (qo‘shimcha mashq 2)",
+          "options": [
+            "a umbrella",
+            "an umbrella",
+            "the umbrella (first mention)",
+            "an university"
+          ],
+          "answer": "an umbrella",
+          "explanationUz": "Umbrella unli tovush bilan boshlanadi."
+        },
+        {
+          "question": "Complete: He waited for ___ hour.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "Hour so‘zida h talaffuz qilinmaydi; unli tovush bilan boshlanadi."
+        },
+        {
+          "question": "Choose the correct article: ___ useful idea",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "no article"
+          ],
+          "answer": "a",
+          "explanationUz": "Useful /juː/ undosh tovush bilan boshlanadi."
+        },
+        {
+          "question": "Complete: My aunt is ___ artist.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "Artist unli tovush bilan boshlanadi."
+        },
+        {
+          "question": "Which phrase is correct? (qo‘shimcha mashq 6)",
+          "options": [
+            "an European country",
+            "a European country",
+            "an one-way street",
+            "a hour"
+          ],
+          "answer": "a European country",
+          "explanationUz": "European /j/ tovushi bilan boshlanadi, shuning uchun a."
+        },
+        {
+          "question": "Complete: We saw ___ elephant at the zoo.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "Elephant unli tovush bilan boshlanadi."
+        },
+        {
+          "question": "Choose the correct phrase. (qo‘shimcha mashq 8)",
+          "options": [
+            "a honest answer",
+            "an honest answer",
+            "a hour",
+            "an house"
+          ],
+          "answer": "an honest answer",
+          "explanationUz": "Honest so‘zida h talaffuz qilinmaydi."
+        },
+        {
+          "question": "Complete: She studies at ___ university.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "no article"
+          ],
+          "answer": "a",
+          "explanationUz": "University /juː/ undosh tovushi bilan boshlanadi."
+        },
+        {
+          "question": "Which sentence is correct for a first mention?",
+          "options": [
+            "I bought an new phone.",
+            "I bought a new phone.",
+            "I bought the new phone (no context).",
+            "I bought a old phone."
+          ],
+          "answer": "I bought a new phone.",
+          "explanationUz": "New undosh tovush bilan boshlanadi; noma’lum birlik sanaladigan ot oldidan a keladi."
+        },
+        {
+          "question": "Complete: It is ___ unusual situation.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "Unusual unli tovush bilan boshlanadi."
+        },
+        {
+          "question": "Choose the correct article: ___ MRI scan",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "MRI harflari talaffuzida birinchi tovush /e/ — unli."
+        },
+        {
+          "question": "Complete: He is ___ European student.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "no article"
+          ],
+          "answer": "a",
+          "explanationUz": "European so‘zining bosh tovushi /j/ undosh tovush."
+        },
+        {
+          "question": "Choose the correct phrase. (qo‘shimcha mashq 14)",
+          "options": [
+            "an one-hour lesson",
+            "a one-hour lesson",
+            "an one lesson",
+            "a hour lesson"
+          ],
+          "answer": "a one-hour lesson",
+          "explanationUz": "One /w/ undosh tovushi bilan boshlanadi."
+        },
+        {
+          "question": "Complete: We need ___ answer soon.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "explanationUz": "Answer unli tovush bilan boshlanadi."
         }
       ]
     },
@@ -1419,6 +1584,171 @@
           ],
           "answer": "my car",
           "explanationUz": "Egalik sifatdoshi my bilan the/a birga ishlatilmaydi."
+        },
+        {
+          "question": "Choose the correct article: ___ Earth moves around the Sun.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "No article"
+          ],
+          "answer": "The",
+          "explanationUz": "Earth va Sun yagona osmon jismlari sifatida the bilan ishlatiladi."
+        },
+        {
+          "question": "Complete: I found a wallet. ___ wallet was empty.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "No article"
+          ],
+          "answer": "The",
+          "explanationUz": "Wallet ikkinchi marta tilga olinmoqda, endi aniq."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "The Lake Baikal is deep.",
+            "Lake Baikal is deep.",
+            "A Lake Baikal is deep.",
+            "An Lake Baikal is deep."
+          ],
+          "answer": "Lake Baikal is deep.",
+          "explanationUz": "Ko‘pchilik ko‘l nomlari oldidan the qo‘yilmaydi."
+        },
+        {
+          "question": "Complete: This is ___ best answer.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "the",
+          "explanationUz": "Superlativ daraja oldidan the ishlatiladi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "the water in this glass",
+            "a water in this glass",
+            "an water in this glass",
+            "waters in this glass"
+          ],
+          "answer": "the water in this glass",
+          "explanationUz": "In this glass iborasi suvni aniq qilib ko‘rsatadi."
+        },
+        {
+          "question": "Complete: ___ Pacific Ocean is very large.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "No article"
+          ],
+          "answer": "The",
+          "explanationUz": "Okean nomlari oldidan the ishlatiladi."
+        },
+        {
+          "question": "Which sentence refers to things in general?",
+          "options": [
+            "The dogs are loyal animals.",
+            "Dogs are loyal animals.",
+            "A dogs are loyal animals.",
+            "The dog are loyal animals."
+          ],
+          "answer": "Dogs are loyal animals.",
+          "explanationUz": "Umumiy ko‘plik ma’nosida dogs oldidan artikl talab qilinmaydi."
+        },
+        {
+          "question": "Complete: We visited ___ United Kingdom last year.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "the",
+          "explanationUz": "United Kingdom kabi ayrim davlat nomlari the bilan keladi."
+        },
+        {
+          "question": "Choose the correct phrase. (qo‘shimcha mashq 9)",
+          "options": [
+            "the Mount Fuji",
+            "Mount Fuji",
+            "a Mount Fuji",
+            "an Mount Fuji"
+          ],
+          "answer": "Mount Fuji",
+          "explanationUz": "Yakka tog‘ cho‘qqilari nomi odatda artiklsiz ishlatiladi."
+        },
+        {
+          "question": "Complete: Could you pass me ___ salt on the table?",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "the",
+          "explanationUz": "On the table bilan qaysi tuz nazarda tutilgani aniq."
+        },
+        {
+          "question": "Which is correct?",
+          "options": [
+            "The information is useful in general.",
+            "Information is useful in general.",
+            "An information is useful.",
+            "A information is useful."
+          ],
+          "answer": "Information is useful in general.",
+          "explanationUz": "Information sanalmaydigan ot; umumiy ma’noda artiklsiz keladi."
+        },
+        {
+          "question": "Complete: ___ moon reflects sunlight.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "No article"
+          ],
+          "answer": "The",
+          "explanationUz": "Moon yagona obyekt sifatida the bilan keladi."
+        },
+        {
+          "question": "Choose the correct sentence. (qo‘shimcha mashq 13)",
+          "options": [
+            "I play the football every day.",
+            "I play football every day.",
+            "I play a football every day (sport).",
+            "I play an football every day."
+          ],
+          "answer": "I play football every day.",
+          "explanationUz": "Sport nomlari play bilan umumiy ma’noda artiklsiz ishlatiladi."
+        },
+        {
+          "question": "Complete: She is ___ tallest student in the class.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "the",
+          "explanationUz": "Tallest superlativ shakli oldidan the keladi."
+        },
+        {
+          "question": "Choose the correct phrase. (qo‘shimcha mashq 15)",
+          "options": [
+            "the Lake Victoria",
+            "Lake Victoria",
+            "a Lake Victoria",
+            "an Lake Victoria"
+          ],
+          "answer": "Lake Victoria",
+          "explanationUz": "Yakka ko‘l nomlari odatda artiklsiz ishlatiladi."
         }
       ]
     },
@@ -1504,6 +1834,171 @@
           ],
           "answer": "men",
           "explanationUz": "Man → men — irregular plural."
+        },
+        {
+          "question": "Choose the plural of 'watch'.",
+          "options": [
+            "watchs",
+            "watchies",
+            "watches",
+            "watch"
+          ],
+          "answer": "watches",
+          "explanationUz": "-ch bilan tugagan otlarga ko‘plikda odatda -es qo‘shiladi."
+        },
+        {
+          "question": "What is the plural of 'woman'?",
+          "options": [
+            "womans",
+            "women",
+            "womens",
+            "womanes"
+          ],
+          "answer": "women",
+          "explanationUz": "Woman → women — irregular plural."
+        },
+        {
+          "question": "Complete: There are five ___ in the box.",
+          "options": [
+            "knife",
+            "knifes",
+            "knives",
+            "knifees"
+          ],
+          "answer": "knives",
+          "explanationUz": "Ko‘p -f/-fe bilan tugagan otlarda f → v va -es qo‘shiladi."
+        },
+        {
+          "question": "Choose the plural of 'bus'.",
+          "options": [
+            "buss",
+            "buses",
+            "busies",
+            "bus"
+          ],
+          "answer": "buses",
+          "explanationUz": "-s bilan tugagan bus so‘ziga -es qo‘shiladi."
+        },
+        {
+          "question": "Complete: Two ___ are waiting outside.",
+          "options": [
+            "person",
+            "persons only",
+            "people",
+            "peoples"
+          ],
+          "answer": "people",
+          "explanationUz": "People — person so‘zining odatiy ko‘plik shakli."
+        },
+        {
+          "question": "Choose the correct sentence. (qo‘shimcha mashq 6)",
+          "options": [
+            "Three mouse are here.",
+            "Three mice are here.",
+            "Three mouses are here.",
+            "Three mices are here."
+          ],
+          "answer": "Three mice are here.",
+          "explanationUz": "Mouse ning irregular plural shakli mice."
+        },
+        {
+          "question": "What is the plural of 'baby'?",
+          "options": [
+            "babys",
+            "babyes",
+            "babies",
+            "babys'"
+          ],
+          "answer": "babies",
+          "explanationUz": "Undosh + y bilan tugagan otlarda y → ies."
+        },
+        {
+          "question": "Complete: The ___ are playing in the garden.",
+          "options": [
+            "child",
+            "childs",
+            "children",
+            "childrens"
+          ],
+          "answer": "children",
+          "explanationUz": "Child ning ko‘plik shakli children."
+        },
+        {
+          "question": "Choose the plural of 'leaf'.",
+          "options": [
+            "leafs",
+            "leaves",
+            "leafes",
+            "leavs"
+          ],
+          "answer": "leaves",
+          "explanationUz": "Leaf ko‘plikda leaves bo‘ladi."
+        },
+        {
+          "question": "Which noun has the same singular and plural form?",
+          "options": [
+            "book",
+            "sheep",
+            "city",
+            "bus"
+          ],
+          "answer": "sheep",
+          "explanationUz": "Sheep birlik va ko‘plikda bir xil shaklda qoladi."
+        },
+        {
+          "question": "Complete: I bought two ___ of bread.",
+          "options": [
+            "loaf",
+            "loafs",
+            "loaves",
+            "loafes"
+          ],
+          "answer": "loaves",
+          "explanationUz": "Loaf ning ko‘plik shakli loaves."
+        },
+        {
+          "question": "Choose the correct sentence. (qo‘shimcha mashq 12)",
+          "options": [
+            "The men is outside.",
+            "The men are outside.",
+            "The mans are outside.",
+            "The mens is outside."
+          ],
+          "answer": "The men are outside.",
+          "explanationUz": "Men ko‘plik, shuning uchun are ishlatiladi."
+        },
+        {
+          "question": "What is the plural of 'tomato'?",
+          "options": [
+            "tomatos",
+            "tomatoes",
+            "tomatoies",
+            "tomato"
+          ],
+          "answer": "tomatoes",
+          "explanationUz": "Tomato odatda ko‘plikda -es oladi."
+        },
+        {
+          "question": "Complete: There are several ___ in the city.",
+          "options": [
+            "church",
+            "churchs",
+            "churches",
+            "churchies"
+          ],
+          "answer": "churches",
+          "explanationUz": "-ch bilan tugagan church so‘ziga -es qo‘shiladi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "much books",
+            "many books",
+            "many book",
+            "much bookes"
+          ],
+          "answer": "many books",
+          "explanationUz": "Books sanaladigan ko‘plik ot, many bilan ishlatiladi."
         }
       ]
     },
@@ -1589,6 +2084,171 @@
           ],
           "answer": "that — far singular",
           "explanationUz": "That uzoqdagi birlik uchun ishlatiladi."
+        },
+        {
+          "question": "Complete: ___ shoes here are mine.",
+          "options": [
+            "This",
+            "That",
+            "These",
+            "It"
+          ],
+          "answer": "These",
+          "explanationUz": "Shoes ko‘plik va yaqin, shuning uchun these."
+        },
+        {
+          "question": "Choose the demonstrative for one distant object.",
+          "options": [
+            "this",
+            "these",
+            "that",
+            "those"
+          ],
+          "answer": "that",
+          "explanationUz": "That uzoqdagi birlik narsa uchun ishlatiladi."
+        },
+        {
+          "question": "Complete: ___ buildings over there are very tall.",
+          "options": [
+            "This",
+            "That",
+            "These",
+            "Those"
+          ],
+          "answer": "Those",
+          "explanationUz": "Buildings ko‘plik va uzoqda, shuning uchun those."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "These is my keys.",
+            "This are my keys.",
+            "These are my keys.",
+            "Those is my keys."
+          ],
+          "answer": "These are my keys.",
+          "explanationUz": "These ko‘plik bo‘lgani uchun are ishlatiladi."
+        },
+        {
+          "question": "Complete: What is ___ in your hand?",
+          "options": [
+            "those",
+            "these",
+            "that",
+            "this"
+          ],
+          "answer": "this",
+          "explanationUz": "Gapiruvchining qo‘lida turgan yaqin birlik narsa uchun this."
+        },
+        {
+          "question": "Which pair refers to near plural things?",
+          "options": [
+            "this / that",
+            "these / those",
+            "that / this",
+            "it / they"
+          ],
+          "answer": "these / those",
+          "explanationUz": "These yaqin ko‘plik, those uzoq ko‘plik uchun."
+        },
+        {
+          "question": "Complete: ___ is my house across the street.",
+          "options": [
+            "These",
+            "Those",
+            "That",
+            "This"
+          ],
+          "answer": "That",
+          "explanationUz": "Across the street uzoqdagi bitta uyni anglatadi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "this apples",
+            "these apples",
+            "those apple",
+            "that apples"
+          ],
+          "answer": "these apples",
+          "explanationUz": "These ko‘plikdagi apples bilan mos keladi."
+        },
+        {
+          "question": "Complete: ___ are the books I mentioned.",
+          "options": [
+            "This",
+            "That",
+            "These",
+            "It"
+          ],
+          "answer": "These",
+          "explanationUz": "Books ko‘plik, yaqin joyda deb ko‘rsatilgan."
+        },
+        {
+          "question": "Choose the correct question about one nearby item.",
+          "options": [
+            "What are this?",
+            "What is this?",
+            "What is these?",
+            "What are that?"
+          ],
+          "answer": "What is this?",
+          "explanationUz": "This birlik, shuning uchun is bilan ishlatiladi."
+        },
+        {
+          "question": "Complete: I don't know ___ people over there.",
+          "options": [
+            "this",
+            "these",
+            "that",
+            "those"
+          ],
+          "answer": "those",
+          "explanationUz": "Over there uzoqdagi ko‘plik odamlarni bildiradi."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "That are my bags.",
+            "Those are my bags.",
+            "Those is my bags.",
+            "These is my bag."
+          ],
+          "answer": "Those are my bags.",
+          "explanationUz": "Those ko‘plik, shuning uchun are."
+        },
+        {
+          "question": "Complete: ___ flower in my hand smells lovely.",
+          "options": [
+            "Those",
+            "These",
+            "This",
+            "That"
+          ],
+          "answer": "This",
+          "explanationUz": "My hand yaqinlikni bildiradi; flower birlik."
+        },
+        {
+          "question": "Choose the correct demonstrative: ___ stars in the distance are bright.",
+          "options": [
+            "This",
+            "That",
+            "These",
+            "Those"
+          ],
+          "answer": "Those",
+          "explanationUz": "Stars ko‘plik va uzoqda."
+        },
+        {
+          "question": "Complete: Are ___ your glasses here?",
+          "options": [
+            "this",
+            "that",
+            "these",
+            "it"
+          ],
+          "answer": "these",
+          "explanationUz": "Glasses ko‘plik va yaqin deb ko‘rsatilgan."
         }
       ]
     },
@@ -1674,6 +2334,171 @@
           ],
           "answer": "Are there",
           "explanationUz": "Students ko‘plik, savolda are there ishlatiladi."
+        },
+        {
+          "question": "Complete: ___ a supermarket near my house.",
+          "options": [
+            "There are",
+            "There is",
+            "It are",
+            "They is"
+          ],
+          "answer": "There is",
+          "explanationUz": "A supermarket birlik, shuning uchun there is."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "There are some water.",
+            "There is some water.",
+            "There be some water.",
+            "There have some water."
+          ],
+          "answer": "There is some water.",
+          "explanationUz": "Water sanalmaydigan ot, there is bilan keladi."
+        },
+        {
+          "question": "Make a question: There are two parks nearby.",
+          "options": [
+            "Is there two parks nearby?",
+            "Are there two parks nearby?",
+            "Do there two parks nearby?",
+            "There are two parks nearby?"
+          ],
+          "answer": "Are there two parks nearby?",
+          "explanationUz": "Ko‘plikdagi parks bilan Are there savol shakli ishlatiladi."
+        },
+        {
+          "question": "Complete the negative: ___ any chairs in the room.",
+          "options": [
+            "There isn't",
+            "There aren't",
+            "There don't",
+            "It aren't"
+          ],
+          "answer": "There aren't",
+          "explanationUz": "Chairs ko‘plik, inkor shakli there aren't."
+        },
+        {
+          "question": "Complete: ___ an old photo in this album.",
+          "options": [
+            "There are",
+            "There is",
+            "There have",
+            "They is"
+          ],
+          "answer": "There is",
+          "explanationUz": "An old photo birlik, shuning uchun there is."
+        },
+        {
+          "question": "Choose the correct short answer: 'Is there a bank nearby?'",
+          "options": [
+            "Yes, there are.",
+            "Yes, there is.",
+            "Yes, it are.",
+            "Yes, there do."
+          ],
+          "answer": "Yes, there is.",
+          "explanationUz": "Is there savoliga there is bilan javob beriladi."
+        },
+        {
+          "question": "Complete: How many students ___ in your class?",
+          "options": [
+            "there is",
+            "there are",
+            "is there",
+            "are there"
+          ],
+          "answer": "are there",
+          "explanationUz": "How many bilan ko‘plikdagi students uchun are there ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence. (qo‘shimcha mashq 8)",
+          "options": [
+            "There is three bottles on the shelf.",
+            "There are three bottles on the shelf.",
+            "There be three bottles on the shelf.",
+            "There have three bottles on the shelf."
+          ],
+          "answer": "There are three bottles on the shelf.",
+          "explanationUz": "Three bottles ko‘plik, shuning uchun there are."
+        },
+        {
+          "question": "Complete: ___ much traffic today.",
+          "options": [
+            "There are",
+            "There is",
+            "There have",
+            "They are"
+          ],
+          "answer": "There is",
+          "explanationUz": "Traffic sanalmaydigan ot sifatida there is bilan keladi."
+        },
+        {
+          "question": "Make a question: There is a problem.",
+          "options": [
+            "Are there a problem?",
+            "Is there a problem?",
+            "Does there a problem?",
+            "There is a problem?"
+          ],
+          "answer": "Is there a problem?",
+          "explanationUz": "There is savolida is boshiga chiqadi."
+        },
+        {
+          "question": "Complete: There ___ any milk left.",
+          "options": [
+            "isn't",
+            "aren't",
+            "don't",
+            "not is"
+          ],
+          "answer": "isn't",
+          "explanationUz": "Milk sanalmaydigan ot; there isn't ishlatiladi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "There are a little rice.",
+            "There is a little rice.",
+            "There is a few rice.",
+            "There are much rice."
+          ],
+          "answer": "There is a little rice.",
+          "explanationUz": "Rice sanalmaydi, a little bilan there is ishlatiladi."
+        },
+        {
+          "question": "Complete: ___ two bathrooms upstairs.",
+          "options": [
+            "There is",
+            "There are",
+            "It is",
+            "They is"
+          ],
+          "answer": "There are",
+          "explanationUz": "Two bathrooms ko‘plik, shuning uchun there are."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Are there any messages for me?",
+            "Is there any messages for me?",
+            "Do there any messages for me?",
+            "There are any messages for me?"
+          ],
+          "answer": "Are there any messages for me?",
+          "explanationUz": "Messages ko‘plik, savol shakli are there."
+        },
+        {
+          "question": "Complete: ___ no buses after midnight.",
+          "options": [
+            "There is",
+            "There are",
+            "It is",
+            "They is"
+          ],
+          "answer": "There are",
+          "explanationUz": "Buses ko‘plik, shuning uchun there are no buses."
         }
       ]
     },
