@@ -13916,6 +13916,193 @@
           ],
           "answer": "I have been working since 9.",
           "explanationUz": "Have been + verb-ing; since + start time."
+        },
+        {
+          "question": "We ___ waiting here since lunchtime.",
+          "options": [
+            "have been",
+            "has been",
+            "are been",
+            "had being"
+          ],
+          "answer": "have been",
+          "explanationUz": "We bilan have been + -ing ishlatiladi."
+        },
+        {
+          "question": "How long ___ he been learning English?",
+          "options": [
+            "has",
+            "have",
+            "is",
+            "did"
+          ],
+          "answer": "has",
+          "explanationUz": "He bilan has been ishlatiladi."
+        },
+        {
+          "question": "It has been ___ all morning.",
+          "options": [
+            "raining",
+            "rain",
+            "rained",
+            "rains"
+          ],
+          "answer": "raining",
+          "explanationUz": "Has been dan keyin fe'lga -ing qo‘shiladi."
+        },
+        {
+          "question": "They have been playing football ___ two hours.",
+          "options": [
+            "for",
+            "since",
+            "during",
+            "from"
+          ],
+          "answer": "for",
+          "explanationUz": "For davomiy vaqt miqdori bilan keladi."
+        },
+        {
+          "question": "I am tired because I ___ all day.",
+          "options": [
+            "have been working",
+            "has been work",
+            "am been working",
+            "have working"
+          ],
+          "answer": "have been working",
+          "explanationUz": "Kun bo‘yi davom etgan faoliyat: have been working."
+        },
+        {
+          "question": "She ___ not been sleeping well recently.",
+          "options": [
+            "has",
+            "have",
+            "is",
+            "does"
+          ],
+          "answer": "has",
+          "explanationUz": "She bilan has not been + -ing."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Have you been waiting long?",
+            "Do you been waiting long?",
+            "Has you been waiting long?",
+            "Have you waiting long?"
+          ],
+          "answer": "Have you been waiting long?",
+          "explanationUz": "Have + subject + been + -ing."
+        },
+        {
+          "question": "The children ___ in the garden since 10 o'clock.",
+          "options": [
+            "have been playing",
+            "has been playing",
+            "are been playing",
+            "have playing"
+          ],
+          "answer": "have been playing",
+          "explanationUz": "Children ko‘plik; have been playing."
+        },
+        {
+          "question": "He has been studying ___ three hours.",
+          "options": [
+            "for",
+            "since",
+            "ago",
+            "by"
+          ],
+          "answer": "for",
+          "explanationUz": "Three hours — vaqt davomiyligi."
+        },
+        {
+          "question": "We have been living here ___ 2021.",
+          "options": [
+            "since",
+            "for",
+            "during",
+            "ago"
+          ],
+          "answer": "since",
+          "explanationUz": "2021 — boshlanish nuqtasi."
+        },
+        {
+          "question": "Why are your clothes wet? ___ you been running?",
+          "options": [
+            "Have",
+            "Has",
+            "Do",
+            "Are"
+          ],
+          "answer": "Have",
+          "explanationUz": "Savol qolipi Have + you + been + -ing."
+        },
+        {
+          "question": "My eyes hurt because I ___ at the screen for too long.",
+          "options": [
+            "have been looking",
+            "has been look",
+            "am been looking",
+            "have look"
+          ],
+          "answer": "have been looking",
+          "explanationUz": "Uzoq davom etgan harakat Present Perfect Continuous bilan."
+        },
+        {
+          "question": "Which form completes the sentence? “She has been ___ for the bus.”",
+          "options": [
+            "waiting",
+            "wait",
+            "waited",
+            "waits"
+          ],
+          "answer": "waiting",
+          "explanationUz": "Been dan keyin -ing shakli."
+        },
+        {
+          "question": "It ___ snowing since early morning.",
+          "options": [
+            "has been",
+            "have been",
+            "is been",
+            "was been"
+          ],
+          "answer": "has been",
+          "explanationUz": "It bilan has been."
+        },
+        {
+          "question": "They ___ not been practising enough lately.",
+          "options": [
+            "have",
+            "has",
+            "are",
+            "did"
+          ],
+          "answer": "have",
+          "explanationUz": "They bilan have not been practising."
+        },
+        {
+          "question": "Present Perfect Continuous mainly emphasises ___.",
+          "options": [
+            "the duration or ongoing nature of an activity",
+            "only a finished past date",
+            "a future arrangement",
+            "a permanent state"
+          ],
+          "answer": "the duration or ongoing nature of an activity",
+          "explanationUz": "Bu zamon davomiylik yoki jarayonni ta'kidlaydi."
+        },
+        {
+          "question": "I ___ been trying to contact you all afternoon.",
+          "options": [
+            "have",
+            "has",
+            "am",
+            "did"
+          ],
+          "answer": "have",
+          "explanationUz": "I bilan have been trying."
         }
       ]
     },
@@ -13979,6 +14166,193 @@
           ],
           "answer": "had gone",
           "explanationUz": "Go ning V3 shakli gone."
+        },
+        {
+          "question": "When I got to the station, the train ___.",
+          "options": [
+            "had left",
+            "has left",
+            "leaves",
+            "was leave"
+          ],
+          "answer": "had left",
+          "explanationUz": "Poyezd kelishimdan oldin ketgan: Past Perfect."
+        },
+        {
+          "question": "She was nervous because she ___ before.",
+          "options": [
+            "had never flown",
+            "never flies",
+            "has never flew",
+            "never flying"
+          ],
+          "answer": "had never flown",
+          "explanationUz": "O‘tmishdagi boshqa hodisadan oldingi tajriba: had + V3."
+        },
+        {
+          "question": "After they ___ dinner, they went for a walk.",
+          "options": [
+            "had eaten",
+            "have eaten",
+            "eat",
+            "were eating"
+          ],
+          "answer": "had eaten",
+          "explanationUz": "Avval ovqatlangan, keyin sayr qilgan."
+        },
+        {
+          "question": "I couldn't enter because I ___ my key.",
+          "options": [
+            "had forgotten",
+            "have forgotten",
+            "forget",
+            "was forget"
+          ],
+          "answer": "had forgotten",
+          "explanationUz": "Kalitni unutish kirishga urinishdan oldin bo‘lgan."
+        },
+        {
+          "question": "By 2010, he ___ three novels.",
+          "options": [
+            "had written",
+            "has written",
+            "writes",
+            "is writing"
+          ],
+          "answer": "had written",
+          "explanationUz": "By 2010 — o‘tmishdagi muddatgacha bajarilgan ish."
+        },
+        {
+          "question": "Choose the correct Past Perfect form.",
+          "options": [
+            "They had finished.",
+            "They have finish.",
+            "They had finishing.",
+            "They has finished."
+          ],
+          "answer": "They had finished.",
+          "explanationUz": "Past Perfect: had + V3."
+        },
+        {
+          "question": "The match had already ___ when we turned on the television.",
+          "options": [
+            "started",
+            "start",
+            "starting",
+            "starts"
+          ],
+          "answer": "started",
+          "explanationUz": "Had dan keyin V3: started."
+        },
+        {
+          "question": "She didn't recognise him because he ___ a lot.",
+          "options": [
+            "had changed",
+            "has change",
+            "changes",
+            "was change"
+          ],
+          "answer": "had changed",
+          "explanationUz": "O‘zgarish tanimaslikdan oldin sodir bo‘lgan."
+        },
+        {
+          "question": "By the time the teacher arrived, the students ___ the task.",
+          "options": [
+            "had completed",
+            "have complete",
+            "completing",
+            "completes"
+          ],
+          "answer": "had completed",
+          "explanationUz": "Teacher kelishidan oldin vazifa tugatilgan."
+        },
+        {
+          "question": "I realised that I ___ the wrong bus.",
+          "options": [
+            "had taken",
+            "have take",
+            "take",
+            "was taking yesterday"
+          ],
+          "answer": "had taken",
+          "explanationUz": "Noto‘g‘ri avtobusga chiqish anglashdan oldin bo‘lgan."
+        },
+        {
+          "question": "Had you ___ that book before the lesson?",
+          "options": [
+            "read",
+            "reading",
+            "reads",
+            "reader"
+          ],
+          "answer": "read",
+          "explanationUz": "Had + V3; read yozilishi o‘zgarmaydi."
+        },
+        {
+          "question": "He was hungry because he ___ breakfast.",
+          "options": [
+            "hadn't eaten",
+            "hasn't eat",
+            "doesn't ate",
+            "not eating"
+          ],
+          "answer": "hadn't eaten",
+          "explanationUz": "Och qolishdan oldin nonushta qilmagan edi."
+        },
+        {
+          "question": "When we arrived, the concert ___ already ___.",
+          "options": [
+            "had / begun",
+            "has / began",
+            "did / begin",
+            "was / begin"
+          ],
+          "answer": "had / begun",
+          "explanationUz": "Past Perfect: had + begun."
+        },
+        {
+          "question": "They ___ never seen the sea before their holiday.",
+          "options": [
+            "had",
+            "have",
+            "were",
+            "did"
+          ],
+          "answer": "had",
+          "explanationUz": "O‘tmishdagi ta'tildan oldingi tajriba."
+        },
+        {
+          "question": "Which event happened first? “I had locked the door before I left.”",
+          "options": [
+            "locking the door",
+            "leaving",
+            "both at the same time",
+            "neither event"
+          ],
+          "answer": "locking the door",
+          "explanationUz": "Had locked birinchi, left keyin sodir bo‘lgan."
+        },
+        {
+          "question": "After he had checked the map, he ___ the journey.",
+          "options": [
+            "started",
+            "had start",
+            "has started",
+            "starting"
+          ],
+          "answer": "started",
+          "explanationUz": "Past Perfectdan keyingi asosiy o‘tgan hodisa Past Simple bilan."
+        },
+        {
+          "question": "The shop had closed before we ___ there.",
+          "options": [
+            "arrived",
+            "had arrive",
+            "arrive",
+            "have arrived"
+          ],
+          "answer": "arrived",
+          "explanationUz": "Oldin yopilgan; keyin biz yetib kelganmiz."
         }
       ]
     },
@@ -14042,6 +14416,193 @@
           ],
           "answer": "a past habit that changed",
           "explanationUz": "Used to oldingi odatni bildiradi."
+        },
+        {
+          "question": "My family ___ live in a small village, but now we live in a city.",
+          "options": [
+            "used to",
+            "use to",
+            "are used to",
+            "using to"
+          ],
+          "answer": "used to",
+          "explanationUz": "Used to o‘tmishdagi odat yoki holatni bildiradi."
+        },
+        {
+          "question": "There ___ be a cinema here, but it closed years ago.",
+          "options": [
+            "used to",
+            "use to",
+            "was use to",
+            "using to"
+          ],
+          "answer": "used to",
+          "explanationUz": "There used to be — ilgari mavjud bo‘lgan."
+        },
+        {
+          "question": "He didn't ___ like vegetables when he was young.",
+          "options": [
+            "use to",
+            "used to",
+            "using to",
+            "uses to"
+          ],
+          "answer": "use to",
+          "explanationUz": "Didn't dan keyin use to, -d siz."
+        },
+        {
+          "question": "I ___ play chess every weekend at school.",
+          "options": [
+            "used to",
+            "use to",
+            "am used to",
+            "using to"
+          ],
+          "answer": "used to",
+          "explanationUz": "O‘tmishda takrorlangan odat."
+        },
+        {
+          "question": "Did they ___ visit their grandparents every summer?",
+          "options": [
+            "use to",
+            "used to",
+            "uses to",
+            "using to"
+          ],
+          "answer": "use to",
+          "explanationUz": "Did bilan use to ishlatiladi."
+        },
+        {
+          "question": "She used to ___ long hair.",
+          "options": [
+            "have",
+            "had",
+            "having",
+            "has"
+          ],
+          "answer": "have",
+          "explanationUz": "Used to dan keyin fe'lning asosiy shakli."
+        },
+        {
+          "question": "Which sentence describes a past state that is no longer true?",
+          "options": [
+            "I used to be shy.",
+            "I am shy now.",
+            "I will be shy.",
+            "I am being shy today."
+          ],
+          "answer": "I used to be shy.",
+          "explanationUz": "Used to o‘tmishdagi, hozir o‘zgargan holatni bildiradi."
+        },
+        {
+          "question": "We ___ go camping near the lake every summer.",
+          "options": [
+            "used to",
+            "use to",
+            "are used to",
+            "uses to"
+          ],
+          "answer": "used to",
+          "explanationUz": "We bilan used to."
+        },
+        {
+          "question": "My uncle used to ___ a red car.",
+          "options": [
+            "own",
+            "owned",
+            "owning",
+            "owns"
+          ],
+          "answer": "own",
+          "explanationUz": "Used to + bare infinitive."
+        },
+        {
+          "question": "There didn't ___ be so many cars on this road.",
+          "options": [
+            "use to",
+            "used to",
+            "uses to",
+            "using to"
+          ],
+          "answer": "use to",
+          "explanationUz": "Inkor shaklida didn't use to."
+        },
+        {
+          "question": "I ___ watch cartoons before school when I was little.",
+          "options": [
+            "used to",
+            "use to",
+            "am used to",
+            "using to"
+          ],
+          "answer": "used to",
+          "explanationUz": "Bolalikdagi takroriy odat."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Did you use to wear glasses?",
+            "Did you used to wear glasses?",
+            "Do you used to wear glasses?",
+            "Were you use to wear glasses?"
+          ],
+          "answer": "Did you use to wear glasses?",
+          "explanationUz": "Did dan keyin use to ishlatiladi."
+        },
+        {
+          "question": "She didn't use to ___ coffee, but now she drinks it daily.",
+          "options": [
+            "drink",
+            "drank",
+            "drinking",
+            "drinks"
+          ],
+          "answer": "drink",
+          "explanationUz": "Didn't use to + asosiy fe'l."
+        },
+        {
+          "question": "Which meaning does “used to” express?",
+          "options": [
+            "A repeated past habit or past state",
+            "A current action in progress",
+            "A future prediction",
+            "An action happening at this moment"
+          ],
+          "answer": "A repeated past habit or past state",
+          "explanationUz": "Used to o‘tmishdagi odat yoki holatni bildiradi."
+        },
+        {
+          "question": "When we lived by the sea, we used to ___ every morning.",
+          "options": [
+            "swim",
+            "swam",
+            "swimming",
+            "swims"
+          ],
+          "answer": "swim",
+          "explanationUz": "Used to dan keyin swim asosiy shaklda keladi."
+        },
+        {
+          "question": "He used to ___ very early, but now he gets up at eight.",
+          "options": [
+            "wake up",
+            "woke up",
+            "waking up",
+            "wakes up"
+          ],
+          "answer": "wake up",
+          "explanationUz": "Used to + wake up."
+        },
+        {
+          "question": "I never used to ___ spicy food.",
+          "options": [
+            "eat",
+            "ate",
+            "eating",
+            "eats"
+          ],
+          "answer": "eat",
+          "explanationUz": "Used to dan keyin asosiy fe'l eat."
         }
       ]
     },
@@ -14105,6 +14666,193 @@
           ],
           "answer": "I used to know him when I was five.",
           "explanationUz": "Know holat fe’li; used to tabiiyroq."
+        },
+        {
+          "question": "Every winter, our family ___ visit my grandparents in the mountains.",
+          "options": [
+            "would",
+            "would to",
+            "will to",
+            "are"
+          ],
+          "answer": "would",
+          "explanationUz": "Would + asosiy fe'l o‘tmishdagi takroriy harakatni bildiradi."
+        },
+        {
+          "question": "When she was a child, she would ___ stories before bed.",
+          "options": [
+            "read",
+            "reading",
+            "reads",
+            "to read"
+          ],
+          "answer": "read",
+          "explanationUz": "Would dan keyin fe'lning asosiy shakli."
+        },
+        {
+          "question": "On Sundays, we ___ walk along the river.",
+          "options": [
+            "would",
+            "would to",
+            "are",
+            "have"
+          ],
+          "answer": "would",
+          "explanationUz": "Would walk takroriy o‘tmish odati."
+        },
+        {
+          "question": "My father would ___ us funny stories after dinner.",
+          "options": [
+            "tell",
+            "told",
+            "telling",
+            "tells"
+          ],
+          "answer": "tell",
+          "explanationUz": "Would + tell."
+        },
+        {
+          "question": "Which verb form follows “would” in past-habit use?",
+          "options": [
+            "Base form",
+            "Past simple",
+            "Verb-ing",
+            "Past participle"
+          ],
+          "answer": "Base form",
+          "explanationUz": "Would dan keyin asosiy fe'l keladi."
+        },
+        {
+          "question": "When the weather was warm, they would ___ outside for hours.",
+          "options": [
+            "play",
+            "played",
+            "playing",
+            "plays"
+          ],
+          "answer": "play",
+          "explanationUz": "Would + play."
+        },
+        {
+          "question": "Every summer evening, the neighbours would ___ together.",
+          "options": [
+            "sit",
+            "sat",
+            "sitting",
+            "sits"
+          ],
+          "answer": "sit",
+          "explanationUz": "Takroriy o‘tmish harakati: would sit."
+        },
+        {
+          "question": "As students, we would ___ the library after class.",
+          "options": [
+            "visit",
+            "visited",
+            "visiting",
+            "visits"
+          ],
+          "answer": "visit",
+          "explanationUz": "Would dan keyin visit."
+        },
+        {
+          "question": "My grandmother would always ___ fresh bread on Fridays.",
+          "options": [
+            "bake",
+            "baked",
+            "baking",
+            "bakes"
+          ],
+          "answer": "bake",
+          "explanationUz": "Would bake — muntazam takrorlangan ish."
+        },
+        {
+          "question": "Which sentence describes a repeated past action?",
+          "options": [
+            "We would cycle to school every day.",
+            "We are cycling now.",
+            "We will cycle tomorrow.",
+            "We have cycled once."
+          ],
+          "answer": "We would cycle to school every day.",
+          "explanationUz": "Every day bilan would takroriy o‘tmish odatini bildiradi."
+        },
+        {
+          "question": "During the holidays, I would ___ my cousins.",
+          "options": [
+            "meet",
+            "met",
+            "meeting",
+            "meets"
+          ],
+          "answer": "meet",
+          "explanationUz": "Would + meet."
+        },
+        {
+          "question": "He would often ___ chess with his grandfather.",
+          "options": [
+            "play",
+            "played",
+            "playing",
+            "plays"
+          ],
+          "answer": "play",
+          "explanationUz": "Often takroriy harakatni ko‘rsatadi."
+        },
+        {
+          "question": "When we visited them, they would ___ us tea.",
+          "options": [
+            "offer",
+            "offered",
+            "offering",
+            "offers"
+          ],
+          "answer": "offer",
+          "explanationUz": "Would dan keyin offer."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "Every night, Dad would read us a story.",
+            "Every night, Dad would reads us a story.",
+            "Every night, Dad would to read us a story.",
+            "Every night, Dad would reading us a story."
+          ],
+          "answer": "Every night, Dad would read us a story.",
+          "explanationUz": "Would + read asosiy shaklda."
+        },
+        {
+          "question": "As a child, I would ___ my bike in the park after school.",
+          "options": [
+            "ride",
+            "rode",
+            "riding",
+            "rides"
+          ],
+          "answer": "ride",
+          "explanationUz": "Would ride takroriy o‘tmish harakati."
+        },
+        {
+          "question": "When the shop was open late, we would ___ there after work.",
+          "options": [
+            "go",
+            "went",
+            "going",
+            "goes"
+          ],
+          "answer": "go",
+          "explanationUz": "Would + go."
+        },
+        {
+          "question": "On rainy days, the children would ___ board games indoors.",
+          "options": [
+            "play",
+            "played",
+            "playing",
+            "plays"
+          ],
+          "answer": "play",
+          "explanationUz": "Would play — o‘tmishdagi takroriy odat."
         }
       ]
     },
@@ -14168,6 +14916,193 @@
           ],
           "answer": "an action in progress at a future time",
           "explanationUz": "Kelajakdagi jarayon."
+        },
+        {
+          "question": "This time tomorrow, we ___ flying to Paris.",
+          "options": [
+            "will be",
+            "will",
+            "are",
+            "have been"
+          ],
+          "answer": "will be",
+          "explanationUz": "Future Continuous: will be + V-ing."
+        },
+        {
+          "question": "At 8 p.m. tonight, she ___ dinner with her family.",
+          "options": [
+            "will be having",
+            "will have",
+            "has",
+            "is have"
+          ],
+          "answer": "will be having",
+          "explanationUz": "Aniq kelajak vaqtida davom etayotgan ish."
+        },
+        {
+          "question": "Don't call at noon; I ___ an exam then.",
+          "options": [
+            "will be taking",
+            "will take yesterday",
+            "am take",
+            "have taken"
+          ],
+          "answer": "will be taking",
+          "explanationUz": "At noon kelajakdagi jarayonni ko‘rsatadi."
+        },
+        {
+          "question": "They ___ working at this time next Monday.",
+          "options": [
+            "will be",
+            "will",
+            "are be",
+            "have"
+          ],
+          "answer": "will be",
+          "explanationUz": "They bilan will be + working."
+        },
+        {
+          "question": "What ___ you be doing at 7 tomorrow evening?",
+          "options": [
+            "will",
+            "do",
+            "are",
+            "have"
+          ],
+          "answer": "will",
+          "explanationUz": "Future Continuous savolida will egadan oldin keladi."
+        },
+        {
+          "question": "At midnight, most people ___ sleeping.",
+          "options": [
+            "will be",
+            "will",
+            "are",
+            "have"
+          ],
+          "answer": "will be",
+          "explanationUz": "Kelajakdagi aniq vaqtda davom etadigan holat."
+        },
+        {
+          "question": "I ___ using the car tomorrow morning, so you can take it in the afternoon.",
+          "options": [
+            "won't be",
+            "don't be",
+            "am not",
+            "haven't"
+          ],
+          "answer": "won't be",
+          "explanationUz": "Won't be + V-ing inkor shakli."
+        },
+        {
+          "question": "This time next week, he ___ staying with his cousins.",
+          "options": [
+            "will be",
+            "will",
+            "is",
+            "has"
+          ],
+          "answer": "will be",
+          "explanationUz": "Future Continuous: will be staying."
+        },
+        {
+          "question": "At 10 a.m. tomorrow, the students ___ their final test.",
+          "options": [
+            "will be writing",
+            "will writing",
+            "are write",
+            "have wrote"
+          ],
+          "answer": "will be writing",
+          "explanationUz": "Kelajakdagi aniq vaqtda jarayon davom etadi."
+        },
+        {
+          "question": "___ she be travelling at this time tomorrow?",
+          "options": [
+            "Will",
+            "Does",
+            "Is",
+            "Has"
+          ],
+          "answer": "Will",
+          "explanationUz": "Savol qolipi: Will + subject + be + V-ing."
+        },
+        {
+          "question": "At 6 tonight, we ___ watching the match.",
+          "options": [
+            "will be",
+            "will",
+            "are",
+            "have"
+          ],
+          "answer": "will be",
+          "explanationUz": "We will be watching."
+        },
+        {
+          "question": "Please be quiet at 9; the baby ___ sleeping.",
+          "options": [
+            "will be",
+            "will",
+            "is be",
+            "has"
+          ],
+          "answer": "will be",
+          "explanationUz": "Kelajakdagi aniq vaqtda davom etayotgan holat."
+        },
+        {
+          "question": "Which sentence uses Future Continuous correctly?",
+          "options": [
+            "I will be working at 5 p.m.",
+            "I will working at 5 p.m.",
+            "I will be work at 5 p.m.",
+            "I am will be working at 5 p.m."
+          ],
+          "answer": "I will be working at 5 p.m.",
+          "explanationUz": "Will be + verb-ing."
+        },
+        {
+          "question": "They won't ___ waiting for us at the station.",
+          "options": [
+            "be",
+            "been",
+            "being",
+            "are"
+          ],
+          "answer": "be",
+          "explanationUz": "Won't dan keyin be + V-ing."
+        },
+        {
+          "question": "At this time tomorrow, I ___ sitting on the train.",
+          "options": [
+            "will be",
+            "will",
+            "am",
+            "have"
+          ],
+          "answer": "will be",
+          "explanationUz": "Future Continuous kelajakdagi jarayonni ifodalaydi."
+        },
+        {
+          "question": "What time ___ they be arriving tomorrow?",
+          "options": [
+            "will",
+            "do",
+            "are",
+            "have"
+          ],
+          "answer": "will",
+          "explanationUz": "Future Continuous savolida will ishlatiladi."
+        },
+        {
+          "question": "At 3 p.m. next Friday, the team ___ practising for the final.",
+          "options": [
+            "will be",
+            "will",
+            "is",
+            "has"
+          ],
+          "answer": "will be",
+          "explanationUz": "At 3 p.m. next Friday — kelajakdagi aniq vaqt."
         }
       ]
     },
