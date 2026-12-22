@@ -15170,6 +15170,193 @@
           ],
           "answer": "leaves",
           "explanationUz": "Jadval uchun Present Simple."
+        },
+        {
+          "question": "Look at those dark clouds! It ___ soon.",
+          "options": [
+            "will rain",
+            "is going to rain",
+            "rains",
+            "is raining"
+          ],
+          "answer": "is going to rain",
+          "explanationUz": "To‘g‘ri javob: “is going to rain”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The train ___ at 7:15 tomorrow morning.",
+          "options": [
+            "leaves",
+            "is leaving",
+            "will have left",
+            "left"
+          ],
+          "answer": "leaves",
+          "explanationUz": "To‘g‘ri javob: “leaves”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "I think our team ___ the match.",
+          "options": [
+            "is winning",
+            "wins",
+            "will win",
+            "is going to winning"
+          ],
+          "answer": "will win",
+          "explanationUz": "To‘g‘ri javob: “will win”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "We ___ the dentist at 4 p.m.; the appointment is booked.",
+          "options": [
+            "see",
+            "are seeing",
+            "will see",
+            "have seen"
+          ],
+          "answer": "are seeing",
+          "explanationUz": "To‘g‘ri javob: “are seeing”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Be careful! You ___ that glass.",
+          "options": [
+            "will drop",
+            "are dropping",
+            "are going to drop",
+            "drop"
+          ],
+          "answer": "are going to drop",
+          "explanationUz": "To‘g‘ri javob: “are going to drop”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "This time next week, I ___ in London.",
+          "options": [
+            "will be",
+            "am",
+            "have been",
+            "was"
+          ],
+          "answer": "will be",
+          "explanationUz": "To‘g‘ri javob: “will be”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "According to the timetable, the lesson ___ at nine.",
+          "options": [
+            "starts",
+            "is starting",
+            "will start",
+            "has started"
+          ],
+          "answer": "starts",
+          "explanationUz": "To‘g‘ri javob: “starts”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "I promise I ___ you with your project.",
+          "options": [
+            "am helping",
+            "helped",
+            "will help",
+            "am going to helping"
+          ],
+          "answer": "will help",
+          "explanationUz": "To‘g‘ri javob: “will help”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "They have bought the tickets. They ___ to Samarkand on Friday.",
+          "options": [
+            "will travel",
+            "are travelling",
+            "travelled",
+            "have travelled"
+          ],
+          "answer": "are travelling",
+          "explanationUz": "To‘g‘ri javob: “are travelling”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "She has decided: she ___ medicine at university.",
+          "options": [
+            "is going to study",
+            "will studying",
+            "studies yesterday",
+            "is study"
+          ],
+          "answer": "is going to study",
+          "explanationUz": "To‘g‘ri javob: “is going to study”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Don't worry. I ___ anyone your secret.",
+          "options": [
+            "am not telling",
+            "won't tell",
+            "don't tell",
+            "haven't told"
+          ],
+          "answer": "won't tell",
+          "explanationUz": "To‘g‘ri javob: “won't tell”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The film ___ at 8:30, so let's arrive early.",
+          "options": [
+            "will begin",
+            "begins",
+            "is beginning yesterday",
+            "has begun"
+          ],
+          "answer": "begins",
+          "explanationUz": "To‘g‘ri javob: “begins”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "What ___ you ___ this weekend? Have you made any plans?",
+          "options": [
+            "do / do",
+            "are / doing",
+            "will / did",
+            "have / do"
+          ],
+          "answer": "are / doing",
+          "explanationUz": "To‘g‘ri javob: “are / doing”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "I can't meet you tonight because I ___ my cousins.",
+          "options": [
+            "visit",
+            "will visit yesterday",
+            "am visiting",
+            "visited"
+          ],
+          "answer": "am visiting",
+          "explanationUz": "To‘g‘ri javob: “am visiting”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Maybe people ___ more electric cars in the future.",
+          "options": [
+            "use",
+            "used",
+            "will use",
+            "are using yesterday"
+          ],
+          "answer": "will use",
+          "explanationUz": "To‘g‘ri javob: “will use”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Watch out! That cyclist ___ into the wall.",
+          "options": [
+            "is going to crash",
+            "will crashing",
+            "crashes yesterday",
+            "has crash"
+          ],
+          "answer": "is going to crash",
+          "explanationUz": "To‘g‘ri javob: “is going to crash”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The school year ___ next Monday, according to the calendar.",
+          "options": [
+            "is starting",
+            "starts",
+            "will have start",
+            "started"
+          ],
+          "answer": "starts",
+          "explanationUz": "To‘g‘ri javob: “starts”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
         }
       ]
     },
@@ -15233,6 +15420,193 @@
           ],
           "answer": "If + past, would + base verb",
           "explanationUz": "Second Conditional qolipi."
+        },
+        {
+          "question": "If I had more free time, I ___ another language.",
+          "options": [
+            "learn",
+            "will learn",
+            "would learn",
+            "would have learn"
+          ],
+          "answer": "would learn",
+          "explanationUz": "To‘g‘ri javob: “would learn”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If she lived nearer, she ___ us more often.",
+          "options": [
+            "visits",
+            "would visit",
+            "will visit",
+            "visited"
+          ],
+          "answer": "would visit",
+          "explanationUz": "To‘g‘ri javob: “would visit”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "I would buy that laptop if it ___ less.",
+          "options": [
+            "costs",
+            "cost",
+            "costed",
+            "would cost"
+          ],
+          "answer": "cost",
+          "explanationUz": "To‘g‘ri javob: “cost”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If we ___ a car, we could drive to the mountains.",
+          "options": [
+            "have",
+            "had",
+            "will have",
+            "would have"
+          ],
+          "answer": "had",
+          "explanationUz": "To‘g‘ri javob: “had”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "He ___ happier if he changed his job.",
+          "options": [
+            "is",
+            "will be",
+            "would be",
+            "would have been"
+          ],
+          "answer": "would be",
+          "explanationUz": "To‘g‘ri javob: “would be”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If I were you, I ___ to the teacher.",
+          "options": [
+            "talk",
+            "will talk",
+            "would talk",
+            "talked"
+          ],
+          "answer": "would talk",
+          "explanationUz": "To‘g‘ri javob: “would talk”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "They would travel more if they ___ enough money.",
+          "options": [
+            "have",
+            "had",
+            "will have",
+            "would have"
+          ],
+          "answer": "had",
+          "explanationUz": "To‘g‘ri javob: “had”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If it ___ so cold, we'd go for a walk.",
+          "options": [
+            "isn't",
+            "wasn't",
+            "won't be",
+            "wouldn't be"
+          ],
+          "answer": "wasn't",
+          "explanationUz": "To‘g‘ri javob: “wasn't”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "What would you do if you ___ a famous actor?",
+          "options": [
+            "meet",
+            "met",
+            "will meet",
+            "would meet"
+          ],
+          "answer": "met",
+          "explanationUz": "To‘g‘ri javob: “met”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If my phone worked, I ___ you a message.",
+          "options": [
+            "send",
+            "sent",
+            "would send",
+            "will send"
+          ],
+          "answer": "would send",
+          "explanationUz": "To‘g‘ri javob: “would send”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "She wouldn't feel tired if she ___ earlier.",
+          "options": [
+            "sleeps",
+            "slept",
+            "will sleep",
+            "would sleep"
+          ],
+          "answer": "slept",
+          "explanationUz": "To‘g‘ri javob: “slept”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If he spoke more slowly, I ___ him better.",
+          "options": [
+            "understand",
+            "understood",
+            "would understand",
+            "will understand"
+          ],
+          "answer": "would understand",
+          "explanationUz": "To‘g‘ri javob: “would understand”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "We ___ in a bigger house if we could afford it.",
+          "options": [
+            "live",
+            "lived",
+            "would live",
+            "will lived"
+          ],
+          "answer": "would live",
+          "explanationUz": "To‘g‘ri javob: “would live”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If you didn't hurry, you ___ the bus.",
+          "options": [
+            "miss",
+            "will miss",
+            "would miss",
+            "would have missed"
+          ],
+          "answer": "would miss",
+          "explanationUz": "To‘g‘ri javob: “would miss”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "I would help you if I ___ how to fix it.",
+          "options": [
+            "know",
+            "knew",
+            "will know",
+            "would know"
+          ],
+          "answer": "knew",
+          "explanationUz": "To‘g‘ri javob: “knew”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If our town had a library, children ___ more books.",
+          "options": [
+            "can borrow",
+            "could borrow",
+            "will borrow",
+            "borrowed yesterday"
+          ],
+          "answer": "could borrow",
+          "explanationUz": "To‘g‘ri javob: “could borrow”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Would you move abroad if you ___ the chance?",
+          "options": [
+            "get",
+            "got",
+            "will get",
+            "would get"
+          ],
+          "answer": "got",
+          "explanationUz": "To‘g‘ri javob: “got”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
         }
       ]
     },
@@ -15296,6 +15670,193 @@
           ],
           "answer": "Second Conditional",
           "explanationUz": "Second Conditional xayoliy/ehtimoli past vaziyat."
+        },
+        {
+          "question": "If I see Ali, I ___ him your message.",
+          "options": [
+            "would give",
+            "will give",
+            "gave",
+            "would have given"
+          ],
+          "answer": "will give",
+          "explanationUz": "To‘g‘ri javob: “will give”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If I ___ more confident, I would speak in public.",
+          "options": [
+            "am",
+            "will be",
+            "were",
+            "would be"
+          ],
+          "answer": "were",
+          "explanationUz": "To‘g‘ri javob: “were”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If she studies tonight, she ___ the test tomorrow.",
+          "options": [
+            "would pass",
+            "passes yesterday",
+            "will pass",
+            "would have passed"
+          ],
+          "answer": "will pass",
+          "explanationUz": "To‘g‘ri javob: “will pass”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If we had a garden, we ___ vegetables.",
+          "options": [
+            "will grow",
+            "would grow",
+            "grow",
+            "grew tomorrow"
+          ],
+          "answer": "would grow",
+          "explanationUz": "To‘g‘ri javob: “would grow”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Which sentence describes a real possible future situation?",
+          "options": [
+            "If I were rich, I would travel.",
+            "If it rains, we'll stay inside.",
+            "If I had wings, I would fly.",
+            "If I knew him, I would call him."
+          ],
+          "answer": "If it rains, we'll stay inside.",
+          "explanationUz": "To‘g‘ri javob: “If it rains, we'll stay inside.”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If he ___ now, he'll catch the train.",
+          "options": [
+            "leaves",
+            "left",
+            "would leave",
+            "leave"
+          ],
+          "answer": "leaves",
+          "explanationUz": "To‘g‘ri javob: “leaves”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If I won the lottery, I ___ a house by the sea.",
+          "options": [
+            "buy",
+            "will buy",
+            "would buy",
+            "bought tomorrow"
+          ],
+          "answer": "would buy",
+          "explanationUz": "To‘g‘ri javob: “would buy”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "You will feel better if you ___ some rest.",
+          "options": [
+            "get",
+            "got",
+            "would get",
+            "getted"
+          ],
+          "answer": "get",
+          "explanationUz": "To‘g‘ri javob: “get”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If they invited me, I ___ to their party.",
+          "options": [
+            "will go",
+            "would go",
+            "go",
+            "went tomorrow"
+          ],
+          "answer": "would go",
+          "explanationUz": "To‘g‘ri javob: “would go”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If you don't water the plant, it ___.",
+          "options": [
+            "would die",
+            "dies yesterday",
+            "will die",
+            "would have died"
+          ],
+          "answer": "will die",
+          "explanationUz": "To‘g‘ri javob: “will die”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If I ___ taller, I would play basketball.",
+          "options": [
+            "am",
+            "were",
+            "will be",
+            "would be"
+          ],
+          "answer": "were",
+          "explanationUz": "To‘g‘ri javob: “were”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "She'll be late if she ___ a taxi soon.",
+          "options": [
+            "doesn't take",
+            "didn't take",
+            "wouldn't take",
+            "not take"
+          ],
+          "answer": "doesn't take",
+          "explanationUz": "To‘g‘ri javob: “doesn't take”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If we lived near the beach, we ___ swimming every day.",
+          "options": [
+            "go",
+            "will go",
+            "would go",
+            "went tomorrow"
+          ],
+          "answer": "would go",
+          "explanationUz": "To‘g‘ri javob: “would go”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If you press this button, the machine ___.",
+          "options": [
+            "would start",
+            "starts yesterday",
+            "will start",
+            "started"
+          ],
+          "answer": "will start",
+          "explanationUz": "To‘g‘ri javob: “will start”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If he ___ harder, he would get better results.",
+          "options": [
+            "tries",
+            "tried",
+            "will try",
+            "would try"
+          ],
+          "answer": "tried",
+          "explanationUz": "To‘g‘ri javob: “tried”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "I ___ you if I knew your number.",
+          "options": [
+            "call",
+            "will call",
+            "would call",
+            "called tomorrow"
+          ],
+          "answer": "would call",
+          "explanationUz": "To‘g‘ri javob: “would call”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "If the weather is nice tomorrow, we ___ a picnic.",
+          "options": [
+            "would have",
+            "had",
+            "will have",
+            "would had"
+          ],
+          "answer": "will have",
+          "explanationUz": "To‘g‘ri javob: “will have”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
         }
       ]
     },
@@ -15359,6 +15920,193 @@
           ],
           "answer": "The meal was cooked by Ali.",
           "explanationUz": "Was + V3."
+        },
+        {
+          "question": "The classroom ___ every day.",
+          "options": [
+            "cleans",
+            "is cleaned",
+            "cleaned",
+            "is cleaning"
+          ],
+          "answer": "is cleaned",
+          "explanationUz": "To‘g‘ri javob: “is cleaned”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The bridge ___ in 1998.",
+          "options": [
+            "builds",
+            "was built",
+            "is built",
+            "built"
+          ],
+          "answer": "was built",
+          "explanationUz": "To‘g‘ri javob: “was built”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "These emails ___ by the manager every morning.",
+          "options": [
+            "check",
+            "are checked",
+            "checked",
+            "are checking"
+          ],
+          "answer": "are checked",
+          "explanationUz": "To‘g‘ri javob: “are checked”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The windows ___ yesterday.",
+          "options": [
+            "are washed",
+            "were washed",
+            "was washed",
+            "washed"
+          ],
+          "answer": "were washed",
+          "explanationUz": "To‘g‘ri javob: “were washed”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "English ___ in many countries.",
+          "options": [
+            "speaks",
+            "is spoken",
+            "spoke",
+            "is speaking"
+          ],
+          "answer": "is spoken",
+          "explanationUz": "To‘g‘ri javob: “is spoken”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The old computers ___ last month.",
+          "options": [
+            "replace",
+            "were replaced",
+            "are replaced",
+            "was replaced"
+          ],
+          "answer": "were replaced",
+          "explanationUz": "To‘g‘ri javob: “were replaced”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "This product ___ in Uzbekistan.",
+          "options": [
+            "makes",
+            "is made",
+            "made",
+            "is making"
+          ],
+          "answer": "is made",
+          "explanationUz": "To‘g‘ri javob: “is made”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The invitations ___ last Friday.",
+          "options": [
+            "send",
+            "were sent",
+            "are sent",
+            "was sent"
+          ],
+          "answer": "were sent",
+          "explanationUz": "To‘g‘ri javob: “were sent”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The road ___ at the moment.",
+          "options": [
+            "repairs",
+            "is repaired",
+            "is being repaired",
+            "was repair"
+          ],
+          "answer": "is being repaired",
+          "explanationUz": "To‘g‘ri javob: “is being repaired”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "My bike ___ by a mechanic yesterday.",
+          "options": [
+            "fixed",
+            "was fixed",
+            "is fixing",
+            "were fixed"
+          ],
+          "answer": "was fixed",
+          "explanationUz": "To‘g‘ri javob: “was fixed”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The rooms ___ before guests arrive.",
+          "options": [
+            "must clean",
+            "must be cleaned",
+            "must cleaned",
+            "must be cleaning"
+          ],
+          "answer": "must be cleaned",
+          "explanationUz": "To‘g‘ri javob: “must be cleaned”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The story ___ by a famous writer.",
+          "options": [
+            "wrote",
+            "was written",
+            "is writing",
+            "written"
+          ],
+          "answer": "was written",
+          "explanationUz": "To‘g‘ri javob: “was written”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "A new hospital ___ in our city last year.",
+          "options": [
+            "opens",
+            "was opened",
+            "is opening",
+            "were opened"
+          ],
+          "answer": "was opened",
+          "explanationUz": "To‘g‘ri javob: “was opened”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The rules ___ to all students at the start of term.",
+          "options": [
+            "explain",
+            "are explained",
+            "explained",
+            "is explaining"
+          ],
+          "answer": "are explained",
+          "explanationUz": "To‘g‘ri javob: “are explained”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The match ___ because of heavy rain yesterday.",
+          "options": [
+            "cancelled",
+            "was cancelled",
+            "is cancelled",
+            "were cancelling"
+          ],
+          "answer": "was cancelled",
+          "explanationUz": "To‘g‘ri javob: “was cancelled”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Many mobile phones ___ in Asia.",
+          "options": [
+            "produce",
+            "are produced",
+            "produced",
+            "is producing"
+          ],
+          "answer": "are produced",
+          "explanationUz": "To‘g‘ri javob: “are produced”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The documents ___ by the secretary this morning.",
+          "options": [
+            "were signed",
+            "was signed",
+            "are signing",
+            "signed"
+          ],
+          "answer": "were signed",
+          "explanationUz": "To‘g‘ri javob: “were signed”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
         }
       ]
     },
@@ -15422,6 +16170,193 @@
           ],
           "answer": "The room has been cleaned.",
           "explanationUz": "Has been + V3."
+        },
+        {
+          "question": "The report ___ already.",
+          "options": [
+            "has been finished",
+            "have finished",
+            "has finished",
+            "was finish"
+          ],
+          "answer": "has been finished",
+          "explanationUz": "To‘g‘ri javob: “has been finished”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The rooms ___ yet.",
+          "options": [
+            "haven't been cleaned",
+            "hasn't cleaned",
+            "haven't cleaned",
+            "wasn't clean"
+          ],
+          "answer": "haven't been cleaned",
+          "explanationUz": "To‘g‘ri javob: “haven't been cleaned”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The new bridge ___ recently.",
+          "options": [
+            "has been opened",
+            "have opened",
+            "has opened",
+            "is been opened"
+          ],
+          "answer": "has been opened",
+          "explanationUz": "To‘g‘ri javob: “has been opened”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "My laptop ___, so I can't use it.",
+          "options": [
+            "has repaired",
+            "has been repaired",
+            "have been repaired",
+            "is repaired yesterday"
+          ],
+          "answer": "has been repaired",
+          "explanationUz": "To‘g‘ri javob: “has been repaired”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "Several mistakes ___ in this essay.",
+          "options": [
+            "has been found",
+            "have been found",
+            "have found",
+            "was finding"
+          ],
+          "answer": "have been found",
+          "explanationUz": "To‘g‘ri javob: “have been found”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The invitations ___ to all the guests.",
+          "options": [
+            "has been sent",
+            "have been sent",
+            "have sent",
+            "was sent"
+          ],
+          "answer": "have been sent",
+          "explanationUz": "To‘g‘ri javob: “have been sent”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The problem ___ yet.",
+          "options": [
+            "hasn't been solved",
+            "haven't solved",
+            "hasn't solved",
+            "isn't solve"
+          ],
+          "answer": "hasn't been solved",
+          "explanationUz": "To‘g‘ri javob: “hasn't been solved”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "A new sports centre ___ in our town.",
+          "options": [
+            "have been built",
+            "has been built",
+            "has built",
+            "was been built"
+          ],
+          "answer": "has been built",
+          "explanationUz": "To‘g‘ri javob: “has been built”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The results ___ on the school website.",
+          "options": [
+            "have been published",
+            "has published",
+            "have published",
+            "was publish"
+          ],
+          "answer": "have been published",
+          "explanationUz": "To‘g‘ri javob: “have been published”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "This book ___ into twenty languages.",
+          "options": [
+            "has been translated",
+            "have translated",
+            "has translated",
+            "is been translate"
+          ],
+          "answer": "has been translated",
+          "explanationUz": "To‘g‘ri javob: “has been translated”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The kitchen ___ recently.",
+          "options": [
+            "have been painted",
+            "has been painted",
+            "has painted",
+            "was paint"
+          ],
+          "answer": "has been painted",
+          "explanationUz": "To‘g‘ri javob: “has been painted”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The tickets ___, so we can enter now.",
+          "options": [
+            "has been bought",
+            "have been bought",
+            "have bought",
+            "are been bought"
+          ],
+          "answer": "have been bought",
+          "explanationUz": "To‘g‘ri javob: “have been bought”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The package ___ yet.",
+          "options": [
+            "hasn't been delivered",
+            "haven't delivered",
+            "hasn't delivered",
+            "wasn't deliver"
+          ],
+          "answer": "hasn't been delivered",
+          "explanationUz": "To‘g‘ri javob: “hasn't been delivered”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "All the questions ___ carefully.",
+          "options": [
+            "has been checked",
+            "have been checked",
+            "have checked",
+            "is been checked"
+          ],
+          "answer": "have been checked",
+          "explanationUz": "To‘g‘ri javob: “have been checked”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The computer ___, and it works again.",
+          "options": [
+            "has been fixed",
+            "have fixed",
+            "has fixed",
+            "was been fixed"
+          ],
+          "answer": "has been fixed",
+          "explanationUz": "To‘g‘ri javob: “has been fixed”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The decision ___ by the committee.",
+          "options": [
+            "have been made",
+            "has been made",
+            "has made",
+            "is been made"
+          ],
+          "answer": "has been made",
+          "explanationUz": "To‘g‘ri javob: “has been made”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+        },
+        {
+          "question": "The missing documents ___ at last.",
+          "options": [
+            "has been found",
+            "have been found",
+            "have found",
+            "was found"
+          ],
+          "answer": "have been found",
+          "explanationUz": "To‘g‘ri javob: “have been found”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
         }
       ]
     },
