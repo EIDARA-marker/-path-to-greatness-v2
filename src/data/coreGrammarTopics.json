@@ -21420,6 +21420,193 @@
           ],
           "answer": "did she win",
           "explanationUz": "Not only boshida inversion."
+        },
+        {
+          "question": "Never ___ such a convincing explanation before.",
+          "options": [
+            "I heard",
+            "did I hear",
+            "I had hear",
+            "heard I"
+          ],
+          "answer": "did I hear",
+          "explanationUz": "Never gap boshida kelganda yordamchi fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Rarely ___ this part of the city so quiet.",
+          "options": [
+            "we see",
+            "do we see",
+            "we have saw",
+            "see we"
+          ],
+          "answer": "do we see",
+          "explanationUz": "Rarely + do/does + ega + asosiy fe’l."
+        },
+        {
+          "question": "Not until midnight ___ the missing files.",
+          "options": [
+            "they found",
+            "did they find",
+            "they did found",
+            "found they"
+          ],
+          "answer": "did they find",
+          "explanationUz": "Not until bilan boshlangan gapda inversion: did + ega + V1."
+        },
+        {
+          "question": "Hardly ___ down when the phone rang.",
+          "options": [
+            "I had sat",
+            "had I sat",
+            "I sat",
+            "did I sat"
+          ],
+          "answer": "had I sat",
+          "explanationUz": "Hardly + had + ega + V3 + when."
+        },
+        {
+          "question": "No sooner had the train left ___ it began to rain.",
+          "options": [
+            "when",
+            "than",
+            "then",
+            "that"
+          ],
+          "answer": "than",
+          "explanationUz": "No sooner ... than qolipi ishlatiladi."
+        },
+        {
+          "question": "Under no circumstances ___ this door unlocked.",
+          "options": [
+            "you should leave",
+            "should you leave",
+            "you leave should",
+            "leave you should"
+          ],
+          "answer": "should you leave",
+          "explanationUz": "Under no circumstances boshida inversion talab qiladi."
+        },
+        {
+          "question": "Only after the meeting ___ the real problem.",
+          "options": [
+            "we understood",
+            "did we understand",
+            "we did understood",
+            "understood we"
+          ],
+          "answer": "did we understand",
+          "explanationUz": "Only + vaqt/holat iborasi boshida: did + ega + V1."
+        },
+        {
+          "question": "Little ___ that the decision would change everything.",
+          "options": [
+            "they knew",
+            "did they know",
+            "they did knew",
+            "knew they"
+          ],
+          "answer": "did they know",
+          "explanationUz": "Little boshida kelganda did + ega + know."
+        },
+        {
+          "question": "Not only ___ the deadline, but she also submitted excellent work.",
+          "options": [
+            "she met",
+            "did she meet",
+            "she did met",
+            "met she"
+          ],
+          "answer": "did she meet",
+          "explanationUz": "Not only boshida kelganda yordamchi fe’l egadan oldinga chiqadi."
+        },
+        {
+          "question": "At no time ___ permission to enter the laboratory.",
+          "options": [
+            "visitors were given",
+            "were visitors given",
+            "visitors did given",
+            "did visitors gave"
+          ],
+          "answer": "were visitors given",
+          "explanationUz": "At no time + passive inversion: were + ega + V3."
+        },
+        {
+          "question": "Only when I reread the email ___ my mistake.",
+          "options": [
+            "I noticed",
+            "did I notice",
+            "I did noticed",
+            "noticed I"
+          ],
+          "answer": "did I notice",
+          "explanationUz": "Only when bosh gap boshida bo‘lsa, bosh gapda inversion bo‘ladi."
+        },
+        {
+          "question": "Seldom ___ such dedication among new employees.",
+          "options": [
+            "we encounter",
+            "do we encounter",
+            "we are encounter",
+            "encounter we"
+          ],
+          "answer": "do we encounter",
+          "explanationUz": "Seldom + do + ega + V1."
+        },
+        {
+          "question": "Not until the lights came on ___ how dark the room was.",
+          "options": [
+            "we realised",
+            "did we realise",
+            "we did realised",
+            "realised we"
+          ],
+          "answer": "did we realise",
+          "explanationUz": "Not until iborasi sababli bosh gapda inversion ishlatiladi."
+        },
+        {
+          "question": "Barely ___ the station when the announcement began.",
+          "options": [
+            "they had reached",
+            "had they reached",
+            "did they reached",
+            "they reached"
+          ],
+          "answer": "had they reached",
+          "explanationUz": "Barely + had + ega + V3 + when."
+        },
+        {
+          "question": "On no account ___ personal details with strangers.",
+          "options": [
+            "you must share",
+            "must you share",
+            "you share must",
+            "share you must"
+          ],
+          "answer": "must you share",
+          "explanationUz": "On no account bilan modal fe’l egadan oldin keladi."
+        },
+        {
+          "question": "Only by practising regularly ___ fluent.",
+          "options": [
+            "you will become",
+            "will you become",
+            "you become will",
+            "become you will"
+          ],
+          "answer": "will you become",
+          "explanationUz": "Only by + gerund boshida: will + ega + V1."
+        },
+        {
+          "question": "Never before ___ so many people attend the event.",
+          "options": [
+            "I have seen",
+            "have I seen",
+            "I saw",
+            "did I saw"
+          ],
+          "answer": "have I seen",
+          "explanationUz": "Never before + Present Perfect inversion: have + ega + V3."
         }
       ]
     },
@@ -21483,6 +21670,193 @@
           ],
           "answer": "to send",
           "explanationUz": "Remember to do = bajarishni esdan chiqarmaslik."
+        },
+        {
+          "question": "I regret ___ you that your application was unsuccessful.",
+          "options": [
+            "inform",
+            "to inform",
+            "informing",
+            "informed"
+          ],
+          "answer": "to inform",
+          "explanationUz": "Regret + to-infinitive rasmiy ravishda yoqimsiz xabarni aytishni bildiradi."
+        },
+        {
+          "question": "I regret ___ that opportunity when I had the chance.",
+          "options": [
+            "to miss",
+            "miss",
+            "missing",
+            "missed"
+          ],
+          "answer": "missing",
+          "explanationUz": "Regret + gerund o‘tmishda qilingan ish uchun afsusni bildiradi."
+        },
+        {
+          "question": "Please remember ___ the door before you leave.",
+          "options": [
+            "locking",
+            "to lock",
+            "lock",
+            "locked"
+          ],
+          "answer": "to lock",
+          "explanationUz": "Remember + to-infinitive bajarilishi kerak bo‘lgan ishni eslash."
+        },
+        {
+          "question": "I remember ___ this building as a child.",
+          "options": [
+            "to visit",
+            "visit",
+            "visiting",
+            "visited"
+          ],
+          "answer": "visiting",
+          "explanationUz": "Remember + gerund avval sodir bo‘lgan voqeani eslash."
+        },
+        {
+          "question": "He stopped ___ a coffee on his way to work.",
+          "options": [
+            "to get",
+            "getting",
+            "get",
+            "got"
+          ],
+          "answer": "to get",
+          "explanationUz": "Stop + to-infinitive boshqa ishni bajarish uchun to‘xtash."
+        },
+        {
+          "question": "He stopped ___ coffee because it affected his sleep.",
+          "options": [
+            "to drink",
+            "drinking",
+            "drink",
+            "drank"
+          ],
+          "answer": "drinking",
+          "explanationUz": "Stop + gerund bir odatni butunlay to‘xtatish."
+        },
+        {
+          "question": "Try ___ the app again; it may work this time.",
+          "options": [
+            "restart",
+            "restarting",
+            "to restarting",
+            "restarted"
+          ],
+          "answer": "restarting",
+          "explanationUz": "Try + gerund usul sifatida sinab ko‘rishni anglatadi."
+        },
+        {
+          "question": "I tried ___ the heavy box, but it was too difficult.",
+          "options": [
+            "lifting",
+            "to lift",
+            "lift",
+            "lifted"
+          ],
+          "answer": "to lift",
+          "explanationUz": "Try + to-infinitive qiyin ishni bajarishga urinmoq."
+        },
+        {
+          "question": "The new policy means ___ earlier every morning.",
+          "options": [
+            "leave",
+            "to leave",
+            "leaving",
+            "left"
+          ],
+          "answer": "leaving",
+          "explanationUz": "Mean + gerund natija yoki oqibatni bildiradi."
+        },
+        {
+          "question": "I meant ___ you yesterday, but I forgot.",
+          "options": [
+            "calling",
+            "call",
+            "to call",
+            "called"
+          ],
+          "answer": "to call",
+          "explanationUz": "Mean + to-infinitive niyat qilmoq."
+        },
+        {
+          "question": "She went on ___ about the same issue for an hour.",
+          "options": [
+            "to complain",
+            "complaining",
+            "complain",
+            "complained"
+          ],
+          "answer": "complaining",
+          "explanationUz": "Go on + gerund bir ishni davom ettirish."
+        },
+        {
+          "question": "After explaining the rules, he went on ___ the first example.",
+          "options": [
+            "discussing",
+            "to discuss",
+            "discuss",
+            "discussed"
+          ],
+          "answer": "to discuss",
+          "explanationUz": "Go on + to-infinitive keyingi, boshqa ishga o‘tish."
+        },
+        {
+          "question": "The teacher made us ___ the paragraph again.",
+          "options": [
+            "to write",
+            "writing",
+            "write",
+            "wrote"
+          ],
+          "answer": "write",
+          "explanationUz": "Make + object + bare infinitive."
+        },
+        {
+          "question": "We were made ___ outside until the room was ready.",
+          "options": [
+            "wait",
+            "waiting",
+            "to wait",
+            "waited"
+          ],
+          "answer": "to wait",
+          "explanationUz": "Passive shaklda make dan keyin to-infinitive keladi."
+        },
+        {
+          "question": "I would rather ___ at home tonight.",
+          "options": [
+            "staying",
+            "to stay",
+            "stay",
+            "stayed"
+          ],
+          "answer": "stay",
+          "explanationUz": "Would rather + bare infinitive."
+        },
+        {
+          "question": "She can't help ___ whenever she hears that song.",
+          "options": [
+            "to dance",
+            "dance",
+            "dancing",
+            "danced"
+          ],
+          "answer": "dancing",
+          "explanationUz": "Can't help + gerund: o‘zini tiyolmaslik."
+        },
+        {
+          "question": "He is used to ___ early, so the new schedule is easy for him.",
+          "options": [
+            "get up",
+            "got up",
+            "getting up",
+            "to get up"
+          ],
+          "answer": "getting up",
+          "explanationUz": "Be used to dan keyin ot yoki gerund keladi; to bu yerda predlog."
         }
       ]
     },
@@ -21546,6 +21920,193 @@
           ],
           "answer": "earlier than the main verb",
           "explanationUz": "Asosiy fe’lga nisbatan oldin."
+        },
+        {
+          "question": "She seems ___ the instructions before starting.",
+          "options": [
+            "to read",
+            "to have read",
+            "reading",
+            "read"
+          ],
+          "answer": "to have read",
+          "explanationUz": "Perfect infinitive: to have + V3, undan oldin sodir bo‘lgan ish."
+        },
+        {
+          "question": "He is believed ___ the country last week.",
+          "options": [
+            "to leave",
+            "to have left",
+            "leaving",
+            "left"
+          ],
+          "answer": "to have left",
+          "explanationUz": "O‘tgan voqea uchun is believed + to have + V3."
+        },
+        {
+          "question": "You should ___ the report by now.",
+          "options": [
+            "to finish",
+            "have finished",
+            "having finished",
+            "finished"
+          ],
+          "answer": "have finished",
+          "explanationUz": "Modal perfect: should have + V3."
+        },
+        {
+          "question": "They appear ___ the wrong address.",
+          "options": [
+            "to use",
+            "to have used",
+            "using",
+            "used"
+          ],
+          "answer": "to have used",
+          "explanationUz": "Appear + perfect infinitive avvalgi harakatni bildiradi."
+        },
+        {
+          "question": "The guests seem ___ already.",
+          "options": [
+            "to arrive",
+            "to have arrived",
+            "arriving",
+            "arrived"
+          ],
+          "answer": "to have arrived",
+          "explanationUz": "Seem + to have + V3: mehmonlar allaqachon kelgan ko‘rinadi."
+        },
+        {
+          "question": "She pretended ___ the message, although she had read it.",
+          "options": [
+            "not to see",
+            "not to have seen",
+            "not seeing",
+            "to not saw"
+          ],
+          "answer": "not to have seen",
+          "explanationUz": "Pretended harakat undan oldin bo‘lgan: perfect infinitive."
+        },
+        {
+          "question": "He claims ___ the original document years ago.",
+          "options": [
+            "to find",
+            "to have found",
+            "finding",
+            "found"
+          ],
+          "answer": "to have found",
+          "explanationUz": "Claim + to have + V3 oldingi topilgan ishni bildiradi."
+        },
+        {
+          "question": "The athlete is said ___ the world record twice.",
+          "options": [
+            "to break",
+            "breaking",
+            "to have broken",
+            "broke"
+          ],
+          "answer": "to have broken",
+          "explanationUz": "Is said + to have + V3."
+        },
+        {
+          "question": "I would like ___ the manager before making a decision.",
+          "options": [
+            "to have spoken",
+            "speaking",
+            "to speak",
+            "spoke"
+          ],
+          "answer": "to speak",
+          "explanationUz": "Kelajakdagi yoki hozirgi niyat uchun oddiy to-infinitive."
+        },
+        {
+          "question": "The painting is thought ___ in the early 18th century.",
+          "options": [
+            "to create",
+            "to have been created",
+            "to be creating",
+            "created"
+          ],
+          "answer": "to have been created",
+          "explanationUz": "O‘tmishdagi passive xabar: to have been + V3."
+        },
+        {
+          "question": "He seems ___ for a long time; he looks exhausted.",
+          "options": [
+            "to work",
+            "to have been working",
+            "working",
+            "to be work"
+          ],
+          "answer": "to have been working",
+          "explanationUz": "Perfect continuous infinitive davom etgan oldingi ishni bildiradi."
+        },
+        {
+          "question": "The suspect is reported ___ the area before dawn.",
+          "options": [
+            "to leave",
+            "to have left",
+            "leaving",
+            "left"
+          ],
+          "answer": "to have left",
+          "explanationUz": "Reported + to have + V3 oldin sodir bo‘lgan voqea."
+        },
+        {
+          "question": "She appears ___ the same mistake before.",
+          "options": [
+            "to make",
+            "to have made",
+            "making",
+            "made"
+          ],
+          "answer": "to have made",
+          "explanationUz": "Appear + perfect infinitive."
+        },
+        {
+          "question": "The files are believed ___ during the transfer.",
+          "options": [
+            "to lose",
+            "to have been lost",
+            "to be losing",
+            "lost"
+          ],
+          "answer": "to have been lost",
+          "explanationUz": "Perfect passive infinitive: to have been + V3."
+        },
+        {
+          "question": "He was lucky ___ the accident.",
+          "options": [
+            "to survive",
+            "to have survived",
+            "surviving",
+            "survived"
+          ],
+          "answer": "to have survived",
+          "explanationUz": "Was lucky + perfect infinitive oldin sodir bo‘lgan voqea."
+        },
+        {
+          "question": "You ought ___ us about the delay earlier.",
+          "options": [
+            "to tell",
+            "to have told",
+            "telling",
+            "told"
+          ],
+          "answer": "to have told",
+          "explanationUz": "Ought to have + V3 bajarilmagan o‘tmish majburiyati."
+        },
+        {
+          "question": "The company is expected ___ its new product next month.",
+          "options": [
+            "to have launched",
+            "to launch",
+            "launching",
+            "launched"
+          ],
+          "answer": "to launch",
+          "explanationUz": "Next month kelajakni bildiradi; oddiy infinitive ishlatiladi."
         }
       ]
     },
@@ -21609,6 +22170,193 @@
           ],
           "answer": "before",
           "explanationUz": "Oldin sodir bo‘lgan harakat."
+        },
+        {
+          "question": "She admitted ___ the confidential file before the meeting.",
+          "options": [
+            "to have opened",
+            "having opened",
+            "have opened",
+            "to opening"
+          ],
+          "answer": "having opened",
+          "explanationUz": "Admit + perfect gerund oldin bajarilgan ishni tan olish."
+        },
+        {
+          "question": "He denied ___ the instructions before the test.",
+          "options": [
+            "having received",
+            "to have received",
+            "receive",
+            "to receiving"
+          ],
+          "answer": "having received",
+          "explanationUz": "Deny + having + V3 oldingi ishni inkor qilish."
+        },
+        {
+          "question": "I appreciate ___ informed about the change in advance.",
+          "options": [
+            "to have been",
+            "having been",
+            "have been",
+            "being have"
+          ],
+          "answer": "having been",
+          "explanationUz": "Perfect gerund passive: having been + V3."
+        },
+        {
+          "question": "They apologised for ___ us waiting for so long.",
+          "options": [
+            "to have kept",
+            "having kept",
+            "have kept",
+            "keeping have"
+          ],
+          "answer": "having kept",
+          "explanationUz": "For predlogidan keyin perfect gerund ishlatilishi mumkin."
+        },
+        {
+          "question": "He was accused of ___ the evidence.",
+          "options": [
+            "to have destroyed",
+            "having destroyed",
+            "destroy",
+            "to destroying"
+          ],
+          "answer": "having destroyed",
+          "explanationUz": "Accused of + perfect gerund oldingi harakatni ko‘rsatadi."
+        },
+        {
+          "question": "She regretted ___ the opportunity to study abroad.",
+          "options": [
+            "to have missed",
+            "having missed",
+            "miss",
+            "to missing"
+          ],
+          "answer": "having missed",
+          "explanationUz": "Regret + having + V3 o‘tmishdagi afsus."
+        },
+        {
+          "question": "The manager mentioned ___ the proposal earlier.",
+          "options": [
+            "to have reviewed",
+            "having reviewed",
+            "review",
+            "to reviewing"
+          ],
+          "answer": "having reviewed",
+          "explanationUz": "Mention + gerund; perfect shakl oldin bajarilgan ishni bildiradi."
+        },
+        {
+          "question": "He insisted on ___ the original document.",
+          "options": [
+            "to have seen",
+            "having seen",
+            "see",
+            "to seeing"
+          ],
+          "answer": "having seen",
+          "explanationUz": "Insist on + perfect gerund."
+        },
+        {
+          "question": "I remember ___ that film years before it became famous.",
+          "options": [
+            "to have watched",
+            "having watched",
+            "watch",
+            "to watching"
+          ],
+          "answer": "having watched",
+          "explanationUz": "Remember + having + V3 avval sodir bo‘lgan tajribani eslash."
+        },
+        {
+          "question": "She denied ___ the email before the deadline.",
+          "options": [
+            "having sent",
+            "to have sent",
+            "send",
+            "to sending"
+          ],
+          "answer": "having sent",
+          "explanationUz": "Deny + perfect gerund."
+        },
+        {
+          "question": "They were pleased about ___ the contract successfully.",
+          "options": [
+            "to have negotiated",
+            "having negotiated",
+            "negotiate",
+            "to negotiating"
+          ],
+          "answer": "having negotiated",
+          "explanationUz": "About predlogidan keyin gerund; perfect shakl oldingi natija."
+        },
+        {
+          "question": "He resented ___ excluded from the discussion.",
+          "options": [
+            "to have been",
+            "having been",
+            "have been",
+            "being have"
+          ],
+          "answer": "having been",
+          "explanationUz": "Perfect gerund passive: having been excluded."
+        },
+        {
+          "question": "The witness recalled ___ the suspect near the station.",
+          "options": [
+            "to have seen",
+            "having seen",
+            "see",
+            "to seeing"
+          ],
+          "answer": "having seen",
+          "explanationUz": "Recall + having + V3 avval ko‘rilgan voqea."
+        },
+        {
+          "question": "She was embarrassed about ___ the same question twice.",
+          "options": [
+            "to have asked",
+            "having asked",
+            "ask",
+            "to asking"
+          ],
+          "answer": "having asked",
+          "explanationUz": "About + perfect gerund oldin sodir bo‘lgan ish."
+        },
+        {
+          "question": "He denied ___ any warning before the event.",
+          "options": [
+            "to have received",
+            "having received",
+            "receiving have",
+            "receive"
+          ],
+          "answer": "having received",
+          "explanationUz": "Deny + having + V3."
+        },
+        {
+          "question": "We were grateful for ___ given another opportunity.",
+          "options": [
+            "to have been",
+            "having been",
+            "have",
+            "being have"
+          ],
+          "answer": "having been",
+          "explanationUz": "Perfect gerund passive oldin berilgan imkoniyatni ifodalaydi."
+        },
+        {
+          "question": "I regret ___ so rudely to the receptionist.",
+          "options": [
+            "to have spoken",
+            "having spoken",
+            "speak",
+            "to speaking"
+          ],
+          "answer": "having spoken",
+          "explanationUz": "Regret + having + V3 oldingi xatti-harakat uchun afsus."
         }
       ]
     },
@@ -21672,6 +22420,193 @@
           ],
           "answer": "the main clause subject",
           "explanationUz": "Dangling participle xatosidan saqlaning."
+        },
+        {
+          "question": "___ the instructions carefully, she assembled the desk correctly.",
+          "options": [
+            "Reading",
+            "Having read",
+            "To read",
+            "Read"
+          ],
+          "answer": "Having read",
+          "explanationUz": "Having + V3 asosiy fe’ldan oldin tugagan ishni bildiradi."
+        },
+        {
+          "question": "___ by the sudden noise, the child dropped the glass.",
+          "options": [
+            "Startling",
+            "Having startled",
+            "Startled",
+            "To startle"
+          ],
+          "answer": "Startled",
+          "explanationUz": "Past participle passive ma’noda ishlatiladi: bola cho‘chitildi."
+        },
+        {
+          "question": "The woman ___ near the entrance is our new director.",
+          "options": [
+            "stand",
+            "standing",
+            "stood",
+            "to stand"
+          ],
+          "answer": "standing",
+          "explanationUz": "Present participle faol va davom etayotgan harakatni bildiradi."
+        },
+        {
+          "question": "___ all the necessary documents, he submitted the application.",
+          "options": [
+            "Having completed",
+            "Completing having",
+            "To completing",
+            "Completed having"
+          ],
+          "answer": "Having completed",
+          "explanationUz": "Having + V3 oldin tugallangan harakatni ko‘rsatadi."
+        },
+        {
+          "question": "The road ___ through the forest leads to the village.",
+          "options": [
+            "running",
+            "run",
+            "ran",
+            "to running"
+          ],
+          "answer": "running",
+          "explanationUz": "Running roadni tasvirlaydi; present participle faol ma’noda."
+        },
+        {
+          "question": "___ in 1890, the building is now a museum.",
+          "options": [
+            "Building",
+            "Having built",
+            "Built",
+            "To build"
+          ],
+          "answer": "Built",
+          "explanationUz": "Built passive participle bo‘lib, bino qurilganini bildiradi."
+        },
+        {
+          "question": "Not ___ the answer, he decided to ask for help.",
+          "options": [
+            "knowing",
+            "known",
+            "to know",
+            "having knew"
+          ],
+          "answer": "knowing",
+          "explanationUz": "Not + -ing participle bilmaslik sababini ifodalaydi."
+        },
+        {
+          "question": "___ for several hours, the hikers finally reached the village.",
+          "options": [
+            "Walking",
+            "Having walked",
+            "Walked",
+            "To walking"
+          ],
+          "answer": "Having walked",
+          "explanationUz": "Having walked uzoq yurishning keyin sodir bo‘lgan natijasini bildiradi."
+        },
+        {
+          "question": "The documents ___ on the desk belong to the manager.",
+          "options": [
+            "leaving",
+            "left",
+            "leave",
+            "having leave"
+          ],
+          "answer": "left",
+          "explanationUz": "Left documents: qoldirilgan hujjatlar, passive participle."
+        },
+        {
+          "question": "___ the final train, we had to take a taxi.",
+          "options": [
+            "Missing",
+            "Having missed",
+            "Missed",
+            "To miss"
+          ],
+          "answer": "Having missed",
+          "explanationUz": "Poyezdni o‘tkazib yuborish taksiga chiqishdan oldin sodir bo‘lgan."
+        },
+        {
+          "question": "The students ___ outside are waiting for their teacher.",
+          "options": [
+            "stood",
+            "standing",
+            "having stood",
+            "to standing"
+          ],
+          "answer": "standing",
+          "explanationUz": "Standing students faol holatni ifodalaydi."
+        },
+        {
+          "question": "___ by the results, the researchers repeated the experiment.",
+          "options": [
+            "Surprising",
+            "Surprised",
+            "Having surprise",
+            "To surprise"
+          ],
+          "answer": "Surprised",
+          "explanationUz": "Researchers natijalardan hayratlangan; past participle holatni bildiradi."
+        },
+        {
+          "question": "The package, ___ yesterday, has already been delivered.",
+          "options": [
+            "sending",
+            "sent",
+            "having send",
+            "to send"
+          ],
+          "answer": "sent",
+          "explanationUz": "Sent yesterday qisqartirilgan passive relative clause."
+        },
+        {
+          "question": "___ the door, he realised he had left his keys inside.",
+          "options": [
+            "Locking",
+            "Having locked",
+            "Locked",
+            "To locking"
+          ],
+          "answer": "Having locked",
+          "explanationUz": "Eshikni qulflash kalitni unutganini anglashdan oldin sodir bo‘lgan."
+        },
+        {
+          "question": "The person ___ the presentation is our team leader.",
+          "options": [
+            "give",
+            "given",
+            "giving",
+            "to giving"
+          ],
+          "answer": "giving",
+          "explanationUz": "Giving presentationni bajarayotgan shaxsni bildiradi."
+        },
+        {
+          "question": "___ with clear examples, the theory is easier to understand.",
+          "options": [
+            "Explaining",
+            "Having explained",
+            "Explained",
+            "To explaining"
+          ],
+          "answer": "Explained",
+          "explanationUz": "Explained with... passive ma’nodagi participle clause."
+        },
+        {
+          "question": "Weather ___, the outdoor concert will take place as planned.",
+          "options": [
+            "permitting",
+            "permitted",
+            "to permit",
+            "having permit"
+          ],
+          "answer": "permitting",
+          "explanationUz": "Weather permitting mustaqil participle ibora: ob-havo imkon bersa."
         }
       ]
     },
