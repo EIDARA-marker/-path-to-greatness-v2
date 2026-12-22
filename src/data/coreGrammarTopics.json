@@ -10177,6 +10177,182 @@
           ],
           "answer": "mustn't",
           "explanationUz": "Mustn't taqiqni bildiradi."
+        },
+        {
+          "question": "We ___ wear a uniform at this school. It is a rule.",
+          "options": [
+            "have to",
+            "has to",
+            "don't have to",
+            "having to"
+          ],
+          "answer": "have to",
+          "explanationUz": "Have to qoida yoki majburiyatni bildiradi."
+        },
+        {
+          "question": "She ___ take the bus because her car is being repaired.",
+          "options": [
+            "have to",
+            "has to",
+            "have",
+            "doesn't has to"
+          ],
+          "answer": "has to",
+          "explanationUz": "She bilan has to ishlatiladi."
+        },
+        {
+          "question": "I ___ get up early tomorrow; it is a holiday.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "doesn't have to",
+            "not have"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "Don't have to — qilish shart emas."
+        },
+        {
+          "question": "Tom ___ cook tonight because his sister is making dinner.",
+          "options": [
+            "don't have to",
+            "doesn't have to",
+            "hasn't to",
+            "not has to"
+          ],
+          "answer": "doesn't have to",
+          "explanationUz": "Tom bilan doesn't have to ishlatiladi."
+        },
+        {
+          "question": "___ you have to work this weekend?",
+          "options": [
+            "Do",
+            "Does",
+            "Are",
+            "Have"
+          ],
+          "answer": "Do",
+          "explanationUz": "Have to savolida do yordamchi fe'li ishlatiladi."
+        },
+        {
+          "question": "___ your brother have to wear glasses?",
+          "options": [
+            "Do",
+            "Does",
+            "Is",
+            "Has"
+          ],
+          "answer": "Does",
+          "explanationUz": "Your brother — he; savolda does ishlatiladi."
+        },
+        {
+          "question": "We ___ show our tickets before entering. The staff require it.",
+          "options": [
+            "have to",
+            "has to",
+            "don't have to",
+            "having"
+          ],
+          "answer": "have to",
+          "explanationUz": "We bilan have to; bu talab."
+        },
+        {
+          "question": "Mina ___ finish the report today; the deadline is tomorrow.",
+          "options": [
+            "doesn't have to",
+            "mustn't",
+            "don't have to",
+            "hasn't to"
+          ],
+          "answer": "doesn't have to",
+          "explanationUz": "Ishni bugun tugatish majburiy emas."
+        },
+        {
+          "question": "They ___ pay for the museum; entry is free today.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "doesn't have to",
+            "not have"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "They bilan don't have to."
+        },
+        {
+          "question": "He ___ speak loudly; everyone can hear him.",
+          "options": [
+            "doesn't have to",
+            "don't have to",
+            "mustn't to",
+            "hasn't"
+          ],
+          "answer": "doesn't have to",
+          "explanationUz": "He bilan doesn't have to; zarurat yo‘q."
+        },
+        {
+          "question": "Choose the correct negative form: She ___ come if she is busy.",
+          "options": [
+            "doesn't have to",
+            "don't have to",
+            "hasn't to",
+            "doesn't has to"
+          ],
+          "answer": "doesn't have to",
+          "explanationUz": "Doesn't have to — majbur emas."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Do they have to book a table?",
+            "Does they have to book a table?",
+            "Are they have to book a table?",
+            "Have they to book a table?"
+          ],
+          "answer": "Do they have to book a table?",
+          "explanationUz": "They bilan Do + ega + have to."
+        },
+        {
+          "question": "My sister ___ practise every day for the competition.",
+          "options": [
+            "has to",
+            "have to",
+            "doesn't has to",
+            "having to"
+          ],
+          "answer": "has to",
+          "explanationUz": "My sister birlik, shuning uchun has to."
+        },
+        {
+          "question": "You ___ bring a laptop; computers are available here.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "doesn't have to",
+            "not have"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "Kompyuterlar bor, laptop olib kelish shart emas."
+        },
+        {
+          "question": "I ___ wear a coat today because it is warm.",
+          "options": [
+            "don't have to",
+            "doesn't have to",
+            "mustn't to",
+            "hasn't to"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "I bilan don't have to."
+        },
+        {
+          "question": "Which sentence means that something is forbidden?",
+          "options": [
+            "You don't have to park here.",
+            "You mustn't park here.",
+            "You have to park here.",
+            "You have parked here."
+          ],
+          "answer": "You mustn't park here.",
+          "explanationUz": "Mustn't taqiqni bildiradi; don't have to esa majburiyat yo‘qligini."
         }
       ]
     },
@@ -10251,6 +10427,182 @@
           ],
           "answer": "base verb",
           "explanationUz": "Should dan keyin to siz asosiy fe’l."
+        },
+        {
+          "question": "You have a headache. You ___ drink some water and rest.",
+          "options": [
+            "should",
+            "should to",
+            "shoulds",
+            "shouldn't to"
+          ],
+          "answer": "should",
+          "explanationUz": "Should maslahat berish uchun ishlatiladi."
+        },
+        {
+          "question": "You ___ eat so much sugar; it is not good for your teeth.",
+          "options": [
+            "shouldn't",
+            "don't should",
+            "shouldn't to",
+            "mustn't to"
+          ],
+          "answer": "shouldn't",
+          "explanationUz": "Shouldn't — salbiy maslahat."
+        },
+        {
+          "question": "What ___ I do to improve my English?",
+          "options": [
+            "should",
+            "should to",
+            "am should",
+            "do should"
+          ],
+          "answer": "should",
+          "explanationUz": "Should dan keyin fe'lning asosiy shakli keladi."
+        },
+        {
+          "question": "He ___ see a dentist about that toothache.",
+          "options": [
+            "should",
+            "shoulds",
+            "should to",
+            "is should"
+          ],
+          "answer": "should",
+          "explanationUz": "He bilan ham should o‘zgarmaydi."
+        },
+        {
+          "question": "We ___ be late for the meeting. It starts at nine.",
+          "options": [
+            "shouldn't",
+            "shouldn't to",
+            "don't should",
+            "aren't should"
+          ],
+          "answer": "shouldn't",
+          "explanationUz": "Shouldn't kech qolmaslikni maslahat qiladi."
+        },
+        {
+          "question": "Which sentence gives advice?",
+          "options": [
+            "You should take an umbrella.",
+            "You took an umbrella yesterday.",
+            "You are taking an umbrella.",
+            "You can own an umbrella."
+          ],
+          "answer": "You should take an umbrella.",
+          "explanationUz": "Should + verb maslahat ifodalaydi."
+        },
+        {
+          "question": "If you feel ill, you ___ stay at home.",
+          "options": [
+            "should",
+            "shouldn't",
+            "should to",
+            "are should"
+          ],
+          "answer": "should",
+          "explanationUz": "O‘zingizni yomon his qilsangiz, uyda qolish foydali maslahat."
+        },
+        {
+          "question": "Children ___ spend all day looking at screens.",
+          "options": [
+            "shouldn't",
+            "should",
+            "should to",
+            "doesn't should"
+          ],
+          "answer": "shouldn't",
+          "explanationUz": "Shouldn't nomaqbul ishni qilmaslikni tavsiya etadi."
+        },
+        {
+          "question": "My phone is very slow. What ___ I do?",
+          "options": [
+            "should",
+            "should to",
+            "am",
+            "does"
+          ],
+          "answer": "should",
+          "explanationUz": "Savolda should egadan oldin keladi."
+        },
+        {
+          "question": "You ___ ask your teacher if you don't understand.",
+          "options": [
+            "should",
+            "shouldn't",
+            "shoulds",
+            "asking"
+          ],
+          "answer": "should",
+          "explanationUz": "Should dan keyin ask asosiy shaklda keladi."
+        },
+        {
+          "question": "She ___ drive so fast in heavy rain.",
+          "options": [
+            "shouldn't",
+            "should",
+            "doesn't should",
+            "shouldn't to"
+          ],
+          "answer": "shouldn't",
+          "explanationUz": "Kuchli yomg‘irda tez haydamaslik kerak."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "They should practise more.",
+            "They should practises more.",
+            "They should to practise more.",
+            "They should practising more."
+          ],
+          "answer": "They should practise more.",
+          "explanationUz": "Modal fe'ldan keyin fe'lning asosiy shakli ishlatiladi."
+        },
+        {
+          "question": "I think you ___ apologise for being late.",
+          "options": [
+            "should",
+            "shouldn't",
+            "should to",
+            "are should"
+          ],
+          "answer": "should",
+          "explanationUz": "Should bu yerda maslahat beradi."
+        },
+        {
+          "question": "You ___ ignore the instructions; read them carefully.",
+          "options": [
+            "shouldn't",
+            "should",
+            "shouldn't to",
+            "don't should"
+          ],
+          "answer": "shouldn't",
+          "explanationUz": "Shouldn't — ko‘rsatmalarni e'tiborsiz qoldirmaslik kerak."
+        },
+        {
+          "question": "___ we invite Sam to the study group?",
+          "options": [
+            "Should",
+            "Do should",
+            "Are",
+            "Should to"
+          ],
+          "answer": "Should",
+          "explanationUz": "Taklif yoki maslahat savoli Should we bilan boshlanadi."
+        },
+        {
+          "question": "Which is the correct short answer? “Should I call her?”",
+          "options": [
+            "Yes, you should.",
+            "Yes, you should to.",
+            "Yes, you do should.",
+            "Yes, you are."
+          ],
+          "answer": "Yes, you should.",
+          "explanationUz": "Should bilan qisqa javobda should takrorlanadi."
         }
       ]
     },
@@ -10325,6 +10677,182 @@
           ],
           "answer": "was able to",
           "explanationUz": "Aniq bitta muvaffaqiyatli hodisada was able to tabiiyroq."
+        },
+        {
+          "question": "When I was six, I ___ already swim.",
+          "options": [
+            "could",
+            "can",
+            "could to",
+            "am able"
+          ],
+          "answer": "could",
+          "explanationUz": "Could o‘tmishdagi qobiliyatni bildiradi."
+        },
+        {
+          "question": "___ you help me carry these books, please?",
+          "options": [
+            "Could",
+            "Could to",
+            "Do could",
+            "Are could"
+          ],
+          "answer": "Could",
+          "explanationUz": "Could you...? muloyim iltimos shakli."
+        },
+        {
+          "question": "My grandfather ___ speak three languages when he was young.",
+          "options": [
+            "could",
+            "can",
+            "could to",
+            "was can"
+          ],
+          "answer": "could",
+          "explanationUz": "O‘tmishdagi qobiliyat uchun could."
+        },
+        {
+          "question": "___ you open the window, please?",
+          "options": [
+            "Could",
+            "Are",
+            "Do",
+            "Could to"
+          ],
+          "answer": "Could",
+          "explanationUz": "Could you + fe'lning asosiy shakli."
+        },
+        {
+          "question": "I ___ ride a bicycle now, but I couldn't when I was five.",
+          "options": [
+            "can",
+            "could",
+            "could to",
+            "was can"
+          ],
+          "answer": "can",
+          "explanationUz": "Now hozirgi qobiliyatni bildiradi, shuning uchun can."
+        },
+        {
+          "question": "She ___ read before she started school.",
+          "options": [
+            "could",
+            "can",
+            "could to",
+            "is able"
+          ],
+          "answer": "could",
+          "explanationUz": "O‘tmishdagi qobiliyat — could."
+        },
+        {
+          "question": "Which request sounds more polite?",
+          "options": [
+            "Could you explain this again, please?",
+            "Explain this again now.",
+            "You explain this again.",
+            "You must explain this again."
+          ],
+          "answer": "Could you explain this again, please?",
+          "explanationUz": "Could you...? muloyim iltimos."
+        },
+        {
+          "question": "We ___ see the mountains from our old house.",
+          "options": [
+            "could",
+            "can",
+            "could to",
+            "are could"
+          ],
+          "answer": "could",
+          "explanationUz": "Old house o‘tmishni anglatadi."
+        },
+        {
+          "question": "___ I borrow your pen for a moment?",
+          "options": [
+            "Could",
+            "Do",
+            "Am",
+            "Could to"
+          ],
+          "answer": "Could",
+          "explanationUz": "Could I...? ruxsat so‘rashning muloyim shakli."
+        },
+        {
+          "question": "He couldn't ___ because he had a broken leg.",
+          "options": [
+            "play",
+            "played",
+            "playing",
+            "to play"
+          ],
+          "answer": "play",
+          "explanationUz": "Could/couldn't dan keyin asosiy fe'l keladi."
+        },
+        {
+          "question": "I ___ understand the film yesterday because it was too difficult.",
+          "options": [
+            "couldn't",
+            "can't",
+            "couldn't to",
+            "don't could"
+          ],
+          "answer": "couldn't",
+          "explanationUz": "Yesterday o‘tmish; couldn't — qila olmaslik."
+        },
+        {
+          "question": "Choose the correct sentence about past ability.",
+          "options": [
+            "They could run very quickly.",
+            "They could ran very quickly.",
+            "They could to run very quickly.",
+            "They can ran very quickly."
+          ],
+          "answer": "They could run very quickly.",
+          "explanationUz": "Could dan keyin run asosiy shaklda keladi."
+        },
+        {
+          "question": "___ you tell me where the station is?",
+          "options": [
+            "Could",
+            "Are",
+            "Have",
+            "Could to"
+          ],
+          "answer": "Could",
+          "explanationUz": "Could you tell me...? muloyim so‘rov."
+        },
+        {
+          "question": "At the age of ten, I ___ play chess quite well.",
+          "options": [
+            "could",
+            "can",
+            "am",
+            "could to"
+          ],
+          "answer": "could",
+          "explanationUz": "At the age of ten o‘tmishdagi qobiliyatni ko‘rsatadi."
+        },
+        {
+          "question": "Which sentence asks for help politely?",
+          "options": [
+            "Could you check my answer, please?",
+            "Check my answer.",
+            "You check my answer now.",
+            "You are checking my answer."
+          ],
+          "answer": "Could you check my answer, please?",
+          "explanationUz": "Could you...? iltimosni muloyim ifodalaydi."
+        },
+        {
+          "question": "She ___ come to the phone yesterday; she was out.",
+          "options": [
+            "couldn't",
+            "can't",
+            "couldn't to",
+            "doesn't could"
+          ],
+          "answer": "couldn't",
+          "explanationUz": "Yesterday sababli o‘tmish shakli couldn't ishlatiladi."
         }
       ]
     },
@@ -10399,6 +10927,182 @@
           ],
           "answer": "to disturb",
           "explanationUz": "So as not to + base verb."
+        },
+        {
+          "question": "I went to the shop ___ buy some bread.",
+          "options": [
+            "to",
+            "for",
+            "so",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "Maqsadni aytishda to + asosiy fe'l ishlatiladi."
+        },
+        {
+          "question": "He studies hard ___ pass the exam.",
+          "options": [
+            "to",
+            "for",
+            "by",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "Pass — fe'l; maqsad to pass shaklida."
+        },
+        {
+          "question": "We went outside ___ get some fresh air.",
+          "options": [
+            "to",
+            "for",
+            "with",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "Maqsad: to get."
+        },
+        {
+          "question": "She called me ___ ask a question.",
+          "options": [
+            "to",
+            "for",
+            "at",
+            "from"
+          ],
+          "answer": "to",
+          "explanationUz": "Ask fe'li oldidan maqsad bildiruvchi to keladi."
+        },
+        {
+          "question": "I use this app ___ practise vocabulary.",
+          "options": [
+            "to",
+            "for",
+            "at",
+            "by"
+          ],
+          "answer": "to",
+          "explanationUz": "To practise — mashq qilish maqsadida."
+        },
+        {
+          "question": "They saved money ___ buy a new computer.",
+          "options": [
+            "to",
+            "for",
+            "so",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "Buy fe'li bilan to buy ishlatiladi."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "I went to the library to study.",
+            "I went to the library for study.",
+            "I went to the library to studying.",
+            "I went to the library study to."
+          ],
+          "answer": "I went to the library to study.",
+          "explanationUz": "Maqsad uchun to + verb ishlatiladi."
+        },
+        {
+          "question": "He opened the window ___ let in some air.",
+          "options": [
+            "to",
+            "for",
+            "by",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "Let — fe'l; to let maqsadni bildiradi."
+        },
+        {
+          "question": "We need a key ___ open this door.",
+          "options": [
+            "to",
+            "for",
+            "so",
+            "with"
+          ],
+          "answer": "to",
+          "explanationUz": "Open fe'li bilan to open."
+        },
+        {
+          "question": "She wears glasses ___ see more clearly.",
+          "options": [
+            "to",
+            "for",
+            "at",
+            "by"
+          ],
+          "answer": "to",
+          "explanationUz": "Ko‘zoynak taqishdan maqsad — to see."
+        },
+        {
+          "question": "I went to the bank ___ some money.",
+          "options": [
+            "to get",
+            "for get",
+            "to getting",
+            "getting to"
+          ],
+          "answer": "to get",
+          "explanationUz": "To get — maqsadni bildiruvchi infinitive."
+        },
+        {
+          "question": "They took a taxi ___ arrive on time.",
+          "options": [
+            "to",
+            "for",
+            "at",
+            "by"
+          ],
+          "answer": "to",
+          "explanationUz": "Arrive fe'li oldidan to ishlatiladi."
+        },
+        {
+          "question": "Which option completes the sentence? “A knife is used ___ cut food.”",
+          "options": [
+            "to",
+            "for to",
+            "at",
+            "by to"
+          ],
+          "answer": "to",
+          "explanationUz": "Passive ma'nodagi bu gapda to cut maqsadni bildiradi."
+        },
+        {
+          "question": "He turned on the light ___ read his book.",
+          "options": [
+            "to",
+            "for",
+            "so",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "To read — chiroqni yoqish maqsadi."
+        },
+        {
+          "question": "I am learning English ___ communicate with more people.",
+          "options": [
+            "to",
+            "for",
+            "by",
+            "at"
+          ],
+          "answer": "to",
+          "explanationUz": "Communicate fe'li bilan to communicate."
+        },
+        {
+          "question": "Choose the correct purpose phrase.",
+          "options": [
+            "to find the address",
+            "for find the address",
+            "to finding the address",
+            "at find the address"
+          ],
+          "answer": "to find the address",
+          "explanationUz": "Infinitive of purpose: to + verb."
         }
       ]
     },
@@ -10473,6 +11177,182 @@
           ],
           "answer": "She avoids driving.",
           "explanationUz": "Avoid + gerund."
+        },
+        {
+          "question": "She enjoys ___ to music after school.",
+          "options": [
+            "listening",
+            "to listen",
+            "listen",
+            "listens"
+          ],
+          "answer": "listening",
+          "explanationUz": "Enjoy dan keyin gerund (-ing) keladi."
+        },
+        {
+          "question": "I want ___ a new language.",
+          "options": [
+            "to learn",
+            "learning",
+            "learn",
+            "learns"
+          ],
+          "answer": "to learn",
+          "explanationUz": "Want dan keyin to-infinitive ishlatiladi."
+        },
+        {
+          "question": "They finished ___ their homework.",
+          "options": [
+            "doing",
+            "to do",
+            "do",
+            "does"
+          ],
+          "answer": "doing",
+          "explanationUz": "Finish dan keyin gerund keladi."
+        },
+        {
+          "question": "He decided ___ a doctor.",
+          "options": [
+            "to become",
+            "becoming",
+            "become",
+            "becomes"
+          ],
+          "answer": "to become",
+          "explanationUz": "Decide dan keyin to-infinitive keladi."
+        },
+        {
+          "question": "Would you like ___ some tea?",
+          "options": [
+            "to have",
+            "having",
+            "have",
+            "had"
+          ],
+          "answer": "to have",
+          "explanationUz": "Would like dan keyin to-infinitive ishlatiladi."
+        },
+        {
+          "question": "My brother avoids ___ late.",
+          "options": [
+            "being",
+            "to be",
+            "be",
+            "is"
+          ],
+          "answer": "being",
+          "explanationUz": "Avoid dan keyin gerund keladi."
+        },
+        {
+          "question": "We hope ___ you soon.",
+          "options": [
+            "to see",
+            "seeing",
+            "see",
+            "saw"
+          ],
+          "answer": "to see",
+          "explanationUz": "Hope dan keyin to-infinitive keladi."
+        },
+        {
+          "question": "She suggested ___ by train.",
+          "options": [
+            "travelling",
+            "to travel",
+            "travel",
+            "travels"
+          ],
+          "answer": "travelling",
+          "explanationUz": "Suggest dan keyin gerund ishlatiladi."
+        },
+        {
+          "question": "I need ___ this email today.",
+          "options": [
+            "to send",
+            "sending",
+            "send",
+            "sent"
+          ],
+          "answer": "to send",
+          "explanationUz": "Need dan keyin to-infinitive keladi."
+        },
+        {
+          "question": "He practises ___ English every morning.",
+          "options": [
+            "speaking",
+            "to speak",
+            "speak",
+            "speaks"
+          ],
+          "answer": "speaking",
+          "explanationUz": "Practise dan keyin gerund keladi."
+        },
+        {
+          "question": "They plan ___ a small party.",
+          "options": [
+            "to have",
+            "having",
+            "have",
+            "had"
+          ],
+          "answer": "to have",
+          "explanationUz": "Plan dan keyin to-infinitive ishlatiladi."
+        },
+        {
+          "question": "Do you mind ___ the door?",
+          "options": [
+            "opening",
+            "to open",
+            "open",
+            "opened"
+          ],
+          "answer": "opening",
+          "explanationUz": "Mind dan keyin gerund keladi."
+        },
+        {
+          "question": "I would prefer ___ at home tonight.",
+          "options": [
+            "to stay",
+            "staying",
+            "stay",
+            "stayed"
+          ],
+          "answer": "to stay",
+          "explanationUz": "Would prefer dan keyin odatda to-infinitive keladi."
+        },
+        {
+          "question": "She keeps ___ the same mistake.",
+          "options": [
+            "making",
+            "to make",
+            "make",
+            "makes"
+          ],
+          "answer": "making",
+          "explanationUz": "Keep dan keyin gerund ishlatiladi."
+        },
+        {
+          "question": "He promised ___ me with the project.",
+          "options": [
+            "to help",
+            "helping",
+            "help",
+            "helps"
+          ],
+          "answer": "to help",
+          "explanationUz": "Promise dan keyin to-infinitive keladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I enjoy swimming.",
+            "I enjoy to swim.",
+            "I enjoying swim.",
+            "I enjoy swim."
+          ],
+          "answer": "I enjoy swimming.",
+          "explanationUz": "Enjoy + gerund shakli to‘g‘ri."
         }
       ]
     },
