@@ -20170,6 +20170,193 @@
           ],
           "answer": "more emphatic",
           "explanationUz": "If only istakni kuchliroq ta’kidlaydi."
+        },
+        {
+          "question": "If only she ___ closer to the office, she could walk to work.",
+          "options": [
+            "lives",
+            "lived",
+            "had lived",
+            "will live"
+          ],
+          "answer": "lived",
+          "explanationUz": "Hozirgi noreal vaziyat: If only + Past Simple."
+        },
+        {
+          "question": "If only I ___ more confident when speaking English.",
+          "options": [
+            "am",
+            "were",
+            "have been",
+            "will be"
+          ],
+          "answer": "were",
+          "explanationUz": "Hozirgi holatga oid istakda were ishlatiladi."
+        },
+        {
+          "question": "If only they ___ us about the change yesterday.",
+          "options": [
+            "tell",
+            "would tell",
+            "had told",
+            "have told"
+          ],
+          "answer": "had told",
+          "explanationUz": "Yesterday o‘tmishdagi afsusni bildiradi: Past Perfect."
+        },
+        {
+          "question": "If only we ___ the last train; now we are stranded.",
+          "options": [
+            "don't miss",
+            "didn't miss",
+            "hadn't missed",
+            "wouldn't miss"
+          ],
+          "answer": "hadn't missed",
+          "explanationUz": "O‘tmishda sodir bo‘lgan ish uchun Past Perfect."
+        },
+        {
+          "question": "If only my neighbours ___ making so much noise at night.",
+          "options": [
+            "stop",
+            "stopped",
+            "would stop",
+            "had stopped"
+          ],
+          "answer": "would stop",
+          "explanationUz": "Boshqa odamning xatti-harakati o‘zgarishini istash: would."
+        },
+        {
+          "question": "If only I ___ how to solve this problem now.",
+          "options": [
+            "know",
+            "knew",
+            "had known",
+            "will know"
+          ],
+          "answer": "knew",
+          "explanationUz": "Now hozirgi noreal istakni ko‘rsatadi."
+        },
+        {
+          "question": "If only he ___ his password before the meeting yesterday.",
+          "options": [
+            "checks",
+            "checked",
+            "had checked",
+            "would check"
+          ],
+          "answer": "had checked",
+          "explanationUz": "O‘tmishdagi bajarilmagan ishga afsus."
+        },
+        {
+          "question": "Which sentence expresses regret about the past?",
+          "options": [
+            "If only I had listened.",
+            "If only I listen.",
+            "If only I will listen.",
+            "If only I am listening."
+          ],
+          "answer": "If only I had listened.",
+          "explanationUz": "If only + Past Perfect o‘tmishdagi afsusni bildiradi."
+        },
+        {
+          "question": "If only the bus ___ on time more often.",
+          "options": [
+            "arrives",
+            "arrived",
+            "had arrived",
+            "will arrive"
+          ],
+          "answer": "arrived",
+          "explanationUz": "Takroriy hozirgi holatga noreal istak: Past Simple."
+        },
+        {
+          "question": "If only you ___ interrupting me while I work.",
+          "options": [
+            "stop",
+            "would stop",
+            "had stopped",
+            "will stop"
+          ],
+          "answer": "would stop",
+          "explanationUz": "Would + verb boshqa kishining odatini o‘zgartirish istagi."
+        },
+        {
+          "question": "If only we ___ a bigger classroom; it is too crowded.",
+          "options": [
+            "have",
+            "had",
+            "had had",
+            "will have"
+          ],
+          "answer": "had",
+          "explanationUz": "Hozirgi egalik holatiga istak: Past Simple."
+        },
+        {
+          "question": "If only she ___ the instructions more carefully last week.",
+          "options": [
+            "reads",
+            "read",
+            "had read",
+            "would read"
+          ],
+          "answer": "had read",
+          "explanationUz": "Last week o‘tmish vaqt, shuning uchun Past Perfect."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "If only I would know the answer now.",
+            "If only I knew the answer now.",
+            "If only I had know the answer now.",
+            "If only I will knew the answer now."
+          ],
+          "answer": "If only I knew the answer now.",
+          "explanationUz": "Hozirgi bilimga istak uchun If only + Past Simple."
+        },
+        {
+          "question": "If only it ___ raining; we could go outside.",
+          "options": [
+            "stops",
+            "would stop",
+            "had stopped",
+            "stop"
+          ],
+          "answer": "would stop",
+          "explanationUz": "Ob-havo yoki vaziyat o‘zgarishini kutish/istashda would stop mumkin."
+        },
+        {
+          "question": "If only they ___ earlier, they wouldn't have missed the start.",
+          "options": [
+            "leave",
+            "left",
+            "had left",
+            "would leave"
+          ],
+          "answer": "had left",
+          "explanationUz": "Third conditional mazmunidagi o‘tmish afsusi: had left."
+        },
+        {
+          "question": "If only I ___ so much time on social media yesterday.",
+          "options": [
+            "don't waste",
+            "didn't waste",
+            "hadn't wasted",
+            "wouldn't waste"
+          ],
+          "answer": "hadn't wasted",
+          "explanationUz": "Yesterday bilan o‘tmishdagi afsus: hadn't wasted."
+        },
+        {
+          "question": "If only our team ___ more carefully during the final last night.",
+          "options": [
+            "plays",
+            "played",
+            "had played",
+            "would play"
+          ],
+          "answer": "had played",
+          "explanationUz": "Last night o‘tmishdagi natija uchun Past Perfect."
         }
       ]
     },
@@ -20233,6 +20420,193 @@
           ],
           "answer": "been delivered",
           "explanationUz": "Modal + have been + V3."
+        },
+        {
+          "question": "All visitors must ___ at reception before entering.",
+          "options": [
+            "register",
+            "be registered",
+            "have register",
+            "being registered"
+          ],
+          "answer": "be registered",
+          "explanationUz": "Modal passive: must + be + V3."
+        },
+        {
+          "question": "The documents can ___ electronically.",
+          "options": [
+            "sign",
+            "be signed",
+            "signed",
+            "been signing"
+          ],
+          "answer": "be signed",
+          "explanationUz": "Can dan keyin passive shaklda be + V3 keladi."
+        },
+        {
+          "question": "Mobile phones should not ___ during the examination.",
+          "options": [
+            "use",
+            "be used",
+            "used",
+            "be using"
+          ],
+          "answer": "be used",
+          "explanationUz": "Should not + be + V3 taqiqni passive ifodalaydi."
+        },
+        {
+          "question": "The new bridge may ___ next year.",
+          "options": [
+            "complete",
+            "be completed",
+            "have completing",
+            "been complete"
+          ],
+          "answer": "be completed",
+          "explanationUz": "May + be + V3 ehtimoliy passive."
+        },
+        {
+          "question": "The mistake must have ___ before the report was published.",
+          "options": [
+            "notice",
+            "been noticed",
+            "be noticing",
+            "noticing"
+          ],
+          "answer": "been noticed",
+          "explanationUz": "O‘tmish modal passive: must have been + V3."
+        },
+        {
+          "question": "The meeting ought to ___ until Monday.",
+          "options": [
+            "postpone",
+            "be postponed",
+            "have postpone",
+            "being postpone"
+          ],
+          "answer": "be postponed",
+          "explanationUz": "Ought to + be + V3."
+        },
+        {
+          "question": "These medicines should ___ in a cool place.",
+          "options": [
+            "store",
+            "be stored",
+            "stored",
+            "have storing"
+          ],
+          "answer": "be stored",
+          "explanationUz": "Should + be + V3 maslahat/qoida."
+        },
+        {
+          "question": "The problem might ___ if we act quickly.",
+          "options": [
+            "solve",
+            "be solved",
+            "have solve",
+            "solving"
+          ],
+          "answer": "be solved",
+          "explanationUz": "Might + be + V3."
+        },
+        {
+          "question": "The invitations have to ___ by the end of today.",
+          "options": [
+            "send",
+            "be sent",
+            "been send",
+            "be sending"
+          ],
+          "answer": "be sent",
+          "explanationUz": "Have to + be + V3 majburiyatning passive shakli."
+        },
+        {
+          "question": "The old building must ___ before it is safe to use.",
+          "options": [
+            "inspect",
+            "be inspected",
+            "have inspected",
+            "inspecting"
+          ],
+          "answer": "be inspected",
+          "explanationUz": "Must + be + V3."
+        },
+        {
+          "question": "The parcel should have ___ yesterday, but it hasn't arrived.",
+          "options": [
+            "deliver",
+            "been delivered",
+            "be delivered",
+            "delivering"
+          ],
+          "answer": "been delivered",
+          "explanationUz": "Should have been + V3 bajarilishi kerak bo‘lgan o‘tmish ish."
+        },
+        {
+          "question": "The results will ___ on the website tomorrow.",
+          "options": [
+            "publish",
+            "be published",
+            "have publishing",
+            "been publish"
+          ],
+          "answer": "be published",
+          "explanationUz": "Future passive: will + be + V3."
+        },
+        {
+          "question": "Which is the correct passive form of 'They can repair the road'?",
+          "options": [
+            "The road can repair.",
+            "The road can be repaired.",
+            "The road can repaired.",
+            "The road can be repairing."
+          ],
+          "answer": "The road can be repaired.",
+          "explanationUz": "Modal fe’ldan keyin be + V3 ishlatiladi."
+        },
+        {
+          "question": "The suspect could ___ by the police at any moment.",
+          "options": [
+            "question",
+            "be questioned",
+            "have question",
+            "being questioned"
+          ],
+          "answer": "be questioned",
+          "explanationUz": "Could + be + V3."
+        },
+        {
+          "question": "The data must not ___ without permission.",
+          "options": [
+            "share",
+            "be shared",
+            "shared",
+            "have sharing"
+          ],
+          "answer": "be shared",
+          "explanationUz": "Must not + be + V3."
+        },
+        {
+          "question": "The room needs to ___ before the guests arrive.",
+          "options": [
+            "clean",
+            "be cleaned",
+            "cleaned",
+            "being clean"
+          ],
+          "answer": "be cleaned",
+          "explanationUz": "Need to + be + V3."
+        },
+        {
+          "question": "The proposal should ___ by the committee last month.",
+          "options": [
+            "approve",
+            "be approved",
+            "have been approved",
+            "have approve"
+          ],
+          "answer": "have been approved",
+          "explanationUz": "O‘tmishda bajarilishi kerak bo‘lgan ish: should have been + V3."
         }
       ]
     },
@@ -20296,6 +20670,193 @@
           ],
           "answer": "arranging for someone else to do it",
           "explanationUz": "Causative ishni boshqaga bajartirish."
+        },
+        {
+          "question": "We are having the kitchen __ this week.",
+          "options": [
+            "paint",
+            "painted",
+            "painting",
+            "to paint"
+          ],
+          "answer": "painted",
+          "explanationUz": "Have + object + V3: ishni boshqaga bajartirish."
+        },
+        {
+          "question": "He got his watch ___ after it stopped working.",
+          "options": [
+            "repair",
+            "to repair",
+            "repaired",
+            "repairing"
+          ],
+          "answer": "repaired",
+          "explanationUz": "Get + object + V3 causative qolipi."
+        },
+        {
+          "question": "I had the assistant ___ the copies for the meeting.",
+          "options": [
+            "make",
+            "to make",
+            "made",
+            "making"
+          ],
+          "answer": "make",
+          "explanationUz": "Have + person + base verb ishlatiladi."
+        },
+        {
+          "question": "They got a specialist ___ the heating system.",
+          "options": [
+            "check",
+            "checking",
+            "to check",
+            "checked"
+          ],
+          "answer": "to check",
+          "explanationUz": "Get + person + to-infinitive."
+        },
+        {
+          "question": "She is going to have her eyes ___.",
+          "options": [
+            "test",
+            "testing",
+            "tested",
+            "to test"
+          ],
+          "answer": "tested",
+          "explanationUz": "Have + object + V3."
+        },
+        {
+          "question": "We should get the air conditioner ___ before summer.",
+          "options": [
+            "service",
+            "servicing",
+            "serviced",
+            "to service"
+          ],
+          "answer": "serviced",
+          "explanationUz": "Get + object + V3 xizmatni bajartirish."
+        },
+        {
+          "question": "The manager had the report ___ before sending it.",
+          "options": [
+            "rewrite",
+            "rewrote",
+            "rewritten",
+            "rewriting"
+          ],
+          "answer": "rewritten",
+          "explanationUz": "Have + object + past participle."
+        },
+        {
+          "question": "I got my brother ___ me with the heavy boxes.",
+          "options": [
+            "help",
+            "to help",
+            "helped",
+            "helping"
+          ],
+          "answer": "to help",
+          "explanationUz": "Get + person + to + verb."
+        },
+        {
+          "question": "Which sentence means that a professional repaired my car?",
+          "options": [
+            "I repaired my car.",
+            "I had my car repaired.",
+            "I had repaired my car myself.",
+            "I got my car repair."
+          ],
+          "answer": "I had my car repaired.",
+          "explanationUz": "Have + object + V3 boshqa odamga xizmat bajartirishni bildiradi."
+        },
+        {
+          "question": "She had the waiter ___ another glass of water.",
+          "options": [
+            "bring",
+            "to bring",
+            "brought",
+            "bringing"
+          ],
+          "answer": "bring",
+          "explanationUz": "Have + person + bare infinitive."
+        },
+        {
+          "question": "We need to get these forms ___ by the director.",
+          "options": [
+            "sign",
+            "signing",
+            "signed",
+            "to sign"
+          ],
+          "answer": "signed",
+          "explanationUz": "Get + object + V3."
+        },
+        {
+          "question": "He had his wallet ___ on the train.",
+          "options": [
+            "steal",
+            "stole",
+            "stolen",
+            "stealing"
+          ],
+          "answer": "stolen",
+          "explanationUz": "Causative shakl noxush hodisani ham bildirishi mumkin: had + object + V3."
+        },
+        {
+          "question": "I will have the technician ___ the software tomorrow.",
+          "options": [
+            "install",
+            "to install",
+            "installed",
+            "installing"
+          ],
+          "answer": "install",
+          "explanationUz": "Have + person + base verb."
+        },
+        {
+          "question": "They got the house ___ before moving in.",
+          "options": [
+            "decorate",
+            "decorating",
+            "decorated",
+            "to decorate"
+          ],
+          "answer": "decorated",
+          "explanationUz": "Get + object + V3."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "She got her hair cut yesterday.",
+            "She got her hair to cut yesterday.",
+            "She got cut her hair yesterday.",
+            "She got her hair cutting yesterday."
+          ],
+          "answer": "She got her hair cut yesterday.",
+          "explanationUz": "Get + object + V3: sochini kestirdi."
+        },
+        {
+          "question": "The teacher had the students ___ the exercise again.",
+          "options": [
+            "to do",
+            "did",
+            "do",
+            "doing"
+          ],
+          "answer": "do",
+          "explanationUz": "Have + person + bare infinitive."
+        },
+        {
+          "question": "I must have my passport ___ before the trip.",
+          "options": [
+            "renew",
+            "renewing",
+            "renewed",
+            "to renew"
+          ],
+          "answer": "renewed",
+          "explanationUz": "Have + object + V3; passportni yangilatish."
         }
       ]
     },
@@ -20359,6 +20920,193 @@
           ],
           "answer": "the next day",
           "explanationUz": "Tomorrow → the next day."
+        },
+        {
+          "question": "'I am working from home.' → She said she ___ from home.",
+          "options": [
+            "is working",
+            "was working",
+            "has worked",
+            "will work"
+          ],
+          "answer": "was working",
+          "explanationUz": "Reported speechda Present Continuous odatda Past Continuousga o‘tadi."
+        },
+        {
+          "question": "'We have been waiting for an hour.' → They said they ___ for an hour.",
+          "options": [
+            "have been waiting",
+            "had been waiting",
+            "were waiting",
+            "will be waiting"
+          ],
+          "answer": "had been waiting",
+          "explanationUz": "Present Perfect Continuous → Past Perfect Continuous."
+        },
+        {
+          "question": "'I bought a new laptop.' → He said he ___ a new laptop.",
+          "options": [
+            "buys",
+            "has bought",
+            "had bought",
+            "will buy"
+          ],
+          "answer": "had bought",
+          "explanationUz": "Past Simple odatda Past Perfectga o‘tadi."
+        },
+        {
+          "question": "'I will call you.' → She said she ___ me.",
+          "options": [
+            "will call",
+            "would call",
+            "called",
+            "has called"
+          ],
+          "answer": "would call",
+          "explanationUz": "Will → would."
+        },
+        {
+          "question": "'We can finish today.' → They said they ___ finish that day.",
+          "options": [
+            "can",
+            "could",
+            "will",
+            "must"
+          ],
+          "answer": "could",
+          "explanationUz": "Can → could; today kontekstga qarab that day bo‘ladi."
+        },
+        {
+          "question": "'I may be late.' → He said he ___ be late.",
+          "options": [
+            "may",
+            "might",
+            "will",
+            "can"
+          ],
+          "answer": "might",
+          "explanationUz": "May ko‘pincha mightga o‘zgaradi."
+        },
+        {
+          "question": "'I must leave now.' → She said she ___ leave then.",
+          "options": [
+            "must",
+            "had to",
+            "will have to",
+            "has to"
+          ],
+          "answer": "had to",
+          "explanationUz": "Majburiyat ma’nosidagi must ko‘pincha had toga o‘tadi."
+        },
+        {
+          "question": "'I saw him here yesterday.' → She said she had seen him ___ the day before.",
+          "options": [
+            "here",
+            "there",
+            "this place",
+            "tomorrow"
+          ],
+          "answer": "there",
+          "explanationUz": "Here → there; yesterday → the day before."
+        },
+        {
+          "question": "'We are leaving tomorrow.' → They said they were leaving ___.",
+          "options": [
+            "tomorrow",
+            "the next day",
+            "yesterday",
+            "last day"
+          ],
+          "answer": "the next day",
+          "explanationUz": "Tomorrow → the next day/ following day."
+        },
+        {
+          "question": "'I have never visited Rome.' → He said he ___ Rome.",
+          "options": [
+            "has never visited",
+            "had never visited",
+            "never visits",
+            "will never visit"
+          ],
+          "answer": "had never visited",
+          "explanationUz": "Present Perfect → Past Perfect."
+        },
+        {
+          "question": "'I was reading when you called.' → She said she ___ when I called.",
+          "options": [
+            "is reading",
+            "has read",
+            "had been reading",
+            "will read"
+          ],
+          "answer": "had been reading",
+          "explanationUz": "Past Continuous ko‘pincha Past Perfect Continuousga o‘tadi."
+        },
+        {
+          "question": "'This is my favourite book.' → He said that ___ his favourite book.",
+          "options": [
+            "this is",
+            "that was",
+            "these are",
+            "there will be"
+          ],
+          "answer": "that was",
+          "explanationUz": "This → that va is → was kontekstga mos o‘zgaradi."
+        },
+        {
+          "question": "'I don't like coffee.' → She said she ___ coffee.",
+          "options": [
+            "doesn't like",
+            "didn't like",
+            "hadn't liked",
+            "won't like"
+          ],
+          "answer": "didn't like",
+          "explanationUz": "Present Simple odatda Past Simplega o‘tadi."
+        },
+        {
+          "question": "'We didn't see the sign.' → They said they ___ the sign.",
+          "options": [
+            "don't see",
+            "hadn't seen",
+            "haven't seen",
+            "wouldn't see"
+          ],
+          "answer": "hadn't seen",
+          "explanationUz": "Past Simple negative → Past Perfect negative."
+        },
+        {
+          "question": "'You should rest.' → The doctor said I ___ rest.",
+          "options": [
+            "should",
+            "will",
+            "can",
+            "had"
+          ],
+          "answer": "should",
+          "explanationUz": "Should odatda reported speechda o‘zgarmaydi."
+        },
+        {
+          "question": "'I can help you now.' → He said he could help me ___.",
+          "options": [
+            "now",
+            "then",
+            "tomorrow",
+            "next week"
+          ],
+          "answer": "then",
+          "explanationUz": "Now → then."
+        },
+        {
+          "question": "'The Earth goes around the Sun.' → The teacher said the Earth ___ around the Sun.",
+          "options": [
+            "went",
+            "goes",
+            "had gone",
+            "would go"
+          ],
+          "answer": "goes",
+          "explanationUz": "Umumiy ilmiy haqiqatlarda backshift majburiy emas."
         }
       ]
     },
@@ -20422,6 +21170,193 @@
           ],
           "answer": "to stop",
           "explanationUz": "Advise + object + to-infinitive."
+        },
+        {
+          "question": "She admitted ___ the confidential email.",
+          "options": [
+            "to read",
+            "reading",
+            "read",
+            "that read"
+          ],
+          "answer": "reading",
+          "explanationUz": "Admit dan keyin gerund (-ing) ishlatiladi."
+        },
+        {
+          "question": "They agreed ___ the costs equally.",
+          "options": [
+            "sharing",
+            "share",
+            "to share",
+            "shared"
+          ],
+          "answer": "to share",
+          "explanationUz": "Agree + to-infinitive."
+        },
+        {
+          "question": "He warned us ___ too close to the edge.",
+          "options": [
+            "not go",
+            "not to go",
+            "don't go",
+            "not going"
+          ],
+          "answer": "not to go",
+          "explanationUz": "Warn + object + (not) to-infinitive."
+        },
+        {
+          "question": "The witness denied ___ the driver before.",
+          "options": [
+            "to know",
+            "knowing",
+            "know",
+            "known"
+          ],
+          "answer": "knowing",
+          "explanationUz": "Deny + gerund."
+        },
+        {
+          "question": "I reminded her ___ the appointment.",
+          "options": [
+            "attend",
+            "attending",
+            "to attend",
+            "attended"
+          ],
+          "answer": "to attend",
+          "explanationUz": "Remind + object + to-infinitive."
+        },
+        {
+          "question": "The guide recommended ___ the museum early.",
+          "options": [
+            "visit",
+            "to visit",
+            "visiting",
+            "visited"
+          ],
+          "answer": "visiting",
+          "explanationUz": "Recommend dan keyin gerund kelishi mumkin."
+        },
+        {
+          "question": "He offered ___ me to the station.",
+          "options": [
+            "driving",
+            "drive",
+            "to drive",
+            "drove"
+          ],
+          "answer": "to drive",
+          "explanationUz": "Offer + to-infinitive."
+        },
+        {
+          "question": "The teacher encouraged the class ___ more widely.",
+          "options": [
+            "read",
+            "reading",
+            "to read",
+            "readed"
+          ],
+          "answer": "to read",
+          "explanationUz": "Encourage + object + to-infinitive."
+        },
+        {
+          "question": "She suggested ___ a short break.",
+          "options": [
+            "to take",
+            "take",
+            "taking",
+            "taken"
+          ],
+          "answer": "taking",
+          "explanationUz": "Suggest + gerund; suggest me to do shakli odatda ishlatilmaydi."
+        },
+        {
+          "question": "They accused him ___ the results.",
+          "options": [
+            "to falsify",
+            "of falsifying",
+            "for falsify",
+            "that falsified"
+          ],
+          "answer": "of falsifying",
+          "explanationUz": "Accuse + object + of + gerund."
+        },
+        {
+          "question": "He insisted on ___ for the meal.",
+          "options": [
+            "pay",
+            "to pay",
+            "paying",
+            "paid"
+          ],
+          "answer": "paying",
+          "explanationUz": "Insist on dan keyin gerund keladi."
+        },
+        {
+          "question": "The company promised ___ the issue promptly.",
+          "options": [
+            "investigating",
+            "investigate",
+            "to investigate",
+            "investigated"
+          ],
+          "answer": "to investigate",
+          "explanationUz": "Promise + to-infinitive."
+        },
+        {
+          "question": "She blamed me ___ the meeting.",
+          "options": [
+            "to forget",
+            "for forgetting",
+            "of forget",
+            "that I forget"
+          ],
+          "answer": "for forgetting",
+          "explanationUz": "Blame someone for + gerund/noun."
+        },
+        {
+          "question": "The officer instructed everyone ___ calm.",
+          "options": [
+            "remain",
+            "remaining",
+            "to remain",
+            "remained"
+          ],
+          "answer": "to remain",
+          "explanationUz": "Instruct + object + to-infinitive."
+        },
+        {
+          "question": "He complained ___ treated unfairly.",
+          "options": [
+            "to be",
+            "being",
+            "about being",
+            "for be"
+          ],
+          "answer": "about being",
+          "explanationUz": "Complain about + gerund."
+        },
+        {
+          "question": "My parents advised me ___ the contract carefully.",
+          "options": [
+            "read",
+            "reading",
+            "to read",
+            "that read"
+          ],
+          "answer": "to read",
+          "explanationUz": "Advise + object + to-infinitive."
+        },
+        {
+          "question": "She congratulated him on ___ the scholarship.",
+          "options": [
+            "win",
+            "to win",
+            "winning",
+            "won"
+          ],
+          "answer": "winning",
+          "explanationUz": "Congratulate someone on + gerund."
         }
       ]
     },
