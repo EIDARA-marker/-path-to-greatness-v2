@@ -6398,6 +6398,171 @@
           ],
           "answer": "beautiful",
           "explanationUz": "Otni tasvirlash uchun sifat ishlatiladi."
+        },
+        {
+          "question": "Choose the correct adjective order: a ___ car.",
+          "options": [
+            "red fast",
+            "fast red",
+            "car red fast",
+            "redly fast"
+          ],
+          "answer": "fast red",
+          "explanationUz": "Sifatlarning odatiy tartibida tezlik/yosh kabi sifatlar rangdan oldin keladi."
+        },
+        {
+          "question": "This exercise is ___ than the last one.",
+          "options": [
+            "easy",
+            "easier",
+            "easiest",
+            "more easy"
+          ],
+          "answer": "easier",
+          "explanationUz": "Than bilan qiyosiy daraja ishlatiladi."
+        },
+        {
+          "question": "Mount Everest is the ___ mountain in the world.",
+          "options": [
+            "high",
+            "higher",
+            "highest",
+            "most high"
+          ],
+          "answer": "highest",
+          "explanationUz": "The bilan superlative daraja."
+        },
+        {
+          "question": "Choose the correct sentence. (A1: Basic adjectives and word order)",
+          "options": [
+            "She has a beautiful small bag.",
+            "She has a small beautiful bag.",
+            "She has beautiful a small bag.",
+            "She a beautiful small has bag."
+          ],
+          "answer": "She has a beautiful small bag.",
+          "explanationUz": "Opinion sifatlari ko‘pincha size sifatidan oldin keladi."
+        },
+        {
+          "question": "The film was really ___.",
+          "options": [
+            "bore",
+            "boring",
+            "boredly",
+            "bored"
+          ],
+          "answer": "boring",
+          "explanationUz": "Narsa yoki holat zerikarli bo‘lsa -ing sifat."
+        },
+        {
+          "question": "I felt ___ after the long walk.",
+          "options": [
+            "tiring",
+            "tired",
+            "tire",
+            "tiredly"
+          ],
+          "answer": "tired",
+          "explanationUz": "Odamning his-tuyg‘usi uchun -ed sifat."
+        },
+        {
+          "question": "Choose the correct word order. (A1: Basic adjectives and word order)",
+          "options": [
+            "an old wooden table",
+            "a wooden old table",
+            "a table old wooden",
+            "old a wooden table"
+          ],
+          "answer": "an old wooden table",
+          "explanationUz": "Age odatda materialdan oldin keladi."
+        },
+        {
+          "question": "This is the ___ book in the series.",
+          "options": [
+            "interesting",
+            "more interesting",
+            "most interesting",
+            "interestinger"
+          ],
+          "answer": "most interesting",
+          "explanationUz": "Uzun sifatlarda most bilan superlative."
+        },
+        {
+          "question": "My room is ___ than yours.",
+          "options": [
+            "tidy",
+            "tidier",
+            "tidiest",
+            "more tidyest"
+          ],
+          "answer": "tidier",
+          "explanationUz": "Tidy y bilan tugaydi: tidier."
+        },
+        {
+          "question": "Choose the adjective in this sentence: 'The weather is pleasant.'",
+          "options": [
+            "weather",
+            "is",
+            "pleasant",
+            "the"
+          ],
+          "answer": "pleasant",
+          "explanationUz": "Pleasant weather holatini tasvirlaydi."
+        },
+        {
+          "question": "The blue bag is ___ than the black one.",
+          "options": [
+            "expensive",
+            "more expensive",
+            "most expensive",
+            "expensiver"
+          ],
+          "answer": "more expensive",
+          "explanationUz": "Uzun sifatning qiyosiy darajasi more bilan."
+        },
+        {
+          "question": "Which phrase has natural adjective order?",
+          "options": [
+            "a lovely little village",
+            "a little lovely village",
+            "a village lovely little",
+            "lovely a village little"
+          ],
+          "answer": "a lovely little village",
+          "explanationUz": "Opinion sifatidan keyin size keladi."
+        },
+        {
+          "question": "The test was not difficult; it was quite ___.",
+          "options": [
+            "simple",
+            "simply",
+            "simpler",
+            "simplest"
+          ],
+          "answer": "simple",
+          "explanationUz": "Quite dan keyin sifatning oddiy shakli."
+        },
+        {
+          "question": "Choose the correct superlative.",
+          "options": [
+            "the goodest",
+            "the better",
+            "the best",
+            "the most good"
+          ],
+          "answer": "the best",
+          "explanationUz": "Good ning superlative shakli best."
+        },
+        {
+          "question": "The soup tastes ___.",
+          "options": [
+            "delicious",
+            "deliciously",
+            "deliciousness",
+            "more deliciously"
+          ],
+          "answer": "delicious",
+          "explanationUz": "Taste linking verbidan keyin sifat keladi."
         }
       ]
     },
@@ -6487,6 +6652,171 @@
           ],
           "answer": "I know him.",
           "explanationUz": "Know odatda stative verb bo‘lib Continuous ishlatilmaydi."
+        },
+        {
+          "question": "Look! The children ___ in the garden.",
+          "options": [
+            "play",
+            "plays",
+            "are playing",
+            "is playing"
+          ],
+          "answer": "are playing",
+          "explanationUz": "Hozir sodir bo‘layotgan harakat uchun Present Continuous."
+        },
+        {
+          "question": "She ___ a book at the moment.",
+          "options": [
+            "reads",
+            "is reading",
+            "read",
+            "reading"
+          ],
+          "answer": "is reading",
+          "explanationUz": "She bilan is + verb-ing."
+        },
+        {
+          "question": "We ___ TV right now.",
+          "options": [
+            "aren't watching",
+            "don't watching",
+            "isn't watching",
+            "not watch"
+          ],
+          "answer": "aren't watching",
+          "explanationUz": "We bilan are not + verb-ing."
+        },
+        {
+          "question": "___ you listening to me?",
+          "options": [
+            "Do",
+            "Are",
+            "Is",
+            "Does"
+          ],
+          "answer": "Are",
+          "explanationUz": "Present Continuous savolida are egadan oldin."
+        },
+        {
+          "question": "The baby is ___ now.",
+          "options": [
+            "sleep",
+            "sleeps",
+            "sleeping",
+            "slept"
+          ],
+          "answer": "sleeping",
+          "explanationUz": "Is dan keyin -ing shakli keladi."
+        },
+        {
+          "question": "Choose the correct spelling.",
+          "options": [
+            "runing",
+            "runnning",
+            "running",
+            "runying"
+          ],
+          "answer": "running",
+          "explanationUz": "Run undosh bilan tugaydi, oxirgi n ikki marta yoziladi."
+        },
+        {
+          "question": "I ___ dinner, so I can't answer the phone.",
+          "options": [
+            "cook",
+            "cooks",
+            "am cooking",
+            "cooked"
+          ],
+          "answer": "am cooking",
+          "explanationUz": "Hozir davom etayotgan ish."
+        },
+        {
+          "question": "Why ___ they laughing?",
+          "options": [
+            "do",
+            "are",
+            "is",
+            "does"
+          ],
+          "answer": "are",
+          "explanationUz": "They bilan are ishlatiladi."
+        },
+        {
+          "question": "He ___ wearing a jacket today.",
+          "options": [
+            "isn't",
+            "doesn't",
+            "aren't",
+            "not"
+          ],
+          "answer": "isn't",
+          "explanationUz": "He bilan is not + wearing."
+        },
+        {
+          "question": "Choose the sentence about a temporary situation.",
+          "options": [
+            "She works in a bank.",
+            "She is staying with her aunt this week.",
+            "She likes coffee.",
+            "She walks to school every day."
+          ],
+          "answer": "She is staying with her aunt this week.",
+          "explanationUz": "This week vaqtinchalik vaziyatni bildiradi."
+        },
+        {
+          "question": "The students ___ for the exam at present.",
+          "options": [
+            "study",
+            "studies",
+            "are studying",
+            "is studying"
+          ],
+          "answer": "are studying",
+          "explanationUz": "Students ko‘plik, are studying."
+        },
+        {
+          "question": "What ___ you doing here?",
+          "options": [
+            "do",
+            "are",
+            "is",
+            "does"
+          ],
+          "answer": "are",
+          "explanationUz": "What are you doing? Present Continuous savoli."
+        },
+        {
+          "question": "Listen! Someone ___ at the door.",
+          "options": [
+            "knocks",
+            "is knocking",
+            "knock",
+            "are knocking"
+          ],
+          "answer": "is knocking",
+          "explanationUz": "Listen! hozirgi jarayonni ko‘rsatadi."
+        },
+        {
+          "question": "My parents ___ working today.",
+          "options": [
+            "is",
+            "are",
+            "do",
+            "does"
+          ],
+          "answer": "are",
+          "explanationUz": "Parents ko‘plik, are working."
+        },
+        {
+          "question": "Choose the correct negative sentence.",
+          "options": [
+            "She not is sleeping.",
+            "She isn't sleeping.",
+            "She doesn't sleeping.",
+            "She aren't sleeping."
+          ],
+          "answer": "She isn't sleeping.",
+          "explanationUz": "Inkor: subject + am/is/are not + verb-ing."
         }
       ]
     },
@@ -6576,6 +6906,171 @@
           ],
           "answer": "He is working from home this week.",
           "explanationUz": "This week vaqtinchalik vaziyat."
+        },
+        {
+          "question": "I usually ___ coffee, but today I ___ tea.",
+          "options": [
+            "drink / am drinking",
+            "am drinking / drink",
+            "drinks / drinking",
+            "drink / drink"
+          ],
+          "answer": "drink / am drinking",
+          "explanationUz": "Usually odat, today vaqtinchalik holat."
+        },
+        {
+          "question": "Why ___ you ___ a coat? It's warm.",
+          "options": [
+            "do / wear",
+            "are / wearing",
+            "are / wear",
+            "do / wearing"
+          ],
+          "answer": "are / wearing",
+          "explanationUz": "Hozirgi vaziyat uchun Present Continuous."
+        },
+        {
+          "question": "She ___ in Tashkent, but she ___ with relatives this month.",
+          "options": [
+            "lives / is staying",
+            "is living / stays",
+            "live / staying",
+            "lives / stay"
+          ],
+          "answer": "lives / is staying",
+          "explanationUz": "Doimiy yashash Present Simple, vaqtinchalik turish Continuous."
+        },
+        {
+          "question": "Choose the correct sentence about a habit.",
+          "options": [
+            "He is playing tennis every Saturday.",
+            "He plays tennis every Saturday.",
+            "He play tennis every Saturday.",
+            "He playing tennis every Saturday."
+          ],
+          "answer": "He plays tennis every Saturday.",
+          "explanationUz": "Every Saturday muntazam odatni bildiradi."
+        },
+        {
+          "question": "The phone ___; can you answer it?",
+          "options": [
+            "rings",
+            "is ringing",
+            "ring",
+            "are ringing"
+          ],
+          "answer": "is ringing",
+          "explanationUz": "Ayni paytdagi harakat uchun Present Continuous."
+        },
+        {
+          "question": "I ___ what you mean.",
+          "options": [
+            "am understanding",
+            "understand",
+            "understands",
+            "understanding"
+          ],
+          "answer": "understand",
+          "explanationUz": "Understand odatda stative verb, Continuous ishlatilmaydi."
+        },
+        {
+          "question": "They ___ football now, but they usually ___ basketball.",
+          "options": [
+            "play / are playing",
+            "are playing / play",
+            "plays / play",
+            "are play / playing"
+          ],
+          "answer": "are playing / play",
+          "explanationUz": "Now Continuous, usually Present Simple."
+        },
+        {
+          "question": "Water ___ at 100°C.",
+          "options": [
+            "is boiling",
+            "boil",
+            "boils",
+            "boiling"
+          ],
+          "answer": "boils",
+          "explanationUz": "Ilmiy fakt Present Simple’da."
+        },
+        {
+          "question": "What ___ your brother usually ___ after school?",
+          "options": [
+            "is / doing",
+            "does / do",
+            "do / does",
+            "does / doing"
+          ],
+          "answer": "does / do",
+          "explanationUz": "Usually odat; does + asosiy fe’l."
+        },
+        {
+          "question": "Be quiet! The teacher ___.",
+          "options": [
+            "talks",
+            "is talking",
+            "talk",
+            "are talking"
+          ],
+          "answer": "is talking",
+          "explanationUz": "Ayni paytda sodir bo‘layotgan harakat."
+        },
+        {
+          "question": "My sister ___ a lot of books, but she ___ one now.",
+          "options": [
+            "reads / is reading",
+            "is reading / reads",
+            "read / reading",
+            "reads / read"
+          ],
+          "answer": "reads / is reading",
+          "explanationUz": "Umumiy odat va ayni paytdagi harakat."
+        },
+        {
+          "question": "Which verb is usually not used in the continuous form? (A2: Present simple vs present continuous)",
+          "options": [
+            "run",
+            "write",
+            "believe",
+            "cook"
+          ],
+          "answer": "believe",
+          "explanationUz": "Believe stative verb hisoblanadi."
+        },
+        {
+          "question": "I ___ to music at the moment; I ___ to a podcast every morning.",
+          "options": [
+            "listen / am listening",
+            "am listening / listen",
+            "listens / listen",
+            "listening / am listen"
+          ],
+          "answer": "am listening / listen",
+          "explanationUz": "At the moment Continuous, every morning Simple."
+        },
+        {
+          "question": "The bus ___ at 7 every weekday.",
+          "options": [
+            "is leaving",
+            "leave",
+            "leaves",
+            "leaving"
+          ],
+          "answer": "leaves",
+          "explanationUz": "Jadval va muntazam vaqt Present Simple’da."
+        },
+        {
+          "question": "Why ___ she ___ so fast today?",
+          "options": [
+            "does / walk",
+            "is / walking",
+            "does / walking",
+            "is / walk"
+          ],
+          "answer": "is / walking",
+          "explanationUz": "Today vaqtinchalik harakatni anglatadi."
         }
       ]
     },
@@ -6665,6 +7160,171 @@
           ],
           "answer": "enjoy",
           "explanationUz": "Did dan keyin asosiy fe’l ishlatiladi."
+        },
+        {
+          "question": "Yesterday, we ___ a film at home.",
+          "options": [
+            "watch",
+            "watched",
+            "watches",
+            "watching"
+          ],
+          "answer": "watched",
+          "explanationUz": "Regular verbga -ed qo‘shiladi."
+        },
+        {
+          "question": "She ___ her room last Saturday.",
+          "options": [
+            "clean",
+            "cleaned",
+            "cleans",
+            "cleaning"
+          ],
+          "answer": "cleaned",
+          "explanationUz": "Last Saturday o‘tgan vaqt; cleaned."
+        },
+        {
+          "question": "Choose the correct past form of 'study'.",
+          "options": [
+            "studyed",
+            "studied",
+            "studys",
+            "studing"
+          ],
+          "answer": "studied",
+          "explanationUz": "Undosh + y bilan tugagan fe’lda y → ied."
+        },
+        {
+          "question": "They ___ football after school yesterday.",
+          "options": [
+            "play",
+            "played",
+            "plays",
+            "playing"
+          ],
+          "answer": "played",
+          "explanationUz": "Play + ed."
+        },
+        {
+          "question": "The film ___ at 9 p.m. last night.",
+          "options": [
+            "finish",
+            "finishes",
+            "finished",
+            "finishing"
+          ],
+          "answer": "finished",
+          "explanationUz": "Past Simple regular form."
+        },
+        {
+          "question": "Choose the correct spelling of the past form of 'stop'.",
+          "options": [
+            "stoped",
+            "stopped",
+            "stopt",
+            "stopping"
+          ],
+          "answer": "stopped",
+          "explanationUz": "Qisqa unli + undosh bilan tugasa oxirgi undosh ikki marta yoziladi."
+        },
+        {
+          "question": "I ___ my grandparents two days ago.",
+          "options": [
+            "visit",
+            "visited",
+            "visits",
+            "visiting"
+          ],
+          "answer": "visited",
+          "explanationUz": "Visit + ed."
+        },
+        {
+          "question": "He ___ the window because it was hot.",
+          "options": [
+            "open",
+            "opened",
+            "opens",
+            "opening"
+          ],
+          "answer": "opened",
+          "explanationUz": "Open fe’lining o‘tgan shakli opened."
+        },
+        {
+          "question": "We ___ for the bus for ten minutes.",
+          "options": [
+            "wait",
+            "waited",
+            "waits",
+            "waiting"
+          ],
+          "answer": "waited",
+          "explanationUz": "Wait + ed."
+        },
+        {
+          "question": "Choose the correct past form of 'carry'.",
+          "options": [
+            "carryed",
+            "carried",
+            "carries",
+            "carrying"
+          ],
+          "answer": "carried",
+          "explanationUz": "Undosh + y: carried."
+        },
+        {
+          "question": "My family ___ to Samarkand last summer.",
+          "options": [
+            "travel",
+            "travelled",
+            "travels",
+            "travelling"
+          ],
+          "answer": "travelled",
+          "explanationUz": "Travel + ed; British English’da travelled yozilishi mumkin."
+        },
+        {
+          "question": "She ___ the answer carefully.",
+          "options": [
+            "explain",
+            "explained",
+            "explains",
+            "explaining"
+          ],
+          "answer": "explained",
+          "explanationUz": "Explain + ed."
+        },
+        {
+          "question": "The students ___ hard for the test.",
+          "options": [
+            "study",
+            "studied",
+            "studies",
+            "studying"
+          ],
+          "answer": "studied",
+          "explanationUz": "Study ning Past Simple shakli studied."
+        },
+        {
+          "question": "I ___ the table after dinner.",
+          "options": [
+            "clean",
+            "cleaned",
+            "cleans",
+            "cleaning"
+          ],
+          "answer": "cleaned",
+          "explanationUz": "Clean + ed."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "He arrive yesterday.",
+            "He arrived yesterday.",
+            "He arrives yesterday.",
+            "He arriving yesterday."
+          ],
+          "answer": "He arrived yesterday.",
+          "explanationUz": "Yesterday bilan Past Simple ishlatiladi."
         }
       ]
     },
@@ -6754,6 +7414,171 @@
           ],
           "answer": "He didn't go out.",
           "explanationUz": "Didn't + go."
+        },
+        {
+          "question": "Yesterday, I ___ a new student at school.",
+          "options": [
+            "meet",
+            "met",
+            "meeted",
+            "meeting"
+          ],
+          "answer": "met",
+          "explanationUz": "Meet ning irregular past shakli met."
+        },
+        {
+          "question": "She ___ breakfast at 7 this morning.",
+          "options": [
+            "eat",
+            "ate",
+            "eated",
+            "eats"
+          ],
+          "answer": "ate",
+          "explanationUz": "Eat ning Past Simple shakli ate."
+        },
+        {
+          "question": "We ___ to Bukhara last weekend.",
+          "options": [
+            "go",
+            "goed",
+            "went",
+            "gone"
+          ],
+          "answer": "went",
+          "explanationUz": "Go ning Past Simple shakli went."
+        },
+        {
+          "question": "He ___ a letter to his friend yesterday.",
+          "options": [
+            "write",
+            "wrote",
+            "written",
+            "writed"
+          ],
+          "answer": "wrote",
+          "explanationUz": "Write ning Past Simple shakli wrote."
+        },
+        {
+          "question": "They ___ a beautiful bird in the park.",
+          "options": [
+            "see",
+            "saw",
+            "seen",
+            "seed"
+          ],
+          "answer": "saw",
+          "explanationUz": "See ning o‘tgan zamon shakli saw."
+        },
+        {
+          "question": "I ___ my keys on the kitchen table.",
+          "options": [
+            "leave",
+            "leaved",
+            "left",
+            "leaving"
+          ],
+          "answer": "left",
+          "explanationUz": "Leave ning irregular past shakli left."
+        },
+        {
+          "question": "My brother ___ a new phone last month.",
+          "options": [
+            "buy",
+            "buyed",
+            "bought",
+            "buying"
+          ],
+          "answer": "bought",
+          "explanationUz": "Buy ning Past Simple shakli bought."
+        },
+        {
+          "question": "The teacher ___ us a difficult question.",
+          "options": [
+            "give",
+            "gived",
+            "gave",
+            "given"
+          ],
+          "answer": "gave",
+          "explanationUz": "Give ning Past Simple shakli gave."
+        },
+        {
+          "question": "She ___ very tired after the journey.",
+          "options": [
+            "feel",
+            "feeled",
+            "felt",
+            "feeling"
+          ],
+          "answer": "felt",
+          "explanationUz": "Feel ning o‘tgan zamon shakli felt."
+        },
+        {
+          "question": "We ___ the match by two goals.",
+          "options": [
+            "win",
+            "winned",
+            "won",
+            "winning"
+          ],
+          "answer": "won",
+          "explanationUz": "Win ning Past Simple shakli won."
+        },
+        {
+          "question": "He ___ his bag on the train.",
+          "options": [
+            "forget",
+            "forgot",
+            "forgetted",
+            "forgotten"
+          ],
+          "answer": "forgot",
+          "explanationUz": "Forget ning Past Simple shakli forgot."
+        },
+        {
+          "question": "I ___ a strange noise last night.",
+          "options": [
+            "hear",
+            "heard",
+            "heared",
+            "hearing"
+          ],
+          "answer": "heard",
+          "explanationUz": "Hear ning Past Simple shakli heard."
+        },
+        {
+          "question": "They ___ home late yesterday.",
+          "options": [
+            "come",
+            "comed",
+            "came",
+            "coming"
+          ],
+          "answer": "came",
+          "explanationUz": "Come ning Past Simple shakli came."
+        },
+        {
+          "question": "My parents ___ me a bicycle for my birthday.",
+          "options": [
+            "choose",
+            "choosed",
+            "chose",
+            "chosen"
+          ],
+          "answer": "chose",
+          "explanationUz": "Choose ning Past Simple shakli chose."
+        },
+        {
+          "question": "The glass ___ on the floor.",
+          "options": [
+            "fall",
+            "falled",
+            "fell",
+            "fallen"
+          ],
+          "answer": "fell",
+          "explanationUz": "Fall ning Past Simple shakli fell."
         }
       ]
     },
