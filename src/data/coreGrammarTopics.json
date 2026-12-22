@@ -30170,6 +30170,193 @@
           ],
           "answer": "concerning",
           "explanationUz": "With regard to — ...ga kelsak."
+        },
+        {
+          "question": "She has little tolerance ___ unnecessary delays.",
+          "options": [
+            "for",
+            "to",
+            "with",
+            "at"
+          ],
+          "answer": "for",
+          "explanationUz": "Tolerance for — biror narsaga chidamlilik ma’nosidagi barqaror birikma."
+        },
+        {
+          "question": "The outcome is contingent ___ approval from the board.",
+          "options": [
+            "on",
+            "of",
+            "for",
+            "at"
+          ],
+          "answer": "on",
+          "explanationUz": "Contingent on biror shartga bog‘liqlikni bildiradi."
+        },
+        {
+          "question": "His account is consistent ___ the available evidence.",
+          "options": [
+            "with",
+            "to",
+            "for",
+            "about"
+          ],
+          "answer": "with",
+          "explanationUz": "Consistent with — dalillar bilan mos kelmoq."
+        },
+        {
+          "question": "The committee has jurisdiction ___ financial matters.",
+          "options": [
+            "over",
+            "at",
+            "to",
+            "with"
+          ],
+          "answer": "over",
+          "explanationUz": "Jurisdiction over ma’lum soha ustidan vakolatni bildiradi."
+        },
+        {
+          "question": "She is renowned ___ her work on climate policy.",
+          "options": [
+            "for",
+            "of",
+            "with",
+            "by"
+          ],
+          "answer": "for",
+          "explanationUz": "Renowned for — nimasi bilan mashhurligini ko‘rsatadi."
+        },
+        {
+          "question": "The report is premised ___ the assumption that demand will rise.",
+          "options": [
+            "on",
+            "in",
+            "at",
+            "for"
+          ],
+          "answer": "on",
+          "explanationUz": "Premised on — biror taxminga asoslangan."
+        },
+        {
+          "question": "They objected ___ the proposal on ethical grounds.",
+          "options": [
+            "to",
+            "against",
+            "for",
+            "with"
+          ],
+          "answer": "to",
+          "explanationUz": "Object to predlogidan keyin ot yoki gerund keladi."
+        },
+        {
+          "question": "The new rules are applicable ___ all registered members.",
+          "options": [
+            "to",
+            "for",
+            "with",
+            "on"
+          ],
+          "answer": "to",
+          "explanationUz": "Applicable to — kimga yoki nimaga tatbiq etilishini bildiradi."
+        },
+        {
+          "question": "The findings are indicative ___ a wider structural problem.",
+          "options": [
+            "of",
+            "for",
+            "to",
+            "with"
+          ],
+          "answer": "of",
+          "explanationUz": "Indicative of — biror holatning belgisi bo‘lmoq."
+        },
+        {
+          "question": "She was instrumental ___ securing the agreement.",
+          "options": [
+            "in",
+            "for",
+            "to",
+            "at"
+          ],
+          "answer": "in",
+          "explanationUz": "Instrumental in + gerund — ish amalga oshishida muhim rol o‘ynamoq."
+        },
+        {
+          "question": "The company is liable ___ any damage caused by negligence.",
+          "options": [
+            "for",
+            "to",
+            "with",
+            "of"
+          ],
+          "answer": "for",
+          "explanationUz": "Liable for javobgarlikni bildiradi."
+        },
+        {
+          "question": "There is no substitute ___ careful preparation.",
+          "options": [
+            "for",
+            "of",
+            "to",
+            "with"
+          ],
+          "answer": "for",
+          "explanationUz": "Substitute for — o‘rnini bosuvchi narsa."
+        },
+        {
+          "question": "The figures are broadly comparable ___ last year's results.",
+          "options": [
+            "with",
+            "to",
+            "for",
+            "at"
+          ],
+          "answer": "with",
+          "explanationUz": "Comparable with ikki narsani taqqoslashda ishlatiladi."
+        },
+        {
+          "question": "He was reluctant ___ comment on the allegations.",
+          "options": [
+            "to",
+            "for",
+            "about",
+            "with"
+          ],
+          "answer": "to",
+          "explanationUz": "Reluctant to + infinitive — biror ishni qilishga istaksiz."
+        },
+        {
+          "question": "The policy discriminates ___ smaller suppliers.",
+          "options": [
+            "against",
+            "between",
+            "from",
+            "with"
+          ],
+          "answer": "against",
+          "explanationUz": "Discriminate against — nohaq farqlash yoki kamsitish."
+        },
+        {
+          "question": "The success of the scheme hinges ___ public cooperation.",
+          "options": [
+            "on",
+            "at",
+            "in",
+            "for"
+          ],
+          "answer": "on",
+          "explanationUz": "Hinge on — natija biror omilga bog‘liq bo‘lishi."
+        },
+        {
+          "question": "The findings should be viewed ___ the context of earlier research.",
+          "options": [
+            "in",
+            "at",
+            "on",
+            "by"
+          ],
+          "answer": "in",
+          "explanationUz": "In the context of — muayyan kontekst doirasida."
         }
       ]
     },
@@ -30233,6 +30420,193 @@
           ],
           "answer": "the base form",
           "explanationUz": "Uchinchi shaxsda -s qo‘shilmaydi."
+        },
+        {
+          "question": "The panel recommended that the proposal ___ reconsidered.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Recommend that dan keyin mandative subjunctive uchun base form be ishlatiladi."
+        },
+        {
+          "question": "It is essential that every applicant ___ the form.",
+          "options": [
+            "complete",
+            "completes",
+            "completed",
+            "completing"
+          ],
+          "answer": "complete",
+          "explanationUz": "It is essential that + subject + base form subjunctive qolipidir."
+        },
+        {
+          "question": "The doctor insisted that he ___ resting for another day.",
+          "options": [
+            "remain",
+            "remains",
+            "remained",
+            "remaining"
+          ],
+          "answer": "remain",
+          "explanationUz": "Insist that talab ma’nosida kelganda subjunctive base form ishlatiladi."
+        },
+        {
+          "question": "The proposal requires that each section ___ clearly labelled.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Require that + subject + be + past participle — majhul subjunctive."
+        },
+        {
+          "question": "It was proposed that the meeting ___ postponed.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Proposed that dan keyin rasmiy subjunctive shakli be keladi."
+        },
+        {
+          "question": "The rules stipulate that no candidate ___ assistance.",
+          "options": [
+            "receive",
+            "receives",
+            "received",
+            "receiving"
+          ],
+          "answer": "receive",
+          "explanationUz": "Stipulate that talabni belgilaydi; subjunctive fe’l o‘zgarmaydi."
+        },
+        {
+          "question": "The chair suggested that the issue ___ discussed privately.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Suggest that + be discussed — majhul subjunctive."
+        },
+        {
+          "question": "It is vital that the data ___ protected.",
+          "options": [
+            "be",
+            "are",
+            "were",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "It is vital that dan keyin subjunctive base form be ishlatiladi."
+        },
+        {
+          "question": "The contract demanded that payment ___ made in advance.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Demand that talabni ifodalaydi; passive subjunctive be made."
+        },
+        {
+          "question": "The committee requested that he ___ present at the hearing.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Request that + subject + be — mandative subjunctive."
+        },
+        {
+          "question": "The law requires that every vehicle ___ inspected annually.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Require that majburiy talabni bildiradi; passive subjunctive be inspected."
+        },
+        {
+          "question": "It is advisable that she ___ independent legal advice.",
+          "options": [
+            "seek",
+            "seeks",
+            "sought",
+            "seeking"
+          ],
+          "answer": "seek",
+          "explanationUz": "Advisable that dan keyin base form seek ishlatiladi."
+        },
+        {
+          "question": "The judge ordered that the documents ___ sealed.",
+          "options": [
+            "be",
+            "are",
+            "were",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Order that + be sealed — majburiy buyruq va passive subjunctive."
+        },
+        {
+          "question": "They proposed that the company ___ its headquarters.",
+          "options": [
+            "relocate",
+            "relocates",
+            "relocated",
+            "relocating"
+          ],
+          "answer": "relocate",
+          "explanationUz": "Propose that dan keyin subjunctive base form relocate keladi."
+        },
+        {
+          "question": "It is important that neither side ___ the agreement.",
+          "options": [
+            "breach",
+            "breaches",
+            "breached",
+            "breaching"
+          ],
+          "answer": "breach",
+          "explanationUz": "Neither side birlik bo‘lsa ham mandative subjunctive fe’li base formda qoladi."
+        },
+        {
+          "question": "The constitution insists that every citizen ___ equal treatment.",
+          "options": [
+            "receive",
+            "receives",
+            "received",
+            "receiving"
+          ],
+          "answer": "receive",
+          "explanationUz": "Insist that talab ma’nosida ishlatilgan; subjunctive receive."
+        },
+        {
+          "question": "The manager recommended that the figures ___ independently verified.",
+          "options": [
+            "be",
+            "are",
+            "were",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Recommended that + be verified — majhul subjunctive."
         }
       ]
     },
@@ -30296,6 +30670,193 @@
           ],
           "answer": "recommend",
           "explanationUz": "Recommend + that-clause."
+        },
+        {
+          "question": "The regulations stipulate that each applicant ___ two references.",
+          "options": [
+            "provide",
+            "provides",
+            "provided",
+            "providing"
+          ],
+          "answer": "provide",
+          "explanationUz": "Stipulate that rasmiy talabni bildiradi; subjunctive base form provide."
+        },
+        {
+          "question": "The board moved that the decision ___ deferred until Monday.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Move that qaror taklif qilishda ishlatiladi; subjunctive be deferred."
+        },
+        {
+          "question": "The professor urged that the experiment ___ repeated.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Urge that dan keyin majhul subjunctive be repeated keladi."
+        },
+        {
+          "question": "The agreement requires that all parties ___ informed.",
+          "options": [
+            "be",
+            "are",
+            "were",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Require that + be informed mandative subjunctive shaklidir."
+        },
+        {
+          "question": "It is imperative that the witness ___ the truth.",
+          "options": [
+            "tell",
+            "tells",
+            "told",
+            "telling"
+          ],
+          "answer": "tell",
+          "explanationUz": "Imperative that dan keyin fe’lning asosiy shakli ishlatiladi."
+        },
+        {
+          "question": "The director requested that the staff ___ overtime this week.",
+          "options": [
+            "not work",
+            "do not work",
+            "does not work",
+            "not worked"
+          ],
+          "answer": "not work",
+          "explanationUz": "Subjunctive inkor shakli not + base verb bo‘ladi."
+        },
+        {
+          "question": "The court ordered that the prisoner ___ transferred immediately.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Order that + be transferred — buyruq va majhul subjunctive."
+        },
+        {
+          "question": "The motion proposed that funding ___ increased.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Propose that + be increased subjunctive passive shaklidir."
+        },
+        {
+          "question": "The committee insisted that the report ___ no later than Friday.",
+          "options": [
+            "be submitted",
+            "is submitted",
+            "was submitted",
+            "being submitted"
+          ],
+          "answer": "be submitted",
+          "explanationUz": "Insist that talab ma’nosida; passive subjunctive be submitted."
+        },
+        {
+          "question": "The doctor advised that he ___ alcohol during treatment.",
+          "options": [
+            "avoid",
+            "avoids",
+            "avoided",
+            "avoiding"
+          ],
+          "answer": "avoid",
+          "explanationUz": "Advise that + subject + base form avoid ishlatiladi."
+        },
+        {
+          "question": "The union demanded that management ___ negotiations.",
+          "options": [
+            "resume",
+            "resumes",
+            "resumed",
+            "resuming"
+          ],
+          "answer": "resume",
+          "explanationUz": "Demand that dan keyin mandative subjunctive resume keladi."
+        },
+        {
+          "question": "It is crucial that the software ___ compatible with older systems.",
+          "options": [
+            "remain",
+            "remains",
+            "remained",
+            "remaining"
+          ],
+          "answer": "remain",
+          "explanationUz": "It is crucial that subjunctive qolipini talab qiladi."
+        },
+        {
+          "question": "The judge directed that the jury ___ its deliberations.",
+          "options": [
+            "continue",
+            "continues",
+            "continued",
+            "continuing"
+          ],
+          "answer": "continue",
+          "explanationUz": "Direct that buyruq ma’nosida; fe’l base formda keladi."
+        },
+        {
+          "question": "The policy mandates that every complaint ___ investigated.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Mandate that + be investigated — majhul subjunctive."
+        },
+        {
+          "question": "The chair proposed that no further action ___ taken.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "No further action ega bo‘lsa ham subjunctive be ishlatiladi."
+        },
+        {
+          "question": "The supervisor recommended that she ___ the revised procedure.",
+          "options": [
+            "follow",
+            "follows",
+            "followed",
+            "following"
+          ],
+          "answer": "follow",
+          "explanationUz": "Recommend that + base form follow."
+        },
+        {
+          "question": "The statute requires that the applicant ___ at least eighteen.",
+          "options": [
+            "be",
+            "is",
+            "was",
+            "being"
+          ],
+          "answer": "be",
+          "explanationUz": "Require that + be — rasmiy mandative subjunctive."
         }
       ]
     },
@@ -30359,6 +30920,193 @@
           ],
           "answer": "was",
           "explanationUz": "Such was + noun phrase."
+        },
+        {
+          "question": "Rarely ___ such a convincing explanation.",
+          "options": [
+            "have we heard",
+            "we have heard",
+            "we heard",
+            "did we have heard"
+          ],
+          "answer": "have we heard",
+          "explanationUz": "Rarely gap boshida kelganda yordamchi fe’l egadan oldinga chiqadi."
+        },
+        {
+          "question": "Not until midnight ___ the final results.",
+          "options": [
+            "were announced",
+            "the results announced",
+            "announced were",
+            "did announced"
+          ],
+          "answer": "were announced",
+          "explanationUz": "Not until bilan boshlangan gapda inversion ishlatiladi: were + subject + V3."
+        },
+        {
+          "question": "Only after the audit ___ the discrepancy.",
+          "options": [
+            "did they discover",
+            "they discovered",
+            "they did discovered",
+            "discovered they"
+          ],
+          "answer": "did they discover",
+          "explanationUz": "Only after boshida kelganda did egadan oldin keladi, asosiy fe’l base formda."
+        },
+        {
+          "question": "Under no circumstances ___ confidential data.",
+          "options": [
+            "should you disclose",
+            "you should disclose",
+            "you disclose should",
+            "disclose you"
+          ],
+          "answer": "should you disclose",
+          "explanationUz": "Under no circumstances salbiy cheklov bo‘lib, inversion talab qiladi."
+        },
+        {
+          "question": "So severe ___ that several roads were closed.",
+          "options": [
+            "was the storm",
+            "the storm was",
+            "did the storm",
+            "the storm did"
+          ],
+          "answer": "was the storm",
+          "explanationUz": "So + adjective boshida kelganda be fe’li egadan oldinga chiqadi."
+        },
+        {
+          "question": "Little ___ how difficult the task would be.",
+          "options": [
+            "did I realise",
+            "I realised",
+            "I did realised",
+            "realised I"
+          ],
+          "answer": "did I realise",
+          "explanationUz": "Little boshida kelganida did + subject + base verb ishlatiladi."
+        },
+        {
+          "question": "No sooner ___ than the lights went out.",
+          "options": [
+            "had we arrived",
+            "we had arrived",
+            "did we arrived",
+            "we arrived"
+          ],
+          "answer": "had we arrived",
+          "explanationUz": "No sooner ... than qolipida past perfect inversion ishlatiladi."
+        },
+        {
+          "question": "Only by working together ___ a solution.",
+          "options": [
+            "can we find",
+            "we can find",
+            "we find can",
+            "find we can"
+          ],
+          "answer": "can we find",
+          "explanationUz": "Only by bilan boshlangan gapda modal fe’l egadan oldin keladi."
+        },
+        {
+          "question": "At no point ___ responsibility for the error.",
+          "options": [
+            "did he accept",
+            "he accepted",
+            "accepted he",
+            "he did accepted"
+          ],
+          "answer": "did he accept",
+          "explanationUz": "At no point salbiy mazmunli boshlang‘ich ibora bo‘lgani uchun inversion talab etadi."
+        },
+        {
+          "question": "Such ___ that the audience remained silent.",
+          "options": [
+            "was her influence",
+            "her influence was",
+            "did her influence",
+            "her influence did"
+          ],
+          "answer": "was her influence",
+          "explanationUz": "Such + noun boshida kelganda be + subject inversioni yuz beradi."
+        },
+        {
+          "question": "Hardly ___ the station when the train departed.",
+          "options": [
+            "had they reached",
+            "they had reached",
+            "did they reached",
+            "they reached"
+          ],
+          "answer": "had they reached",
+          "explanationUz": "Hardly ... when bilan past perfect inversion ishlatiladi."
+        },
+        {
+          "question": "Only then ___ the seriousness of the situation.",
+          "options": [
+            "did we understand",
+            "we understood",
+            "understood we",
+            "we did understood"
+          ],
+          "answer": "did we understand",
+          "explanationUz": "Only then boshida kelganda did egadan oldin, understand base formda."
+        },
+        {
+          "question": "Never before ___ such a complex case.",
+          "options": [
+            "has the court considered",
+            "the court has considered",
+            "did the court considered",
+            "considered the court"
+          ],
+          "answer": "has the court considered",
+          "explanationUz": "Never before bilan present perfect inversion ishlatiladi."
+        },
+        {
+          "question": "Not only ___ the deadline, but she also exceeded expectations.",
+          "options": [
+            "did she meet",
+            "she met",
+            "met she",
+            "she did met"
+          ],
+          "answer": "did she meet",
+          "explanationUz": "Not only boshida kelganda did + subject + base verb tartibi kerak."
+        },
+        {
+          "question": "On no account ___ the original documents.",
+          "options": [
+            "must you remove",
+            "you must remove",
+            "remove you must",
+            "you remove must"
+          ],
+          "answer": "must you remove",
+          "explanationUz": "On no account qat’iy taqiqni bildiradi va modal inversion talab qiladi."
+        },
+        {
+          "question": "So rapidly ___ that observers struggled to keep up.",
+          "options": [
+            "did technology advance",
+            "technology advanced",
+            "technology did advanced",
+            "advanced technology"
+          ],
+          "answer": "did technology advance",
+          "explanationUz": "So + adverb gap boshida kelganda did + subject + base verb ishlatiladi."
+        },
+        {
+          "question": "Only when the evidence was reviewed ___ the mistake.",
+          "options": [
+            "did they notice",
+            "they noticed",
+            "noticed they",
+            "they did noticed"
+          ],
+          "answer": "did they notice",
+          "explanationUz": "Only when bilan boshlangan gapdan keyingi bosh gapda inversion bo‘ladi."
         }
       ]
     },
@@ -30422,6 +31170,193 @@
           ],
           "answer": "to make",
           "explanationUz": "Were + subject + to-infinitive."
+        },
+        {
+          "question": "___ the weather improve, the event will be held outdoors.",
+          "options": [
+            "Should",
+            "Had",
+            "Were",
+            "Would"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should + subject + base verb — if shart gapining rasmiy inversiya shakli."
+        },
+        {
+          "question": "___ I known about the delay, I would have left later.",
+          "options": [
+            "Had",
+            "Should",
+            "Were",
+            "Would"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had I known = If I had known; uchinchi shartning inversiyasi."
+        },
+        {
+          "question": "___ it not for your support, we would have failed.",
+          "options": [
+            "Were",
+            "Had",
+            "Should",
+            "Would"
+          ],
+          "answer": "Were",
+          "explanationUz": "Were it not for = If it were not for; ikkinchi shart inversiyasi."
+        },
+        {
+          "question": "___ you need further information, contact the office.",
+          "options": [
+            "Should",
+            "Had",
+            "Were",
+            "Would"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should you need = If you should need; ehtimoliy shart."
+        },
+        {
+          "question": "___ the company invested earlier, it might have avoided the loss.",
+          "options": [
+            "Had",
+            "Should",
+            "Were",
+            "Would"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had + subject + V3 oldingi bajarilmagan shartni bildiradi."
+        },
+        {
+          "question": "___ I in your position, I would seek independent advice.",
+          "options": [
+            "Were",
+            "Had",
+            "Should",
+            "Would"
+          ],
+          "answer": "Were",
+          "explanationUz": "Were I in your position = If I were in your position."
+        },
+        {
+          "question": "___ the plan fail, alternative arrangements are available.",
+          "options": [
+            "Should",
+            "Had",
+            "Were",
+            "Would"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should the plan fail — If the plan should fail shaklining inversiyasi."
+        },
+        {
+          "question": "___ they informed us sooner, we could have prepared.",
+          "options": [
+            "Had",
+            "Should",
+            "Were",
+            "Would"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had they informed = If they had informed; past perfect inversion."
+        },
+        {
+          "question": "___ he to resign, the deputy would take over.",
+          "options": [
+            "Were",
+            "Had",
+            "Should",
+            "Would"
+          ],
+          "answer": "Were",
+          "explanationUz": "Were he to resign — If he were to resign shaklining inversiyasi."
+        },
+        {
+          "question": "___ any problems arise, please notify the coordinator.",
+          "options": [
+            "Should",
+            "Had",
+            "Were",
+            "Would"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should any problems arise shartni rasmiy va ehtimoliy shaklda beradi."
+        },
+        {
+          "question": "___ the evidence been stronger, the verdict might have differed.",
+          "options": [
+            "Had",
+            "Should",
+            "Were",
+            "Would"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had + subject + been — third conditional inversion."
+        },
+        {
+          "question": "___ it not rain tomorrow, the match will proceed.",
+          "options": [
+            "Should",
+            "Had",
+            "Were",
+            "Would"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should it not rain = If it should not rain; inversiyada not egadan keyin keladi."
+        },
+        {
+          "question": "___ she accepted the offer, she would now be working abroad.",
+          "options": [
+            "Had",
+            "Should",
+            "Were",
+            "Would"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had she accepted — o‘tmishdagi shart inversiyasi."
+        },
+        {
+          "question": "___ the issue to recur, the system would shut down automatically.",
+          "options": [
+            "Were",
+            "Had",
+            "Should",
+            "Would"
+          ],
+          "answer": "Were",
+          "explanationUz": "Were the issue to recur = If the issue were to recur."
+        },
+        {
+          "question": "___ you have any objections, please raise them now.",
+          "options": [
+            "Should",
+            "Had",
+            "Were",
+            "Would"
+          ],
+          "answer": "Should",
+          "explanationUz": "Should you have = If you should have; formal conditional inversion."
+        },
+        {
+          "question": "___ he followed the instructions, the error would not have occurred.",
+          "options": [
+            "Had",
+            "Should",
+            "Were",
+            "Would"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had he followed — third conditionalning inversiya shakli."
+        },
+        {
+          "question": "___ I aware of the consequences, I would have acted differently.",
+          "options": [
+            "Had been",
+            "Were",
+            "Should",
+            "Would"
+          ],
+          "answer": "Were",
+          "explanationUz": "Were I aware — If I were aware shaklining inversiyasi; bu yerda holat ifodalanadi."
         }
       ]
     },
