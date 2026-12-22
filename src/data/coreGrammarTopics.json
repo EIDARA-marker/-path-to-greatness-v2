@@ -7203,7 +7203,7 @@
             "playing"
           ],
           "answer": "played",
-          "explanationUz": "Play + ed."
+          "explanationUz": "Play muntazam fe’l, shuning uchun Past Simple’da -ed qo‘shiladi: played. Yesterday o‘tgan vaqtni bildiradi."
         },
         {
           "question": "The film ___ at 9 p.m. last night.",
@@ -7236,7 +7236,7 @@
             "visiting"
           ],
           "answer": "visited",
-          "explanationUz": "Visit + ed."
+          "explanationUz": "Visit fe’liga -ed qo‘shib visited hosil qilinadi. Two days ago tugagan o‘tgan vaqtni ko‘rsatadi."
         },
         {
           "question": "He ___ the window because it was hot.",
@@ -7258,7 +7258,7 @@
             "waiting"
           ],
           "answer": "waited",
-          "explanationUz": "Wait + ed."
+          "explanationUz": "Wait fe’li -ed qo‘shimchasini oladi: waited. Gap o‘tgan vaziyat haqida."
         },
         {
           "question": "Choose the correct past form of 'carry'.",
@@ -7313,7 +7313,7 @@
             "cleaning"
           ],
           "answer": "cleaned",
-          "explanationUz": "Clean + ed."
+          "explanationUz": "Clean muntazam fe’l; Past Simple shakli cleaned bo‘ladi."
         },
         {
           "question": "Choose the correct sentence.",
@@ -9242,7 +9242,7 @@
             "more cheap"
           ],
           "answer": "cheaper",
-          "explanationUz": "Cheap + er."
+          "explanationUz": "Cheap bir bo‘g‘inli sifat, qiyosiy darajada -er oladi: cheaper. Than ikki narsani taqqoslaydi."
         },
         {
           "question": "Which sentence is correct?",
@@ -9330,7 +9330,7 @@
             "more quick"
           ],
           "answer": "quicker",
-          "explanationUz": "Quick + er."
+          "explanationUz": "Quick bir bo‘g‘inli sifat, qiyosiy darajasi quicker. Than taqqoslashni bildiradi."
         },
         {
           "question": "This test is ___ difficult than I expected.",
@@ -14841,7 +14841,7 @@
             "goes"
           ],
           "answer": "go",
-          "explanationUz": "Would + go."
+          "explanationUz": "Would dan keyin fe’lning asosiy shakli keladi. Shuning uchun go ishlatiladi, went emas."
         },
         {
           "question": "On rainy days, the children would ___ board games indoors.",
@@ -15919,7 +15919,7 @@
             "The meal was cooking by Ali."
           ],
           "answer": "The meal was cooked by Ali.",
-          "explanationUz": "Was + V3."
+          "explanationUz": "Meal birlikdagi ega va hodisa o‘tmishda bajarilgan. Passive Past Simple qolipi was + V3: was cooked."
         },
         {
           "question": "The new bridge ___ by the city council last year.",
@@ -21095,7 +21095,7 @@
             "next week"
           ],
           "answer": "then",
-          "explanationUz": "Now → then."
+          "explanationUz": "Reported speech’da now odatda then ga o‘zgaradi, chunki vaqt nuqtasi xabar berilgan o‘tmish holatiga ko‘chadi."
         },
         {
           "question": "'The Earth goes around the Sun.' → The teacher said the Earth ___ around the Sun.",
@@ -24669,7 +24669,7 @@
             "is been repair"
           ],
           "answer": "is being repaired",
-          "explanationUz": "Being + V3."
+          "explanationUz": "Present Continuous Passive qolipi am/is/are + being + V3. Birlikdagi ega bilan is being repaired ishlatiladi."
         },
         {
           "question": "The documents ___ by the legal team at present.",
