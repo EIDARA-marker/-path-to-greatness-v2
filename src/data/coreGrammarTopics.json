@@ -17670,6 +17670,193 @@
           ],
           "answer": "might",
           "explanationUz": "Might ehtimolni bildiradi."
+        },
+        {
+          "question": "She isn't answering her phone. She ___ be asleep.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "should"
+          ],
+          "answer": "might",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+        },
+        {
+          "question": "The lights are on and I can hear voices. They ___ be at home.",
+          "options": [
+            "must",
+            "can't",
+            "shouldn't",
+            "would"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+        },
+        {
+          "question": "He has just eaten a huge meal. He ___ be hungry.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "should"
+          ],
+          "answer": "can't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+        },
+        {
+          "question": "That ___ be John's car; his is blue.",
+          "options": [
+            "must",
+            "can't",
+            "could",
+            "might"
+          ],
+          "answer": "can't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+        },
+        {
+          "question": "She knows five languages. She ___ be very clever.",
+          "options": [
+            "must",
+            "can't",
+            "shouldn't",
+            "would"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+        },
+        {
+          "question": "I'm not sure where Tom is. He ___ be in the library.",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "has to"
+          ],
+          "answer": "might",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+        },
+        {
+          "question": "You ___ be tired after such a long journey.",
+          "options": [
+            "must",
+            "can't",
+            "shouldn't",
+            "needn't"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+        },
+        {
+          "question": "This answer ___ be correct; the calculation is wrong.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "could"
+          ],
+          "answer": "can't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+        },
+        {
+          "question": "They ___ be on holiday; all the shops are closed.",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "should"
+          ],
+          "answer": "might",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+        },
+        {
+          "question": "He ___ be the new teacher. I recognise him from last year.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "should"
+          ],
+          "answer": "can't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+        },
+        {
+          "question": "The ground is wet. It ___ have rained during the night.",
+          "options": [
+            "must",
+            "can't",
+            "shouldn't",
+            "would"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+        },
+        {
+          "question": "She ___ be at work today; it's a public holiday.",
+          "options": [
+            "must",
+            "might",
+            "has to",
+            "should"
+          ],
+          "answer": "might",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+        },
+        {
+          "question": "That noise ___ be the wind; all the windows are closed.",
+          "options": [
+            "must",
+            "can't",
+            "could",
+            "might"
+          ],
+          "answer": "can't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+        },
+        {
+          "question": "He looks very young. He ___ be over thirty.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "should"
+          ],
+          "answer": "can't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “can't”."
+        },
+        {
+          "question": "I don't know why she's late. She ___ be stuck in traffic.",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "has to"
+          ],
+          "answer": "might",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “might”."
+        },
+        {
+          "question": "You have studied all week. You ___ know the answers.",
+          "options": [
+            "must",
+            "can't",
+            "mightn't",
+            "would"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+        },
+        {
+          "question": "This bag ___ belong to Sara; her name is written inside.",
+          "options": [
+            "must",
+            "can't",
+            "might",
+            "shouldn't"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
         }
       ]
     },
@@ -17733,6 +17920,193 @@
           ],
           "answer": "should",
           "explanationUz": "Should maslahat beradi."
+        },
+        {
+          "question": "You ___ wear a seat belt in a car. It's the law.",
+          "options": [
+            "must",
+            "might",
+            "could",
+            "would"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+        },
+        {
+          "question": "You ___ see a dentist if your tooth hurts.",
+          "options": [
+            "should",
+            "mustn't",
+            "can't",
+            "would"
+          ],
+          "answer": "should",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “should”."
+        },
+        {
+          "question": "Students ___ use their phones during the exam.",
+          "options": [
+            "must",
+            "should",
+            "mustn't",
+            "don't have"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “mustn't”."
+        },
+        {
+          "question": "We ___ hurry; we have plenty of time.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "shouldn't to",
+            "can't"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “don't have to”."
+        },
+        {
+          "question": "You ___ smoke in this building. It's prohibited.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "should",
+            "might"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “mustn't”."
+        },
+        {
+          "question": "I ___ finish this report today because my manager needs it.",
+          "options": [
+            "have to",
+            "might",
+            "could",
+            "would"
+          ],
+          "answer": "have to",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “have to”."
+        },
+        {
+          "question": "You ___ eat more vegetables for a balanced diet.",
+          "options": [
+            "should",
+            "mustn't",
+            "can't",
+            "would"
+          ],
+          "answer": "should",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “should”."
+        },
+        {
+          "question": "She ___ work on Sundays; it's not part of her contract.",
+          "options": [
+            "mustn't",
+            "doesn't have to",
+            "shouldn't to",
+            "can't to"
+          ],
+          "answer": "doesn't have to",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “doesn't have to”."
+        },
+        {
+          "question": "Drivers ___ stop when the traffic light is red.",
+          "options": [
+            "must",
+            "might",
+            "would",
+            "could"
+          ],
+          "answer": "must",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “must”."
+        },
+        {
+          "question": "You ___ tell anyone this secret. Please keep it private.",
+          "options": [
+            "should",
+            "mustn't",
+            "don't have to",
+            "could"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “mustn't”."
+        },
+        {
+          "question": "He ___ apologise for being rude.",
+          "options": [
+            "should",
+            "mustn't",
+            "doesn't have to",
+            "might not"
+          ],
+          "answer": "should",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “should”."
+        },
+        {
+          "question": "We ___ bring food; the hotel provides dinner.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "shouldn't",
+            "can't"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “don't have to”."
+        },
+        {
+          "question": "You ___ take an umbrella. It looks like rain.",
+          "options": [
+            "should",
+            "mustn't",
+            "can't",
+            "would"
+          ],
+          "answer": "should",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “should”."
+        },
+        {
+          "question": "Employees ___ show their ID cards at the entrance.",
+          "options": [
+            "have to",
+            "might",
+            "would",
+            "could"
+          ],
+          "answer": "have to",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “have to”."
+        },
+        {
+          "question": "You ___ be so impatient. The bus will arrive soon.",
+          "options": [
+            "shouldn't",
+            "must",
+            "have to",
+            "could"
+          ],
+          "answer": "shouldn't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “shouldn't”."
+        },
+        {
+          "question": "I ___ wear a uniform at school when I was younger.",
+          "options": [
+            "had to",
+            "must",
+            "should",
+            "have"
+          ],
+          "answer": "had to",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had to”."
+        },
+        {
+          "question": "You ___ touch that wire; it may be dangerous.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "should",
+            "would"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “mustn't”."
         }
       ]
     },
@@ -17796,6 +18170,193 @@
           ],
           "answer": "base verb or to-infinitive",
           "explanationUz": "Help me do yoki help me to do."
+        },
+        {
+          "question": "My parents made me ___ my room.",
+          "options": [
+            "to clean",
+            "clean",
+            "cleaning",
+            "cleaned"
+          ],
+          "answer": "clean",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “clean”."
+        },
+        {
+          "question": "The teacher let us ___ early.",
+          "options": [
+            "to leave",
+            "leaving",
+            "leave",
+            "left"
+          ],
+          "answer": "leave",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “leave”."
+        },
+        {
+          "question": "This app helps you ___ your vocabulary.",
+          "options": [
+            "improve",
+            "to improving",
+            "improved",
+            "improves"
+          ],
+          "answer": "improve",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “improve”."
+        },
+        {
+          "question": "The film made everyone ___.",
+          "options": [
+            "to laugh",
+            "laugh",
+            "laughing",
+            "laughed"
+          ],
+          "answer": "laugh",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “laugh”."
+        },
+        {
+          "question": "She let her brother ___ her laptop.",
+          "options": [
+            "use",
+            "to use",
+            "using",
+            "used"
+          ],
+          "answer": "use",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “use”."
+        },
+        {
+          "question": "Can you help me ___ this box?",
+          "options": [
+            "carry",
+            "carrying",
+            "carried",
+            "carries"
+          ],
+          "answer": "carry",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “carry”."
+        },
+        {
+          "question": "The coach made the players ___ harder.",
+          "options": [
+            "to train",
+            "train",
+            "training",
+            "trained"
+          ],
+          "answer": "train",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “train”."
+        },
+        {
+          "question": "My boss won't let me ___ early today.",
+          "options": [
+            "leave",
+            "to leave",
+            "leaving",
+            "left"
+          ],
+          "answer": "leave",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “leave”."
+        },
+        {
+          "question": "Reading every day helps you ___ faster.",
+          "options": [
+            "learn",
+            "learning",
+            "learned",
+            "learns"
+          ],
+          "answer": "learn",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “learn”."
+        },
+        {
+          "question": "The joke made us ___.",
+          "options": [
+            "smile",
+            "to smile",
+            "smiling",
+            "smiled"
+          ],
+          "answer": "smile",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “smile”."
+        },
+        {
+          "question": "They let the children ___ in the garden.",
+          "options": [
+            "play",
+            "to play",
+            "playing",
+            "played"
+          ],
+          "answer": "play",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “play”."
+        },
+        {
+          "question": "This guide will help you ___ the problem.",
+          "options": [
+            "solve",
+            "solving",
+            "solved",
+            "solves"
+          ],
+          "answer": "solve",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “solve”."
+        },
+        {
+          "question": "The news made him ___ worried.",
+          "options": [
+            "feel",
+            "to feel",
+            "feeling",
+            "felt"
+          ],
+          "answer": "feel",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “feel”."
+        },
+        {
+          "question": "Our teacher helped us ___ the difficult exercise.",
+          "options": [
+            "understand",
+            "understanding",
+            "understood",
+            "understands"
+          ],
+          "answer": "understand",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “understand”."
+        },
+        {
+          "question": "The manager made everyone ___ the meeting.",
+          "options": [
+            "attend",
+            "to attend",
+            "attending",
+            "attended"
+          ],
+          "answer": "attend",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “attend”."
+        },
+        {
+          "question": "Please let me ___ what happened.",
+          "options": [
+            "explain",
+            "to explain",
+            "explaining",
+            "explained"
+          ],
+          "answer": "explain",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “explain”."
+        },
+        {
+          "question": "Exercise helps people ___ healthy.",
+          "options": [
+            "stay",
+            "staying",
+            "stayed",
+            "stays"
+          ],
+          "answer": "stay",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “stay”."
         }
       ]
     },
@@ -17859,6 +18420,193 @@
           ],
           "answer": "had been running",
           "explanationUz": "O‘tmishdagi natija sababi."
+        },
+        {
+          "question": "By the time the bus arrived, we ___ for forty minutes.",
+          "options": [
+            "waited",
+            "had been waiting",
+            "have waited",
+            "were waited"
+          ],
+          "answer": "had been waiting",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been waiting”."
+        },
+        {
+          "question": "She was tired because she ___ all night.",
+          "options": [
+            "had been studying",
+            "has studied",
+            "studies",
+            "was study"
+          ],
+          "answer": "had been studying",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been studying”."
+        },
+        {
+          "question": "How long ___ before you found the right address?",
+          "options": [
+            "had you been walking",
+            "have you walked",
+            "were you walk",
+            "did you been walking"
+          ],
+          "answer": "had you been walking",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had you been walking”."
+        },
+        {
+          "question": "The ground was wet because it ___ for hours.",
+          "options": [
+            "rained",
+            "had been raining",
+            "has rained",
+            "was rain"
+          ],
+          "answer": "had been raining",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been raining”."
+        },
+        {
+          "question": "He ___ at the company for five years before he got promoted.",
+          "options": [
+            "had been working",
+            "has worked",
+            "is working",
+            "works"
+          ],
+          "answer": "had been working",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been working”."
+        },
+        {
+          "question": "They were hungry because they ___ all day.",
+          "options": [
+            "had been travelling",
+            "have travelled",
+            "travel",
+            "are travelling"
+          ],
+          "answer": "had been travelling",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been travelling”."
+        },
+        {
+          "question": "I ___ for an hour when my friend finally called.",
+          "options": [
+            "had been waiting",
+            "have waited",
+            "am waiting",
+            "wait"
+          ],
+          "answer": "had been waiting",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been waiting”."
+        },
+        {
+          "question": "Her eyes were red because she ___.",
+          "options": [
+            "had been crying",
+            "has cried",
+            "cries",
+            "was cry"
+          ],
+          "answer": "had been crying",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been crying”."
+        },
+        {
+          "question": "Before moving here, we ___ in a small village for years.",
+          "options": [
+            "had been living",
+            "have lived",
+            "are living",
+            "live"
+          ],
+          "answer": "had been living",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been living”."
+        },
+        {
+          "question": "He was out of breath because he ___.",
+          "options": [
+            "had been running",
+            "has run",
+            "runs",
+            "is run"
+          ],
+          "answer": "had been running",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been running”."
+        },
+        {
+          "question": "They ___ the house all morning, so they needed a rest.",
+          "options": [
+            "had been cleaning",
+            "have cleaned",
+            "clean",
+            "are clean"
+          ],
+          "answer": "had been cleaning",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been cleaning”."
+        },
+        {
+          "question": "What ___ before the electricity went off?",
+          "options": [
+            "had you been doing",
+            "have you done",
+            "do you do",
+            "were you do"
+          ],
+          "answer": "had you been doing",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had you been doing”."
+        },
+        {
+          "question": "It ___ snowing for hours before the roads were closed.",
+          "options": [
+            "had been",
+            "has been",
+            "was being",
+            "is"
+          ],
+          "answer": "had been",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been”."
+        },
+        {
+          "question": "We ___ for the exam, so we felt prepared.",
+          "options": [
+            "had been revising",
+            "have revise",
+            "are revising",
+            "revised tomorrow"
+          ],
+          "answer": "had been revising",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been revising”."
+        },
+        {
+          "question": "She ___ there long before she decided to leave.",
+          "options": [
+            "hadn't been working",
+            "hasn't worked",
+            "doesn't work",
+            "wasn't work"
+          ],
+          "answer": "hadn't been working",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “hadn't been working”."
+        },
+        {
+          "question": "The children ___ outside, which is why their clothes were muddy.",
+          "options": [
+            "had been playing",
+            "have played",
+            "play",
+            "are play"
+          ],
+          "answer": "had been playing",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been playing”."
+        },
+        {
+          "question": "I was exhausted because I ___ badly for several nights.",
+          "options": [
+            "had been sleeping",
+            "have slept",
+            "sleep",
+            "am sleeping"
+          ],
+          "answer": "had been sleeping",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “had been sleeping”."
         }
       ]
     },
@@ -17922,6 +18670,193 @@
           ],
           "answer": "will have completed",
           "explanationUz": "Will have dan keyin V3."
+        },
+        {
+          "question": "By next Friday, I ___ this book.",
+          "options": [
+            "will finish",
+            "will have finished",
+            "finished",
+            "have finished"
+          ],
+          "answer": "will have finished",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have finished”."
+        },
+        {
+          "question": "By 2030, they ___ the new bridge.",
+          "options": [
+            "will build",
+            "will have built",
+            "built",
+            "are building yesterday"
+          ],
+          "answer": "will have built",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have built”."
+        },
+        {
+          "question": "She ___ her degree by the time she is 25.",
+          "options": [
+            "will have completed",
+            "has completed",
+            "will completing",
+            "completed"
+          ],
+          "answer": "will have completed",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have completed”."
+        },
+        {
+          "question": "By 8 p.m., we ___ dinner.",
+          "options": [
+            "will have cooked",
+            "cook",
+            "have cooked",
+            "will cooking"
+          ],
+          "answer": "will have cooked",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have cooked”."
+        },
+        {
+          "question": "He ___ the report before the meeting starts.",
+          "options": [
+            "will have written",
+            "writes",
+            "has write",
+            "will writing"
+          ],
+          "answer": "will have written",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have written”."
+        },
+        {
+          "question": "By the end of this month, I ___ here for a year.",
+          "options": [
+            "will have worked",
+            "work",
+            "will working",
+            "worked"
+          ],
+          "answer": "will have worked",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have worked”."
+        },
+        {
+          "question": "The train ___ by the time we reach the station.",
+          "options": [
+            "will have left",
+            "leaves yesterday",
+            "has leave",
+            "will leaving"
+          ],
+          "answer": "will have left",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have left”."
+        },
+        {
+          "question": "By midnight, they ___ for twelve hours.",
+          "options": [
+            "will have travelled",
+            "travel",
+            "will travelling",
+            "travelled"
+          ],
+          "answer": "will have travelled",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have travelled”."
+        },
+        {
+          "question": "How many pages ___ by tomorrow?",
+          "options": [
+            "will you have read",
+            "do you read",
+            "have you read yesterday",
+            "will you reading"
+          ],
+          "answer": "will you have read",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will you have read”."
+        },
+        {
+          "question": "By next summer, she ___ all the driving lessons.",
+          "options": [
+            "will have completed",
+            "completes",
+            "will completing",
+            "completed"
+          ],
+          "answer": "will have completed",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have completed”."
+        },
+        {
+          "question": "I ___ the task by the time you return.",
+          "options": [
+            "will have finished",
+            "finish",
+            "have finish",
+            "will finishing"
+          ],
+          "answer": "will have finished",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have finished”."
+        },
+        {
+          "question": "By 2040, scientists ___ new solutions to this problem.",
+          "options": [
+            "will have developed",
+            "develop",
+            "will developing",
+            "developed"
+          ],
+          "answer": "will have developed",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have developed”."
+        },
+        {
+          "question": "The guests ___ before we get home.",
+          "options": [
+            "will have arrived",
+            "arrive yesterday",
+            "have arriving",
+            "will arrived"
+          ],
+          "answer": "will have arrived",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have arrived”."
+        },
+        {
+          "question": "By the end of the lesson, you ___ the main rules.",
+          "options": [
+            "will have learned",
+            "learn",
+            "will learning",
+            "learned tomorrow"
+          ],
+          "answer": "will have learned",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have learned”."
+        },
+        {
+          "question": "They ___ the stadium by the opening ceremony.",
+          "options": [
+            "will have built",
+            "build",
+            "have building",
+            "built tomorrow"
+          ],
+          "answer": "will have built",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have built”."
+        },
+        {
+          "question": "By 6 o'clock, Mum ___ from work.",
+          "options": [
+            "will have returned",
+            "returns yesterday",
+            "has returning",
+            "will returning"
+          ],
+          "answer": "will have returned",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have returned”."
+        },
+        {
+          "question": "By the time he retires, he ___ for this school for 35 years.",
+          "options": [
+            "will have taught",
+            "teaches",
+            "will teaching",
+            "taught yesterday"
+          ],
+          "answer": "will have taught",
+          "explanationUz": "Bu mavzuda grammatik shakl gapning ma’nosi va vaqtiga mos tanlanadi. To‘g‘ri javob: “will have taught”."
         }
       ]
     },
