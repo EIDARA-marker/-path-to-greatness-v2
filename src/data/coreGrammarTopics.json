@@ -28920,6 +28920,193 @@
           ],
           "answer": "a concession",
           "explanationUz": "Tan olish yoki yon berish."
+        },
+        {
+          "question": "The figures were incomplete; ___, the report was published.",
+          "options": [
+            "nevertheless",
+            "therefore",
+            "accordingly",
+            "as a result"
+          ],
+          "answer": "nevertheless",
+          "explanationUz": "Nevertheless oldingi holatga zid natijani kiritadi."
+        },
+        {
+          "question": "The treatment was expensive. ___, it proved effective.",
+          "options": [
+            "Even so",
+            "Consequently",
+            "For this reason",
+            "Thus"
+          ],
+          "answer": "Even so",
+          "explanationUz": "Even so qarama-qarshilikni bildiradi."
+        },
+        {
+          "question": "Which marker introduces a consequence?",
+          "options": [
+            "Conversely",
+            "Accordingly",
+            "Admittedly",
+            "Nonetheless"
+          ],
+          "answer": "Accordingly",
+          "explanationUz": "Accordingly oldingi fikrdan kelib chiqadigan natijani bildiradi."
+        },
+        {
+          "question": "The proposal is ambitious; ___, its funding remains uncertain.",
+          "options": [
+            "that said",
+            "therefore",
+            "hence",
+            "as a result"
+          ],
+          "answer": "that said",
+          "explanationUz": "That said oldingi fikrga muhim cheklov yoki qarshi nuqtani qo‘shadi."
+        },
+        {
+          "question": "___ the initial cost, the project may save money in the long term.",
+          "options": [
+            "Notwithstanding",
+            "Because",
+            "Therefore",
+            "Insofar"
+          ],
+          "answer": "Notwithstanding",
+          "explanationUz": "Notwithstanding ot birikmasi bilan '...ga qaramay' ma’nosini beradi."
+        },
+        {
+          "question": "The evidence is limited. ___, no firm conclusion can be drawn.",
+          "options": [
+            "Consequently",
+            "Nevertheless",
+            "By contrast",
+            "Similarly"
+          ],
+          "answer": "Consequently",
+          "explanationUz": "Consequently dalil cheklanganidan kelib chiqadigan xulosani beradi."
+        },
+        {
+          "question": "Which phrase concedes a point before presenting a contrast?",
+          "options": [
+            "Admittedly",
+            "In addition",
+            "For example",
+            "Likewise"
+          ],
+          "answer": "Admittedly",
+          "explanationUz": "Admittedly bir fikrni tan olib, keyin boshqa nuqtani kiritadi."
+        },
+        {
+          "question": "The first method is cheaper; ___, the second is more reliable.",
+          "options": [
+            "by contrast",
+            "therefore",
+            "furthermore",
+            "accordingly"
+          ],
+          "answer": "by contrast",
+          "explanationUz": "By contrast ikki usul orasidagi farqni ko‘rsatadi."
+        },
+        {
+          "question": "___, the results support the original hypothesis.",
+          "options": [
+            "On balance",
+            "At random",
+            "In the meantime",
+            "By accident"
+          ],
+          "answer": "On balance",
+          "explanationUz": "On balance barcha dalillarni hisobga olib umumiy baho beradi."
+        },
+        {
+          "question": "The sample was small. ___, the findings should be interpreted cautiously.",
+          "options": [
+            "Hence",
+            "Likewise",
+            "Conversely",
+            "Meanwhile"
+          ],
+          "answer": "Hence",
+          "explanationUz": "Hence oldingi sababdan xulosa chiqaradi."
+        },
+        {
+          "question": "Which marker most clearly signals a reformulation?",
+          "options": [
+            "In other words",
+            "In contrast",
+            "As a result",
+            "Even so"
+          ],
+          "answer": "In other words",
+          "explanationUz": "In other words oldingi fikrni boshqa shaklda tushuntiradi."
+        },
+        {
+          "question": "The policy reduced costs. ___, it improved access.",
+          "options": [
+            "Moreover",
+            "Nevertheless",
+            "Otherwise",
+            "Instead"
+          ],
+          "answer": "Moreover",
+          "explanationUz": "Moreover qo‘shimcha, kuchaytiruvchi ma’lumot qo‘shadi."
+        },
+        {
+          "question": "The data are incomplete; ___, the pattern is still visible.",
+          "options": [
+            "nonetheless",
+            "therefore",
+            "accordingly",
+            "thus"
+          ],
+          "answer": "nonetheless",
+          "explanationUz": "Nonetheless cheklovga qaramay natija mavjudligini bildiradi."
+        },
+        {
+          "question": "___ the theory is widely accepted, some details remain disputed.",
+          "options": [
+            "Although",
+            "Therefore",
+            "Furthermore",
+            "Hence"
+          ],
+          "answer": "Although",
+          "explanationUz": "Although qarama-qarshi mazmundagi ergash gapni boshlaydi."
+        },
+        {
+          "question": "The two accounts differ. ___, both identify the same underlying problem.",
+          "options": [
+            "Even so",
+            "For instance",
+            "As a result",
+            "In particular"
+          ],
+          "answer": "Even so",
+          "explanationUz": "Even so farq mavjud bo‘lsa ham umumiy jihat borligini bildiradi."
+        },
+        {
+          "question": "Which connector introduces an example rather than a consequence?",
+          "options": [
+            "For instance",
+            "Therefore",
+            "Thus",
+            "Hence"
+          ],
+          "answer": "For instance",
+          "explanationUz": "For instance misol kiritadi, natija emas."
+        },
+        {
+          "question": "The deadline was extended; ___, applicants had more time to prepare.",
+          "options": [
+            "as a result",
+            "by comparison",
+            "nevertheless",
+            "in other words"
+          ],
+          "answer": "as a result",
+          "explanationUz": "As a result sabab va natija munosabatini ifodalaydi."
         }
       ]
     },
@@ -28983,6 +29170,193 @@
           ],
           "answer": "unnatural",
           "explanationUz": "Bog‘lovchilar me’yorida ishlatiladi."
+        },
+        {
+          "question": "The study uses three measures. ___ indicators are explained below.",
+          "options": [
+            "These",
+            "This",
+            "Such as",
+            "It"
+          ],
+          "answer": "These",
+          "explanationUz": "These ko‘plikdagi measures so‘ziga qaytadi."
+        },
+        {
+          "question": "The policy was revised twice. This ___ caused confusion among staff.",
+          "options": [
+            "in turn",
+            "for instance",
+            "by contrast",
+            "in particular"
+          ],
+          "answer": "in turn",
+          "explanationUz": "This in turn oldingi hodisaning keyingi ta’sirini bog‘laydi."
+        },
+        {
+          "question": "Which sentence has the clearest reference?",
+          "options": [
+            "When Sara met Maya, she was tired.",
+            "Sara was tired when she met Maya.",
+            "She met her when tired.",
+            "This happened after that."
+          ],
+          "answer": "Sara was tired when she met Maya.",
+          "explanationUz": "Sara aniq ega bo‘lgani uchun she olmoshining kimga tegishli ekani ravshan."
+        },
+        {
+          "question": "The device stores data locally. ___ means that no internet connection is required for access.",
+          "options": [
+            "This",
+            "These",
+            "Those",
+            "Such"
+          ],
+          "answer": "This",
+          "explanationUz": "This oldingi butun fikrga ishora qiladi."
+        },
+        {
+          "question": "The first experiment measured speed; the second, ___, measured accuracy.",
+          "options": [
+            "by comparison",
+            "for example",
+            "as a result",
+            "in conclusion"
+          ],
+          "answer": "by comparison",
+          "explanationUz": "By comparison ikki tajriba vazifasini taqqoslaydi."
+        },
+        {
+          "question": "The company changed its pricing model. ___, customer demand increased.",
+          "options": [
+            "Following this",
+            "Despite this",
+            "In contrast",
+            "For example"
+          ],
+          "answer": "Following this",
+          "explanationUz": "Following this oldingi o‘zgarishdan keyingi hodisani ko‘rsatadi."
+        },
+        {
+          "question": "Which phrase best avoids repeating 'the proposed solution'?",
+          "options": [
+            "the approach",
+            "the thing",
+            "it there",
+            "that one thing"
+          ],
+          "answer": "the approach",
+          "explanationUz": "The approach aniq otli almashtirish bo‘lib, takrorni kamaytiradi."
+        },
+        {
+          "question": "The survey included students and teachers. Both groups ___ asked the same questions.",
+          "options": [
+            "were",
+            "was",
+            "has",
+            "is"
+          ],
+          "answer": "were",
+          "explanationUz": "Both groups ko‘plik ega bo‘lgani uchun were ishlatiladi."
+        },
+        {
+          "question": "The results were unexpected. ___, the researchers repeated the trial.",
+          "options": [
+            "For this reason",
+            "In contrast",
+            "Similarly",
+            "Meanwhile"
+          ],
+          "answer": "For this reason",
+          "explanationUz": "For this reason sabab-natija aloqasini aniq ko‘rsatadi."
+        },
+        {
+          "question": "Which expression signals a summary of the preceding points?",
+          "options": [
+            "Taken together",
+            "On the contrary",
+            "For example",
+            "At first"
+          ],
+          "answer": "Taken together",
+          "explanationUz": "Taken together bir nechta dalilni umumlashtiradi."
+        },
+        {
+          "question": "The northern route is shorter. ___, it is often closed in winter.",
+          "options": [
+            "However",
+            "Therefore",
+            "Similarly",
+            "Consequently"
+          ],
+          "answer": "However",
+          "explanationUz": "However qarama-qarshi cheklovni kiritadi."
+        },
+        {
+          "question": "The report distinguishes cause from correlation. ___ distinction is essential.",
+          "options": [
+            "This",
+            "These",
+            "Those",
+            "Such as"
+          ],
+          "answer": "This",
+          "explanationUz": "This birlikdagi distinction otini aniqlaydi."
+        },
+        {
+          "question": "Which option creates a logical progression from problem to response?",
+          "options": [
+            "The system failed. In response, engineers installed a backup.",
+            "The system failed. Similarly, engineers installed a backup.",
+            "The system failed. For example, engineers installed a backup.",
+            "The system failed. In contrast, engineers installed a backup."
+          ],
+          "answer": "The system failed. In response, engineers installed a backup.",
+          "explanationUz": "In response muammoga javoban bajarilgan ishni bog‘laydi."
+        },
+        {
+          "question": "The findings are preliminary. ___, they should not be treated as definitive.",
+          "options": [
+            "Accordingly",
+            "Conversely",
+            "Likewise",
+            "Incidentally"
+          ],
+          "answer": "Accordingly",
+          "explanationUz": "Accordingly preliminary holatdan kelib chiqadigan munosabatni beradi."
+        },
+        {
+          "question": "The two variables are related; ___, neither can be assumed to cause the other.",
+          "options": [
+            "however",
+            "therefore",
+            "for instance",
+            "in addition"
+          ],
+          "answer": "however",
+          "explanationUz": "However bog‘liqlik va sababiylik orasidagi farqni ta’kidlaydi."
+        },
+        {
+          "question": "Which noun best refers back to a previously described process?",
+          "options": [
+            "procedure",
+            "itselfly",
+            "there",
+            "such"
+          ],
+          "answer": "procedure",
+          "explanationUz": "Procedure jarayonni aniq ot bilan qayta ataydi."
+        },
+        {
+          "question": "The initial results were promising. Subsequent tests, ___, revealed several limitations.",
+          "options": [
+            "however",
+            "therefore",
+            "moreover",
+            "similarly"
+          ],
+          "answer": "however",
+          "explanationUz": "However keyingi natijalar avvalgi ijobiy fikrga zid ekanini ko‘rsatadi."
         }
       ]
     },
@@ -29046,6 +29420,193 @@
           ],
           "answer": "grammatical balance and clarity",
           "explanationUz": "Parallelizm ravonlik va aniqlik beradi."
+        },
+        {
+          "question": "The role requires analysing data, writing reports, and ___ presentations.",
+          "options": [
+            "delivering",
+            "to deliver",
+            "delivery",
+            "delivered"
+          ],
+          "answer": "delivering",
+          "explanationUz": "Ro‘yxatdagi uchala faoliyat -ing shaklida parallel."
+        },
+        {
+          "question": "She wanted not only to revise the draft but also ___ the references.",
+          "options": [
+            "to check",
+            "checking",
+            "checked",
+            "check"
+          ],
+          "answer": "to check",
+          "explanationUz": "Not only... but also tuzilmasida infinitiv shakllar parallel bo‘ladi."
+        },
+        {
+          "question": "The policy aims to reduce waste, improve safety, and ___ costs.",
+          "options": [
+            "lower",
+            "lowering",
+            "lowered",
+            "to lowering"
+          ],
+          "answer": "lower",
+          "explanationUz": "Uchala maqsad bir xil bare infinitive shaklida."
+        },
+        {
+          "question": "Which sentence maintains parallel structure?",
+          "options": [
+            "He enjoys hiking, swimming, and cycling.",
+            "He enjoys hiking, to swim, and cycling.",
+            "He enjoys to hike, swimming, and cycle.",
+            "He enjoys hike, swim, and cycling."
+          ],
+          "answer": "He enjoys hiking, swimming, and cycling.",
+          "explanationUz": "Uchala fe’l ham gerund shaklida kelgan."
+        },
+        {
+          "question": "The manager was praised for her clarity, patience, and ___.",
+          "options": [
+            "fairness",
+            "being fair",
+            "fairly",
+            "to be fair"
+          ],
+          "answer": "fairness",
+          "explanationUz": "Clarity va patience otlari bilan fairness ham ot shaklida parallel."
+        },
+        {
+          "question": "The course teaches students how to research, how to evaluate sources, and how to ___.",
+          "options": [
+            "cite evidence",
+            "citing evidence",
+            "evidence citation",
+            "to citing evidence"
+          ],
+          "answer": "cite evidence",
+          "explanationUz": "How to dan keyin uchala parallel bo‘lak infinitiv bilan tuzilgan."
+        },
+        {
+          "question": "He is responsible for recruiting staff, training them, and ___ their performance.",
+          "options": [
+            "evaluating",
+            "evaluate",
+            "to evaluate",
+            "evaluation"
+          ],
+          "answer": "evaluating",
+          "explanationUz": "For predlogidan keyingi parallel gerundlar ishlatiladi."
+        },
+        {
+          "question": "The new system is faster, more reliable, and ___.",
+          "options": [
+            "easier to maintain",
+            "easiest maintaining",
+            "more easily maintain",
+            "easy maintaining"
+          ],
+          "answer": "easier to maintain",
+          "explanationUz": "Uchta sifat darajasi parallel ravishda sifatli tavsif beradi."
+        },
+        {
+          "question": "They decided to postpone the launch rather than ___ an unfinished product.",
+          "options": [
+            "release",
+            "releasing",
+            "released",
+            "to releasing"
+          ],
+          "answer": "release",
+          "explanationUz": "Rather than dan keyin bu tuzilmada bare infinitive ishlatiladi."
+        },
+        {
+          "question": "Which revision makes the list parallel? 'The job involves planning, budgeting, and to supervise teams.'",
+          "options": [
+            "planning, budgeting, and supervising teams",
+            "to plan, budgeting, and supervising teams",
+            "planning, to budget, and supervision of teams",
+            "plan, budget, and supervising teams"
+          ],
+          "answer": "planning, budgeting, and supervising teams",
+          "explanationUz": "Uchala element ham gerund shaklida bir xil grammatik vazifani bajaradi."
+        },
+        {
+          "question": "The report is intended for policymakers, researchers, and ___.",
+          "options": [
+            "the general public",
+            "people who are generally",
+            "publicly",
+            "general"
+          ],
+          "answer": "the general public",
+          "explanationUz": "Policymakers va researchers kabi otli guruh bilan otli birikma parallel."
+        },
+        {
+          "question": "She is admired both for her expertise and for ___.",
+          "options": [
+            "her integrity",
+            "being honest person",
+            "she is honest",
+            "honestly"
+          ],
+          "answer": "her integrity",
+          "explanationUz": "Both for... and for dan keyin ikkala tomonda ham ot birikmasi keladi."
+        },
+        {
+          "question": "The committee must decide whether to expand the programme, reduce its cost, or ___.",
+          "options": [
+            "cancel it",
+            "cancelling it",
+            "cancellation",
+            "to cancelling it"
+          ],
+          "answer": "cancel it",
+          "explanationUz": "Whether to dan keyingi variantlar bir xil fe’l shaklida."
+        },
+        {
+          "question": "The speaker spoke confidently, clearly, and ___.",
+          "options": [
+            "persuasively",
+            "persuasion",
+            "persuasive",
+            "more persuade"
+          ],
+          "answer": "persuasively",
+          "explanationUz": "Confidently va clearly ravish; uchinchi element ham ravish bo‘lishi kerak."
+        },
+        {
+          "question": "Not only did the plan save time, but it also ___ errors.",
+          "options": [
+            "reduced",
+            "reducing",
+            "to reduce",
+            "reduction"
+          ],
+          "answer": "reduced",
+          "explanationUz": "Not only did inversiyasidan keyin asosiy fe’lning bare shakli, ikkinchi qismda past simple reduced."
+        },
+        {
+          "question": "The aim is to improve access, ensure fairness, and ___ public trust.",
+          "options": [
+            "strengthen",
+            "strengthening",
+            "strengthened",
+            "strength"
+          ],
+          "answer": "strengthen",
+          "explanationUz": "Uchala maqsad infinitivning to siz shaklida parallel."
+        },
+        {
+          "question": "The findings were clear, concise, and ___.",
+          "options": [
+            "well supported",
+            "supporting well",
+            "support well",
+            "well support"
+          ],
+          "answer": "well supported",
+          "explanationUz": "Clear va concise sifatlari bilan well supported sifatli birikma parallel."
         }
       ]
     },
@@ -29109,6 +29670,193 @@
           ],
           "answer": "on reviewing",
           "explanationUz": "Insist on + gerund."
+        },
+        {
+          "question": "The new rules require employees ___ their identity.",
+          "options": [
+            "to verify",
+            "verifying",
+            "verify",
+            "verified"
+          ],
+          "answer": "to verify",
+          "explanationUz": "Require + object + to-infinitive tuzilmasi ishlatiladi."
+        },
+        {
+          "question": "She was accused ___ confidential information.",
+          "options": [
+            "of leaking",
+            "to leak",
+            "for leak",
+            "leak"
+          ],
+          "answer": "of leaking",
+          "explanationUz": "Accuse someone of + gerund shaklida keladi."
+        },
+        {
+          "question": "They encouraged him ___ for the scholarship.",
+          "options": [
+            "to apply",
+            "applying",
+            "apply",
+            "to applying"
+          ],
+          "answer": "to apply",
+          "explanationUz": "Encourage + object + to-infinitive."
+        },
+        {
+          "question": "I distinctly remember ___ that building as a child.",
+          "options": [
+            "visiting",
+            "to visit",
+            "visit",
+            "visited"
+          ],
+          "answer": "visiting",
+          "explanationUz": "Remember doing oldin sodir bo‘lgan ishni eslashni bildiradi."
+        },
+        {
+          "question": "Please remember ___ the application before Friday.",
+          "options": [
+            "to submit",
+            "submitting",
+            "submit",
+            "to submitting"
+          ],
+          "answer": "to submit",
+          "explanationUz": "Remember to do kelajakdagi vazifani unutmaslikni bildiradi."
+        },
+        {
+          "question": "The witness denied ___ the document.",
+          "options": [
+            "signing",
+            "to sign",
+            "sign",
+            "signed"
+          ],
+          "answer": "signing",
+          "explanationUz": "Deny dan keyin gerund ishlatiladi."
+        },
+        {
+          "question": "The company is considering ___ its headquarters.",
+          "options": [
+            "relocating",
+            "to relocate",
+            "relocate",
+            "relocated"
+          ],
+          "answer": "relocating",
+          "explanationUz": "Consider + gerund tuzilmasi ishlatiladi."
+        },
+        {
+          "question": "He managed ___ the problem without assistance.",
+          "options": [
+            "to solve",
+            "solving",
+            "solve",
+            "to solving"
+          ],
+          "answer": "to solve",
+          "explanationUz": "Manage dan keyin to-infinitive keladi."
+        },
+        {
+          "question": "The teacher let the students ___ their own topics.",
+          "options": [
+            "choose",
+            "to choose",
+            "choosing",
+            "chosen"
+          ],
+          "answer": "choose",
+          "explanationUz": "Let + object + bare infinitive."
+        },
+        {
+          "question": "The report needs ___ before publication.",
+          "options": [
+            "to be checked",
+            "checking to be",
+            "check",
+            "to checking"
+          ],
+          "answer": "to be checked",
+          "explanationUz": "Need + passive infinitive: to be checked."
+        },
+        {
+          "question": "She resented ___ excluded from the discussion.",
+          "options": [
+            "being",
+            "to be",
+            "be",
+            "been"
+          ],
+          "answer": "being",
+          "explanationUz": "Resent dan keyin gerund; majhul ma’noda being excluded."
+        },
+        {
+          "question": "They persuaded the board ___ the proposal.",
+          "options": [
+            "to reconsider",
+            "reconsidering",
+            "reconsider",
+            "to reconsidering"
+          ],
+          "answer": "to reconsider",
+          "explanationUz": "Persuade + object + to-infinitive."
+        },
+        {
+          "question": "I regret ___ you that your application was unsuccessful.",
+          "options": [
+            "to inform",
+            "informing",
+            "inform",
+            "to informing"
+          ],
+          "answer": "to inform",
+          "explanationUz": "Regret to do noxush xabarni hozir aytishdan oldingi afsusni bildiradi."
+        },
+        {
+          "question": "He regrets ___ the opportunity when it was offered.",
+          "options": [
+            "missing",
+            "to miss",
+            "miss",
+            "missed"
+          ],
+          "answer": "missing",
+          "explanationUz": "Regret doing oldingi qilingan ish uchun afsuslanishni bildiradi."
+        },
+        {
+          "question": "The suspect was seen ___ the building shortly after midnight.",
+          "options": [
+            "leaving",
+            "to leave",
+            "left",
+            "to leaving"
+          ],
+          "answer": "leaving",
+          "explanationUz": "See + object + -ing davom etayotgan harakatni ko‘rsatadi."
+        },
+        {
+          "question": "We would prefer you ___ the matter privately.",
+          "options": [
+            "discuss",
+            "to discuss",
+            "discussing",
+            "discussed"
+          ],
+          "answer": "discuss",
+          "explanationUz": "Prefer + object + bare infinitive bu subjunctive qolipda ishlatiladi."
+        },
+        {
+          "question": "The delay resulted in the team ___ the final deadline.",
+          "options": [
+            "missing",
+            "to miss",
+            "miss",
+            "missed"
+          ],
+          "answer": "missing",
+          "explanationUz": "Result in predlogidan keyin gerund keladi."
         }
       ]
     },
@@ -29172,6 +29920,193 @@
           ],
           "answer": "the Alps",
           "explanationUz": "Tog‘ tizmalari bilan the."
+        },
+        {
+          "question": "She was appointed ___ director of the research centre.",
+          "options": [
+            "—",
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": "—",
+          "explanationUz": "Appoint + lavozim nomi bilan ko‘pincha artiklsiz ishlatiladi."
+        },
+        {
+          "question": "He plays ___ piano exceptionally well.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": "the",
+          "explanationUz": "Musiqa asboblarini chalish haqida gapirganda the ishlatiladi."
+        },
+        {
+          "question": "They had ___ breakfast before leaving.",
+          "options": [
+            "—",
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": "—",
+          "explanationUz": "Breakfast kabi ovqat nomlari umumiy ma’noda artiklsiz keladi."
+        },
+        {
+          "question": "___ United Kingdom consists of four countries.",
+          "options": [
+            "The",
+            "A",
+            "An",
+            "—"
+          ],
+          "answer": "The",
+          "explanationUz": "United Kingdom nomi oldidan the ishlatiladi."
+        },
+        {
+          "question": "She hopes to study at ___ university in Canada.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "—"
+          ],
+          "answer": "a",
+          "explanationUz": "University /juː/ undosh tovush bilan boshlanadi, shu sabab a ishlatiladi."
+        },
+        {
+          "question": "It was ___ honest mistake.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "—"
+          ],
+          "answer": "an",
+          "explanationUz": "Honest so‘zida h talaffuz qilinmaydi; unli tovush sabab an keladi."
+        },
+        {
+          "question": "___ Mount Everest is the world's highest mountain above sea level.",
+          "options": [
+            "—",
+            "The",
+            "A",
+            "An"
+          ],
+          "answer": "—",
+          "explanationUz": "Ko‘pchilik alohida tog‘ cho‘qqilari nomi artiklsiz ishlatiladi."
+        },
+        {
+          "question": "We crossed ___ Atlantic Ocean by ship.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": "the",
+          "explanationUz": "Okean nomlari oldidan the ishlatiladi."
+        },
+        {
+          "question": "She has been learning ___ French for three years.",
+          "options": [
+            "—",
+            "the",
+            "a",
+            "an"
+          ],
+          "answer": "—",
+          "explanationUz": "Til nomlari umumiy ma’noda artiklsiz keladi."
+        },
+        {
+          "question": "He works as ___ engineer in a renewable-energy company.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "—"
+          ],
+          "answer": "an",
+          "explanationUz": "Engineer unli tovush bilan boshlanadi, kasb oldidan an ishlatiladi."
+        },
+        {
+          "question": "___ rich should contribute to public services.",
+          "options": [
+            "The",
+            "A",
+            "An",
+            "—"
+          ],
+          "answer": "The",
+          "explanationUz": "The + sifat butun ijtimoiy guruhni bildiradi: the rich."
+        },
+        {
+          "question": "We usually go to ___ school by bus, but today we visited the building as tourists.",
+          "options": [
+            "—",
+            "the",
+            "a",
+            "an"
+          ],
+          "answer": "the",
+          "explanationUz": "Muayyan bino sifatida nazarda tutilgan school oldidan the ishlatiladi."
+        },
+        {
+          "question": "She was elected ___ president of the association.",
+          "options": [
+            "—",
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": "—",
+          "explanationUz": "Elected + lavozim nomi odatda artiklsiz ishlatiladi."
+        },
+        {
+          "question": "I need ___ information about the application process.",
+          "options": [
+            "—",
+            "an",
+            "a",
+            "the"
+          ],
+          "answer": "—",
+          "explanationUz": "Information sanalmaydigan ot; umumiy ma’noda a/an olmaydi."
+        },
+        {
+          "question": "This is ___ most reliable source available.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": "the",
+          "explanationUz": "Most + sifatning orttirma darajasi oldidan the ishlatiladi."
+        },
+        {
+          "question": "They live in ___ Netherlands.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": "the",
+          "explanationUz": "Netherlands ko‘plik shaklidagi davlat nomi bo‘lib, the bilan ishlatiladi."
+        },
+        {
+          "question": "After lunch, we visited ___ British Museum.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": "the",
+          "explanationUz": "Mashhur muzey nomi oldidan the ishlatiladi."
         }
       ]
     },
