@@ -25147,7 +25147,7 @@
             "That"
           ],
           "answer": "What",
-          "explanationUz": "Wh-cleft: What I need is..."
+          "explanationUz": "Wh-cleft gapida What I need butun bir otlashgan ergash gapni boshlaydi; u is bilan bog‘lanadi."
         },
         {
           "question": "It was Sara ___ found the key.",
@@ -25158,7 +25158,7 @@
             "what"
           ],
           "answer": "who",
-          "explanationUz": "Shaxsga urg‘u: who."
+          "explanationUz": "It was + shaxs + who qolipi Sara harakatni bajarganini ta’kidlaydi."
         },
         {
           "question": "Cleft sentences are used to ___.",
@@ -25169,7 +25169,7 @@
             "show possession"
           ],
           "answer": "focus on one part",
-          "explanationUz": "Cleft urg‘u beradi."
+          "explanationUz": "Cleft gapning vazifasi ma’lumotning muayyan qismini alohida ta’kidlashdir."
         },
         {
           "question": "___ surprised me most was her calm reaction.",
@@ -25180,7 +25180,7 @@
             "It"
           ],
           "answer": "What",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "What surprised me most butun ega ergash gapini hosil qiladi; What bilan boshlangan birlik mazmunli ega is bilan keladi."
         },
         {
           "question": "It was John ___ first noticed the error.",
@@ -25191,7 +25191,7 @@
             "whose"
           ],
           "answer": "who",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It was John who ... qolipi shaxsni ta’kidlaydi; shaxs uchun who ishlatiladi."
         },
         {
           "question": "What I need ___ a little more time.",
@@ -25202,7 +25202,7 @@
             "were"
           ],
           "answer": "is",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "What I need ega ergash gapining markazi birlikdagi bitta ehtiyojni bildiradi, shu sabab is ishlatiladi."
         },
         {
           "question": "It was not until midnight ___ the train arrived.",
@@ -25213,7 +25213,7 @@
             "where"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It was not until ... that qolipi vaqt chegarasini ta’kidlaydi; that asosiy gapni davom ettiradi."
         },
         {
           "question": "The reason I called ___ that I needed advice.",
@@ -25224,7 +25224,7 @@
             "being"
           ],
           "answer": "was",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "The reason ... was that qolipi sababni izohlaydi; that sabab mazmunini ochib beradi."
         },
         {
           "question": "It is the lack of preparation ___ causes most problems.",
@@ -25235,7 +25235,7 @@
             "where"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It is ... that cleft qolipida ta’kidlanayotgan narsa the lack of preparation; that ergash qismini bog‘laydi."
         },
         {
           "question": "What matters most ___ how you respond to feedback.",
@@ -25246,7 +25246,7 @@
             "were"
           ],
           "answer": "is",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "What matters most ega ergash gapidan keyin birlik kesim is keladi."
         },
         {
           "question": "It was in the library ___ they found the missing book.",
@@ -25257,7 +25257,7 @@
             "who"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It was + joy + that qolipi joyni ta’kidlaydi; joydan keyin that ishlatiladi."
         },
         {
           "question": "All ___ I want is an honest explanation.",
@@ -25268,7 +25268,7 @@
             "what"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "All that I want birikmasida that want fe’lining to‘ldiruvchisini aniqlaydi."
         },
         {
           "question": "It was her determination ___ impressed the judges.",
@@ -25279,7 +25279,7 @@
             "where"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It was + narsa + that qolipi her determination ga urg‘u beradi; narsa uchun that ishlatiladi."
         },
         {
           "question": "What the report demonstrates ___ the need for reform.",
@@ -25290,7 +25290,7 @@
             "have"
           ],
           "answer": "is",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "What the report demonstrates ega ergash gapidir; undan keyin birlik kesim is keladi."
         },
         {
           "question": "It was because the road was closed ___ we arrived late.",
@@ -25301,7 +25301,7 @@
             "where"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It was because ... that qolipi sababni ta’kidlaydi; because-clause dan keyin that keladi."
         },
         {
           "question": "The person ___ I spoke to was the director.",
@@ -25312,7 +25312,7 @@
             "where"
           ],
           "answer": "who",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "The person who ... birikmasida who shaxsni bildiruvchi aniqlovchi olmoshdir; bu gapda u to‘ldiruvchi vazifasida ham ishlatilishi mumkin."
         },
         {
           "question": "What makes this method effective ___ its simplicity.",
@@ -25323,7 +25323,7 @@
             "were"
           ],
           "answer": "is",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "What makes this method effective ega ergash gapidir; butun mazmun birlik sifatida is bilan bog‘lanadi."
         },
         {
           "question": "It wasn't the cost ___ concerned us, but the delay.",
@@ -25334,7 +25334,7 @@
             "where"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It wasn't ... that ... qolipi cost ni ta’kidlaydi; qarama-qarshi bo‘lak but the delay bilan berilgan."
         },
         {
           "question": "It is patience ___ you need most in this situation.",
@@ -25345,7 +25345,7 @@
             "whose"
           ],
           "answer": "that",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "It is ... that qolipida patience ta’kidlangan; that qolgan gapni urg‘u tuzilmasiga bog‘laydi."
         },
         {
           "question": "What they failed to explain ___ why the figures changed.",
@@ -25356,7 +25356,7 @@
             "have"
           ],
           "answer": "is",
-          "explanationUz": "Cleft sentences: It is/was ... that/who va What-clause orqali gapning muhim bo‘lagi ta’kidlanadi."
+          "explanationUz": "What they failed to explain ega ergash gapidir; undan keyin izohlanayotgan narsa is why ... shaklida keladi."
         }
       ]
     },
@@ -26897,7 +26897,7 @@
             "have gone"
           ],
           "answer": "went",
-          "explanationUz": "It's time + Past Simple."
+          "explanationUz": "It's time + subject + Past Simple qolipi hozir bajarilishi kerak bo‘lgan ishni bildiradi; we bilan went ishlatiladi."
         },
         {
           "question": "I'd rather you ___ here tomorrow.",
@@ -26908,7 +26908,7 @@
             "coming"
           ],
           "answer": "came",
-          "explanationUz": "Would rather + subject + Past Simple."
+          "explanationUz": "Would rather + boshqa ega + Past Simple kelajak yoki hozirgi afzal ko‘rishni bildiradi; you bilan came ishlatiladi."
         },
         {
           "question": "Past regret uses wish + ___.",
@@ -26919,7 +26919,7 @@
             "Present Continuous"
           ],
           "answer": "Past Perfect",
-          "explanationUz": "O‘tmishdagi afsus uchun Past Perfect."
+          "explanationUz": "O‘tmishdagi afsus uchun wish + Past Perfect ishlatiladi; qolip had + V3 shaklida tuziladi."
         },
         {
           "question": "I wish I ___ more attention during the lecture yesterday.",
@@ -26930,7 +26930,7 @@
             "have paid"
           ],
           "answer": "had paid",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Yesterday o‘tmishdagi tugallangan vaziyatni ko‘rsatadi; wish bilan afsusni ifodalash uchun had paid — Past Perfect kerak."
         },
         {
           "question": "If only we ___ the earlier train; we wouldn't be late now.",
@@ -26941,7 +26941,7 @@
             "would take"
           ],
           "answer": "had taken",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Oldinroq poyezdni tanlamaganlik hozirgi kechikishga sabab bo‘lgan; If only + Past Perfect: had taken."
         },
         {
           "question": "She regrets ___ so rudely to her colleague.",
@@ -26952,7 +26952,7 @@
             "spoken"
           ],
           "answer": "speaking",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Regret dan keyin avval sodir bo‘lgan ish uchun gerund keladi; speaking — hamkasbiga qo‘pol gapirganidan afsuslanish."
         },
         {
           "question": "I'd rather you ___ the matter with anyone yesterday.",
@@ -26963,7 +26963,7 @@
             "wouldn't discuss"
           ],
           "answer": "hadn't discussed",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Would rather + subject + Past Perfect o‘tmishda boshqa odam boshqacha yo‘l tutishini istagan afsusni bildiradi; hadn't discussed."
         },
         {
           "question": "It's time we ___ responsibility for the mistake.",
@@ -26974,7 +26974,7 @@
             "have taken"
           ],
           "answer": "took",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "It's time dan keyin Past Simple ishlatiladi; took bu yerda hozirgi vaziyatga nisbatan kechikkan talabni ifodalaydi."
         },
         {
           "question": "He wishes he ___ the opportunity when it was offered.",
@@ -26985,7 +26985,7 @@
             "would accept"
           ],
           "answer": "had accepted",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Opportunity taklif qilingan paytda qabul qilinmagan; o‘tmishdagi afsus uchun wishes + had accepted ishlatiladi."
         },
         {
           "question": "If only I ___ how difficult the task would be!",
@@ -26996,7 +26996,7 @@
             "would know"
           ],
           "answer": "had known",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "If only + Past Perfect bajarilmagan o‘tmish holatiga afsus bildiradi; had known kerak."
         },
         {
           "question": "She would rather ___ the truth at the time.",
@@ -27007,7 +27007,7 @@
             "telling"
           ],
           "answer": "have told",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Would rather + have + V3 so‘zlovchining o‘tmishda boshqa ish sodir bo‘lishini afzal ko‘rganini bildiradi; have told."
         },
         {
           "question": "I regret ___ the confidential document without permission.",
@@ -27018,7 +27018,7 @@
             "shared"
           ],
           "answer": "sharing",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Regret + gerund oldin qilingan ish uchun afsusni bildiradi; sharing — hujjatni ruxsatsiz ulashish."
         },
         {
           "question": "I wish they ___ us about the cancellation earlier.",
@@ -27029,7 +27029,7 @@
             "would inform"
           ],
           "answer": "had informed",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Earlier o‘tmishdagi vaqtni ko‘rsatadi; wish + Past Perfect: had informed."
         },
         {
           "question": "If only he ___ more careful, the accident might have been avoided.",
@@ -27040,7 +27040,7 @@
             "has been"
           ],
           "answer": "had been",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "If only + Past Perfect o‘tmishdagi holatga afsusni bildiradi; had been more careful kerak."
         },
         {
           "question": "I'd sooner you ___ that comment during the meeting.",
@@ -27051,7 +27051,7 @@
             "wouldn't make"
           ],
           "answer": "hadn't made",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "I'd sooner + subject + Past Perfect o‘tmishdagi boshqa tanlovni afzal ko‘rishni bildiradi; hadn't made."
         },
         {
           "question": "She regrets ___ that she could finish the work alone.",
@@ -27062,7 +27062,7 @@
             "said"
           ],
           "answer": "saying",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Regrets + gerund oldin aytilgan gapdan afsuslanishni bildiradi; saying to‘g‘ri shakl."
         },
         {
           "question": "I wish I ___ my notes with me; I can't remember the details.",
@@ -27073,7 +27073,7 @@
             "bring"
           ],
           "answer": "had brought",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Can't remember the details hozirgi natija, notes esa oldin olib kelinmagan; wish + had brought o‘tmishdagi afsusni beradi."
         },
         {
           "question": "If only we ___ the warning signs before entering the area.",
@@ -27084,7 +27084,7 @@
             "notice"
           ],
           "answer": "had noticed",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Before entering oldin sodir bo‘lishi kerak bo‘lgan harakatni bildiradi; If only + Past Perfect: had noticed."
         },
         {
           "question": "He wishes he ___ so much money on unnecessary items last month.",
@@ -27095,7 +27095,7 @@
             "hasn't spent"
           ],
           "answer": "hadn't spent",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "Last month aniq o‘tgan vaqt; wishes + Past Perfect inkor shakli hadn't spent ishlatiladi."
         },
         {
           "question": "I'd rather you ___ me the truth when I asked you.",
@@ -27106,7 +27106,7 @@
             "would tell"
           ],
           "answer": "had told",
-          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+          "explanationUz": "When I asked o‘tmishdagi vaqtni ko‘rsatadi; would rather + subject + Past Perfect: had told."
         }
       ]
     },
@@ -27147,7 +27147,7 @@
             "had"
           ],
           "answer": "would",
-          "explanationUz": "Wish + would istalgan o‘zgarishni bildiradi."
+          "explanationUz": "Wish + would + infinitive boshqa narsa yoki odamning o‘zgarishini istashni bildiradi; would arrive — avtobusning o‘z vaqtida kelishini xohlash."
         },
         {
           "question": "I wish I ___ drive.",
@@ -27158,7 +27158,7 @@
             "would have"
           ],
           "answer": "could",
-          "explanationUz": "Could qobiliyat istagi."
+          "explanationUz": "Wish + could + infinitive hozir mavjud bo‘lmagan qobiliyatni istashni bildiradi; could drive — mashina hayday olish istagi."
         },
         {
           "question": "If only they ___ earlier.",
@@ -27169,7 +27169,7 @@
             "will arrive"
           ],
           "answer": "had arrived",
-          "explanationUz": "O‘tmishdagi afsus."
+          "explanationUz": "If only + Past Perfect o‘tmishda boshqacha bo‘lishini istagan holatga afsus bildiradi; had arrived."
         },
         {
           "question": "I wish it ___ raining; we could go for a walk.",
@@ -27180,7 +27180,7 @@
             "stop"
           ],
           "answer": "would stop",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + would + infinitive davom etayotgan noqulay holatning o‘zgarishini istaydi; would stop raining."
         },
         {
           "question": "If only she ___ more confident when speaking in public.",
@@ -27191,7 +27191,7 @@
             "has been"
           ],
           "answer": "were",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "If only + Past Simple hozirgi noreal holatni bildiradi; were more confident — ishonchliroq bo‘lish istagi."
         },
         {
           "question": "I wish you ___ interrupting me while I work.",
@@ -27202,7 +27202,7 @@
             "will stop"
           ],
           "answer": "would stop",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + would + infinitive boshqa odamning takroriy xatti-harakati o‘zgarishini istaydi; would stop interrupting."
         },
         {
           "question": "He wishes he ___ taller, but that is impossible to change.",
@@ -27213,7 +27213,7 @@
             "had been"
           ],
           "answer": "were",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + Past Simple hozirgi o‘zgartirib bo‘lmaydigan holatni noreal tarzda ifodalaydi; were taller."
         },
         {
           "question": "If only I ___ the answer to this question.",
@@ -27224,7 +27224,7 @@
             "will know"
           ],
           "answer": "knew",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "If only + Past Simple hozir bilmayotgan narsani bilish istagini bildiradi; knew."
         },
         {
           "question": "I wish they ___ so much noise late at night.",
@@ -27235,7 +27235,7 @@
             "won't make"
           ],
           "answer": "wouldn't make",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + would not + infinitive boshqa odamlarning bezovta qiluvchi odati to‘xtashini istaydi; wouldn't make."
         },
         {
           "question": "She wishes she ___ more time to complete the project.",
@@ -27246,7 +27246,7 @@
             "has had"
           ],
           "answer": "had",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + Past Simple hozirgi mavjud bo‘lmagan imkoniyatni bildiradi; had more time."
         },
         {
           "question": "If only the bus ___ on time more often.",
@@ -27257,7 +27257,7 @@
             "arrive"
           ],
           "answer": "would arrive",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "If only + would + infinitive kelajakdagi takroriy holat o‘zgarishini istaydi; would arrive."
         },
         {
           "question": "I wish I ___ that comment; it upset him.",
@@ -27268,7 +27268,7 @@
             "don't make"
           ],
           "answer": "hadn't made",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + Past Perfect o‘tmishda aytilgan gapdan afsusni bildiradi; hadn't made."
         },
         {
           "question": "If only we ___ closer to the university.",
@@ -27279,7 +27279,7 @@
             "will live"
           ],
           "answer": "lived",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "If only + Past Simple hozirgi noreal yashash holatini ifodalaydi; lived."
         },
         {
           "question": "He wishes his neighbours ___ their music down.",
@@ -27290,7 +27290,7 @@
             "will turn"
           ],
           "answer": "would turn",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + would + infinitive qo‘shnilarning ovoz balandligini o‘zgartirishini istaydi; would turn."
         },
         {
           "question": "I wish I ___ how to solve this problem now.",
@@ -27301,7 +27301,7 @@
             "would know"
           ],
           "answer": "knew",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Now hozirgi vaziyatni bildiradi; wish + Past Simple knew hozirgi bilim yetishmasligiga afsusni ifodalaydi."
         },
         {
           "question": "If only she ___ the opportunity last year.",
@@ -27312,7 +27312,7 @@
             "would take"
           ],
           "answer": "had taken",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Last year o‘tmishdagi imkoniyatni ko‘rsatadi; If only + Past Perfect: had taken."
         },
         {
           "question": "I wish the train ___ arrive so late every day.",
@@ -27323,7 +27323,7 @@
             "won't"
           ],
           "answer": "wouldn't",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + wouldn't + infinitive takrorlanayotgan noqulay holat to‘xtashini istaydi; wouldn't arrive late."
         },
         {
           "question": "They wish they ___ in the countryside instead of the city.",
@@ -27334,7 +27334,7 @@
             "will live"
           ],
           "answer": "lived",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Wish + Past Simple hozirgi yashash joyi haqidagi noreal istakni bildiradi; lived."
         },
         {
           "question": "If only he ___ his promise yesterday.",
@@ -27345,7 +27345,7 @@
             "keeps"
           ],
           "answer": "had kept",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Yesterday o‘tmishdagi bajarilmagan ishga ishora qiladi; If only + Past Perfect: had kept."
         },
         {
           "question": "I wish you ___ me before making such a big decision.",
@@ -27356,7 +27356,7 @@
             "will consult"
           ],
           "answer": "had consulted",
-          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+          "explanationUz": "Before making ... o‘tmishda maslahat so‘ralmaganidan afsusni bildiradi; wish + Past Perfect: had consulted."
         }
       ]
     },
@@ -27397,7 +27397,7 @@
             "should"
           ],
           "answer": "needn't have",
-          "explanationUz": "Ish bajarilgan, lekin zarur bo‘lmagan."
+          "explanationUz": "Needn't have + V3 bajarilgan, ammo keraksiz bo‘lgan ishni bildiradi; sut allaqachon muzlatkichda bor edi."
         },
         {
           "question": "She ___ have forgotten; she wrote it down.",
@@ -27408,7 +27408,7 @@
             "should"
           ],
           "answer": "can't",
-          "explanationUz": "Dalilga ko‘ra imkonsiz."
+          "explanationUz": "Can't have + V3 dalillarga ko‘ra o‘tmishda sodir bo‘lishi mumkin bo‘lmagan holatni bildiradi; yozib qo‘yilgani unutgan bo‘lish ehtimolini inkor qiladi."
         },
         {
           "question": "Which expresses strong past deduction?",
@@ -27419,7 +27419,7 @@
             "may + base"
           ],
           "answer": "must have + V3",
-          "explanationUz": "Must have kuchli xulosa."
+          "explanationUz": "Must have + V3 o‘tmishdagi dalillarga asoslangan kuchli xulosani ifodalaydi."
         },
         {
           "question": "You ___ the report by now; the deadline was yesterday.",
@@ -27430,10 +27430,10 @@
             "can completed"
           ],
           "answer": "should have completed",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Should have + V3 bajarilishi kerak bo‘lgan, ammo muddatiga qadar bajarilmagan ishni bildiradi; hisobot kechikkan."
         },
         {
-          "question": "She ___ the message; her phone was switched off all evening.",
+          "question": "She ___ the call; her phone was switched off all evening.",
           "options": [
             "must have received",
             "can't have received",
@@ -27441,7 +27441,7 @@
             "may receiving"
           ],
           "answer": "can't have received",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Telefon butun kecha o‘chiq bo‘lgan bo‘lsa, qo‘ng‘iroqni qabul qilgan bo‘lishi ehtimoldan yiroq; can't have received — o‘tmishdagi imkonsizlik."
         },
         {
           "question": "They ___ the wrong address; the parcel went elsewhere.",
@@ -27452,7 +27452,7 @@
             "can give"
           ],
           "answer": "might have given",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Might have + V3 aniq bo‘lmagan o‘tmish ehtimolini bildiradi; noto‘g‘ri manzil berilgan bo‘lishi mumkin."
         },
         {
           "question": "The documents ___ before the meeting began.",
@@ -27463,7 +27463,7 @@
             "have signed"
           ],
           "answer": "should have been signed",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Should have been + V3 o‘tmishda bajarilishi kerak bo‘lgan majhul ishni bildiradi; hujjatlar yig‘ilishdan oldin imzolanishi kerak edi."
         },
         {
           "question": "He ___ the warning, but he chose to ignore it.",
@@ -27474,7 +27474,7 @@
             "can have follow"
           ],
           "answer": "ought to have followed",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Ought to have + V3 bajarilishi kerak bo‘lgan, ammo e’tiborsiz qoldirilgan ishni bildiradi; ogohlantirishga amal qilish kerak edi."
         },
         {
           "question": "You ___ so much food; several guests cancelled.",
@@ -27485,7 +27485,7 @@
             "should prepare"
           ],
           "answer": "needn't have prepared",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Needn't have + V3 keraksiz bo‘lsa-da bajarilgan ishni bildiradi; mehmonlar kelmagani uchun ortiqcha ovqat tayyorlangan."
         },
         {
           "question": "The lights are on, so the staff ___ the building yet.",
@@ -27496,7 +27496,7 @@
             "might leave"
           ],
           "answer": "can't have left",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Chiroqlar yonib turgani xodimlar binoni tark etmagan bo‘lishi mumkinligini ko‘rsatadi; can't have left — kuchli inkor xulosasi."
         },
         {
           "question": "She ___ the answer; she had revised that exact topic.",
@@ -27507,7 +27507,7 @@
             "may knows"
           ],
           "answer": "must have known",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Must have + V3 kuchli ijobiy xulosani bildiradi; aynan shu mavzuni takrorlagani javobni bilgan bo‘lishi ehtimolini kuchaytiradi."
         },
         {
           "question": "The car ___ during the storm; it is badly damaged.",
@@ -27518,7 +27518,7 @@
             "should be damage"
           ],
           "answer": "might have been damaged",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Might have been + V3 o‘tmishdagi ehtimoliy passive hodisani bildiradi; mashina bo‘ron paytida shikastlangan bo‘lishi mumkin."
         },
         {
           "question": "He ___ the invitation; it was sent to his old address.",
@@ -27529,7 +27529,7 @@
             "should receiving"
           ],
           "answer": "can't have received",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Can't have + V3 o‘tmishdagi imkonsizlikni bildiradi; taklif eski manzilga yuborilgani sababli u uni olmagan bo‘lishi mumkin."
         },
         {
           "question": "We ___ earlier, but nobody checked the timetable.",
@@ -27540,7 +27540,7 @@
             "should to depart"
           ],
           "answer": "could have departed",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Could have + V3 o‘tmishda mavjud bo‘lgan, lekin amalga oshmagan imkoniyatni bildiradi; jadval tekshirilsa, ertaroq jo‘nash mumkin edi."
         },
         {
           "question": "The results ___ by the end of the day, according to the schedule.",
@@ -27551,7 +27551,7 @@
             "should announcing"
           ],
           "answer": "should have been announced",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Should have been + V3 jadval bo‘yicha belgilangan muddatgacha bajarilishi kutilgan passive ishni bildiradi."
         },
         {
           "question": "They ___ the instructions properly; the device is assembled incorrectly.",
@@ -27562,10 +27562,10 @@
             "may follow"
           ],
           "answer": "can't have followed",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Natijadagi noto‘g‘ri yig‘ilish ko‘rsatmalarga amal qilinmaganini anglatadi; can't have followed — dalilga asoslangan inkor xulosasi."
         },
         {
-          "question": "I ___ my keys at the office; I distinctly remember locking the door there.",
+          "question": "I ___ my keys at the office; I remember putting them on my desk before I left.",
           "options": [
             "might have left",
             "must leave",
@@ -27573,10 +27573,10 @@
             "can leaving"
           ],
           "answer": "might have left",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Remember putting them on my desk before leaving iborasi kalitlar ofisda qolgan bo‘lishi ehtimolini beradi; might have left noaniq o‘tmish taxminidir."
         },
         {
-          "question": "The team ___ the final; they had trained exceptionally well.",
+          "question": "The team ___ the final if their injured captain had played.",
           "options": [
             "could have won",
             "must winning",
@@ -27584,7 +27584,7 @@
             "can won"
           ],
           "answer": "could have won",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Could have won o‘tmishda mavjud bo‘lgan, ammo kafolatlanmagan imkoniyatni bildiradi; mashg‘ulot yaxshi bo‘lgani g‘alabani aniq qilmaydi."
         },
         {
           "question": "You ___ me about the change; I waited for an hour.",
@@ -27595,7 +27595,7 @@
             "can informed"
           ],
           "answer": "should have informed",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Should have + V3 o‘tmishda bajarilishi kerak bo‘lgan ishni bildiradi; xabar berilmagani sababli so‘zlovchi bir soat kutgan."
         },
         {
           "question": "The package ___ by now; the tracking status says delivered.",
@@ -27606,7 +27606,7 @@
             "may arrives"
           ],
           "answer": "must have arrived",
-          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+          "explanationUz": "Must have + V3 kuchli xulosani bildiradi; kuzatuv tizimidagi delivered holati paket yetib kelganini taxmin qilishga asos bo‘ladi."
         }
       ]
     },
