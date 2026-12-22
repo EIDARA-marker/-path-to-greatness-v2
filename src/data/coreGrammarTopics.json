@@ -5128,6 +5128,171 @@
           ],
           "answer": "next",
           "explanationUz": "Next to — yonida."
+        },
+        {
+          "question": "The keys are ___ the table.",
+          "options": [
+            "in",
+            "on",
+            "under",
+            "between"
+          ],
+          "answer": "on",
+          "explanationUz": "On sirt ustida joylashuvni bildiradi."
+        },
+        {
+          "question": "The cat is hiding ___ the bed.",
+          "options": [
+            "on",
+            "at",
+            "under",
+            "between"
+          ],
+          "answer": "under",
+          "explanationUz": "Under pastida degani."
+        },
+        {
+          "question": "The bank is ___ the post office and the café. (A1: Prepositions of place)",
+          "options": [
+            "between",
+            "behind",
+            "in",
+            "above"
+          ],
+          "answer": "between",
+          "explanationUz": "Between ikki narsa orasida."
+        },
+        {
+          "question": "There is a mirror ___ the wall.",
+          "options": [
+            "on",
+            "at",
+            "under",
+            "between"
+          ],
+          "answer": "on",
+          "explanationUz": "Devorga osilgan buyum uchun on the wall."
+        },
+        {
+          "question": "The garden is ___ the house.",
+          "options": [
+            "behind",
+            "between",
+            "in front",
+            "above"
+          ],
+          "answer": "behind",
+          "explanationUz": "Behind orqasida degani."
+        },
+        {
+          "question": "The children are ___ the classroom.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "above"
+          ],
+          "answer": "in",
+          "explanationUz": "Xona ichida bo‘lish in bilan ifodalanadi."
+        },
+        {
+          "question": "The bus stop is ___ the supermarket.",
+          "options": [
+            "next to",
+            "inside",
+            "under",
+            "between"
+          ],
+          "answer": "next to",
+          "explanationUz": "Next to yonida degani."
+        },
+        {
+          "question": "The picture is ___ the sofa and the lamp.",
+          "options": [
+            "between",
+            "under",
+            "inside",
+            "behind"
+          ],
+          "answer": "between",
+          "explanationUz": "Between ikki obyekt orasidagi joyni ko‘rsatadi."
+        },
+        {
+          "question": "Our teacher is standing ___ the board.",
+          "options": [
+            "in front of",
+            "under",
+            "inside",
+            "between"
+          ],
+          "answer": "in front of",
+          "explanationUz": "In front of oldida degani."
+        },
+        {
+          "question": "The plane is flying ___ the clouds.",
+          "options": [
+            "above",
+            "inside",
+            "between",
+            "under"
+          ],
+          "answer": "above",
+          "explanationUz": "Above yuqorida, tegmasdan joylashuvni bildiradi."
+        },
+        {
+          "question": "There is some milk ___ the fridge.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "over"
+          ],
+          "answer": "in",
+          "explanationUz": "Muzlatkich ichida — in the fridge."
+        },
+        {
+          "question": "The shoes are ___ the door.",
+          "options": [
+            "near",
+            "inside",
+            "above",
+            "between"
+          ],
+          "answer": "near",
+          "explanationUz": "Near yaqinida degani."
+        },
+        {
+          "question": "The dog is sitting ___ its owner.",
+          "options": [
+            "next to",
+            "under",
+            "above",
+            "inside"
+          ],
+          "answer": "next to",
+          "explanationUz": "Next to yonida joylashuv."
+        },
+        {
+          "question": "The village is ___ the mountains.",
+          "options": [
+            "among",
+            "on",
+            "at",
+            "under"
+          ],
+          "answer": "among",
+          "explanationUz": "Among bir nechta tog‘ orasida."
+        },
+        {
+          "question": "Please put your bag ___ the chair, not on it.",
+          "options": [
+            "under",
+            "above",
+            "between",
+            "in front"
+          ],
+          "answer": "under",
+          "explanationUz": "Under stulning tagida degani."
         }
       ]
     },
@@ -5217,6 +5382,171 @@
           ],
           "answer": "last week",
           "explanationUz": "Last week oldidan predlog ishlatilmaydi."
+        },
+        {
+          "question": "My birthday is ___ July.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "by"
+          ],
+          "answer": "in",
+          "explanationUz": "Oylar bilan in ishlatiladi."
+        },
+        {
+          "question": "The meeting is ___ Monday.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "to"
+          ],
+          "answer": "on",
+          "explanationUz": "Hafta kunlari bilan on ishlatiladi."
+        },
+        {
+          "question": "The train leaves ___ 6:15.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "by"
+          ],
+          "answer": "at",
+          "explanationUz": "Aniq soat bilan at ishlatiladi."
+        },
+        {
+          "question": "We usually visit our cousins ___ the summer.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "to"
+          ],
+          "answer": "in",
+          "explanationUz": "Fasllar bilan in ishlatiladi."
+        },
+        {
+          "question": "I don't work ___ Sundays.",
+          "options": [
+            "at",
+            "in",
+            "on",
+            "by"
+          ],
+          "answer": "on",
+          "explanationUz": "Hafta kunlari bilan on."
+        },
+        {
+          "question": "The shop closes ___ midnight.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "for"
+          ],
+          "answer": "at",
+          "explanationUz": "Midnight aniq vaqt nuqtasi."
+        },
+        {
+          "question": "She was born ___ 2012. (A1: Prepositions of time)",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "from"
+          ],
+          "answer": "in",
+          "explanationUz": "Yillar bilan in ishlatiladi."
+        },
+        {
+          "question": "Let's meet ___ lunchtime.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "during"
+          ],
+          "answer": "at",
+          "explanationUz": "At lunchtime — tushlik paytida."
+        },
+        {
+          "question": "We have English lessons ___ the morning.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "by"
+          ],
+          "answer": "in",
+          "explanationUz": "In the morning vaqt iborasi."
+        },
+        {
+          "question": "The festival starts ___ 12 August.",
+          "options": [
+            "in",
+            "at",
+            "on",
+            "from"
+          ],
+          "answer": "on",
+          "explanationUz": "Aniq sana bilan on ishlatiladi."
+        },
+        {
+          "question": "I often read ___ night.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "by"
+          ],
+          "answer": "at",
+          "explanationUz": "At night — tunda."
+        },
+        {
+          "question": "They moved here ___ March 2024.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "to"
+          ],
+          "answer": "in",
+          "explanationUz": "Oy va yil bilan in ishlatiladi."
+        },
+        {
+          "question": "The exam is ___ Friday afternoon.",
+          "options": [
+            "at",
+            "in",
+            "on",
+            "by"
+          ],
+          "answer": "on",
+          "explanationUz": "Hafta kuni bilan birga kelgan vaqt iborasida on."
+        },
+        {
+          "question": "We arrived ___ the evening.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "for"
+          ],
+          "answer": "in",
+          "explanationUz": "In the evening to‘g‘ri birikma."
+        },
+        {
+          "question": "The library opens ___ 9 a.m. every day.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "during"
+          ],
+          "answer": "at",
+          "explanationUz": "Aniq soat oldidan at."
         }
       ]
     },
@@ -5306,6 +5636,171 @@
           ],
           "answer": "an",
           "explanationUz": "Orange unli tovush bilan boshlanadi va birlikda sanaladi."
+        },
+        {
+          "question": "Which noun is uncountable? (A1: Countable and uncountable nouns)",
+          "options": [
+            "apple",
+            "chair",
+            "rice",
+            "coin"
+          ],
+          "answer": "rice",
+          "explanationUz": "Rice odatda sanalmaydigan ot."
+        },
+        {
+          "question": "Choose the plural form of 'child'.",
+          "options": [
+            "childs",
+            "childes",
+            "children",
+            "childrens"
+          ],
+          "answer": "children",
+          "explanationUz": "Child ning ko‘plik shakli children."
+        },
+        {
+          "question": "Which phrase is correct?",
+          "options": [
+            "two breads",
+            "two loafs of bread",
+            "two loaves of bread",
+            "two bread"
+          ],
+          "answer": "two loaves of bread",
+          "explanationUz": "Bread sanalmaydi; loaf of bread birliklari sanaladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I need some information.",
+            "I need an information.",
+            "I need informations.",
+            "I need many information."
+          ],
+          "answer": "I need some information.",
+          "explanationUz": "Information sanalmaydigan ot."
+        },
+        {
+          "question": "Which noun is usually countable?",
+          "options": [
+            "water",
+            "advice",
+            "furniture",
+            "bottle"
+          ],
+          "answer": "bottle",
+          "explanationUz": "Bottle alohida sanaladigan buyum."
+        },
+        {
+          "question": "Complete: There are three ___ on the desk.",
+          "options": [
+            "book",
+            "books",
+            "bookes",
+            "book's"
+          ],
+          "answer": "books",
+          "explanationUz": "Three dan keyin ko‘plikdagi countable noun."
+        },
+        {
+          "question": "Choose the correct phrase. (A1: Countable and uncountable nouns)",
+          "options": [
+            "a piece of advice",
+            "an advice",
+            "many advice",
+            "advices"
+          ],
+          "answer": "a piece of advice",
+          "explanationUz": "Advice sanalmaydi; piece of advice deyiladi."
+        },
+        {
+          "question": "Which noun normally has no plural -s in this meaning?",
+          "options": [
+            "car",
+            "student",
+            "homework",
+            "orange"
+          ],
+          "answer": "homework",
+          "explanationUz": "Homework sanalmaydigan ot."
+        },
+        {
+          "question": "Complete: We bought two ___ of cheese.",
+          "options": [
+            "piece",
+            "pieces",
+            "cheeses",
+            "cheese"
+          ],
+          "answer": "pieces",
+          "explanationUz": "Pieces of cheese miqdorni sanashga yordam beradi."
+        },
+        {
+          "question": "Choose the correct sentence. (A1: Countable and uncountable nouns)",
+          "options": [
+            "The news are good.",
+            "The news is good.",
+            "A news is good.",
+            "News are goods."
+          ],
+          "answer": "The news is good.",
+          "explanationUz": "News grammatik jihatdan birlik fe’l bilan keladi."
+        },
+        {
+          "question": "Which pair contains only countable nouns?",
+          "options": [
+            "milk and sugar",
+            "chair and pencil",
+            "rice and bread",
+            "advice and furniture"
+          ],
+          "answer": "chair and pencil",
+          "explanationUz": "Chair va pencil dona bilan sanaladi."
+        },
+        {
+          "question": "Complete: How many ___ do you have?",
+          "options": [
+            "money",
+            "water",
+            "friends",
+            "bread"
+          ],
+          "answer": "friends",
+          "explanationUz": "How many countable plural noun bilan ishlatiladi."
+        },
+        {
+          "question": "Choose the correct expression for coffee.",
+          "options": [
+            "three coffees beans",
+            "three cup of coffee",
+            "three cups of coffee",
+            "three coffee"
+          ],
+          "answer": "three cups of coffee",
+          "explanationUz": "Cup of coffee orqali miqdor sanaladi."
+        },
+        {
+          "question": "Which noun is uncountable in standard use?",
+          "options": [
+            "equipment",
+            "table",
+            "ticket",
+            "lesson"
+          ],
+          "answer": "equipment",
+          "explanationUz": "Equipment sanalmaydigan ot."
+        },
+        {
+          "question": "Complete: There isn't much ___ left.",
+          "options": [
+            "apples",
+            "chairs",
+            "juice",
+            "books"
+          ],
+          "answer": "juice",
+          "explanationUz": "Much sanalmaydigan ot bilan ishlatiladi."
         }
       ]
     },
@@ -5395,6 +5890,171 @@
           ],
           "answer": "some",
           "explanationUz": "Ijobiy gapda sanalmaydigan bread bilan some."
+        },
+        {
+          "question": "There are ___ apples in the bowl.",
+          "options": [
+            "some",
+            "any",
+            "much",
+            "a"
+          ],
+          "answer": "some",
+          "explanationUz": "Tasdiq gapda ko‘plikdagi ot bilan some."
+        },
+        {
+          "question": "Are there ___ eggs in the fridge?",
+          "options": [
+            "some",
+            "any",
+            "much",
+            "a lot"
+          ],
+          "answer": "any",
+          "explanationUz": "Savol gaplarda odatda any ishlatiladi."
+        },
+        {
+          "question": "We don't have ___ milk.",
+          "options": [
+            "some",
+            "any",
+            "many",
+            "a"
+          ],
+          "answer": "any",
+          "explanationUz": "Inkor gapda any ishlatiladi."
+        },
+        {
+          "question": "Would you like ___ tea?",
+          "options": [
+            "any",
+            "some",
+            "many",
+            "few"
+          ],
+          "answer": "some",
+          "explanationUz": "Taklif savollarida some ishlatilishi mumkin."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "I have any homework.",
+            "I have some homework.",
+            "I have a homework.",
+            "I have many homework."
+          ],
+          "answer": "I have some homework.",
+          "explanationUz": "Tasdiq gapda some; homework sanalmaydi."
+        },
+        {
+          "question": "There aren't ___ students in the room.",
+          "options": [
+            "some",
+            "any",
+            "much",
+            "a little"
+          ],
+          "answer": "any",
+          "explanationUz": "Inkor gapda any ishlatiladi."
+        },
+        {
+          "question": "Can I have ___ water, please?",
+          "options": [
+            "any",
+            "some",
+            "many",
+            "few"
+          ],
+          "answer": "some",
+          "explanationUz": "Iltimos bilan so‘rovda some tabiiy."
+        },
+        {
+          "question": "Choose the correct question.",
+          "options": [
+            "Do you have some brothers?",
+            "Do you have any brothers?",
+            "Do you have much brothers?",
+            "Do you have a brothers?"
+          ],
+          "answer": "Do you have any brothers?",
+          "explanationUz": "Oddiy ma’lumot savolida any."
+        },
+        {
+          "question": "We need ___ tomatoes for the salad.",
+          "options": [
+            "any",
+            "some",
+            "much",
+            "a little"
+          ],
+          "answer": "some",
+          "explanationUz": "Tasdiq gapda some + ko‘plikdagi sanaladigan ot."
+        },
+        {
+          "question": "Is there ___ sugar in your coffee?",
+          "options": [
+            "some",
+            "any",
+            "many",
+            "few"
+          ],
+          "answer": "any",
+          "explanationUz": "Savolda sanalmaydigan ot bilan any."
+        },
+        {
+          "question": "Choose the correct negative sentence.",
+          "options": [
+            "There is some bread left.",
+            "There isn't any bread left.",
+            "There aren't some bread left.",
+            "There isn't many bread left."
+          ],
+          "answer": "There isn't any bread left.",
+          "explanationUz": "Inkor gapda any + sanalmaydigan ot."
+        },
+        {
+          "question": "I have ___ questions to ask you.",
+          "options": [
+            "some",
+            "any",
+            "much",
+            "a little"
+          ],
+          "answer": "some",
+          "explanationUz": "Tasdiq gapda some questions."
+        },
+        {
+          "question": "Would you like ___ biscuits with your tea?",
+          "options": [
+            "any",
+            "some",
+            "much",
+            "little"
+          ],
+          "answer": "some",
+          "explanationUz": "Taklifda some ishlatiladi."
+        },
+        {
+          "question": "We didn't see ___ birds in the garden.",
+          "options": [
+            "some",
+            "any",
+            "much",
+            "a little"
+          ],
+          "answer": "any",
+          "explanationUz": "Didn't bilan any ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence about requests.",
+          "options": [
+            "Could I have some help?",
+            "Could I have any help?",
+            "Could I have many help?",
+            "Could I have a help?"
+          ],
+          "answer": "Could I have some help?",
+          "explanationUz": "Muloyim so‘rovda some help tabiiy."
         }
       ]
     },
@@ -5484,6 +6144,171 @@
           ],
           "answer": "How much milk?",
           "explanationUz": "Milk sanalmaydi, much ishlatiladi."
+        },
+        {
+          "question": "How ___ water do you drink each day?",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "a lot"
+          ],
+          "answer": "much",
+          "explanationUz": "Water sanalmaydi, much ishlatiladi."
+        },
+        {
+          "question": "How ___ books are on the shelf?",
+          "options": [
+            "much",
+            "many",
+            "little",
+            "any"
+          ],
+          "answer": "many",
+          "explanationUz": "Books sanaladigan ko‘plik ot."
+        },
+        {
+          "question": "We have ___ of homework today.",
+          "options": [
+            "many",
+            "a lot",
+            "muches",
+            "few"
+          ],
+          "answer": "a lot",
+          "explanationUz": "A lot of homework — ko‘p uy vazifasi."
+        },
+        {
+          "question": "There aren't ___ chairs for everyone.",
+          "options": [
+            "much",
+            "many",
+            "a little",
+            "a lot"
+          ],
+          "answer": "many",
+          "explanationUz": "Chairs sanaladi, inkor gapda many."
+        },
+        {
+          "question": "I don't have ___ free time this week.",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "several"
+          ],
+          "answer": "much",
+          "explanationUz": "Free time sanalmaydi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "much people",
+            "many people",
+            "a lot people",
+            "much of people"
+          ],
+          "answer": "many people",
+          "explanationUz": "People ko‘plikdagi sanaladigan ot."
+        },
+        {
+          "question": "There is ___ sugar in the jar.",
+          "options": [
+            "many",
+            "a lot of",
+            "few",
+            "several"
+          ],
+          "answer": "a lot of",
+          "explanationUz": "Sugar sanalmaydi; a lot of bilan keladi."
+        },
+        {
+          "question": "How ___ money do you need?",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "several"
+          ],
+          "answer": "much",
+          "explanationUz": "Money sanalmaydigan ot."
+        },
+        {
+          "question": "We saw ___ interesting places on holiday.",
+          "options": [
+            "much",
+            "many",
+            "a little",
+            "much of"
+          ],
+          "answer": "many",
+          "explanationUz": "Places sanaladigan ko‘plik ot."
+        },
+        {
+          "question": "There isn't ___ milk left.",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "several"
+          ],
+          "answer": "much",
+          "explanationUz": "Milk sanalmaydi; inkor gapda much."
+        },
+        {
+          "question": "Choose the sentence with correct use of 'a lot of'.",
+          "options": [
+            "A lot of students are absent.",
+            "A lot students are absent.",
+            "A lot of student are absent.",
+            "A lot of students is absent."
+          ],
+          "answer": "A lot of students are absent.",
+          "explanationUz": "A lot of + ko‘plik ot va are."
+        },
+        {
+          "question": "She doesn't eat ___ bread.",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "several"
+          ],
+          "answer": "much",
+          "explanationUz": "Bread sanalmaydigan ot."
+        },
+        {
+          "question": "We have ___ tasks to finish before Friday.",
+          "options": [
+            "much",
+            "a lot of",
+            "a little",
+            "much of"
+          ],
+          "answer": "a lot of",
+          "explanationUz": "Tasks ko‘plikdagi sanaladigan ot; a lot of mos."
+        },
+        {
+          "question": "How ___ lessons do you have today?",
+          "options": [
+            "much",
+            "many",
+            "little",
+            "a lot"
+          ],
+          "answer": "many",
+          "explanationUz": "Lessons sanaladi."
+        },
+        {
+          "question": "There was too ___ noise outside.",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "several"
+          ],
+          "answer": "much",
+          "explanationUz": "Noise sanalmaydigan ot, too much ishlatiladi."
         }
       ]
     },
