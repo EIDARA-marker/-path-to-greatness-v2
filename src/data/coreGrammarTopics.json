@@ -32670,6 +32670,193 @@
           ],
           "answer": "context and communicative purpose",
           "explanationUz": "Pragmatik maqsad muhim."
+        },
+        {
+          "question": "'I was hoping you could review this' uses past tense mainly to express ___.",
+          "options": [
+            "politeness and tentativeness",
+            "a completed past event",
+            "a historical sequence",
+            "future certainty"
+          ],
+          "answer": "politeness and tentativeness",
+          "explanationUz": "I was hoping shakli so‘rovni bevosita buyruqdan ko‘ra muloyimroq qiladi."
+        },
+        {
+          "question": "In 'So I open the door, and there he is', the present tense creates ___.",
+          "options": [
+            "narrative immediacy",
+            "a scientific generalisation",
+            "a permanent state",
+            "a future condition"
+          ],
+          "answer": "narrative immediacy",
+          "explanationUz": "Historical/narrative present voqeani tinglovchiga hozir sodir bo‘layotgandek yaqinlashtiradi."
+        },
+        {
+          "question": "'I hear you have been promoted' uses present simple to signal ___.",
+          "options": [
+            "newly received information",
+            "a repeated past habit",
+            "a scheduled future event",
+            "an unreal condition"
+          ],
+          "answer": "newly received information",
+          "explanationUz": "Performative yoki reportativ kontekstda present simple eshitilgan xabarni hozirgi suhbatga olib kiradi."
+        },
+        {
+          "question": "Why might a speaker say 'I wondered whether you were free' rather than 'Are you free?'",
+          "options": [
+            "to make the question less direct",
+            "to insist on a past time",
+            "to describe a repeated action",
+            "to express certainty"
+          ],
+          "answer": "to make the question less direct",
+          "explanationUz": "Backshift qilingan past shakllar pragmatik jihatdan savolni yumshatishi mumkin."
+        },
+        {
+          "question": "In a live sports commentary, 'Kane passes, shoots, and scores' uses ___.",
+          "options": [
+            "the narrative present",
+            "the past perfect",
+            "the future continuous",
+            "the passive voice"
+          ],
+          "answer": "the narrative present",
+          "explanationUz": "Jonli sharhda present simple ketma-ket harakatlarni tez va jonli beradi."
+        },
+        {
+          "question": "'I am seeing the dentist tomorrow' presents the event as ___.",
+          "options": [
+            "a personal arrangement",
+            "a timeless fact",
+            "an unreal past event",
+            "a completed action"
+          ],
+          "answer": "a personal arrangement",
+          "explanationUz": "Present continuous kelishib qo‘yilgan yaqin kelajak rejasini ifodalaydi."
+        },
+        {
+          "question": "'You will find the answer on page ten' can function as ___.",
+          "options": [
+            "a confident instruction or assurance",
+            "a past prediction",
+            "a polite refusal only",
+            "a habitual action"
+          ],
+          "answer": "a confident instruction or assurance",
+          "explanationUz": "Will ba’zan kelajak bashoratidan tashqari yo‘l-yo‘riq yoki ishonchli assurance beradi."
+        },
+        {
+          "question": "In 'I was just saying that we need more time', the past progressive can ___.",
+          "options": [
+            "soften or distance the speaker's point",
+            "show a completed future action",
+            "mark a scientific law",
+            "replace every present tense"
+          ],
+          "answer": "soften or distance the speaker's point",
+          "explanationUz": "Past progressive fikrni yumshoqroq, kamroq qat’iy tarzda taqdim etishi mumkin."
+        },
+        {
+          "question": "'The train leaves at 6.10' uses present simple for ___.",
+          "options": [
+            "a fixed timetable",
+            "a spontaneous decision",
+            "an unreal wish",
+            "an action happening now"
+          ],
+          "answer": "a fixed timetable",
+          "explanationUz": "Transport jadvali kabi rasmiy vaqt belgilari present simple bilan ifodalanadi."
+        },
+        {
+          "question": "'I do apologise for the delay' uses do to ___.",
+          "options": [
+            "add emphasis and sincerity",
+            "form a passive clause",
+            "show past time",
+            "make a question"
+          ],
+          "answer": "add emphasis and sincerity",
+          "explanationUz": "Emphatic do fe’lga urg‘u beradi va uzrning samimiyligini kuchaytirishi mumkin."
+        },
+        {
+          "question": "In 'That would be the delivery driver', would expresses ___.",
+          "options": [
+            "a tentative deduction",
+            "a definite past fact",
+            "an obligation",
+            "a repeated command"
+          ],
+          "answer": "a tentative deduction",
+          "explanationUz": "Would ba’zi kontekstlarda ehtiyotkor taxmin yoki muloyim xulosa beradi."
+        },
+        {
+          "question": "'I had hoped to speak to you' may imply that the hope ___.",
+          "options": [
+            "was not fulfilled or is now less relevant",
+            "is a permanent habit",
+            "will certainly happen tomorrow",
+            "is a general truth"
+          ],
+          "answer": "was not fulfilled or is now less relevant",
+          "explanationUz": "Past perfect hope ko‘pincha amalga oshmagan yoki endi dolzarbligi kamaygan niyatni bildiradi."
+        },
+        {
+          "question": "A historical present is most appropriate in ___.",
+          "options": [
+            "an informal retelling of past events",
+            "a formal list of laboratory results",
+            "a timetable",
+            "a statement of permanent ownership"
+          ],
+          "answer": "an informal retelling of past events",
+          "explanationUz": "Tarixiy hozirgi zamon hikoya va suhbatda o‘tgan voqeani jonlantirish uchun ishlatiladi."
+        },
+        {
+          "question": "'If you are needing any help, let me know' may sound marked because need is usually ___.",
+          "options": [
+            "a stative verb",
+            "a linking conjunction",
+            "a modal auxiliary",
+            "a transitive preposition"
+          ],
+          "answer": "a stative verb",
+          "explanationUz": "Need odatda holat fe’li; continuous shakli ayrim kontekstlarda vaqtinchalik yoki muloyim ohang beradi."
+        },
+        {
+          "question": "'I will be staying with friends' can present the future event as ___.",
+          "options": [
+            "an expected or already planned arrangement",
+            "a command",
+            "an impossible past event",
+            "a timeless rule"
+          ],
+          "answer": "an expected or already planned arrangement",
+          "explanationUz": "Future continuous kelajakdagi rejalashtirilgan yoki tabiiy kutilayotgan vaziyatni ifodalashi mumkin."
+        },
+        {
+          "question": "'Did you want to leave your coat here?' often uses past form to ___.",
+          "options": [
+            "make an offer less direct",
+            "ask only about a past habit",
+            "deny a past event",
+            "describe a future timetable"
+          ],
+          "answer": "make an offer less direct",
+          "explanationUz": "Past simple shakli taklifni yumshoq va kamroq bosimli qiladi."
+        },
+        {
+          "question": "In 'The paper argues that...', present tense commonly presents the argument as ___.",
+          "options": [
+            "the text's current content",
+            "a one-time past event",
+            "a future arrangement",
+            "a hypothetical result"
+          ],
+          "answer": "the text's current content",
+          "explanationUz": "Akademik yozuvda present simple maqola yoki kitobning hozir ham mavjud mazmunini bayon qiladi."
         }
       ]
     },
@@ -32733,6 +32920,193 @@
           ],
           "answer": "a hypothesis",
           "explanationUz": "Supposing farazni boshlaydi."
+        },
+        {
+          "question": "___ I known about the delay, I would have taken an earlier train.",
+          "options": [
+            "Had",
+            "Were",
+            "Should",
+            "Would"
+          ],
+          "answer": "Had",
+          "explanationUz": "Had I known — If I had known qolipining inversiyali shakli."
+        },
+        {
+          "question": "Were the figures accurate, the conclusion ___ different.",
+          "options": [
+            "would be",
+            "would have been",
+            "will have been",
+            "had been"
+          ],
+          "answer": "would be",
+          "explanationUz": "Were the figures accurate hozirgi noreal shart; natijada would be ishlatiladi."
+        },
+        {
+          "question": "Had the warning been issued earlier, fewer people ___ affected.",
+          "options": [
+            "would have been",
+            "will be",
+            "would be",
+            "are"
+          ],
+          "answer": "would have been",
+          "explanationUz": "O‘tmishdagi bajarilmagan shart va natija third conditional shaklida."
+        },
+        {
+          "question": "If it hadn't been for your advice, I ___ the wrong option.",
+          "options": [
+            "would have chosen",
+            "will choose",
+            "would choose",
+            "had chosen"
+          ],
+          "answer": "would have chosen",
+          "explanationUz": "If it hadn't been for — o‘tmishdagi noreal sabab; natija would have + V3."
+        },
+        {
+          "question": "He talks as though he ___ everything about the subject, but he does not.",
+          "options": [
+            "knew",
+            "knows",
+            "has known",
+            "will know"
+          ],
+          "answer": "knew",
+          "explanationUz": "As though + past simple hozirgi noreal yoki mubolag‘ali tasavvurni bildiradi."
+        },
+        {
+          "question": "Suppose the supplier ___ tomorrow; what would we do?",
+          "options": [
+            "doesn't deliver",
+            "didn't deliver",
+            "hadn't delivered",
+            "wouldn't deliver"
+          ],
+          "answer": "didn't deliver",
+          "explanationUz": "Suppose + past simple kelajakdagi faraziy vaziyatni ifodalaydi."
+        },
+        {
+          "question": "If only I ___ more carefully before signing the contract.",
+          "options": [
+            "had read",
+            "read",
+            "would read",
+            "have read"
+          ],
+          "answer": "had read",
+          "explanationUz": "If only + past perfect o‘tmishdagi afsusni bildiradi."
+        },
+        {
+          "question": "I wish the neighbours ___ making so much noise at night.",
+          "options": [
+            "would stop",
+            "stop",
+            "have stopped",
+            "will stop"
+          ],
+          "answer": "would stop",
+          "explanationUz": "Wish + would boshqa odamning bezovta qiluvchi xatti-harakati o‘zgarishini istashda ishlatiladi."
+        },
+        {
+          "question": "Imagine you ___ offered the position abroad. Would you accept?",
+          "options": [
+            "were",
+            "are",
+            "have",
+            "will"
+          ],
+          "answer": "were",
+          "explanationUz": "Imagine + past simple noreal yoki faraziy vaziyatni yaratadi."
+        },
+        {
+          "question": "If she were to resign, the department ___ without a director.",
+          "options": [
+            "would be left",
+            "will be left",
+            "had been left",
+            "is leaving"
+          ],
+          "answer": "would be left",
+          "explanationUz": "If + were to kelajakdagi ehtimoli past faraz; natija would + passive."
+        },
+        {
+          "question": "Should you ___ further assistance, contact the support team.",
+          "options": [
+            "require",
+            "required",
+            "requiring",
+            "to require"
+          ],
+          "answer": "require",
+          "explanationUz": "Should you require — If you should require inversiyasi; should dan keyin infinitivning oddiy shakli."
+        },
+        {
+          "question": "If I had taken the earlier flight, I ___ at the conference now.",
+          "options": [
+            "would be",
+            "would have been",
+            "will be",
+            "am"
+          ],
+          "answer": "would be",
+          "explanationUz": "Mixed conditional: o‘tmishdagi shart hozirgi natijaga ta’sir qiladi."
+        },
+        {
+          "question": "If he weren't so cautious, he ___ the offer yesterday.",
+          "options": [
+            "would have accepted",
+            "will accept",
+            "would accept",
+            "had accepted"
+          ],
+          "answer": "would have accepted",
+          "explanationUz": "Hozirgi xususiyat (weren't) o‘tmishdagi natijaga ta’sir qilgan mixed conditional."
+        },
+        {
+          "question": "I would rather you ___ the issue with the manager tomorrow.",
+          "options": [
+            "discussed",
+            "will discuss",
+            "have discussed",
+            "discuss"
+          ],
+          "answer": "discussed",
+          "explanationUz": "Would rather + subject + past simple boshqa odamning hozirgi yoki kelajakdagi harakatiga istak bildiradi."
+        },
+        {
+          "question": "It is time we ___ a final decision.",
+          "options": [
+            "made",
+            "make",
+            "will make",
+            "have made"
+          ],
+          "answer": "made",
+          "explanationUz": "It is time + past simple hozir bajarilishi kerak bo‘lgan ishni bildiradi."
+        },
+        {
+          "question": "Without the additional funding, the project ___ abandoned last year.",
+          "options": [
+            "would have been",
+            "will be",
+            "would be",
+            "had been"
+          ],
+          "answer": "would have been",
+          "explanationUz": "Without + noun o‘tmishdagi noreal shartni bildiradi; natija would have been."
+        },
+        {
+          "question": "If the medication is taken correctly, the symptoms ___ improve.",
+          "options": [
+            "should",
+            "would have",
+            "had",
+            "were"
+          ],
+          "answer": "should",
+          "explanationUz": "Real shartdan keyin should ehtimoliy yoki kutilayotgan natijani ifodalaydi."
         }
       ]
     },
@@ -32796,6 +33170,193 @@
           ],
           "answer": "get-passive",
           "explanationUz": "Get-passive."
+        },
+        {
+          "question": "The new regulations are expected ___ next month.",
+          "options": [
+            "to be introduced",
+            "introducing",
+            "to introduce them",
+            "being introduce"
+          ],
+          "answer": "to be introduced",
+          "explanationUz": "Expected to be + V3 — infinitive passive shakli."
+        },
+        {
+          "question": "The suspect is believed ___ the country.",
+          "options": [
+            "to have left",
+            "to leaving",
+            "that left",
+            "having leave"
+          ],
+          "answer": "to have left",
+          "explanationUz": "Is believed to have + V3 hozirgi xabar fe’li bilan undan oldingi harakatni bildiradi."
+        },
+        {
+          "question": "The proposal ___ to the committee yesterday.",
+          "options": [
+            "was submitted",
+            "submitted",
+            "has submitting",
+            "was submit"
+          ],
+          "answer": "was submitted",
+          "explanationUz": "O‘tmishdagi passive: was + past participle."
+        },
+        {
+          "question": "The company is said ___ several overseas branches.",
+          "options": [
+            "to operate",
+            "operating",
+            "that operates",
+            "to operating"
+          ],
+          "answer": "to operate",
+          "explanationUz": "Is said to + infinitive xabar qilinayotgan hozirgi holatni beradi."
+        },
+        {
+          "question": "The documents need ___ before they can be archived.",
+          "options": [
+            "to be signed",
+            "signing by them",
+            "to signing",
+            "be sign"
+          ],
+          "answer": "to be signed",
+          "explanationUz": "Need to be + V3 majhul ma’nodagi zaruratni bildiradi."
+        },
+        {
+          "question": "The issue was dealt ___ in the final section.",
+          "options": [
+            "with",
+            "to",
+            "at",
+            "for"
+          ],
+          "answer": "with",
+          "explanationUz": "Deal with predlogli fe’l; passive shaklda predlog fe’l bilan qoladi."
+        },
+        {
+          "question": "The chairperson was listened ___ carefully by everyone.",
+          "options": [
+            "to",
+            "at",
+            "for",
+            "with"
+          ],
+          "answer": "to",
+          "explanationUz": "Listen to predlogli fe’l bo‘lib, passive shaklda to saqlanadi."
+        },
+        {
+          "question": "The building is currently being renovated. This is ___.",
+          "options": [
+            "the present continuous passive",
+            "the present perfect passive",
+            "the past simple passive",
+            "the future passive"
+          ],
+          "answer": "the present continuous passive",
+          "explanationUz": "Is being + V3 hozir davom etayotgan majhul harakatni bildiradi."
+        },
+        {
+          "question": "The results have been carefully ___ by two independent teams.",
+          "options": [
+            "checked",
+            "checking",
+            "check",
+            "to check"
+          ],
+          "answer": "checked",
+          "explanationUz": "Have been + V3 present perfect passive tuzilmasidir."
+        },
+        {
+          "question": "The CEO was made ___ the decision publicly.",
+          "options": [
+            "to explain",
+            "explain",
+            "explaining",
+            "explained"
+          ],
+          "answer": "to explain",
+          "explanationUz": "Make passive shaklida to-infinitive ishlatiladi: was made to explain."
+        },
+        {
+          "question": "The visitors were prevented ___ entering the restricted area.",
+          "options": [
+            "from",
+            "to",
+            "for",
+            "with"
+          ],
+          "answer": "from",
+          "explanationUz": "Prevent someone from doing something; passive shaklda ham from saqlanadi."
+        },
+        {
+          "question": "The manuscript is thought ___ in the early eighteenth century.",
+          "options": [
+            "to have been written",
+            "to write",
+            "being written",
+            "that it wrote"
+          ],
+          "answer": "to have been written",
+          "explanationUz": "To have been written — reporting passive bilan o‘tmishdagi passive harakat."
+        },
+        {
+          "question": "No explanation was offered, and no responsibility was ___.",
+          "options": [
+            "accepted",
+            "accepting",
+            "to accept",
+            "accept"
+          ],
+          "answer": "accepted",
+          "explanationUz": "Was accepted — passive shaklda V3 talab qilinadi."
+        },
+        {
+          "question": "The room must ___ before the guests arrive.",
+          "options": [
+            "be cleaned",
+            "clean",
+            "being cleaned",
+            "have cleaning"
+          ],
+          "answer": "be cleaned",
+          "explanationUz": "Modal + be + V3 majhul nisbatning oddiy shakli."
+        },
+        {
+          "question": "The issue is understood ___ by all parties.",
+          "options": [
+            "to have been resolved",
+            "to resolving",
+            "that resolved",
+            "having resolve"
+          ],
+          "answer": "to have been resolved",
+          "explanationUz": "Is understood to have been resolved — oldin tugallangan passive harakat."
+        },
+        {
+          "question": "The speaker was asked ___ the claim with evidence.",
+          "options": [
+            "to support",
+            "support",
+            "supporting",
+            "supported"
+          ],
+          "answer": "to support",
+          "explanationUz": "Ask passive shaklida was asked to + infinitive keladi."
+        },
+        {
+          "question": "The original wording should be retained, and unnecessary changes should be ___.",
+          "options": [
+            "avoided",
+            "avoid",
+            "avoiding",
+            "to avoid"
+          ],
+          "answer": "avoided",
+          "explanationUz": "Should be + V3 modal passive shaklidir."
         }
       ]
     },
@@ -32859,6 +33420,193 @@
           ],
           "answer": "noun clause",
           "explanationUz": "What-clause ot vazifasida."
+        },
+        {
+          "question": "It is essential ___ every applicant receives the same information.",
+          "options": [
+            "that",
+            "what",
+            "whether",
+            "which"
+          ],
+          "answer": "that",
+          "explanationUz": "It is essential that ... formal that-clause bo‘lib, talab yoki zaruratni bildiradi."
+        },
+        {
+          "question": "The question of ___ the figures were manipulated remains unresolved.",
+          "options": [
+            "whether",
+            "that",
+            "what",
+            "which"
+          ],
+          "answer": "whether",
+          "explanationUz": "Whether-clause noaniqlik yoki ikki ehtimolni ifodalaydi."
+        },
+        {
+          "question": "I cannot understand ___ he rejected the offer.",
+          "options": [
+            "why",
+            "that",
+            "whether",
+            "whose"
+          ],
+          "answer": "why",
+          "explanationUz": "Why-clause understand fe’lining mazmuniy to‘ldiruvchisi."
+        },
+        {
+          "question": "___ the witness said contradicted the written statement.",
+          "options": [
+            "What",
+            "That",
+            "Whether",
+            "Which one"
+          ],
+          "answer": "What",
+          "explanationUz": "What-clause 'guvoh aytgan narsa' ma’nosida ega vazifasida."
+        },
+        {
+          "question": "The difficulty is ___ no reliable records were kept.",
+          "options": [
+            "that",
+            "what",
+            "whether",
+            "who"
+          ],
+          "answer": "that",
+          "explanationUz": "That-clause linking fe’ldan keyin gap mazmunini izohlaydi."
+        },
+        {
+          "question": "We need to establish ___ the samples were stored correctly.",
+          "options": [
+            "whether",
+            "that",
+            "what",
+            "whose"
+          ],
+          "answer": "whether",
+          "explanationUz": "Establish whether — biror holat rost yoki rost emasligini aniqlash."
+        },
+        {
+          "question": "___ surprised the reviewers was that the method had never been tested.",
+          "options": [
+            "What",
+            "That",
+            "Whether",
+            "Which"
+          ],
+          "answer": "What",
+          "explanationUz": "What surprised the reviewers ega vazifasidagi nominal clause."
+        },
+        {
+          "question": "There is little doubt ___ the policy needs revision.",
+          "options": [
+            "that",
+            "whether",
+            "what",
+            "which"
+          ],
+          "answer": "that",
+          "explanationUz": "Doubt otidan keyingi that-clause ishonch mazmunini to‘ldiradi."
+        },
+        {
+          "question": "The report explains ___ the decline occurred, not merely when.",
+          "options": [
+            "how",
+            "that",
+            "whether",
+            "whose"
+          ],
+          "answer": "how",
+          "explanationUz": "How-clause jarayon yoki sababning qanday yuz berganini tushuntiradi."
+        },
+        {
+          "question": "It remains uncertain ___ the agreement will be renewed.",
+          "options": [
+            "whether",
+            "that",
+            "what",
+            "which one"
+          ],
+          "answer": "whether",
+          "explanationUz": "It remains uncertain whether — natija yoki javob hali noma’lum."
+        },
+        {
+          "question": "The assumption ___ all participants had consented proved false.",
+          "options": [
+            "that",
+            "what",
+            "whether",
+            "who"
+          ],
+          "answer": "that",
+          "explanationUz": "Noun complement that-clause assumption mazmunini ochib beradi."
+        },
+        {
+          "question": "I am concerned about ___ the revised figures are comparable.",
+          "options": [
+            "whether",
+            "that",
+            "what",
+            "which"
+          ],
+          "answer": "whether",
+          "explanationUz": "Preposition about dan keyin whether-clause kelishi mumkin."
+        },
+        {
+          "question": "___ matters is not the size of the sample but its representativeness.",
+          "options": [
+            "What",
+            "That",
+            "Whether",
+            "Which one"
+          ],
+          "answer": "What",
+          "explanationUz": "What matters butun nominal gap sifatida ega bo‘lib kelgan."
+        },
+        {
+          "question": "The committee debated ___ should take responsibility for the error.",
+          "options": [
+            "who",
+            "that",
+            "whether",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Who-clause javobgar shaxsni aniqlovchi nominal clause."
+        },
+        {
+          "question": "It is possible ___ the apparent difference is due to chance.",
+          "options": [
+            "that",
+            "what",
+            "whether",
+            "which"
+          ],
+          "answer": "that",
+          "explanationUz": "It is possible that ... ehtimoliy mazmunni ifodalovchi that-clause."
+        },
+        {
+          "question": "The central issue is not ___ the data exist, but how they were collected.",
+          "options": [
+            "whether",
+            "that",
+            "what",
+            "whose"
+          ],
+          "answer": "whether",
+          "explanationUz": "Not whether ... but how ikki xil savol mazmunini qarama-qarshi qo‘yadi."
+        },
+        {
+          "question": "She gave no indication of ___ she intended to accept the invitation.",
+          "options": [
+            "whether",
+            "that",
+            "what",
+            "which one"
+          ],
+          "answer": "whether",
+          "explanationUz": "Indication of whether qabul qilish-qilmaslik noaniqligini bildiradi."
         }
       ]
     },
@@ -32922,6 +33670,193 @@
           ],
           "answer": "finite tense/person marking",
           "explanationUz": "Non-finite shakllarda finite tense yo‘q."
+        },
+        {
+          "question": "___ the evidence twice, the analyst submitted the report.",
+          "options": [
+            "Having checked",
+            "Checking having",
+            "To have check",
+            "Checked having"
+          ],
+          "answer": "Having checked",
+          "explanationUz": "Having + V3 oldin tugallangan ishni keyingi harakatdan avval ko‘rsatadi."
+        },
+        {
+          "question": "The documents ___ by the legal team are ready for signature.",
+          "options": [
+            "reviewed",
+            "reviewing",
+            "to reviewing",
+            "having review"
+          ],
+          "answer": "reviewed",
+          "explanationUz": "Past participle clause documents so‘zini aniqlaydi va passive ma’noni beradi."
+        },
+        {
+          "question": "___ from the main road, the village is difficult to reach.",
+          "options": [
+            "Being isolated",
+            "Isolating",
+            "Having isolate",
+            "To isolated"
+          ],
+          "answer": "Being isolated",
+          "explanationUz": "Being + V3 holat yoki sababni bildiruvchi passive non-finite clause."
+        },
+        {
+          "question": "The researcher avoided ___ the results before the checks were complete.",
+          "options": [
+            "publishing",
+            "to publish",
+            "publish",
+            "published"
+          ],
+          "answer": "publishing",
+          "explanationUz": "Avoid fe’lidan keyin gerund (-ing) ishlatiladi."
+        },
+        {
+          "question": "She left the room without ___ a word.",
+          "options": [
+            "saying",
+            "to say",
+            "said",
+            "say"
+          ],
+          "answer": "saying",
+          "explanationUz": "Without predlogidan keyin gerund ishlatiladi."
+        },
+        {
+          "question": "The first person ___ the summit was a local climber.",
+          "options": [
+            "to reach",
+            "reaching to",
+            "reached",
+            "having reach"
+          ],
+          "answer": "to reach",
+          "explanationUz": "Ordinal/superlative ifodalardan keyin to-infinitive aniqlovchi bo‘lib kelishi mumkin."
+        },
+        {
+          "question": "The instructions ___ with the device should be read carefully.",
+          "options": [
+            "provided",
+            "providing",
+            "to provide",
+            "having provide"
+          ],
+          "answer": "provided",
+          "explanationUz": "Provided with the device — reduced passive relative clause."
+        },
+        {
+          "question": "___ the deadline, the team requested an extension.",
+          "options": [
+            "Having missed",
+            "Missed having",
+            "To miss",
+            "Having been miss"
+          ],
+          "answer": "Having missed",
+          "explanationUz": "Perfect participle oldin sodir bo‘lgan faol harakatni bildiradi."
+        },
+        {
+          "question": "The committee has several issues ___ before the proposal can proceed.",
+          "options": [
+            "to resolve",
+            "resolving to",
+            "resolved",
+            "having resolve"
+          ],
+          "answer": "to resolve",
+          "explanationUz": "Issues to resolve — kelajakda bajarilishi kerak bo‘lgan ishni bildiruvchi infinitive clause."
+        },
+        {
+          "question": "The road ___ through the forest leads to the lake.",
+          "options": [
+            "running",
+            "run",
+            "to running",
+            "having ran"
+          ],
+          "answer": "running",
+          "explanationUz": "Running through the forest — faol ma’nodagi present participle clause."
+        },
+        {
+          "question": "___ by the unexpected result, the team repeated the experiment.",
+          "options": [
+            "Surprised",
+            "Surprising",
+            "Having surprise",
+            "To surprising"
+          ],
+          "answer": "Surprised",
+          "explanationUz": "Surprised by ... — qisqartirilgan passive participle clause."
+        },
+        {
+          "question": "He is believed ___ the original manuscript.",
+          "options": [
+            "to have discovered",
+            "discovering",
+            "to discovering",
+            "having discover"
+          ],
+          "answer": "to have discovered",
+          "explanationUz": "Reporting structure + perfect infinitive oldin sodir bo‘lgan kashfiyotni bildiradi."
+        },
+        {
+          "question": "I remember ___ the same warning years ago.",
+          "options": [
+            "being given",
+            "to give",
+            "give",
+            "having give"
+          ],
+          "answer": "being given",
+          "explanationUz": "Remember + gerund passive oldin boshdan kechirilgan voqeani eslashni bildiradi."
+        },
+        {
+          "question": "The company hopes ___ the new facility by autumn.",
+          "options": [
+            "to have completed",
+            "having complete",
+            "to completing",
+            "complete"
+          ],
+          "answer": "to have completed",
+          "explanationUz": "Hope + perfect infinitive belgilangan kelajak vaqtigacha tugatish niyatini bildiradi."
+        },
+        {
+          "question": "___ no further questions, the chairperson closed the meeting.",
+          "options": [
+            "There being",
+            "Being there",
+            "There to be",
+            "It being there"
+          ],
+          "answer": "There being",
+          "explanationUz": "There being + noun absolute construction bo‘lib, vaziyat fonini beradi."
+        },
+        {
+          "question": "The applicants ___ for interview will be contacted next week.",
+          "options": [
+            "selected",
+            "selecting",
+            "to selecting",
+            "having select"
+          ],
+          "answer": "selected",
+          "explanationUz": "Selected for interview — applicants so‘zini aniqlovchi reduced passive relative clause."
+        },
+        {
+          "question": "Rather than ___ the figures, the auditor requested the original records.",
+          "options": [
+            "estimating",
+            "to estimating",
+            "estimated",
+            "estimate to"
+          ],
+          "answer": "estimating",
+          "explanationUz": "Rather than predlog/bog‘lovchi sifatida kelganda parallel gerund shakli ishlatiladi."
         }
       ]
     },
