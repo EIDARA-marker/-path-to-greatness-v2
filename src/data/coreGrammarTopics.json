@@ -9342,6 +9342,17 @@
           ],
           "answer": "more",
           "explanationUz": "More difficult qiyosiy birikmasi."
+        },
+        {
+          "question": "A motorbike is usually ___ than a bicycle.",
+          "options": [
+            "dangerous",
+            "more dangerous",
+            "most dangerous",
+            "dangerouser"
+          ],
+          "answer": "more dangerous",
+          "explanationUz": "Uzun sifat dangerous bilan more ishlatiladi."
         }
       ]
     },
@@ -9581,6 +9592,17 @@
           ],
           "answer": "safest",
           "explanationUz": "Uch yoki undan ko‘p variant ichida superlative."
+        },
+        {
+          "question": "This is the ___ answer of the three.",
+          "options": [
+            "clear",
+            "clearer",
+            "clearest",
+            "more clear"
+          ],
+          "answer": "clearest",
+          "explanationUz": "Uch javob ichida eng aniq javob: the clearest."
         }
       ]
     },
@@ -9820,6 +9842,17 @@
           ],
           "answer": "too many",
           "explanationUz": "Mistakes sanaladigan ko‘plik ot."
+        },
+        {
+          "question": "The water is warm ___ for swimming.",
+          "options": [
+            "too",
+            "enough",
+            "many",
+            "much"
+          ],
+          "answer": "enough",
+          "explanationUz": "Warm enough — suzish uchun yetarlicha iliq."
         }
       ]
     },
@@ -10059,6 +10092,17 @@
           ],
           "answer": "must",
           "explanationUz": "Must qat’iy qoida yoki majburiyatni bildiradi."
+        },
+        {
+          "question": "You ___ wear a helmet when riding a motorbike; it's the law.",
+          "options": [
+            "must",
+            "mustn't",
+            "couldn't",
+            "might"
+          ],
+          "answer": "must",
+          "explanationUz": "Qonuniy talab va majburiyat uchun must."
         }
       ]
     },
