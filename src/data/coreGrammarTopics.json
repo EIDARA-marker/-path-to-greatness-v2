@@ -26420,6 +26420,193 @@
           ],
           "answer": "on condition that",
           "explanationUz": "Provided that shart bildiradi."
+        },
+        {
+          "question": "If you ___ me earlier, I could have helped.",
+          "options": [
+            "had told",
+            "told",
+            "would tell",
+            "would have told"
+          ],
+          "answer": "had told",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "Were the company ___ its prices, demand might fall.",
+          "options": [
+            "raise",
+            "to raise",
+            "raised",
+            "raising"
+          ],
+          "answer": "to raise",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If it ___ for your advice, I would have made a serious mistake.",
+          "options": [
+            "wasn't",
+            "hadn't been",
+            "wouldn't be",
+            "weren't"
+          ],
+          "answer": "hadn't been",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "Should you ___ any difficulties, contact the support team.",
+          "options": [
+            "encounter",
+            "encountered",
+            "encountering",
+            "to encounter"
+          ],
+          "answer": "encounter",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If the data were more reliable, we ___ a firmer conclusion.",
+          "options": [
+            "could reach",
+            "could have reached",
+            "will reach",
+            "had reached"
+          ],
+          "answer": "could reach",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "Had they checked the figures, the error ___.",
+          "options": [
+            "would avoid",
+            "would have been avoided",
+            "will be avoided",
+            "had avoided"
+          ],
+          "answer": "would have been avoided",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If I were in your position, I ___ the offer.",
+          "options": [
+            "accept",
+            "will accept",
+            "would accept",
+            "would have accepted"
+          ],
+          "answer": "would accept",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "Unless the weather improves, the event ___.",
+          "options": [
+            "would cancel",
+            "will be cancelled",
+            "had cancelled",
+            "would have cancelled"
+          ],
+          "answer": "will be cancelled",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If she ___ the warning, she wouldn't be in trouble now.",
+          "options": [
+            "followed",
+            "had followed",
+            "would follow",
+            "would have followed"
+          ],
+          "answer": "had followed",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "Suppose you ___ the opportunity, what would you do?",
+          "options": [
+            "are given",
+            "were given",
+            "will give",
+            "had giving"
+          ],
+          "answer": "were given",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If the alarm had worked, the staff ___ immediately.",
+          "options": [
+            "would respond",
+            "responded",
+            "would have responded",
+            "will respond"
+          ],
+          "answer": "would have responded",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "But for his quick action, the situation ___ much worse.",
+          "options": [
+            "would be",
+            "would have been",
+            "will be",
+            "had been"
+          ],
+          "answer": "would have been",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If the instructions ___ clearer, fewer people would make mistakes.",
+          "options": [
+            "are",
+            "had been",
+            "were",
+            "would be"
+          ],
+          "answer": "were",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "Take an umbrella in case it ___.",
+          "options": [
+            "rains",
+            "will rain",
+            "would rain",
+            "rained"
+          ],
+          "answer": "rains",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If you should ___ the manager, please pass on this message.",
+          "options": [
+            "see",
+            "saw",
+            "seeing",
+            "to see"
+          ],
+          "answer": "see",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "Were I ___ the decision, I would consider every option.",
+          "options": [
+            "make",
+            "making",
+            "to make",
+            "made"
+          ],
+          "answer": "to make",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
+        },
+        {
+          "question": "If he hadn't missed the train, he ___ here by now.",
+          "options": [
+            "would be",
+            "will be",
+            "would have been",
+            "had been"
+          ],
+          "answer": "would be",
+          "explanationUz": "Advanced conditionals: if-clause zamoni va natija qismi vaziyatning real, noreal yoki o‘tmishga oidligiga mos keladi."
         }
       ]
     },
@@ -26483,6 +26670,193 @@
           ],
           "answer": "time reference in both clauses",
           "explanationUz": "Har ikki qismning vaqtiga qarang."
+        },
+        {
+          "question": "If I had accepted that job, I ___ in London now.",
+          "options": [
+            "would live",
+            "would be living",
+            "will live",
+            "had lived"
+          ],
+          "answer": "would be living",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If she were more organised, she ___ the deadline yesterday.",
+          "options": [
+            "wouldn't miss",
+            "wouldn't have missed",
+            "won't miss",
+            "hadn't missed"
+          ],
+          "answer": "wouldn't have missed",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If they ___ the map, they wouldn't be lost now.",
+          "options": [
+            "had followed",
+            "followed",
+            "would follow",
+            "would have followed"
+          ],
+          "answer": "had followed",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If he had studied medicine, he ___ a doctor today.",
+          "options": [
+            "will be",
+            "would be",
+            "would have been",
+            "is"
+          ],
+          "answer": "would be",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If I weren't afraid of heights, I ___ on that flight last week.",
+          "options": [
+            "would travel",
+            "will travel",
+            "would have travelled",
+            "had travelled"
+          ],
+          "answer": "would have travelled",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If the road hadn't flooded, we ___ at the office now.",
+          "options": [
+            "would be",
+            "would have been",
+            "are",
+            "had been"
+          ],
+          "answer": "would be",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If you had told me the truth, I ___ you now.",
+          "options": [
+            "would trust",
+            "would have trusted",
+            "will trust",
+            "trusted"
+          ],
+          "answer": "would trust",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If she spoke Spanish, she ___ the interview yesterday.",
+          "options": [
+            "could handle",
+            "could have handled",
+            "can handle",
+            "had handled"
+          ],
+          "answer": "could have handled",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If I hadn't lost my passport, I ___ abroad at present.",
+          "options": [
+            "would be",
+            "would have been",
+            "will be",
+            "am"
+          ],
+          "answer": "would be",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If he were less careless, he ___ that mistake last night.",
+          "options": [
+            "wouldn't make",
+            "wouldn't have made",
+            "won't make",
+            "hadn't made"
+          ],
+          "answer": "wouldn't have made",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If they had invested earlier, their business ___ much larger now.",
+          "options": [
+            "would be",
+            "will be",
+            "would have been",
+            "is"
+          ],
+          "answer": "would be",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If I knew her number, I ___ her yesterday.",
+          "options": [
+            "would call",
+            "would have called",
+            "will call",
+            "had called"
+          ],
+          "answer": "would have called",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If the team were fitter, they ___ the match last weekend.",
+          "options": [
+            "might win",
+            "might have won",
+            "will win",
+            "had won"
+          ],
+          "answer": "might have won",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If you had taken the course, you ___ these skills now.",
+          "options": [
+            "would have",
+            "will have",
+            "had",
+            "have had"
+          ],
+          "answer": "would have",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If he weren't so shy, he ___ a speech at the event last month.",
+          "options": [
+            "would give",
+            "would have given",
+            "will give",
+            "had given"
+          ],
+          "answer": "would have given",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If the weather had been better, we ___ outside now.",
+          "options": [
+            "would sit",
+            "would be sitting",
+            "will sit",
+            "had sat"
+          ],
+          "answer": "would be sitting",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
+        },
+        {
+          "question": "If I had more experience, I ___ for that position last year.",
+          "options": [
+            "would apply",
+            "would have applied",
+            "will apply",
+            "had applied"
+          ],
+          "answer": "would have applied",
+          "explanationUz": "Mixed conditionals: if-clause va natija turli vaqtga tegishli; o‘tmish sharti hozirgi natijaga ta’sir qilishi mumkin."
         }
       ]
     },
@@ -26546,6 +26920,193 @@
           ],
           "answer": "Past Perfect",
           "explanationUz": "O‘tmishdagi afsus uchun Past Perfect."
+        },
+        {
+          "question": "I wish I ___ more attention during the lecture yesterday.",
+          "options": [
+            "paid",
+            "had paid",
+            "would pay",
+            "have paid"
+          ],
+          "answer": "had paid",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "If only we ___ the earlier train; we wouldn't be late now.",
+          "options": [
+            "take",
+            "took",
+            "had taken",
+            "would take"
+          ],
+          "answer": "had taken",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "She regrets ___ so rudely to her colleague.",
+          "options": [
+            "speak",
+            "to speak",
+            "speaking",
+            "spoken"
+          ],
+          "answer": "speaking",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "I'd rather you ___ the matter with anyone yesterday.",
+          "options": [
+            "don't discuss",
+            "didn't discuss",
+            "hadn't discussed",
+            "wouldn't discuss"
+          ],
+          "answer": "hadn't discussed",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "It's time we ___ responsibility for the mistake.",
+          "options": [
+            "take",
+            "took",
+            "will take",
+            "have taken"
+          ],
+          "answer": "took",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "He wishes he ___ the opportunity when it was offered.",
+          "options": [
+            "accepts",
+            "accepted",
+            "had accepted",
+            "would accept"
+          ],
+          "answer": "had accepted",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "If only I ___ how difficult the task would be!",
+          "options": [
+            "know",
+            "knew",
+            "had known",
+            "would know"
+          ],
+          "answer": "had known",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "She would rather ___ the truth at the time.",
+          "options": [
+            "tell",
+            "to tell",
+            "have told",
+            "telling"
+          ],
+          "answer": "have told",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "I regret ___ the confidential document without permission.",
+          "options": [
+            "share",
+            "to share",
+            "sharing",
+            "shared"
+          ],
+          "answer": "sharing",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "I wish they ___ us about the cancellation earlier.",
+          "options": [
+            "inform",
+            "informed",
+            "had informed",
+            "would inform"
+          ],
+          "answer": "had informed",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "If only he ___ more careful, the accident might have been avoided.",
+          "options": [
+            "was",
+            "had been",
+            "would be",
+            "has been"
+          ],
+          "answer": "had been",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "I'd sooner you ___ that comment during the meeting.",
+          "options": [
+            "didn't make",
+            "hadn't made",
+            "don't make",
+            "wouldn't make"
+          ],
+          "answer": "hadn't made",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "She regrets ___ that she could finish the work alone.",
+          "options": [
+            "say",
+            "to say",
+            "saying",
+            "said"
+          ],
+          "answer": "saying",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "I wish I ___ my notes with me; I can't remember the details.",
+          "options": [
+            "brought",
+            "had brought",
+            "would bring",
+            "bring"
+          ],
+          "answer": "had brought",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "If only we ___ the warning signs before entering the area.",
+          "options": [
+            "noticed",
+            "had noticed",
+            "would notice",
+            "notice"
+          ],
+          "answer": "had noticed",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "He wishes he ___ so much money on unnecessary items last month.",
+          "options": [
+            "didn't spend",
+            "wouldn't spend",
+            "hadn't spent",
+            "hasn't spent"
+          ],
+          "answer": "hadn't spent",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
+        },
+        {
+          "question": "I'd rather you ___ me the truth when I asked you.",
+          "options": [
+            "tell",
+            "told",
+            "had told",
+            "would tell"
+          ],
+          "answer": "had told",
+          "explanationUz": "Unreal past and regret: wish/if only + past perfect o‘tmishdagi afsusni, would rather + have + V3 o‘tmish istagini bildiradi."
         }
       ]
     },
@@ -26609,6 +27170,193 @@
           ],
           "answer": "had arrived",
           "explanationUz": "O‘tmishdagi afsus."
+        },
+        {
+          "question": "I wish it ___ raining; we could go for a walk.",
+          "options": [
+            "stops",
+            "would stop",
+            "had stopped",
+            "stop"
+          ],
+          "answer": "would stop",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "If only she ___ more confident when speaking in public.",
+          "options": [
+            "is",
+            "were",
+            "will be",
+            "has been"
+          ],
+          "answer": "were",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "I wish you ___ interrupting me while I work.",
+          "options": [
+            "stop",
+            "would stop",
+            "had stopped",
+            "will stop"
+          ],
+          "answer": "would stop",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "He wishes he ___ taller, but that is impossible to change.",
+          "options": [
+            "is",
+            "were",
+            "would be",
+            "had been"
+          ],
+          "answer": "were",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "If only I ___ the answer to this question.",
+          "options": [
+            "know",
+            "knew",
+            "had known",
+            "will know"
+          ],
+          "answer": "knew",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "I wish they ___ so much noise late at night.",
+          "options": [
+            "don't make",
+            "wouldn't make",
+            "hadn't made",
+            "won't make"
+          ],
+          "answer": "wouldn't make",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "She wishes she ___ more time to complete the project.",
+          "options": [
+            "has",
+            "had",
+            "would have",
+            "has had"
+          ],
+          "answer": "had",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "If only the bus ___ on time more often.",
+          "options": [
+            "arrives",
+            "would arrive",
+            "had arrived",
+            "arrive"
+          ],
+          "answer": "would arrive",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "I wish I ___ that comment; it upset him.",
+          "options": [
+            "didn't make",
+            "wouldn't make",
+            "hadn't made",
+            "don't make"
+          ],
+          "answer": "hadn't made",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "If only we ___ closer to the university.",
+          "options": [
+            "live",
+            "lived",
+            "had lived",
+            "will live"
+          ],
+          "answer": "lived",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "He wishes his neighbours ___ their music down.",
+          "options": [
+            "turn",
+            "would turn",
+            "had turned",
+            "will turn"
+          ],
+          "answer": "would turn",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "I wish I ___ how to solve this problem now.",
+          "options": [
+            "know",
+            "knew",
+            "had known",
+            "would know"
+          ],
+          "answer": "knew",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "If only she ___ the opportunity last year.",
+          "options": [
+            "takes",
+            "took",
+            "had taken",
+            "would take"
+          ],
+          "answer": "had taken",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "I wish the train ___ arrive so late every day.",
+          "options": [
+            "doesn't",
+            "wouldn't",
+            "hadn't",
+            "won't"
+          ],
+          "answer": "wouldn't",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "They wish they ___ in the countryside instead of the city.",
+          "options": [
+            "live",
+            "lived",
+            "had lived",
+            "will live"
+          ],
+          "answer": "lived",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "If only he ___ his promise yesterday.",
+          "options": [
+            "kept",
+            "had kept",
+            "would keep",
+            "keeps"
+          ],
+          "answer": "had kept",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
+        },
+        {
+          "question": "I wish you ___ me before making such a big decision.",
+          "options": [
+            "consult",
+            "consulted",
+            "had consulted",
+            "will consult"
+          ],
+          "answer": "had consulted",
+          "explanationUz": "Wish/if only: past simple hozirgi noreal holat, would + infinitive o‘zgarishini istagan vaziyat, past perfect o‘tmish afsusi uchun."
         }
       ]
     },
@@ -26672,6 +27420,193 @@
           ],
           "answer": "must have + V3",
           "explanationUz": "Must have kuchli xulosa."
+        },
+        {
+          "question": "You ___ the report by now; the deadline was yesterday.",
+          "options": [
+            "should have completed",
+            "should complete",
+            "must completing",
+            "can completed"
+          ],
+          "answer": "should have completed",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "She ___ the message; her phone was switched off all evening.",
+          "options": [
+            "must have received",
+            "can't have received",
+            "should receive",
+            "may receiving"
+          ],
+          "answer": "can't have received",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "They ___ the wrong address; the parcel went elsewhere.",
+          "options": [
+            "might have given",
+            "must give",
+            "should giving",
+            "can give"
+          ],
+          "answer": "might have given",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "The documents ___ before the meeting began.",
+          "options": [
+            "should sign",
+            "should have been signed",
+            "should be signing",
+            "have signed"
+          ],
+          "answer": "should have been signed",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "He ___ the warning, but he chose to ignore it.",
+          "options": [
+            "ought to have followed",
+            "ought follow",
+            "must following",
+            "can have follow"
+          ],
+          "answer": "ought to have followed",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "You ___ so much food; several guests cancelled.",
+          "options": [
+            "needn't have prepared",
+            "mustn't prepare",
+            "couldn't prepare",
+            "should prepare"
+          ],
+          "answer": "needn't have prepared",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "The lights are on, so the staff ___ the building yet.",
+          "options": [
+            "must leave",
+            "can't have left",
+            "should have left",
+            "might leave"
+          ],
+          "answer": "can't have left",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "She ___ the answer; she had revised that exact topic.",
+          "options": [
+            "must have known",
+            "can't know",
+            "should knowing",
+            "may knows"
+          ],
+          "answer": "must have known",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "The car ___ during the storm; it is badly damaged.",
+          "options": [
+            "might have been damaged",
+            "might damage",
+            "must damaging",
+            "should be damage"
+          ],
+          "answer": "might have been damaged",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "He ___ the invitation; it was sent to his old address.",
+          "options": [
+            "may have received",
+            "can't have received",
+            "must receive",
+            "should receiving"
+          ],
+          "answer": "can't have received",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "We ___ earlier, but nobody checked the timetable.",
+          "options": [
+            "could have departed",
+            "must depart",
+            "can departing",
+            "should to depart"
+          ],
+          "answer": "could have departed",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "The results ___ by the end of the day, according to the schedule.",
+          "options": [
+            "should have announced",
+            "should be announced",
+            "should have been announced",
+            "should announcing"
+          ],
+          "answer": "should have been announced",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "They ___ the instructions properly; the device is assembled incorrectly.",
+          "options": [
+            "must have followed",
+            "can't have followed",
+            "should follow",
+            "may follow"
+          ],
+          "answer": "can't have followed",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "I ___ my keys at the office; I distinctly remember locking the door there.",
+          "options": [
+            "might have left",
+            "must leave",
+            "should leave",
+            "can leaving"
+          ],
+          "answer": "might have left",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "The team ___ the final; they had trained exceptionally well.",
+          "options": [
+            "could have won",
+            "must winning",
+            "should to win",
+            "can won"
+          ],
+          "answer": "could have won",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "You ___ me about the change; I waited for an hour.",
+          "options": [
+            "should have informed",
+            "should inform",
+            "must informing",
+            "can informed"
+          ],
+          "answer": "should have informed",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
+        },
+        {
+          "question": "The package ___ by now; the tracking status says delivered.",
+          "options": [
+            "must have arrived",
+            "can't arrive",
+            "should arriving",
+            "may arrives"
+          ],
+          "answer": "must have arrived",
+          "explanationUz": "Advanced modal perfects: modal + have + V3 o‘tmish haqidagi taxmin, tanqid, imkoniyat yoki bajarilmagan majburiyatni ifodalaydi."
         }
       ]
     },
