@@ -31420,6 +31420,193 @@
           ],
           "answer": "the central message",
           "explanationUz": "Asosiy fikrni urg‘ulaydi."
+        },
+        {
+          "question": "___ I find surprising is how quickly attitudes have changed.",
+          "options": [
+            "What",
+            "It",
+            "Which",
+            "That"
+          ],
+          "answer": "What",
+          "explanationUz": "What ... is ... cleft mazmunida gapning muhim qismini ajratib ko‘rsatadi."
+        },
+        {
+          "question": "It was the final chapter ___ changed my understanding.",
+          "options": [
+            "that",
+            "what",
+            "which that",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "It-cleft qolipida ta’kidlangan bo‘lakdan keyin that keladi."
+        },
+        {
+          "question": "It was Maria ___ first identified the error.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "what"
+          ],
+          "answer": "who",
+          "explanationUz": "Shaxs ta’kidlanganda it-cleft ichida who ishlatiladi."
+        },
+        {
+          "question": "___ the committee rejected was the revised budget.",
+          "options": [
+            "What",
+            "It",
+            "Which one",
+            "That it"
+          ],
+          "answer": "What",
+          "explanationUz": "What the committee rejected — nominal free relative clause."
+        },
+        {
+          "question": "It is not the cost but the lack of time ___ concerns us.",
+          "options": [
+            "that",
+            "what",
+            "where",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "It-cleft konstruktsiyasida ta’kidlangan bo‘lak that bilan bog‘lanadi."
+        },
+        {
+          "question": "What the report fails to explain ___ why the figures differ.",
+          "options": [
+            "is",
+            "are",
+            "be",
+            "being"
+          ],
+          "answer": "is",
+          "explanationUz": "What-clause birlikdagi mazmunni bildiradi, shuning uchun is ishlatiladi."
+        },
+        {
+          "question": "It was only after the interview ___ the truth became clear.",
+          "options": [
+            "that",
+            "what",
+            "when",
+            "which"
+          ],
+          "answer": "that",
+          "explanationUz": "It was only after ... that — vaqtni ta’kidlovchi cleft qolipi."
+        },
+        {
+          "question": "___ matters most is the reliability of the evidence.",
+          "options": [
+            "What",
+            "It",
+            "Which",
+            "Where"
+          ],
+          "answer": "What",
+          "explanationUz": "What matters most butun nominal gap bo‘lib, ega vazifasida."
+        },
+        {
+          "question": "It was the lack of preparation ___ led to the delay.",
+          "options": [
+            "that",
+            "what",
+            "who",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Narsa yoki sabab ta’kidlangan it-cleftda that ishlatiladi."
+        },
+        {
+          "question": "What I would question ___ the assumption behind the model.",
+          "options": [
+            "is",
+            "are",
+            "be",
+            "have"
+          ],
+          "answer": "is",
+          "explanationUz": "What I would question birlikdagi what-clause, shuning uchun is."
+        },
+        {
+          "question": "It is the way the data were collected ___ requires further review.",
+          "options": [
+            "that",
+            "what",
+            "who",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "It-cleft ta’kidlangan subjectni that bilan asosiy gapga ulaydi."
+        },
+        {
+          "question": "___ surprised everyone was the scale of the response.",
+          "options": [
+            "What",
+            "It",
+            "Which",
+            "Whose"
+          ],
+          "answer": "What",
+          "explanationUz": "What surprised everyone — 'hammani hayratga solgan narsa' ma’nosida."
+        },
+        {
+          "question": "It was not until Monday ___ the results were released.",
+          "options": [
+            "that",
+            "what",
+            "which",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Not until bilan kelgan it-cleftda that bog‘lovchisi ishlatiladi."
+        },
+        {
+          "question": "The question is not who made the decision but ___ it was made.",
+          "options": [
+            "how",
+            "what",
+            "which",
+            "whose"
+          ],
+          "answer": "how",
+          "explanationUz": "How it was made qaror qanday qabul qilinganini bildiradi."
+        },
+        {
+          "question": "It is precisely this contradiction ___ the article seeks to address.",
+          "options": [
+            "that",
+            "what",
+            "who",
+            "where"
+          ],
+          "answer": "that",
+          "explanationUz": "Precisely this contradiction cleft gapda ta’kidlangan bo‘lakdir."
+        },
+        {
+          "question": "What makes the theory persuasive ___ its ability to explain exceptions.",
+          "options": [
+            "is",
+            "are",
+            "be",
+            "being"
+          ],
+          "answer": "is",
+          "explanationUz": "What makes ... birlikdagi nominal clause; kesim is."
+        },
+        {
+          "question": "It was in the final paragraph ___ the author qualified the claim.",
+          "options": [
+            "that",
+            "what",
+            "which",
+            "whose"
+          ],
+          "answer": "that",
+          "explanationUz": "Joyni ta’kidlovchi it-cleft: It was in ... that."
         }
       ]
     },
@@ -31483,6 +31670,193 @@
           ],
           "answer": "ellipsis",
           "explanationUz": "Verb phrase tushirib qoldirilgan."
+        },
+        {
+          "question": "She can speak French, and her brother can ___ .",
+          "options": [
+            "too",
+            "also to",
+            "either can",
+            "neither"
+          ],
+          "answer": "too",
+          "explanationUz": "Can yordamchi fe’li takrorlanmaydi; too qo‘shimcha ma’noni beradi."
+        },
+        {
+          "question": "I thought the task would be difficult, and it was ___.",
+          "options": [
+            "—",
+            "so",
+            "too it",
+            "such"
+          ],
+          "answer": "—",
+          "explanationUz": "Was dan keyin difficult sifatini kontekstdan tiklash mumkin; ellipsis."
+        },
+        {
+          "question": "He chose the blue folder, while I chose the red ___.",
+          "options": [
+            "one",
+            "ones",
+            "it one",
+            "that one it"
+          ],
+          "answer": "one",
+          "explanationUz": "One oldingi sanaladigan birlik ot folder o‘rnida keladi."
+        },
+        {
+          "question": "They wanted to leave earlier, but they couldn't ___.",
+          "options": [
+            "—",
+            "to",
+            "did",
+            "were"
+          ],
+          "answer": "—",
+          "explanationUz": "Couldn’t dan keyin leave earlier kontekstdan tiklanadi va tushirib qoldiriladi."
+        },
+        {
+          "question": "The first proposal was accepted; the second, ___.",
+          "options": [
+            "rejected",
+            "was rejecting",
+            "it reject",
+            "to reject"
+          ],
+          "answer": "rejected",
+          "explanationUz": "Ikkinchi gapda was accepted kabi yordamchi-kesim qismi qisqartirilgan."
+        },
+        {
+          "question": "She works harder than I ___.",
+          "options": [
+            "do",
+            "am",
+            "have",
+            "did it"
+          ],
+          "answer": "do",
+          "explanationUz": "Than I do tuzilmasida do oldingi works fe’lini almashtiradi."
+        },
+        {
+          "question": "Some students preferred online classes; others, face-to-face ___.",
+          "options": [
+            "ones",
+            "one",
+            "it",
+            "that"
+          ],
+          "answer": "ones",
+          "explanationUz": "Ones ko‘plikdagi classes otini qayta takrorlamaslik uchun ishlatiladi."
+        },
+        {
+          "question": "I haven't finished the report, although I should have ___.",
+          "options": [
+            "—",
+            "to",
+            "do",
+            "been"
+          ],
+          "answer": "—",
+          "explanationUz": "Should have dan keyin finished the report mazmuni tushirib qoldiriladi."
+        },
+        {
+          "question": "The more carefully you read, the more accurately you ___.",
+          "options": [
+            "understand",
+            "do understand it",
+            "understanding",
+            "to understand"
+          ],
+          "answer": "understand",
+          "explanationUz": "Ikkinchi qismda fe’l to‘liq kelgani uchun qo‘shimcha yordamchi kerak emas."
+        },
+        {
+          "question": "He said he would apologise, and he ___.",
+          "options": [
+            "did",
+            "would apologise it",
+            "was",
+            "has"
+          ],
+          "answer": "did",
+          "explanationUz": "Did oldingi would apologise harakatini takrorlamasdan tasdiqlaydi."
+        },
+        {
+          "question": "The north team scored twice, and the south team once ___.",
+          "options": [
+            "—",
+            "did scored",
+            "was",
+            "has been"
+          ],
+          "answer": "—",
+          "explanationUz": "Once dan keyin scored tushirib qoldirilgan; miqdor kontekstdan ma’lum."
+        },
+        {
+          "question": "If necessary, the documents can be translated. The phrase 'if necessary' omits ___.",
+          "options": [
+            "it is",
+            "they are",
+            "it has",
+            "there was"
+          ],
+          "answer": "it is",
+          "explanationUz": "If necessary — if it is necessary qisqartirilgan shakli."
+        },
+        {
+          "question": "The results were better than expected. 'Than expected' omits ___.",
+          "options": [
+            "they were",
+            "they have",
+            "they did",
+            "they had"
+          ],
+          "answer": "they were",
+          "explanationUz": "Than expected = than they were expected to be; bog‘lamchi fe’l tushirilgan."
+        },
+        {
+          "question": "She ordered tea; I, coffee. What is omitted after 'I'?",
+          "options": [
+            "ordered",
+            "tea",
+            "coffee",
+            "she"
+          ],
+          "answer": "ordered",
+          "explanationUz": "Ikkinchi qismda ordered fe’li takrorlanmagani uchun ellipsis yuz beradi."
+        },
+        {
+          "question": "He is more experienced than his colleagues ___.",
+          "options": [
+            "are",
+            "do",
+            "have",
+            "will"
+          ],
+          "answer": "are",
+          "explanationUz": "Are oldingi are experienced tuzilmasidagi yordamchi fe’l vazifasini bajaradi."
+        },
+        {
+          "question": "We can revise the draft today, if you ___.",
+          "options": [
+            "wish",
+            "wished it",
+            "are wish",
+            "to wish"
+          ],
+          "answer": "wish",
+          "explanationUz": "If you wish — if you wish to revise it qisqartirilgan ifoda."
+        },
+        {
+          "question": "The first solution is practical, but the alternative less ___.",
+          "options": [
+            "so",
+            "such",
+            "too it",
+            "as"
+          ],
+          "answer": "so",
+          "explanationUz": "Less so oldingi sifat — practical — mazmunini qayta takrorlamaydi."
         }
       ]
     },
@@ -31546,6 +31920,193 @@
           ],
           "answer": "comma splice",
           "explanationUz": "Comma splice punktuatsiya xatosi."
+        },
+        {
+          "question": "Although the evidence was limited, the conclusion was cautiously positive. 'Although' introduces ___.",
+          "options": [
+            "a subordinate concessive clause",
+            "a coordinate clause",
+            "a noun phrase",
+            "a relative pronoun"
+          ],
+          "answer": "a subordinate concessive clause",
+          "explanationUz": "Although ergash gapni bosh gapga tobe qilib, zidlikni bildiradi."
+        },
+        {
+          "question": "The report was concise, yet it covered every major issue. 'Yet' links ___.",
+          "options": [
+            "coordinate clauses",
+            "a subject and its relative clause",
+            "a noun and adjective",
+            "only subordinate clauses"
+          ],
+          "answer": "coordinate clauses",
+          "explanationUz": "Yet teng maqomdagi ikki mustaqil gapni bog‘laydi."
+        },
+        {
+          "question": "Choose the sentence with correct subordination.",
+          "options": [
+            "Because the road was closed, we took another route.",
+            "Because the road was closed, but we took another route.",
+            "The road because closed we took another route.",
+            "Because closed the road, another route."
+          ],
+          "answer": "Because the road was closed, we took another route.",
+          "explanationUz": "Because sabab ergash gapini kiritadi; but bilan birga ishlatilmaydi."
+        },
+        {
+          "question": "The manager approved the plan, and the team began work. 'And' expresses ___.",
+          "options": [
+            "addition or sequence",
+            "concession",
+            "condition",
+            "purpose"
+          ],
+          "answer": "addition or sequence",
+          "explanationUz": "And koordinatsiyada teng gaplarni qo‘shadi yoki ketma-ketlikni bildiradi."
+        },
+        {
+          "question": "Which connector most clearly introduces a result clause?",
+          "options": [
+            "so that",
+            "whereas",
+            "although",
+            "unless"
+          ],
+          "answer": "so that",
+          "explanationUz": "Bu variant maqsadni bildiradi; result uchun 'so ... that' kerak. Choose 'so ... that'."
+        },
+        {
+          "question": "The lecture was so detailed ___ several students requested the slides.",
+          "options": [
+            "that",
+            "although",
+            "unless",
+            "whereas"
+          ],
+          "answer": "that",
+          "explanationUz": "So + adjective + that natija ergash gapini hosil qiladi."
+        },
+        {
+          "question": "The proposal was rejected, not because it was costly ___ because it was impractical.",
+          "options": [
+            "but because",
+            "and because",
+            "although",
+            "unless"
+          ],
+          "answer": "but because",
+          "explanationUz": "Not because ... but because ikki sababni qarama-qarshi qo‘yadi."
+        },
+        {
+          "question": "___ the data were incomplete, the researchers published a preliminary note.",
+          "options": [
+            "Since",
+            "Despite",
+            "Nevertheless",
+            "Whereas"
+          ],
+          "answer": "Since",
+          "explanationUz": "Since bu yerda sabab ergash gapini boshlaydi."
+        },
+        {
+          "question": "Choose the sentence with parallel coordination.",
+          "options": [
+            "She neither called nor sent a message.",
+            "She neither called nor to send a message.",
+            "She neither calling nor sent a message.",
+            "She neither call nor sending a message."
+          ],
+          "answer": "She neither called nor sent a message.",
+          "explanationUz": "Neither ... nor bog‘langan fe’llar bir xil past simple shaklida."
+        },
+        {
+          "question": "The policy applies to adults, whereas the guidance covers children. 'Whereas' marks ___.",
+          "options": [
+            "contrast between clauses",
+            "cause and result",
+            "purpose",
+            "time sequence"
+          ],
+          "answer": "contrast between clauses",
+          "explanationUz": "Whereas ikki gap mazmunini taqqoslab, zidlikni ko‘rsatadi."
+        },
+        {
+          "question": "He stayed at home ___ he was feeling unwell.",
+          "options": [
+            "because",
+            "despite",
+            "whereas",
+            "nevertheless"
+          ],
+          "answer": "because",
+          "explanationUz": "Because sababni bildiruvchi ergash gapni kiritadi."
+        },
+        {
+          "question": "The team worked late, ___ they completed the project on time.",
+          "options": [
+            "so",
+            "although",
+            "unless",
+            "whereas"
+          ],
+          "answer": "so",
+          "explanationUz": "So koordinatsiyada natijani bildiruvchi bog‘lovchi."
+        },
+        {
+          "question": "Which sentence correctly combines subordination and coordination?",
+          "options": [
+            "Although it was late, we continued, and we finished the task.",
+            "Although it was late, but we continued, and finished the task.",
+            "It was late although, we continued and but finished.",
+            "Although late and we continued, but finished."
+          ],
+          "answer": "Although it was late, we continued, and we finished the task.",
+          "explanationUz": "Although ergash gapni, and esa ikkita teng bosh gapni bog‘laydi."
+        },
+        {
+          "question": "You may submit the form online, or you can deliver it in person. 'Or' expresses ___.",
+          "options": [
+            "an alternative",
+            "a consequence",
+            "a concession",
+            "a reason"
+          ],
+          "answer": "an alternative",
+          "explanationUz": "Or ikki muqobil imkoniyatni bog‘laydi."
+        },
+        {
+          "question": "___ you finish the application, you cannot access the next stage.",
+          "options": [
+            "Unless",
+            "Although",
+            "Whereas",
+            "Because"
+          ],
+          "answer": "Unless",
+          "explanationUz": "Unless 'agar ... bo‘lmasa' ma’nosidagi shart ergash gapini boshlaydi."
+        },
+        {
+          "question": "The findings were robust, ___ the sample was relatively small.",
+          "options": [
+            "even though",
+            "therefore",
+            "so",
+            "in order that"
+          ],
+          "answer": "even though",
+          "explanationUz": "Even though concessive ergash gap orqali kutilmagan zidlikni beradi."
+        },
+        {
+          "question": "The alarm sounded, and everyone left the building. The clauses are joined by ___.",
+          "options": [
+            "coordination",
+            "subordination",
+            "a relative clause",
+            "an appositive"
+          ],
+          "answer": "coordination",
+          "explanationUz": "And ikkita mustaqil gapni teng maqomda bog‘laydi."
         }
       ]
     },
@@ -31609,6 +32170,193 @@
           ],
           "answer": "expectation or obligation",
           "explanationUz": "Kutilgan majburiyat."
+        },
+        {
+          "question": "You ___ have told me earlier; now it is too late to change the booking.",
+          "options": [
+            "should",
+            "must",
+            "can",
+            "may"
+          ],
+          "answer": "should",
+          "explanationUz": "Should have + V3 o‘tmishda bajarilishi kerak bo‘lgan, ammo bajarilmagan ishni bildiradi."
+        },
+        {
+          "question": "The lights are off and the door is locked. They ___ have left.",
+          "options": [
+            "must",
+            "can't",
+            "needn't",
+            "would"
+          ],
+          "answer": "must",
+          "explanationUz": "Must have + V3 kuchli mantiqiy xulosani bildiradi."
+        },
+        {
+          "question": "She ___ have taken the wrong train; her message says she is in another city.",
+          "options": [
+            "may",
+            "mustn't",
+            "needn't",
+            "shall"
+          ],
+          "answer": "may",
+          "explanationUz": "May have + V3 o‘tmish haqida ehtimolni bildiradi."
+        },
+        {
+          "question": "He ___ have forgotten the meeting: he sent a reminder himself.",
+          "options": [
+            "can't",
+            "must",
+            "should",
+            "may"
+          ],
+          "answer": "can't",
+          "explanationUz": "Can't have + V3 o‘tmishda biror ish sodir bo‘lganini mantiqan inkor etadi."
+        },
+        {
+          "question": "You ___ have bought any food; we had plenty at home.",
+          "options": [
+            "needn't",
+            "mustn't",
+            "couldn't",
+            "shouldn't"
+          ],
+          "answer": "needn't",
+          "explanationUz": "Needn't have + V3 ish bajarilgan, lekin zarur bo‘lmaganini bildiradi."
+        },
+        {
+          "question": "You ___ park here; it is a designated emergency exit.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "needn't",
+            "might"
+          ],
+          "answer": "mustn't",
+          "explanationUz": "Mustn't qat’iy taqiqni bildiradi."
+        },
+        {
+          "question": "The meeting ___ have started by now, but the room is still empty.",
+          "options": [
+            "should",
+            "mustn't",
+            "needn't",
+            "can't"
+          ],
+          "answer": "should",
+          "explanationUz": "Should have + V3 kutilgan holatni bildiradi."
+        },
+        {
+          "question": "She ___ be at home; I can see her car outside.",
+          "options": [
+            "must",
+            "can't",
+            "needn't",
+            "wouldn't"
+          ],
+          "answer": "must",
+          "explanationUz": "Must be hozirgi holat haqida kuchli xulosani bildiradi."
+        },
+        {
+          "question": "He ___ have won the competition; he was not even entered.",
+          "options": [
+            "can't",
+            "must",
+            "may",
+            "should"
+          ],
+          "answer": "can't",
+          "explanationUz": "Can't have won dalillarga asoslangan imkonsizlikni bildiradi."
+        },
+        {
+          "question": "You ___ submit the original document; a certified copy is sufficient.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "can't",
+            "shouldn't"
+          ],
+          "answer": "don't have to",
+          "explanationUz": "Don't have to zarurat yo‘qligini bildiradi, taqiq emas."
+        },
+        {
+          "question": "The noise ___ have come from the basement, but I am not certain.",
+          "options": [
+            "could",
+            "must",
+            "can't",
+            "shall"
+          ],
+          "answer": "could",
+          "explanationUz": "Could have + V3 mumkin bo‘lgan o‘tmish sababini bildiradi."
+        },
+        {
+          "question": "He ___ be serious; that explanation makes no sense.",
+          "options": [
+            "can't",
+            "must",
+            "should",
+            "may"
+          ],
+          "answer": "can't",
+          "explanationUz": "Can't be hozirgi vaziyat haqida mantiqiy inkor."
+        },
+        {
+          "question": "We ___ have booked a table; the restaurant was almost empty.",
+          "options": [
+            "needn't",
+            "mustn't",
+            "couldn't",
+            "should"
+          ],
+          "answer": "needn't",
+          "explanationUz": "Needn't have booked — bron qilingan, ammo zarur bo‘lmagan."
+        },
+        {
+          "question": "The package ___ arrive tomorrow, although the date is not guaranteed.",
+          "options": [
+            "might",
+            "must",
+            "can't",
+            "needn't"
+          ],
+          "answer": "might",
+          "explanationUz": "Might kelajakdagi noaniq ehtimolni bildiradi."
+        },
+        {
+          "question": "You ___ have checked the figures before publishing the report.",
+          "options": [
+            "ought to",
+            "mustn't",
+            "may",
+            "can"
+          ],
+          "answer": "ought to",
+          "explanationUz": "Ought to have + V3 bajarilishi kerak bo‘lgan ishni tanqid yoki afsus bilan bildiradi."
+        },
+        {
+          "question": "Employees ___ disclose client data without authorisation.",
+          "options": [
+            "must not",
+            "do not have to",
+            "might",
+            "would"
+          ],
+          "answer": "must not",
+          "explanationUz": "Must not ruxsatsiz ma’lumot tarqatishni taqiqlaydi."
+        },
+        {
+          "question": "She ___ have been waiting long; her train arrived only five minutes ago.",
+          "options": [
+            "can't",
+            "must",
+            "should",
+            "may"
+          ],
+          "answer": "can't",
+          "explanationUz": "Can't have been + -ing davom etgan bo‘lishi mumkin emas degan xulosani beradi."
         }
       ]
     },
@@ -31672,6 +32420,193 @@
           ],
           "answer": "speaker viewpoint",
           "explanationUz": "Aspect nuqtayi nazarni bildiradi."
+        },
+        {
+          "question": "I ___ this book for two weeks and have nearly finished it.",
+          "options": [
+            "have been reading",
+            "read",
+            "am read",
+            "had read"
+          ],
+          "answer": "have been reading",
+          "explanationUz": "Present Perfect Continuous hozirgacha davom etgan faoliyatni ta’kidlaydi."
+        },
+        {
+          "question": "By the time we arrived, the film ___.",
+          "options": [
+            "had already started",
+            "has already started",
+            "already starts",
+            "was already start"
+          ],
+          "answer": "had already started",
+          "explanationUz": "By the time + past simple bilan undan oldingi ish past perfectda beriladi."
+        },
+        {
+          "question": "She ___ three reports this morning, and it is still morning.",
+          "options": [
+            "has written",
+            "wrote",
+            "had written",
+            "is writing"
+          ],
+          "answer": "has written",
+          "explanationUz": "Tugallangan miqdor va hali tugamagan vaqt oralig‘i present perfectni talab qiladi."
+        },
+        {
+          "question": "I ___ him since we were at university.",
+          "options": [
+            "have known",
+            "have been knowing",
+            "knew",
+            "am knowing"
+          ],
+          "answer": "have known",
+          "explanationUz": "Know holat fe’li odatda continuous shaklda ishlatilmaydi."
+        },
+        {
+          "question": "They ___ the bridge for six months, and it is not finished yet.",
+          "options": [
+            "have been repairing",
+            "have repaired",
+            "repaired",
+            "had repaired"
+          ],
+          "answer": "have been repairing",
+          "explanationUz": "Davom etayotgan jarayon va muddat present perfect continuous bilan ifodalanadi."
+        },
+        {
+          "question": "When I called, she ___ dinner, so she could not answer.",
+          "options": [
+            "was preparing",
+            "has prepared",
+            "prepares",
+            "had prepare"
+          ],
+          "answer": "was preparing",
+          "explanationUz": "Qo‘ng‘iroq paytida davom etayotgan harakat past continuous bilan beriladi."
+        },
+        {
+          "question": "By next June, he ___ here for ten years.",
+          "options": [
+            "will have worked",
+            "will work",
+            "has worked",
+            "would work"
+          ],
+          "answer": "will have worked",
+          "explanationUz": "By + future time bilan muddatni shu vaqtgacha yakunlash future perfectda ifodalanadi."
+        },
+        {
+          "question": "I ___ the keys; have you seen them anywhere?",
+          "options": [
+            "have lost",
+            "lost yesterday",
+            "had lose",
+            "am losing"
+          ],
+          "answer": "have lost",
+          "explanationUz": "Hozirgi natija — kalitlar yo‘q — present perfectni talab qiladi."
+        },
+        {
+          "question": "She ___ in London in 2022, but she moved away last year.",
+          "options": [
+            "lived",
+            "has lived",
+            "has been living",
+            "had live"
+          ],
+          "answer": "lived",
+          "explanationUz": "Aniq tugagan vaqt — in 2022 — past simple bilan keladi."
+        },
+        {
+          "question": "The ground is wet because it ___.",
+          "options": [
+            "has been raining",
+            "rained tomorrow",
+            "had rain",
+            "is rain"
+          ],
+          "answer": "has been raining",
+          "explanationUz": "Hozir ko‘rinib turgan natijaga sabab bo‘lgan yaqindagi jarayon present perfect continuous."
+        },
+        {
+          "question": "At 8 p.m. yesterday, we ___ the final presentation.",
+          "options": [
+            "were watching",
+            "have watched",
+            "had watch",
+            "watch"
+          ],
+          "answer": "were watching",
+          "explanationUz": "At a specific past moment davom etgan harakat past continuousda."
+        },
+        {
+          "question": "He ___ five novels by the age of thirty.",
+          "options": [
+            "had written",
+            "has written",
+            "writes",
+            "was writing"
+          ],
+          "answer": "had written",
+          "explanationUz": "By the age of thirty o‘tmishdagi nuqtaga qadar tugallangan ishni past perfectda bildiradi."
+        },
+        {
+          "question": "I ___ to contact you all week, but I have been extremely busy.",
+          "options": [
+            "have been meaning",
+            "mean",
+            "had meant",
+            "am meant"
+          ],
+          "answer": "have been meaning",
+          "explanationUz": "All week davom etgan niyat present perfect continuous shaklida beriladi."
+        },
+        {
+          "question": "This is the first time I ___ such a detailed analysis.",
+          "options": [
+            "have seen",
+            "saw",
+            "had seen",
+            "am seeing"
+          ],
+          "answer": "have seen",
+          "explanationUz": "This is the first time bilan odatda present perfect ishlatiladi."
+        },
+        {
+          "question": "The train ___ by the time we reached the platform.",
+          "options": [
+            "had departed",
+            "has departed",
+            "was departing tomorrow",
+            "depart"
+          ],
+          "answer": "had departed",
+          "explanationUz": "Platformaga yetib kelishdan oldin poyezd ketgan; past perfect kerak."
+        },
+        {
+          "question": "She usually ___ to work, but this week she is taking the bus.",
+          "options": [
+            "walks",
+            "is walking",
+            "has walked",
+            "walked"
+          ],
+          "answer": "walks",
+          "explanationUz": "Usually odatiy takroriy ishni present simple bilan ifodalaydi."
+        },
+        {
+          "question": "By the end of this month, they ___ the renovation.",
+          "options": [
+            "will have completed",
+            "will complete yesterday",
+            "have completed",
+            "would complete"
+          ],
+          "answer": "will have completed",
+          "explanationUz": "By the end of this month kelajakdagi muddatgacha tugallangan ishni future perfectda bildiradi."
         }
       ]
     },
