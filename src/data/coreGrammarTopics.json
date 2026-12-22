@@ -31966,15 +31966,15 @@
           "explanationUz": "And koordinatsiyada teng gaplarni qo‘shadi yoki ketma-ketlikni bildiradi."
         },
         {
-          "question": "Which connector most clearly introduces a result clause?",
+          "question": "Which structure introduces a result clause after an adjective or adverb?",
           "options": [
+            "so ... that",
             "so that",
             "whereas",
-            "although",
-            "unless"
+            "although"
           ],
-          "answer": "so that",
-          "explanationUz": "Bu variant maqsadni bildiradi; result uchun 'so ... that' kerak. Choose 'so ... that'."
+          "answer": "so ... that",
+          "explanationUz": "So + sifat yoki ravish + that natija ergash gapini kiritadi; so that esa odatda maqsadni bildiradi."
         },
         {
           "question": "The lecture was so detailed ___ several students requested the slides.",
