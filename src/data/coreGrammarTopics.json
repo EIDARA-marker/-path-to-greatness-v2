@@ -8697,15 +8697,15 @@
           "explanationUz": "Will fikr yoki taxmin asosidagi bashorat uchun ishlatiladi."
         },
         {
-          "question": "The phone is ringing. I ___ answer it.",
+          "question": "Look at those dark clouds. It ___ rain soon.",
           "options": [
-            "will",
-            "am going",
-            "do",
-            "have"
+            "is going to",
+            "will have",
+            "is",
+            "has"
           ],
-          "answer": "will",
-          "explanationUz": "Ayni paytda qabul qilingan qaror uchun will."
+          "answer": "is going to",
+          "explanationUz": "Ko‘rinib turgan dalil — qora bulutlar — asosidagi bashorat uchun be going to ishlatiladi."
         },
         {
           "question": "She probably ___ pass the exam.",
@@ -10300,15 +10300,15 @@
           "explanationUz": "Doesn't have to — majbur emas."
         },
         {
-          "question": "Choose the correct question.",
+          "question": "Employees ___ wear a uniform on Fridays; it is optional.",
           "options": [
-            "Do they have to book a table?",
-            "Does they have to book a table?",
-            "Are they have to book a table?",
-            "Have they to book a table?"
+            "don't have to",
+            "mustn't",
+            "have to",
+            "shouldn't to"
           ],
-          "answer": "Do they have to book a table?",
-          "explanationUz": "They bilan Do + ega + have to."
+          "answer": "don't have to",
+          "explanationUz": "Don't have to majburiyat yo‘qligini bildiradi: uniforma kiyish ixtiyoriy."
         },
         {
           "question": "My sister ___ practise every day for the competition.",
@@ -11344,15 +11344,15 @@
           "explanationUz": "Promise dan keyin to-infinitive keladi."
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "Maya decided ___ a language course this summer.",
           "options": [
-            "I enjoy swimming.",
-            "I enjoy to swim.",
-            "I enjoying swim.",
-            "I enjoy swim."
+            "to join",
+            "joining",
+            "join",
+            "joined"
           ],
-          "answer": "I enjoy swimming.",
-          "explanationUz": "Enjoy + gerund shakli to‘g‘ri."
+          "answer": "to join",
+          "explanationUz": "Decide fe’lidan keyin odatda to-infinitive ishlatiladi: decide to do something."
         }
       ]
     },
@@ -12473,15 +12473,15 @@
           "explanationUz": "Films — narsalar; which ishlatiladi."
         },
         {
-          "question": "The boy ___ won the race is my cousin.",
+          "question": "The museum ___ we visited yesterday has reopened.",
           "options": [
-            "who",
             "which",
+            "who",
             "where",
-            "when"
+            "whose"
           ],
-          "answer": "who",
-          "explanationUz": "Boy odam; who mos keladi."
+          "answer": "which",
+          "explanationUz": "Museum narsa yoki joy nomi sifatida kelgan ot; defining relative clause ichida object o‘rnida which ishlatiladi."
         },
         {
           "question": "This is the phone ___ my father gave me.",
@@ -12594,15 +12594,15 @@
           "explanationUz": "Teacher odam; who ishlatiladi."
         },
         {
-          "question": "Choose the correct sentence.",
+          "question": "The author ___ latest novel won an award will visit the school.",
           "options": [
-            "The laptop that I use is quite old.",
-            "The laptop who I use is quite old.",
-            "The laptop where I use is quite old.",
-            "The laptop when I use is quite old."
+            "whose",
+            "who",
+            "which",
+            "where"
           ],
-          "answer": "The laptop that I use is quite old.",
-          "explanationUz": "That odam bo‘lmagan narsaga nisbatan ishlatiladi."
+          "answer": "whose",
+          "explanationUz": "Whose egalikni bildiradi va undan keyin ot (latest novel) keladi."
         }
       ]
     },
@@ -15922,15 +15922,15 @@
           "explanationUz": "Was + V3."
         },
         {
-          "question": "The classroom ___ every day.",
+          "question": "The new bridge ___ by the city council last year.",
           "options": [
-            "cleans",
-            "is cleaned",
-            "cleaned",
-            "is cleaning"
+            "was built",
+            "is building",
+            "built",
+            "has build"
           ],
-          "answer": "is cleaned",
-          "explanationUz": "To‘g‘ri javob: “is cleaned”. Bu mavzudagi grammatik qoida va gap mazmuniga mos shakl shu."
+          "answer": "was built",
+          "explanationUz": "Last year tugagan o‘tmish va passive ma’no: was + past participle (built)."
         },
         {
           "question": "The bridge ___ in 1998.",
@@ -24183,15 +24183,15 @@
           "explanationUz": "Concession: although/even though dan keyin ega+fe’l, despite/in spite of dan keyin ot yoki -ing shakli keladi."
         },
         {
-          "question": "___ the heavy traffic, we arrived on time.",
+          "question": "___ the instructions were unclear, the team completed the task.",
           "options": [
             "Although",
-            "Even though",
             "Despite",
-            "Whereas"
+            "In spite",
+            "Nevertheless"
           ],
-          "answer": "Despite",
-          "explanationUz": "Concession: although/even though dan keyin ega+fe’l, despite/in spite of dan keyin ot yoki -ing shakli keladi."
+          "answer": "Although",
+          "explanationUz": "Although dan keyin ega va kesim qatnashgan to‘liq ergash gap keladi; despite dan keyin esa ot yoki gerund ishlatiladi."
         },
         {
           "question": "She went to work ___ feeling unwell.",
