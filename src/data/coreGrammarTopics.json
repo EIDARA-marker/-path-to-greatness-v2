@@ -24328,10 +24328,10 @@
         {
           "question": "___ her brother was rather reserved, she was very friendly.",
           "options": [
-            "despite",
-            "although",
-            "whereas",
-            "in spite"
+            "Despite",
+            "Although",
+            "Even though",
+            "Because"
           ],
           "answer": "Although",
           "explanationUz": "Although dan keyin ega va fe’l qatnashgan to‘liq ergash gap keladi."
@@ -24352,7 +24352,7 @@
           "options": [
             "Despite",
             "Although",
-            "As a result",
+            "Nevertheless",
             "Even though"
           ],
           "answer": "Nevertheless",
