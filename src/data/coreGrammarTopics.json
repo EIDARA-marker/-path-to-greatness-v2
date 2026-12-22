@@ -11427,6 +11427,182 @@
           ],
           "answer": "ask + object + to + verb",
           "explanationUz": "Ask someone to do something."
+        },
+        {
+          "question": "The teacher asked us ___ quiet.",
+          "options": [
+            "to be",
+            "being",
+            "be",
+            "are"
+          ],
+          "answer": "to be",
+          "explanationUz": "Ask + object + to-infinitive: asked us to be."
+        },
+        {
+          "question": "My parents want me ___ harder.",
+          "options": [
+            "to study",
+            "studying",
+            "study",
+            "studies"
+          ],
+          "answer": "to study",
+          "explanationUz": "Want + object + to-infinitive."
+        },
+        {
+          "question": "She told her son ___ the door.",
+          "options": [
+            "to close",
+            "closing",
+            "close",
+            "closes"
+          ],
+          "answer": "to close",
+          "explanationUz": "Tell + object + to-infinitive."
+        },
+        {
+          "question": "The doctor advised him ___ more water.",
+          "options": [
+            "to drink",
+            "drinking",
+            "drink",
+            "drinks"
+          ],
+          "answer": "to drink",
+          "explanationUz": "Advise + object + to-infinitive."
+        },
+        {
+          "question": "Our coach encouraged the team ___ together.",
+          "options": [
+            "to work",
+            "working",
+            "work",
+            "works"
+          ],
+          "answer": "to work",
+          "explanationUz": "Encourage + object + to-infinitive."
+        },
+        {
+          "question": "I would like you ___ this form.",
+          "options": [
+            "to complete",
+            "completing",
+            "complete",
+            "completes"
+          ],
+          "answer": "to complete",
+          "explanationUz": "Would like + object + to-infinitive."
+        },
+        {
+          "question": "They invited us ___ dinner with them.",
+          "options": [
+            "to have",
+            "having",
+            "have",
+            "had"
+          ],
+          "answer": "to have",
+          "explanationUz": "Invite + object + to-infinitive."
+        },
+        {
+          "question": "The police officer told the driver ___ slowly.",
+          "options": [
+            "to drive",
+            "driving",
+            "drive",
+            "drives"
+          ],
+          "answer": "to drive",
+          "explanationUz": "Tell + object + to-infinitive."
+        },
+        {
+          "question": "My friend reminded me ___ my keys.",
+          "options": [
+            "to bring",
+            "bringing",
+            "bring",
+            "brings"
+          ],
+          "answer": "to bring",
+          "explanationUz": "Remind + object + to-infinitive."
+        },
+        {
+          "question": "The manager expects everyone ___ on time.",
+          "options": [
+            "to arrive",
+            "arriving",
+            "arrive",
+            "arrives"
+          ],
+          "answer": "to arrive",
+          "explanationUz": "Expect + object + to-infinitive."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "She wants him to call.",
+            "She wants him calling.",
+            "She wants he to call.",
+            "She wants him call."
+          ],
+          "answer": "She wants him to call.",
+          "explanationUz": "Want + object + to + verb."
+        },
+        {
+          "question": "I asked my brother ___ me with the bags.",
+          "options": [
+            "to help",
+            "helping",
+            "help",
+            "helps"
+          ],
+          "answer": "to help",
+          "explanationUz": "Ask + object + to-infinitive."
+        },
+        {
+          "question": "The film made us ___.",
+          "options": [
+            "laugh",
+            "to laugh",
+            "laughing",
+            "laughed"
+          ],
+          "answer": "laugh",
+          "explanationUz": "Make + object + bare infinitive."
+        },
+        {
+          "question": "My parents let me ___ out on Saturday.",
+          "options": [
+            "go",
+            "to go",
+            "going",
+            "goes"
+          ],
+          "answer": "go",
+          "explanationUz": "Let + object + bare infinitive."
+        },
+        {
+          "question": "The teacher warned the students not ___ during the test.",
+          "options": [
+            "to talk",
+            "talking",
+            "talk",
+            "talked"
+          ],
+          "answer": "to talk",
+          "explanationUz": "Warn + object + not to-infinitive."
+        },
+        {
+          "question": "Choose the correct form: “He advised me ___ a taxi.”",
+          "options": [
+            "to take",
+            "taking",
+            "take",
+            "took"
+          ],
+          "answer": "to take",
+          "explanationUz": "Advise + object + to take."
         }
       ]
     },
@@ -11501,6 +11677,182 @@
           ],
           "answer": "feel",
           "explanationUz": "People ko‘plik, feel."
+        },
+        {
+          "question": "If you heat ice, it ___.",
+          "options": [
+            "melts",
+            "melted",
+            "will melt",
+            "melting"
+          ],
+          "answer": "melts",
+          "explanationUz": "Zero conditional: if + present simple, present simple."
+        },
+        {
+          "question": "If people don't drink water, they ___ thirsty.",
+          "options": [
+            "get",
+            "gets",
+            "will got",
+            "getting"
+          ],
+          "answer": "get",
+          "explanationUz": "Umumiy haqiqat: ikkala qismda present simple."
+        },
+        {
+          "question": "Plants die if they ___ enough light.",
+          "options": [
+            "don't get",
+            "doesn't get",
+            "won't get",
+            "not get"
+          ],
+          "answer": "don't get",
+          "explanationUz": "Plants ko‘plik; don't get ishlatiladi."
+        },
+        {
+          "question": "If you mix blue and yellow, you ___ green.",
+          "options": [
+            "get",
+            "got",
+            "will getting",
+            "gets"
+          ],
+          "answer": "get",
+          "explanationUz": "Ranglar haqidagi umumiy haqiqat zero conditional."
+        },
+        {
+          "question": "Water ___ if the temperature falls below zero degrees Celsius.",
+          "options": [
+            "freezes",
+            "freeze",
+            "will froze",
+            "freezing"
+          ],
+          "answer": "freezes",
+          "explanationUz": "Water birlik; freezes."
+        },
+        {
+          "question": "If my phone battery is empty, it ___.",
+          "options": [
+            "doesn't work",
+            "don't work",
+            "won't worked",
+            "not works"
+          ],
+          "answer": "doesn't work",
+          "explanationUz": "Zero conditional natijasida present simple."
+        },
+        {
+          "question": "Which sentence is a zero conditional?",
+          "options": [
+            "If you touch fire, it burns.",
+            "If it rains tomorrow, we will stay in.",
+            "If I had time, I would travel.",
+            "If she had studied, she would have passed."
+          ],
+          "answer": "If you touch fire, it burns.",
+          "explanationUz": "Zero conditional umumiy haqiqatni ifodalaydi."
+        },
+        {
+          "question": "If you press this button, the machine ___.",
+          "options": [
+            "starts",
+            "start",
+            "will started",
+            "starting"
+          ],
+          "answer": "starts",
+          "explanationUz": "The machine birlik; starts."
+        },
+        {
+          "question": "Metal expands if you ___ it.",
+          "options": [
+            "heat",
+            "heated",
+            "will heat",
+            "heating"
+          ],
+          "answer": "heat",
+          "explanationUz": "If qismida present simple ishlatiladi."
+        },
+        {
+          "question": "If babies are hungry, they ___.",
+          "options": [
+            "cry",
+            "cries",
+            "will cried",
+            "crying"
+          ],
+          "answer": "cry",
+          "explanationUz": "Umumiy holat: babies cry."
+        },
+        {
+          "question": "A plant grows well if it ___ enough sunlight.",
+          "options": [
+            "gets",
+            "get",
+            "got",
+            "getting"
+          ],
+          "answer": "gets",
+          "explanationUz": "A plant birlik; gets."
+        },
+        {
+          "question": "If you don't charge a device, its battery ___.",
+          "options": [
+            "runs out",
+            "run out",
+            "will ran out",
+            "running out"
+          ],
+          "answer": "runs out",
+          "explanationUz": "Umumiy natija present simple bilan beriladi."
+        },
+        {
+          "question": "If water reaches 100°C at sea level, it ___.",
+          "options": [
+            "boils",
+            "boil",
+            "boiled",
+            "will boiling"
+          ],
+          "answer": "boils",
+          "explanationUz": "Ilmiy fakt zero conditionalda present simple bilan."
+        },
+        {
+          "question": "If I am tired, I usually ___ a short break.",
+          "options": [
+            "take",
+            "takes",
+            "will took",
+            "taking"
+          ],
+          "answer": "take",
+          "explanationUz": "I bilan present simple take."
+        },
+        {
+          "question": "Which verb form follows “if” in a zero conditional?",
+          "options": [
+            "Present simple",
+            "Past perfect",
+            "Future continuous",
+            "Present perfect continuous"
+          ],
+          "answer": "Present simple",
+          "explanationUz": "Zero conditional if-qismida present simple ishlatiladi."
+        },
+        {
+          "question": "If you leave milk outside in hot weather, it ___.",
+          "options": [
+            "goes bad",
+            "go bad",
+            "will went bad",
+            "going bad"
+          ],
+          "answer": "goes bad",
+          "explanationUz": "Umumiy natija: milk goes bad."
         }
       ]
     },
@@ -11575,6 +11927,182 @@
           ],
           "answer": "tell",
           "explanationUz": "Natija qismida imperative ishlatish mumkin."
+        },
+        {
+          "question": "If it rains tomorrow, we ___ at home.",
+          "options": [
+            "will stay",
+            "stay",
+            "stayed",
+            "would stayed"
+          ],
+          "answer": "will stay",
+          "explanationUz": "First conditional: if + present simple, will + verb."
+        },
+        {
+          "question": "She will pass the exam if she ___.",
+          "options": [
+            "studies",
+            "will study",
+            "studied",
+            "study"
+          ],
+          "answer": "studies",
+          "explanationUz": "If qismida will emas, present simple ishlatiladi."
+        },
+        {
+          "question": "If you hurry, you ___ the bus.",
+          "options": [
+            "will catch",
+            "catch",
+            "caught",
+            "would caught"
+          ],
+          "answer": "will catch",
+          "explanationUz": "Natija qismida will + asosiy fe'l."
+        },
+        {
+          "question": "They won't go hiking if the weather ___ bad.",
+          "options": [
+            "is",
+            "will be",
+            "was",
+            "be"
+          ],
+          "answer": "is",
+          "explanationUz": "If qismida present simple is ishlatiladi."
+        },
+        {
+          "question": "If I see Ali, I ___ him your message.",
+          "options": [
+            "will give",
+            "give",
+            "gave",
+            "would gave"
+          ],
+          "answer": "will give",
+          "explanationUz": "Birinchi conditionalda natija will + give."
+        },
+        {
+          "question": "We ___ late if we don't leave now.",
+          "options": [
+            "will be",
+            "are",
+            "were",
+            "would be"
+          ],
+          "answer": "will be",
+          "explanationUz": "Don't leave now — kelajakdagi ehtimoliy natija."
+        },
+        {
+          "question": "If she doesn't practise, she ___ the match.",
+          "options": [
+            "won't win",
+            "doesn't win",
+            "didn't win",
+            "wouldn't won"
+          ],
+          "answer": "won't win",
+          "explanationUz": "Natija qismida won't + verb."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "If he calls, I will answer.",
+            "If he will call, I answer.",
+            "If he called, I will answer.",
+            "If he calls, I answer yesterday."
+          ],
+          "answer": "If he calls, I will answer.",
+          "explanationUz": "If + present simple, will + verb."
+        },
+        {
+          "question": "You will feel better if you ___ some rest.",
+          "options": [
+            "get",
+            "will get",
+            "got",
+            "getting"
+          ],
+          "answer": "get",
+          "explanationUz": "If qismida present simple get."
+        },
+        {
+          "question": "If we miss the train, we ___ a taxi.",
+          "options": [
+            "will take",
+            "take",
+            "took",
+            "would took"
+          ],
+          "answer": "will take",
+          "explanationUz": "Kelajakdagi ehtimoliy natija will take."
+        },
+        {
+          "question": "I won't buy the jacket if it ___ too expensive.",
+          "options": [
+            "is",
+            "will be",
+            "was",
+            "be"
+          ],
+          "answer": "is",
+          "explanationUz": "If qismida is present simple."
+        },
+        {
+          "question": "If they invite me, I ___ to the party.",
+          "options": [
+            "will go",
+            "go",
+            "went",
+            "would went"
+          ],
+          "answer": "will go",
+          "explanationUz": "Natija qismida will go."
+        },
+        {
+          "question": "Unless you study, you ___ the test.",
+          "options": [
+            "won't pass",
+            "don't pass",
+            "didn't pass",
+            "wouldn't passed"
+          ],
+          "answer": "won't pass",
+          "explanationUz": "Unless ma'nosi if not; kelajak natijasi won't pass."
+        },
+        {
+          "question": "If my parents agree, I ___ the course next month.",
+          "options": [
+            "will join",
+            "join",
+            "joined",
+            "would joined"
+          ],
+          "answer": "will join",
+          "explanationUz": "Next month bilan kelajak natijasi will join."
+        },
+        {
+          "question": "What tense is normally used in the if-clause of the first conditional?",
+          "options": [
+            "Present simple",
+            "Will future",
+            "Past simple",
+            "Past perfect"
+          ],
+          "answer": "Present simple",
+          "explanationUz": "First conditional if-qismida present simple."
+        },
+        {
+          "question": "If the shop is open, we ___ some bread.",
+          "options": [
+            "will buy",
+            "buy yesterday",
+            "bought",
+            "would buying"
+          ],
+          "answer": "will buy",
+          "explanationUz": "Ochiq bo‘lsa, kelajakdagi natija will buy."
         }
       ]
     },
@@ -11649,6 +12177,182 @@
           ],
           "answer": "arrived",
           "explanationUz": "O‘tmishdagi ketma-ketlikda Past Simple."
+        },
+        {
+          "question": "I brush my teeth ___ I go to bed.",
+          "options": [
+            "before",
+            "while",
+            "after",
+            "during"
+          ],
+          "answer": "before",
+          "explanationUz": "Before — biror ish sodir bo‘lishidan oldin."
+        },
+        {
+          "question": "Please wash your hands ___ you eat.",
+          "options": [
+            "before",
+            "while",
+            "during",
+            "until"
+          ],
+          "answer": "before",
+          "explanationUz": "Ovqatlanishdan oldin qo‘l yuviladi."
+        },
+        {
+          "question": "I listened to music ___ I was doing my homework.",
+          "options": [
+            "while",
+            "before",
+            "after",
+            "until"
+          ],
+          "answer": "while",
+          "explanationUz": "While davom etayotgan ish vaqtini bildiradi."
+        },
+        {
+          "question": "We went for a walk ___ we finished lunch.",
+          "options": [
+            "after",
+            "while",
+            "before",
+            "during"
+          ],
+          "answer": "after",
+          "explanationUz": "After — tushlik tugaganidan keyin."
+        },
+        {
+          "question": "Call me ___ you arrive at the station.",
+          "options": [
+            "when",
+            "while",
+            "before",
+            "during"
+          ],
+          "answer": "when",
+          "explanationUz": "When — yetib kelgan paytda."
+        },
+        {
+          "question": "She was reading ___ her brother was playing a game.",
+          "options": [
+            "while",
+            "after",
+            "before",
+            "until"
+          ],
+          "answer": "while",
+          "explanationUz": "Ikki davomiy ish bir vaqtda: while."
+        },
+        {
+          "question": "___ the lesson ended, the students left the room.",
+          "options": [
+            "After",
+            "While",
+            "During",
+            "Before"
+          ],
+          "answer": "After",
+          "explanationUz": "Dars tugagach, o‘quvchilar chiqib ketishdi."
+        },
+        {
+          "question": "I always check my bag ___ I leave home.",
+          "options": [
+            "before",
+            "while",
+            "after",
+            "during"
+          ],
+          "answer": "before",
+          "explanationUz": "Uydan chiqishdan oldin tekshiraman."
+        },
+        {
+          "question": "He fell asleep ___ he was watching television.",
+          "options": [
+            "while",
+            "before",
+            "after",
+            "until"
+          ],
+          "answer": "while",
+          "explanationUz": "Watching davom etayotgan paytda uxlab qoldi."
+        },
+        {
+          "question": "We waited ___ the rain stopped.",
+          "options": [
+            "until",
+            "while",
+            "before",
+            "during"
+          ],
+          "answer": "until",
+          "explanationUz": "Until — yomg‘ir to‘xtaguniga qadar."
+        },
+        {
+          "question": "___ I got home, I called my friend.",
+          "options": [
+            "When",
+            "While",
+            "During",
+            "Before"
+          ],
+          "answer": "When",
+          "explanationUz": "When — uyga kelganimda."
+        },
+        {
+          "question": "She made a cup of tea ___ she finished work.",
+          "options": [
+            "after",
+            "while",
+            "during",
+            "until"
+          ],
+          "answer": "after",
+          "explanationUz": "Ishni tugatgandan keyin — after."
+        },
+        {
+          "question": "Which word means “at the same time as”?",
+          "options": [
+            "while",
+            "before",
+            "after",
+            "until"
+          ],
+          "answer": "while",
+          "explanationUz": "While bir vaqtda davom etayotgan ishlarni bog‘laydi."
+        },
+        {
+          "question": "Don't use your phone ___ you are crossing the road.",
+          "options": [
+            "while",
+            "after",
+            "before",
+            "until"
+          ],
+          "answer": "while",
+          "explanationUz": "Yo‘lni kesib o‘tayotgan paytda — while."
+        },
+        {
+          "question": "I usually prepare my clothes ___ I go to sleep.",
+          "options": [
+            "before",
+            "while",
+            "after",
+            "during"
+          ],
+          "answer": "before",
+          "explanationUz": "Uxlashdan oldin kiyimlarni tayyorlayman."
+        },
+        {
+          "question": "___ the film finished, everyone went home.",
+          "options": [
+            "When",
+            "While",
+            "During",
+            "Before"
+          ],
+          "answer": "When",
+          "explanationUz": "Film tugagan paytda/undan so‘ng when ishlatilishi mumkin; bu kontekstda when."
         }
       ]
     },
@@ -11723,6 +12427,182 @@
           ],
           "answer": "not used",
           "explanationUz": "Defining clause zarur ma’lumot beradi, vergul talab qilmaydi."
+        },
+        {
+          "question": "A pilot is a person ___ flies an aeroplane.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "when"
+          ],
+          "answer": "who",
+          "explanationUz": "Who odamlar uchun ishlatiladi."
+        },
+        {
+          "question": "This is the book ___ I bought yesterday.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "which",
+          "explanationUz": "Which narsalar uchun ishlatiladi."
+        },
+        {
+          "question": "The woman ___ lives next door is a doctor.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "whose"
+          ],
+          "answer": "who",
+          "explanationUz": "Who odam haqida qo‘shimcha ma'lumot beradi."
+        },
+        {
+          "question": "I like films ___ make me laugh.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "which",
+          "explanationUz": "Films — narsalar; which ishlatiladi."
+        },
+        {
+          "question": "The boy ___ won the race is my cousin.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "when"
+          ],
+          "answer": "who",
+          "explanationUz": "Boy odam; who mos keladi."
+        },
+        {
+          "question": "This is the phone ___ my father gave me.",
+          "options": [
+            "that",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "that",
+          "explanationUz": "That narsalar uchun relative pronoun bo‘la oladi."
+        },
+        {
+          "question": "A library is a place ___ people borrow books.",
+          "options": [
+            "where",
+            "who",
+            "which",
+            "when"
+          ],
+          "answer": "where",
+          "explanationUz": "Where joyni bildiradi; bu savol who/which/that mavzusida emas, lekin relative clause bilan mos."
+        },
+        {
+          "question": "The cake ___ she made was delicious.",
+          "options": [
+            "that",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "that",
+          "explanationUz": "Cake — narsa; that ishlatiladi."
+        },
+        {
+          "question": "The students ___ study regularly usually improve.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "when"
+          ],
+          "answer": "who",
+          "explanationUz": "Students odamlar; who ishlatiladi."
+        },
+        {
+          "question": "I found the keys ___ you were looking for.",
+          "options": [
+            "that",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "that",
+          "explanationUz": "Keys — narsalar; that ishlatilishi mumkin."
+        },
+        {
+          "question": "Which relative pronoun is used for people?",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "when"
+          ],
+          "answer": "who",
+          "explanationUz": "Who odamlarni ifodalaydi."
+        },
+        {
+          "question": "Which relative pronoun can refer to things?",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "whose"
+          ],
+          "answer": "which",
+          "explanationUz": "Which narsalar uchun ishlatiladi."
+        },
+        {
+          "question": "The restaurant ___ we had dinner was very busy.",
+          "options": [
+            "where",
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": "where",
+          "explanationUz": "Where joyni bildiradi."
+        },
+        {
+          "question": "The car ___ is parked outside belongs to my aunt.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": "which",
+          "explanationUz": "Car — narsa; which mos."
+        },
+        {
+          "question": "The teacher ___ helped me was very patient.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "when"
+          ],
+          "answer": "who",
+          "explanationUz": "Teacher odam; who ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence.",
+          "options": [
+            "The laptop that I use is quite old.",
+            "The laptop who I use is quite old.",
+            "The laptop where I use is quite old.",
+            "The laptop when I use is quite old."
+          ],
+          "answer": "The laptop that I use is quite old.",
+          "explanationUz": "That odam bo‘lmagan narsaga nisbatan ishlatiladi."
         }
       ]
     },
