@@ -7668,6 +7668,171 @@
           ],
           "answer": "He didn't understand.",
           "explanationUz": "Didn't dan keyin understand."
+        },
+        {
+          "question": "I ___ go to school yesterday because I was ill.",
+          "options": [
+            "don't",
+            "didn't",
+            "wasn't",
+            "haven't"
+          ],
+          "answer": "didn't",
+          "explanationUz": "Past Simple inkorida did not + asosiy fe’l ishlatiladi."
+        },
+        {
+          "question": "___ you see the match last night?",
+          "options": [
+            "Do",
+            "Did",
+            "Were",
+            "Have"
+          ],
+          "answer": "Did",
+          "explanationUz": "Past Simple savoli Did bilan boshlanadi."
+        },
+        {
+          "question": "She didn't ___ the email.",
+          "options": [
+            "sent",
+            "sends",
+            "send",
+            "sending"
+          ],
+          "answer": "send",
+          "explanationUz": "Didn't dan keyin fe’lning asosiy shakli keladi."
+        },
+        {
+          "question": "Choose the correct question. (A2: Past simple negatives and questions)",
+          "options": [
+            "Did he went home?",
+            "Did he go home?",
+            "Does he went home?",
+            "Was he go home?"
+          ],
+          "answer": "Did he go home?",
+          "explanationUz": "Did dan keyin go, went emas."
+        },
+        {
+          "question": "We ___ buy anything at the market.",
+          "options": [
+            "didn't",
+            "weren't",
+            "don't",
+            "not"
+          ],
+          "answer": "didn't",
+          "explanationUz": "Past Simple inkori didn't bilan tuziladi."
+        },
+        {
+          "question": "Where ___ they stay during the holiday?",
+          "options": [
+            "did",
+            "were",
+            "do",
+            "have"
+          ],
+          "answer": "did",
+          "explanationUz": "Past Simple savolida did ishlatiladi."
+        },
+        {
+          "question": "Choose the correct short answer: 'Did Anna call you?'",
+          "options": [
+            "Yes, she does.",
+            "Yes, she did.",
+            "Yes, she was.",
+            "Yes, she has."
+          ],
+          "answer": "Yes, she did.",
+          "explanationUz": "Did savoliga did bilan javob beriladi."
+        },
+        {
+          "question": "He ___ finish his homework yesterday.",
+          "options": [
+            "didn't",
+            "doesn't",
+            "isn't",
+            "hasn't"
+          ],
+          "answer": "didn't",
+          "explanationUz": "Yesterday o‘tgan vaqtni bildiradi."
+        },
+        {
+          "question": "___ your parents enjoy the concert?",
+          "options": [
+            "Were",
+            "Do",
+            "Did",
+            "Have"
+          ],
+          "answer": "Did",
+          "explanationUz": "Past Simple savoli Did bilan boshlanadi."
+        },
+        {
+          "question": "Choose the correct negative sentence.",
+          "options": [
+            "I didn't understood the question.",
+            "I didn't understand the question.",
+            "I don't understood the question.",
+            "I wasn't understand the question."
+          ],
+          "answer": "I didn't understand the question.",
+          "explanationUz": "Didn't dan keyin understand asosiy shaklda."
+        },
+        {
+          "question": "What time ___ the film start?",
+          "options": [
+            "does",
+            "did",
+            "was",
+            "has"
+          ],
+          "answer": "did",
+          "explanationUz": "O‘tgan zamondagi savolda did ishlatiladi."
+        },
+        {
+          "question": "They ___ come to the party last Friday.",
+          "options": [
+            "didn't",
+            "weren't",
+            "don't",
+            "haven't"
+          ],
+          "answer": "didn't",
+          "explanationUz": "Last Friday bilan Past Simple inkori."
+        },
+        {
+          "question": "Choose the correct question about yesterday.",
+          "options": [
+            "Did she bought a dress?",
+            "Did she buy a dress?",
+            "Does she buy a dress yesterday?",
+            "Was she buy a dress?"
+          ],
+          "answer": "Did she buy a dress?",
+          "explanationUz": "Did + ega + asosiy fe’l."
+        },
+        {
+          "question": "I ___ know the answer, so I asked the teacher.",
+          "options": [
+            "didn't",
+            "wasn't",
+            "don't",
+            "haven't"
+          ],
+          "answer": "didn't",
+          "explanationUz": "O‘tgan zamondagi bilmaslik didn't know."
+        },
+        {
+          "question": "Which sentence is grammatically correct?",
+          "options": [
+            "They didn't played tennis.",
+            "They didn't play tennis.",
+            "They don't played tennis.",
+            "They weren't play tennis."
+          ],
+          "answer": "They didn't play tennis.",
+          "explanationUz": "Didn't dan keyin play asosiy shaklda."
         }
       ]
     },
@@ -7757,6 +7922,171 @@
           ],
           "answer": "at 9 pm yesterday",
           "explanationUz": "O‘tmishdagi muayyan vaqt."
+        },
+        {
+          "question": "At 8 p.m. yesterday, I ___ dinner.",
+          "options": [
+            "cook",
+            "cooked",
+            "was cooking",
+            "am cooking"
+          ],
+          "answer": "was cooking",
+          "explanationUz": "O‘tgan aniq vaqtda davom etgan harakat Past Continuous."
+        },
+        {
+          "question": "They ___ football when it started to rain.",
+          "options": [
+            "played",
+            "were playing",
+            "are playing",
+            "was playing"
+          ],
+          "answer": "were playing",
+          "explanationUz": "They bilan were + verb-ing."
+        },
+        {
+          "question": "She ___ sleeping at midnight.",
+          "options": [
+            "were",
+            "was",
+            "did",
+            "is"
+          ],
+          "answer": "was",
+          "explanationUz": "She bilan was ishlatiladi."
+        },
+        {
+          "question": "___ you studying at 9 last night?",
+          "options": [
+            "Did",
+            "Were",
+            "Was",
+            "Are"
+          ],
+          "answer": "Were",
+          "explanationUz": "Past Continuous savolida were egadan oldin keladi."
+        },
+        {
+          "question": "I ___ not listening when the teacher called my name.",
+          "options": [
+            "were",
+            "was",
+            "did",
+            "am"
+          ],
+          "answer": "was",
+          "explanationUz": "I bilan was not + verb-ing."
+        },
+        {
+          "question": "Choose the correct spelling.",
+          "options": [
+            "sittting",
+            "sitting",
+            "siting",
+            "sitted"
+          ],
+          "answer": "sitting",
+          "explanationUz": "Sit fe’lida oxirgi undosh ikki marta yoziladi."
+        },
+        {
+          "question": "What ___ he doing at that time?",
+          "options": [
+            "were",
+            "was",
+            "did",
+            "is"
+          ],
+          "answer": "was",
+          "explanationUz": "He bilan was ishlatiladi."
+        },
+        {
+          "question": "The children ___ making a snowman all afternoon.",
+          "options": [
+            "was",
+            "were",
+            "did",
+            "are"
+          ],
+          "answer": "were",
+          "explanationUz": "Children ko‘plik, were making."
+        },
+        {
+          "question": "Choose the correct negative form.",
+          "options": [
+            "We wasn't waiting.",
+            "We weren't waiting.",
+            "We didn't waiting.",
+            "We not were waiting."
+          ],
+          "answer": "We weren't waiting.",
+          "explanationUz": "We bilan were not + verb-ing."
+        },
+        {
+          "question": "At this time yesterday, my parents ___ home.",
+          "options": [
+            "were driving",
+            "was driving",
+            "drove",
+            "are driving"
+          ],
+          "answer": "were driving",
+          "explanationUz": "O‘tgan paytdagi davomli harakat."
+        },
+        {
+          "question": "___ it raining when you left?",
+          "options": [
+            "Were",
+            "Was",
+            "Did",
+            "Is"
+          ],
+          "answer": "Was",
+          "explanationUz": "It bilan was ishlatiladi."
+        },
+        {
+          "question": "He hurt his leg while he ___ football.",
+          "options": [
+            "played",
+            "was playing",
+            "plays",
+            "is playing"
+          ],
+          "answer": "was playing",
+          "explanationUz": "While davom etayotgan o‘tgan harakatni ko‘rsatadi."
+        },
+        {
+          "question": "Choose the correct sentence. (A2: Past continuous)",
+          "options": [
+            "I were reading at 10.",
+            "I was reading at 10.",
+            "I did reading at 10.",
+            "I am reading at 10 yesterday."
+          ],
+          "answer": "I was reading at 10.",
+          "explanationUz": "I bilan was + reading."
+        },
+        {
+          "question": "The students ___ taking a test when the bell rang.",
+          "options": [
+            "was",
+            "were",
+            "did",
+            "are"
+          ],
+          "answer": "were",
+          "explanationUz": "Students ko‘plik, were taking."
+        },
+        {
+          "question": "What ___ they talking about during the break?",
+          "options": [
+            "was",
+            "were",
+            "did",
+            "are"
+          ],
+          "answer": "were",
+          "explanationUz": "They bilan were + talking."
         }
       ]
     },
@@ -7846,6 +8176,171 @@
           ],
           "answer": "broke",
           "explanationUz": "Qisqa hodisa Past Simple bilan ifodalanadi."
+        },
+        {
+          "question": "I ___ home when I ___ an old friend.",
+          "options": [
+            "walked / was seeing",
+            "was walking / saw",
+            "walk / saw",
+            "was walking / was seeing"
+          ],
+          "answer": "was walking / saw",
+          "explanationUz": "Davom etayotgan ishni qisqa hodisa bo‘lib to‘xtatdi."
+        },
+        {
+          "question": "While Mum was cooking, Dad ___ the table.",
+          "options": [
+            "set",
+            "was setting",
+            "sets",
+            "is setting"
+          ],
+          "answer": "was setting",
+          "explanationUz": "While bilan bir vaqtda davom etgan ikki harakat."
+        },
+        {
+          "question": "The phone rang while I ___.",
+          "options": [
+            "was showering",
+            "showered",
+            "am showering",
+            "shower"
+          ],
+          "answer": "was showering",
+          "explanationUz": "Rang qisqa hodisa, showering davom etayotgan ish."
+        },
+        {
+          "question": "They ___ TV when the lights went out.",
+          "options": [
+            "watched",
+            "were watching",
+            "watch",
+            "are watching"
+          ],
+          "answer": "were watching",
+          "explanationUz": "Went out paytida davom etayotgan harakat."
+        },
+        {
+          "question": "When I arrived, the children ___ in the garden.",
+          "options": [
+            "played",
+            "were playing",
+            "are playing",
+            "play"
+          ],
+          "answer": "were playing",
+          "explanationUz": "Kelgan paytda o‘yin davom etayotgan edi."
+        },
+        {
+          "question": "She ___ her homework when her friend called.",
+          "options": [
+            "did",
+            "was doing",
+            "does",
+            "is doing"
+          ],
+          "answer": "was doing",
+          "explanationUz": "Called qisqa hodisa, was doing davomli harakat."
+        },
+        {
+          "question": "Choose the correct sentence. (A2: Past simple vs past continuous)",
+          "options": [
+            "I was sleeping when the alarm rang.",
+            "I slept when the alarm was ringing always.",
+            "I am sleeping when the alarm rang.",
+            "I were sleeping when the alarm rang."
+          ],
+          "answer": "I was sleeping when the alarm rang.",
+          "explanationUz": "Davomli fon harakati + qisqa hodisa."
+        },
+        {
+          "question": "While we ___ dinner, someone knocked at the door.",
+          "options": [
+            "had",
+            "were having",
+            "have",
+            "are having"
+          ],
+          "answer": "were having",
+          "explanationUz": "While bilan davom etayotgan Past Continuous."
+        },
+        {
+          "question": "He fell while he ___ down the stairs.",
+          "options": [
+            "ran",
+            "was running",
+            "runs",
+            "is running"
+          ],
+          "answer": "was running",
+          "explanationUz": "Fell sodir bo‘lganda yugurish davom etayotgan edi."
+        },
+        {
+          "question": "I ___ my keys while I was cleaning the room.",
+          "options": [
+            "found",
+            "was finding",
+            "find",
+            "am finding"
+          ],
+          "answer": "found",
+          "explanationUz": "Find qisqa natijali hodisa sifatida Past Simple."
+        },
+        {
+          "question": "What ___ you doing when I saw you?",
+          "options": [
+            "did",
+            "were",
+            "was",
+            "are"
+          ],
+          "answer": "were",
+          "explanationUz": "Savolda you bilan were."
+        },
+        {
+          "question": "The sun ___ when we left the house.",
+          "options": [
+            "shone",
+            "was shining",
+            "shines",
+            "is shining"
+          ],
+          "answer": "was shining",
+          "explanationUz": "Ketganimizda quyosh charaqlab turayotgan edi."
+        },
+        {
+          "question": "While Tom was driving, it ___ to snow.",
+          "options": [
+            "was starting",
+            "started",
+            "starts",
+            "start"
+          ],
+          "answer": "started",
+          "explanationUz": "Started — davom etayotgan holat ichidagi qisqa hodisa."
+        },
+        {
+          "question": "I didn't hear the doorbell because I ___.",
+          "options": [
+            "worked",
+            "was working",
+            "am working",
+            "work"
+          ],
+          "answer": "was working",
+          "explanationUz": "Eshitmaslikka sabab bo‘lgan davomli harakat."
+        },
+        {
+          "question": "They ___ across the bridge when the storm began.",
+          "options": [
+            "walked",
+            "were walking",
+            "are walking",
+            "walk"
+          ],
+          "answer": "were walking",
+          "explanationUz": "Storm began paytida yurish davom etayotgan edi."
         }
       ]
     },
@@ -7935,6 +8430,171 @@
           ],
           "answer": "base verb",
           "explanationUz": "Going to dan keyin asosiy fe’l keladi."
+        },
+        {
+          "question": "Look at those dark clouds! It ___ rain.",
+          "options": [
+            "will",
+            "is going to",
+            "does",
+            "has"
+          ],
+          "answer": "is going to",
+          "explanationUz": "Dalil ko‘rinib turgan bashorat uchun going to."
+        },
+        {
+          "question": "We ___ visit our grandparents this weekend; we have already planned it.",
+          "options": [
+            "are going to",
+            "will to",
+            "going",
+            "are"
+          ],
+          "answer": "are going to",
+          "explanationUz": "Oldindan rejalashtirilgan niyat."
+        },
+        {
+          "question": "She ___ study medicine at university.",
+          "options": [
+            "going to",
+            "is going to",
+            "will going",
+            "is go to"
+          ],
+          "answer": "is going to",
+          "explanationUz": "She bilan is going to + fe’l."
+        },
+        {
+          "question": "Choose the correct question. (A2: Future with going to)",
+          "options": [
+            "Are they going to travel?",
+            "Do they going to travel?",
+            "Are they go to travel?",
+            "Will they going travel?"
+          ],
+          "answer": "Are they going to travel?",
+          "explanationUz": "Going to savoli be fe’li bilan tuziladi."
+        },
+        {
+          "question": "I ___ not going to buy a new phone this month.",
+          "options": [
+            "am",
+            "do",
+            "will",
+            "is"
+          ],
+          "answer": "am",
+          "explanationUz": "I bilan am not going to."
+        },
+        {
+          "question": "What ___ you going to do after school?",
+          "options": [
+            "do",
+            "are",
+            "will",
+            "is"
+          ],
+          "answer": "are",
+          "explanationUz": "You bilan are going to savoli."
+        },
+        {
+          "question": "He ___ going to be late; the bus is stuck in traffic.",
+          "options": [
+            "are",
+            "am",
+            "is",
+            "does"
+          ],
+          "answer": "is",
+          "explanationUz": "He bilan is going to."
+        },
+        {
+          "question": "They are going to ___ a new house.",
+          "options": [
+            "buys",
+            "buying",
+            "buy",
+            "bought"
+          ],
+          "answer": "buy",
+          "explanationUz": "Going to dan keyin fe’lning asosiy shakli."
+        },
+        {
+          "question": "Choose the sentence expressing a plan.",
+          "options": [
+            "I am going to learn Spanish next year.",
+            "I learn Spanish yesterday.",
+            "I learning Spanish now.",
+            "I have learn Spanish."
+          ],
+          "answer": "I am going to learn Spanish next year.",
+          "explanationUz": "Going to kelajakdagi reja-niyatni bildiradi."
+        },
+        {
+          "question": "___ she going to join the school team?",
+          "options": [
+            "Does",
+            "Is",
+            "Are",
+            "Will"
+          ],
+          "answer": "Is",
+          "explanationUz": "She bilan is going to savoli."
+        },
+        {
+          "question": "We aren't going to ___ at the hotel.",
+          "options": [
+            "stayed",
+            "staying",
+            "stay",
+            "stays"
+          ],
+          "answer": "stay",
+          "explanationUz": "Aren't going to dan keyin asosiy fe’l."
+        },
+        {
+          "question": "My friends ___ going to organise a picnic.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanationUz": "Friends ko‘plik, are going to."
+        },
+        {
+          "question": "Which sentence has correct word order?",
+          "options": [
+            "He going is to study.",
+            "He is going to study.",
+            "He is to going study.",
+            "He is going study to."
+          ],
+          "answer": "He is going to study.",
+          "explanationUz": "Be + going to + asosiy fe’l."
+        },
+        {
+          "question": "I think they ___ going to win; they are playing very well.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanationUz": "They bilan are going to."
+        },
+        {
+          "question": "Where ___ your parents going to stay?",
+          "options": [
+            "is",
+            "are",
+            "do",
+            "does"
+          ],
+          "answer": "are",
+          "explanationUz": "Parents ko‘plik, are going to savoli."
         }
       ]
     },
