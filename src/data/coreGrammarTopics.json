@@ -84,6 +84,171 @@
           ],
           "answer": "are",
           "explanationUz": "We bilan are ishlatiladi."
+        },
+        {
+          "question": "Complete: My brother ___ twelve years old.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "is",
+          "explanationUz": "My brother — he, shuning uchun is ishlatiladi."
+        },
+        {
+          "question": "Complete: You ___ very kind.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanationUz": "You bilan are ishlatiladi."
+        },
+        {
+          "question": "Choose the correct negative form of 'I am busy'.",
+          "options": [
+            "I amn't busy.",
+            "I not am busy.",
+            "I am not busy.",
+            "I don't busy."
+          ],
+          "answer": "I am not busy.",
+          "explanationUz": "Am fe’lining inkori I am not shaklida tuziladi."
+        },
+        {
+          "question": "Which question is grammatically correct?",
+          "options": [
+            "Is she your teacher?",
+            "Does she your teacher?",
+            "Are she your teacher?",
+            "She is your teacher?"
+          ],
+          "answer": "Is she your teacher?",
+          "explanationUz": "Be fe’li bilan savolda is egadan oldinga chiqadi."
+        },
+        {
+          "question": "Complete: The keys ___ on the desk.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanationUz": "The keys ko‘plik, shuning uchun are."
+        },
+        {
+          "question": "Complete the question: ___ I late?",
+          "options": [
+            "Am",
+            "Is",
+            "Are",
+            "Do"
+          ],
+          "answer": "Am",
+          "explanationUz": "I bilan savol shaklida Am I ishlatiladi."
+        },
+        {
+          "question": "Choose the correct sentence about one person.",
+          "options": [
+            "They is a doctor.",
+            "He are a doctor.",
+            "He is a doctor.",
+            "He am a doctor."
+          ],
+          "answer": "He is a doctor.",
+          "explanationUz": "He bilan birlikdagi be shakli is."
+        },
+        {
+          "question": "Complete: We ___ not at school today.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanationUz": "We are not — we bilan are not ishlatiladi."
+        },
+        {
+          "question": "Choose the correct short answer: 'Are they at home?'",
+          "options": [
+            "Yes, they is.",
+            "Yes, they are.",
+            "Yes, they am.",
+            "Yes, they do."
+          ],
+          "answer": "Yes, they are.",
+          "explanationUz": "Are they savoliga they are deb javob beriladi."
+        },
+        {
+          "question": "Complete: It ___ cold outside.",
+          "options": [
+            "am",
+            "are",
+            "is",
+            "be"
+          ],
+          "answer": "is",
+          "explanationUz": "It bilan is ishlatiladi."
+        },
+        {
+          "question": "Choose the correct form: The room ___ clean.",
+          "options": [
+            "am",
+            "are",
+            "is",
+            "be"
+          ],
+          "answer": "is",
+          "explanationUz": "The room birlikdagi ot, shuning uchun is."
+        },
+        {
+          "question": "Make the sentence negative: 'They are ready.'",
+          "options": [
+            "They not are ready.",
+            "They isn't ready.",
+            "They aren't ready.",
+            "They don't ready."
+          ],
+          "answer": "They aren't ready.",
+          "explanationUz": "Are inkori aren't shaklida bo‘ladi."
+        },
+        {
+          "question": "Complete: My parents ___ teachers.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanationUz": "My parents ko‘plik, shuning uchun are."
+        },
+        {
+          "question": "Choose the correct question for 'You are tired.'",
+          "options": [
+            "Do you tired?",
+            "Are you tired?",
+            "Is you tired?",
+            "You are tired?"
+          ],
+          "answer": "Are you tired?",
+          "explanationUz": "Be fe’li savolda egadan oldinga o‘tadi."
+        },
+        {
+          "question": "Complete: This ___ my new notebook.",
+          "options": [
+            "are",
+            "am",
+            "is",
+            "be"
+          ],
+          "answer": "is",
+          "explanationUz": "This birlikni bildiradi, undan keyin is keladi."
         }
       ]
     },
@@ -169,6 +334,171 @@
           ],
           "answer": "we",
           "explanationUz": "We — subject pronoun; qolganlari object pronouns."
+        },
+        {
+          "question": "Replace 'Maya' with a subject pronoun: ___ lives nearby.",
+          "options": [
+            "Her",
+            "She",
+            "Hers",
+            "They"
+          ],
+          "answer": "She",
+          "explanationUz": "Maya ayol kishi; gap egasi sifatida she ishlatiladi."
+        },
+        {
+          "question": "Replace 'the computer' with a subject pronoun: ___ is new.",
+          "options": [
+            "He",
+            "They",
+            "It",
+            "She"
+          ],
+          "answer": "It",
+          "explanationUz": "Bitta narsa uchun it ishlatiladi."
+        },
+        {
+          "question": "Which sentence uses a subject pronoun correctly?",
+          "options": [
+            "Him plays tennis.",
+            "He plays tennis.",
+            "His plays tennis.",
+            "Them plays tennis."
+          ],
+          "answer": "He plays tennis.",
+          "explanationUz": "Fe’lni bajaruvchi ega subject pronoun bo‘ladi: he."
+        },
+        {
+          "question": "Complete: My brother and I are students. ___ study together.",
+          "options": [
+            "We",
+            "Us",
+            "They",
+            "Our"
+          ],
+          "answer": "We",
+          "explanationUz": "My brother and I — we olmoshi bilan almashtiriladi."
+        },
+        {
+          "question": "Which pronoun replaces 'the children'?",
+          "options": [
+            "It",
+            "They",
+            "He",
+            "She"
+          ],
+          "answer": "They",
+          "explanationUz": "Ko‘plikdagi odamlar uchun they ishlatiladi."
+        },
+        {
+          "question": "Complete: Anna is a doctor. ___ works at a hospital.",
+          "options": [
+            "Her",
+            "She",
+            "Hers",
+            "Them"
+          ],
+          "answer": "She",
+          "explanationUz": "Fe’l works oldidan subject pronoun she keladi."
+        },
+        {
+          "question": "Choose the subject pronoun for one male person.",
+          "options": [
+            "Him",
+            "His",
+            "He",
+            "They"
+          ],
+          "answer": "He",
+          "explanationUz": "Erkak shaxs gap egasi bo‘lsa he ishlatiladi."
+        },
+        {
+          "question": "Complete: The cat is hungry. ___ wants food.",
+          "options": [
+            "It",
+            "They",
+            "He",
+            "We"
+          ],
+          "answer": "It",
+          "explanationUz": "Hayvon haqida umumiy tarzda gapirganda it ishlatilishi mumkin."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "Us live in Tashkent.",
+            "We live in Tashkent.",
+            "Our live in Tashkent.",
+            "Ours live in Tashkent."
+          ],
+          "answer": "We live in Tashkent.",
+          "explanationUz": "Gap egasi uchun we kerak."
+        },
+        {
+          "question": "Replace 'my friends' with a subject pronoun.",
+          "options": [
+            "Them",
+            "Their",
+            "They",
+            "Theirs"
+          ],
+          "answer": "They",
+          "explanationUz": "My friends ko‘plikdagi ega, uning olmoshi they."
+        },
+        {
+          "question": "Complete: You and I have homework. ___ must finish it.",
+          "options": [
+            "They",
+            "We",
+            "Us",
+            "Our"
+          ],
+          "answer": "We",
+          "explanationUz": "You and I birgalikda we bo‘ladi."
+        },
+        {
+          "question": "Which word is NOT a subject pronoun?",
+          "options": [
+            "I",
+            "She",
+            "Them",
+            "We"
+          ],
+          "answer": "Them",
+          "explanationUz": "Them object pronoun; qolganlari subject pronouns."
+        },
+        {
+          "question": "Complete: ___ are from Spain.",
+          "options": [
+            "He",
+            "It",
+            "They",
+            "Her"
+          ],
+          "answer": "They",
+          "explanationUz": "Are bilan ko‘plikdagi they mos keladi."
+        },
+        {
+          "question": "Replace 'the car' with a pronoun: ___ is outside.",
+          "options": [
+            "He",
+            "She",
+            "It",
+            "They"
+          ],
+          "answer": "It",
+          "explanationUz": "Bitta buyum uchun it ishlatiladi."
+        },
+        {
+          "question": "Complete: My sister and brother are here. ___ are waiting.",
+          "options": [
+            "We",
+            "They",
+            "Them",
+            "Their"
+          ],
+          "answer": "They",
+          "explanationUz": "Ikki kishi ko‘plik, shuning uchun they."
         }
       ]
     },
@@ -254,6 +584,171 @@
           ],
           "answer": "her",
           "explanationUz": "Know fe’lining to‘ldiruvchisi her."
+        },
+        {
+          "question": "Complete: Please listen to ___.",
+          "options": [
+            "I",
+            "my",
+            "me",
+            "mine"
+          ],
+          "answer": "me",
+          "explanationUz": "To predlogidan keyin object pronoun me keladi."
+        },
+        {
+          "question": "Complete: I invited Tom, but he didn't call ___.",
+          "options": [
+            "I",
+            "me",
+            "my",
+            "mine"
+          ],
+          "answer": "me",
+          "explanationUz": "Call fe’lidan keyin object pronoun me ishlatiladi."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "They helped we.",
+            "They helped us.",
+            "They helped our.",
+            "They helped ours."
+          ],
+          "answer": "They helped us.",
+          "explanationUz": "Help fe’lining to‘ldiruvchisi us bo‘ladi."
+        },
+        {
+          "question": "Complete: I spoke to Sara. I spoke to ___.",
+          "options": [
+            "she",
+            "her",
+            "hers",
+            "they"
+          ],
+          "answer": "her",
+          "explanationUz": "To predlogidan keyin her ishlatiladi."
+        },
+        {
+          "question": "Complete: We saw the boys and waved at ___.",
+          "options": [
+            "they",
+            "their",
+            "them",
+            "theirs"
+          ],
+          "answer": "them",
+          "explanationUz": "At predlogidan keyin them — object pronoun."
+        },
+        {
+          "question": "Choose the correct phrase after 'between'.",
+          "options": [
+            "between you and I",
+            "between you and me",
+            "between your and me",
+            "between you and mine"
+          ],
+          "answer": "between you and me",
+          "explanationUz": "Between predlogidan keyin object pronoun me ishlatiladi."
+        },
+        {
+          "question": "Complete: Can you help ___ with this task? (he)",
+          "options": [
+            "he",
+            "his",
+            "him",
+            "himself"
+          ],
+          "answer": "him",
+          "explanationUz": "Help fe’lidan keyin him keladi."
+        },
+        {
+          "question": "Select the grammatically correct sentence.",
+          "options": [
+            "She knows they.",
+            "She knows them.",
+            "She knows their.",
+            "She knows theirs."
+          ],
+          "answer": "She knows them.",
+          "explanationUz": "Know fe’lidan keyin object pronoun them kerak."
+        },
+        {
+          "question": "Complete: This message is for ___. (we)",
+          "options": [
+            "we",
+            "our",
+            "ours",
+            "us"
+          ],
+          "answer": "us",
+          "explanationUz": "For predlogidan keyin us ishlatiladi."
+        },
+        {
+          "question": "Complete: I can't find my keys. Have you seen ___?",
+          "options": [
+            "they",
+            "their",
+            "them",
+            "theirs"
+          ],
+          "answer": "them",
+          "explanationUz": "Keys ko‘plikdagi object, shuning uchun them."
+        },
+        {
+          "question": "Choose the object pronoun for 'he'.",
+          "options": [
+            "his",
+            "him",
+            "he",
+            "himself"
+          ],
+          "answer": "him",
+          "explanationUz": "He ning object pronoun shakli him."
+        },
+        {
+          "question": "Complete: The teacher asked ___ a question. (I)",
+          "options": [
+            "I",
+            "me",
+            "my",
+            "mine"
+          ],
+          "answer": "me",
+          "explanationUz": "Ask fe’lining to‘ldiruvchisi me."
+        },
+        {
+          "question": "Which phrase is correct?",
+          "options": [
+            "wait for we",
+            "wait for us",
+            "wait for our",
+            "wait for ours"
+          ],
+          "answer": "wait for us",
+          "explanationUz": "For predlogidan keyin us ishlatiladi."
+        },
+        {
+          "question": "Complete: I like Nina. I often talk to ___.",
+          "options": [
+            "she",
+            "her",
+            "hers",
+            "they"
+          ],
+          "answer": "her",
+          "explanationUz": "Talk to birikmasidan keyin her keladi."
+        },
+        {
+          "question": "Complete: They invited ___ to the party. (he)",
+          "options": [
+            "he",
+            "his",
+            "him",
+            "himself"
+          ],
+          "answer": "him",
+          "explanationUz": "Invited fe’lining object shakli him."
         }
       ]
     },
@@ -339,6 +834,171 @@
           ],
           "answer": "our",
           "explanationUz": "We ning egalik sifatdoshi our."
+        },
+        {
+          "question": "Complete: Sarah loves ___ new bicycle.",
+          "options": [
+            "she",
+            "hers",
+            "her",
+            "herself"
+          ],
+          "answer": "her",
+          "explanationUz": "Her possessive adjective ot new bicycle oldidan keladi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "they house",
+            "their house",
+            "theirs house",
+            "them house"
+          ],
+          "answer": "their house",
+          "explanationUz": "Their — they ning possessive adjective shakli va otdan oldin keladi."
+        },
+        {
+          "question": "Complete: I have a sister. ___ name is Laylo.",
+          "options": [
+            "She",
+            "Her",
+            "Hers",
+            "Him"
+          ],
+          "answer": "Her",
+          "explanationUz": "Egalik bildiruvchi her name birikmasi ishlatiladi."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "This is our classroom.",
+            "This is ours classroom.",
+            "This is us classroom.",
+            "This is we classroom."
+          ],
+          "answer": "This is our classroom.",
+          "explanationUz": "Our dan keyin ot keladi; ours ot bilan ishlatilmaydi."
+        },
+        {
+          "question": "Complete: The bird is in ___ cage.",
+          "options": [
+            "it",
+            "it's",
+            "its",
+            "itself"
+          ],
+          "answer": "its",
+          "explanationUz": "Its egalikni bildiradi; its cage — uning qafasi."
+        },
+        {
+          "question": "Complete: You should bring ___ passport.",
+          "options": [
+            "you",
+            "your",
+            "yours",
+            "yourself"
+          ],
+          "answer": "your",
+          "explanationUz": "Your possessive adjective passport otidan oldin keladi."
+        },
+        {
+          "question": "Choose the phrase meaning 'bizning uyimiz'.",
+          "options": [
+            "we house",
+            "us house",
+            "our house",
+            "ours house"
+          ],
+          "answer": "our house",
+          "explanationUz": "We ning possessive adjective shakli our."
+        },
+        {
+          "question": "Complete: The students opened ___ books.",
+          "options": [
+            "they",
+            "them",
+            "their",
+            "theirs"
+          ],
+          "answer": "their",
+          "explanationUz": "Their ko‘plikdagi egalikni bildiradi va books oldidan keladi."
+        },
+        {
+          "question": "Which sentence uses 'its' correctly?",
+          "options": [
+            "The dog wagged it's tail.",
+            "The dog wagged its tail.",
+            "The dog wagged it tail.",
+            "The dog wagged its' tail."
+          ],
+          "answer": "The dog wagged its tail.",
+          "explanationUz": "Its — egalik shakli; it's esa it is yoki it has qisqartmasi."
+        },
+        {
+          "question": "Complete: Mr Brown is a teacher. ___ lessons are interesting.",
+          "options": [
+            "He",
+            "Him",
+            "His",
+            "Hers"
+          ],
+          "answer": "His",
+          "explanationUz": "His possessive adjective lessons otidan oldin keladi."
+        },
+        {
+          "question": "Complete: We cleaned ___ room yesterday.",
+          "options": [
+            "our",
+            "ours",
+            "us",
+            "we"
+          ],
+          "answer": "our",
+          "explanationUz": "Our dan keyin room oti keladi."
+        },
+        {
+          "question": "Which phrase is correct?",
+          "options": [
+            "my parents",
+            "mine parents",
+            "me parents",
+            "I parents"
+          ],
+          "answer": "my parents",
+          "explanationUz": "My — possessive adjective, undan keyin parents keladi."
+        },
+        {
+          "question": "Complete: The company changed ___ name.",
+          "options": [
+            "it",
+            "it's",
+            "its",
+            "their"
+          ],
+          "answer": "its",
+          "explanationUz": "Company birlikdagi tashkilot; egalik shakli its."
+        },
+        {
+          "question": "Choose the correct sentence. (qo‘shimcha mashq 14)",
+          "options": [
+            "Is this you bag?",
+            "Is this your bag?",
+            "Is this yours bag?",
+            "Is this you're bag?"
+          ],
+          "answer": "Is this your bag?",
+          "explanationUz": "Your otdan oldin keladi; you're = you are."
+        },
+        {
+          "question": "Complete: The girls are doing ___ homework.",
+          "options": [
+            "them",
+            "they",
+            "their",
+            "theirs"
+          ],
+          "answer": "their",
+          "explanationUz": "Their homework — ularning uy vazifasi."
         }
       ]
     },
@@ -424,6 +1084,171 @@
           ],
           "answer": "ours",
           "explanationUz": "Ours otni takrorlamaslik uchun ishlatiladi."
+        },
+        {
+          "question": "Complete: This jacket is ___. (she)",
+          "options": [
+            "her",
+            "hers",
+            "she",
+            "herself"
+          ],
+          "answer": "hers",
+          "explanationUz": "Hers mustaqil egalik olmoshi; undan keyin ot kelmaydi."
+        },
+        {
+          "question": "Choose the correct sentence. (qo‘shimcha mashq 2)",
+          "options": [
+            "That seat is our.",
+            "That seat is ours.",
+            "That seat is us.",
+            "That seat is we."
+          ],
+          "answer": "That seat is ours.",
+          "explanationUz": "Ours — our seat birikmasining o‘rnini bosadi."
+        },
+        {
+          "question": "Complete: My phone is old, but ___ is new. (you)",
+          "options": [
+            "your",
+            "yours",
+            "you",
+            "yourself"
+          ],
+          "answer": "yours",
+          "explanationUz": "Yours otni takrorlamasdan egalikni bildiradi."
+        },
+        {
+          "question": "Choose the correct phrase.",
+          "options": [
+            "a friend of my",
+            "a friend of mine",
+            "a friend of me",
+            "a friend of I"
+          ],
+          "answer": "a friend of mine",
+          "explanationUz": "Of dan keyin bu tuzilmada possessive pronoun mine ishlatiladi."
+        },
+        {
+          "question": "Complete: Their garden is large; ___ is small. (we)",
+          "options": [
+            "our",
+            "ours",
+            "us",
+            "we"
+          ],
+          "answer": "ours",
+          "explanationUz": "Ours — our garden birikmasining o‘rnini egallaydi."
+        },
+        {
+          "question": "Which sentence is correct?",
+          "options": [
+            "This pencil is her.",
+            "This pencil is hers.",
+            "This is hers pencil.",
+            "This pencil is she."
+          ],
+          "answer": "This pencil is hers.",
+          "explanationUz": "Hers ot o‘rnida mustaqil ishlatiladi."
+        },
+        {
+          "question": "Complete: Is this coat ___ or mine? (he)",
+          "options": [
+            "him",
+            "his",
+            "he",
+            "himself"
+          ],
+          "answer": "his",
+          "explanationUz": "His possessive pronoun sifatida ot o‘rnida kelishi mumkin."
+        },
+        {
+          "question": "Complete: The blue bags are ___; we bought them.",
+          "options": [
+            "our",
+            "ours",
+            "us",
+            "we"
+          ],
+          "answer": "ours",
+          "explanationUz": "Ours — bizga tegishli ekanini bildiradi."
+        },
+        {
+          "question": "Choose the correct pair.",
+          "options": [
+            "your — yours",
+            "yours — your book",
+            "hers — her bag only",
+            "ours — our house only"
+          ],
+          "answer": "your — yours",
+          "explanationUz": "Your otdan oldin, yours esa ot o‘rnida keladi."
+        },
+        {
+          "question": "Complete: This desk isn't theirs. It's ___. (I)",
+          "options": [
+            "my",
+            "me",
+            "mine",
+            "I"
+          ],
+          "answer": "mine",
+          "explanationUz": "Mine — my desk birikmasining o‘rnini bosadi."
+        },
+        {
+          "question": "Which sentence is grammatically correct?",
+          "options": [
+            "The choice is your.",
+            "The choice is yours.",
+            "The choice is you.",
+            "The choice is yourself."
+          ],
+          "answer": "The choice is yours.",
+          "explanationUz": "Yours egalik olmoshi gap oxirida mustaqil keladi."
+        },
+        {
+          "question": "Complete: These books belong to us. They are ___.",
+          "options": [
+            "our",
+            "ours",
+            "us",
+            "we"
+          ],
+          "answer": "ours",
+          "explanationUz": "They are ours — ular bizniki."
+        },
+        {
+          "question": "Complete: Her answer was clear, and ___ was too. (they)",
+          "options": [
+            "their",
+            "theirs",
+            "them",
+            "they"
+          ],
+          "answer": "theirs",
+          "explanationUz": "Theirs — their answer birikmasini almashtiradi."
+        },
+        {
+          "question": "Select the correct sentence.",
+          "options": [
+            "This is mine.",
+            "This is mine book.",
+            "This is my.",
+            "This is me."
+          ],
+          "answer": "This is mine.",
+          "explanationUz": "Mine mustaqil egalik olmoshi sifatida ishlatiladi."
+        },
+        {
+          "question": "Complete: Your room is tidy; ___ is messy. (he)",
+          "options": [
+            "him",
+            "his",
+            "he",
+            "himself"
+          ],
+          "answer": "his",
+          "explanationUz": "His ot tushirib qoldirilgan holda egalik olmoshi bo‘lib keladi."
         }
       ]
     },
