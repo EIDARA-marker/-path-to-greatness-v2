@@ -70,7 +70,11 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
     const answer = clean(item.answer);
     const options = unique(item.options ?? []);
     if (question && answer && options.includes(answer) && options.length >= 4) {
-      add({ question, options: options.slice(0, 4), answer, explanationUz: clean(item.explanationUz) });
+      // Keep the correct answer even when it appears after the first four
+      // source options; otherwise the displayed question can become unsolvable.
+      const distractors = stableOrder(options.filter((option) => option !== answer), `${topic.id}:authored:${question}`).slice(0, 3);
+      const selectedOptions = stableOrder([answer, ...distractors], `${topic.id}:authored-options:${question}`);
+      add({ question, options: selectedOptions, answer, explanationUz: clean(item.explanationUz) });
     }
   }
 
