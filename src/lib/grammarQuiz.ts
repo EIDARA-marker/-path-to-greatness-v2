@@ -15,6 +15,7 @@ type GrammarTopic = {
   whenToUse?: string;
   examples?: GrammarExample[];
   quiz?: GrammarQuizQuestion[];
+  commonMistakes?: string[];
 };
 
 const clean = (value: unknown) => String(value ?? "").trim();
