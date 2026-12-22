@@ -24112,7 +24112,7 @@
     },
     {
       "id": 97,
-      "title": "B2: Concession although/even though/despite",
+      "title": "B2: Concession and contrast linkers",
       "level": "B2",
       "category": "core_grammar",
       "explanationUz": "Concession kutilgan natijaga zid holatni ko‘rsatadi. Although/even though dan keyin ega va fe’l qatnashgan clause keladi; despite/in spite of dan keyin ot, olmosh yoki gerund keladi. Despite the fact that dan keyin to‘liq clause ishlatish mumkin. Although va but ni bitta oddiy gapda ortiqcha qo‘shmang.",
@@ -24224,7 +24224,7 @@
             "Even though"
           ],
           "answer": "Nevertheless",
-          "explanationUz": "Concession: although/even though dan keyin ega+fe’l, despite/in spite of dan keyin ot yoki -ing shakli keladi."
+          "explanationUz": "Nevertheless yangi gapda oldingi holatga zid natijani bildiradi; odatda undan keyin vergul qo‘yiladi."
         },
         {
           "question": "___ being expensive, the course attracted many students.",
@@ -24326,15 +24326,15 @@
           "explanationUz": "Concession: although/even though dan keyin ega+fe’l, despite/in spite of dan keyin ot yoki -ing shakli keladi."
         },
         {
-          "question": "She is friendly, ___ her brother is rather reserved.",
+          "question": "___ her brother was rather reserved, she was very friendly.",
           "options": [
             "despite",
             "although",
             "whereas",
             "in spite"
           ],
-          "answer": "whereas",
-          "explanationUz": "Concession: although/even though dan keyin ega+fe’l, despite/in spite of dan keyin ot yoki -ing shakli keladi."
+          "answer": "Although",
+          "explanationUz": "Although dan keyin ega va fe’l qatnashgan to‘liq ergash gap keladi."
         },
         {
           "question": "___ having very little money, they travelled widely.",
@@ -24348,15 +24348,15 @@
           "explanationUz": "Concession: although/even though dan keyin ega+fe’l, despite/in spite of dan keyin ot yoki -ing shakli keladi."
         },
         {
-          "question": "He kept practising. ___, his pronunciation improved.",
+          "question": "He kept practising. ___, he still struggled with a few sounds.",
           "options": [
             "Despite",
             "Although",
             "As a result",
             "Even though"
           ],
-          "answer": "As a result",
-          "explanationUz": "Concession: although/even though dan keyin ega+fe’l, despite/in spite of dan keyin ot yoki -ing shakli keladi."
+          "answer": "Nevertheless",
+          "explanationUz": "Nevertheless mashq qilganiga qaramay qiyinchilik saqlanganini bildiradi."
         }
       ]
     },
@@ -24430,7 +24430,7 @@
             "although"
           ],
           "answer": "in order to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "In order to dan keyin fe’lning boshlang‘ich shakli (avoid) keladi; bu yerda maqsad ifodalangan."
         },
         {
           "question": "She whispered ___ nobody would hear her.",
@@ -24441,7 +24441,7 @@
             "despite"
           ],
           "answer": "so that",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "So that dan keyin ega va fe’l qatnashgan gap keladi; nobody would hear her — maqsad."
         },
         {
           "question": "The company reduced prices ___ attract new customers.",
@@ -24452,7 +24452,7 @@
             "because"
           ],
           "answer": "in order to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "In order to + infinitive narxlarni kamaytirish maqsadini bildiradi; attract — infinitive."
         },
         {
           "question": "He spoke slowly ___ everyone could understand.",
@@ -24463,10 +24463,10 @@
             "because of"
           ],
           "answer": "so that",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "So that everyone could understand — natijada tushunishlari uchun aytilgan maqsad ergash gapidir."
         },
         {
-          "question": "The road was ___ narrow that two cars could not pass.",
+          "question": "The lecture was ___ informative that I took notes throughout.",
           "options": [
             "so",
             "such",
@@ -24474,10 +24474,10 @@
             "enough"
           ],
           "answer": "so",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "So + adjective + that qolipida narrow sifatidan oldin so ishlatiladi."
         },
         {
-          "question": "It was ___ an interesting lecture that nobody left early.",
+          "question": "It was ___ useful advice that I changed my approach.",
           "options": [
             "so",
             "such",
@@ -24485,7 +24485,7 @@
             "enough"
           ],
           "answer": "such",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "Such + a/an + adjective + singular noun + that qolipi: such an interesting lecture."
         },
         {
           "question": "The box was too heavy ___ carry alone.",
@@ -24496,7 +24496,7 @@
             "so"
           ],
           "answer": "to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "Too + adjective + to-infinitive ortiqcha darajani bildiradi: too heavy to carry."
         },
         {
           "question": "She saved money so that she ___ buy a laptop.",
@@ -24507,7 +24507,7 @@
             "has"
           ],
           "answer": "could",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "O‘tgan zamondagi maqsad ergash gapida so that bilan could ishlatilishi mumkin."
         },
         {
           "question": "The instructions were clear enough ___ follow.",
@@ -24518,7 +24518,7 @@
             "so"
           ],
           "answer": "to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "Adjective + enough + to-infinitive qolipi: clear enough to follow."
         },
         {
           "question": "He wore a coat ___ keep warm.",
@@ -24529,7 +24529,7 @@
             "although"
           ],
           "answer": "in order to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "In order to + infinitive kiyim kiyish maqsadini bildiradi: keep warm."
         },
         {
           "question": "It was such a difficult task ___ only experts could complete it.",
@@ -24540,7 +24540,7 @@
             "for"
           ],
           "answer": "that",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "Such + noun phrase + that natija ergash gapini bog‘laydi: such a difficult task that..."
         },
         {
           "question": "They moved the meeting online ___ everyone could attend.",
@@ -24551,7 +24551,7 @@
             "despite"
           ],
           "answer": "so that",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "So that + subject + could attend yig‘ilishning maqsadini ko‘rsatadi."
         },
         {
           "question": "The hall was large enough ___ accommodate 500 people.",
@@ -24562,7 +24562,7 @@
             "so"
           ],
           "answer": "to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "Enough + to-infinitive qolipi: large enough to accommodate."
         },
         {
           "question": "She spoke quietly so as not ___ disturb the baby.",
@@ -24573,7 +24573,7 @@
             "from"
           ],
           "answer": "to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "So as not to + infinitive salbiy maqsadni bildiradi: disturb."
         },
         {
           "question": "The weather was ___ bad that the event was cancelled.",
@@ -24584,7 +24584,7 @@
             "enough"
           ],
           "answer": "so",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "So + adjective + that qolipi: so bad that the event was cancelled."
         },
         {
           "question": "He gave an example ___ make the rule easier to understand.",
@@ -24595,7 +24595,7 @@
             "although"
           ],
           "answer": "in order to",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "In order to dan keyin infinitive keladi; example berishdan maqsad qoidani tushuntirish."
         },
         {
           "question": "They used simple language with the result ___ everyone understood.",
@@ -24606,7 +24606,7 @@
             "which"
           ],
           "answer": "that",
-          "explanationUz": "Purpose/result: in order to + infinitive, so that + ega+fe’l, so/such ... that natijani bildiradi."
+          "explanationUz": "With the result that natijani bildiruvchi birikma; undan keyin to‘liq gap keladi."
         }
       ]
     },
