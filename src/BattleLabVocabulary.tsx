@@ -42,7 +42,7 @@ export default function BattleLabVocabulary() {
 
       const { data: dbWords, error: wordsError } = await supabaseClient!
         .from("vocab_words")
-        .select("id,word");
+        .select("id,word").limit(5000);
       if (wordsError) throw wordsError;
       (dbWords ?? []).forEach((row: any) => {
         const key = normaliseWord(row.word);
@@ -52,20 +52,20 @@ export default function BattleLabVocabulary() {
       const [{ data: progress, error: progressError }, { data: queue, error: queueError }] = await Promise.all([
         supabaseClient!.from("lesson_progress")
           .select("lesson_id,completed_at")
-          .eq("user_id", userId).eq("lesson_kind", "vocabulary").eq("status", "completed"),
+          .eq("user_id", userId).eq("lesson_kind", "vocabulary").eq("status", "completed").limit(5000),
         supabaseClient!.from("review_queue")
           .select("item_id,due_at,interval_days,repetitions")
-          .eq("user_id", userId).eq("item_type", "vocabulary"),
+          .eq("user_id", userId).eq("item_type", "vocabulary").limit(5000),
       ]);
       if (progressError) throw progressError;
       if (queueError) throw queueError;
       if (!active) return;
 
-      const queueById = new Map((queue ?? []).map((row: any) => [Number(row.item_id), row]));
+      const wordsById = new Map((dbWords ?? []).map((row: any) => [Number(row.id), String(row.word)]));\n      const queueById = new Map((queue ?? []).map((row: any) => [Number(row.item_id), row]));
       const words: SyncedWord[] = [];
       (progress ?? []).forEach((row: any) => {
         const id = Number(row.lesson_id);
-        const word = (dbWords ?? []).find((entry: any) => Number(entry.id) === id)?.word;
+        const word = wordsById.get(id);
         if (!word) return;
         const review: any = queueById.get(id);
         words.push({
