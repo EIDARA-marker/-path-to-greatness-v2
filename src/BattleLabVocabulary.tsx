@@ -75,7 +75,7 @@ export default function BattleLabVocabulary() {
         });
         synced.set(id, JSON.stringify([String(row.completed_at ?? "").slice(0, 10), String(review?.due_at ?? "").slice(0, 10), review?.repetitions ?? 0]));
       });
-      latestSync = words;\n      sendToFrame(words);
+      latestSync = words;\n      sendToFrame(words);\n      void flush();
     };
 
     const flush = async () => {
