@@ -25,3 +25,5 @@ SOFTWARE.
 
 Only pronunciation metadata matching vocabulary entries already present in this
 project is included. No vocabulary entries were added.
+
+Phrase pronunciations for existing multi-word vocabulary entries are assembled from the constituent British English IPA transcriptions in en_UK.txt. The word 'appropriate' uses the adjective pronunciation /əˈprəʊpriət/. No vocabulary items were added.
