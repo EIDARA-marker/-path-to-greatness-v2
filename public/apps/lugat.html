@@ -1055,7 +1055,20 @@ window.addEventListener("message",function(event){
   const nextAccount=String(event.data.userId);
   if(nextAccount!==ACCOUNT_ID){
     ACCOUNT_ID=nextAccount;STORAGE_KEY="lq1:"+ACCOUNT_ID;SYNC_READY=false;LAST_SYNC_SIGNATURE="";
-    try{S=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){S=null}
+    let saved=localStorage.getItem(STORAGE_KEY);
+    if(!saved&&localStorage.getItem("lq1:legacy-imported")!=="true"){
+      try{
+        const legacy=localStorage.getItem("lq1");
+        const legacyData=legacy?JSON.parse(legacy):null;
+        const hasLearned=legacyData?.units?.some(u=>Array.isArray(u.w)&&u.w.some(w=>w.l));
+        if(hasLearned&&window.confirm("Oldin saqlangan lug‘at progressini shu akkauntga ko‘chirishni xohlaysizmi? Bu ma’lumotlar faqat shu akkauntga biriktiriladi.")){
+          saved=legacy;
+          localStorage.setItem(STORAGE_KEY,legacy);
+          localStorage.setItem("lq1:legacy-imported","true");
+        }
+      }catch(e){}
+    }
+    try{S=JSON.parse(saved||"null")}catch(e){S=null}
     if(!S||!Array.isArray(S.units)){S=fresh();seed()}else merge();
     seedInUsePdf();seedCefr();seedAdditional();
   }
