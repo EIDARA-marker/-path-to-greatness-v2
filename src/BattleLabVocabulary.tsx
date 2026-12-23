@@ -42,6 +42,7 @@ export default function BattleLabVocabulary() {
     const pendingDeletes = new Set<string>();
     let saving = false;
     let latestSync: SyncedWord[] = [];
+    let pendingSyncSignature = "";
     const sendToFrame = (words: SyncedWord[]) => {
       frameRef.current?.contentWindow?.postMessage(
         { type: "PTG_VOCAB_SYNC", userId, words },
@@ -91,19 +92,17 @@ export default function BattleLabVocabulary() {
       saving = true;
       try {
         while ((pending.length || pendingDeletes.size) && active) {
-          if (pendingDeletes.size) {
-            const deletions = [...pendingDeletes];
-            pendingDeletes.clear();
-            for (const sourceId of deletions) {
-              const { error } = await supabaseClient!.from("learning_review_items").delete()
-                .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId);
-              if (error) throw error;
-              synced.delete(sourceId);
-            }
+          for (const sourceId of [...pendingDeletes]) {
+            const { error } = await supabaseClient!.from("learning_review_items").delete()
+              .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId);
+            if (error) throw error;
+            pendingDeletes.delete(sourceId);
+            synced.delete(sourceId);
           }
           const batch = pending;
           pending = [];
-          for (const item of batch) {
+          for (let index = 0; index < batch.length; index += 1) {
+            const item = batch[index];
             if (!item.word.trim()) continue;
             const sourceId = progressKey(item.unitId, item.word);
             if (pendingDeletes.has(sourceId)) continue;
@@ -139,9 +138,19 @@ export default function BattleLabVocabulary() {
               resolved_at: null,
               updated_at: now,
             }, { onConflict: "user_id,skill,source_id" });
-            if (error) throw error;
+            if (error) {
+              pending = [...batch.slice(index), ...pending];
+              throw error;
+            }
             synced.set(sourceId, signature);
           }
+        }
+        if (pendingSyncSignature) {
+          frameRef.current?.contentWindow?.postMessage(
+            { type: "PTG_VOCAB_SYNC_ACK", signature: pendingSyncSignature },
+            window.location.origin,
+          );
+          pendingSyncSignature = "";
         }
       } catch (error) {
         console.warn("Vocabulary progress sync failed:", error);
@@ -160,6 +169,7 @@ export default function BattleLabVocabulary() {
         return;
       }
       if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words)) return;
+      if (typeof event.data.signature === "string") pendingSyncSignature = event.data.signature;
       pending.push(...event.data.words.filter((item: any) =>
         item && typeof item.word === "string" && typeof item.unitId === "string",
       ));
