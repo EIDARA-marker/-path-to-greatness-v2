@@ -1,5 +1,4 @@
 import {supabaseClient} from "./supabase";
-import coreVocabulary from "../data/coreVocabulary.json";
 
 export type ReviewCard = {
   id:number;
@@ -46,7 +45,11 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
   const topics=new Map((grammar.data??[]).map(x=>[x.id,x]));
   const genericRows=generic??[];
   const genericKeys=new Set(genericRows.filter(x=>!x.resolved_at).map(x=>normalise(x.prompt)));
-  const localWords=new Map((coreVocabulary.entries as any[]).map((item:any)=>[Number(item.id),item]));
+  let localWords=new Map<number,any>();
+  if(vocabIds.some(id=>!words.has(id))){
+    const localVocabulary=await import("../data/coreVocabulary.json");
+    localWords=new Map((localVocabulary.default.entries as any[]).map((item:any)=>[Number(item.id),item]));
+  }
   const cards:ReviewCard[]=[];
   genericRows.forEach(row=>{
     if(row.resolved_at||new Date(row.due_at).getTime()>Date.now())return;
