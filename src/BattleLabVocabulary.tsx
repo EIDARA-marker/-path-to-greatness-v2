@@ -61,7 +61,8 @@ export default function BattleLabVocabulary() {
       if (queueError) throw queueError;
       if (!active) return;
 
-      const wordsById = new Map((dbWords ?? []).map((row: any) => [Number(row.id), String(row.word)]));\n      const queueById = new Map((queue ?? []).map((row: any) => [Number(row.item_id), row]));
+      const wordsById = new Map((dbWords ?? []).map((row: any) => [Number(row.id), String(row.word)]));
+      const queueById = new Map((queue ?? []).map((row: any) => [Number(row.item_id), row]));
       const words: SyncedWord[] = [];
       (progress ?? []).forEach((row: any) => {
         const id = Number(row.lesson_id);
