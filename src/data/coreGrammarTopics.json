@@ -3835,7 +3835,7 @@
             "Does he works here?"
           ],
           "answer": "Does he work here?",
-          "explanationUz": "Does + he + work."
+          "explanationUz": "Present Simple savolida he/she/it bilan does ishlatiladi. Does dan keyin asosiy fe’l boshlang‘ich shaklda keladi: work, works emas."
         },
         {
           "question": "Which is a yes/no question?",
@@ -4387,7 +4387,7 @@
             "She not can drive."
           ],
           "answer": "She can't drive.",
-          "explanationUz": "Can inkori can't."
+          "explanationUz": "Can modal fe’lining inkor shakli cannot yoki qisqa can't bo‘ladi. Shuning uchun gapda She can't drive deyiladi."
         },
         {
           "question": "___ you help me, please?",
@@ -4751,7 +4751,7 @@
             "to meeting"
           ],
           "answer": "meeting",
-          "explanationUz": "Enjoy + gerund."
+          "explanationUz": "Enjoy fe’lidan keyin odatda gerund, ya’ni -ing shakli ishlatiladi. Shu sababli meeting to‘g‘ri, to meet emas."
         },
         {
           "question": "Choose the correct negative sentence.",
@@ -4873,7 +4873,7 @@
             "Rarely"
           ],
           "answer": "Sometimes",
-          "explanationUz": "Sometimes — ba’zan."
+          "explanationUz": "Sometimes ravishi harakat ba’zi vaqtlarda sodir bo‘lishini bildiradi. Uning o‘zbekcha ma’nosi — “ba’zan”."
         },
         {
           "question": "I ___ get up at six, but not every day.",
@@ -5094,7 +5094,7 @@
             "next"
           ],
           "answer": "under",
-          "explanationUz": "Under — ostida."
+          "explanationUz": "Under biror narsa boshqa narsaning tagida joylashganini bildiradi. Demak, oyoq kiyimlar karavotning tagida turibdi."
         },
         {
           "question": "The bank is ___ the post office and the café.",
@@ -5127,7 +5127,7 @@
             "behind of"
           ],
           "answer": "next",
-          "explanationUz": "Next to — yonida."
+          "explanationUz": "Next to ikki joy yoki buyumning yonma-yon, juda yaqin turganini bildiradi. My school is next to the park — maktabim park yonida."
         },
         {
           "question": "The keys are ___ the table.",
@@ -5502,7 +5502,7 @@
             "by"
           ],
           "answer": "at",
-          "explanationUz": "At night — tunda."
+          "explanationUz": "Ingliz tilida tun paytini aytishda barqaror birikma at night ishlatiladi. Bu vaqt ifodasi oldidan at keladi."
         },
         {
           "question": "They moved here ___ March 2024.",
@@ -5845,7 +5845,7 @@
             "a"
           ],
           "answer": "some",
-          "explanationUz": "Ijobiy gapda some."
+          "explanationUz": "Some odatda darak gaplarda sanaladigan ko‘plik otlari bilan ishlatiladi. Oranges ko‘plikda bo‘lgani uchun some oranges to‘g‘ri."
         },
         {
           "question": "I don't have ___ brothers.",
@@ -5856,7 +5856,7 @@
             "much"
           ],
           "answer": "any",
-          "explanationUz": "Inkor gapda any."
+          "explanationUz": "Any odatda inkor va so‘roq gaplarda ishlatiladi. Don't borligi sababli bu gapda any brothers deyiladi."
         },
         {
           "question": "Do you need ___ help?",
@@ -6297,7 +6297,7 @@
             "a lot"
           ],
           "answer": "many",
-          "explanationUz": "Lessons sanaladi."
+          "explanationUz": "Lessons sanaladigan ko‘plik otidir. How many sanaladigan narsalarning sonini so‘raydi; how much esa sanalmaydigan otlar bilan ishlatiladi."
         },
         {
           "question": "There was too ___ noise outside.",
@@ -7291,7 +7291,7 @@
             "explaining"
           ],
           "answer": "explained",
-          "explanationUz": "Explain + ed."
+          "explanationUz": "Explain fe’li Past Simple zamonida muntazam fe’l sifatida -ed qo‘shimchasini oladi. Shuning uchun uning o‘tgan zamon shakli explained bo‘ladi."
         },
         {
           "question": "The students ___ hard for the test.",
@@ -7402,7 +7402,7 @@
             "coming"
           ],
           "answer": "came",
-          "explanationUz": "Come → came."
+          "explanationUz": "Come — noto‘g‘ri fe’l; uning Past Simple shakli came bo‘ladi. Noto‘g‘ri fe’llar -ed qo‘shimchasi bilan yasalmasligini eslab qoling."
         },
         {
           "question": "Choose the correct sentence.",
@@ -7413,7 +7413,7 @@
             "He not go out."
           ],
           "answer": "He didn't go out.",
-          "explanationUz": "Didn't + go."
+          "explanationUz": "Past Simple inkorida did not yoki didn't dan keyin fe’lning boshlang‘ich shakli keladi. Shu sababli didn't go to‘g‘ri, didn't went noto‘g‘ri."
         },
         {
           "question": "Yesterday, I ___ a new student at school.",
@@ -7877,7 +7877,7 @@
             "were reading"
           ],
           "answer": "was reading",
-          "explanationUz": "I bilan was + -ing."
+          "explanationUz": "At 8 pm aniq o‘tgan vaqtni bildiradi; o‘sha paytda davom etayotgan ish uchun Past Continuous ishlatiladi. I bilan was, asosiy fe’l bilan esa -ing qo‘shiladi: was reading."
         },
         {
           "question": "Choose the correct sentence.",
@@ -8661,7 +8661,7 @@
             "She not will be late."
           ],
           "answer": "She won't be late.",
-          "explanationUz": "Will not = won't."
+          "explanationUz": "Will ning inkor shakli will not yoki qisqa won't bo‘ladi. Undan keyin be fe’li o‘zgarmagan holda keladi: won't be late."
         },
         {
           "question": "Choose the correct question.",
@@ -9165,7 +9165,7 @@
             "more good"
           ],
           "answer": "better",
-          "explanationUz": "Good → better."
+          "explanationUz": "Good sifatining qiyosiy darajasi qoida bo‘yicha gooder emas, better bo‘ladi. Bu shaklni noto‘g‘ri fe’llar kabi alohida yodlash kerak."
         },
         {
           "question": "Choose the correct phrase.",
@@ -9448,7 +9448,7 @@
             "most funny"
           ],
           "answer": "funniest",
-          "explanationUz": "Funny: y → iest."
+          "explanationUz": "Funny undosh y bilan tugaydi; -est qo‘shilganda y harfi i ga almashadi. Natijada the funniest shakli hosil bo‘ladi."
         },
         {
           "question": "She is the ___ student in our class.",
@@ -9643,7 +9643,7 @@
             "very enough"
           ],
           "answer": "too",
-          "explanationUz": "Too + adjective."
+          "explanationUz": "Too + adjective sifatning me’yordan ortiq darajasini bildiradi va ko‘pincha biror ishni bajarishga to‘sqinlik qiladi. Too heavy — ko‘tarish uchun haddan tashqari og‘ir."
         },
         {
           "question": "She is clever ___.",
@@ -10959,7 +10959,7 @@
             "at"
           ],
           "answer": "to",
-          "explanationUz": "Maqsad: to get."
+          "explanationUz": "To-infinitive bu gapda harakatning maqsadini ko‘rsatadi. We went outside to get some fresh air — toza havo olish maqsadida tashqariga chiqdik."
         },
         {
           "question": "She called me ___ ask a question.",
@@ -11165,7 +11165,7 @@
             "hope"
           ],
           "answer": "enjoy",
-          "explanationUz": "Enjoy + -ing."
+          "explanationUz": "Enjoy fe’li o‘zidan keyin gerund, ya’ni fe’lning -ing shaklini talab qiladi. Masalan: enjoy reading, enjoy swimming."
         },
         {
           "question": "Choose the correct sentence.",
@@ -11176,7 +11176,7 @@
             "She avoids drive."
           ],
           "answer": "She avoids driving.",
-          "explanationUz": "Avoid + gerund."
+          "explanationUz": "Avoid fe’lidan keyin gerund ishlatiladi, infinitive emas. Shuning uchun She avoids driving grammatik jihatdan to‘g‘ri."
         },
         {
           "question": "She enjoys ___ to music after school.",
@@ -11654,7 +11654,7 @@
             "melting"
           ],
           "answer": "melts",
-          "explanationUz": "Ice birlik, melts."
+          "explanationUz": "Zero Conditional umumiy haqiqat va tabiiy qonuniyatlarni ifodalaydi. If qismida ham, natija qismida ham Present Simple ishlatiladi; ice birlik bo‘lgani uchun melts deyiladi."
         },
         {
           "question": "Choose the correct structure.",
@@ -12165,7 +12165,7 @@
             "when"
           ],
           "answer": "before",
-          "explanationUz": "Before — oldin."
+          "explanationUz": "Before bir ish boshqa ish sodir bo‘lishidan oldin bajarilishini bildiradi. Tishlarni yotishdan oldin yuvish ma’nosi uchun before you go to bed ishlatiladi."
         },
         {
           "question": "We had dinner after he ___.",
@@ -12393,7 +12393,7 @@
             "when"
           ],
           "answer": "who",
-          "explanationUz": "Who odamlar uchun."
+          "explanationUz": "Who odamlar haqida qo‘shimcha ma’lumot beradigan relative pronoun hisoblanadi. Bu gapda who boy so‘ziga bog‘lanib, poygada kim g‘olib bo‘lganini aniqlaydi."
         },
         {
           "question": "This is the film ___ we watched.",
@@ -12654,7 +12654,7 @@
             "carefulness"
           ],
           "answer": "carefully",
-          "explanationUz": "Careful + -ly."
+          "explanationUz": "Careful sifat, carefully esa shu sifatdan yasalgan ravishdir. Drive fe’li harakat qanday bajarilishini bildiruvchi ravishni talab qiladi."
         },
         {
           "question": "Good ravish shakli qaysi?",
@@ -12665,7 +12665,7 @@
             "better"
           ],
           "answer": "well",
-          "explanationUz": "Good → well."
+          "explanationUz": "Good sifatining ravish shakli well bo‘ladi. He drives well — u mashinani yaxshi haydaydi; good bu yerda ravish vazifasida ishlatilmaydi."
         },
         {
           "question": "The soup smells ___.",
@@ -13231,7 +13231,7 @@
             "meets"
           ],
           "answer": "met",
-          "explanationUz": "Have you ever + V3."
+          "explanationUz": "Present Perfect tuzilishida have/has dan keyin fe’lning uchinchi shakli (V3) keladi. Meet fe’lining V3 shakli met, shuning uchun have you ever met deyiladi."
         },
         {
           "question": "I ___ my first phone when I was twelve.",
@@ -13602,7 +13602,7 @@
             "answers"
           ],
           "answer": "answered",
-          "explanationUz": "Never + have + V3."
+          "explanationUz": "Present Perfect tuzilishi have/has + V3 ko‘rinishida bo‘ladi. Never tajriba umuman sodir bo‘lmaganini bildiradi, answer fe’lining V3 shakli esa answered."
         }
       ]
     },
@@ -13654,7 +13654,7 @@
             "never"
           ],
           "answer": "yet",
-          "explanationUz": "Yet savol oxirida."
+          "explanationUz": "Yet Present Perfect savollarida odatda gap oxirida keladi va kutilayotgan ish sodir bo‘lgan-bo‘lmaganini so‘raydi. Have they arrived yet? — Ular hali yetib kelishdimi?"
         },
         {
           "question": "She has ___ seen this film, so she knows the story.",
@@ -13893,7 +13893,7 @@
             "has reading"
           ],
           "answer": "has been reading",
-          "explanationUz": "Has been + -ing."
+          "explanationUz": "Present Perfect Continuous hozirgacha davom etayotgan yoki yaqinda tugagan jarayonni ko‘rsatadi. She bilan has been, undan keyin esa fe’lning -ing shakli ishlatiladi."
         },
         {
           "question": "Use ___ for a starting point.",
@@ -14069,7 +14069,7 @@
             "was been"
           ],
           "answer": "has been",
-          "explanationUz": "It bilan has been."
+          "explanationUz": "Present Perfect Continuous formulasi has/have been + V-ing. It uchinchi shaxs birlik bo‘lgani uchun has been ishlatiladi; since esa boshlanish vaqtini ko‘rsatadi."
         },
         {
           "question": "They ___ not been practising enough lately.",
@@ -14503,7 +14503,7 @@
             "uses to"
           ],
           "answer": "used to",
-          "explanationUz": "We bilan used to."
+          "explanationUz": "Used to o‘tmishda muntazam bo‘lgan, ammo hozir odat bo‘lmagan harakatni bildiradi. We bilan ham used to o‘zgarmaydi: we used to go."
         },
         {
           "question": "My uncle used to ___ a red car.",
@@ -14591,7 +14591,7 @@
             "wakes up"
           ],
           "answer": "wake up",
-          "explanationUz": "Used to + wake up."
+          "explanationUz": "Used to dan keyin fe’lning boshlang‘ich shakli keladi. Wake up — uyg‘onmoq; bu yerda -s yoki -ing qo‘shilmaydi."
         },
         {
           "question": "I never used to ___ spicy food.",
@@ -14709,7 +14709,7 @@
             "tells"
           ],
           "answer": "tell",
-          "explanationUz": "Would + tell."
+          "explanationUz": "Would o‘tmishda takrorlangan odatlarni tasvirlashda asosiy fe’lning boshlang‘ich shakli bilan ishlatiladi. Shuning uchun would tell deyiladi, would told emas."
         },
         {
           "question": "Which verb form follows “would” in past-habit use?",
@@ -14731,7 +14731,7 @@
             "plays"
           ],
           "answer": "play",
-          "explanationUz": "Would + play."
+          "explanationUz": "Past habit ma’nosidagi would dan keyin fe’lning oddiy shakli keladi. Play fe’li o‘zgarmaydi: they would play."
         },
         {
           "question": "Every summer evening, the neighbours would ___ together.",
@@ -14786,7 +14786,7 @@
             "meets"
           ],
           "answer": "meet",
-          "explanationUz": "Would + meet."
+          "explanationUz": "O‘tmishdagi takroriy odatni ifodalovchi would dan keyin meet kabi V1 shakli ishlatiladi. Would met shakli grammatik jihatdan noto‘g‘ri."
         },
         {
           "question": "He would often ___ chess with his grandfather.",
@@ -14904,7 +14904,7 @@
             "will to be travelling"
           ],
           "answer": "will be travelling",
-          "explanationUz": "Be dan keyin -ing."
+          "explanationUz": "Future Continuous kelajakdagi muayyan vaqtda davom etayotgan ishni bildiradi. Uning formulasi will be + V-ing; travel fe’li travelling shaklida keladi."
         },
         {
           "question": "Future Continuous describes ___.",
@@ -15058,7 +15058,7 @@
             "I am will be working at 5 p.m."
           ],
           "answer": "I will be working at 5 p.m.",
-          "explanationUz": "Will be + verb-ing."
+          "explanationUz": "Future Continuous formulasi will be + fe’l-ing shaklidir. 5 p.m. kelajakdagi aniq vaqt bo‘lgani uchun I will be working at 5 p.m. to‘g‘ri."
         },
         {
           "question": "They won't ___ waiting for us at the station.",
@@ -16408,7 +16408,7 @@
             "has"
           ],
           "answer": "would",
-          "explanationUz": "Will → would."
+          "explanationUz": "Reported Speech da o‘tgan zamondagi reporting verb bilan will odatda would ga o‘zgaradi. Shuning uchun I will help → he said he would help bo‘ladi."
         },
         {
           "question": "Choose the correct pattern.",
@@ -17147,7 +17147,7 @@
             "when"
           ],
           "answer": "who",
-          "explanationUz": "Odamlar uchun who."
+          "explanationUz": "Who odamlar haqida ma’lumot beruvchi defining relative clause ni boshlaydi. Bu gapda who woman so‘zini aniqlab, aynan qaysi ayol nazarda tutilganini ko‘rsatadi."
         },
         {
           "question": "This is the song ___ I told you about.",
@@ -17408,7 +17408,7 @@
             "where"
           ],
           "answer": "which",
-          "explanationUz": "Narsa uchun which."
+          "explanationUz": "Which narsa yoki hayvon haqida qo‘shimcha ma’lumot beradi. Vergullar orasidagi non-defining relative clause asosiy gap uchun zarur bo‘lmagan qo‘shimcha axborotni kiritadi."
         },
         {
           "question": "Non-defining relative clauses are separated by ___.",
@@ -19658,7 +19658,7 @@
             "has lived"
           ],
           "answer": "lived",
-          "explanationUz": "Wish + Past Simple."
+          "explanationUz": "Wish + Past Simple hozirgi vaziyatdan norozilik yoki hozir boshqacha bo‘lishini istashni bildiradi. She wishes she lived — u ish joyiga yaqinroq yashashni xohlaydi."
         },
         {
           "question": "Wish + Past Simple usually refers to ___.",
@@ -19919,7 +19919,7 @@
             "wish + will"
           ],
           "answer": "wish + Past Perfect",
-          "explanationUz": "O‘tmishdagi afsus."
+          "explanationUz": "O‘tmishda sodir bo‘lgan voqeadan afsuslanish uchun wish + Past Perfect ishlatiladi. Tuzilishi wish + had + V3 bo‘lib, o‘tmishni o‘zgartirib bo‘lmasligini anglatadi."
         },
         {
           "question": "I wish I ___ harder for the exam last week.",
@@ -20158,7 +20158,7 @@
             "will book"
           ],
           "answer": "had booked",
-          "explanationUz": "O‘tmishdagi afsus."
+          "explanationUz": "If only + Past Perfect o‘tmishda boshqacha ish qilgan bo‘lish istagi yoki afsusni ifodalaydi. Had booked — had + V3 shakli bo‘lib, chiptani oldinroq band qilishni anglatadi."
         },
         {
           "question": "If only is generally ___ than wish.",
@@ -20397,7 +20397,7 @@
             "be completing"
           ],
           "answer": "be completed",
-          "explanationUz": "Modal + be + V3."
+          "explanationUz": "Modal fe’ldan keyin majhul nisbatda be + V3 ishlatiladi. Must be completed — hisobot juma kunigacha bajarilishi shart."
         },
         {
           "question": "The rules should ___ clearly.",
@@ -20485,7 +20485,7 @@
             "being postpone"
           ],
           "answer": "be postponed",
-          "explanationUz": "Ought to + be + V3."
+          "explanationUz": "Ought to modal birikmasidan keyin passive shakl be + V3 bilan tuziladi. Ought to be postponed — uchrashuv dushanbagacha qoldirilishi kerak."
         },
         {
           "question": "These medicines should ___ in a cool place.",
@@ -20507,7 +20507,7 @@
             "solving"
           ],
           "answer": "be solved",
-          "explanationUz": "Might + be + V3."
+          "explanationUz": "Might ehtimolni bildiradi; undan keyingi passive shakl be + V3 bo‘ladi. Might be solved — muammo hal qilinishi mumkin."
         },
         {
           "question": "The invitations have to ___ by the end of today.",
@@ -20529,7 +20529,7 @@
             "inspecting"
           ],
           "answer": "be inspected",
-          "explanationUz": "Must + be + V3."
+          "explanationUz": "Must + be + V3 majburiyatni passive shaklda ifodalaydi. Binoni xavfsiz ishlatishdan oldin tekshirish shart, shuning uchun must be inspected deyiladi."
         },
         {
           "question": "The parcel should have ___ yesterday, but it hasn't arrived.",
@@ -20573,7 +20573,7 @@
             "being questioned"
           ],
           "answer": "be questioned",
-          "explanationUz": "Could + be + V3."
+          "explanationUz": "Could + be + V3 ehtimol yoki imkoniyatni majhul nisbatda bildiradi. Could be questioned — gumonlanuvchi so‘roq qilinishi mumkin."
         },
         {
           "question": "The data must not ___ without permission.",
@@ -20584,7 +20584,7 @@
             "have sharing"
           ],
           "answer": "be shared",
-          "explanationUz": "Must not + be + V3."
+          "explanationUz": "Must not + be + V3 taqiqni passive shaklda ifodalaydi. Must not be shared — ma’lumot ruxsatsiz ulashilmasligi kerak."
         },
         {
           "question": "The room needs to ___ before the guests arrive.",
@@ -20595,7 +20595,7 @@
             "being clean"
           ],
           "answer": "be cleaned",
-          "explanationUz": "Need to + be + V3."
+          "explanationUz": "Need to majburiyat yoki zaruratni bildiradi; passive shaklda undan keyin be + V3 keladi. Need to be cleaned — xona tozalanishi kerak."
         },
         {
           "question": "The proposal should ___ by the committee last month.",
@@ -20647,7 +20647,7 @@
             "to repair"
           ],
           "answer": "repaired",
-          "explanationUz": "Have + object + V3."
+          "explanationUz": "Causative have tuzilishida have + object + V3 ishlatiladi. I had my phone repaired — telefonni o‘zim ta’mirlamadim, ta’mirlatdim."
         },
         {
           "question": "She got the technician ___ the printer.",
@@ -20724,7 +20724,7 @@
             "to test"
           ],
           "answer": "tested",
-          "explanationUz": "Have + object + V3."
+          "explanationUz": "Have + object + V3 biror xizmatni boshqa kishiga bajartirish ma’nosini beradi. She is going to have her eyes tested — u ko‘zini tekshirtirmoqchi."
         },
         {
           "question": "We should get the air conditioner ___ before summer.",
@@ -20790,7 +20790,7 @@
             "to sign"
           ],
           "answer": "signed",
-          "explanationUz": "Get + object + V3."
+          "explanationUz": "Get + object + V3 boshqa kishiga ishni bajartirishni bildiradi. These forms signed — bu shakllarni direktor imzolashi uchun topshirish kerak."
         },
         {
           "question": "He had his wallet ___ on the train.",
@@ -20823,7 +20823,7 @@
             "to decorate"
           ],
           "answer": "decorated",
-          "explanationUz": "Get + object + V3."
+          "explanationUz": "Got the house decorated uy egasi bezatish ishini o‘zi bajarganini emas, bu ishni bajartirganini bildiradi. Causative get dan keyin object + V3 keladi."
         },
         {
           "question": "Choose the correct sentence.",
@@ -20908,7 +20908,7 @@
             "has"
           ],
           "answer": "could",
-          "explanationUz": "Can → could."
+          "explanationUz": "Reported Speech da can ko‘pincha could ga o‘zgaradi, ayniqsa reporting verb o‘tgan zamonda bo‘lsa. She said she could swim — u suza olishini aytdi."
         },
         {
           "question": "'We will come tomorrow.' → They said they would come ___.",
@@ -20963,7 +20963,7 @@
             "has called"
           ],
           "answer": "would call",
-          "explanationUz": "Will → would."
+          "explanationUz": "Reported Speech da will odatda would ga o‘zgaradi. Shuning uchun I will call you → she said she would call me bo‘ladi."
         },
         {
           "question": "'We can finish today.' → They said they ___ finish that day.",
@@ -21147,7 +21147,7 @@
             "broke"
           ],
           "answer": "breaking",
-          "explanationUz": "Deny + gerund."
+          "explanationUz": "Deny fe’li o‘zidan keyin gerund (-ing) shaklini oladi. He denied breaking the window — u derazani sindirganini inkor qildi."
         },
         {
           "question": "She promised ___ me later.",
@@ -21213,7 +21213,7 @@
             "known"
           ],
           "answer": "knowing",
-          "explanationUz": "Deny + gerund."
+          "explanationUz": "Deny + gerund biror ishni qilganini inkor etishni bildiradi. Knowing — know fe’lining -ing shakli; deny dan keyin to know ishlatilmaydi."
         },
         {
           "question": "I reminded her ___ the appointment.",
@@ -21908,7 +21908,7 @@
             "to leave"
           ],
           "answer": "have left",
-          "explanationUz": "Should have + V3."
+          "explanationUz": "Should have + V3 o‘tmishda bajarilishi kerak bo‘lgan, ammo bajarilmagan ish haqida afsus yoki tanqidni bildiradi. Should have left — ertaroq ketish kerak edi."
         },
         {
           "question": "Perfect infinitive refers to an action ___.",
@@ -22334,7 +22334,7 @@
             "receive"
           ],
           "answer": "having received",
-          "explanationUz": "Deny + having + V3."
+          "explanationUz": "Deny + perfect gerund (having + V3) undan oldin sodir bo‘lgan ishni inkor qilish uchun ishlatiladi. Having received — ogohlantirishni avval olgan bo‘lish ma’nosini beradi."
         },
         {
           "question": "We were grateful for ___ given another opportunity.",
@@ -22408,7 +22408,7 @@
             "Build"
           ],
           "answer": "Built",
-          "explanationUz": "V3 passive ma’noda."
+          "explanationUz": "Built bu yerda past participle (V3) bo‘lib, binoning qurilganini bildiradi. Qisqartirilgan passive participle clause to‘liq shaklda which was built in 1900 mazmunini beradi."
         },
         {
           "question": "The understood subject of a participle clause should normally match ___.",
@@ -22908,7 +22908,7 @@
             "should have"
           ],
           "answer": "should have",
-          "explanationUz": "Should have + V3."
+          "explanationUz": "Should have + V3 o‘tmishda to‘g‘ri bo‘lgan, ammo bajarilmagan maslahat yoki majburiyatni bildiradi. Should have checked — manzilni tekshirib olish kerak edi."
         },
         {
           "question": "Which expresses impossibility in the past?",
@@ -23647,7 +23647,7 @@
             "Many"
           ],
           "answer": "Every",
-          "explanationUz": "Every + birlik ot."
+          "explanationUz": "Every har bir shaxsni alohida nazarda tutadi va undan keyin birlikdagi sanaladigan ot keladi. Shu sababli every student deyiladi, every students emas."
         },
         {
           "question": "We have ___ time, so let's continue.",
@@ -24158,7 +24158,7 @@
             "Due to"
           ],
           "answer": "Although",
-          "explanationUz": "Although + clause."
+          "explanationUz": "Although dan keyin ega va kesimga ega to‘liq ergash gap keladi. Although it was cold — havo sovuq bo‘lishiga qaramay, ular suzishga borishdi."
         },
         {
           "question": "Choose the correct form.",
@@ -24169,7 +24169,7 @@
             "Even though the rain"
           ],
           "answer": "Despite being tired",
-          "explanationUz": "Despite + gerund."
+          "explanationUz": "Despite dan keyin ot, olmosh yoki gerund (-ing) keladi; to‘liq ega-kesimli gap kelmaydi. Despite being tired — charchaganiga qaramay."
         },
         {
           "question": "___ it was raining, the match continued.",
@@ -28897,7 +28897,7 @@
             "hence"
           ],
           "answer": "nevertheless",
-          "explanationUz": "Qarama-qarshilik."
+          "explanationUz": "Nevertheless oldingi fikrga zid yoki kutilmagan natijani kiritadi. Reja xavfli bo‘lgan, shunga qaramay muvaffaqiyatli chiqqan."
         },
         {
           "question": "The roads were closed. ___, the event was postponed.",
