@@ -23,7 +23,7 @@ export default function BattleLabVocabulary() {
     const idsByWord = new Map<string, number>();
     const synced = new Map<number, string>();
     let pending: Array<{ word: string; learnedAt?: string; dueAt?: string; repetitions?: number }> = [];
-    let saving = false;
+    let saving = false;\n    let latestSync: SyncedWord[] = [];\n    const handleFrameLoad = () => sendToFrame(latestSync);
 
     const sendToFrame = (words: SyncedWord[]) => {
       frameRef.current?.contentWindow?.postMessage(
@@ -73,9 +73,9 @@ export default function BattleLabVocabulary() {
           intervalDays: Number(review?.interval_days ?? 0),
           repetitions: Number(review?.repetitions ?? 0),
         });
-        synced.set(id, JSON.stringify([row.completed_at ?? "", review?.due_at ?? "", review?.repetitions ?? 0]));
+        synced.set(id, JSON.stringify([String(row.completed_at ?? "").slice(0, 10), String(review?.due_at ?? "").slice(0, 10), review?.repetitions ?? 0]));
       });
-      sendToFrame(words);
+      latestSync = words;\n      sendToFrame(words);
     };
 
     const flush = async () => {
@@ -131,11 +131,11 @@ export default function BattleLabVocabulary() {
       void flush();
     };
 
-    window.addEventListener("message", onMessage);
+    window.addEventListener("message", onMessage);\n    frameRef.current?.addEventListener("load", handleFrameLoad);
     void loadProgress().catch(error => console.warn("Vocabulary progress could not be loaded:", error));
     return () => {
       active = false;
-      window.removeEventListener("message", onMessage);
+      window.removeEventListener("message", onMessage);\n      frameRef.current?.removeEventListener("load", handleFrameLoad);
     };
   }, []);
 
