@@ -1,4 +1,5 @@
 import {supabaseClient} from "./supabase";
+import coreVocabulary from "../data/coreVocabulary.json";
 
 export type ReviewCard = {
   id:number;
@@ -44,7 +45,8 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
   const words=new Map((vocab.data??[]).map(x=>[x.id,x]));
   const topics=new Map((grammar.data??[]).map(x=>[x.id,x]));
   const genericRows=generic??[];
-  const genericKeys=new Set(genericRows.map(x=>normalise(x.prompt)));
+  const genericKeys=new Set(genericRows.filter(x=>!x.resolved_at).map(x=>normalise(x.prompt)));
+  const localWords=new Map((coreVocabulary.entries as any[]).map((item:any)=>[Number(item.id),item]));
   const cards:ReviewCard[]=[];
   genericRows.forEach(row=>{
     if(row.resolved_at||new Date(row.due_at).getTime()>Date.now())return;
@@ -63,13 +65,13 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
   });
   rows.forEach(row=>{
     if(row.item_type==="vocabulary"){
-      const item=words.get(row.item_id);if(!item)return;
+      const item:any=words.get(row.item_id)??localWords.get(row.item_id);if(!item)return;
       if(genericKeys.has(normalise(item.word)))return;
       cards.push({
         ...row,
         prompt:item.word,
-        answer:item.translation_uz||"Tarjima kiritilmagan",
-        detail:item.example_en||"",
+        answer:item.translation_uz||item.translationUz||"Tarjima kiritilmagan",
+        detail:item.example_en||item.exampleEn||"",
         source_table:"review_queue",
       } as ReviewCard);
       return;
