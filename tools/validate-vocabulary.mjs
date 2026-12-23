@@ -10,7 +10,7 @@ const html = fs.readFileSync(htmlPath, "utf8");
 const ipa = JSON.parse(fs.readFileSync(ipaPath, "utf8"));
 const core = JSON.parse(fs.readFileSync(corePath, "utf8"));
 
-const normalise = (value) => String(value ?? "").trim().toLowerCase().replace(/\\s+/g, " ");
+const normalise = (value) => String(value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 
 function readArray(name) {
   const declaration = new RegExp("\\b(?:const|let|var)\\s+" + name + "\\s*=");
@@ -26,7 +26,7 @@ function readArray(name) {
     const char = html[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === quote) quote = "";
       continue;
     }
@@ -43,10 +43,14 @@ function readArray(name) {
   throw new Error("Array closing bracket not found: " + name);
 }
 
-const seedMatch = html.match(/const SEED=`([\\s\\S]*?)`;/);
-if (!seedMatch) throw new Error("Vocabulary seed list was not found.");
-const seedWords = seedMatch[1]
-  .split(/\\r?\\n/)
+const seedStart = html.indexOf("const SEED=");
+if (seedStart < 0) throw new Error("Vocabulary seed list was not found.");
+const tick = String.fromCharCode(96);
+const seedOpen = html.indexOf(tick, seedStart);
+const seedClose = html.indexOf(tick + ";", seedOpen + 1);
+if (seedOpen < 0 || seedClose < 0) throw new Error("Vocabulary seed template is malformed.");
+const seedWords = html.slice(seedOpen + 1, seedClose)
+  .split(/\r?\n/)
   .filter((line) => line.includes("="))
   .map((line) => line.slice(0, line.indexOf("=")).trim());
 
@@ -64,12 +68,12 @@ const allWords = [...new Set([
 ].map(normalise).filter(Boolean))];
 
 const missing = allWords.filter((word) => !ipa[word]);
-const malformed = Object.entries(ipa).filter(([word, value]) =>
+const malformed = Object.entries(ipa).filter(([, value]) =>
   typeof value !== "string" || !value.startsWith("/") || !value.endsWith("/"),
 );
 
-const inlineScripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-  .filter((match) => !/\\bsrc\\s*=/.test(match[1]));
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter((match) => !/\bsrc\s*=/.test(match[1]));
 const syntaxErrors = [];
 inlineScripts.forEach((match, index) => {
   try {
