@@ -3,15 +3,32 @@ import "./vocabulary-page.css";
 import { supabaseClient } from "./lib/supabase";
 
 type SyncedWord = {
+  unitId: string;
   word: string;
+  translation: string;
+  example: string;
   learnedAt: string | null;
   dueAt: string | null;
   intervalDays: number;
   repetitions: number;
+  wrongCount: number;
 };
 
 const normaliseWord = (value: unknown) =>
   String(value ?? "").trim().toLocaleLowerCase().replace(/\s+/g, " ");
+
+const progressKey = (unitId: string, word: string) =>
+  `${unitId || "legacy"}:${normaliseWord(word)}`;
+
+const progressSignature = (item: SyncedWord) =>
+  JSON.stringify([
+    item.learnedAt ? item.learnedAt.slice(0, 10) : "",
+    item.dueAt ? item.dueAt.slice(0, 10) : "",
+    item.repetitions,
+    item.wrongCount,
+    item.translation,
+    item.example,
+  ]);
 
 export default function BattleLabVocabulary() {
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -20,19 +37,17 @@ export default function BattleLabVocabulary() {
     if (!supabaseClient) return;
     let active = true;
     let userId = "";
-    const idsByWord = new Map<string, number>();
-    const synced = new Map<number, string>();
-    let pending: Array<{ word: string; learnedAt?: string; dueAt?: string; repetitions?: number }> = [];
+    const synced = new Map<string, string>();
+    let pending: SyncedWord[] = [];
     let saving = false;
     let latestSync: SyncedWord[] = [];
-    const handleFrameLoad = () => sendToFrame(latestSync);
-
     const sendToFrame = (words: SyncedWord[]) => {
       frameRef.current?.contentWindow?.postMessage(
         { type: "PTG_VOCAB_SYNC", userId, words },
         window.location.origin,
       );
     };
+    const handleFrameLoad = () => sendToFrame(latestSync);
 
     const loadProgress = async () => {
       const { data: auth, error: authError } = await supabaseClient!.auth.getUser();
@@ -40,43 +55,30 @@ export default function BattleLabVocabulary() {
       if (!auth.user || !active) return;
       userId = auth.user.id;
 
-      const { data: dbWords, error: wordsError } = await supabaseClient!
-        .from("vocab_words")
-        .select("id,word").limit(5000);
-      if (wordsError) throw wordsError;
-      (dbWords ?? []).forEach((row: any) => {
-        const key = normaliseWord(row.word);
-        if (key && Number.isSafeInteger(Number(row.id))) idsByWord.set(key, Number(row.id));
-      });
-
-      const [{ data: progress, error: progressError }, { data: queue, error: queueError }] = await Promise.all([
-        supabaseClient!.from("lesson_progress")
-          .select("lesson_id,completed_at")
-          .eq("user_id", userId).eq("lesson_kind", "vocabulary").eq("status", "completed").limit(5000),
-        supabaseClient!.from("review_queue")
-          .select("item_id,due_at,interval_days,repetitions")
-          .eq("user_id", userId).eq("item_type", "vocabulary").limit(5000),
-      ]);
-      if (progressError) throw progressError;
-      if (queueError) throw queueError;
+      const { data, error } = await supabaseClient!
+        .from("learning_review_items")
+        .select("source_id,prompt,answer,explanation,metadata,due_at,interval_days,repetitions")
+        .eq("user_id", userId)
+        .eq("skill", "vocabulary")
+        .limit(5000);
+      if (error) throw error;
       if (!active) return;
 
-      const wordsById = new Map((dbWords ?? []).map((row: any) => [Number(row.id), String(row.word)]));
-      const queueById = new Map((queue ?? []).map((row: any) => [Number(row.item_id), row]));
-      const words: SyncedWord[] = [];
-      (progress ?? []).forEach((row: any) => {
-        const id = Number(row.lesson_id);
-        const word = wordsById.get(id);
-        if (!word) return;
-        const review: any = queueById.get(id);
-        words.push({
-          word: String(word),
-          learnedAt: row.completed_at ?? null,
-          dueAt: review?.due_at ?? null,
-          intervalDays: Number(review?.interval_days ?? 0),
-          repetitions: Number(review?.repetitions ?? 0),
-        });
-        synced.set(id, JSON.stringify([String(row.completed_at ?? "").slice(0, 10), String(review?.due_at ?? "").slice(0, 10), review?.repetitions ?? 0]));
+      const words: SyncedWord[] = (data ?? []).map((row: any) => {
+        const metadata = row.metadata && typeof row.metadata === "object" ? row.metadata : {};
+        const item: SyncedWord = {
+          unitId: String(metadata.unitId ?? ""),
+          word: String(row.prompt ?? ""),
+          translation: String(row.answer ?? ""),
+          example: String(row.explanation ?? ""),
+          learnedAt: metadata.learnedAt ? String(metadata.learnedAt) : null,
+          dueAt: row.due_at ?? null,
+          intervalDays: Number(row.interval_days ?? 0),
+          repetitions: Number(row.repetitions ?? 0),
+          wrongCount: Number(metadata.wrongCount ?? 0),
+        };
+        synced.set(String(row.source_id), progressSignature(item));
+        return item;
       });
       latestSync = words;
       sendToFrame(words);
@@ -91,35 +93,42 @@ export default function BattleLabVocabulary() {
           const batch = pending;
           pending = [];
           for (const item of batch) {
-            const id = idsByWord.get(normaliseWord(item.word));
-            if (!id) continue;
-            const learnedAt = item.learnedAt ? new Date(item.learnedAt).toISOString() : new Date().toISOString();
-            const dueAt = item.dueAt ? new Date(item.dueAt + (item.dueAt.length === 10 ? "T12:00:00" : "")).toISOString() : new Date().toISOString();
-            const repetitions = Math.max(0, Math.min(20, Number(item.repetitions) || 0));
-            const signature = JSON.stringify([learnedAt.slice(0, 10), dueAt.slice(0, 10), repetitions]);
-            if (synced.get(id) === signature) continue;
+            if (!item.word.trim()) continue;
+            const sourceId = progressKey(item.unitId, item.word);
+            const signature = progressSignature(item);
+            if (synced.get(sourceId) === signature) continue;
+            const dueAt = item.dueAt
+              ? new Date(item.dueAt + (item.dueAt.length === 10 ? "T12:00:00" : "")).toISOString()
+              : new Date().toISOString();
+            const learnedAt = item.learnedAt
+              ? new Date(item.learnedAt + (item.learnedAt.length === 10 ? "T12:00:00" : "")).toISOString()
+              : new Date().toISOString();
+            const intervalDays = Math.max(
+              0,
+              Math.min(365, Math.round((new Date(dueAt).getTime() - Date.now()) / 86400000)),
+            );
             const now = new Date().toISOString();
-            const { error: progressError } = await supabaseClient!.from("lesson_progress").upsert({
+            const { error } = await supabaseClient!.from("learning_review_items").upsert({
               user_id: userId,
-              lesson_kind: "vocabulary",
-              lesson_id: id,
-              status: "completed",
-              score: 100,
-              last_seen_at: now,
-              completed_at: learnedAt,
-            }, { onConflict: "user_id,lesson_kind,lesson_id" });
-            if (progressError) throw progressError;
-            const { error: queueError } = await supabaseClient!.from("review_queue").upsert({
-              user_id: userId,
-              item_type: "vocabulary",
-              item_id: id,
+              skill: "vocabulary",
+              source_id: sourceId,
+              prompt: item.word.trim(),
+              answer: item.translation,
+              explanation: item.example,
+              metadata: {
+                unitId: item.unitId,
+                learnedAt,
+                wrongCount: Math.max(0, Number(item.wrongCount) || 0),
+              },
               due_at: dueAt,
-              interval_days: Math.max(0, Math.min(365, Math.round((new Date(dueAt).getTime() - Date.now()) / 86400000))),
-              repetitions,
+              interval_days: intervalDays,
+              repetitions: Math.max(0, Math.min(20, Number(item.repetitions) || 0)),
               ease_factor: 2.5,
-            }, { onConflict: "user_id,item_type,item_id" });
-            if (queueError) throw queueError;
-            synced.set(id, signature);
+              resolved_at: null,
+              updated_at: now,
+            }, { onConflict: "user_id,skill,source_id" });
+            if (error) throw error;
+            synced.set(sourceId, signature);
           }
         }
       } catch (error) {
@@ -132,7 +141,9 @@ export default function BattleLabVocabulary() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
       if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words)) return;
-      pending.push(...event.data.words.filter((item: any) => item && typeof item.word === "string"));
+      pending.push(...event.data.words.filter((item: any) =>
+        item && typeof item.word === "string" && typeof item.unitId === "string",
+      ));
       void flush();
     };
 
