@@ -39,6 +39,7 @@ export default function BattleLabVocabulary() {
     let userId = "";
     const synced = new Map<string, string>();
     let pending: SyncedWord[] = [];
+    const pendingDeletes = new Set<string>();
     let saving = false;
     let latestSync: SyncedWord[] = [];
     const sendToFrame = (words: SyncedWord[]) => {
@@ -89,12 +90,23 @@ export default function BattleLabVocabulary() {
       if (saving || !active || !userId) return;
       saving = true;
       try {
-        while (pending.length && active) {
+        while ((pending.length || pendingDeletes.size) && active) {
+          if (pendingDeletes.size) {
+            const deletions = [...pendingDeletes];
+            pendingDeletes.clear();
+            for (const sourceId of deletions) {
+              const { error } = await supabaseClient!.from("learning_review_items").delete()
+                .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId);
+              if (error) throw error;
+              synced.delete(sourceId);
+            }
+          }
           const batch = pending;
           pending = [];
           for (const item of batch) {
             if (!item.word.trim()) continue;
             const sourceId = progressKey(item.unitId, item.word);
+            if (pendingDeletes.has(sourceId)) continue;
             const signature = progressSignature(item);
             if (synced.get(sourceId) === signature) continue;
             const dueAt = item.dueAt
@@ -142,9 +154,9 @@ export default function BattleLabVocabulary() {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
       if (event.data?.type === "PTG_VOCAB_REMOVE") {
         const sourceId = progressKey(String(event.data.unitId ?? ""), String(event.data.word ?? ""));
-        void supabaseClient!.from("learning_review_items").delete()
-          .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId)
-          .then(({ error }) => { if (error) console.warn("Vocabulary progress removal failed:", error); });
+        pendingDeletes.add(sourceId);
+        pending = pending.filter(item => progressKey(item.unitId, item.word) !== sourceId);
+        void flush();
         return;
       }
       if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words)) return;
