@@ -22,3 +22,5 @@ jobs:
         run: npm run validate:reading
       - name: Validate complete Grammar curriculum
         run: npm run validate:grammar
+      - name: Validate vocabulary IPA and iframe scripts
+        run: npm run validate:vocabulary
