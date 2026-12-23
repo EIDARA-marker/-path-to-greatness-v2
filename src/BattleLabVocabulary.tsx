@@ -29,7 +29,7 @@ export default function BattleLabVocabulary() {
 
     const sendToFrame = (words: SyncedWord[]) => {
       frameRef.current?.contentWindow?.postMessage(
-        { type: "PTG_VOCAB_SYNC", words },
+        { type: "PTG_VOCAB_SYNC", userId, words },
         window.location.origin,
       );
     };
