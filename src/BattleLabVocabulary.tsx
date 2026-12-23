@@ -91,7 +91,7 @@ export default function BattleLabVocabulary() {
             const learnedAt = item.learnedAt ? new Date(item.learnedAt).toISOString() : new Date().toISOString();
             const dueAt = item.dueAt ? new Date(item.dueAt + (item.dueAt.length === 10 ? "T12:00:00" : "")).toISOString() : new Date().toISOString();
             const repetitions = Math.max(0, Math.min(20, Number(item.repetitions) || 0));
-            const signature = JSON.stringify([learnedAt, dueAt, repetitions]);
+            const signature = JSON.stringify([learnedAt.slice(0, 10), dueAt.slice(0, 10), repetitions]);
             if (synced.get(id) === signature) continue;
             const now = new Date().toISOString();
             const { error: progressError } = await supabaseClient!.from("lesson_progress").upsert({
