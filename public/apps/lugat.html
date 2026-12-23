@@ -886,6 +886,9 @@ function seedAdditional(){
 }
 
 const all=()=>S.units.flatMap(u=>u.w.map(w=>({w,u:u.id})));
+let IPA_LOOKUP={};
+const wordKey=w=>String(w?.en??"").trim().toLowerCase().replace(/\s+/g," ");
+const phon=w=>w?.ipa||IPA_LOOKUP[wordKey(w)]||"";
 const U=()=>S.units.find(u=>u.id===R.unit);
 function gain(xp,n){const t=today(),L=S.log[t]=S.log[t]||{xp:0,n:0};L.xp+=xp;L.n+=n;S.xp+=xp;if(S.last!==t){S.streak=S.last===add(t,-1)?S.streak+1:1;S.last=t}save()}
 function speak(t){if(!window.speechSynthesis)return toast("Bu brauzerda ovoz yo‘q. Chrome’da oching");try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t),voices=ss.getVoices(),v=voices.find(v=>/^en[-_]gb$/i.test(v.lang))||voices.find(v=>/^en[-_]/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:"en-GB";u.rate=.9;u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")toast("Ovoz chiqmadi. Telefon sozlamalarida Google TTS va ingliz tilini o‘rnating")};if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),200)}else ss.speak(u)}catch(e){toast("Ovoz ishlamadi")}}
@@ -902,7 +905,7 @@ function render(){
   $("#nav").innerHTML=NAV.map(n=>`<button class="${R.tab===n[0]?"on":""}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join("");
   const s=R.sess;if(s&&!s.done&&s.t==="listen"&&!s.fb&&!s.spoken){s.spoken=1;speak(cur().en)}
 }
-const rw=w=>`<div class="wr"><div><b>${esc(w.en)}</b><br><small>${esc(w.uz)}</small></div><button class="ic" onclick="sp('${w.id}')">🔊</button></div>`;
+const rw=w=>'<div class="wr"><div><b>'+esc(w.en)+'</b><br><small>'+esc(w.uz)+'</small>'+(phon(w)?'<br><small class="m">'+esc(phon(w))+'</small>':'')+'</div><button class="ic" data-id="'+w.id+'" onclick="sp(this.dataset.id)">🔊</button></div>';
 function vHome(){
   const t=today(),L=S.log[t]||{xp:0,n:0},lw=all().filter(x=>x.w.l===t),dn=all().filter(x=>x.w.l&&x.w.d<=t).length;
   const lvl=Math.floor(S.xp/100)+1,p=S.xp%100,gp=Math.min(100,L.n/S.goal*100),st=(S.last===t||S.last===add(t,-1))?S.streak:0;
@@ -1045,6 +1048,7 @@ function imt(){
 function rst(){ask("Hamma narsa o‘chiriladi. Ishonchingiz komilmi?",()=>{S=fresh();seed();render()})}
 {const _rr=render;render=function(){document.body.dataset.s=R.tab;_rr()}}
 load();render();
+fetch("/apps/vocabulary-ipa.json").then(response=>response.ok?response.json():{}).then(data=>{IPA_LOOKUP=data||{};render()}).catch(()=>{});
 window.addEventListener("message",function(event){
   if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=="PTG_VOCAB_SYNC"||!Array.isArray(event.data.words))return;
   const byWord=new Map(all().map(x=>[x.w.en.trim().toLowerCase().replace(/\s+/g," "),x.w]));
