@@ -856,10 +856,10 @@ const INT=[1,3,7,14,30],uid=()=>Math.random().toString(36).slice(2,9);
 const shuffle=a=>[...a].sort(()=>Math.random()-.5),pick=a=>a[Math.random()*a.length|0];
 const NAV=[["home","🏠","Bugun"],["learn","📚","O‘rganish"],["review","⚡","Takrorlash"],["play","🎮","O‘yin"],["set","⚙️","Sozlama"]];
 let G=null,S,R={tab:"home",unit:null,sess:null,rs:"due",rm:"mix",rd:today(),ru:[],lsrc:"inuse"};
-let ACCOUNT_ID="",STORAGE_KEY="lq1:pending",SYNC_READY=false;
+let ACCOUNT_ID="",STORAGE_KEY="lq1:pending",SYNC_READY=false,LAST_SYNC_SIGNATURE="";
 const nw=(en,uz,o)=>Object.assign({id:uid(),en,uz,ex:"",syn:"",ant:"",l:null,b:0,d:null},o||{});
 const fresh=()=>({units:[],xp:0,goal:10,log:{},streak:0,last:""});
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}try{if(ACCOUNT_ID&&SYNC_READY&&window.parent&&window.parent!==window){const learned=all().filter(x=>x.w.l).map(x=>({unitId:String(x.u),word:x.w.en,translation:x.w.uz||"",example:x.w.ex||"",learnedAt:x.w.l,dueAt:x.w.d||x.w.l,repetitions:x.w.b||0,wrongCount:x.w.x||0}));window.parent.postMessage({type:"PTG_VOCAB_PROGRESS",words:learned},location.origin)}}catch(e){}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}try{if(ACCOUNT_ID&&SYNC_READY&&window.parent&&window.parent!==window){const learned=all().filter(x=>x.w.l).map(x=>({unitId:String(x.u),word:x.w.en,translation:x.w.uz||"",example:x.w.ex||"",learnedAt:x.w.l,dueAt:x.w.d||x.w.l,repetitions:x.w.b||0,wrongCount:x.w.x||0}));const signature=JSON.stringify(learned);if(signature!==LAST_SYNC_SIGNATURE){LAST_SYNC_SIGNATURE=signature;window.parent.postMessage({type:"PTG_VOCAB_PROGRESS",words:learned},location.origin)}}}catch(e){}}
 function seed(){SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");S.units.push({id:"u"+p[0],n:+p[0],t:p[1],w:[]})}else if(l.includes("=")){const p=l.split("=");S.units[S.units.length-1].w.push(nw(p[0],p[1]))}});seedInUsePdf();seedCefr();seedAdditional();save()}
 function load(){try{S=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){S=null}if(!S||!Array.isArray(S.units)){S=fresh();seed()}else merge();seedInUsePdf();seedCefr();seedAdditional()}
 function merge(){let cu=null,ok=false;SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");cu=S.units.find(u=>u.id==="u"+p[0]);if(!cu){cu={id:"u"+p[0],n:+p[0],t:p[1],w:[]};S.units.push(cu);ok=true}else ok=cu.w.length===0}else if(l.includes("=")&&cu&&ok){const p=l.split("=");cu.w.push(nw(p[0],p[1]))}});S.units.sort((a,b)=>a.n-b.n);save()}
@@ -1054,7 +1054,7 @@ window.addEventListener("message",function(event){
   if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=="PTG_VOCAB_SYNC"||!Array.isArray(event.data.words)||!event.data.userId)return;
   const nextAccount=String(event.data.userId);
   if(nextAccount!==ACCOUNT_ID){
-    ACCOUNT_ID=nextAccount;STORAGE_KEY="lq1:"+ACCOUNT_ID;SYNC_READY=false;
+    ACCOUNT_ID=nextAccount;STORAGE_KEY="lq1:"+ACCOUNT_ID;SYNC_READY=false;LAST_SYNC_SIGNATURE="";
     try{S=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){S=null}
     if(!S||!Array.isArray(S.units)){S=fresh();seed()}else merge();
     seedInUsePdf();seedCefr();seedAdditional();
