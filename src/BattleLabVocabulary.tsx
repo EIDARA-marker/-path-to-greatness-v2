@@ -140,6 +140,13 @@ export default function BattleLabVocabulary() {
 
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type === "PTG_VOCAB_REMOVE") {
+        const sourceId = progressKey(String(event.data.unitId ?? ""), String(event.data.word ?? ""));
+        void supabaseClient!.from("learning_review_items").delete()
+          .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId)
+          .then(({ error }) => { if (error) console.warn("Vocabulary progress removal failed:", error); });
+        return;
+      }
       if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words)) return;
       pending.push(...event.data.words.filter((item: any) =>
         item && typeof item.word === "string" && typeof item.unitId === "string",
