@@ -1063,7 +1063,7 @@ window.addEventListener("message",function(event){
   if(event.data?.type!=="PTG_VOCAB_SYNC"||!Array.isArray(event.data.words)||!event.data.userId)return;
   const nextAccount=String(event.data.userId);
   if(nextAccount!==ACCOUNT_ID){
-    ACCOUNT_ID=nextAccount;STORAGE_KEY="lq1:"+ACCOUNT_ID;SYNC_READY=false;LAST_SYNC_SIGNATURE="";
+    ACCOUNT_ID=nextAccount;STORAGE_KEY="lq1:"+ACCOUNT_ID;SYNC_READY=false;LAST_SYNC_SIGNATURE="";PENDING_SYNC_SIGNATURE="";
     let saved=localStorage.getItem(STORAGE_KEY);
     if(!saved&&localStorage.getItem("lq1:legacy-imported")!=="true"){
       try{
