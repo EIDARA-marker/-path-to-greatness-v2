@@ -859,7 +859,7 @@ let G=null,S,R={tab:"home",unit:null,sess:null,rs:"due",rm:"mix",rd:today(),ru:[
 let ACCOUNT_ID="",STORAGE_KEY="lq1:pending",SYNC_READY=false;
 const nw=(en,uz,o)=>Object.assign({id:uid(),en,uz,ex:"",syn:"",ant:"",l:null,b:0,d:null},o||{});
 const fresh=()=>({units:[],xp:0,goal:10,log:{},streak:0,last:""});
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}try{if(ACCOUNT_ID&&SYNC_READY&&window.parent&&window.parent!==window){const learned=all().filter(x=>x.w.l).map(x=>({word:x.w.en,learnedAt:x.w.l,dueAt:x.w.d||x.w.l,repetitions:x.w.b||0}));window.parent.postMessage({type:"PTG_VOCAB_PROGRESS",words:learned},location.origin)}}catch(e){}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}try{if(ACCOUNT_ID&&SYNC_READY&&window.parent&&window.parent!==window){const learned=all().filter(x=>x.w.l).map(x=>({unitId:String(x.u),word:x.w.en,translation:x.w.uz||"",example:x.w.ex||"",learnedAt:x.w.l,dueAt:x.w.d||x.w.l,repetitions:x.w.b||0,wrongCount:x.w.x||0}));window.parent.postMessage({type:"PTG_VOCAB_PROGRESS",words:learned},location.origin)}}catch(e){}}
 function seed(){SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");S.units.push({id:"u"+p[0],n:+p[0],t:p[1],w:[]})}else if(l.includes("=")){const p=l.split("=");S.units[S.units.length-1].w.push(nw(p[0],p[1]))}});seedInUsePdf();seedCefr();seedAdditional();save()}
 function load(){try{S=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){S=null}if(!S||!Array.isArray(S.units)){S=fresh();seed()}else merge();seedInUsePdf();seedCefr();seedAdditional()}
 function merge(){let cu=null,ok=false;SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");cu=S.units.find(u=>u.id==="u"+p[0]);if(!cu){cu={id:"u"+p[0],n:+p[0],t:p[1],w:[]};S.units.push(cu);ok=true}else ok=cu.w.length===0}else if(l.includes("=")&&cu&&ok){const p=l.split("=");cu.w.push(nw(p[0],p[1]))}});S.units.sort((a,b)=>a.n-b.n);save()}
@@ -1059,13 +1059,16 @@ window.addEventListener("message",function(event){
     if(!S||!Array.isArray(S.units)){S=fresh();seed()}else merge();
     seedInUsePdf();seedCefr();seedAdditional();
   }
-  const byWord=new Map(all().map(x=>[x.w.en.trim().toLowerCase().replace(/\s+/g," "),x.w]));
+  const byKey=new Map(all().map(x=>[String(x.u)+":"+wordKey(x.w),x.w]));
+  const byWord=new Map(all().map(x=>[wordKey(x.w),x.w]));
   event.data.words.forEach(item=>{
-    const w=byWord.get(String(item.word||"").trim().toLowerCase().replace(/\s+/g," "));
+    const key=String(item.unitId||"")+":"+String(item.word||"").trim().toLowerCase().replace(/\s+/g," ");
+    const w=byKey.get(key)||byWord.get(String(item.word||"").trim().toLowerCase().replace(/\s+/g," "));
     if(!w)return;
     if(item.learnedAt)w.l=String(item.learnedAt).slice(0,10);
     if(item.dueAt)w.d=String(item.dueAt).slice(0,10);
-    w.b=Math.max(0,Math.min(4,Number(item.repetitions)||0));
+    w.b=Math.max(0,Math.min(20,Number(item.repetitions)||0));
+    w.x=Math.max(0,Number(item.wrongCount)||0);
   });
   SYNC_READY=true;
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}
