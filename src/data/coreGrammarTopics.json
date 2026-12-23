@@ -32647,7 +32647,7 @@
             "a comparison"
           ],
           "answer": "a request",
-          "explanationUz": "Past form muloyimlik yaratadi."
+          "explanationUz": "I was wondering if ... grammatik jihatdan o‘tgan zamonda bo‘lsa-da, hozirgi iltimosni yumshatadi va uni kamroq to‘g‘ridan-to‘g‘ri qiladi."
         },
         {
           "question": "Historical present is often used to make a story ___.",
@@ -32658,7 +32658,7 @@
             "plural"
           ],
           "answer": "more vivid",
-          "explanationUz": "Hikoyani jonlantiradi."
+          "explanationUz": "Historical present o‘tgan voqeani hozirgi zamon shaklida hikoya qilib, voqeani ko‘z oldimizda sodir bo‘layotgandek jonli ko‘rsatadi."
         },
         {
           "question": "Pragmatic tense choice depends on ___.",
@@ -32669,7 +32669,7 @@
             "word length"
           ],
           "answer": "context and communicative purpose",
-          "explanationUz": "Pragmatik maqsad muhim."
+          "explanationUz": "Pragmatik tense tanlovi faqat vaqtga emas, balki vaziyat, tinglovchi bilan munosabat va so‘zlovchining kommunikativ maqsadiga ham bog‘liq."
         },
         {
           "question": "'I was hoping you could review this' uses past tense mainly to express ___.",
@@ -32856,7 +32856,7 @@
             "a hypothetical result"
           ],
           "answer": "the text's current content",
-          "explanationUz": "Akademik yozuvda present simple maqola yoki kitobning hozir ham mavjud mazmunini bayon qiladi."
+          "explanationUz": "Did you want ... o‘tgan zamon shaklidan foydalanib taklifni yumshatadi; so‘rov kamroq buyruq ohangida va muloyimroq eshitiladi."
         }
       ]
     },
@@ -32897,7 +32897,7 @@
             "All can be possible with different time meanings"
           ],
           "answer": "All can be possible with different time meanings",
-          "explanationUz": "Har uchala qolip turli vaqt kontekstida mumkin."
+          "explanationUz": "All, with va but for grammatik jihatdan mumkin, lekin ularning vaqt ma’nosi farq qiladi: all + noun hozirgi shartni, with/but for esa kontekstga qarab hozirgi yoki o‘tmishdagi shartni bildiradi."
         },
         {
           "question": "He behaves as if he ___ the owner.",
@@ -32908,7 +32908,7 @@
             "has been"
           ],
           "answer": "were",
-          "explanationUz": "As if + Past Simple noreal hozirgi holat."
+          "explanationUz": "As if he were the owner hozirgi noreal taqqoslashni beradi. Rasmiy uslubda were barcha shaxslar bilan subjunctive sifatida ishlatilishi mumkin."
         },
         {
           "question": "'Supposing' introduces ___.",
@@ -32919,7 +32919,7 @@
             "a passive agent"
           ],
           "answer": "a hypothesis",
-          "explanationUz": "Supposing farazni boshlaydi."
+          "explanationUz": "Supposing gap boshida kelib, keyingi fikrni faraz sifatida taqdim etadi; undan keyin shartli savol yoki natija kelishi mumkin."
         },
         {
           "question": "___ I known about the delay, I would have taken an earlier train.",
@@ -32930,7 +32930,7 @@
             "Would"
           ],
           "answer": "Had",
-          "explanationUz": "Had I known — If I had known qolipining inversiyali shakli."
+          "explanationUz": "Had I known — If I had known qolipining inversiyasi. If tushadi, had ega oldiga chiqadi va o‘tmishdagi bajarilmagan shartni bildiradi."
         },
         {
           "question": "Were the figures accurate, the conclusion ___ different.",
@@ -32996,7 +32996,7 @@
             "have read"
           ],
           "answer": "had read",
-          "explanationUz": "If only + past perfect o‘tmishdagi afsusni bildiradi."
+          "explanationUz": "Suppose + past simple kelajakdagi noreal yoki ehtimoli past vaziyatni faraz qiladi; didn't deliver hozirgi reja emas, faraziy shartni ko‘rsatadi."
         },
         {
           "question": "I wish the neighbours ___ making so much noise at night.",
@@ -33007,7 +33007,7 @@
             "will stop"
           ],
           "answer": "would stop",
-          "explanationUz": "Wish + would boshqa odamning bezovta qiluvchi xatti-harakati o‘zgarishini istashda ishlatiladi."
+          "explanationUz": "If only + past perfect o‘tmishda boshqacha ish qilgan bo‘lish istagi yoki afsusni bildiradi: had read — imzo qo‘yishdan oldingi o‘qish bajarilmagan."
         },
         {
           "question": "Imagine you ___ offered the position abroad. Would you accept?",
@@ -33029,7 +33029,7 @@
             "is leaving"
           ],
           "answer": "would be left",
-          "explanationUz": "If + were to kelajakdagi ehtimoli past faraz; natija would + passive."
+          "explanationUz": "Imagine you were offered — passive past shakli bilan xayoliy vaziyat yaratiladi; bu haqiqiy taklif bo‘lganini anglatmaydi."
         },
         {
           "question": "Should you ___ further assistance, contact the support team.",
@@ -33147,7 +33147,7 @@
             "with"
           ],
           "answer": "to",
-          "explanationUz": "Prepositional passive da predlog saqlanadi."
+          "explanationUz": "Object to predlogli fe’l bo‘lgani uchun passive shaklga o‘tganda ham to saqlanadi: the proposal was objected to."
         },
         {
           "question": "The report was published. The agent is ___.",
@@ -33158,7 +33158,7 @@
             "a modal"
           ],
           "answer": "omitted because it is not important",
-          "explanationUz": "Agent muhim bo‘lmasa tushiriladi."
+          "explanationUz": "Was published gapida agentni aytish shart emas: kim nashr qilgani noma’lum yoki mazkur kontekstda ahamiyatsiz bo‘lsa, passive gap agentsiz ishlatiladi."
         },
         {
           "question": "'He got promoted' is an example of ___.",
@@ -33169,7 +33169,7 @@
             "ellipsis"
           ],
           "answer": "get-passive",
-          "explanationUz": "Get-passive."
+          "explanationUz": "Get + past participle (got promoted) get-passive deyiladi; u ko‘pincha shaxs boshidan kechirgan o‘zgarish yoki hodisani ifodalaydi."
         },
         {
           "question": "The new regulations are expected ___ next month.",
@@ -33180,7 +33180,7 @@
             "being introduce"
           ],
           "answer": "to be introduced",
-          "explanationUz": "Expected to be + V3 — infinitive passive shakli."
+          "explanationUz": "Are expected to be introduced qolipida expected dan keyin infinitive passive keladi: to be + V3. Qoidalar keyingi oy joriy etilishi kutilmoqda."
         },
         {
           "question": "The suspect is believed ___ the country.",
@@ -33191,7 +33191,7 @@
             "having leave"
           ],
           "answer": "to have left",
-          "explanationUz": "Is believed to have + V3 hozirgi xabar fe’li bilan undan oldingi harakatni bildiradi."
+          "explanationUz": "Is believed to have + V3 shakli hozirgi xabar yoki qarashni, undan oldin sodir bo‘lgan harakat bilan bog‘laydi; have been discovered — perfect passive infinitive."
         },
         {
           "question": "The proposal ___ to the committee yesterday.",
@@ -33202,7 +33202,7 @@
             "was submit"
           ],
           "answer": "was submitted",
-          "explanationUz": "O‘tmishdagi passive: was + past participle."
+          "explanationUz": "Was submitted — past simple passive: was yordamchi fe’li va submit fe’lining V3 shakli birikadi. Voqea kecha sodir bo‘lgan."
         },
         {
           "question": "The company is said ___ several overseas branches.",
@@ -33213,7 +33213,7 @@
             "to operating"
           ],
           "answer": "to operate",
-          "explanationUz": "Is said to + infinitive xabar qilinayotgan hozirgi holatni beradi."
+          "explanationUz": "Is said to + infinitive xabar yoki umumiy qarashni shaxssiz bayon qiladi; to be an expert hozirgi holatni bildiradi."
         },
         {
           "question": "The documents need ___ before they can be archived.",
@@ -33224,7 +33224,7 @@
             "be sign"
           ],
           "answer": "to be signed",
-          "explanationUz": "Need to be + V3 majhul ma’nodagi zaruratni bildiradi."
+          "explanationUz": "Need to be + V3 biror ish bajarilishi zarurligini majhul nisbatda ifodalaydi; hujjatlar imzolanishi kerak."
         },
         {
           "question": "The issue was dealt ___ in the final section.",
@@ -33235,7 +33235,7 @@
             "for"
           ],
           "answer": "with",
-          "explanationUz": "Deal with predlogli fe’l; passive shaklda predlog fe’l bilan qoladi."
+          "explanationUz": "Deal with predlogli fe’l bo‘lib, passive gapda ham with fe’l birikmasidan ajralmaydi: the issue was dealt with."
         },
         {
           "question": "The chairperson was listened ___ carefully by everyone.",
@@ -33246,7 +33246,7 @@
             "with"
           ],
           "answer": "to",
-          "explanationUz": "Listen to predlogli fe’l bo‘lib, passive shaklda to saqlanadi."
+          "explanationUz": "Listen to predlogli fe’lida to saqlanadi; passive gapda speaker tinglangan shaxs bo‘lib, was listened to shakli ishlatiladi."
         },
         {
           "question": "The building is currently being renovated. This is ___.",
@@ -33257,7 +33257,7 @@
             "the future passive"
           ],
           "answer": "the present continuous passive",
-          "explanationUz": "Is being + V3 hozir davom etayotgan majhul harakatni bildiradi."
+          "explanationUz": "Is being renovated — present continuous passive. Is being yordamchi qismi hozir davom etayotgan jarayonni, renovated esa V3 ni ko‘rsatadi."
         },
         {
           "question": "The results have been carefully ___ by two independent teams.",
@@ -33268,7 +33268,7 @@
             "to check"
           ],
           "answer": "checked",
-          "explanationUz": "Have been + V3 present perfect passive tuzilmasidir."
+          "explanationUz": "Have been checked — present perfect passive: have/has been + V3. Tekshirish tugallangan va natijasi hozir muhim."
         },
         {
           "question": "The CEO was made ___ the decision publicly.",
@@ -33279,7 +33279,7 @@
             "explained"
           ],
           "answer": "to explain",
-          "explanationUz": "Make passive shaklida to-infinitive ishlatiladi: was made to explain."
+          "explanationUz": "Make someone do active shaklida to siz infinitive ishlatadi, ammo passive shaklda to qaytadi: was made to explain."
         },
         {
           "question": "The visitors were prevented ___ entering the restricted area.",
@@ -33290,7 +33290,7 @@
             "with"
           ],
           "answer": "from",
-          "explanationUz": "Prevent someone from doing something; passive shaklda ham from saqlanadi."
+          "explanationUz": "Prevent someone from doing something qolipidagi from passive shaklda ham saqlanadi; harakatning oldi olingani aytiladi."
         },
         {
           "question": "The manuscript is thought ___ in the early eighteenth century.",
@@ -33301,7 +33301,7 @@
             "that it wrote"
           ],
           "answer": "to have been written",
-          "explanationUz": "To have been written — reporting passive bilan o‘tmishdagi passive harakat."
+          "explanationUz": "Is thought to have been written — hozirgi qarash bilan oldin bajarilgan passive ishni bildiradi. Perfect infinitive passive: to have been + V3."
         },
         {
           "question": "No explanation was offered, and no responsibility was ___.",
@@ -33312,7 +33312,7 @@
             "accept"
           ],
           "answer": "accepted",
-          "explanationUz": "Was accepted — passive shaklda V3 talab qilinadi."
+          "explanationUz": "Was accepted — be fe’lidan keyin accept ning past participle shakli kerak; passive gapda ishni kim bajargani emas, qaror qabul qilingani markazda."
         },
         {
           "question": "The room must ___ before the guests arrive.",
@@ -33323,7 +33323,7 @@
             "have cleaning"
           ],
           "answer": "be cleaned",
-          "explanationUz": "Modal + be + V3 majhul nisbatning oddiy shakli."
+          "explanationUz": "Modal passive qolipi modal + be + past participle: must be cleaned. Modal fe’ldan keyin be, so‘ng V3 keladi."
         },
         {
           "question": "The issue is understood ___ by all parties.",
@@ -33334,7 +33334,7 @@
             "having resolve"
           ],
           "answer": "to have been resolved",
-          "explanationUz": "Is understood to have been resolved — oldin tugallangan passive harakat."
+          "explanationUz": "Is understood to have been resolved oldinroq hal qilingan holat haqida hozirgi umumiy tushunchani bildiradi; perfect passive infinitive ishlatilgan."
         },
         {
           "question": "The speaker was asked ___ the claim with evidence.",
@@ -33345,7 +33345,7 @@
             "supported"
           ],
           "answer": "to support",
-          "explanationUz": "Ask passive shaklida was asked to + infinitive keladi."
+          "explanationUz": "Was asked to support qolipida ask passive shaklga o‘tganda undan keyin to-infinitive keladi; speakerdan da’voni dalil bilan asoslash so‘ralgan."
         },
         {
           "question": "The original wording should be retained, and unnecessary changes should be ___.",
@@ -33356,7 +33356,7 @@
             "to avoid"
           ],
           "answer": "avoided",
-          "explanationUz": "Should be + V3 modal passive shaklidir."
+          "explanationUz": "Should be avoided — should + be + V3 shaklidagi modal passive. Keraksiz o‘zgarishlarni qilmaslik tavsiya etiladi."
         }
       ]
     },
@@ -33397,7 +33397,7 @@
             "If"
           ],
           "answer": "Whether",
-          "explanationUz": "Whether-clause subject sifatida."
+          "explanationUz": "Whether the experiment failed butun ergash gapni boshlaydi va gapda ega vazifasini bajaradi; natija yoki sabab hozircha noma’lum."
         },
         {
           "question": "The issue is ___ the findings are reliable.",
@@ -33408,7 +33408,7 @@
             "who"
           ],
           "answer": "whether",
-          "explanationUz": "Whether complement clause."
+          "explanationUz": "The issue is whether ... qolipida whether ikki ehtimol yoki ochiq savol mazmunini to‘ldiradi: topilmalar ishonchlimi yoki yo‘qmi."
         },
         {
           "question": "'What she said' functions as a ___.",
@@ -33419,7 +33419,7 @@
             "preposition"
           ],
           "answer": "noun clause",
-          "explanationUz": "What-clause ot vazifasida."
+          "explanationUz": "What she said — what bilan boshlangan nominal clause bo‘lib, butun holda ot kabi ishlaydi, masalan ega yoki to‘ldiruvchi vazifasida."
         },
         {
           "question": "It is essential ___ every applicant receives the same information.",
@@ -33430,7 +33430,7 @@
             "which"
           ],
           "answer": "that",
-          "explanationUz": "It is essential that ... formal that-clause bo‘lib, talab yoki zaruratni bildiradi."
+          "explanationUz": "It is essential that ... dan keyingi that-clause zarur talabni ifodalaydi; rasmiy ingliz tilida undan keyin subjunctive base form kelishi mumkin."
         },
         {
           "question": "The question of ___ the figures were manipulated remains unresolved.",
@@ -33441,7 +33441,7 @@
             "which"
           ],
           "answer": "whether",
-          "explanationUz": "Whether-clause noaniqlik yoki ikki ehtimolni ifodalaydi."
+          "explanationUz": "Question of whether ikki ehtimol orasidagi noaniqlikni bildiradi; bu yerda raqamlar o‘zgartirilganmi yoki yo‘qmi degan savol ochiq qolgan."
         },
         {
           "question": "I cannot understand ___ he rejected the offer.",
@@ -33452,7 +33452,7 @@
             "whose"
           ],
           "answer": "why",
-          "explanationUz": "Why-clause understand fe’lining mazmuniy to‘ldiruvchisi."
+          "explanationUz": "Why he rejected the offer nominal clause bo‘lib, understand fe’lining mazmuniy to‘ldiruvchisi; why sababni so‘raydi."
         },
         {
           "question": "___ the witness said contradicted the written statement.",
@@ -33463,7 +33463,7 @@
             "Which one"
           ],
           "answer": "What",
-          "explanationUz": "What-clause 'guvoh aytgan narsa' ma’nosida ega vazifasida."
+          "explanationUz": "What the witness said — 'guvoh aytgan narsa' degan nominal clause. Butun clause contradicted fe’lining egasi bo‘lib kelgan."
         },
         {
           "question": "The difficulty is ___ no reliable records were kept.",
@@ -33474,7 +33474,7 @@
             "who"
           ],
           "answer": "that",
-          "explanationUz": "That-clause linking fe’ldan keyin gap mazmunini izohlaydi."
+          "explanationUz": "The difficulty is that ... qolipida that-clause muammoning mazmunini to‘liq gap orqali izohlaydi."
         },
         {
           "question": "We need to establish ___ the samples were stored correctly.",
@@ -33485,7 +33485,7 @@
             "whose"
           ],
           "answer": "whether",
-          "explanationUz": "Establish whether — biror holat rost yoki rost emasligini aniqlash."
+          "explanationUz": "Establish whether ... biror taxminning rost yoki rost emasligini aniqlashni bildiradi; whether-clause establish fe’lining to‘ldiruvchisi."
         },
         {
           "question": "___ surprised the reviewers was that the method had never been tested.",
@@ -33496,7 +33496,7 @@
             "Which"
           ],
           "answer": "What",
-          "explanationUz": "What surprised the reviewers ega vazifasidagi nominal clause."
+          "explanationUz": "What surprised the reviewers ega vazifasidagi nominal clause; uning ichidagi what 'hayratga solgan narsa' ma’nosini beradi."
         },
         {
           "question": "There is little doubt ___ the policy needs revision.",
@@ -33507,7 +33507,7 @@
             "which"
           ],
           "answer": "that",
-          "explanationUz": "Doubt otidan keyingi that-clause ishonch mazmunini to‘ldiradi."
+          "explanationUz": "There is little doubt that ... da that-clause doubt otining mazmunini to‘ldirib, qaysi fikr deyarli shubhasiz ekanini aytadi."
         },
         {
           "question": "The report explains ___ the decline occurred, not merely when.",
@@ -33518,7 +33518,7 @@
             "whose"
           ],
           "answer": "how",
-          "explanationUz": "How-clause jarayon yoki sababning qanday yuz berganini tushuntiradi."
+          "explanationUz": "How the process occurred nominal clause bo‘lib, jarayon qanday kechganini bildiradi; clause oldingi fe’l yoki otning mazmunini to‘ldiradi."
         },
         {
           "question": "It remains uncertain ___ the agreement will be renewed.",
@@ -33529,7 +33529,7 @@
             "which one"
           ],
           "answer": "whether",
-          "explanationUz": "It remains uncertain whether — natija yoki javob hali noma’lum."
+          "explanationUz": "It remains uncertain whether ... hali javobi aniqlanmagan savolni bildiradi; whether yangilanish bo‘ladimi-yo‘qmi degan ikki ehtimolni ochiq qoldiradi."
         },
         {
           "question": "The assumption ___ all participants had consented proved false.",
@@ -33540,7 +33540,7 @@
             "who"
           ],
           "answer": "that",
-          "explanationUz": "Noun complement that-clause assumption mazmunini ochib beradi."
+          "explanationUz": "Assumption that ... qolipida that-clause taxminning aynan nimadan iboratligini ochadi; bu yerda barcha ishtirokchilar rozilik bergan degan taxmin."
         },
         {
           "question": "I am concerned about ___ the revised figures are comparable.",
@@ -33551,7 +33551,7 @@
             "which"
           ],
           "answer": "whether",
-          "explanationUz": "Preposition about dan keyin whether-clause kelishi mumkin."
+          "explanationUz": "About predlogidan keyin whether-clause kelib, raqamlar o‘zaro taqqoslanadimi degan masalani bildiradi; whether noaniqlikni saqlaydi."
         },
         {
           "question": "___ matters is not the size of the sample but its representativeness.",
@@ -33562,7 +33562,7 @@
             "Which one"
           ],
           "answer": "What",
-          "explanationUz": "What matters butun nominal gap sifatida ega bo‘lib kelgan."
+          "explanationUz": "What matters butun clause sifatida ega bo‘lib, 'muhim bo‘lgan narsa' ma’nosini beradi; keyingi qism sample hajmi emas, vakillik darajasi muhimligini aniqlaydi."
         },
         {
           "question": "The committee debated ___ should take responsibility for the error.",
@@ -33573,7 +33573,7 @@
             "whose"
           ],
           "answer": "who",
-          "explanationUz": "Who-clause javobgar shaxsni aniqlovchi nominal clause."
+          "explanationUz": "Who should take responsibility nominal clause bo‘lib, who javobgar bo‘lishi kerak bo‘lgan shaxsni so‘raydi; clause debated fe’lining to‘ldiruvchisi."
         },
         {
           "question": "It is possible ___ the apparent difference is due to chance.",
@@ -33584,7 +33584,7 @@
             "which"
           ],
           "answer": "that",
-          "explanationUz": "It is possible that ... ehtimoliy mazmunni ifodalovchi that-clause."
+          "explanationUz": "It is possible that ... ehtimolni bildiruvchi impersonal qolip; that-clause mumkin deb baholanayotgan holatni bayon qiladi."
         },
         {
           "question": "The central issue is not ___ the data exist, but how they were collected.",
@@ -33595,7 +33595,7 @@
             "whose"
           ],
           "answer": "whether",
-          "explanationUz": "Not whether ... but how ikki xil savol mazmunini qarama-qarshi qo‘yadi."
+          "explanationUz": "Not whether ... but how ikki savol turini qarama-qarshi qo‘yadi: masala rost yoki yolg‘onligida emas, jarayon qanday amalga oshganida."
         },
         {
           "question": "She gave no indication of ___ she intended to accept the invitation.",
@@ -33606,7 +33606,7 @@
             "which one"
           ],
           "answer": "whether",
-          "explanationUz": "Indication of whether qabul qilish-qilmaslik noaniqligini bildiradi."
+          "explanationUz": "Indication of whether ... iborasida whether qabul qilish-qilmaslik haqidagi noaniqlikni bildiruvchi clause ni kiritadi."
         }
       ]
     },
@@ -33647,7 +33647,7 @@
             "Finished having"
           ],
           "answer": "Having finished",
-          "explanationUz": "Perfect participle oldin tugagan ish."
+          "explanationUz": "Having finished — perfect participle: bu ish keyingi harakatdan oldin tugaganini ko‘rsatadi. Avval vazifani bitirdi, shundan keyin hamkasbiga yordam berdi."
         },
         {
           "question": "The files ___ yesterday are confidential.",
@@ -33658,7 +33658,7 @@
             "to submit"
           ],
           "answer": "submitted",
-          "explanationUz": "Past participle passive ma’noda."
+          "explanationUz": "Submitted yesterday — past participle bilan qisqartirilgan passive relative clause; to‘liq shakli the files that were submitted yesterday."
         },
         {
           "question": "Non-finite clauses lack ___.",
@@ -33669,7 +33669,7 @@
             "a subject in every case"
           ],
           "answer": "finite tense/person marking",
-          "explanationUz": "Non-finite shakllarda finite tense yo‘q."
+          "explanationUz": "Non-finite clause da fe’l shaxs va zamon bo‘yicha finite tarzda tuslanmaydi; infinitive, gerund va participle shakllari shular jumlasidan."
         },
         {
           "question": "___ the evidence twice, the analyst submitted the report.",
@@ -33680,7 +33680,7 @@
             "Checked having"
           ],
           "answer": "Having checked",
-          "explanationUz": "Having + V3 oldin tugallangan ishni keyingi harakatdan avval ko‘rsatadi."
+          "explanationUz": "Having + V3 oldin tugallangan ishni keyingi harakatdan ajratadi; having completed dan keyin asosiy gapdagi harakat sodir bo‘ladi."
         },
         {
           "question": "The documents ___ by the legal team are ready for signature.",
@@ -33691,7 +33691,7 @@
             "having review"
           ],
           "answer": "reviewed",
-          "explanationUz": "Past participle clause documents so‘zini aniqlaydi va passive ma’noni beradi."
+          "explanationUz": "Submitted by the committee kabi past participle clause files otini aniqlaydi va hujjatlar kimdir tomonidan topshirilganini bildiradi."
         },
         {
           "question": "___ from the main road, the village is difficult to reach.",
@@ -33702,7 +33702,7 @@
             "To isolated"
           ],
           "answer": "Being isolated",
-          "explanationUz": "Being + V3 holat yoki sababni bildiruvchi passive non-finite clause."
+          "explanationUz": "Being + V3 passive non-finite clause bo‘lib, ega boshdan kechirayotgan holat yoki sababni ifodalashi mumkin; being reviewed — ko‘rib chiqilayotgan."
         },
         {
           "question": "The researcher avoided ___ the results before the checks were complete.",
@@ -33713,7 +33713,7 @@
             "published"
           ],
           "answer": "publishing",
-          "explanationUz": "Avoid fe’lidan keyin gerund (-ing) ishlatiladi."
+          "explanationUz": "Avoid fe’lidan keyin odatda gerund (-ing) keladi: avoid publishing. Bu yerda tekshiruv tugamaguncha natijalarni e’lon qilishdan tiyilish nazarda tutilgan."
         },
         {
           "question": "She left the room without ___ a word.",
@@ -33724,7 +33724,7 @@
             "say"
           ],
           "answer": "saying",
-          "explanationUz": "Without predlogidan keyin gerund ishlatiladi."
+          "explanationUz": "Without predlogidan keyin fe’l ishlatilsa, u gerund shaklida keladi: without saying. Shuning uchun say emas, saying kerak."
         },
         {
           "question": "The first person ___ the summit was a local climber.",
@@ -33735,7 +33735,7 @@
             "having reach"
           ],
           "answer": "to reach",
-          "explanationUz": "Ordinal/superlative ifodalardan keyin to-infinitive aniqlovchi bo‘lib kelishi mumkin."
+          "explanationUz": "The first to arrive kabi tuzilmada ordinal yoki superlative dan keyin to-infinitive kelib, kim birinchi bo‘lganini aniqlaydi."
         },
         {
           "question": "The instructions ___ with the device should be read carefully.",
@@ -33746,7 +33746,7 @@
             "having provide"
           ],
           "answer": "provided",
-          "explanationUz": "Provided with the device — reduced passive relative clause."
+          "explanationUz": "Provided with the device — that were provided with the device qisqartmasi; past participle files/instructions bilan passive aloqani bildiradi."
         },
         {
           "question": "___ the deadline, the team requested an extension.",
@@ -33757,7 +33757,7 @@
             "Having been miss"
           ],
           "answer": "Having missed",
-          "explanationUz": "Perfect participle oldin sodir bo‘lgan faol harakatni bildiradi."
+          "explanationUz": "Having missed the deadline — jamoa muddatni avval o‘tkazib yuborgan, keyin uzaytirish so‘ragan. Perfect participle voqealar ketma-ketligini ko‘rsatadi."
         },
         {
           "question": "The committee has several issues ___ before the proposal can proceed.",
@@ -33768,7 +33768,7 @@
             "having resolve"
           ],
           "answer": "to resolve",
-          "explanationUz": "Issues to resolve — kelajakda bajarilishi kerak bo‘lgan ishni bildiruvchi infinitive clause."
+          "explanationUz": "Issues to resolve — hal qilinishi kerak bo‘lgan masalalar. To-infinitive bu yerda kelajakdagi vazifa yoki zaruratni aniqlaydi."
         },
         {
           "question": "The road ___ through the forest leads to the lake.",
@@ -33779,7 +33779,7 @@
             "having ran"
           ],
           "answer": "running",
-          "explanationUz": "Running through the forest — faol ma’nodagi present participle clause."
+          "explanationUz": "Running through the forest — present participle clause; running harakatini ega bajarayotgani uchun active ma’no beradi."
         },
         {
           "question": "___ by the unexpected result, the team repeated the experiment.",
@@ -33790,7 +33790,7 @@
             "To surprising"
           ],
           "answer": "Surprised",
-          "explanationUz": "Surprised by ... — qisqartirilgan passive participle clause."
+          "explanationUz": "Surprised by the result — the team was surprised by the result gapining qisqartirilgan passive ko‘rinishi."
         },
         {
           "question": "He is believed ___ the original manuscript.",
@@ -33801,7 +33801,7 @@
             "having discover"
           ],
           "answer": "to have discovered",
-          "explanationUz": "Reporting structure + perfect infinitive oldin sodir bo‘lgan kashfiyotni bildiradi."
+          "explanationUz": "To have been discovered — perfect passive infinitive; kashf etish asosiy reporting fe’lga nisbatan oldin sodir bo‘lganini bildiradi."
         },
         {
           "question": "I remember ___ the same warning years ago.",
@@ -33812,7 +33812,7 @@
             "having give"
           ],
           "answer": "being given",
-          "explanationUz": "Remember + gerund passive oldin boshdan kechirilgan voqeani eslashni bildiradi."
+          "explanationUz": "Remember + gerund o‘tmishda boshdan kechirilgan ishni eslashni bildiradi; being interviewed esa suhbatdan o‘tkazilgan holatni anglatadi."
         },
         {
           "question": "The company hopes ___ the new facility by autumn.",
@@ -33823,7 +33823,7 @@
             "complete"
           ],
           "answer": "to have completed",
-          "explanationUz": "Hope + perfect infinitive belgilangan kelajak vaqtigacha tugatish niyatini bildiradi."
+          "explanationUz": "Hope + perfect infinitive kelajakdagi belgilangan muddatgacha ishni tugatib qo‘yish umidini bildiradi: to have completed."
         },
         {
           "question": "___ no further questions, the chairperson closed the meeting.",
@@ -33834,7 +33834,7 @@
             "It being there"
           ],
           "answer": "There being",
-          "explanationUz": "There being + noun absolute construction bo‘lib, vaziyat fonini beradi."
+          "explanationUz": "There being + noun absolute construction bo‘lib, bosh gapga grammatik jihatdan tobe bo‘lmagan fon vaziyatni beradi."
         },
         {
           "question": "The applicants ___ for interview will be contacted next week.",
@@ -33845,7 +33845,7 @@
             "having select"
           ],
           "answer": "selected",
-          "explanationUz": "Selected for interview — applicants so‘zini aniqlovchi reduced passive relative clause."
+          "explanationUz": "Selected for interview — applicants who were selected for interview qisqartmasi; V3 passive ma’noda applicants ni aniqlaydi."
         },
         {
           "question": "Rather than ___ the figures, the auditor requested the original records.",
@@ -33856,7 +33856,7 @@
             "estimate to"
           ],
           "answer": "estimating",
-          "explanationUz": "Rather than predlog/bog‘lovchi sifatida kelganda parallel gerund shakli ishlatiladi."
+          "explanationUz": "Rather than dan keyin parallel tuzilma saqlanadi; avoid fe’li gerund talab qilgani uchun doing shakli tabiiy."
         }
       ]
     },
@@ -33897,7 +33897,7 @@
             "verb endings only"
           ],
           "answer": "information flow and focus",
-          "explanationUz": "Axborot oqimi va urg‘u."
+          "explanationUz": "Stylistic word order axborotning gap bo‘ylab qanday taqsimlanishini va qaysi bo‘lakka urg‘u tushishini boshqaradi; grammatik ma’no bilan birga uslubiy fokus ham muhim."
         },
         {
           "question": "'At the end of the hall stood a statue' uses ___.",
@@ -33908,7 +33908,7 @@
             "passive perfect"
           ],
           "answer": "inversion",
-          "explanationUz": "Joy iborasi boshida, keyin verb-subject."
+          "explanationUz": "At the end of the hall joy iborasi gap boshiga chiqarilgan, undan keyin stood + a statue tartibi kelgan. Bu hikoyaviy subject-verb inversion."
         },
         {
           "question": "End-weight tends to place longer information ___.",
@@ -33919,7 +33919,7 @@
             "inside a noun"
           ],
           "answer": "at the end",
-          "explanationUz": "Uzun bo‘lak gap oxiriga joylashadi."
+          "explanationUz": "End-weight tamoyili uzun yoki murakkab axborotni gap oxiriga joylashtiradi; shu tariqa gap boshi yengil, oxiri esa asosiy yangi ma’lumot uchun qulay bo‘ladi."
         },
         {
           "question": "Rarely ___ such a convincing explanation.",
@@ -33930,7 +33930,7 @@
             "I heard have"
           ],
           "answer": "have I heard",
-          "explanationUz": "Rarely gap boshida kelganda subject va auxiliary inversiyasi ishlatiladi."
+          "explanationUz": "Rarely gap boshida cheklovchi ma’noda kelganda subject-auxiliary inversion talab etadi: rarely have we seen, rarely did they agree."
         },
         {
           "question": "Not only ___ the deadline, but she also exceeded the target.",
@@ -33941,7 +33941,7 @@
             "she did met"
           ],
           "answer": "did she meet",
-          "explanationUz": "Not only boshida kelganda yordamchi fe’l egadan oldin keladi."
+          "explanationUz": "Not only gap boshida ishlatilganda birinchi clause da yordamchi fe’l egadan oldin keladi: not only did she meet; ikkinchi qism oddiy tartibda qoladi."
         },
         {
           "question": "Only after the review ___ the seriousness of the error.",
@@ -33952,7 +33952,7 @@
             "realised we"
           ],
           "answer": "did we realise",
-          "explanationUz": "Only + adverbial boshida kelsa, bosh gapda subject-auxiliary inversion bo‘ladi."
+          "explanationUz": "Only + vaqt yoki shart iborasi gap boshida kelganda bosh gapda inversion yuz beradi; yordamchi fe’l egadan oldinga chiqadi."
         },
         {
           "question": "Into the room ___ three senior investigators.",
@@ -33963,7 +33963,7 @@
             "were walk"
           ],
           "answer": "walked",
-          "explanationUz": "Joyni bildiruvchi fronted phrase bilan hikoyaviy inversionda fe’l egadan oldin kelishi mumkin."
+          "explanationUz": "Joy iborasi boshiga chiqarilganda, ayniqsa hikoya uslubida, intransitive fe’l egadan oldin kelishi mumkin: At the doorway stood a guard."
         },
         {
           "question": "So persuasive ___ that the panel approved the proposal immediately.",
@@ -33974,7 +33974,7 @@
             "her argument did"
           ],
           "answer": "was her argument",
-          "explanationUz": "So + adjective boshida kelganida inversion: so persuasive was..."
+          "explanationUz": "So persuasive gap boshida ta’kidlangani uchun be fe’li egadan oldin keladi: So persuasive was her argument that ..."
         },
         {
           "question": "Under no circumstances ___ confidential files externally.",
@@ -33985,7 +33985,7 @@
             "share you should"
           ],
           "answer": "should you share",
-          "explanationUz": "Under no circumstances kabi inkor ma’noli ibora boshida inversion talab qiladi."
+          "explanationUz": "Under no circumstances inkor-cheklovchi ibora gap boshida kelib, subject-auxiliary inversion talab qiladi: under no circumstances should you ..."
         },
         {
           "question": "The report, ___, was accepted by the board.",
@@ -33996,7 +33996,7 @@
             "what unusually detailed"
           ],
           "answer": "which was unusually detailed",
-          "explanationUz": "Non-defining relative clause qo‘shimcha ma’lumot beradi va vergul bilan ajratiladi."
+          "explanationUz": "Non-defining relative clause qo‘shimcha, zarur bo‘lmagan ma’lumot beradi; yozuvda odatda ikki tomondan vergul bilan ajratiladi."
         },
         {
           "question": "What the committee needs is not more data ___ clearer interpretation.",
@@ -34007,7 +34007,7 @@
             "unless"
           ],
           "answer": "but",
-          "explanationUz": "Not ... but parallel contrast orqali ikki unsur qarama-qarshi qo‘yiladi."
+          "explanationUz": "Not ... but ... ikki parallel bo‘lakni qarama-qarshi qo‘yadi; grammatik shakllar parallel bo‘lsa, taqqoslash ravshan bo‘ladi."
         },
         {
           "question": "The more carefully the evidence is examined, ___.",
@@ -34018,7 +34018,7 @@
             "the claim appears least"
           ],
           "answer": "the less likely the claim appears",
-          "explanationUz": "The ... the ... comparative correlative tuzilmasi parallel qiyosni beradi."
+          "explanationUz": "The + comparative, the + comparative qolipi bir o‘zgarish ikkinchisiga mutanosib ta’sir qilishini bildiradi: qancha ko‘p ..., shuncha ..."
         },
         {
           "question": "Little ___ that the decision would have such consequences.",
@@ -34029,7 +34029,7 @@
             "realised they"
           ],
           "answer": "did they realise",
-          "explanationUz": "Little boshida kelganida past simple inversion uchun did ishlatiladi."
+          "explanationUz": "Little gap boshida 'deyarli bilmaslik' ma’nosida kelganda past simple inversion uchun did egadan oldinga chiqadi; asosiy fe’l realise shaklida qoladi."
         },
         {
           "question": "At no point ___ that the figures had been altered.",
@@ -34040,7 +34040,7 @@
             "claimed he"
           ],
           "answer": "did he claim",
-          "explanationUz": "At no point inkor cheklovi sabab yordamchi fe’l egadan oldinga chiqadi."
+          "explanationUz": "At no point inkor ma’noli vaqt iborasi gap boshida kelgani sabab yordamchi fe’l egadan oldinga o‘tadi."
         },
         {
           "question": "The proposal was rejected, as ___ the earlier version.",
@@ -34051,7 +34051,7 @@
             "had it"
           ],
           "answer": "had been",
-          "explanationUz": "As had been the earlier version — oldingi passive kesimni takrorlamaslik uchun inversion/ellipsis."
+          "explanationUz": "As had been the earlier version shakli oldingi gapdagi passive kesimni takrorlamaydi; as bilan qiyosiy ergash gapda had been inversioni rasmiy uslub beradi."
         },
         {
           "question": "Such ___ of the evidence that further analysis was unavoidable.",
@@ -34062,7 +34062,7 @@
             "complexity did"
           ],
           "answer": "was the complexity",
-          "explanationUz": "Such + be + subject + that natijaviy, formal inversion qolipi."
+          "explanationUz": "Such was the complexity ... qolipida such bilan boshlangan ta’kid sabab be fe’li egadan oldinga chiqadi; that-clause natijani ko‘rsatadi."
         },
         {
           "question": "He spoke quietly, and ___ everyone in the room.",
@@ -34073,7 +34073,7 @@
             "did so"
           ],
           "answer": "so did",
-          "explanationUz": "So + auxiliary + subject boshqa subyekt ham shu ishni qilganini bildiradi."
+          "explanationUz": "So + auxiliary + subject qolipi oldingi fikrga qo‘shimcha subyekt ham xuddi shu ishni qilganini bildiradi; yordamchi fe’l zamon va aspektni moslaydi."
         },
         {
           "question": "The explanation was neither clear ___ convincing.",
@@ -34084,7 +34084,7 @@
             "but"
           ],
           "answer": "nor",
-          "explanationUz": "Neither ... nor parallel ikki inkor unsurini bog‘laydi."
+          "explanationUz": "Neither ... nor ikki inkor unsurini parallel bog‘laydi; bu gapda clear va convincing sifatlari bir xil grammatik shaklda turadi."
         },
         {
           "question": "Much ___, the revised policy failed to address the central issue.",
@@ -34095,7 +34095,7 @@
             "it improved as"
           ],
           "answer": "as it improved",
-          "explanationUz": "Much as + clause concessive ma’noda 'qanchalik ... bo‘lmasin' degani."
+          "explanationUz": "Much as + clause concessive tuzilma bo‘lib, 'qanchalik ... bo‘lmasin' ma’nosini beradi va kutilgan qarama-qarshi natijani kiritadi."
         },
         {
           "question": "On the far side of the valley ___ a small research station.",
@@ -34106,7 +34106,7 @@
             "was stand"
           ],
           "answer": "stood",
-          "explanationUz": "Joy iborasi oldinga chiqarilganda intransitive verb-subject inversion uslubiy urg‘u beradi."
+          "explanationUz": "Joyni bildiruvchi ibora gap boshiga chiqarilib, undan keyin intransitive fe’l va ega kelishi mumkin; bu inversion joylashuvni ta’kidlaydi."
         }
       ]
     },
@@ -34146,7 +34146,7 @@
             "Things went up a lot."
           ],
           "answer": "The findings indicate a substantial increase.",
-          "explanationUz": "Formal, aniq va xolis ifoda."
+          "explanationUz": "The findings indicate a substantial increase rasmiy hisobotga mos: aniq termin, xolis ohang va og‘zaki slangdan xoli ifoda ishlatilgan."
         },
         {
           "question": "Register depends on ___.",
@@ -34157,7 +34157,7 @@
             "alphabet"
           ],
           "answer": "audience and purpose",
-          "explanationUz": "Auditoriya va maqsad."
+          "explanationUz": "Register tanlovi kimga murojaat qilinayotgani va matn yoki nutqning maqsadiga bog‘liq; bir xil fikr do‘stga va rasmiy hisobotda turlicha ifodalanishi mumkin."
         },
         {
           "question": "Which feature is common in informal speech?",
@@ -34168,7 +34168,7 @@
             "passive in every sentence"
           ],
           "answer": "contractions",
-          "explanationUz": "Qisqartmalar norasmiy nutqda ko‘p."
+          "explanationUz": "Contractions (I'm, don't, we've) kundalik og‘zaki nutqda tez-tez ishlatiladi; juda rasmiy matnda ko‘pincha to‘liq shakllar afzal."
         },
         {
           "question": "Which sentence best suits a formal academic report?",
@@ -34179,7 +34179,7 @@
             "The results were a bit crazy."
           ],
           "answer": "The results were unexpectedly significant.",
-          "explanationUz": "Formal registerda neytral va aniq ravish tanlanadi; norasmiy so‘zlardan qochiladi."
+          "explanationUz": "Formal registerda neytral va aniq ravish tanlanadi; highly yoki substantially kabi so‘zlar vaziyatga mos bo‘lsa, slang o‘rnini bosadi."
         },
         {
           "question": "In a formal email, which request is most appropriately phrased?",
@@ -34190,7 +34190,7 @@
             "You gotta send it."
           ],
           "answer": "Could you please forward the file at your convenience?",
-          "explanationUz": "Could you please va at your convenience muloyim formal so‘rov yaratadi."
+          "explanationUz": "Could you please va at your convenience kabi iboralar iltimosni hurmat bilan, bosimni kamaytirgan holda ifodalaydi."
         },
         {
           "question": "Which feature is most typical of legal or administrative register?",
@@ -34201,7 +34201,7 @@
             "unfinished clauses"
           ],
           "answer": "precise defined terminology",
-          "explanationUz": "Huquqiy va ma’muriy matnlarda aniqlik uchun belgilangan terminlar ishlatiladi."
+          "explanationUz": "Huquqiy va ma’muriy matnda belgilangan terminlardan izchil foydalanish kerak; terminni tasodifiy sinonim bilan almashtirish noaniqlik tug‘dirishi mumkin."
         },
         {
           "question": "Choose the most suitable wording for a scientific paper.",
@@ -34212,7 +34212,7 @@
             "It was a huge win."
           ],
           "answer": "The analysis indicated an association.",
-          "explanationUz": "Indicated an association ehtiyotkor va ilmiy uslubga mos ifoda."
+          "explanationUz": "Indicated an association ehtiyotkor ilmiy bayon: u ikki omil o‘rtasidagi bog‘liqlikni bildiradi, lekin sabab-oqibatni isbotlangan deb da’vo qilmaydi."
         },
         {
           "question": "Which contraction is least suitable in a highly formal report?",
@@ -34223,7 +34223,7 @@
             "will not"
           ],
           "answer": "doesn't",
-          "explanationUz": "Formal matnda qisqartmalar (doesn't) odatda to‘liq shaklga almashtiriladi."
+          "explanationUz": "Formal yozuvda contractions ko‘pincha to‘liq shaklga almashtiriladi; does not grammatik jihatdan to‘g‘ri va rasmiyroq."
         },
         {
           "question": "A formal register generally favours ___ over vague expressions.",
@@ -34234,7 +34234,7 @@
             "imprecise pronouns"
           ],
           "answer": "specific terminology",
-          "explanationUz": "Aniq terminlar ma’noni ravshan qiladi va noaniqlikni kamaytiradi."
+          "explanationUz": "Aniq terminlar bir ma’noli tushunishga yordam beradi; noaniq yoki umumiy so‘zlar ilmiy matnda nimani nazarda tutayotganini yashirishi mumkin."
         },
         {
           "question": "Which sentence uses appropriate hedging?",
@@ -34245,7 +34245,7 @@
             "There is no doubt whatsoever."
           ],
           "answer": "The findings may indicate a possible relationship.",
-          "explanationUz": "May indicate ehtiyotkor xulosa bo‘lib, dalil chegarasini tan oladi."
+          "explanationUz": "May indicate xulosa ehtiyotkor ekanini ko‘rsatadi; dalillar ehtimolni qo‘llab-quvvatlaydi, ammo mutlaq isbot darajasiga yetmagan."
         },
         {
           "question": "In a customer-support reply, which opening is most professional?",
@@ -34256,7 +34256,7 @@
             "Listen here."
           ],
           "answer": "Thank you for contacting us.",
-          "explanationUz": "Minnatdorchilik bilan boshlangan neytral murojaat professional registerga mos."
+          "explanationUz": "Minnatdorchilik bildiruvchi neytral murojaat professional auditoriyaga mos; haddan tashqari norasmiy yoki buyruq ohangidan qochadi."
         },
         {
           "question": "Which phrase is more appropriate in a formal report than in casual conversation?",
@@ -34267,7 +34267,7 @@
             "tons of"
           ],
           "answer": "a substantial proportion",
-          "explanationUz": "A substantial proportion miqdorni rasmiy va aniq ifodalaydi."
+          "explanationUz": "A substantial proportion rasmiy registrda ulushni ixcham va aniq ifodalaydi; a lot of people kabi og‘zaki ifodadan ko‘ra mosroq."
         },
         {
           "question": "Which sentence avoids an overly categorical academic claim?",
@@ -34278,7 +34278,7 @@
             "It can never be otherwise."
           ],
           "answer": "This result is consistent with the possibility that...",
-          "explanationUz": "Consistent with the possibility akademik ehtiyotkorlikni saqlaydi."
+          "explanationUz": "Consistent with the possibility ehtimolni butunlay tasdiqlamaydi; akademik yozuvda dalil darajasiga mos ehtiyotkorlikni saqlaydi."
         },
         {
           "question": "Which wording is most concise and formal?",
@@ -34289,7 +34289,7 @@
             "For the reason that..."
           ],
           "answer": "Because the sample was small...",
-          "explanationUz": "Because ortiqcha so‘zsiz sababni ifodalaydi."
+          "explanationUz": "Because the sample was small sababni bevosita va ixcham bildiradi; ortiqcha so‘zlar qo‘shmasdan mantiqiy aloqani ko‘rsatadi."
         },
         {
           "question": "A report addressed to specialists may appropriately use technical terminology because of its ___.",
@@ -34300,7 +34300,7 @@
             "publication date only"
           ],
           "answer": "audience",
-          "explanationUz": "Register tanlovi o‘quvchining bilim darajasi va ehtiyojiga mos bo‘lishi kerak."
+          "explanationUz": "Register o‘quvchining bilim darajasi, ehtiyoji va matn maqsadiga mos bo‘lishi kerak; bir uslub barcha auditoriyaga to‘g‘ri kelmaydi."
         },
         {
           "question": "Which expression is most suitable for a formal disagreement?",
@@ -34311,7 +34311,7 @@
             "No way."
           ],
           "answer": "I would question the assumption that...",
-          "explanationUz": "I would question muloyim, professional e’tiroz bildiradi."
+          "explanationUz": "I would question the assumption ... muloyim, professional e’tiroz bildiradi; fikrni keskin rad etmasdan, asosiy taxminni muhokamaga ochadi."
         },
         {
           "question": "Which sentence is most appropriate for an informal message to a close friend?",
@@ -34322,7 +34322,7 @@
             "Please be advised that..."
           ],
           "answer": "Fancy meeting up later?",
-          "explanationUz": "Close friendga oddiy, suhbatga xos ifoda mos; rasmiy qoliplar ortiqcha."
+          "explanationUz": "Yaqin do‘st bilan oddiy, tabiiy suhbat uslubi mos; ortiqcha rasmiy qolip muloqotni sun’iy qilib qo‘yishi mumkin."
         },
         {
           "question": "In academic writing, nominalisation is useful when it ___.",
@@ -34333,7 +34333,7 @@
             "hides the main point"
           ],
           "answer": "helps package processes as concepts",
-          "explanationUz": "Nominalisation jarayonni tushuncha sifatida ixcham ifodalashga yordam beradi, lekin me’yorida."
+          "explanationUz": "Nominalisation fe’l yoki sifatdagi jarayonni ot shaklida ifodalaydi; akademik matnda ixchamlik beradi, lekin haddan tashqari ko‘p ishlatilsa gapni og‘irlashtiradi."
         },
         {
           "question": "Which phrase is overly informal for a research article?",
@@ -34344,7 +34344,7 @@
             "the evidence supports"
           ],
           "answer": "a lot of stuff",
-          "explanationUz": "Stuff noaniq va norasmiy; research article aniq otlarni talab qiladi."
+          "explanationUz": "Stuff juda umumiy va norasmiy so‘z; research article da material, data, equipment yoki boshqa aniq otni tanlash kerak."
         },
         {
           "question": "A writer should choose register primarily according to ___.",
@@ -34355,7 +34355,7 @@
             "the number of paragraphs"
           ],
           "answer": "purpose, audience and context",
-          "explanationUz": "Register maqsad, auditoriya va kommunikativ vaziyatga mos tanlanadi."
+          "explanationUz": "Register maqsad, auditoriya va vaziyatga qarab tanlanadi; rasmiylik darajasi shu uch omilga mos bo‘lishi lozim."
         }
       ],
       "whenToUse": "Rasmiy xat, akademik matn, ish yozishmalari va norasmiy suhbatda auditoriya hamda vaziyatga mos grammatik shakl tanlashda."
@@ -34396,7 +34396,7 @@
             "nominalisation"
           ],
           "answer": "repair/reformulation",
-          "explanationUz": "Nutqda o‘zini tuzatish."
+          "explanationUz": "I was—well, I meant ... so‘zlovchi gapni boshlagach, uni to‘xtatib tuzatmoqda yoki qayta ifodalamoqda; bu spoken discourse dagi repair/reformulation."
         },
         {
           "question": "Tag questions are common in ___.",
@@ -34407,7 +34407,7 @@
             "passive clauses only"
           ],
           "answer": "spoken interaction",
-          "explanationUz": "Tag questions suhbatni boshqaradi."
+          "explanationUz": "Tag questions suhbatda tasdiq so‘rash, suhbatdoshni javobga undash yoki umumiy fikrni tekshirish uchun keng ishlatiladi."
         },
         {
           "question": "Spoken grammar is often ___.",
@@ -34418,7 +34418,7 @@
             "without discourse markers"
           ],
           "answer": "more flexible and interactive",
-          "explanationUz": "Og‘zaki nutq interaktiv."
+          "explanationUz": "Spoken grammar ko‘pincha interaktiv va moslashuvchan: so‘zlovchi suhbatdoshning javobi, pauza va vaziyatga qarab gapini o‘zgartirishi mumkin."
         },
         {
           "question": "In conversation, 'Well, I—actually, I agree' is an example of ___.",
@@ -34429,7 +34429,7 @@
             "nominalisation"
           ],
           "answer": "self-repair",
-          "explanationUz": "So‘zlovchi gap davomida fikrini qayta tuzatishi self-repair deyiladi."
+          "explanationUz": "Self-repair so‘zlovchi avvalgi so‘z yoki tuzilmani qayta ko‘rib, tuzatishini bildiradi; bu og‘zaki nutqda tabiiy hodisa."
         },
         {
           "question": "The expression 'you know' can function as ___.",
@@ -34440,7 +34440,7 @@
             "a tense marker"
           ],
           "answer": "a discourse marker",
-          "explanationUz": "You know suhbatda tinglovchi bilan aloqa va umumiy bilimni tekshirish uchun ishlatilishi mumkin."
+          "explanationUz": "You know tinglovchi bilan umumiy tushuncha borligini tekshirishi yoki diqqatni ushlab turuvchi discourse marker vazifasini bajarishi mumkin."
         },
         {
           "question": "'Anyway, let's return to the main point' uses anyway to ___.",
@@ -34451,7 +34451,7 @@
             "show possession"
           ],
           "answer": "manage a topic shift",
-          "explanationUz": "Anyway suhbatni boshqa yo‘nalishga burish yoki mavzuga qaytarishda ishlaydi."
+          "explanationUz": "Anyway mavzuni o‘zgartirish, avvalgi mavzuga qaytish yoki gapni yakunlashga yordam beradigan discourse marker."
         },
         {
           "question": "Which tag question is standard after 'Nobody called'?",
@@ -34462,7 +34462,7 @@
             "wasn't it?"
           ],
           "answer": "did they?",
-          "explanationUz": "Nobody inkor olmoshi bo‘lgani uchun tag odatda ijobiy va they bilan keladi."
+          "explanationUz": "Nobody inkor olmoshi bo‘lgani uchun odatiy tag ijobiy shaklda keladi; zamonaviy ingliz tilida olmosh sifatida they ishlatiladi: do they?"
         },
         {
           "question": "'Let's take a break, shall we?' uses a tag to ___.",
@@ -34473,7 +34473,7 @@
             "report speech"
           ],
           "answer": "make a suggestion inclusive",
-          "explanationUz": "Let's bilan taklifdan keyin shall we? ishlatiladi."
+          "explanationUz": "Let's bilan boshlangan taklifga odatiy tag shall we? bo‘ladi; u taklifni birgalikdagi harakat sifatida ko‘rsatadi."
         },
         {
           "question": "In spoken English, 'Sort of' may be used to ___.",
@@ -34484,7 +34484,7 @@
             "introduce a defining relative clause"
           ],
           "answer": "soften or approximate a statement",
-          "explanationUz": "Sort of norasmiy nutqda fikrni yumshatadi yoki to‘liq aniq emasligini ko‘rsatadi."
+          "explanationUz": "Sort of norasmiy suhbatda fikrni yumshatadi yoki to‘liq aniq emasligini bildiradi; formal yozuvda odatda aniqroq ifoda tanlanadi."
         },
         {
           "question": "A speaker's 'I mean' often signals ___.",
@@ -34495,7 +34495,7 @@
             "a plural subject"
           ],
           "answer": "clarification or reformulation",
-          "explanationUz": "I mean oldingi fikrni izohlash yoki qayta ifodalash uchun ishlatiladi."
+          "explanationUz": "I mean so‘zlovchiga oldingi gapini izohlash, aniqlashtirish yoki boshqacha ifodalash imkonini beradi."
         },
         {
           "question": "Which response is a typical conversational backchannel?",
@@ -34506,7 +34506,7 @@
             "To whom it may concern."
           ],
           "answer": "Mm-hm, I see.",
-          "explanationUz": "Backchannel tinglayotganini va suhbatni davom ettirishga tayyorligini bildiradi."
+          "explanationUz": "Backchannel — suhbatdoshning davom etishini qo‘llab-quvvatlovchi qisqa javoblar (mm-hm, right, I see); u navbatni egallamasdan tinglayotganini bildiradi."
         },
         {
           "question": "'You finished the task, didn't you?' has a positive statement followed by ___.",
@@ -34517,7 +34517,7 @@
             "an imperative"
           ],
           "answer": "a negative tag",
-          "explanationUz": "Ijobiy darak gapdan keyin odatda inkor question tag keladi."
+          "explanationUz": "Ijobiy darak gapdan keyin odatda inkor tag keladi; finished — ijobiy past simple bo‘lgani uchun didn't you? ishlatiladi."
         },
         {
           "question": "'It's a bit complicated, isn't it?' may be used to ___.",
@@ -34528,7 +34528,7 @@
             "introduce a noun clause"
           ],
           "answer": "invite agreement or engagement",
-          "explanationUz": "Tag question suhbatdoshni fikrga qo‘shilishga yoki javob berishga undaydi."
+          "explanationUz": "Tag question suhbatdoshdan tasdiq yoki javob kutadi va muloqotdagi ishtirokni kuchaytiradi."
         },
         {
           "question": "In spontaneous speech, a false start is ___.",
@@ -34539,7 +34539,7 @@
             "a type of relative pronoun"
           ],
           "answer": "beginning an utterance and then restarting it",
-          "explanationUz": "False start — so‘zlovchi gapni boshlaydi, keyin uni qayta tuzadi."
+          "explanationUz": "False start so‘zlovchi gapni boshlab, keyin to‘xtashi yoki boshqa tuzilma bilan qayta boshlashidir; bu o‘z-o‘zini tuzatish jarayonining bir turi."
         },
         {
           "question": "'Right, so what happened next?' uses right to ___.",
@@ -34550,7 +34550,7 @@
             "form a conditional"
           ],
           "answer": "signal transition and organise discourse",
-          "explanationUz": "Right suhbatda keyingi bosqichga o‘tishni bildiruvchi discourse marker bo‘lishi mumkin."
+          "explanationUz": "Right ayrim suhbatlarda discourse marker bo‘lib, oldingi mavzuni yakunlab keyingi qadamga o‘tishni bildiradi."
         },
         {
           "question": "Which tag is commonly used after 'I'm late'?",
@@ -34561,7 +34561,7 @@
             "don't I?"
           ],
           "answer": "aren't I?",
-          "explanationUz": "Standard Englishda I am uchun tasdiq gapdagi tag shakli aren't I? hisoblanadi."
+          "explanationUz": "I am uchun standart tasdiq tag shakli aren't I? hisoblanadi; bu shakl tarixiy va grammatik jihatdan o‘rnashgan istisno."
         },
         {
           "question": "'Not that I remember' is a conversational way to ___.",
@@ -34572,7 +34572,7 @@
             "form a passive clause"
           ],
           "answer": "qualify or limit a response",
-          "explanationUz": "Bu ibora javobni xotira chegarasi bilan ehtiyotkor cheklaydi."
+          "explanationUz": "Not that I remember javobni mutlaq emas, eslash qobiliyati doirasida cheklaydi; so‘zlovchi hozir eslay olmasligini muloyim bildiradi."
         },
         {
           "question": "'The thing is, we have very little time' uses the thing is to ___.",
@@ -34583,7 +34583,7 @@
             "show past habit"
           ],
           "answer": "introduce an explanation or central point",
-          "explanationUz": "The thing is suhbatda asosiy sabab yoki muhim fikrni kiritadi."
+          "explanationUz": "The thing is suhbatda asosiy muammo, sabab yoki muhim izohni kiritadi; undan keyin odatda to‘liq gap keladi."
         },
         {
           "question": "In spoken interaction, overlapping speech can indicate ___.",
@@ -34594,7 +34594,7 @@
             "a defining clause"
           ],
           "answer": "simultaneous participation",
-          "explanationUz": "Overlap ikki yoki undan ortiq suhbatdoshning nutqi bir vaqtda davom etishini anglatadi."
+          "explanationUz": "Overlap ikki yoki undan ortiq so‘zlovchining nutqi bir vaqtda davom etishi; suhbatda bu qo‘llab-quvvatlash yoki navbat uchun raqobat bo‘lishi mumkin."
         },
         {
           "question": "'Would you mind opening the window?' is grammatically a question but pragmatically ___.",
@@ -34605,7 +34605,7 @@
             "a prohibition"
           ],
           "answer": "a polite request",
-          "explanationUz": "Would you mind + -ing shakli muloyim iltimosni ifodalaydi."
+          "explanationUz": "Would you mind + gerund (-ing) muloyim iltimos qolipidir; opening fe’li mind dan keyin gerund shaklida keladi."
         }
       ],
       "whenToUse": "Kundalik suhbat, intervyu, munozara va spontan nutqda fikrni tabiiy bog‘lash, tuzatish, aniqlashtirish yoki suhbatdosh bilan aloqa o‘rnatishda."
@@ -34646,7 +34646,7 @@
             "word stress"
           ],
           "answer": "how information develops across clauses",
-          "explanationUz": "Tema-rema rivoji."
+          "explanationUz": "Thematic progression matnda tema — gap nima haqida ekanligi — va rema — u haqda berilgan yangi ma’lumot — qanday ketma-ket rivojlanishini o‘rganadi."
         },
         {
           "question": "A lexical chain uses ___.",
@@ -34657,7 +34657,7 @@
             "questions only"
           ],
           "answer": "related vocabulary across a text",
-          "explanationUz": "Ma’nodosh yoki mavzuga oid leksika."
+          "explanationUz": "Lexical chain matn bo‘ylab bir mavzuga aloqador so‘zlar, sinonimlar yoki semantik jihatdan bog‘liq birliklarning takrorlanib kelishidir."
         },
         {
           "question": "Cohesion should ___.",
@@ -34668,7 +34668,7 @@
             "remove all repetition"
           ],
           "answer": "support logical flow",
-          "explanationUz": "Cohesion mantiqni qo‘llaydi."
+          "explanationUz": "Cohesion olmosh, bog‘lovchi, takror va leksik aloqalar orqali gaplarni bog‘lab, matnning mantiqiy oqimini qo‘llab-quvvatlaydi."
         },
         {
           "question": "A text that begins with a general topic and gradually introduces new information in each sentence illustrates ___.",
@@ -34896,7 +34896,7 @@
             "subjunctive"
           ],
           "answer": "attachment ambiguity",
-          "explanationUz": "With binoculars qaysi bo‘lakka bog‘langan?"
+          "explanationUz": "With binoculars birikmasi saw the teacher ga (kuzatish vositasi) yoki the teacher ga (o‘qituvchida durbin bor) bog‘lanishi mumkin; ikki xil bog‘lanish attachment ambiguity hosil qiladi."
         },
         {
           "question": "Scope ambiguity concerns ___.",
@@ -34907,7 +34907,7 @@
             "plural agreement only"
           ],
           "answer": "the range of a quantifier/negation",
-          "explanationUz": "Quantifier yoki inkor qamrovi."
+          "explanationUz": "Scope ambiguity quantifier yoki inkor qaysi so‘zlar va vaziyatlarga taalluqli ekanligi noaniq bo‘lganda yuz beradi; shu sababli bitta gap ikki xil mantiqiy talqin olishi mumkin."
         },
         {
           "question": "A good editor should reduce ___ ambiguity.",
@@ -34918,7 +34918,7 @@
             "useful"
           ],
           "answer": "unintended",
-          "explanationUz": "Maqsadsiz noaniqlik kamaytiriladi."
+          "explanationUz": "Yaxshi tahrirchi muallif ko‘zlamagan noaniqlikni kamaytiradi; ataylab yaratilgan badiiy ikki ma’nolilik esa alohida uslubiy maqsad bo‘lishi mumkin."
         },
         {
           "question": "In 'Every student read a book', the sentence may be ambiguous because ___.",
@@ -35146,7 +35146,7 @@
             "Stuff changed a lot."
           ],
           "answer": "The findings suggest...",
-          "explanationUz": "Hedged, formal and precise."
+          "explanationUz": "The findings suggest ... formal va ehtiyotkor ifoda: suggest xulosani dalilga tayangan holda beradi, lekin ortiqcha qat’iylik bilan 'isbotlaydi' demaydi."
         },
         {
           "question": "Academic writing should avoid ___.",
@@ -35157,7 +35157,7 @@
             "logical cohesion"
           ],
           "answer": "unnecessary complexity",
-          "explanationUz": "Sun’iy murakkablikdan saqlanish kerak."
+          "explanationUz": "Akademik yozuv keraksiz murakkablikdan qochishi kerak; murakkab grammatika faqat ma’noni aniqroq qilsa foydali."
         },
         {
           "question": "Passive voice is useful when ___.",
@@ -35168,7 +35168,7 @@
             "the sentence is a question"
           ],
           "answer": "the process/result is foregrounded",
-          "explanationUz": "Jarayon yoki natija muhim."
+          "explanationUz": "Passive voice jarayon yoki natijani oldinga chiqarib, bajaruvchini ikkinchi darajaga tushirish uchun foydali; ayniqsa metodologiya bayonida."
         },
         {
           "question": "Which sentence appropriately reports a cautious research conclusion?",
