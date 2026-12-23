@@ -948,7 +948,7 @@ function saveWord(id){
   const u=U(),o={en:g("en"),uz:g("uz"),ex:g("ex"),syn:g("syn"),ant:g("ant")};
   if(id)Object.assign(u.w.find(x=>x.id===id),o);else u.w.push(nw(o.en,o.uz,o));
   save();closeM();render()}
-function delWord(id){ask("So‘z o‘chirilsinmi?",()=>{const u=U();u.w=u.w.filter(x=>x.id!==id);save();render()})}
+function delWord(id){ask("So‘z o‘chirilsinmi?",()=>{const u=U(),w=u.w.find(x=>x.id===id);if(w)removeSyncedProgress(u.id,w);u.w=u.w.filter(x=>x.id!==id);save();render()})}
 function unitForm(id){
   const u=id?S.units.find(x=>x.id===id):null;
   modal(`<h2>${u?"Unitni tahrirlash":"Yangi Unit"}</h2><label>Raqam<input id="f_n" type="number" value="${u?u.n:Math.max(0,...S.units.map(x=>x.n))+1}"></label><label>Nomi<input id="f_t" value="${esc(u?u.t:"")}"></label><div class="row"><button class="btn s" onclick="closeM()">Bekor</button><button class="btn" onclick="saveUnit('${id||""}')">Saqlash</button></div>`)}
@@ -956,7 +956,7 @@ function saveUnit(id){
   const n=+$("#f_n").value,t=$("#f_t").value.trim();if(!t)return toast("Nom kiriting");
   if(id){const u=S.units.find(x=>x.id===id);u.n=n;u.t=t}else S.units.push({id:"u"+uid(),n,t,w:[]});
   S.units.sort((a,b)=>a.n-b.n);save();closeM();render()}
-function delUnit(){ask("Butun Unit o‘chirilsinmi?",()=>{S.units=S.units.filter(u=>u.id!==R.unit);R.unit=null;save();render()})}
+function delUnit(){ask("Butun Unit o‘chirilsinmi?",()=>{const u=U();if(u)u.w.forEach(w=>removeSyncedProgress(u.id,w));S.units=S.units.filter(u=>u.id!==R.unit);R.unit=null;save();render()})}
 function pw(){const l=all().filter(x=>x.w.l).map(x=>x.w);return l.length>=6?l:all().map(x=>x.w)}
 function srch(v){const q=v.trim().toLowerCase();$("#sr").innerHTML=q?all().filter(x=>x.w.en.toLowerCase().includes(q)||x.w.uz.toLowerCase().includes(q)).slice(0,40).map(x=>rw(x.w)).join(""):""}
 function vStats(){const t=today(),ds=[6,5,4,3,2,1,0].map(i=>add(t,-i)),v=ds.map(d=>(S.log[d]||{n:0}).n),mx=Math.max(1,...v),lw=all().filter(x=>x.w.l).length,st=(S.last===t||S.last===add(t,-1))?S.streak:0;
@@ -976,7 +976,7 @@ if(G.g==="grid")return `<div class="row"><button class="btn s" onclick="go('play
 if(G.g==="blitz"){if(G.over)return `<div class="card c"><h2>⏱ Tugadi!</h2><p class="xp">${G.s} ta to‘g‘ri · +${G.s*2} XP</p></div><button class="btn big" onclick="blitz()">Yana</button><button class="btn s big" onclick="go('play')">Menyu</button>`;
 return `<div class="row"><b>⏱ <span id="tm">${G.t}</span> s</b><b>✅ ${G.s}</b></div><div class="card c"><h2>${esc(G.w.en)}</h2></div>`+G.o.map((o,i)=>`<button class="btn opt ${G.fl<0?"":o===G.w.uz?"good":i===G.fl?"bad":""}" onclick="ba(${i})">${esc(o)}</button>`).join("")}
 return `<div class="row"><button class="btn s" onclick="go('play')">←</button><b>✅ ${G.s}</b></div><div class="card c"><small>HARFLARDAN SO‘Z TUZING</small><h2 style="letter-spacing:6px">${G.a.join(" ").toUpperCase()}</h2><p class="m">${esc(G.w.uz)}</p></div>`+(G.fb===1?`<div class="card fb good">✓ ${esc(G.w.en)} · +5 XP</div><button class="btn big" onclick="sn()">Keyingisi →</button>`:`<input id="in" class="big-in" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')sc()"><button class="btn big" onclick="sc()">Tekshirish</button><button class="btn s big" onclick="sn()">O‘tkazish</button>`)}
-function tl(id){const w=U().w.find(x=>x.id===id);if(w.l){w.l=null;w.d=null;w.b=0}else{w.l=today();w.b=0;w.d=add(today(),1);gain(10,1)}save();render()}
+function removeSyncedProgress(unitId,w){try{if(ACCOUNT_ID&&SYNC_READY&&w?.en&&window.parent&&window.parent!==window)window.parent.postMessage({type:"PTG_VOCAB_REMOVE",unitId:String(unitId),word:w.en},location.origin)}catch(e){}}\nfunction tl(id){const u=U(),w=u.w.find(x=>x.id===id);if(!w)return;if(w.l){w.l=null;w.d=null;w.b=0;removeSyncedProgress(u.id,w)}else{w.l=today();w.b=0;w.d=add(today(),1);gain(10,1)}save();render()}
 function startLearn(){const id=R.unit;R.sess={kind:"learn",q:U().w.filter(w=>!w.l).map(w=>({w,u:id})),i:0,ok:0,xp:0,rev:false};render()}
 function pool(){
   const t=today(),s=R.rs;
