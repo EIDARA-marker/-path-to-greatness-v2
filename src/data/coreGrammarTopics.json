@@ -30147,7 +30147,7 @@
             "to reduce"
           ],
           "answer": "reducing",
-          "explanationUz": "To bu yerda predlog, undan keyin gerund."
+          "explanationUz": "Commit to birikmasidagi to predlog hisoblanadi, shuning uchun undan keyin fe’lning -ing shakli keladi: committed to reducing."
         },
         {
           "question": "She is responsible ___ the project.",
@@ -30158,7 +30158,7 @@
             "at"
           ],
           "answer": "for",
-          "explanationUz": "Responsible for birikmasi."
+          "explanationUz": "Responsible sifatidan keyin odatda for predlogi ishlatiladi: responsible for the project — loyiha uchun mas’ul."
         },
         {
           "question": "'With regard to' is a formal expression meaning ___.",
@@ -30169,7 +30169,7 @@
             "despite"
           ],
           "answer": "concerning",
-          "explanationUz": "With regard to — ...ga kelsak."
+          "explanationUz": "With regard to rasmiy bog‘lovchi ibora bo‘lib, mavzuni '...ga kelsak' yoki '...xususida' deb kiritadi; ma’nodosh javob concerning."
         },
         {
           "question": "She has little tolerance ___ unnecessary delays.",
@@ -30202,7 +30202,7 @@
             "about"
           ],
           "answer": "with",
-          "explanationUz": "Consistent with — dalillar bilan mos kelmoq."
+          "explanationUz": "Consistent with biror ma’lumot yoki dalilga mos kelishni anglatadi; account mavjud evidence bilan mos."
         },
         {
           "question": "The committee has jurisdiction ___ financial matters.",
@@ -30235,7 +30235,7 @@
             "for"
           ],
           "answer": "on",
-          "explanationUz": "Premised on — biror taxminga asoslangan."
+          "explanationUz": "Be premised on biror taxmin yoki asosga tayanishni bildiradi; bu gapda report demand will rise taxminiga qurilgan."
         },
         {
           "question": "They objected ___ the proposal on ethical grounds.",
@@ -30290,7 +30290,7 @@
             "of"
           ],
           "answer": "for",
-          "explanationUz": "Liable for javobgarlikni bildiradi."
+          "explanationUz": "Liable for zarar yoki oqibat uchun javobgar bo‘lishni bildiradi; for dan keyin javobgarlik sohasi keladi."
         },
         {
           "question": "There is no substitute ___ careful preparation.",
@@ -30301,7 +30301,7 @@
             "with"
           ],
           "answer": "for",
-          "explanationUz": "Substitute for — o‘rnini bosuvchi narsa."
+          "explanationUz": "Substitute for biror narsaning o‘rnini bosadigan muqobilni bildiradi; careful preparation o‘rnini bosuvchi narsa yo‘q."
         },
         {
           "question": "The figures are broadly comparable ___ last year's results.",
@@ -30397,7 +30397,7 @@
             "being"
           ],
           "answer": "be",
-          "explanationUz": "Subjunctive base form."
+          "explanationUz": "Demanded that dan keyingi mandative subjunctive fe’lning asosiy shaklini talab qiladi. Report majhul nisbatda bo‘lgani uchun be revised ishlatiladi."
         },
         {
           "question": "If I ___ you, I would wait.",
@@ -30408,7 +30408,7 @@
             "be"
           ],
           "answer": "were",
-          "explanationUz": "Were-subjunctive."
+          "explanationUz": "If I were you — hozirgi yoki kelajakdagi xayoliy vaziyat uchun standart subjunctive qolipidir; barcha shaxslarda were ishlatilishi mumkin."
         },
         {
           "question": "In the subjunctive, he/she/it takes ___.",
@@ -30419,7 +30419,7 @@
             "to-infinitive"
           ],
           "answer": "the base form",
-          "explanationUz": "Uchinchi shaxsda -s qo‘shilmaydi."
+          "explanationUz": "Subjunctive gapda he/she/it bilan ham fe’lga -s qo‘shilmaydi: he complete, she remain. Javob — fe’lning base form shakli."
         },
         {
           "question": "The panel recommended that the proposal ___ reconsidered.",
@@ -30647,7 +30647,7 @@
             "being"
           ],
           "answer": "be",
-          "explanationUz": "Order that + base form."
+          "explanationUz": "Order that + ega + base form qolipi buyruq yoki rasmiy ko‘rsatmani bildiradi; be bu yerda 'available' sifatini bog‘laydi."
         },
         {
           "question": "It is crucial that he ___ on time.",
@@ -30658,7 +30658,7 @@
             "will arrive"
           ],
           "answer": "arrive",
-          "explanationUz": "Mandative subjunctive da -s yo‘q."
+          "explanationUz": "It is crucial that dan keyin mandative subjunctive keladi. Ega he bo‘lsa ham arrive shakli -s olmasdan ishlatiladi."
         },
         {
           "question": "Which verb often triggers the mandative subjunctive?",
@@ -30669,7 +30669,7 @@
             "avoid"
           ],
           "answer": "recommend",
-          "explanationUz": "Recommend + that-clause."
+          "explanationUz": "Recommend rasmiy tavsiya fe’li bo‘lib, undan keyin that-clause ichida mandative subjunctive ishlatilishi mumkin: recommend that it be reviewed."
         },
         {
           "question": "The regulations stipulate that each applicant ___ two references.",
@@ -30845,7 +30845,7 @@
             "following"
           ],
           "answer": "follow",
-          "explanationUz": "Recommend that + base form follow."
+          "explanationUz": "Recommended that she follow qolipida follow asosiy shaklda qoladi; subjunctive sababli she bilan follows deyilmaydi."
         },
         {
           "question": "The statute requires that the applicant ___ at least eighteen.",
@@ -30897,7 +30897,7 @@
             "the argument did"
           ],
           "answer": "was the argument",
-          "explanationUz": "So + adjective boshida inversion."
+          "explanationUz": "So + sifat gap boshiga chiqarilganda yordamchi be fe’li egadan oldinga o‘tadi: So convincing was the argument. Keyingi that-clause natijani bildiradi."
         },
         {
           "question": "I have never been there, and neither ___.",
@@ -30908,7 +30908,7 @@
             "does she have"
           ],
           "answer": "has she",
-          "explanationUz": "Neither + auxiliary + subject."
+          "explanationUz": "Neither oldingi inkor mazmuniga qo‘shilishda yordamchi fe’l + ega tartibini talab qiladi. Present perfectdagi have she uchun has shakliga moslashadi: neither has she."
         },
         {
           "question": "Such ___ his authority that everyone listened.",
@@ -30919,7 +30919,7 @@
             "has"
           ],
           "answer": "was",
-          "explanationUz": "Such was + noun phrase."
+          "explanationUz": "Such was his authority qolipida such bilan boshlangan ta’kid sababli was egadan oldin keladi; bu inversiya rasmiy uslubda kuchli urg‘u beradi."
         },
         {
           "question": "Rarely ___ such a convincing explanation.",
@@ -31147,7 +31147,7 @@
             "Did"
           ],
           "answer": "Should",
-          "explanationUz": "Should conditional inversion."
+          "explanationUz": "Should you require — If you should require shaklining rasmiy inversiyasi. Shart bog‘lovchisi if tushadi, should esa ega oldiga chiqadi."
         },
         {
           "question": "___ I been informed, I would have attended.",
@@ -31158,7 +31158,7 @@
             "Have"
           ],
           "answer": "Had",
-          "explanationUz": "Had + subject + been + V3."
+          "explanationUz": "Had I been informed — If I had been informed shaklining uchinchi shart inversiyasidir. Had dan keyin ega va past participleli birikma keladi."
         },
         {
           "question": "Were I ___ the decision, I would choose differently.",
@@ -31169,7 +31169,7 @@
             "made"
           ],
           "answer": "to make",
-          "explanationUz": "Were + subject + to-infinitive."
+          "explanationUz": "Were I to make — If I were to make shaklining inversiyasi. Were dan keyin ega va to-infinitive kelib, ehtimoliy yoki xayoliy vaziyatni ifodalaydi."
         },
         {
           "question": "___ the weather improve, the event will be held outdoors.",
@@ -31397,7 +31397,7 @@
             "That"
           ],
           "answer": "What",
-          "explanationUz": "What matters is... qolipi."
+          "explanationUz": "What matters butun what-clause sifatida ega vazifasini bajaradi; gapning qolgan qismi aynan nimaning muhimligini ochib beradi."
         },
         {
           "question": "The point is ___ we need more evidence.",
@@ -31408,7 +31408,7 @@
             "whether to"
           ],
           "answer": "that",
-          "explanationUz": "The point is that + clause."
+          "explanationUz": "The point is that ... qolipida that keyingi to‘liq gapni point so‘zining mazmuni sifatida bog‘laydi."
         },
         {
           "question": "Rhetorical clefts mainly highlight ___.",
@@ -31419,7 +31419,7 @@
             "a time sequence"
           ],
           "answer": "the central message",
-          "explanationUz": "Asosiy fikrni urg‘ulaydi."
+          "explanationUz": "Rhetorical cleft oddiy gapdagi muhim bo‘lakni alohida ajratib, tinglovchi yoki o‘quvchi e’tiborini markaziy xabarga qaratadi."
         },
         {
           "question": "___ I find surprising is how quickly attitudes have changed.",
@@ -31441,7 +31441,7 @@
             "where"
           ],
           "answer": "that",
-          "explanationUz": "It-cleft qolipida ta’kidlangan bo‘lakdan keyin that keladi."
+          "explanationUz": "It-cleft qolipi It + be + ta’kidlangan bo‘lak + that/who + qolgan qism tarzida tuziladi; final chapter narsa bo‘lgani uchun that mos."
         },
         {
           "question": "It was Maria ___ first identified the error.",
@@ -31474,7 +31474,7 @@
             "whose"
           ],
           "answer": "that",
-          "explanationUz": "It-cleft konstruktsiyasida ta’kidlangan bo‘lak that bilan bog‘lanadi."
+          "explanationUz": "Bu it-cleftda ta’kidlangan bo‘lak 'not the cost but the lack of time'; that undan keyingi concerns us kesimini shu bo‘lakka bog‘laydi."
         },
         {
           "question": "What the report fails to explain ___ why the figures differ.",
@@ -31540,7 +31540,7 @@
             "where"
           ],
           "answer": "that",
-          "explanationUz": "It-cleft ta’kidlangan subjectni that bilan asosiy gapga ulaydi."
+          "explanationUz": "The way the data were collected ta’kidlangan bo‘lak bo‘lib, that undan keyingi requires further review kesimi bilan it-cleftni yakunlaydi."
         },
         {
           "question": "___ surprised everyone was the scale of the response.",
@@ -31647,7 +31647,7 @@
             "the conjunction"
           ],
           "answer": "the repeated verb phrase",
-          "explanationUz": "Could not go ma’nosi kontekstdan tiklanadi."
+          "explanationUz": "But couldn't dan keyin go fe’l birikmasi qayta aytilmagan. O‘quvchi uni oldingi wanted to go kontekstidan tiklaydi; bu verb-phrase ellipsis."
         },
         {
           "question": "Advanced ellipsis should preserve ___.",
@@ -31658,7 +31658,7 @@
             "tense change"
           ],
           "answer": "recoverability and clarity",
-          "explanationUz": "Tushirilgan bo‘lak aniq tiklanishi kerak."
+          "explanationUz": "Ellipsisda tushirilgan so‘z yoki birikma oldingi kontekstdan ishonchli tiklanishi va gap ma’nosi ravshan qolishi kerak."
         },
         {
           "question": "'Some chose tea; others, coffee' is an example of ___.",
@@ -31669,7 +31669,7 @@
             "inversion"
           ],
           "answer": "ellipsis",
-          "explanationUz": "Verb phrase tushirib qoldirilgan."
+          "explanationUz": "Some chose tea; others, coffee gapida ikkinchi qismdan chose fe’li tushirilgan. Takrorlanadigan bo‘lak kontekstdan tiklangani uchun bu ellipsis."
         },
         {
           "question": "She can speak French, and her brother can ___ .",
@@ -31897,7 +31897,7 @@
             "only time"
           ],
           "answer": "equal status",
-          "explanationUz": "Coordination teng bo‘laklarni bog‘laydi."
+          "explanationUz": "Coordination teng sintaktik maqomdagi gap yoki bo‘laklarni bog‘laydi; bir bo‘lak ikkinchisiga grammatik jihatdan tobe bo‘lmaydi."
         },
         {
           "question": "Subordination creates ___.",
@@ -31908,7 +31908,7 @@
             "a plural noun"
           ],
           "answer": "a hierarchy of clauses",
-          "explanationUz": "Ergash gaplar ierarxiyasi."
+          "explanationUz": "Subordination bosh gap va unga grammatik jihatdan tobe ergash gap o‘rtasida ierarxiya hosil qiladi."
         },
         {
           "question": "Two independent clauses joined only by a comma create a ___.",
@@ -31919,7 +31919,7 @@
             "gerund"
           ],
           "answer": "comma splice",
-          "explanationUz": "Comma splice punktuatsiya xatosi."
+          "explanationUz": "Ikki mustaqil gap faqat vergul bilan ajratilsa, bu comma splice deyiladi; odatda nuqta, nuqtali vergul yoki bog‘lovchi kerak."
         },
         {
           "question": "Although the evidence was limited, the conclusion was cautiously positive. 'Although' introduces ___.",
@@ -32073,7 +32073,7 @@
             "a reason"
           ],
           "answer": "an alternative",
-          "explanationUz": "Or ikki muqobil imkoniyatni bog‘laydi."
+          "explanationUz": "Or bu misolda online topshirish va shaxsan olib borish kabi ikki teng muqobil usulni taklif qiladi."
         },
         {
           "question": "___ you finish the application, you cannot access the next stage.",
@@ -32147,7 +32147,7 @@
             "you cannot come"
           ],
           "answer": "it is not necessary",
-          "explanationUz": "Needn't zarurat yo‘qligini bildiradi."
+          "explanationUz": "Needn't zarurat yo‘qligini bildiradi: kelish shart emas. Bu mustn't kabi taqiq emas, balki ixtiyoriylikdir."
         },
         {
           "question": "Which is a strong deduction?",
@@ -32158,7 +32158,7 @@
             "may be"
           ],
           "answer": "must be",
-          "explanationUz": "Must yuqori ishonch."
+          "explanationUz": "Must be dalillardan chiqarilgan kuchli hozirgi xulosani bildiradi. Masalan, aniq belgilar bir holatni juda ehtimolli qilsa ishlatiladi."
         },
         {
           "question": "'Be supposed to' often expresses ___.",
@@ -32169,7 +32169,7 @@
             "possession"
           ],
           "answer": "expectation or obligation",
-          "explanationUz": "Kutilgan majburiyat."
+          "explanationUz": "Be supposed to odatda qoida, reja yoki boshqalarning kutgan talabini ifodalaydi; kontekstga qarab majburiyat yoki kutilma bo‘lishi mumkin."
         },
         {
           "question": "You ___ have told me earlier; now it is too late to change the booking.",
@@ -32235,7 +32235,7 @@
             "might"
           ],
           "answer": "mustn't",
-          "explanationUz": "Mustn't qat’iy taqiqni bildiradi."
+          "explanationUz": "Mustn't qat’iy taqiqni bildiradi. Emergency exit hududida to‘xtash yoki mashina qo‘yish mumkin emasligi shu modal bilan ifodalangan."
         },
         {
           "question": "The meeting ___ have started by now, but the room is still empty.",
@@ -32246,7 +32246,7 @@
             "can't"
           ],
           "answer": "should",
-          "explanationUz": "Should have + V3 kutilgan holatni bildiradi."
+          "explanationUz": "Should have started kutilgan vaqtga kelib sodir bo‘lishi kerak bo‘lgan holatni bildiradi; room empty bo‘lgani uchun kutilma va haqiqat o‘rtasida tafovut bor."
         },
         {
           "question": "She ___ be at home; I can see her car outside.",
@@ -32397,7 +32397,7 @@
             "a repeated past habit"
           ],
           "answer": "completed result/quantity",
-          "explanationUz": "Present Perfect natijani ko‘rsatadi."
+          "explanationUz": "I've written five emails tugallangan natija va sonni oldinga chiqaradi: beshta xat yozib bo‘lingan. Diqqat jarayon davomiyligida emas, erishilgan miqdorda."
         },
         {
           "question": "I've been writing all morning focuses on ___.",
@@ -32408,7 +32408,7 @@
             "a timetable"
           ],
           "answer": "the activity and duration",
-          "explanationUz": "Perfect Continuous jarayonni ta’kidlaydi."
+          "explanationUz": "I've been writing all morning faoliyatning davomiyligi va jarayoniga urg‘u beradi; nechta xat tugagani emas, yozish bilan band bo‘lgan vaqt muhim."
         },
         {
           "question": "Which factor helps determine aspect choice?",
@@ -32419,7 +32419,7 @@
             "spelling only"
           ],
           "answer": "speaker viewpoint",
-          "explanationUz": "Aspect nuqtayi nazarni bildiradi."
+          "explanationUz": "Tense va aspect tanlashda so‘zlovchi voqeani qanday ko‘rsatmoqchi ekani muhim: natija, davomiylik, takrorlanish yoki ma’lum vaqt nuqtasi."
         },
         {
           "question": "I ___ this book for two weeks and have nearly finished it.",
