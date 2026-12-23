@@ -10,17 +10,28 @@ export type ReviewCard = {
   prompt:string;
   answer:string;
   detail:string;
+  source_table:"review_queue"|"learning_review_items";
 };
+
+const normalise = (value:unknown) =>
+  String(value??"").trim().toLocaleLowerCase().replace(/\s+/g," ");
 
 export async function loadDueReviewCards():Promise<ReviewCard[]>{
   if(!supabaseClient)return [];
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError)throw userError;
   if(!user)return [];
-  const {data:queue,error}=await supabaseClient.from("review_queue")
-    .select("id,item_type,item_id,due_at,interval_days,repetitions")
-    .eq("user_id",user.id).lte("due_at",new Date().toISOString()).order("due_at").limit(30);
-  if(error)throw error;
+  const now=new Date().toISOString();
+  const [{data:queue,error:queueError},{data:generic,error:genericError}]=await Promise.all([
+    supabaseClient.from("review_queue")
+      .select("id,item_type,item_id,due_at,interval_days,repetitions")
+      .eq("user_id",user.id).lte("due_at",now).order("due_at").limit(100),
+    supabaseClient.from("learning_review_items")
+      .select("id,source_id,prompt,answer,explanation,due_at,interval_days,repetitions,resolved_at")
+      .eq("user_id",user.id).eq("skill","vocabulary").order("due_at").limit(5000),
+  ]);
+  if(queueError)throw queueError;
+  if(genericError)throw genericError;
   const rows=queue??[];
   const vocabIds=rows.filter(x=>x.item_type==="vocabulary").map(x=>x.item_id);
   const grammarIds=rows.filter(x=>x.item_type==="grammar").map(x=>x.item_id);
@@ -32,14 +43,47 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
   if(grammar.error)throw grammar.error;
   const words=new Map((vocab.data??[]).map(x=>[x.id,x]));
   const topics=new Map((grammar.data??[]).map(x=>[x.id,x]));
-  return rows.flatMap(row=>{
-    if(row.item_type==="vocabulary"){
-      const item=words.get(row.item_id);if(!item)return [];
-      return [{...row,prompt:item.word,answer:item.translation_uz||"Tarjima kiritilmagan",detail:item.example_en||""} as ReviewCard];
-    }
-    const item=topics.get(row.item_id);if(!item)return [];
-    return [{...row,prompt:item.title,answer:item.explanation_uz||"Izoh kiritilmagan",detail:"Grammar topic"} as ReviewCard];
+  const genericRows=generic??[];
+  const genericKeys=new Set(genericRows.map(x=>normalise(x.prompt)));
+  const cards:ReviewCard[]=[];
+  genericRows.forEach(row=>{
+    if(row.resolved_at||new Date(row.due_at).getTime()>Date.now())return;
+    cards.push({
+      id:row.id,
+      item_type:"vocabulary",
+      item_id:row.id,
+      due_at:row.due_at,
+      interval_days:row.interval_days,
+      repetitions:row.repetitions,
+      prompt:row.prompt,
+      answer:row.answer,
+      detail:row.explanation||"",
+      source_table:"learning_review_items",
+    });
   });
+  rows.forEach(row=>{
+    if(row.item_type==="vocabulary"){
+      const item=words.get(row.item_id);if(!item)return;
+      if(genericKeys.has(normalise(item.word)))return;
+      cards.push({
+        ...row,
+        prompt:item.word,
+        answer:item.translation_uz||"Tarjima kiritilmagan",
+        detail:item.example_en||"",
+        source_table:"review_queue",
+      } as ReviewCard);
+      return;
+    }
+    const item=topics.get(row.item_id);if(!item)return;
+    cards.push({
+      ...row,
+      prompt:item.title,
+      answer:item.explanation_uz||"Izoh kiritilmagan",
+      detail:"Grammar topic",
+      source_table:"review_queue",
+    } as ReviewCard);
+  });
+  return cards.sort((a,b)=>a.due_at.localeCompare(b.due_at)).slice(0,30);
 }
 
 export async function gradeReviewCard(card:ReviewCard,rating:"again"|"hard"|"good"|"easy"):Promise<void>{
@@ -52,9 +96,12 @@ export async function gradeReviewCard(card:ReviewCard,rating:"again"|"hard"|"goo
   else if(rating==="good"){repetitions+=1;interval=intervals[Math.min(repetitions,intervals.length-1)];}
   else {repetitions+=2;interval=intervals[Math.min(repetitions,intervals.length-1)];}
   const due=new Date();if(interval===0)due.setMinutes(due.getMinutes()+10);else due.setDate(due.getDate()+interval);
-  const {error}=await supabaseClient.from("review_queue").update({
+  const update={
     repetitions,interval_days:interval,due_at:due.toISOString(),last_reviewed_at:new Date().toISOString(),
     ease_factor:rating==="hard"?2.3:rating==="easy"?2.7:2.5,
-  }).eq("id",card.id);
-  if(error)throw error;
+  };
+  const result=card.source_table==="learning_review_items"
+    ?await supabaseClient.from("learning_review_items").update({...update,updated_at:new Date().toISOString()}).eq("id",card.id)
+    :await supabaseClient.from("review_queue").update(update).eq("id",card.id);
+  if(result.error)throw result.error;
 }
