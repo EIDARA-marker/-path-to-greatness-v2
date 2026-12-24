@@ -40,7 +40,13 @@ export default function AdminPanel(){
   if(!supabaseClient||config.userPanel)return;
   setBusy(true);
   const {data,error}=await supabaseClient.from(config.table).select("*").order(config.order,{ascending:true}).limit(1000);
-  if(error)setNotice(error.message);else setRows(data??[]);
+  if(error)setNotice(error.message);
+  else if(config.key==="questions"&&(data??[]).length){
+   const {data:keys,error:keyError}=await supabaseClient.rpc("admin_get_quiz_answer_keys",{p_question_ids:(data??[]).map((row:any)=>row.id)});
+   if(keyError)setNotice("Javob kalitlari yuklanmadi: "+keyError.message);
+   const keyMap=new Map((keys??[]).map((item:any)=>[Number(item.question_id),item.answer_value]));
+   setRows((data??[]).map((row:any)=>({...row,correct_answer:keyMap.get(Number(row.id))??""})));
+  }else setRows(data??[]);
   setBusy(false);
  },[config]);
  useEffect(()=>{let live=true;(async()=>{if(!supabaseClient){if(live){setNotice("Supabase sozlamalari topilmadi.");setChecking(false);}return;}
@@ -54,7 +60,7 @@ export default function AdminPanel(){
   if(!supabaseClient)return;
   const payload:Record<string,any>={};
   try{
-   for(const f of config.fields){const raw=form[f.key];if(f.required&&(raw===undefined||raw===null||String(raw).trim()===""))throw new Error(f.label+" maydoni majburiy.");
+   for(const f of config.fields){if(config.key==="questions"&&f.key==="correct_answer")continue;const raw=form[f.key];if(f.required&&(raw===undefined||raw===null||String(raw).trim()===""))throw new Error(f.label+" maydoni majburiy.");
     if(f.kind==="json")payload[f.key]=typeof raw==="string"?JSON.parse(raw||"[]"):raw;
     else if(f.kind==="number")payload[f.key]=raw===""||raw===null?null:Number(raw);
     else if(f.kind==="boolean")payload[f.key]=Boolean(raw);
@@ -62,8 +68,26 @@ export default function AdminPanel(){
    }
   }catch(e:any){setNotice("Saqlash xatosi: "+(e.message||"Ma’lumotni tekshiring."));return;}
   setBusy(true);setNotice("");
-  const result=editing===null?await supabaseClient.from(config.table).insert(payload):await supabaseClient.from(config.table).update(payload).eq("id",editing);
-  if(result.error)setNotice("Saqlanmadi: "+result.error.message);
+  let savedId=editing;
+  let saveError:any=null;
+  if(editing===null){
+   const result=await supabaseClient.from(config.table).insert(payload).select("id").single();
+   saveError=result.error;
+   if(!saveError&&result.data)savedId=result.data.id;
+  }else{
+   const result=await supabaseClient.from(config.table).update(payload).eq("id",editing);
+   saveError=result.error;
+  }
+  if(!saveError&&config.key==="questions"){
+   const answer=String(form.correct_answer??"").trim();
+   if(!answer)saveError=new Error("To‘g‘ri javob majburiy.");
+   else{
+    const {error}=await supabaseClient.rpc("admin_upsert_quiz_answer_key",{p_question_id:savedId,p_answer_value:answer});
+    saveError=error;
+    if(saveError&&editing===null&&savedId!==null)await supabaseClient.from(config.table).update({published:false}).eq("id",savedId);
+   }
+  }
+  if(saveError)setNotice("Saqlash xatosi: "+saveError.message+" "+(config.key==="questions"&&editing===null&&savedId!==null?"Savol xavfsizlik uchun nashrdan chiqarildi.":""));
   else{setNotice("Ma’lumot muvaffaqiyatli saqlandi.");setForm({});setEditing(null);await load();}
   setBusy(false);
  };
