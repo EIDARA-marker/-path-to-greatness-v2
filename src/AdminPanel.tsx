@@ -58,6 +58,7 @@ export default function AdminPanel(){
  const beginEdit=(row:any)=>{setEditing(row.id);const next:Record<string,any>={};for(const f of config.fields){const value=row[f.key];next[f.key]=f.kind==="json"?JSON.stringify(value??[],null,2):value??(f.kind==="boolean"?false:"");}setForm(next);setNotice("");};
  const save=async()=>{
   if(!supabaseClient)return;
+  if(config.key==="questions"&&!String(form.correct_answer??"").trim()){setNotice("To‘g‘ri javob majburiy.");return;}
   const payload:Record<string,any>={};
   try{
    for(const f of config.fields){if(config.key==="questions"&&f.key==="correct_answer")continue;const raw=form[f.key];if(f.required&&(raw===undefined||raw===null||String(raw).trim()===""))throw new Error(f.label+" maydoni majburiy.");
