@@ -114,25 +114,52 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
 
 export async function requestWritingFeedback(submissionId:number,taskPrompt:string,responseText:string):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
+  if(!Number.isSafeInteger(submissionId)||submissionId<=0)throw new Error("Writing javobi ID raqami noto‘g‘ri.");
+  const cleanResponse=responseText.trim();
+  if(!cleanResponse||cleanResponse.length>20000)throw new Error("Writing javobi bo‘sh yoki ruxsat etilgan hajmdan katta.");
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+  if(userError)throw userError;
+  if(!user)throw new Error("Writing javobini tekshirish uchun tizimga kiring.");
+  const {data:owned,error:lookupError}=await supabaseClient.from("writing_submissions").select("id").eq("id",submissionId).eq("user_id",user.id).maybeSingle();
+  if(lookupError)throw lookupError;
+  if(!owned)throw new Error("Writing javobi topilmadi yoki sizga tegishli emas.");
   const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Writing feedback",prompt:`Evaluate this learner's English writing. Give a CEFR estimate (A1-C2), strengths, grammar and vocabulary errors with corrections, coherence feedback, and 3 actionable improvements. Be supportive. Do not rewrite the whole essay.
 
-Task: ${taskPrompt}
+Task: ${taskPrompt.slice(0,4000)}
 
 Learner response:
-${responseText}`}});
+${cleanResponse}`}});
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI tekshiruv javob qaytarmadi.");
-  const {error:updateError}=await supabaseClient.from("writing_submissions").update({feedback:{text:feedback,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+  const {data:updated,error:updateError}=await supabaseClient.from("writing_submissions").update({feedback:{text:feedback,checked_at:new Date().toISOString()}}).eq("id",submissionId).eq("user_id",user.id).select("id").maybeSingle();
   if(updateError)throw updateError;
+  if(!updated)throw new Error("AI bahosini saqlab bo‘lmadi.");
   return feedback;
 }
 
 export async function requestSpeakingFeedback(submissionId:number,prompt:string,responseText:string):Promise<string>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
-  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, coherence and fluency as inferred from text only. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.\n\nSpeaking prompt: ${prompt}\n\nLearner transcript:\n${responseText}` }});
+  if(!Number.isSafeInteger(submissionId)||submissionId<=0)throw new Error("Speaking javobi ID raqami noto‘g‘ri.");
+  const cleanResponse=responseText.trim();
+  if(!cleanResponse||cleanResponse.length>12000)throw new Error("Speaking transkripti bo‘sh yoki ruxsat etilgan hajmdan katta.");
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+  if(userError)throw userError;
+  if(!user)throw new Error("Speaking javobini tekshirish uchun tizimga kiring.");
+  const {data:owned,error:lookupError}=await supabaseClient.from("speaking_submissions").select("id").eq("id",submissionId).eq("user_id",user.id).maybeSingle();
+  if(lookupError)throw lookupError;
+  if(!owned)throw new Error("Speaking javobi topilmadi yoki sizga tegishli emas.");
+  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, and coherence. Discuss fluency only as inferred from the text. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.
+
+Speaking prompt: ${prompt.slice(0,3000)}
+
+Learner transcript:
+${cleanResponse}` }});
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI Speaking tekshiruvi javob qaytarmadi.");
+  const {data:updated,error:updateError}=await supabaseClient.from("speaking_submissions").update({feedback:{text:feedback,checked_at:new Date().toISOString()}}).eq("id",submissionId).eq("user_id",user.id).select("id").maybeSingle();
+  if(updateError)throw updateError;
+  if(!updated)throw new Error("AI Speaking bahosini saqlab bo‘lmadi.");
   return feedback;
 }
