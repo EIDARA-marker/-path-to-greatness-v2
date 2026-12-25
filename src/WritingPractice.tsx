@@ -67,8 +67,11 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    if(error)throw error;
    const result=String(data?.answer??"").trim();
    if(!result)throw new Error("AI tekshiruv javob qaytarmadi.");
-   const {error:feedbackError}=await supabaseClient.from("writing_practice_submissions").update({feedback:{text:result,checked_at:new Date().toISOString()}}).eq("id",submissionId);
+   const {data:updated,error:feedbackError}=await supabaseClient.from("writing_practice_submissions")
+    .update({feedback:{text:result,checked_at:new Date().toISOString()}})
+    .eq("id",submissionId).eq("user_id",user.id).select("id").maybeSingle();
    if(feedbackError)throw feedbackError;
+   if(!updated)throw new Error("AI bahosini saqlab bo‘lmadi.");
    setFeedback(result);setNotice("Javob tekshirildi.");setSubmitted(true);await loadHistory();
   }catch(e:any){setNotice(e?.message??"Yuborishda xatolik yuz berdi.");void loadHistory();}
   finally{setBusy(false);}
