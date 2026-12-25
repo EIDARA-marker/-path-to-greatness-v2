@@ -10,7 +10,11 @@ export async function saveLessonProgress(
   score?: number,
 ): Promise<void> {
   const numericLessonId = Number(lessonId);
-  if (!supabaseClient || !Number.isSafeInteger(numericLessonId) || numericLessonId <= 0) return;
+  if (lessonKind !== "vocabulary" && lessonKind !== "grammar") throw new Error("Dars turi noto‘g‘ri.");
+  if (status !== "started" && status !== "completed") throw new Error("Dars holati noto‘g‘ri.");
+  if (!Number.isSafeInteger(numericLessonId) || numericLessonId <= 0) throw new Error("Dars ID raqami noto‘g‘ri.");
+  if (score !== undefined && !Number.isFinite(score)) throw new Error("Dars natijasi haqiqiy son bo‘lishi kerak.");
+  if (!supabaseClient) return;
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
   if (!user) return;
@@ -40,14 +44,9 @@ export async function saveLessonProgress(
     .upsert(payload, { onConflict: "user_id,lesson_kind,lesson_id" });
   if (error) throw error;
   if (status === "completed") {
-    const { data: reviewItem, error: reviewLookupError } = await supabaseClient
-      .from("review_queue")
-      .select("id")
-      .eq("user_id", user.id)
-      .eq("item_type", lessonKind)
-      .eq("item_id", numericLessonId)
-      .maybeSingle();
-    if (reviewLookupError) throw reviewLookupError;
+    // Atomic insert-if-absent avoids duplicate-key failures when multiple
+    // completion events arrive at nearly the same time. Existing schedules
+    // are deliberately left untouched.
     const reviewPayload = {
       user_id: user.id,
       item_type: lessonKind,
@@ -57,21 +56,26 @@ export async function saveLessonProgress(
       repetitions: 0,
       ease_factor: 2.5,
     };
-    if (!reviewItem) {
-      const { error: insertError } = await supabaseClient.from("review_queue").insert(reviewPayload);
-      if (insertError) throw insertError;
-    }
+    const { error: reviewError } = await supabaseClient
+      .from("review_queue")
+      .upsert(reviewPayload, {
+        onConflict: "user_id,item_type,item_id",
+        ignoreDuplicates: true,
+      });
+    if (reviewError) throw reviewError;
   }
 }
 
 export async function saveReadingAttempt(taskId: string, score: number): Promise<void> {
   if (!supabaseClient) return;
+  if (!taskId.trim()) throw new Error("Reading topshirig‘i ID raqami bo‘sh.");
+  if (!Number.isFinite(score)) throw new Error("Reading natijasi haqiqiy son bo‘lishi kerak.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
   if (!user) return;
   const { error } = await supabaseClient.from("reading_attempts").upsert({
     user_id: user.id,
-    task_id: taskId,
+    task_id: taskId.trim(),
     score: Math.max(0, Math.min(100, Math.round(score))),
   }, { onConflict: "user_id,task_id" });
   if (error) throw error;
@@ -82,6 +86,7 @@ export async function saveWritingSubmission(taskId: number, responseText: string
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
   if (!user) throw new Error("Yozuvni saqlash uchun tizimga kiring.");
+  if (!Number.isSafeInteger(taskId) || taskId <= 0) throw new Error("Writing topshirig‘i ID raqami noto‘g‘ri.");
   const cleanText = responseText.trim();
   if (!cleanText) throw new Error("Avval javob matnini yozing.");
   const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
