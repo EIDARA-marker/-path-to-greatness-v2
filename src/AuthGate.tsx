@@ -25,7 +25,7 @@ async function applyStoredReferral(){
   return typeof data?.message==="string"?data.message:"";
  }catch{return "";}
 }
-type Mode="signin"|"signup"|"reset"|"newpassword";
+type Mode="signin"|"signup"|"reset"|"verifycode"|"newpassword";
 export default function AuthGate(){
  const [session,setSession]=useState<Session|null>(null);
  const [loading,setLoading]=useState(!!client);
@@ -34,6 +34,7 @@ export default function AuthGate(){
  const [email,setEmail]=useState("");
  const [password,setPassword]=useState("");
  const [confirmPassword,setConfirmPassword]=useState("");
+ const [recoveryCode,setRecoveryCode]=useState("");
  const [notice,setNotice]=useState("");
  const [referralMsg,setReferralMsg]=useState("");
  const [busy,setBusy]=useState(false);
@@ -67,22 +68,40 @@ export default function AuthGate(){
   if(mode==="reset"){
    setBusy(true);setNotice("");
    try{
-    const {error}=await client.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin});
+    const {error}=await client.auth.resetPasswordForEmail(email.trim());
     if(error)throw error;
-    setNotice("Parolni tiklash havolasi emailingizga yuborildi. Pochtani tekshiring.");
-   }catch(err:any){setNotice(err.message||"Havola yuborishda xatolik.");}
+    setRecoveryCode("");
+    setMode("verifycode");
+    setNotice("6 xonali tasdiqlash kodi emailingizga yuborildi. Kodni amal qilish muddati tugashidan oldin kiriting.");
+   }catch(err:any){setNotice(err.message||"Tasdiqlash kodini yuborishda xatolik.");}
+   finally{setBusy(false);}
+   return;
+  }
+  if(mode==="verifycode"){
+   const token=recoveryCode.replace(/\D/g,"").slice(0,6);
+   if(token.length!==6){setNotice("6 xonali kodni to‘liq kiriting.");return;}
+   setBusy(true);setNotice("");
+   try{
+    const {data,error}=await client.auth.verifyOtp({email:email.trim(),token,type:"recovery"});
+    if(error)throw error;
+    if(!data.session)throw new Error("Tasdiqlash yakunlanmadi. Yangi kod so‘rang.");
+    setSession(data.session);
+    setMode("newpassword");
+    setNotice("Kod tasdiqlandi. Endi yangi parolni belgilang.");
+   }catch(err:any){setNotice(err.message||"Kod noto‘g‘ri yoki muddati tugagan.");}
    finally{setBusy(false);}
    return;
   }
   if(mode==="newpassword"){
+   if(password.length<8){setNotice("Yangi parol kamida 8 ta belgidan iborat bo‘lsin.");return;}
    if(password!==confirmPassword){setNotice("Parollar mos kelmadi.");return;}
    setBusy(true);setNotice("");
    try{
     const {error}=await client.auth.updateUser({password});
     if(error)throw error;
-    setNotice("Parol yangilandi. Endi yangi parol bilan kiring.");
+    setNotice("Parol muvaffaqiyatli yangilandi. Endi yangi parol bilan kiring.");
     await client.auth.signOut();
-    setSession(null);setMode("signin");setPassword("");setConfirmPassword("");
+    setSession(null);setMode("signin");setPassword("");setConfirmPassword("");setRecoveryCode("");
    }catch(err:any){setNotice(err.message||"Parolni yangilashda xatolik.");}
    finally{setBusy(false);}
    return;
@@ -98,23 +117,25 @@ export default function AuthGate(){
   finally{setBusy(false);}
  }
  async function signout(){await client?.auth.signOut();setSession(null);setGuest(false)}
- function switchMode(next:Mode){setMode(next);setNotice("");setPassword("");setConfirmPassword("")}
+ function switchMode(next:Mode){setMode(next);setNotice("");setPassword("");setConfirmPassword("");setRecoveryCode("")}
  if(new URLSearchParams(window.location.search).has("verify"))return <App isGuest/>;
  if(loading)return <div className="auth-loading"><LoaderCircle className="spin"/>Loading LVLUP…</div>;
  if(session&&mode!=="newpassword")return <>{referralMsg&&<div className="referral-toast"><span>{referralMsg}</span><button onClick={()=>setReferralMsg("")}>×</button></div>}<App onSignOut={signout}/></>;
  if(guest)return <><div className="guest-banner guest-banner-fixed"><span>Mehmon rejimi — darslar va natijalar hisobingizga saqlanmaydi.</span><button onClick={()=>setGuest(false)}>Ro‘yxatdan o‘tish</button></div><App isGuest onSignOut={()=>setGuest(false)} onRequireAuth={()=>setGuest(false)}/></>;
- const heading=mode==="signup"?"Create your account":mode==="reset"?"Reset your password":mode==="newpassword"?"Set a new password":"Welcome back";
+ const heading=mode==="signup"?"Create your account":mode==="reset"?"Parolni tiklash":mode==="verifycode"?"Kodni tasdiqlash":mode==="newpassword"?"Yangi parol":"Welcome back";
+ const isRecovery=mode==="reset"||mode==="verifycode"||mode==="newpassword";
  return <div className="auth-wrap"><div className="auth-panel">
   <div className="auth-logo"><span>✦</span><div><b>LVLUP</b><small>Learn. Play. Level Up.</small></div></div>
   <small className="limeText">YOUR ENGLISH JOURNEY</small>
   <h1>{heading}<br/><em>Level Up!</em></h1>
-  <p>{mode==="newpassword"?"Yangi parolni kiriting — kamida 6 belgi.":"Learn English through a journey of progress."}</p>
+  <p>{mode==="reset"?"Emailingizni kiriting. Sizga 6 xonali tasdiqlash kodi yuboramiz.":mode==="verifycode"?"Emailingizga yuborilgan 6 xonali kodni kiriting.":mode==="newpassword"?"Tasdiqlash muvaffaqiyatli. Kamida 8 belgili yangi parol yarating.":"Learn English through a journey of progress."}</p>
   {!client&&<div className="notice">Supabase client sozlamalari yo'q. URL tayyor, publishable key esa xavfsiz environment variable sifatida kiritilishi kerak.</div>}
   <form onSubmit={submit}>
-   {mode!=="newpassword"&&<><label>Email address</label><div className="auth-input"><Mail/><input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required/></div></>}
-   {mode!=="reset"&&<><label>{mode==="newpassword"?"New password":"Password"}</label><div className="auth-input"><Lock/><input type="password" autoComplete={mode==="signin"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter password" minLength={6} required/></div></>}
-   {(mode==="signup"||mode==="newpassword")&&<><label>Confirm password</label><div className="auth-input"><Lock/><input type="password" autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Re-enter password" minLength={6} required/></div></>}
-   <button className="lime full" disabled={busy}>{busy?"Please wait…":mode==="signup"?"Create account":mode==="reset"?"Send reset link":mode==="newpassword"?"Save password":"Sign in"} <ArrowRight/></button>
+   {mode!=="newpassword"&&<><label>Email address</label><div className="auth-input"><Mail/><input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required readOnly={mode==="verifycode"}/></div></>}
+   {mode==="verifycode"&&<><label>6 xonali tasdiqlash kodi</label><div className="auth-input"><KeyRound/><input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={recoveryCode} onChange={e=>setRecoveryCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" required/></div></>}
+   {(mode==="signin"||mode==="signup"||mode==="newpassword")&&<><label>{mode==="newpassword"?"New password":"Password"}</label><div className="auth-input"><Lock/><input type="password" autoComplete={mode==="signin"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter password" minLength={mode==="newpassword"?8:6} required/></div></>}
+   {(mode==="signup"||mode==="newpassword")&&<><label>Confirm password</label><div className="auth-input"><Lock/><input type="password" autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Re-enter password" minLength={mode==="newpassword"?8:6} required/></div></>}
+   <button className="lime full" disabled={busy}>{busy?"Please wait…":mode==="signup"?"Create account":mode==="reset"?"6 xonali kod yuborish":mode==="verifycode"?"Kodni tasdiqlash":mode==="newpassword"?"Yangi parolni saqlash":"Sign in"} <ArrowRight/></button>
   </form>
   {notice&&<div className="notice">{notice}</div>}
   {mode==="signin"&&<>
@@ -122,8 +143,9 @@ export default function AuthGate(){
    <button className="auth-switch" onClick={()=>switchMode("reset")}><KeyRound size={13}/> Parolni unutdingizmi?</button>
   </>}
   {mode==="signup"&&<button className="auth-switch" onClick={()=>switchMode("signin")}>Already have an account? Sign in</button>}
-  {(mode==="reset"||mode==="newpassword")&&<button className="auth-switch" onClick={()=>switchMode("signin")}>‹ Kirish sahifasiga qaytish</button>}
+  {mode==="verifycode"&&<button className="auth-switch" disabled={busy} onClick={()=>switchMode("reset")}>Boshqa kod yuborish</button>}
+  {isRecovery&&<button className="auth-switch" onClick={()=>switchMode("signin")}>‹ Kirish sahifasiga qaytish</button>}
   {mode==="signin"&&<button className="auth-switch auth-guest" onClick={()=>setGuest(true)}><Eye size={13}/> Avval ko‘rib chiqish — mehmon sifatida</button>}
-  <small className="auth-note">{mode==="signin"?"Mehmon sifatida saytni ko‘rishingiz mumkin, lekin darslar va reyting hisobingizga yozilmaydi.":"Email and password are used only for Supabase Auth."}</small>
+  <small className="auth-note">{mode==="signin"?"Mehmon sifatida saytni ko‘rishingiz mumkin, lekin darslar va reyting hisobingizga yozilmaydi.":isRecovery?"Tasdiqlash kodi faqat shu emailga yuboriladi. Uni hech kimga bermang.":"Email and password are used only for Supabase Auth."}</small>
  </div></div>;
 }
