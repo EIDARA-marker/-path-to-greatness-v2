@@ -1,1 +1,0 @@
-drop index if exists public.wallet_transactions_daily_reward_once_idx;
