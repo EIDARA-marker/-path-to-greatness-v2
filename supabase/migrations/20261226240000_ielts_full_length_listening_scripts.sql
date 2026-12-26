@@ -62,7 +62,7 @@ begin
     set audio_turns=
       jsonb_set(
         s.audio_turns,'{18,text}',
-        to_jsonb('Excellent. I will email the joining instructions this afternoon. Before we finish, do you have any questions about the weekly sessions?')
+        to_jsonb('Excellent. I will email the joining instructions this afternoon. Before we finish, do you have any questions about the weekly sessions?'::text)
       )
       || jsonb_build_array(
         jsonb_build_object('speaker','Man','text',$p1a$Yes, I would like to know what we will practise during the six weeks.$p1a$),
@@ -94,7 +94,7 @@ begin
     set audio_turns=
       jsonb_set(
         s.audio_turns,'{18,text}',
-        to_jsonb('Excellent. That kind of careful conclusion will strengthen the project. Before we finish, let us check how you will organise the final stage.')
+        to_jsonb('Excellent. That kind of careful conclusion will strengthen the project. Before we finish, let us check how you will organise the final stage.'::text)
       )
       || jsonb_build_array(
         jsonb_build_object('speaker','Maya','text',$p3a$We should also explain how we will compare the gardens. If we use the same observation sheet at each site, it will be easier to identify differences. We can record how many people pass through, how long they stay and which activities they take part in. We should avoid collecting names or other personal details, because they are not needed for this project.$p3a$),
