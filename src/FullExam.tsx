@@ -163,7 +163,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
 
  const flushAnswers=async()=>{
   if(!session||!isActive)return;
-  for(const q of stageQuestions){
+  await Promise.all(stageQuestions.map(async q=>{
    const timer=saveTimers.current[q.id];
    if(timer){clearTimeout(timer);delete saveTimers.current[q.id];}
    const hasPending=Object.prototype.hasOwnProperty.call(pendingAnswers.current,q.id);
@@ -175,7 +175,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
     const inFlight=responseSaveQueues.current[q.id];
     if(inFlight)await inFlight;
    }
-  }
+  }));
  };
 
  const evaluateStage=async(which:"writing"|"speaking")=>{
