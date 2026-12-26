@@ -70,6 +70,8 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const {data:s,error:sessionError}=await supabaseClient.from("exam_mode_sessions").select("id,track,ielts_module,status,current_stage,stage_progress,final_result,started_at,completed_at,stage_deadline,stage_started_at,question_set_version").eq("id",id).single();
   if(sessionError)throw sessionError;
   const current=s as Session;setSession(current);setTrack(current.track);
+  const savedAudioPlays=current.stage_progress?.listening?.audio_plays??{};
+  setAudioPlays(Object.fromEntries(Object.entries(savedAudioPlays).map(([part,count])=>[Number(part),Number(count)||0])));
   if(current.status==="completed"){setReport(current.final_result);setQuestions([]);setAnswers({});return current;}
   const {data:form,error:formError}=await supabaseClient.from("exam_session_forms").select("set_id").eq("session_id",id).single();
   if(formError)throw formError;
@@ -91,7 +93,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    const paths=new Map<number,string>();
    qs.forEach(q=>{const p=q.metadata?.audio_path;if(p)paths.set(q.part_number,p);});
    for(const [part,path] of paths){const {data,error}=await supabaseClient.storage.from("exam-listening-audio").createSignedUrl(path,3600);if(!error&&data?.signedUrl)signed[part]=data.signedUrl;}
-   setAudioUrls(signed);setAudioPlays({});
+   setAudioUrls(signed);
   }else setAudioUrls({});
   return current;
  },[]);
@@ -308,6 +310,14 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   if(used>=limit){setNotice("Bu audio qismi uchun tinglash limiti tugadi.");return;}
   startingAudioParts.current.add(part);setNotice("");
   try{
+   if(!supabaseClient||!session)throw new Error("Imtihon sessiyasi topilmadi.");
+   const {data:playCount,error:playError}=await supabaseClient.rpc("consume_full_exam_listening_play",{p_session_id:session.id,p_part_number:part});
+   if(playError){
+    const message=String(playError.message??playError);
+    setNotice(message.includes("AUDIO_PLAY_LIMIT_REACHED")?"Bu audio qismi uchun tinglash limiti tugadi.":message);
+    return;
+   }
+   setAudioPlays(prev=>({...prev,[part]:Number(playCount??used+1)}));
    audioRef.current?.pause();
    if("speechSynthesis"in window)window.speechSynthesis.cancel();
    const url=audioUrls[part];
@@ -338,7 +348,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
      const pool=british.length?british:english;
      const speakerName=String(turn.speaker??"Narrator");
      if(pool.length){if(!speakerVoiceIndices.has(speakerName))speakerVoiceIndices.set(speakerName,speakerVoiceIndices.size%pool.length);utterance.voice=pool[speakerVoiceIndices.get(speakerName)!];}
-     utterance.onstart=()=>{if(!started){started=true;setAudioPlays(prev=>({...prev,[part]:(prev[part]??0)+1}));}};
+     utterance.onstart=()=>{if(!started)started=true;};
      utterance.onend=()=>speakNext();
      utterance.onerror=()=>{if(!started)reject(new Error("Qurilmadagi inglizcha ovoz ishga tushmadi."));else speakNext();};
      window.speechSynthesis.speak(utterance);
