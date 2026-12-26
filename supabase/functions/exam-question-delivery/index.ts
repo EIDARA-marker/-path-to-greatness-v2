@@ -165,7 +165,7 @@ Deno.serve(async(req:Request)=>{
   let audioBytes:Uint8Array;
 
   try{
-   if(session.track==="CEFR_MULTILEVEL"&&part===3&&uniqueSpeakers.length>2){
+   if(uniqueSpeakers.length>2){
     const voices=["Kore","Puck","Charon","Aoede","Despina","Laomedeia"];
     const voiceBySpeaker=new Map<string,string>();
     uniqueSpeakers.forEach((speaker,index)=>voiceBySpeaker.set(speaker,voices[index%voices.length]));
@@ -173,10 +173,10 @@ Deno.serve(async(req:Request)=>{
     for(let index=0;index<cleanTurns.length;index++){
      const clip=await requestTts(apiKey,[{
       text:cleanTurns[index].text,
-      speechMetadata:{style:"Natural British English accent, distinct clear exam monologue, measured pace, realistic delivery, do not announce the speaker name."}
+      speechMetadata:{style:"Natural British English accent, distinct clear exam dialogue, measured pace, realistic delivery, maintain a consistent speaker identity and do not announce the speaker name."}
      }],{voiceConfig:{voice:voiceBySpeaker.get(cleanTurns[index].speaker)??voices[index%voices.length]}});
      pcmChunks.push(extractWavPcm(clip));
-     if(index<cleanTurns.length-1)pcmChunks.push(new Uint8Array(24000*2*0.4));
+     if(index<cleanTurns.length-1)pcmChunks.push(new Uint8Array(24000*2*0.35));
     }
     audioBytes=buildWav(concatBytes(pcmChunks));
    }else{
