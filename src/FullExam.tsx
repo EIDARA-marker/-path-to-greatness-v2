@@ -65,6 +65,26 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const isWaiting=session?.status==="awaiting_speaking";
  const isComplete=session?.status==="completed";
  const remainingPlays=track==="CEFR_MULTILEVEL"?2:1;
+ const timerSyncInFlight=useRef<Set<string>>(new Set());
+ const requestSpeakingTimer=async(sessionId:string,activeTrack:Track,questionId:string,action:"sync"|"start"|"recording_start"="sync")=>{
+  const client=supabaseClient;if(!client)return null;
+  const key=sessionId+":"+questionId+":"+action;
+  if(timerSyncInFlight.current.has(key))return null;
+  timerSyncInFlight.current.add(key);
+  try{
+   const {data,error}=await client.rpc("full_exam_speaking_task_timer",{p_session_id:sessionId,p_question_id:questionId,p_action:action});
+   if(error){
+    if(action!=="sync")setNotice(String(error.message??error).includes("SPEAKING_ANSWER_TIME_EXPIRED")?"Javob berish vaqti tugadi.":"Speaking taymerini yangilab bo‘lmadi.");
+    return null;
+   }
+   const phase=String(data?.phase??"ready") as "ready"|"prep"|"answer"|"done";
+   const seconds=Math.max(0,Number(data?.seconds??0));
+   if(activeTrack==="IELTS"){setSpeakingPart2Phase(phase);setSpeakingPart2Seconds(seconds);}
+   else setCefrSpeakingTimers(prev=>({...prev,[questionId]:{phase,seconds}}));
+   return data;
+  }finally{timerSyncInFlight.current.delete(key);}
+ };
+
 
  useEffect(()=>{
   if(stage!=="speaking"||session?.track!=="IELTS"||(speakingPart2Phase!=="prep"&&speakingPart2Phase!=="answer"))return;
@@ -73,9 +93,10 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  },[stage,session?.id,session?.track,speakingPart2Phase]);
 
  useEffect(()=>{
-  if(speakingPart2Phase==="prep"&&speakingPart2Seconds===0){setSpeakingPart2Phase("answer");setSpeakingPart2Seconds(120);}
-  else if(speakingPart2Phase==="answer"&&speakingPart2Seconds===0)setSpeakingPart2Phase("done");
- },[speakingPart2Phase,speakingPart2Seconds]);
+  if((speakingPart2Phase!=="prep"&&speakingPart2Phase!=="answer")||speakingPart2Seconds!==0||!session||stage!=="speaking")return;
+  const question=stageQuestions.find(q=>q.part_number===2);
+  if(question)void requestSpeakingTimer(session.id,session.track,question.id,"sync");
+ },[speakingPart2Phase,speakingPart2Seconds,session?.id,session?.track,stage,stageQuestions]);
 
  useEffect(()=>{
   if(stage!=="speaking"||session?.track!=="CEFR_MULTILEVEL")return;
@@ -84,12 +105,19 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    Object.entries(previous).forEach(([id,value])=>{
     if(value.phase!=="prep"&&value.phase!=="answer")return;
     changed=true;
-    next[id]=value.seconds<=1?(value.phase==="prep"?{phase:"answer",seconds:120}:{phase:"done",seconds:0}):{...value,seconds:value.seconds-1};
+    next[id]={...value,seconds:Math.max(0,value.seconds-1)};
    });
    return changed?next:previous;
   }),1000);
   return ()=>clearInterval(timer);
  },[stage,session?.id,session?.track]);
+
+ useEffect(()=>{
+  if(stage!=="speaking"||session?.track!=="CEFR_MULTILEVEL")return;
+  Object.entries(cefrSpeakingTimers).forEach(([id,value])=>{
+   if((value.phase==="prep"||value.phase==="answer")&&value.seconds===0)void requestSpeakingTimer(session.id,session.track,id,"sync");
+  });
+ },[stage,session?.id,session?.track,cefrSpeakingTimers]);
 
  useEffect(()=>{
   if(!recordingQuestionId)return;
@@ -113,6 +141,10 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const {data:qRows,error:qError}=await supabaseClient.from("exam_questions").select("id,stage,part_number,sequence_number,question_type,prompt,stimulus,options,points,metadata").eq("set_id",form.set_id).eq("stage",current.current_stage).order("part_number",{ascending:true}).order("sequence_number",{ascending:true});
   if(qError)throw qError;
   const qs=(qRows??[]) as Question[];setQuestions(qs);
+  if(current.current_stage==="speaking"){
+   const timedQuestion=qs.find(q=>q.part_number===2);
+   if(timedQuestion)await requestSpeakingTimer(current.id,current.track,timedQuestion.id,"sync");
+  }
   if(current.current_stage==="speaking"&&current.track==="CEFR_MULTILEVEL")setCefrSpeakingTimers(Object.fromEntries(qs.filter(q=>q.part_number===2).map(q=>[q.id,{phase:"ready",seconds:60}])));
   const {data:responses,error:responseError}=await supabaseClient.from("exam_responses").select("question_id,response").eq("session_id",id);
   if(responseError)throw responseError;
