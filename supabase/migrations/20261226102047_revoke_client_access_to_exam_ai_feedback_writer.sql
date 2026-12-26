@@ -1,0 +1,1 @@
+revoke all on function public.save_full_exam_ai_feedback(uuid,text,jsonb) from public,anon,authenticated;
