@@ -28,7 +28,7 @@ begin
          then 'IELTS Academic Full Exam · v54 — shared Listening date and map alignment'
          else 'IELTS General Training Full Exam · v56 — shared Listening date and map alignment'
        end,
-       'published', now())
+       'draft', null)
     returning id into v_new_id;
 
     truncate table _ielts_exam_question_map;
@@ -87,6 +87,7 @@ begin
       and q.part_number=1
       and q.sequence_number=4;
 
+    update public.exam_question_sets set status='published', published_at=now() where id=v_new_id;
   end loop;
 end;
 $migration$;
