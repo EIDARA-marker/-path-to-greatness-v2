@@ -191,7 +191,13 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   (["CEFR_MULTILEVEL","IELTS"] as Track[]).forEach(t=>{
    const eligibleSets=(sets??[]).filter((x:any)=>x.track===t&&Number(x.version)>=(t==="CEFR_MULTILEVEL"?54:53)&&(t!=="IELTS"||["ACADEMIC","GENERAL_TRAINING"].includes(x.ielts_module)));
    const variantKey=(x:any)=>t==="IELTS"?`${x.ielts_module??"ACADEMIC"}:${Number(x.version??x.question_set_version)}`:String(Number(x.version??x.question_set_version));
-   const variants=[...new Map(eligibleSets.map((x:any)=>[variantKey(x),x])).values()].sort((a:any,b:any)=>Number(a.version)-Number(b.version)||String(a.ielts_module??"").localeCompare(String(b.ielts_module??"")));
+   const latestByModule=new Map<string,any>();
+   eligibleSets.forEach((x:any)=>{
+    const moduleKey=t==="IELTS"?(x.ielts_module??"ACADEMIC"):"CEFR";
+    const current=latestByModule.get(moduleKey);
+    if(!current||Number(x.version)>Number(current.version))latestByModule.set(moduleKey,x);
+   });
+   const variants=[...latestByModule.values()].sort((a:any,b:any)=>Number(a.version)-Number(b.version)||String(a.ielts_module??"").localeCompare(String(b.ielts_module??"")));
    const validKeys=new Set(variants.map(variantKey));
    const trackRows=(rows??[]).filter((x:any)=>x.track===t);
    const doneVariants=new Set(trackRows.map(variantKey).filter((key:string)=>validKeys.has(key)));
