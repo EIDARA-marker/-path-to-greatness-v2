@@ -127,7 +127,7 @@ export default function Messenger(){
   setPinned((pins??[]).map(p=>p.message_id));
   const unread=(data??[]).filter(m=>m.sender_id!==uid);
   if(unread.length){
-   await supabaseClient.from("message_reads").upsert(unread.map(m=>({message_id:m.id,user_id:uid})),{onConflict:"message_id,user_id"});
+   await supabaseClient.from("message_reads").upsert(unread.map(m=>({message_id:m.id,user_id:uid})),{onConflict:"message_id,user_id",ignoreDuplicates:true});
    await supabaseClient.from("conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",chat.id).eq("user_id",uid);
    await loadChats(uid);
   }
@@ -331,7 +331,7 @@ export default function Messenger(){
  };
  const reactToMessage=async(id:string,emoji:string)=>{
   if(!supabaseClient)return;
-  const {error}=await supabaseClient.from("message_reactions").upsert({message_id:id,user_id:userId,reaction:emoji},{onConflict:"message_id,user_id,reaction"});
+  const {error}=await supabaseClient.from("message_reactions").upsert({message_id:id,user_id:userId,reaction:emoji},{onConflict:"message_id,user_id,reaction",ignoreDuplicates:true});
   if(error)setNotice(error.message);else if(active)void loadMessages(active,userId);
  };
  const saveProfile=async()=>{
