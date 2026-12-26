@@ -13,8 +13,8 @@ begin
     select id,track,ielts_module,level,version,title
     from public.exam_question_sets
     where id in (
-      '0ce3ce0b-928a-4b3f-b847-791e2f37a791'::uuid,
-      '63e910c0-8d96-451d-b49a-22b72ce944aa'::uuid
+      'a13c0828-7e5a-4e94-a355-80b3d4782502'::uuid,
+      'e50949c4-27ff-4c71-be5f-386fc977f9be'::uuid
     )
     order by ielts_module
   loop
