@@ -73,6 +73,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const savedAudioPlays=current.stage_progress?.listening?.audio_plays??{};
   setAudioPlays(Object.fromEntries(Object.entries(savedAudioPlays).map(([part,count])=>[Number(part),Number(count)||0])));
   if(current.status==="completed"){setReport(current.final_result);setQuestions([]);setAnswers({});return current;}
+  if(current.status==="awaiting_speaking"){setQuestions([]);setAnswers({});setTranscripts({});setAudioScripts({});setAudioUrls({});return current;}
   const {data:form,error:formError}=await supabaseClient.from("exam_session_forms").select("set_id").eq("session_id",id).single();
   if(formError)throw formError;
   const {data:scriptRows,error:scriptError}=await supabaseClient.from("exam_listening_scripts").select("part_number,part_title,part_instructions,audio_turns").eq("set_id",form.set_id);
