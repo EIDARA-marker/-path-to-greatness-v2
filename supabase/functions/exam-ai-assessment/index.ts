@@ -136,7 +136,14 @@ Deno.serve(async (req: Request) => {
 
     for (const [index, question] of questions.entries()) {
       const response = responseMap.get(String(question.id));
-      if (response === undefined || response === null) return json({ error: "ALL_STAGE_ANSWERS_REQUIRED", question: index + 1 }, 409);
+      if ((response === undefined || response === null) && stage === "writing") {
+        const metadata = question.metadata ?? {};
+        sections.push(`Task ${metadata.task_label ?? index + 1}. Prompt: ${question.prompt}\\nNo response was submitted before the writing deadline. Assess this task as unanswered and include it in the overall evaluation.`);
+        continue;
+      }
+      if (response === undefined || response === null) {
+        return json({ error: "ALL_STAGE_ANSWERS_REQUIRED", question: index + 1 }, 409);
+      }
       if (stage === "writing") {
         const answer = typeof response === "string" ? response : String((response as any)?.text ?? "");
         if (!answer.trim()) return json({ error: "WRITING_RESPONSE_EMPTY", question: index + 1 }, 409);
