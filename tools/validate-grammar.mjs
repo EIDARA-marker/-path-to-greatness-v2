@@ -8,6 +8,7 @@ const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const errors = [];
 const seenIds = new Set();
 const seenTitles = new Set();
+const globalQuestionSet = new Set();
 
 if (topics.length !== 141) errors.push(`Expected 141 grammar topics, found ${topics.length}.`);
 
@@ -44,15 +45,24 @@ for (const topic of topics) {
     errors.push(`${label}: expected exactly 20 authored quiz questions, found ${Array.isArray(topic.quiz) ? topic.quiz.length : 0}.`);
   } else {
     const questionSet = new Set();
+    const answerPositions = [0, 0, 0, 0];
     topic.quiz.forEach((question, index) => {
       const q = `${label}, quiz ${index + 1}`;
       if (!question.question?.trim()) errors.push(`${q}: question text is missing.`);
       if (!Array.isArray(question.options) || question.options.length !== 4 || new Set(question.options).size !== 4) errors.push(`${q}: exactly four unique answer options are required.`);
       if (!question.options?.includes(question.answer)) errors.push(`${q}: answer is not present in options.`);
       if (!question.explanationUz?.trim()) errors.push(`${q}: Uzbek answer explanation is missing.`);
-      if (questionSet.has(question.question)) errors.push(`${q}: duplicate question.`);
+      if (questionSet.has(question.question)) errors.push(`${q}: duplicate question within topic.`);
       questionSet.add(question.question);
+      const normalizedQuestion = question.question?.trim().toLowerCase().replace(/\s+/g, " ");
+      if (normalizedQuestion && globalQuestionSet.has(normalizedQuestion)) errors.push(`${q}: duplicate question across the curriculum.`);
+      if (normalizedQuestion) globalQuestionSet.add(normalizedQuestion);
+      const answerIndex = Array.isArray(question.options) ? question.options.indexOf(question.answer) : -1;
+      if (answerIndex >= 0) answerPositions[answerIndex] += 1;
     });
+    if (answerPositions.some((count) => count !== 5)) {
+      errors.push(`${label}: answer positions must be balanced at 5 per option (A–D); found ${answerPositions.join("/")}.`);
+    }
   }
 }
 
