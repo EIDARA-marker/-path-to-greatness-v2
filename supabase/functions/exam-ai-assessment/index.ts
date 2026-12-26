@@ -7,7 +7,7 @@ const cors = {
   "Content-Type": "application/json",
 };
 
-const MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"];
+const MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
 const geminiUrl = (model: string) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: cors });
 const wordCount = (value: string) => value.trim().split(/\s+/).filter(Boolean).length;
