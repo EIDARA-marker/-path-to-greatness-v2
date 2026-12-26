@@ -2,6 +2,79 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
+const concatBytes=(chunks:Uint8Array[])=>{
+ const total=chunks.reduce((sum,chunk)=>sum+chunk.length,0);
+ const output=new Uint8Array(total);
+ let offset=0;
+ for(const chunk of chunks){output.set(chunk,offset);offset+=chunk.length;}
+ return output;
+};
+const base64ToBytes=(base64:string)=>{
+ const binary=atob(base64);
+ const bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return bytes;
+};
+const extractWavPcm=(wav:Uint8Array)=>{
+ const tag=(offset:number)=>String.fromCharCode(...wav.subarray(offset,offset+4));
+ if(tag(0)!=="RIFF"||tag(8)!=="WAVE")throw new Error("TTS_WAV_HEADER_INVALID");
+ let format=0,channels=0,sampleRate=0,bitsPerSample=0;
+ let pcm:Uint8Array|null=null;
+ for(let offset=12;offset+8<=wav.length;){
+  const chunkId=tag(offset);
+  const chunkSize=new DataView(wav.buffer,wav.byteOffset+offset+4,4).getUint32(0,true);
+  const dataStart=offset+8;
+  if(dataStart+chunkSize>wav.length)throw new Error("TTS_WAV_CHUNK_INVALID");
+  if(chunkId==="fmt "){
+   const view=new DataView(wav.buffer,wav.byteOffset+dataStart,chunkSize);
+   format=view.getUint16(0,true);
+   channels=view.getUint16(2,true);
+   sampleRate=view.getUint32(4,true);
+   bitsPerSample=view.getUint16(14,true);
+  }else if(chunkId==="data"){
+   pcm=wav.subarray(dataStart,dataStart+chunkSize);
+  }
+  offset=dataStart+chunkSize+(chunkSize%2);
+ }
+ if(format!==1||channels!==1||sampleRate!==24000||bitsPerSample!==16||!pcm)throw new Error("TTS_WAV_FORMAT_UNSUPPORTED");
+ return pcm;
+};
+const buildWav=(pcm:Uint8Array)=>{
+ const header=new Uint8Array(44);
+ const view=new DataView(header.buffer);
+ const encoder=new TextEncoder();
+ header.set(encoder.encode("RIFF"),0);
+ view.setUint32(4,36+pcm.length,true);
+ header.set(encoder.encode("WAVE"),8);
+ header.set(encoder.encode("fmt "),12);
+ view.setUint32(16,16,true);
+ view.setUint16(20,1,true);
+ view.setUint16(22,1,true);
+ view.setUint32(24,24000,true);
+ view.setUint32(28,48000,true);
+ view.setUint16(32,2,true);
+ view.setUint16(34,16,true);
+ header.set(encoder.encode("data"),36);
+ view.setUint32(40,pcm.length,true);
+ return concatBytes([header,pcm]);
+};
+const requestTts=async(apiKey:string,parts:any[],speechConfig:any)=>{
+ const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",{
+  method:"POST",
+  headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},
+  body:JSON.stringify({
+   contents:[{role:"user",parts}],
+   generationConfig:{responseModalities:["AUDIO"],speechConfig}
+  })
+ });
+ if(!response.ok)throw new Error("TTS_PROVIDER_"+response.status);
+ const result=await response.json();
+ const audioPart=(result.candidates??[]).flatMap((candidate:any)=>candidate.content?.parts??[]).find((part:any)=>typeof (part.inlineData?.data??part.inline_data?.data)==="string");
+ const base64=audioPart?.inlineData?.data??audioPart?.inline_data?.data;
+ if(typeof base64!=="string"||!base64)throw new Error("TTS_AUDIO_EMPTY");
+ return base64ToBytes(base64);
+};
+
 const stages=["listening","reading","writing","speaking"] as const;
 const durationSeconds=(track:string,module:string|null,stage:string)=>{
  const minutes:Record<string,number>=track==="CEFR_MULTILEVEL"
@@ -87,42 +160,46 @@ Deno.serve(async(req:Request)=>{
   if(!cleanTurns.length||totalChars>16000)return json({error:"Listening script length is invalid"},413);
 
   const uniqueSpeakers=[...new Set(cleanTurns.map((turn:any)=>turn.speaker))] as string[];
-  const multiSpeaker=uniqueSpeakers.length>1;
-  const speakerMap=new Map<string,string>();
-  uniqueSpeakers.forEach((speaker,index)=>speakerMap.set(speaker,index===0?"Voice1":"Voice2"));
-  const content=cleanTurns.map((turn:any)=>({
-   text:turn.text,
-   speechMetadata:{
-    ...(multiSpeaker?{speaker:speakerMap.get(turn.speaker)}:{}),
-    style:"Natural British English accent, clear neutral exam conversation, measured pace, realistic pauses, do not announce speaker names."
-   }
-  }));
   const apiKey=Deno.env.get("GEMINI_API_KEY_3")||Deno.env.get("GEMINI_API_KEY_4");
   if(!apiKey)return json({error:"Listening audio generation is not configured"},503);
-  const ttsResponse=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",{
-   method:"POST",
-   headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},
-   body:JSON.stringify({
-    contents:[{role:"user",parts:content}],
-    generationConfig:{
-     responseModalities:["AUDIO"],
-     speechConfig:multiSpeaker
-      ?{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[
+  let audioBytes:Uint8Array;
+
+  try{
+   if(session.track==="CEFR_MULTILEVEL"&&part===3&&cleanTurns.length===4&&uniqueSpeakers.length===4){
+    const voices=["Kore","Puck","Charon","Aoede"];
+    const pcmChunks:Uint8Array[]=[];
+    for(let index=0;index<cleanTurns.length;index++){
+     const clip=await requestTts(apiKey,[{
+      text:cleanTurns[index].text,
+      speechMetadata:{style:"Natural British English accent, distinct clear exam monologue, measured pace, realistic delivery, do not announce the speaker name."}
+     }],{voiceConfig:{voice:voices[index]}});
+     pcmChunks.push(extractWavPcm(clip));
+     if(index<cleanTurns.length-1)pcmChunks.push(new Uint8Array(24000*2*0.4));
+    }
+    audioBytes=buildWav(concatBytes(pcmChunks));
+   }else{
+    if(uniqueSpeakers.length>2)return json({error:"Listening script has an unsupported speaker layout"},500);
+    const multiSpeaker=uniqueSpeakers.length===2;
+    const speakerMap=new Map<string,string>();
+    uniqueSpeakers.forEach((speaker,index)=>speakerMap.set(speaker,index===0?"Voice1":"Voice2"));
+    const content=cleanTurns.map((turn:any)=>({
+     text:turn.text,
+     speechMetadata:{
+      ...(multiSpeaker?{speaker:speakerMap.get(turn.speaker)}:{}),
+      style:"Natural British English accent, clear neutral exam conversation, measured pace, realistic pauses, do not announce speaker names."
+     }
+    }));
+    const speechConfig=multiSpeaker
+     ?{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[
        {speaker:"Voice1",voiceConfig:{voice:"Kore"}},
        {speaker:"Voice2",voiceConfig:{voice:"Puck"}}
       ]}}
-      :{voiceConfig:{voice:"Kore"}}
-    }
-   })
-  });
-  if(!ttsResponse.ok)return json({error:"Listening audio generation failed",providerStatus:ttsResponse.status},502);
-  const ttsResult=await ttsResponse.json();
-  const audioPart=(ttsResult.candidates??[]).flatMap((candidate:any)=>candidate.content?.parts??[]).find((part:any)=>typeof (part.inlineData?.data??part.inline_data?.data)==="string");
-  const base64=audioPart?.inlineData?.data??audioPart?.inline_data?.data;
-  if(typeof base64!=="string"||!base64)return json({error:"Generated listening audio was empty"},502);
-  const binary=atob(base64);
-  const audioBytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++)audioBytes[i]=binary.charCodeAt(i);
+     :{voiceConfig:{voice:"Kore"}};
+    audioBytes=await requestTts(apiKey,content,speechConfig);
+   }
+  }catch(error){
+   return json({error:"Listening audio generation failed",detail:String((error as Error)?.message??"TTS_ERROR")},502);
+  }
   const {error:uploadError}=await bucket.upload(objectPath,audioBytes,{contentType:"audio/wav",upsert:true,cacheControl:"31536000"});
   if(uploadError)return json({error:"Could not cache generated listening audio"},500);
   const {data:signed,error:signedError}=await bucket.createSignedUrl(objectPath,3600);
