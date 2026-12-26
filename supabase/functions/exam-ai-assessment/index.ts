@@ -49,30 +49,24 @@ function scoreFromAnswer(answer: string, track: string, stage: string, questionS
     const validBand = (value: number) => Number.isFinite(value) && value >= 0 && value <= 9 && value * 2 % 1 === 0;
     const roundHalf = (value: number) => Math.round(value * 2) / 2;
     if (stage === "writing") {
-      const t1 = answer.match(/LVLUP_WT1\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
-      const t2 = answer.match(/LVLUP_WT2\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
-      if (t1 && t2) {
-        const task1 = t1.slice(1).map(Number), task2 = t2.slice(1).map(Number);
-        if ([...task1,...task2].some(v => !validBand(v))) throw new Error("IELTS_WRITING_CRITERION_BAND_INVALID");
-        const task1Band = task1.reduce((a,b)=>a+b,0)/4;
-        const task2Band = task2.reduce((a,b)=>a+b,0)/4;
-        const band = roundHalf((task1Band + 2 * task2Band) / 3);
-        return { band, task1_band: roundHalf(task1Band), task2_band: roundHalf(task2Band), task1_criteria: task1, task2_criteria: task2, weighting: "Task 2 double-weighted" };
-      }
+      const t1 = answer.match(/LVLUP_WT1\\s*:\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)/i);
+      const t2 = answer.match(/LVLUP_WT2\\s*:\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)/i);
+      if (!t1 || !t2) throw new Error("IELTS_WRITING_CRITERION_SCORES_MISSING");
+      const task1 = t1.slice(1).map(Number), task2 = t2.slice(1).map(Number);
+      if ([...task1,...task2].some(v => !validBand(v))) throw new Error("IELTS_WRITING_CRITERION_BAND_INVALID");
+      const task1Band = task1.reduce((a,b)=>a+b,0)/4;
+      const task2Band = task2.reduce((a,b)=>a+b,0)/4;
+      const band = roundHalf((task1Band + 2 * task2Band) / 3);
+      return { band, task1_band: roundHalf(task1Band), task2_band: roundHalf(task2Band), task1_criteria: task1, task2_criteria: task2, weighting: "Task 2 double-weighted" };
     }
     if (stage === "speaking") {
-      const speaking = answer.match(/LVLUP_SP\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
-      if (speaking) {
-        const criteria = speaking.slice(1).map(Number);
-        if (criteria.some(v => !validBand(v))) throw new Error("IELTS_SPEAKING_CRITERION_BAND_INVALID");
-        return { band: roundHalf(criteria.reduce((a,b)=>a+b,0)/4), speaking_criteria: criteria };
-      }
+      const speaking = answer.match(/LVLUP_SP\\s*:\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)/i);
+      if (!speaking) throw new Error("IELTS_SPEAKING_CRITERION_SCORES_MISSING");
+      const criteria = speaking.slice(1).map(Number);
+      if (criteria.some(v => !validBand(v))) throw new Error("IELTS_SPEAKING_CRITERION_BAND_INVALID");
+      return { band: roundHalf(criteria.reduce((a,b)=>a+b,0)/4), speaking_criteria: criteria };
     }
-    const fallback = answer.match(/LVLUP_BAND\s*:\s*(\d(?:\.5)?)/i);
-    if (!fallback) throw new Error("AI_BAND_MISSING");
-    const band = Number(fallback[1]);
-    if (!validBand(band)) throw new Error("AI_BAND_INVALID");
-    return { band };
+    throw new Error("INVALID_IELTS_ASSESSMENT_STAGE");
   }
 
   const levelFor = (score: number) => score >= 65 ? "C1" : score >= 51 ? "B2" : score >= 38 ? "B1" : "Below B1";
@@ -302,7 +296,7 @@ Deno.serve(async (req: Request) => {
           : "Begin with exactly two machine-readable lines using whole-number scores only: LVLUP_SCORE: NN/75 and LVLUP_LEVEL: B1, B2, C1 or Below B1. Never output a decimal CEFR score.";
     if (stage === "speaking" && audioParts.length === 0) {
       const answer = isIelts
-        ? "LVLUP_BAND: 0\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0."
+        ? "LVLUP_SP: 0, 0, 0, 0\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0."
         : Number(session.question_set_version ?? 0) >= 51
           ? "LVLUP_S1: 0\\nLVLUP_S2: 0\\nLVLUP_S3: 0\\nLVLUP_S4: 0\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0."
           : "LVLUP_SCORE: 0/75\\nLVLUP_LEVEL: Below B1\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0.";
