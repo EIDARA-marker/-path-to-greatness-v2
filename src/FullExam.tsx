@@ -145,7 +145,6 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    const timedQuestion=qs.find(q=>q.part_number===2);
    if(timedQuestion)await requestSpeakingTimer(current.id,current.track,timedQuestion.id,"sync");
   }
-  if(current.current_stage==="speaking"&&current.track==="CEFR_MULTILEVEL")setCefrSpeakingTimers(Object.fromEntries(qs.filter(q=>q.part_number===2).map(q=>[q.id,{phase:"ready",seconds:60}])));
   const {data:responses,error:responseError}=await supabaseClient.from("exam_responses").select("question_id,response").eq("session_id",id);
   if(responseError)throw responseError;
   const responseMap:Record<string,any>={};const transcriptMap:Record<string,string>={};
