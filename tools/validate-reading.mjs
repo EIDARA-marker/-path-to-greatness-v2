@@ -141,7 +141,7 @@ check(generalNotices.length === 5, "IELTS General Section 1: expected five separ
 const generalWorkTexts = generalPaper.parts[1].passage.match(/^TEXT [AB] — .+$/gm) ?? [];
 check(generalWorkTexts.length === 2, "IELTS General Section 2: expected two separately labelled work-related texts");
 check(generalPaper.parts[1].questions[8]?.answer === "evidence of attendance", "IELTS General Section 2 Q9: answer must match the external-course evidence question");
-check(generalPaper.parts[2].questions[13]?.answer === "visitors' increased confidence", "IELTS General Section 3 Q14: answer must be supported by the passage");
+check(generalPaper.parts[2].questions[13]?.answer === "B", "IELTS General Section 3 Q14: answer key must reference the correct option");
 for (const [partIndex, part] of generalPaper.parts.entries()) {
   for (const [qIndex, q] of part.questions.entries()) {
     const validValues = (q.options ?? []).map((option) => option.value);
