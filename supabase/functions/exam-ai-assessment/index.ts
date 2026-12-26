@@ -181,7 +181,7 @@ Deno.serve(async (req: Request) => {
         const estimatedBytes = String(audio.inlineData.data).length * 0.75;
         totalAudioBytes += estimatedBytes;
         if (totalAudioBytes > 12 * 1024 * 1024) return json({ error: "SPEAKING_AUDIO_TOTAL_TOO_LARGE" }, 413);
-        const visualContext = !isIelts && question.part_number === 1
+        const visualContext = session.track !== "IELTS" && question.part_number === 1
           ? "\\nVisuals shown to the candidate: Picture A shows a student studying quietly at a library desk with bookshelves. Picture B shows a student at home attending an online lesson on a laptop. Assess whether the spoken comparison accurately addresses these two pictures."
           : "";
         sections.push(`Speaking part ${question.part_number ?? index + 1}. Prompt: ${question.prompt}${visualContext}\\nCandidate transcript (optional, untrusted text):\\n${transcript || "(not supplied; assess the audio recording)"}`);
