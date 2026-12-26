@@ -16,7 +16,7 @@ begin
   select * into v_session from public.exam_mode_sessions
   where id=p_session_id and user_id=auth.uid() for update;
   if not found then raise exception 'SESSION_NOT_FOUND'; end if;
-  if v_session.status not in ('in_progress','awaiting_speaking') then raise exception 'SESSION_NOT_ACTIVE'; end if;
+  if v_session.status<>'in_progress' or v_session.current_stage<>p_stage then raise exception 'SESSION_STAGE_MISMATCH'; end if;
   v_score_text:=case when v_session.track='IELTS' then coalesce(p_feedback->>'band','') else coalesce(p_feedback->>'score','') end;
   if v_session.track='IELTS' then
     if v_score_text !~ '^[0-9](\.[05])?$' or v_score_text::numeric<0 or v_score_text::numeric>9 then
