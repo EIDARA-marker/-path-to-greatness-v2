@@ -371,52 +371,69 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   if("speechSynthesis"in window&&window.speechSynthesis.speaking)return;
   if(used>=limit){setNotice("Bu audio qismi uchun tinglash limiti tugadi.");return;}
   startingAudioParts.current.add(part);setNotice("");
-  try{
+  const consumePlay=async()=>{
    if(!supabaseClient||!session)throw new Error("Imtihon sessiyasi topilmadi.");
-   const {data:playCount,error:playError}=await supabaseClient.rpc("consume_full_exam_listening_play",{p_session_id:session.id,p_part_number:part});
-   if(playError){
-    const message=String(playError.message??playError);
-    setNotice(message.includes("AUDIO_PLAY_LIMIT_REACHED")?"Bu audio qismi uchun tinglash limiti tugadi.":message);
-    return;
+   const {data,error}=await supabaseClient.rpc("consume_full_exam_listening_play",{p_session_id:session.id,p_part_number:part});
+   if(error){
+    const message=String(error.message??error);
+    throw new Error(message.includes("AUDIO_PLAY_LIMIT_REACHED")?"Bu audio qismi uchun tinglash limiti tugadi.":message);
    }
-   setAudioPlays(prev=>({...prev,[part]:Number(playCount??used+1)}));
+   setAudioPlays(prev=>({...prev,[part]:Number(data??used+1)}));
+  };
+  try{
    audioRef.current?.pause();
    if("speechSynthesis"in window)window.speechSynthesis.cancel();
    const url=audioUrls[part];
    if(url){
     const audio=new Audio(url);audioRef.current=audio;
-    await audio.play();
     audio.onended=()=>{if(audioRef.current===audio)audioRef.current=null;};
+    try{await audio.play();await consumePlay();}
+    catch(error){audio.pause();if(audioRef.current===audio)audioRef.current=null;throw error;}
     return;
    }
    const partQuestion=stageQuestions.find(q=>q.part_number===part);
    const partAudio=audioScripts[part];
    const turns=partAudio?.audio_turns??partQuestion?.metadata?.audio_turns;
    const script=partQuestion?.metadata?.audio_script??partQuestion?.stimulus;
-   if((!Array.isArray(turns)||!turns.length)&&!script){setNotice("Listening audio yoki matn mavjud emas.");return;}
-   if(!("speechSynthesis"in window)){setNotice("Qurilmada ovozli o‘qish mavjud emas.");return;}
+   if((!Array.isArray(turns)||!turns.length)&&!script)throw new Error("Listening audio yoki matn mavjud emas.");
+   if(!("speechSynthesis"in window))throw new Error("Qurilmada ovozli o‘qish mavjud emas.");
    await new Promise<void>((resolve,reject)=>{
     const voices=window.speechSynthesis.getVoices();
     const english=voices.filter(v=>v.lang.toLowerCase().startsWith("en"));
     const british=english.filter(v=>v.lang.toLowerCase()==="en-gb");
     const speakers=Array.isArray(turns)&&turns.length?turns:[{speaker:"Narrator",text:script}];
-    let index=0;let started=false;const speakerVoiceIndices=new Map<string,number>();
+    let index=0;let started=false;let settled=false;let countPromise:Promise<void>|null=null;
+    let startTimeout:ReturnType<typeof setTimeout>;
+    const fail=(error:unknown)=>{if(settled)return;settled=true;clearTimeout(startTimeout);window.speechSynthesis.cancel();reject(error);};
     const speakNext=()=>{
-     if(index>=speakers.length){resolve();return;}
+     if(settled)return;
+     if(index>=speakers.length){
+      if(!started){fail(new Error("Inglizcha ovoz ishga tushmadi."));return;}
+      Promise.resolve(countPromise).then(()=>{if(!settled){settled=true;resolve();}},fail);
+      return;
+     }
      const turn=speakers[index++];
      const utterance=new SpeechSynthesisUtterance(String(turn.text??""));
      utterance.lang="en-GB";utterance.rate=0.94;
      const pool=british.length?british:english;
      const speakerName=String(turn.speaker??"Narrator");
+     const speakerVoiceIndices=new Map<string,number>();
      if(pool.length){if(!speakerVoiceIndices.has(speakerName))speakerVoiceIndices.set(speakerName,speakerVoiceIndices.size%pool.length);utterance.voice=pool[speakerVoiceIndices.get(speakerName)!];}
-     utterance.onstart=()=>{if(!started)started=true;};
+     utterance.onstart=()=>{
+      if(!started){
+       started=true;clearTimeout(startTimeout);
+       countPromise=consumePlay();
+       countPromise.catch(fail);
+      }
+     };
      utterance.onend=()=>speakNext();
-     utterance.onerror=()=>{if(!started)reject(new Error("Qurilmadagi inglizcha ovoz ishga tushmadi."));else speakNext();};
+     utterance.onerror=()=>{if(!started)fail(new Error("Qurilmadagi inglizcha ovoz ishga tushmadi."));else speakNext();};
      window.speechSynthesis.speak(utterance);
     };
+    startTimeout=setTimeout(()=>fail(new Error("Ovozli o‘qish boshlanmadi. Tinglash urinishlari hisoblanmadi.")),8000);
     speakNext();
    });
-  }catch{setNotice("Audio ijro etilmadi. Tinglash urinishlari faqat audio ishga tushganda hisoblanadi.");}
+  }catch(error:any){setNotice(error?.message??"Audio ijro etilmadi. Tinglash urinishlari faqat audio ishga tushganda hisoblanadi.");}
   finally{startingAudioParts.current.delete(part);}
  };
 
