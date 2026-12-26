@@ -143,7 +143,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const sessions = await readRows(url, serviceKey, "exam_mode_sessions", {
-      select: "id,user_id,track,status,current_stage,stage_progress,stage_deadline,question_set_version",
+      select: "id,user_id,track,ielts_module,status,current_stage,stage_progress,stage_deadline,question_set_version",
       id: `eq.${sessionId}`,
       user_id: `eq.${userId}`,
       limit: "1",
@@ -242,10 +242,13 @@ Deno.serve(async (req: Request) => {
     }
 
     const isIelts = session.track === "IELTS";
-    const trackLabel = isIelts ? "IELTS Academic" : "Uzbekistan CEFR Multilevel";
+    const isGeneralTraining = session.ielts_module === "GENERAL_TRAINING";
+    const trackLabel = isIelts ? (isGeneralTraining ? "IELTS General Training" : "IELTS Academic") : "Uzbekistan CEFR Multilevel";
     const criteria = stage === "writing"
       ? (isIelts
-          ? "Assess IELTS Academic Writing Task 1 and Task 2 independently. For each task, score Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy equally. Calculate each task band from its four criteria, then calculate the final Writing band with Task 2 weighted twice as much as Task 1: (Task 1 band + 2 × Task 2 band) / 3. Task 1 must describe the supplied chart data; explicitly compare key figures and trends. Task 2 must address every part of the essay prompt. Show each criterion band and each task band with evidence; do not calculate the overall band because the server applies the official Task 2 weighting."
+          ? (isGeneralTraining
+              ? "Assess IELTS General Training Writing Task 1 and Task 2 independently. For Task 1, assess the letter: fulfilment of all bullet points, clear purpose, appropriate tone/register (formal, semi-formal or informal as required), organisation, and suitable opening and closing. For Task 2, assess the essay response to the full question. For each task, score Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy equally. Calculate each task band from its four criteria, then calculate the final Writing band with Task 2 weighted twice as much as Task 1: (Task 1 band + 2 × Task 2 band) / 3. Respect each task's word limit and show criterion bands with evidence; do not calculate the overall band because the server applies the official Task 2 weighting."
+              : "Assess IELTS Academic Writing Task 1 and Task 2 independently. For Task 1, accurately summarise the supplied chart, graph, table, map or process: identify the main features, compare relevant figures or stages, and avoid unsupported opinions. For Task 2, assess the essay response to the full question. For each task, score Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy equally. Calculate each task band from its four criteria, then calculate the final Writing band with Task 2 weighted twice as much as Task 1: (Task 1 band + 2 × Task 2 band) / 3. Respect each task's word limit and show criterion bands with evidence; do not calculate the overall band because the server applies the official Task 2 weighting.")
           : (questions.length === 2
               ? "Use the UZBMB Multilevel Writing rubric. Task 1 (email, 100–150 words): score Task Fulfilment, Grammar, Vocabulary, and Text Unity/Cohesion separately from 0 to 3 each (12 raw points maximum). Task 2 (essay, 200–250 words): score the same four criteria separately from 0 to 6 each (24 raw points maximum). Task 1 contributes 33% and Task 2 contributes 67% of the raw writing score. Assess every required content point, register, organisation, grammar accuracy/range, vocabulary range/appropriacy, and word-limit compliance. Do not output a decimal final CEFR score; return only the criterion raw points in the required machine-readable lines."
               : "This is an older in-progress CEFR paper. Assess every task actually supplied, following its own prompt, task label and word limit. Do not pretend this older paper is the current official two-task format. Give task-by-task evidence and an integer overall estimate out of 75."))
