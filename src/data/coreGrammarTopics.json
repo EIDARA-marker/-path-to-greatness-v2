@@ -6430,7 +6430,7 @@
             "red beautiful"
           ],
           "answer": "beautiful red",
-          "explanationUz": "The bilan superlative daraja."
+          "explanationUz": "Ingliz tilida sifatlar odatda ma’lum tartibda keladi: sifatning baho/ko‘rinish ma’nosi rangdan oldin turadi. Shuning uchun “beautiful red dress” tartibi to‘g‘ri; “red beautiful” tabiiy emas."
         },
         {
           "question": "Choose the correct sentence. (A1: Basic adjectives and word order)",
@@ -6993,7 +6993,7 @@
             "is boiling"
           ],
           "answer": "is boiling",
-          "explanationUz": "Ilmiy fakt Present Simple’da."
+          "explanationUz": "“At the moment” ayni hozir davom etayotgan jarayonni bildiradi. Present continuous formulasi: am/is/are + V-ing; shu sabab “is boiling” ishlatiladi."
         },
         {
           "question": "What ___ your brother usually ___ after school?",
@@ -15147,7 +15147,7 @@
             "would stay"
           ],
           "answer": "are staying",
-          "explanationUz": "Ayni paytda, telefon jiringlayotganda, qaror qabul qilinyapti. Spontan qaror uchun will ishlatiladi."
+          "explanationUz": "“The hotel is booked and the dates are fixed” oldindan kelishilgan reja borligini ko‘rsatadi. Kelajakdagi aniq arrangement uchun present continuous — am/is/are + V-ing — ishlatiladi."
         },
         {
           "question": "We have booked a table. We ___ at seven.",
@@ -25540,7 +25540,7 @@
             "the candidate did"
           ],
           "answer": "did the candidate",
-          "explanationUz": "Little gap boshida 'deyarli bilmasdi' ma’nosida inkor urg‘usini beradi; did they know inversion ishlatiladi."
+          "explanationUz": "“At no point” kabi inkor ma’noli ibora gap boshida kelsa, inversion talab qilinadi: auxiliary + subject + base verb. “Did the candidate lose” tartibi to‘g‘ri."
         },
         {
           "question": "Particularly impressive ___ her ability to explain complex ideas.",
@@ -25691,7 +25691,7 @@
             "did we started"
           ],
           "answer": "had we started",
-          "explanationUz": "Hardly ... when qolipi Past Perfect inversion bilan tuziladi: had I sat down."
+          "explanationUz": "“No sooner” gap boshida kelganda yordamchi fe’l egadan oldinga o‘tadi: No sooner + had + subject + past participle + than. “Had we started” shu inversion tartibidir."
         },
         {
           "question": "No sooner ___ the station than it began to rain.",
@@ -26691,7 +26691,7 @@
             "would be working"
           ],
           "answer": "would be working",
-          "explanationUz": "Hozirgi tartibsizlik o‘tmishda muddatni o‘tkazib yuborishga olib kelgan bo‘lardi; wouldn't have missed."
+          "explanationUz": "“If he had accepted the offer, he would be working in Paris now” o‘tmishdagi bajarilmagan shartning hozirgi natijasini bildiradi. If qismida past perfect, natijada would + be + V-ing ishlatilgan."
         },
         {
           "question": "If they ___ the map, they wouldn't be lost now.",
@@ -27257,7 +27257,7 @@
             "had turned"
           ],
           "answer": "would turn",
-          "explanationUz": "If only + would + infinitive kelajakdagi takroriy holat o‘zgarishini istaydi; would arrive."
+          "explanationUz": "If only + would + infinitive boshqa odamning takroriy yoki istalmagan xatti-harakati o‘zgarishini istash uchun ishlatiladi. “Would turn” qo‘shnilarning musiqani pasaytirishini xohlashni bildiradi."
         },
         {
           "question": "I wish I ___ that comment; it upset him.",
@@ -29812,7 +29812,7 @@
             "to lock"
           ],
           "answer": "to lock",
-          "explanationUz": "Regret to inform rasmiy noxush xabarni hozir yetkazishdan oldingi afsusni bildiradi; regret informing esa oldingi xatti-harakatga afsus bo‘lardi."
+          "explanationUz": "Remember to do something — bajarilishi kerak bo‘lgan ishni eslab, keyin bajarish; remember doing — avval bajarilgan ishni eslash. Bu gapda u chiqishdan oldin eshikni qulflashni eslagan, shuning uchun “to lock”."
         },
         {
           "question": "He regrets ___ the opportunity when it was offered.",
@@ -31007,7 +31007,7 @@
             "noticed we"
           ],
           "answer": "did we notice",
-          "explanationUz": "Only by bilan boshlangan gapda modal fe’l egadan oldin keladi."
+          "explanationUz": "“Only after” bilan boshlangan gapda inversion qo‘llanadi: Only after + phrase + did + subject + base verb. “Did we notice” yordamchi fe’lning egadan oldin kelishini ko‘rsatadi."
         },
         {
           "question": "At no point ___ responsibility for the error.",
@@ -31073,7 +31073,7 @@
             "was"
           ],
           "answer": "did the mystery",
-          "explanationUz": "Not only boshida kelganda did + subject + base verb tartibi kerak."
+          "explanationUz": "“Not until” gap boshida kelganda inversion ishlatiladi: Not until + time/expression + did + subject + base verb. “Did the mystery become clear” shu tartibni saqlaydi."
         },
         {
           "question": "On no account ___ the original documents.",
@@ -33757,7 +33757,7 @@
             "Having analysed"
           ],
           "answer": "Having analysed",
-          "explanationUz": "Having missed the deadline — jamoa muddatni avval o‘tkazib yuborgan, keyin uzaytirish so‘ragan. Perfect participle voqealar ketma-ketligini ko‘rsatadi."
+          "explanationUz": "“Having analysed” perfect participle bo‘lib, asosiy gapdagi “identified” harakatidan oldin bajarilgan ishni bildiradi. Qolip: having + past participle."
         },
         {
           "question": "The committee has several issues ___ before the proposal can proceed.",
@@ -33930,7 +33930,7 @@
             "I read have"
           ],
           "answer": "have I read",
-          "explanationUz": "Rarely gap boshida cheklovchi ma’noda kelganda subject-auxiliary inversion talab etadi: rarely have we seen, rarely did they agree."
+          "explanationUz": "“Seldom” inkor/cheklovchi ma’noda gap boshiga chiqarilganda subject–auxiliary inversion talab qilinadi: Seldom + have + subject + past participle."
         },
         {
           "question": "Not only ___ the deadline, but she also exceeded the target.",
