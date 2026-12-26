@@ -9,6 +9,10 @@ type Question={id:string;stage:Stage;part_number:number;sequence_number:number;q
 type Session={id:string;track:Track;ielts_module:string|null;status:string;current_stage:Stage;stage_progress:Record<string,any>;final_result:any;started_at:string|null;completed_at:string|null;stage_deadline:string|null;stage_started_at:string|null;question_set_version:number|null};
 const STAGES:Stage[]=["listening","reading","writing","speaking"];
 const LABELS:Record<Stage,string>={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking"};
+const normalizeSpeakingAudioMime=(value?:string|null)=>{
+ const base=(value??"audio/webm").split(";")[0].trim().toLowerCase();
+ return ["audio/webm","audio/mp4","audio/ogg","audio/mpeg"].includes(base)?base:"audio/webm";
+};
 const timeLabel=(n:number)=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
 const countWords=(value:string)=>value.trim()?value.trim().split(/\s+/).filter(Boolean).length:0;
 const cefrLevel=(score:number)=>score>=65?"C1":score>=51?"B2":score>=38?"B1":"B1 dan past";
@@ -543,8 +547,9 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    const blob=blobs.current[q.id];
    if(!blob&&!audioPath)throw new Error("Bu Speaking part uchun avval ovoz yozing, keyin saqlang.");
    if(blob&&blob.size>8*1024*1024)throw new Error("Audio 8 MB dan katta. Qisqaroq yozib, qayta urinib ko‘ring.");
-   if(blob){const ext=blob.type.includes("mp4")?"mp4":blob.type.includes("ogg")?"ogg":"webm";const path=userId+"/"+session.id+"/"+q.id+"-"+Date.now()+"."+ext;const {data,error}=await supabaseClient.storage.from("speaking-recordings").upload(path,blob,{contentType:blob.type,upsert:false});if(error)throw error;audioPath=data.path;uploadedPath=data.path;}
-   const response={transcript:transcripts[q.id]??"",audio_path:audioPath,audio_mime_type:blob?.type??answers[q.id]?.audio_mime_type??null};
+   const audioMimeType=normalizeSpeakingAudioMime(blob?.type??answers[q.id]?.audio_mime_type);
+   if(blob){const ext=audioMimeType==="audio/mp4"?"mp4":audioMimeType==="audio/ogg"?"ogg":audioMimeType==="audio/mpeg"?"mp3":"webm";const path=userId+"/"+session.id+"/"+q.id+"-"+Date.now()+"."+ext;const {data,error}=await supabaseClient.storage.from("speaking-recordings").upload(path,blob,{contentType:audioMimeType,upsert:false});if(error)throw error;audioPath=data.path;uploadedPath=data.path;}
+   const response={transcript:transcripts[q.id]??"",audio_path:audioPath,audio_mime_type:audioMimeType};
    await saveResponse(q.id,response);setAnswers(prev=>({...prev,[q.id]:response}));delete blobs.current[q.id];
    setNotice("Speaking javobi saqlandi.");
   }catch(e:any){if(uploadedPath)await supabaseClient.storage.from("speaking-recordings").remove([uploadedPath]);setNotice(e.message??"Speaking javobi saqlanmadi.");}
