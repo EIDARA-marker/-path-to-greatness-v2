@@ -56,6 +56,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const autoAdvance=useRef(false);
  const saveTimers=useRef<Record<string,ReturnType<typeof setTimeout>>>({});
  const pendingAnswers=useRef<Record<string,any>>({});
+ const responseSaveQueues=useRef<Record<string,Promise<void>>>({});
 
  const stage=session?.current_stage??"listening";
  const stageQuestions=useMemo(()=>questions.filter(q=>q.stage===stage).sort((a,b)=>a.part_number-b.part_number||a.sequence_number-b.sequence_number),[questions,stage]);
@@ -141,27 +142,38 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   if(error)throw error;
  },[session]);
 
+ const queueResponseSave=useCallback((questionId:string,response:any)=>{
+  const previous=responseSaveQueues.current[questionId]??Promise.resolve();
+  const next=previous.catch(()=>undefined).then(()=>saveResponse(questionId,response));
+  responseSaveQueues.current[questionId]=next;
+  return next;
+ },[saveResponse]);
+
  const changeAnswer=(questionId:string,value:any)=>{
   setAnswers(prev=>({...prev,[questionId]:value}));
   pendingAnswers.current[questionId]=value;
   if(saveTimers.current[questionId])clearTimeout(saveTimers.current[questionId]);
   saveTimers.current[questionId]=setTimeout(()=>{
-   void saveResponse(questionId,value).then(()=>{
+   delete saveTimers.current[questionId];
+   void queueResponseSave(questionId,value).then(()=>{
     if(pendingAnswers.current[questionId]===value)delete pendingAnswers.current[questionId];
    }).catch(e=>setNotice(e.message??"Javob saqlanmadi."));
   },650);
  };
 
  const flushAnswers=async()=>{
-  if(!session||!isActive||!session.stage_deadline||Date.now()>new Date(session.stage_deadline).getTime())return;
+  if(!session||!isActive)return;
   for(const q of stageQuestions){
    const timer=saveTimers.current[q.id];
    if(timer){clearTimeout(timer);delete saveTimers.current[q.id];}
    const hasPending=Object.prototype.hasOwnProperty.call(pendingAnswers.current,q.id);
-   const response=hasPending?pendingAnswers.current[q.id]:answers[q.id];
-   if(response!==undefined){
-    await saveResponse(q.id,response);
-    if(hasPending&&pendingAnswers.current[q.id]===response)delete pendingAnswers.current[q.id];
+   if(hasPending){
+    const response=pendingAnswers.current[q.id];
+    await queueResponseSave(q.id,response);
+    if(pendingAnswers.current[q.id]===response)delete pendingAnswers.current[q.id];
+   }else{
+    const inFlight=responseSaveQueues.current[q.id];
+    if(inFlight)await inFlight;
    }
   }
  };
