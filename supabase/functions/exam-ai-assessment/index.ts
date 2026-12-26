@@ -44,10 +44,32 @@ async function loadAudio(url: string, anonKey: string, token: string, userId: st
 
 function scoreFromAnswer(answer: string, track: string, stage: string, questionSetVersion: number) {
   if (track === "IELTS") {
-    const match = answer.match(/LVLUP_BAND\s*:\s*(\d(?:\.5)?)/i);
-    if (!match) throw new Error("AI_BAND_MISSING");
-    const band = Number(match[1]);
-    if (!Number.isFinite(band) || band < 0 || band > 9 || band * 2 % 1 !== 0) throw new Error("AI_BAND_INVALID");
+    const validBand = (value: number) => Number.isFinite(value) && value >= 0 && value <= 9 && value * 2 % 1 === 0;
+    const roundHalf = (value: number) => Math.round(value * 2) / 2;
+    if (stage === "writing") {
+      const t1 = answer.match(/LVLUP_WT1\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
+      const t2 = answer.match(/LVLUP_WT2\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
+      if (t1 && t2) {
+        const task1 = t1.slice(1).map(Number), task2 = t2.slice(1).map(Number);
+        if ([...task1,...task2].some(v => !validBand(v))) throw new Error("IELTS_WRITING_CRITERION_BAND_INVALID");
+        const task1Band = task1.reduce((a,b)=>a+b,0)/4;
+        const task2Band = task2.reduce((a,b)=>a+b,0)/4;
+        const band = roundHalf((task1Band + 2 * task2Band) / 3);
+        return { band, task1_band: roundHalf(task1Band), task2_band: roundHalf(task2Band), task1_criteria: task1, task2_criteria: task2, weighting: "Task 2 double-weighted" };
+      }
+    }
+    if (stage === "speaking") {
+      const speaking = answer.match(/LVLUP_SP\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
+      if (speaking) {
+        const criteria = speaking.slice(1).map(Number);
+        if (criteria.some(v => !validBand(v))) throw new Error("IELTS_SPEAKING_CRITERION_BAND_INVALID");
+        return { band: roundHalf(criteria.reduce((a,b)=>a+b,0)/4), speaking_criteria: criteria };
+      }
+    }
+    const fallback = answer.match(/LVLUP_BAND\s*:\s*(\d(?:\.5)?)/i);
+    if (!fallback) throw new Error("AI_BAND_MISSING");
+    const band = Number(fallback[1]);
+    if (!validBand(band)) throw new Error("AI_BAND_INVALID");
     return { band };
   }
 
@@ -236,7 +258,9 @@ Deno.serve(async (req: Request) => {
     const officialCefrWriting = !isIelts && stage === "writing" && Number(session.question_set_version ?? 0) >= 54;
     const officialCefrSpeaking = !isIelts && stage === "speaking" && Number(session.question_set_version ?? 0) >= 51;
     const scoreInstruction = isIelts
-      ? "Begin with exactly one machine-readable line: LVLUP_BAND: 7 or LVLUP_BAND: 6.5 (0–9 in half-band steps)."
+      ? (stage === "writing"
+          ? "Begin with exactly two machine-readable lines: LVLUP_WT1: four comma-separated IELTS criterion bands (Task Achievement, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy); LVLUP_WT2: the same four criterion bands for Task 2. Each must be 0–9 in 0.5 steps. Do not calculate or output an overall band; the server applies Task 2 double weighting."
+          : "Begin with exactly one machine-readable line: LVLUP_SP: four comma-separated IELTS Speaking criterion bands in this order: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation. Each must be 0–9 in 0.5 steps. Do not calculate an overall band; the server averages the four criteria.")
       : officialCefrWriting
         ? "Begin with exactly two machine-readable lines. LVLUP_W1: four comma-separated integer criterion scores from 0 to 3 for Task 1. LVLUP_W2: four comma-separated integer criterion scores from 0 to 6 for Task 2. Do not output any decimal CEFR score or an invented /75 score; the server converts the official raw rubric total."
         : officialCefrSpeaking
