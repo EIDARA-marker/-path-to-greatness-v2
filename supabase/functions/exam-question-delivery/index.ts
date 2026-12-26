@@ -83,7 +83,7 @@ const durationSeconds=(track:string,module:string|null,stage:string)=>{
  return (minutes[stage]??0)*60;
 };
 const elapsedSeconds=(startedAt:string|null)=>startedAt?Math.max(0,Math.floor((Date.now()-new Date(startedAt).getTime())/1000)):0;
-const remainingFor=(session:any,stage:string)=>Math.max(0,durationSeconds(session.track,session.ielts_module,stage)-elapsedSeconds(session.stage_progress?.[stage]?.startedAt??null));
+const remainingFor=(session:any,stage:string)=>session.current_stage===stage&&session.stage_deadline?Math.max(0,Math.floor((new Date(session.stage_deadline).getTime()-Date.now())/1000)):Math.max(0,durationSeconds(session.track,session.ielts_module,stage)-elapsedSeconds(session.stage_progress?.[stage]?.startedAt??null));
 const safeMetadata=(value:any):any=>{
  if(Array.isArray(value))return value.map(safeMetadata);
  if(value&&typeof value==="object"){
@@ -124,14 +124,14 @@ Deno.serve(async(req:Request)=>{
   if(input.speakingScheduledAt&&(!scheduled||Number.isNaN(scheduled.getTime())||scheduled.getTime()<=Date.now()))return json({error:"Speaking uchun kelajakdagi sana va vaqtni kiriting."},400);
   const now=new Date().toISOString();
   const progress=Object.fromEntries(stages.map((s,i)=>[s,{status:i===0?"active":"locked",remainingSeconds:durationSeconds(track,module,s),startedAt:i===0?now:null,completedAt:null}]));
-  const {data:session,error:insertError}=await db.from("exam_mode_sessions").insert({user_id:user.id,track,ielts_module:module,status:"in_progress",current_stage:"listening",speaking_scheduled_at:scheduled?.toISOString()??null,stage_progress:progress,started_at:now,updated_at:now}).select("id,track,ielts_module,status,current_stage,speaking_scheduled_at,stage_progress,created_at").single();
+  const {data:session,error:insertError}=await db.from("exam_mode_sessions").insert({user_id:user.id,track,ielts_module:module,status:"in_progress",current_stage:"listening",speaking_scheduled_at:scheduled?.toISOString()??null,stage_progress:progress,stage_started_at:now,stage_deadline:new Date(Date.now()+durationSeconds(track,module,"listening")*1000).toISOString(),started_at:now,updated_at:now}).select("id,track,ielts_module,status,current_stage,speaking_scheduled_at,stage_progress,stage_deadline,created_at").single();
   if(insertError)return json({error:"Could not create exam session"},500);
   const {error:assignError}=await db.from("exam_session_forms").insert({session_id:session.id,set_id:chosen.id});
   if(assignError){await db.from("exam_mode_sessions").delete().eq("id",session.id);return json({error:"Could not assign exam paper"},500)}
   return json({session,paperTitle:chosen.title,level:chosen.level});
  }
  if(!input.sessionId)return json({error:"sessionId is required"},400);
- const {data:session,error:sessionError}=await db.from("exam_mode_sessions").select("id,user_id,status,current_stage,track,ielts_module,stage_progress,speaking_scheduled_at").eq("id",input.sessionId).eq("user_id",user.id).maybeSingle();
+ const {data:session,error:sessionError}=await db.from("exam_mode_sessions").select("id,user_id,status,current_stage,track,ielts_module,stage_progress,speaking_scheduled_at,stage_deadline").eq("id",input.sessionId).eq("user_id",user.id).maybeSingle();
  if(sessionError)return json({error:"Could not load session"},500);
  if(!session||!["in_progress","awaiting_speaking"].includes(session.status))return json({error:"Session is not active"},403);
  const {data:form,error:formError}=await db.from("exam_session_forms").select("set_id,exam_question_sets!inner(status,track,ielts_module)").eq("session_id",session.id).maybeSingle();
@@ -142,6 +142,10 @@ Deno.serve(async(req:Request)=>{
   if(!Number.isInteger(part)||part<1||part>6)return json({error:"Invalid listening part"},400);
   const currentPart=Number(session.stage_progress?.listening?.current_part??1);
   if(part!==currentPart)return json({error:"Only the current Listening part can be opened"},403);
+  if(!session.stage_deadline||Date.now()>=new Date(session.stage_deadline).getTime())return json({error:"Listening section time expired"},409);
+  const playLimit=session.track==="CEFR_MULTILEVEL"?2:1;
+  const played=Number(session.stage_progress?.listening?.audio_plays?.[String(part)]??0);
+  if(played>=playLimit)return json({error:"Listening play limit reached"},409);
   const {data:partQuestion,error:partQuestionError}=await db.from("exam_questions").select("id").eq("set_id",form.set_id).eq("stage","listening").eq("part_number",part).limit(1).maybeSingle();
   if(partQuestionError)return json({error:"Listening part lookup failed"},500);
   if(!partQuestion)return json({error:"Listening part not found"},404);
