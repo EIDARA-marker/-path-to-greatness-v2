@@ -1,1 +1,13 @@
-project_id = "cfkaevnrzvcftcckprab"
+project_id = "jcifzfxlxsuxsjdfgqau"
+
+[functions.exam-ai-assessment]
+verify_jwt = true
+
+[functions.telegram-webhook]
+verify_jwt = false
+
+[functions.send-telegram-reminders]
+verify_jwt = false
+
+[functions.tg-test]
+verify_jwt = true
