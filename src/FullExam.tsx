@@ -212,7 +212,21 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
       const actual=countWords(String(answers[q.id]??""));
       return (q.metadata?.task_label??("Task "+q.part_number))+": "+actual+"/"+minimum+" words";
      }).join(" · ");
-     setNotice("Rasmiy IELTS minimum so‘z soni bajarilmadi: "+details+". Javobni to‘ldiring.");
+     setNotice("Minimal so‘z soni bajarilmadi: "+details+". Javobni to‘ldiring.");
+     return;
+    }
+    const aboveMaximum=stageQuestions.filter(q=>{
+     if(q.question_type!=="writing_task")return false;
+     const maximum=Number(q.metadata?.max_words??0);
+     return maximum>0&&countWords(String(answers[q.id]??""))>maximum;
+    });
+    if(aboveMaximum.length){
+     const details=aboveMaximum.map(q=>{
+      const maximum=Number(q.metadata?.max_words??0);
+      const actual=countWords(String(answers[q.id]??""));
+      return (q.metadata?.task_label??("Task "+q.part_number))+": "+actual+"/"+maximum+" words";
+     }).join(" · ");
+     setNotice("So‘z soni belgilangan yuqori chegaradan oshdi: "+details+". Javobni qisqartiring.");
      return;
     }
    }
