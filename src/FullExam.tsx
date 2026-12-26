@@ -234,20 +234,26 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
     }
    }
   }
+  const speakingTimeExpired=stage==="speaking"&&Boolean(session.stage_deadline)&&Date.now()>=new Date(session.stage_deadline).getTime();
   if(stage==="speaking"){
    if(recordingQuestionId){
-    setNotice("Avval faol ovoz yozuvini to‘xtating, so‘ng javobni saqlang.");
+    if(speakingTimeExpired){stopRecording();setNotice("Vaqt tugadi. Ovoz yozuvi to‘xtatilmoqda…");}
+    else setNotice("Avval faol ovoz yozuvini to‘xtating, so‘ng javobni saqlang.");
     return;
    }
-   const missingAudio=stageQuestions.filter(q=>!answers[q.id]?.audio_path&&!blobs.current[q.id]);
-   if(missingAudio.length){
-    setNotice("Har bir Speaking part uchun mikrofon orqali ovoz yozing va “Javobni saqlash” tugmasini bosing.");
-    return;
-   }
-   const unsaved=stageQuestions.filter(q=>!answers[q.id]?.audio_path||Boolean(blobs.current[q.id]));
-   if(unsaved.length){
-    setNotice("Imtihonni tugatishdan oldin har bir Speaking Part uchun ovoz yozuvini “Javobni saqlash” orqali yuklang.");
-    return;
+   if(!speakingTimeExpired){
+    const missingAudio=stageQuestions.filter(q=>!answers[q.id]?.audio_path&&!blobs.current[q.id]);
+    if(missingAudio.length){
+     setNotice("Har bir Speaking part uchun mikrofon orqali ovoz yozing va “Javobni saqlash” tugmasini bosing.");
+     return;
+    }
+    const unsaved=stageQuestions.filter(q=>!answers[q.id]?.audio_path||Boolean(blobs.current[q.id]));
+    if(unsaved.length){
+     setNotice("Imtihonni tugatishdan oldin har bir Speaking Part uchun ovoz yozuvini “Javobni saqlash” orqali yuklang.");
+     return;
+    }
+   }else{
+    for(const q of stageQuestions){if(blobs.current[q.id])await submitSpeakingAnswer(q);}
    }
   }
   setBusy(true);setNotice("");stopAllMedia();
@@ -264,14 +270,15 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    await loadSession(session.id);
   }catch(e:any){setNotice(e.message??"Keyingi bo‘limga o‘tib bo‘lmadi.");}
   finally{setBusy(false);}
- },[session,stage,flushAnswers,evaluateStage,loadSession,recordingQuestionId]);
+ },[session,stage,flushAnswers,evaluateStage,loadSession,recordingQuestionId,submitSpeakingAnswer]);
 
  useEffect(()=>{
   if(!session||!isActive||seconds!==0||!session.stage_deadline||Date.now()<new Date(session.stage_deadline).getTime())return;
+  if(recordingQuestionId){autoAdvance.current=false;stopRecording();return;}
   if(autoAdvance.current)return;
   autoAdvance.current=true;
   void advanceStage(false);
- },[session?.id,session?.current_stage,session?.stage_deadline,session?.status,seconds,isActive,advanceStage]);
+ },[session?.id,session?.current_stage,session?.stage_deadline,session?.status,seconds,isActive,advanceStage,recordingQuestionId]);
  useEffect(()=>{autoAdvance.current=false;},[session?.id,session?.current_stage]);
 
  function stopAllMedia(){
@@ -386,6 +393,11 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   try{
    setNotice("");chunks.current=[];
    media=await navigator.mediaDevices.getUserMedia({audio:true});stream.current=media;
+   if(session?.stage_deadline&&Date.now()>=new Date(session.stage_deadline).getTime()){
+    media.getTracks().forEach(t=>t.stop());if(stream.current===media)stream.current=null;
+    setNotice("Speaking vaqti tugagan. Yangi yozuv boshlash mumkin emas.");
+    return;
+   }
    const mime=["audio/webm","audio/mp4","audio/ogg"].find(type=>MediaRecorder.isTypeSupported(type));
    const r=mime?new MediaRecorder(media,{mimeType:mime}):new MediaRecorder(media);recorder.current=r;
    r.ondataavailable=e=>{if(e.data.size)chunks.current.push(e.data);};
