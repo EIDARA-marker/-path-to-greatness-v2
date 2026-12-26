@@ -54,6 +54,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const startingAudioParts=useRef<Set<number>>(new Set());
  const autoAdvance=useRef(false);
  const saveTimers=useRef<Record<string,ReturnType<typeof setTimeout>>>({});
+ const pendingAnswers=useRef<Record<string,any>>({});
 
  const stage=session?.current_stage??"listening";
  const stageQuestions=useMemo(()=>questions.filter(q=>q.stage===stage).sort((a,b)=>a.part_number-b.part_number||a.sequence_number-b.sequence_number),[questions,stage]);
@@ -141,13 +142,27 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
 
  const changeAnswer=(questionId:string,value:any)=>{
   setAnswers(prev=>({...prev,[questionId]:value}));
+  pendingAnswers.current[questionId]=value;
   if(saveTimers.current[questionId])clearTimeout(saveTimers.current[questionId]);
-  saveTimers.current[questionId]=setTimeout(()=>{void saveResponse(questionId,value).catch(e=>setNotice(e.message??"Javob saqlanmadi."));},650);
+  saveTimers.current[questionId]=setTimeout(()=>{
+   void saveResponse(questionId,value).then(()=>{
+    if(pendingAnswers.current[questionId]===value)delete pendingAnswers.current[questionId];
+   }).catch(e=>setNotice(e.message??"Javob saqlanmadi."));
+  },650);
  };
 
  const flushAnswers=async()=>{
   if(!session||!isActive||!session.stage_deadline||Date.now()>new Date(session.stage_deadline).getTime())return;
-  for(const q of stageQuestions){if(answers[q.id]!==undefined)await saveResponse(q.id,answers[q.id]);}
+  for(const q of stageQuestions){
+   const timer=saveTimers.current[q.id];
+   if(timer){clearTimeout(timer);delete saveTimers.current[q.id];}
+   const hasPending=Object.prototype.hasOwnProperty.call(pendingAnswers.current,q.id);
+   const response=hasPending?pendingAnswers.current[q.id]:answers[q.id];
+   if(response!==undefined){
+    await saveResponse(q.id,response);
+    if(hasPending&&pendingAnswers.current[q.id]===response)delete pendingAnswers.current[q.id];
+   }
+  }
  };
 
  const evaluateStage=async(which:"writing"|"speaking")=>{
@@ -169,7 +184,10 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    const text=String(data?.answer??"").trim();if(!text)throw new Error("AI baholash javobi bo‘sh.");const score=parseAiScore(text,session.track);
    const {error:saveError}=await supabaseClient.rpc("save_full_exam_ai_feedback",{p_session_id:session.id,p_stage:which,p_feedback:{text,...score,evaluated_at:new Date().toISOString(),source:"AI estimate"}});
    if(saveError)throw saveError;
-  }catch(e:any){setNotice(which+" javoblari saqlandi, lekin AI baholashi yakunlanmadi: "+(e.message??""));}
+  }catch(e:any){
+   setNotice(which+" javoblari saqlandi, lekin AI baholashi yakunlanmadi: "+(e.message??""));
+   throw e;
+  }
  };
 
  const advanceStage=useCallback(async(deferSpeaking=false)=>{
