@@ -24,8 +24,8 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const [questions,setQuestions]=useState<Question[]>([]);
  const [answers,setAnswers]=useState<Record<string,any>>({});
  const [transcripts,setTranscripts]=useState<Record<string,string>>({});
- const [audioUrls,setAudioUrls]=useState<Record<number,string>>({});
- const [audioScripts,setAudioScripts]=useState<Record<number,{part_title:string;part_instructions:string;audio_turns:any[]}>>({});
+
+
  const [audioPlays,setAudioPlays]=useState<Record<number,number>>({});
  const [seconds,setSeconds]=useState(0);
  const [busy,setBusy]=useState(false);
@@ -107,14 +107,9 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const savedAudioPlays=current.stage_progress?.listening?.audio_plays??{};
   setAudioPlays(Object.fromEntries(Object.entries(savedAudioPlays).map(([part,count])=>[Number(part),Number(count)||0])));
   if(current.status==="completed"){setReport(current.final_result);setQuestions([]);setAnswers({});return current;}
-  if(current.status==="awaiting_speaking"){setQuestions([]);setAnswers({});setTranscripts({});setAudioScripts({});setAudioUrls({});return current;}
+  if(current.status==="awaiting_speaking"){setQuestions([]);setAnswers({});setTranscripts({});return current;}
   const {data:form,error:formError}=await supabaseClient.from("exam_session_forms").select("set_id").eq("session_id",id).single();
   if(formError)throw formError;
-  const {data:scriptRows,error:scriptError}=await supabaseClient.from("exam_listening_scripts").select("part_number,part_title,part_instructions,audio_turns").eq("set_id",form.set_id);
-  if(scriptError)throw scriptError;
-  const scriptMap:Record<number,{part_title:string;part_instructions:string;audio_turns:any[]}>= {};
-  (scriptRows??[]).forEach((row:any)=>{scriptMap[Number(row.part_number)]={part_title:row.part_title,part_instructions:row.part_instructions,audio_turns:row.audio_turns};});
-  setAudioScripts(scriptMap);
   const {data:qRows,error:qError}=await supabaseClient.from("exam_questions").select("id,stage,part_number,sequence_number,question_type,prompt,stimulus,options,points,metadata").eq("set_id",form.set_id).eq("stage",current.current_stage).order("part_number",{ascending:true}).order("sequence_number",{ascending:true});
   if(qError)throw qError;
   const qs=(qRows??[]) as Question[];setQuestions(qs);
@@ -124,13 +119,6 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const responseMap:Record<string,any>={};const transcriptMap:Record<string,string>={};
   (responses??[]).forEach((row:any)=>{responseMap[row.question_id]=row.response;if(current.current_stage==="speaking"&&row.response&&typeof row.response==="object")transcriptMap[row.question_id]=String(row.response.transcript??"");});
   setAnswers(responseMap);setTranscripts(transcriptMap);
-  const signed:Record<number,string>={};
-  if(current.current_stage==="listening"){
-   const paths=new Map<number,string>();
-   qs.forEach(q=>{const p=q.metadata?.audio_path;if(p)paths.set(q.part_number,p);});
-   for(const [part,path] of paths){const {data,error}=await supabaseClient.storage.from("exam-listening-audio").createSignedUrl(path,3600);if(!error&&data?.signedUrl)signed[part]=data.signedUrl;}
-   setAudioUrls(signed);
-  }else setAudioUrls({});
   return current;
  },[]);
 
@@ -368,12 +356,11 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const limit=remainingPlays;const used=audioPlays[part]??0;
   if(startingAudioParts.current.has(part))return;
   const currentAudio=audioRef.current;
-  if(currentAudio&&!currentAudio.paused&&audioUrls[part]&&currentAudio.src===audioUrls[part])return;
-  if("speechSynthesis"in window&&window.speechSynthesis.speaking)return;
+  if(currentAudio&&!currentAudio.paused)return;
   if(used>=limit){setNotice("Bu audio qismi uchun tinglash limiti tugadi.");return;}
+  if(!supabaseClient||!session){setNotice("Imtihon sessiyasi topilmadi.");return;}
   startingAudioParts.current.add(part);setNotice("");
   const consumePlay=async()=>{
-   if(!supabaseClient||!session)throw new Error("Imtihon sessiyasi topilmadi.");
    const {data,error}=await supabaseClient.rpc("consume_full_exam_listening_play",{p_session_id:session.id,p_part_number:part});
    if(error){
     const message=String(error.message??error);
@@ -383,58 +370,15 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   };
   try{
    audioRef.current?.pause();
-   if("speechSynthesis"in window)window.speechSynthesis.cancel();
-   const url=audioUrls[part];
-   if(url){
-    const audio=new Audio(url);audioRef.current=audio;
-    audio.onended=()=>{if(audioRef.current===audio)audioRef.current=null;};
-    try{await audio.play();await consumePlay();}
-    catch(error){audio.pause();if(audioRef.current===audio)audioRef.current=null;throw error;}
-    return;
-   }
-   const partQuestion=stageQuestions.find(q=>q.part_number===part);
-   const partAudio=audioScripts[part];
-   const turns=partAudio?.audio_turns??partQuestion?.metadata?.audio_turns;
-   const script=partQuestion?.metadata?.audio_script??partQuestion?.stimulus;
-   if((!Array.isArray(turns)||!turns.length)&&!script)throw new Error("Listening audio yoki matn mavjud emas.");
-   if(!("speechSynthesis"in window))throw new Error("Qurilmada ovozli o‘qish mavjud emas.");
-   await new Promise<void>((resolve,reject)=>{
-    const voices=window.speechSynthesis.getVoices();
-    const english=voices.filter(v=>v.lang.toLowerCase().startsWith("en"));
-    const british=english.filter(v=>v.lang.toLowerCase()==="en-gb");
-    const speakers=Array.isArray(turns)&&turns.length?turns:[{speaker:"Narrator",text:script}];
-    let index=0;let started=false;let settled=false;let countPromise:Promise<void>|null=null;
-    const speakerVoiceIndices=new Map<string,number>();
-    let startTimeout:ReturnType<typeof setTimeout>;
-    const fail=(error:unknown)=>{if(settled)return;settled=true;clearTimeout(startTimeout);window.speechSynthesis.cancel();reject(error);};
-    const speakNext=()=>{
-     if(settled)return;
-     if(index>=speakers.length){
-      if(!started){fail(new Error("Inglizcha ovoz ishga tushmadi."));return;}
-      Promise.resolve(countPromise).then(()=>{if(!settled){settled=true;resolve();}},fail);
-      return;
-     }
-     const turn=speakers[index++];
-     const utterance=new SpeechSynthesisUtterance(String(turn.text??""));
-     utterance.lang="en-GB";utterance.rate=0.94;
-     const pool=british.length?british:english;
-     const speakerName=String(turn.speaker??"Narrator");
-     if(pool.length){if(!speakerVoiceIndices.has(speakerName))speakerVoiceIndices.set(speakerName,speakerVoiceIndices.size%pool.length);utterance.voice=pool[speakerVoiceIndices.get(speakerName)!];}
-     utterance.onstart=()=>{
-      if(!started){
-       started=true;clearTimeout(startTimeout);
-       countPromise=consumePlay();
-       countPromise.catch(fail);
-      }
-     };
-     utterance.onend=()=>speakNext();
-     utterance.onerror=()=>{if(!started)fail(new Error("Qurilmadagi inglizcha ovoz ishga tushmadi."));else speakNext();};
-     window.speechSynthesis.speak(utterance);
-    };
-    startTimeout=setTimeout(()=>fail(new Error("Ovozli o‘qish boshlanmadi. Tinglash urinishlari hisoblanmadi.")),8000);
-    speakNext();
-   });
-  }catch(error:any){setNotice(error?.message??"Audio ijro etilmadi. Tinglash urinishlari faqat audio ishga tushganda hisoblanadi.");}
+   const {data,error}=await supabaseClient.functions.invoke("exam-question-delivery",{body:{action:"play_listening_part",sessionId:session.id,partNumber:part}});
+   if(error)throw error;
+   const url=String(data?.audioUrl??"");
+   if(!url)throw new Error(data?.error??"Listening audio tayyorlanmadi.");
+   const audio=new Audio(url);audioRef.current=audio;
+   audio.onended=()=>{if(audioRef.current===audio)audioRef.current=null;};
+   try{await audio.play();await consumePlay();}
+   catch(error){audio.pause();if(audioRef.current===audio)audioRef.current=null;throw error;}
+  }catch(error:any){setNotice(error?.message??"Listening audio ijro etilmadi.");}
   finally{startingAudioParts.current.delete(part);}
  };
 
@@ -524,7 +468,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const chartAxisMax=chartStep*5;
   const chartY=(value:number)=>235-(value/chartAxisMax)*180;
   const chartX=(index:number)=>160+(index*260)/Math.max(1,(chartData?.years?.length??2)-1);
-  return <div className="mx-q" key={q.id}>{stage==="reading"&&firstInPassage&&<div className="mx-passage"><b>{q.metadata?.source_title??("Reading · Passage "+q.part_number)}</b><p>{q.stimulus}</p></div>}{firstInPart&&stage==="listening"&&<><div className="exam-audio-segment"><span>Listening Part {q.part_number} · {audioScripts[q.part_number]?.part_title??q.metadata?.part_title??""}</span><button className="battle-ghost" onClick={()=>playPart(q.part_number)}><Play size={15}/> Tinglash ({audioPlays[q.part_number]??0}/{remainingPlays})</button></div>{(audioScripts[q.part_number]?.part_instructions??q.metadata?.part_instructions)&&<p className="sub">{audioScripts[q.part_number]?.part_instructions??q.metadata?.part_instructions}</p>}{Array.isArray(q.metadata?.map_layout)&&<div className="listening-map" aria-label="Map plan">{q.metadata.map_layout.map((row:any[],ri:number)=><div className="listening-map-row" key={ri}>{row.map((cell:any,ci:number)=><div className="listening-map-cell" key={ci}>{cell}</div>)}</div>)}</div>}</>}<small>{stage==="speaking"?(q.metadata?.task_label??("SPEAKING · PART "+q.part_number)):stage==="writing"?(q.metadata?.task_label??("WRITING · TASK "+q.part_number)):"PART "+q.part_number+" · QUESTION "+q.sequence_number}</small><b>{q.prompt}</b>
+  return <div className="mx-q" key={q.id}>{stage==="reading"&&firstInPassage&&<div className="mx-passage"><b>{q.metadata?.source_title??("Reading · Passage "+q.part_number)}</b><p>{q.stimulus}</p></div>}{firstInPart&&stage==="listening"&&<><div className="exam-audio-segment"><span>Listening Part {q.part_number} · {q.metadata?.part_title??""}</span><button className="battle-ghost" onClick={()=>playPart(q.part_number)}><Play size={15}/> Tinglash ({audioPlays[q.part_number]??0}/{remainingPlays})</button></div>{q.metadata?.part_instructions&&<p className="sub">{q.metadata.part_instructions}</p>}{Array.isArray(q.metadata?.map_layout)&&<div className="listening-map" aria-label="Map plan">{q.metadata.map_layout.map((row:any[],ri:number)=><div className="listening-map-row" key={ri}>{row.map((cell:any,ci:number)=><div className="listening-map-cell" key={ci}>{cell}</div>)}</div>)}</div>}</>}<small>{stage==="speaking"?(q.metadata?.task_label??("SPEAKING · PART "+q.part_number)):stage==="writing"?(q.metadata?.task_label??("WRITING · TASK "+q.part_number)):"PART "+q.part_number+" · QUESTION "+q.sequence_number}</small><b>{q.prompt}</b>
    {stage==="writing"&&chartData&&<div className="writing-chart"><b>{chartData.title}</b><svg viewBox="0 0 600 290" role="img" aria-label={chartData.title}><line x1="70" y1="235" x2="560" y2="235" stroke="currentColor" opacity=".5"/><line x1="70" y1="35" x2="70" y2="235" stroke="currentColor" opacity=".5"/>{Array.from({length:6},(_,i)=>i*chartStep).map(v=><g key={v}><line x1="65" y1={chartY(v)} x2="560" y2={chartY(v)} stroke="currentColor" opacity=".12"/><text x="52" y={chartY(v)+5} fontSize="11" textAnchor="end" fill="currentColor">{v}{chartData.unit??""}</text></g>)}{chartData.series.map((series:any,si:number)=><g key={series.name}><polyline points={series.values.map((v:number,i:number)=>`${chartX(i)},${chartY(v)}`).join(" ")} fill="none" stroke={["#a5ff32","#65b7ff","#d69bff","#ffb86b"][si%4]} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>{series.values.map((v:number,i:number)=><g key={i}><circle cx={chartX(i)} cy={chartY(v)} r="6" fill={["#a5ff32","#65b7ff","#d69bff","#ffb86b"][si%4]}/><text x={chartX(i)} y={chartY(v)-15} fontSize="12" textAnchor="middle" fill="currentColor">{v}{chartData.unit??""}</text></g>)}</g>)}{chartData.years.map((year:string,i:number)=><text key={year} x={chartX(i)} y="260" fontSize="13" textAnchor="middle" fill="currentColor">{year}</text>)}</svg><div className="writing-chart-legend">{chartData.series.map((series:any,si:number)=><span key={series.name}><i style={{background:["#a5ff32","#65b7ff","#d69bff","#ffb86b"][si%4]}}/>{series.name}</span>)}</div></div>}
    {q.question_type==="writing_task"?<><div className="writing-task-heading"><b>{q.metadata?.task_label??("Writing task "+q.part_number)}</b><span>{q.metadata?.min_words?("Minimum "+q.metadata.min_words+" words"):""}{q.metadata?.max_words?(" · Maximum "+q.metadata.max_words+" words"):""}</span></div><textarea className="mx-textarea" value={String(selected??"")} onChange={e=>changeAnswer(q.id,e.target.value)} placeholder="Javobingizni yozing..."/><small>{countWords(String(selected??""))} so‘z · minimum {q.metadata?.min_words??"—"}{q.metadata?.max_words?(" · maximum "+q.metadata.max_words):""}</small></>
    :q.question_type==="speaking_prompt"?<div className="recorder-panel"><div className="speaking-part-heading"><b>{q.metadata?.task_label??("Speaking · Part "+q.part_number)}</b>{session.track==="IELTS"&&q.part_number===2&&<div className="speaking-prep-timer"><strong>{timeLabel(speakingPart2Seconds)}</strong><span>{speakingPart2Phase==="ready"?"Tayyorgarlikni boshlash":speakingPart2Phase==="prep"?"1 daqiqalik tayyorgarlik":speakingPart2Phase==="answer"?"2 daqiqagacha javob":"Javob vaqti tugadi"}</span>{speakingPart2Phase==="ready"&&<button className="battle-ghost" onClick={()=>{setSpeakingPart2Seconds(60);setSpeakingPart2Phase("prep");}}>1 daqiqani boshlash</button>}</div>}</div>{session.track==="CEFR_MULTILEVEL"&&q.part_number===1&&<div className="cefr-picture-pair"><div className="cefr-picture-card"><span>PICTURE A</span><svg viewBox="0 0 320 190" role="img" aria-label="Student studying in a library"><rect x="8" y="8" width="304" height="174" rx="14" fill="#1b2740"/><rect x="25" y="24" width="85" height="105" rx="5" fill="#314867"/><rect x="35" y="35" width="65" height="8" rx="2" fill="#f2c66d"/><rect x="35" y="52" width="65" height="8" rx="2" fill="#83c8ba"/><rect x="35" y="69" width="65" height="8" rx="2" fill="#df9d85"/><rect x="35" y="86" width="65" height="8" rx="2" fill="#a9a0e8"/><path d="M135 139h145" stroke="#c58d60" strokeWidth="10" strokeLinecap="round"/><path d="M156 139v30m104-30v30" stroke="#c58d60" strokeWidth="7"/><circle cx="206" cy="62" r="18" fill="#d9a77c"/><path d="M188 61q2-25 31-19l7 19" fill="#273047"/><path d="M184 121q4-42 24-42t24 42" fill="#6a9fc8"/><rect x="191" y="105" width="46" height="24" rx="3" fill="#f1e6c9"/><path d="M195 111h38m-38 7h30" stroke="#a28b6b" strokeWidth="2"/></svg><small>Quiet library study</small></div><div className="cefr-picture-card"><span>PICTURE B</span><svg viewBox="0 0 320 190" role="img" aria-label="Student attending an online lesson at home"><rect x="8" y="8" width="304" height="174" rx="14" fill="#1e3140"/><rect x="30" y="25" width="110" height="78" rx="6" fill="#375b70"/><path d="M42 91l26-27 17 14 17-23 27 36" fill="none" stroke="#9bd5c4" strokeWidth="5"/><path d="M26 137h270" stroke="#c58d60" strokeWidth="10" strokeLinecap="round"/><path d="M54 137v30m225-30v30" stroke="#c58d60" strokeWidth="7"/><circle cx="197" cy="61" r="18" fill="#d9a77c"/><path d="M179 60q2-25 31-19l7 19" fill="#273047"/><path d="M173 121q4-42 24-42t24 42" fill="#83b6a7"/><rect x="111" y="99" width="86" height="42" rx="5" fill="#263244" stroke="#9dc8d8" strokeWidth="3"/><rect x="119" y="105" width="70" height="28" rx="2" fill="#83b7c8"/><path d="M145 141h18" stroke="#9dc8d8" strokeWidth="4"/></svg><small>Online lesson at home</small></div></div>}{session.track==="CEFR_MULTILEVEL"&&q.part_number===2&&<div className="speaking-prep-timer"><strong>{timeLabel(cefrSpeakingTimers[q.id]?.seconds??60)}</strong><span>{cefrSpeakingTimers[q.id]?.phase==="ready"?"1 daqiqalik tayyorgarlik":cefrSpeakingTimers[q.id]?.phase==="prep"?"Tayyorgarlik":cefrSpeakingTimers[q.id]?.phase==="answer"?"2 daqiqagacha javob":"Vaqt tugadi"}</span>{cefrSpeakingTimers[q.id]?.phase==="ready"&&<button className="battle-ghost" onClick={()=>setCefrSpeakingTimers(prev=>({...prev,[q.id]:{phase:"prep",seconds:60}}))}>Tayyorgarlikni boshlash</button>}</div>}<div className="recorder-controls"><button className={recordingQuestionId===q.id?"recording-button":"record-button"} disabled={busy||recordingStartingQuestionId!==null||(recordingQuestionId!==null&&recordingQuestionId!==q.id)||(session.track==="IELTS"&&q.part_number===2&&speakingPart2Phase!=="answer")||(session.track==="CEFR_MULTILEVEL"&&q.part_number===2&&cefrSpeakingTimers[q.id]?.phase!=="answer")} onClick={()=>recordingQuestionId===q.id?stopRecording():void startRecording(q.id)}>{recordingStartingQuestionId===q.id?"Mikrofon ulanmoqda…":recordingQuestionId===q.id?<><Square/> To‘xtatish</>:<><Mic/> Ovoz yozish</>}</button>{recordingQuestionId===q.id&&<span>● REC</span>}</div>{previews[q.id]&&<audio controls src={previews[q.id]}/>}<textarea className="mx-textarea" value={transcripts[q.id]??""} onChange={e=>setTranscripts(prev=>({...prev,[q.id]:e.target.value}))} placeholder="Ixtiyoriy: javob transkripti (ovoz yozuvi asosiy baholash manbai)..."/><button className="battle-ghost" disabled={busy||recordingQuestionId===q.id||recordingStartingQuestionId===q.id} onClick={()=>void submitSpeakingAnswer(q)}>Javobni saqlash</button></div>
