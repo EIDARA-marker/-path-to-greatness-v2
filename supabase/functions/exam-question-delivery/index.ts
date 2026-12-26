@@ -91,34 +91,34 @@ Deno.serve(async(req:Request)=>{
   const speakerMap=new Map<string,string>();
   uniqueSpeakers.forEach((speaker,index)=>speakerMap.set(speaker,index===0?"Voice1":"Voice2"));
   const content=cleanTurns.map((turn:any)=>({
-   type:"text",
    text:turn.text,
-   annotations:[{
-    type:"speech_metadata",
+   speechMetadata:{
     ...(multiSpeaker?{speaker:speakerMap.get(turn.speaker)}:{}),
     style:"Natural British English accent, clear neutral exam conversation, measured pace, realistic pauses, do not announce speaker names."
-   }]
+   }
   }));
   const apiKey=Deno.env.get("GEMINI_API_KEY_3")||Deno.env.get("GEMINI_API_KEY_4");
   if(!apiKey)return json({error:"Listening audio generation is not configured"},503);
-  const ttsResponse=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions",{
+  const ttsResponse=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",{
    method:"POST",
    headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},
    body:JSON.stringify({
-    model:"gemini-3.8-flash-tts",
-    input:[{type:"user_input",content}],
-    response_format:{type:"audio"},
-    generation_config:{
-     speech_config:multiSpeaker
-      ?{speakers:[{speaker:"Voice1",voice:"Kore"},{speaker:"Voice2",voice:"Puck"}]}
-      :[{voice:"Kore"}]
+    contents:[{role:"user",parts:content}],
+    generationConfig:{
+     responseModalities:["AUDIO"],
+     speechConfig:multiSpeaker
+      ?{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[
+       {speaker:"Voice1",voiceConfig:{voice:"Kore"}},
+       {speaker:"Voice2",voiceConfig:{voice:"Puck"}}
+      ]}}
+      :{voiceConfig:{voice:"Kore"}}
     }
    })
   });
   if(!ttsResponse.ok)return json({error:"Listening audio generation failed",providerStatus:ttsResponse.status},502);
   const ttsResult=await ttsResponse.json();
-  const audioBlock=(ttsResult.steps??[]).flatMap((step:any)=>Array.isArray(step.content)?step.content:[]).filter((block:any)=>block.type==="audio"&&typeof block.data==="string").at(-1);
-  const base64=audioBlock?.data??ttsResult.output_audio?.data;
+  const audioPart=(ttsResult.candidates??[]).flatMap((candidate:any)=>candidate.content?.parts??[]).find((part:any)=>typeof (part.inlineData?.data??part.inline_data?.data)==="string");
+  const base64=audioPart?.inlineData?.data??audioPart?.inline_data?.data;
   if(typeof base64!=="string"||!base64)return json({error:"Generated listening audio was empty"},502);
   const binary=atob(base64);
   const audioBytes=new Uint8Array(binary.length);
