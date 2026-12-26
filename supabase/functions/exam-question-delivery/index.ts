@@ -178,17 +178,26 @@ Deno.serve(async(req:Request)=>{
     }
     audioBytes=buildWav(concatBytes(pcmChunks));
    }else{
-    if(uniqueSpeakers.length>2)return json({error:"Listening script has an unsupported speaker layout"},500);
-    const multiSpeaker=uniqueSpeakers.length===2;
+    const legacyIeltsPart3=session.track==="IELTS"&&part===3;
+    const legacyCefrPart5=session.track==="CEFR_MULTILEVEL"&&part===5;
+    if(uniqueSpeakers.length>2&&!legacyIeltsPart3&&!legacyCefrPart5)return json({error:"Listening script has an unsupported speaker layout"},500);
+    const multiSpeaker=uniqueSpeakers.length>1;
     const speakerMap=new Map<string,string>();
     uniqueSpeakers.forEach((speaker,index)=>speakerMap.set(speaker,index===0?"Voice1":"Voice2"));
-    const content=cleanTurns.map((turn:any)=>({
-     text:turn.text,
-     speechMetadata:{
-      ...(multiSpeaker?{speaker:speakerMap.get(turn.speaker)}:{}),
-      style:"Natural British English accent, clear neutral exam conversation, measured pace, realistic pauses, do not announce speaker names."
-     }
-    }));
+    const content=cleanTurns.map((turn:any,index:number)=>{
+     const mappedSpeaker=legacyIeltsPart3
+      ?(turn.speaker==="Tutor"?"Voice1":"Voice2")
+      :legacyCefrPart5
+       ?(index%2===0?"Voice1":"Voice2")
+       :speakerMap.get(turn.speaker);
+     return {
+      text:turn.text,
+      speechMetadata:{
+       ...(multiSpeaker?{speaker:mappedSpeaker}:{}),
+       style:"Natural British English accent, clear neutral exam conversation, measured pace, realistic pauses, do not announce speaker names."
+      }
+     };
+    });
     const speechConfig=multiSpeaker
      ?{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[
        {speaker:"Voice1",voiceConfig:{voice:"Kore"}},
