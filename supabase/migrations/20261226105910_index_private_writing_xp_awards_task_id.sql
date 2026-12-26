@@ -1,0 +1,1 @@
+create index if not exists writing_xp_awards_task_id_idx on private.writing_xp_awards(task_id);
