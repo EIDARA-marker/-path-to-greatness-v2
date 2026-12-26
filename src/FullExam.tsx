@@ -269,7 +269,8 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
     }
    }
   }
-  const speakingTimeExpired=stage==="speaking"&&Boolean(session.stage_deadline)&&Date.now()>=new Date(session.stage_deadline).getTime();
+  const speakingDeadline=session.stage_deadline;
+  const speakingTimeExpired=stage==="speaking"&&Boolean(speakingDeadline)&&Date.now()>=new Date(speakingDeadline as string).getTime();
   if(stage==="speaking"){
    if(recordingQuestionId){
     if(speakingTimeExpired){stopRecording();setNotice("Vaqt tugadi. Ovoz yozuvi to‘xtatilmoqda…");}
