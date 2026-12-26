@@ -345,7 +345,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    saveTimers.current={};pendingAnswers.current={};responseSaveQueues.current={};blobs.current={};
    Object.values(previews).forEach(url=>URL.revokeObjectURL(url));
    setPreviews({});setRecordingQuestionId(null);setRecordingStartingQuestionId(null);
-   setAudioUrls({});setAudioScripts({});setAudioPlays({});
+   setAudioPlays({});
    setQuestions([]);setAnswers({});setTranscripts({});setSession(null);setReport(null);
    setNotice("Imtihon urinish bekor qilindi. Endi yangi imtihon boshlashingiz mumkin.");
   }catch(e:any){setNotice(e.message??"Imtihonni bekor qilib bo‘lmadi.");}
@@ -358,10 +358,10 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const currentAudio=audioRef.current;
   if(currentAudio&&!currentAudio.paused)return;
   if(used>=limit){setNotice("Bu audio qismi uchun tinglash limiti tugadi.");return;}
-  if(!supabaseClient||!session){setNotice("Imtihon sessiyasi topilmadi.");return;}
+  const client=supabaseClient;if(!client||!session){setNotice("Imtihon sessiyasi topilmadi.");return;}
   startingAudioParts.current.add(part);setNotice("");
   const consumePlay=async()=>{
-   const {data,error}=await supabaseClient.rpc("consume_full_exam_listening_play",{p_session_id:session.id,p_part_number:part});
+   const {data,error}=await client.rpc("consume_full_exam_listening_play",{p_session_id:session.id,p_part_number:part});
    if(error){
     const message=String(error.message??error);
     throw new Error(message.includes("AUDIO_PLAY_LIMIT_REACHED")?"Bu audio qismi uchun tinglash limiti tugadi.":message);
@@ -372,7 +372,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   };
   try{
    audioRef.current?.pause();
-   const {data,error}=await supabaseClient.functions.invoke("exam-question-delivery",{body:{action:"play_listening_part",sessionId:session.id,partNumber:part}});
+   const {data,error}=await client.functions.invoke("exam-question-delivery",{body:{action:"play_listening_part",sessionId:session.id,partNumber:part}});
    if(error)throw error;
    const url=String(data?.audioUrl??"");
    if(!url)throw new Error(data?.error??"Listening audio tayyorlanmadi.");
