@@ -16,7 +16,6 @@ const cefrReadingListeningScore=(correct:number)=>{const table=[0,4,8,11,15,19,2
 const ieltsListeningBand=(correct:number)=>{const n=Math.max(0,Math.min(40,Math.round(correct)));if(n>=39)return 9;if(n>=37)return 8.5;if(n>=35)return 8;if(n>=32)return 7.5;if(n>=30)return 7;if(n>=26)return 6.5;if(n>=23)return 6;if(n>=18)return 5.5;if(n>=16)return 5;if(n>=13)return 4.5;if(n>=10)return 4;if(n>=8)return 3.5;if(n>=6)return 3;if(n>=4)return 2.5;return 2;};
 const ieltsReadingBand=(correct:number)=>{const n=Math.max(0,Math.min(40,Math.round(correct)));if(n>=39)return 9;if(n>=37)return 8.5;if(n>=35)return 8;if(n>=33)return 7.5;if(n>=30)return 7;if(n>=27)return 6.5;if(n>=23)return 6;if(n>=19)return 5.5;if(n>=15)return 5;if(n>=13)return 4.5;if(n>=10)return 4;if(n>=8)return 3.5;if(n>=6)return 3;if(n>=4)return 2.5;return 2;};
 const overallIelts=(scores:number[])=>Math.round((scores.reduce((a,b)=>a+b,0)/scores.length)*2)/2;
-const parseAiScore=(text:string,track:Track)=>{if(track==="IELTS"){const match=text.match(/LVLUP_BAND\s*:\s*([0-9](?:\.5)?)/i);return match?{band:Number(match[1])}:{};}const match=text.match(/LVLUP_SCORE\s*:\s*(\d{1,2}(?:\.\d+)?)\s*\/\s*75/i);const level=text.match(/LVLUP_LEVEL\s*:\s*(Below B1|B1|B2|C1)/i);return match?{score:Math.max(0,Math.min(75,Number(match[1]))),level:level?.[1]??cefrLevel(Number(match[1]))}:{};};
 const durations=(track:Track)=>track==="CEFR_MULTILEVEL"?{listening:2700,reading:3600,writing:3600,speaking:900}:{listening:1800,reading:3600,writing:3600,speaking:840};
 
 export default function FullExam({onBack}:{onBack?:()=>void}){
@@ -167,25 +166,16 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
 
  const evaluateStage=async(which:"writing"|"speaking")=>{
   if(!supabaseClient||!session)return;
-  let body="";
-  if(which==="writing"){
-   body=stageQuestions.map((q,i)=>"Task "+(q.metadata?.task_label??(i+1))+" (minimum "+(q.metadata?.min_words??"not specified")+" words; maximum "+(q.metadata?.max_words??"not specified")+" words): "+q.prompt+"\nResponse ("+countWords(String(answers[q.id]??""))+" words):\n"+String(answers[q.id]??"")).join("\n\n");
-  }else{
-   body=stageQuestions.map((q,i)=>"Part "+(i+1)+": "+q.prompt+"\nTranscript:\n"+String(transcripts[q.id]??"")).join("\n\n");
-  }
-  if(!body.trim())return;
-  const trackLabel=session.track==="IELTS"?"IELTS Academic":"Uzbekistan CEFR Multilevel";
-  const criteria=which==="writing"
-   ?(session.track==="IELTS"?"Assess Task 1 and Task 2 separately. Task 1: Task Achievement, overview, key features/data selection and comparisons. Task 2: Task Response, position, argument development and examples. Assess both using Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Apply the different minimum word counts to each task.":"Assess the three CEFR Multilevel writing outputs separately: Task 1.1 informal email of about 50 words (B1); Task 1.2 formal email of 120–150 words (B2); Task 2 online blog post of 180–200 words (C1). Evaluate task fulfilment, all required content points, genre and register, coherence and cohesion, lexical range, grammatical range and accuracy, and the relevant word limit. Give evidence and corrections for each task, then an overall 0–75 estimate.")
-   :(session.track==="IELTS"?"Assess the three IELTS Speaking parts in order: Part 1 short personal questions, Part 2 long turn, Part 3 abstract discussion. Use Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy. Pronunciation must not be scored from transcript alone.":"Assess the new CEFR Multilevel Speaking structure by task: Part 1.1 personal short questions (A1–A2); Part 1.2 paired-picture comparison and follow-up questions (B1); Part 2 three related discussion questions (B2); Part 3 a balanced argument considering both sides (C1). Evaluate task fulfilment, fluency, interaction, lexical range and grammatical accuracy. Give criterion-level evidence and corrections. Pronunciation must not be scored from transcript alone.");
   try{
-   const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Full exam "+which+" evaluation",prompt:"Evaluate this "+trackLabel+" "+which+" response using these assessment criteria: "+criteria+" Give criterion-level evidence, specific corrections and actionable feedback. Begin with exactly one machine-readable score line: for IELTS write LVLUP_BAND: 7 or LVLUP_BAND: 6.5 (0–9 in half-band steps); for CEFR Multilevel write LVLUP_SCORE: NN/75 on one line and LVLUP_LEVEL: B1, B2, C1 or Below B1 on the next line. Score only the response evidence. These are AI estimates, never official results. If speaking, explicitly say pronunciation cannot be reliably assessed from transcript alone.\n\n"+body}});
+   const {data,error}=await supabaseClient.functions.invoke("exam-ai-assessment",{
+    body:{session_id:session.id,stage:which}
+   });
    if(error)throw error;
-   const text=String(data?.answer??"").trim();if(!text)throw new Error("AI baholash javobi bo‘sh.");const score=parseAiScore(text,session.track);
-   const {error:saveError}=await supabaseClient.rpc("save_full_exam_ai_feedback",{p_session_id:session.id,p_stage:which,p_feedback:{text,...score,evaluated_at:new Date().toISOString(),source:"AI estimate"}});
-   if(saveError)throw saveError;
+   const answer=String(data?.answer??"").trim();
+   if(!answer)throw new Error("AI baholash javobi bo‘sh.");
+   return answer;
   }catch(e:any){
-   setNotice(which+" javoblari saqlandi, lekin AI baholashi yakunlanmadi: "+(e.message??""));
+   setNotice(which+" javoblari saqlandi, lekin server AI baholashi yakunlanmadi: "+(e.message??""));
    throw e;
   }
  };
