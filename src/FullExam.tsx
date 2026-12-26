@@ -328,13 +328,13 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    const mime=["audio/webm","audio/mp4","audio/ogg"].find(type=>MediaRecorder.isTypeSupported(type));
    const r=mime?new MediaRecorder(media,{mimeType:mime}):new MediaRecorder(media);recorder.current=r;
    r.ondataavailable=e=>{if(e.data.size)chunks.current.push(e.data);};
-   r.onstop=()=>{const blob=new Blob(chunks.current,{type:r.mimeType});blobs.current[questionId]=blob;setPreviews(prev=>({...prev,[questionId]:URL.createObjectURL(blob)}));media.getTracks().forEach(t=>t.stop());stream.current=null;};
+   r.onstop=()=>{const blob=new Blob(chunks.current,{type:r.mimeType});blobs.current[questionId]=blob;setPreviews(prev=>({...prev,[questionId]:URL.createObjectURL(blob)}));media.getTracks().forEach(t=>t.stop());stream.current=null;setRecordingQuestionId(current=>current===questionId?null:current);};
    const SR=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;
    if(SR){const sr=new SR();sr.lang="en-GB";sr.continuous=true;sr.interimResults=true;sr.onresult=(e:any)=>{let text="";for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";setTranscripts(prev=>({...prev,[questionId]:text.trim()}));};recognition.current=sr;try{sr.start();}catch{}}
    r.start();setRecordingQuestionId(questionId);
   }catch(e:any){setNotice(e.message??"Mikrofonni ishga tushirib bo‘lmadi.");}
  };
- const stopRecording=()=>{recorder.current?.stop();recognition.current?.stop();setRecordingQuestionId(null);};
+ const stopRecording=()=>{if(recorder.current?.state==="recording")recorder.current.stop();recognition.current?.stop();};
 
  const submitSpeakingAnswer=async(q:Question)=>{
   if(!supabaseClient||!session||!userId)return;
