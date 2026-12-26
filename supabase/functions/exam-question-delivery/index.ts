@@ -59,18 +59,34 @@ const buildWav=(pcm:Uint8Array)=>{
  return concatBytes([header,pcm]);
 };
 const requestTts=async(apiKey:string,parts:any[],speechConfig:any)=>{
- const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",{
+ const content=parts.map((part:any)=>({
+  type:"text",
+  text:String(part.text??""),
+  ...(part.speechMetadata?{
+   annotations:[{
+    type:"speech_metadata",
+    ...(part.speechMetadata.speaker?{speaker:part.speechMetadata.speaker}:{}),
+    ...(part.speechMetadata.style?{style:part.speechMetadata.style}:{})
+   }]
+  }:{})
+ }));
+ const response=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions",{
   method:"POST",
   headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},
   body:JSON.stringify({
-   contents:[{role:"user",parts}],
-   generationConfig:{responseModalities:["AUDIO"],speechConfig}
+   model:"gemini-3.8-flash-tts",
+   input:[{type:"user_input",content}],
+   response_format:{type:"audio"},
+   generation_config:{speech_config:speechConfig}
   })
  });
- if(!response.ok)throw new Error("TTS_PROVIDER_"+response.status);
+ if(!response.ok){
+  const detail=(await response.text()).slice(0,500);
+  throw new Error("TTS_PROVIDER_"+response.status+":"+detail);
+ }
  const result=await response.json();
- const audioPart=(result.candidates??[]).flatMap((candidate:any)=>candidate.content?.parts??[]).find((part:any)=>typeof (part.inlineData?.data??part.inline_data?.data)==="string");
- const base64=audioPart?.inlineData?.data??audioPart?.inline_data?.data;
+ const audioParts=(result.steps??[]).flatMap((step:any)=>step.content??[]).filter((part:any)=>part.type==="audio"&&typeof part.data==="string");
+ const base64=audioParts.at(-1)?.data??result.output_audio?.data;
  if(typeof base64!=="string"||!base64)throw new Error("TTS_AUDIO_EMPTY");
  return base64ToBytes(base64);
 };
@@ -178,7 +194,7 @@ Deno.serve(async(req:Request)=>{
      const clip=await requestTts(apiKey,[{
       text:cleanTurns[index].text,
       speechMetadata:{style:"Natural British English accent, distinct clear exam dialogue, measured pace, realistic delivery, maintain a consistent speaker identity and do not announce the speaker name."}
-     }],{voiceConfig:{voice:voiceBySpeaker.get(cleanTurns[index].speaker)??voices[index%voices.length]}});
+     }],[{voice:voiceBySpeaker.get(cleanTurns[index].speaker)??voices[index%voices.length]}]);
      pcmChunks.push(extractWavPcm(clip));
      if(index<cleanTurns.length-1)pcmChunks.push(new Uint8Array(24000*2*0.35));
     }
@@ -205,11 +221,11 @@ Deno.serve(async(req:Request)=>{
      };
     });
     const speechConfig=multiSpeaker
-     ?{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[
-       {speaker:"Voice1",voiceConfig:{voice:"Kore"}},
-       {speaker:"Voice2",voiceConfig:{voice:"Puck"}}
-      ]}}
-     :{voiceConfig:{voice:"Kore"}};
+     ?{speakers:[
+       {speaker:"Voice1",voice:"Kore"},
+       {speaker:"Voice2",voice:"Puck"}
+      ]}
+     :[{voice:"Kore"}];
     audioBytes=await requestTts(apiKey,content,speechConfig);
    }
   }catch(error){
