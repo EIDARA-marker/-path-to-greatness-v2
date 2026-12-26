@@ -418,6 +418,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
 
  const beginListeningPreview=(part:number)=>{
   if(listeningPreview||startingAudioParts.current.has(part))return;
+  if(audioRef.current&&!audioRef.current.paused){setNotice("Avval joriy audio tugashini kuting.");return;}
   const limit=remainingPlays;const used=audioPlays[part]??0;
   if(used>=limit){setNotice("Bu audio qismi uchun tinglash limiti tugadi.");return;}
   setNotice("");
@@ -554,7 +555,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  if(!isActive)return <div className="content narrow full-exam"><div className="notice">Imtihon holati: {session.status}</div><button onClick={onBack}>Bosh sahifa</button></div>;
 
  return <div className="content full-exam"><div className="mx-top"><div><small className="limeText">{session.track} · FULL EXAM</small><h1>{trackLabel}</h1></div><div className={"mx-timer"+(seconds<300?" low":"")}><Clock size={16}/>{currentDeadline}</div></div><div className="mx-steps">{STAGES.map((s,i)=><div key={s} className={"mx-step"+(i===stageIndex?" on":i<stageIndex?" done":"")}>{LABELS[s]}</div>)}</div><div className="word"><div className="section-row"><h2>{LABELS[stage]}</h2><small>{stageQuestions.length} topshiriq · {Math.round(duration[stage]/60)} daqiqa</small></div>
- {stage==="listening"&&<div className="mx-warn"><Headphones size={16}/><span>Audio matni ko‘rsatilmaydi. CEFR audiosi ikki marta, IELTS audiosi bir marta tinglanadi.</span></div>}
+ {stage==="listening"&&<div className="mx-warn"><Headphones size={16}/><span>Audio matni ko‘rsatilmaydi. Har bir qism oldidan 20 soniya savollarni ko‘rib chiqing. CEFR audiosi ikki marta, IELTS audiosi bir marta tinglanadi.</span></div>}
  {stage==="writing"&&<div className="mx-warn"><PenLine size={16}/><span>Yozma javoblar avtomatik saqlanadi. Vaqt tugaganda bo‘lim yopiladi.</span></div>}
  {stage==="speaking"&&<div className="mx-warn"><Mic size={16}/><span>{session.track==="IELTS"?"Speaking 3 qismdan iborat. Part 2 uchun 1 daqiqa tayyorgarlik va 2 daqiqagacha uzluksiz javob vaqti ajratiladi.":"Har bir CEFR speaking topshirig‘iga javob yozib, ovozingizni alohida saqlang."} Ovoz yozuvi AI tomonidan bevosita baholanadi; transkript ixtiyoriy yordamchi ma’lumot sifatida saqlanadi.</span></div>}
  {stage==="reading"&&stageQuestions[0]?.metadata?.option_group_title&&<div className="mx-shared-options"><b>{stageQuestions[0].metadata.option_group_title}</b>{(Array.isArray(stageQuestions[0].options)?stageQuestions[0].options:[]).map((option:any,i:number)=>{const value=typeof option==="string"?option:String(option.value??option.id??String.fromCharCode(65+i));const label=typeof option==="string"?option:String(option.label??option.text??option.value??"");return <div key={i}><b>{value}</b><span>{label.replace(/^([A-J])\.\s*/, "")}</span></div>;})}</div>}
