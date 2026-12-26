@@ -225,19 +225,27 @@ Deno.serve(async (req: Request) => {
       ? (isIelts
           ? "Assess IELTS Academic Writing Task 1 and Task 2 independently. For each task, score Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy equally. Calculate each task band from its four criteria, then calculate the final Writing band with Task 2 weighted twice as much as Task 1: (Task 1 band + 2 × Task 2 band) / 3. Task 1 must describe the supplied chart data; explicitly compare key figures and trends. Task 2 must address every part of the essay prompt. Show each criterion band, each task band, and the weighted final band."
           : (questions.length === 2
-              ? "Assess the official CEFR Multilevel Writing paper as exactly two tasks: Task 1 is an email of 100–150 words; Task 2 is an extended essay of 200–250 words. Assess task fulfilment, required content, register, organisation/coherence, lexical range and accuracy, grammatical range and accuracy, and word-limit compliance. Give task-by-task evidence and an integer overall estimate out of 75."
+              ? "Use the UZBMB Multilevel Writing rubric. Task 1 (email, 100–150 words): score Task Fulfilment, Grammar, Vocabulary, and Text Unity/Cohesion separately from 0 to 3 each (12 raw points maximum). Task 2 (essay, 200–250 words): score the same four criteria separately from 0 to 6 each (24 raw points maximum). Task 1 contributes 33% and Task 2 contributes 67% of the raw writing score. Assess every required content point, register, organisation, grammar accuracy/range, vocabulary range/appropriacy, and word-limit compliance. Do not output a decimal final CEFR score; return only the criterion raw points in the required machine-readable lines."
               : "This is an older in-progress CEFR paper. Assess every task actually supplied, following its own prompt, task label and word limit. Do not pretend this older paper is the current official two-task format. Give task-by-task evidence and an integer overall estimate out of 75."))
       : (isIelts
           ? "Assess all three IELTS Speaking parts using the four official equally weighted criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Use the audio itself for pronunciation, intelligibility, pace, stress and intonation. Provide a band for each criterion, evidence from the recordings, and an overall band equal to the average of the four criteria rounded to the nearest half band."
-          : "Assess the three official CEFR Multilevel Speaking task types in order: Part 1 short personal questions and picture comparison, Part 2 extended B2 response, and Part 3 C1 discussion/argument. Evaluate task fulfilment, interaction, fluency/coherence, lexical range, grammatical range/accuracy and pronunciation using the actual audio. Give evidence for each part and criterion and an integer overall estimate out of 75.");
+          : "Use the official UZBMB new-format Multilevel Speaking rating scale. Score Questions 1–3 (short personal responses) from 0–5 using the A1/A2 descriptors; Questions 4–6 (picture comparison) from 0–5 using the A2/B1 descriptors; Question 7 (extended B2 problem-solving response) from 0–5 using the B1/B2 descriptors; and Question 8 (C1 presentation/discussion) from 0–6 using the B1/B2/C1 descriptors. Judge task relevance and coverage, discourse management/coherence, grammar range and accuracy, vocabulary range and appropriacy, and pronunciation/intelligibility. For Question 8, check that the candidate addresses both sides/sections and supports the points. Give evidence for each group and return only the four raw rubric scores in the required machine-readable lines.");
 
+    const officialCefrWriting = !isIelts && stage === "writing" && Number(session.question_set_version ?? 0) >= 54;
+    const officialCefrSpeaking = !isIelts && stage === "speaking" && Number(session.question_set_version ?? 0) >= 51;
     const scoreInstruction = isIelts
       ? "Begin with exactly one machine-readable line: LVLUP_BAND: 7 or LVLUP_BAND: 6.5 (0–9 in half-band steps)."
-      : "Begin with exactly two machine-readable lines using whole-number scores only: LVLUP_SCORE: NN/75 and LVLUP_LEVEL: B1, B2, C1 or Below B1. Never output a decimal CEFR score.";
+      : officialCefrWriting
+        ? "Begin with exactly two machine-readable lines. LVLUP_W1: four comma-separated integer criterion scores from 0 to 3 for Task 1. LVLUP_W2: four comma-separated integer criterion scores from 0 to 6 for Task 2. Do not output any decimal CEFR score or an invented /75 score; the server converts the official raw rubric total."
+        : officialCefrSpeaking
+          ? "Begin with exactly four machine-readable lines: LVLUP_S1: integer 0–5 for Questions 1–3; LVLUP_S2: integer 0–5 for Questions 4–6; LVLUP_S3: integer 0–5 for Question 7; LVLUP_S4: integer 0–6 for Question 8. Do not output a decimal CEFR score or invent a /75 score; the server calculates an integer estimate."
+          : "Begin with exactly two machine-readable lines using whole-number scores only: LVLUP_SCORE: NN/75 and LVLUP_LEVEL: B1, B2, C1 or Below B1. Never output a decimal CEFR score.";
     if (stage === "speaking" && audioParts.length === 0) {
       const answer = isIelts
         ? "LVLUP_BAND: 0\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0."
-        : "LVLUP_SCORE: 0/75\\nLVLUP_LEVEL: Below B1\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0.";
+        : Number(session.question_set_version ?? 0) >= 51
+          ? "LVLUP_S1: 0\\nLVLUP_S2: 0\\nLVLUP_S3: 0\\nLVLUP_S4: 0\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0."
+          : "LVLUP_SCORE: 0/75\\nLVLUP_LEVEL: Below B1\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0.";
       const score = scoreFromAnswer(answer, session.track, stage, Number(session.question_set_version ?? 0));
       const feedback = { text: answer, ...score, evaluated_at: new Date().toISOString(), source: "server assessment — no response submitted" };
       const saved = await fetch(`${url}/rest/v1/rpc/save_full_exam_ai_feedback_internal`, {
