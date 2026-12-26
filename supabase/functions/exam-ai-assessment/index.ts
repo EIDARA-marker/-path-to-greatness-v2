@@ -75,6 +75,30 @@ function scoreFromAnswer(answer: string, track: string, stage: string, questionS
 
   const levelFor = (score: number) => score >= 65 ? "C1" : score >= 51 ? "B2" : score >= 38 ? "B1" : "Below B1";
 
+  if (stage === "writing" && questionSetVersion >= 57) {
+    const task11 = answer.match(/LVLUP_W1\s*:\s*(\d)/i);
+    const task12 = answer.match(/LVLUP_W2\s*:\s*(\d)/i);
+    const task2 = answer.match(/LVLUP_W3\s*:\s*(\d)/i);
+    if (!task11 || !task12 || !task2) throw new Error("CEFR_WRITING_TASK_SCORES_MISSING");
+    const scores = [Number(task11[1]), Number(task12[1]), Number(task2[1])];
+    const maxima = [5,5,6];
+    if (scores.some((value,index) => !Number.isInteger(value) || value < 0 || value > maxima[index])) {
+      throw new Error("CEFR_WRITING_TASK_SCORE_INVALID");
+    }
+    const raw = scores.reduce((sum,value)=>sum+value,0);
+    const score = Math.round(raw / 16 * 75);
+    return {
+      score,
+      level: levelFor(score),
+      raw_score: raw,
+      raw_max: 16,
+      task1_1_raw: scores[0],
+      task1_2_raw: scores[1],
+      task2_raw: scores[2],
+      scoring_method: "AI-estimated three-task CEFR writing scale; raw /16 scaled to /75"
+    };
+  }
+
   if (stage === "writing" && questionSetVersion >= 54) {
     const task1 = answer.match(/LVLUP_W1\s*:\s*(\d)\s*,\s*(\d)\s*,\s*(\d)\s*,\s*(\d)/i);
     const task2 = answer.match(/LVLUP_W2\s*:\s*(\d)\s*,\s*(\d)\s*,\s*(\d)\s*,\s*(\d)/i);
@@ -87,7 +111,7 @@ function scoreFromAnswer(answer: string, track: string, stage: string, questionS
     const raw = [...t1, ...t2].reduce((sum, value) => sum + value, 0);
     const conversion = [0,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,66,67,69,71,73,74,75,75];
     const score = conversion[raw];
-    return { score, level: levelFor(score), raw_score: raw, raw_max: 36, task1_raw: t1.reduce((a,b)=>a+b,0), task2_raw: t2.reduce((a,b)=>a+b,0), scoring_method: "UZBMB writing rubric conversion table" };
+    return { score, level: levelFor(score), raw_score: raw, raw_max: 36, task1_raw: t1.reduce((a,b)=>a+b,0), task2_raw: t2.reduce((a,b)=>a+b,0), scoring_method: "legacy CEFR two-task writing conversion table" };
   }
 
   if (stage === "speaking" && questionSetVersion >= 51) {
@@ -249,24 +273,29 @@ Deno.serve(async (req: Request) => {
           ? (isGeneralTraining
               ? "Assess IELTS General Training Writing Task 1 and Task 2 independently. For Task 1, assess the letter: fulfilment of all bullet points, clear purpose, appropriate tone/register (formal, semi-formal or informal as required), organisation, and suitable opening and closing. For Task 2, assess the essay response to the full question. For each task, score Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy equally. Calculate each task band from its four criteria, then calculate the final Writing band with Task 2 weighted twice as much as Task 1: (Task 1 band + 2 × Task 2 band) / 3. Respect each task's word limit and show criterion bands with evidence; do not calculate the overall band because the server applies the official Task 2 weighting."
               : "Assess IELTS Academic Writing Task 1 and Task 2 independently. For Task 1, accurately summarise the supplied chart, graph, table, map or process: identify the main features, compare relevant figures or stages, and avoid unsupported opinions. For Task 2, assess the essay response to the full question. For each task, score Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy equally. Calculate each task band from its four criteria, then calculate the final Writing band with Task 2 weighted twice as much as Task 1: (Task 1 band + 2 × Task 2 band) / 3. Respect each task's word limit and show criterion bands with evidence; do not calculate the overall band because the server applies the official Task 2 weighting.")
-          : (questions.length === 2
-              ? "Use the UZBMB Multilevel Writing rubric. Task 1 (email, 100–150 words): score Task Fulfilment, Grammar, Vocabulary, and Text Unity/Cohesion separately from 0 to 3 each (12 raw points maximum). Task 2 (essay, 200–250 words): score the same four criteria separately from 0 to 6 each (24 raw points maximum). Task 1 contributes 33% and Task 2 contributes 67% of the raw writing score. Assess every required content point, register, organisation, grammar accuracy/range, vocabulary range/appropriacy, and word-limit compliance. Do not output a decimal final CEFR score; return only the criterion raw points in the required machine-readable lines."
-              : "This is an older in-progress CEFR paper. Assess every task actually supplied, following its own prompt, task label and word limit. Do not pretend this older paper is the current official two-task format. Give task-by-task evidence and an integer overall estimate out of 75."))
+          : (Number(session.question_set_version ?? 0) >= 57
+              ? "Use the current UZBMB Multilevel Writing format with three separate responses. Task 1.1 is an informal email of about 50 words (maximum 5 raw points): assess whether the candidate responds to the shared situation, explains the personal impact, covers the requested points, uses a friendly informal register and communicates clearly. Task 1.2 is a formal email of 120–150 words (maximum 5 raw points): assess fulfilment of the task, all requested information, suitable formal tone, organisation, vocabulary and grammatical control. Task 2 is an online discussion/blog/forum-style post of 180–200 words (maximum 6 raw points): assess a clear position, developed reasons and examples, relevant content, coherent organisation, vocabulary range and grammatical control. Score each task independently and respect its word limit. Do not assess Task 2 as a formal academic essay if the prompt asks for an online post. Return task-by-task evidence and concise Uzbek feedback; do not invent an official CEFR certificate score."
+              : (questions.length === 2
+                  ? "Use the legacy UZBMB Multilevel two-task Writing rubric for this in-progress paper. Task 1 (email, 100–150 words): score Task Fulfilment, Grammar, Vocabulary, and Text Unity/Cohesion separately from 0 to 3 each (12 raw points maximum). Task 2 (essay, 200–250 words): score the same four criteria separately from 0 to 6 each (24 raw points maximum). Task 1 contributes 33% and Task 2 contributes 67% of the raw writing score. Assess every required content point, register, organisation, grammar accuracy/range, vocabulary range/appropriacy, and word-limit compliance. Do not output a decimal final CEFR score; return only the criterion raw points in the required machine-readable lines."
+                  : "This is an older in-progress CEFR paper. Assess every task actually supplied, following its own prompt, task label and word limit. Give task-by-task evidence and an integer overall estimate out of 75.")))
       : (isIelts
           ? "Assess all three IELTS Speaking parts using the four official equally weighted criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Use the audio itself for pronunciation, intelligibility, pace, stress and intonation. Provide a band for each criterion and evidence from the recordings; do not calculate the overall band because the server averages the four criteria and rounds to the nearest half band."
           : (Number(session.question_set_version ?? 0) >= 51
               ? "Apply the UZBMB official new-format Multilevel Speaking descriptors exactly. Q1–3 (max 5): 5 above A2; 4 if all three answers are relevant with some correct simple grammar, adequate vocabulary, noticeable pronunciation strain and frequent pauses but clear meaning; 3 if two answers meet that profile; 2 higher A1 with only basic words/phrases and errors that impede understanding; 1 lower A1 with one relevant answer; 0 no meaningful/off-topic language. Q4–6 (max 5): 5 above B1; 4 if all three answers are relevant, simple grammar is generally controlled, vocabulary is sufficient, pronunciation intelligible, with some pauses and simple cohesion; 3 if two answers meet that profile; 2 higher A2; 1 lower A2 with one relevant answer; 0 below A2/no meaningful language. Q7 (max 5): 5 above B2; 4 if all three responses are relevant, some complex grammar is accurate, vocabulary is sufficient, pronunciation intelligible and ideas are linked; 3 if two responses meet that profile; 2 higher B1; 1 lower B1 with one relevant answer; 0 below B1/no meaningful language. Q8 (max 6): 6 above C1; 5 C1 with a clear presentation covering each section and arguments for and against, accurate complex grammar, broad vocabulary, intelligible pronunciation and effective cohesion; 4 higher B2 covering all sections; 3 lower B2 covering only one section; 2 higher B1 with an unsustained response heavily dependent on prompts; 1 lower B1 reading directly from prompts; 0 below B1/no meaningful language. Use the actual audio for pronunciation, fluency and intelligibility. Return four raw integer scores only in the machine-readable lines, then show a table with each group score and concise evidence. Do not use IELTS criteria."
               : "This is an older in-progress CEFR Speaking paper. Assess every speaking task as presented in its own prompt, using task relevance, fluency/coherence, grammar, vocabulary and pronunciation. Do not apply the new-format question-number rubric to this older paper. Give an integer overall estimate out of 75."));
 
-    const officialCefrWriting = !isIelts && stage === "writing" && Number(session.question_set_version ?? 0) >= 54;
+    const officialCefrWriting = !isIelts && stage === "writing" && Number(session.question_set_version ?? 0) >= 57;
+    const legacyCefrWriting = !isIelts && stage === "writing" && Number(session.question_set_version ?? 0) >= 54 && Number(session.question_set_version ?? 0) < 57;
     const officialCefrSpeaking = !isIelts && stage === "speaking" && Number(session.question_set_version ?? 0) >= 51;
     const scoreInstruction = isIelts
       ? (stage === "writing"
           ? "Begin with exactly two machine-readable lines: LVLUP_WT1: four comma-separated IELTS criterion bands (Task Achievement, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy); LVLUP_WT2: the same four criterion bands for Task 2. Each must be 0–9 in 0.5 steps. Do not calculate or output an overall band; the server applies Task 2 double weighting."
           : "Begin with exactly one machine-readable line: LVLUP_SP: four comma-separated IELTS Speaking criterion bands in this order: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation. Each must be 0–9 in 0.5 steps. Do not calculate an overall band; the server averages the four criteria.")
       : officialCefrWriting
-        ? "Begin with exactly two machine-readable lines. LVLUP_W1: four comma-separated integer criterion scores from 0 to 3 for Task 1. LVLUP_W2: four comma-separated integer criterion scores from 0 to 6 for Task 2. Do not output any decimal CEFR score or an invented /75 score; the server converts the official raw rubric total."
-        : officialCefrSpeaking
+        ? "Begin with exactly three machine-readable lines: LVLUP_W1: one integer 0–5 for Task 1.1 informal email; LVLUP_W2: one integer 0–5 for Task 1.2 formal email; LVLUP_W3: one integer 0–6 for Task 2 online discussion post. Score each task independently using its genre, task fulfilment, organisation, vocabulary and grammar. Do not output an overall /75 score; the server calculates an AI estimate."
+        : legacyCefrWriting
+          ? "Begin with exactly two machine-readable lines for this older in-progress CEFR paper. LVLUP_W1: four comma-separated integer criterion scores from 0 to 3 for Task 1. LVLUP_W2: four comma-separated integer criterion scores from 0 to 6 for Task 2. Do not output any decimal CEFR score; the server applies the legacy conversion."
+          : officialCefrSpeaking
           ? "Begin with exactly four machine-readable lines: LVLUP_S1: integer 0–5 for Questions 1–3; LVLUP_S2: integer 0–5 for Questions 4–6; LVLUP_S3: integer 0–5 for Question 7; LVLUP_S4: integer 0–6 for Question 8. Do not output a decimal CEFR score or invent a /75 score; the server calculates an integer estimate."
           : "Begin with exactly two machine-readable lines using whole-number scores only: LVLUP_SCORE: NN/75 and LVLUP_LEVEL: B1, B2, C1 or Below B1. Never output a decimal CEFR score.";
     if (stage === "speaking" && audioParts.length === 0) {
