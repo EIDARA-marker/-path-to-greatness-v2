@@ -28,7 +28,8 @@ export async function loadDueReviewCards():Promise<ReviewCard[]>{
       .eq("user_id",user.id).lte("due_at",now).order("due_at").limit(100),
     supabaseClient.from("learning_review_items")
       .select("id,source_id,prompt,answer,explanation,due_at,interval_days,repetitions,resolved_at")
-      .eq("user_id",user.id).eq("skill","vocabulary").order("due_at").limit(5000),
+      .eq("user_id",user.id).eq("skill","vocabulary")
+      .is("resolved_at",null).lte("due_at",now).order("due_at").limit(5000),
   ]);
   if(queueError)throw queueError;
   if(genericError)throw genericError;
