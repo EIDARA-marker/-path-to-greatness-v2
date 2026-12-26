@@ -57,6 +57,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  const saveTimers=useRef<Record<string,ReturnType<typeof setTimeout>>>({});
  const pendingAnswers=useRef<Record<string,any>>({});
  const responseSaveQueues=useRef<Record<string,Promise<void>>>({});
+ const submitSpeakingAnswerRef=useRef<((q:Question)=>Promise<void>)|null>(null);
 
  const stage=session?.current_stage??"listening";
  const stageQuestions=useMemo(()=>questions.filter(q=>q.stage===stage).sort((a,b)=>a.part_number-b.part_number||a.sequence_number-b.sequence_number),[questions,stage]);
@@ -253,7 +254,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
      return;
     }
    }else{
-    for(const q of stageQuestions){if(blobs.current[q.id])await submitSpeakingAnswer(q);}
+    for(const q of stageQuestions){if(blobs.current[q.id])await submitSpeakingAnswerRef.current?.(q);}
    }
   }
   setBusy(true);setNotice("");stopAllMedia();
@@ -270,7 +271,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    await loadSession(session.id);
   }catch(e:any){setNotice(e.message??"Keyingi bo‘limga o‘tib bo‘lmadi.");}
   finally{setBusy(false);}
- },[session,stage,flushAnswers,evaluateStage,loadSession,recordingQuestionId,submitSpeakingAnswer]);
+ },[session,stage,flushAnswers,evaluateStage,loadSession,recordingQuestionId]);
 
  useEffect(()=>{
   if(!session||!isActive||seconds!==0||!session.stage_deadline||Date.now()<new Date(session.stage_deadline).getTime())return;
@@ -428,6 +429,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   finally{setBusy(false);}
  };
 
+ submitSpeakingAnswerRef.current=submitSpeakingAnswer;
  const trackLabel=track==="CEFR_MULTILEVEL"?"CEFR Multilevel":"IELTS Academic";
  const duration=durations(track);
  const stageIndex=STAGES.indexOf(stage);
