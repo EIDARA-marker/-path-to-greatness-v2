@@ -38,7 +38,9 @@ async function loadAudio(url: string, anonKey: string, token: string, userId: st
   for (let offset = 0; offset < bytes.length; offset += 0x8000) {
     binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + 0x8000, bytes.length)));
   }
-  const mimeType = blob.type || (path.endsWith(".mp4") ? "audio/mp4" : path.endsWith(".ogg") ? "audio/ogg" : "audio/webm");
+  const rawMimeType = blob.type || (path.endsWith(".mp4") ? "audio/mp4" : path.endsWith(".ogg") ? "audio/ogg" : "audio/webm");
+  const baseMimeType = rawMimeType.split(";")[0].trim().toLowerCase();
+  const mimeType = ["audio/webm","audio/ogg","audio/mp4","audio/mpeg"].includes(baseMimeType) ? baseMimeType : "audio/webm";
   return { inlineData: { mimeType, data: btoa(binary) } };
 }
 
