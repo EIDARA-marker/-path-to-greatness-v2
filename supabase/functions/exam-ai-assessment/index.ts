@@ -42,7 +42,7 @@ async function loadAudio(url: string, anonKey: string, token: string, userId: st
   return { inlineData: { mimeType, data: btoa(binary) } };
 }
 
-function scoreFromAnswer(answer: string, track: string) {
+function scoreFromAnswer(answer: string, track: string, stage: string, questionSetVersion: number) {
   if (track === "IELTS") {
     const match = answer.match(/LVLUP_BAND\s*:\s*(\d(?:\.5)?)/i);
     if (!match) throw new Error("AI_BAND_MISSING");
@@ -50,12 +50,42 @@ function scoreFromAnswer(answer: string, track: string) {
     if (!Number.isFinite(band) || band < 0 || band > 9 || band * 2 % 1 !== 0) throw new Error("AI_BAND_INVALID");
     return { band };
   }
+
+  const levelFor = (score: number) => score >= 65 ? "C1" : score >= 51 ? "B2" : score >= 38 ? "B1" : "Below B1";
+
+  if (stage === "writing" && questionSetVersion >= 54) {
+    const task1 = answer.match(/LVLUP_W1\s*:\s*(\d)\s*,\s*(\d)\s*,\s*(\d)\s*,\s*(\d)/i);
+    const task2 = answer.match(/LVLUP_W2\s*:\s*(\d)\s*,\s*(\d)\s*,\s*(\d)\s*,\s*(\d)/i);
+    if (!task1 || !task2) throw new Error("CEFR_WRITING_RUBRIC_SCORES_MISSING");
+    const t1 = task1.slice(1).map(Number);
+    const t2 = task2.slice(1).map(Number);
+    if (t1.some(v => !Number.isInteger(v) || v < 0 || v > 3) || t2.some(v => !Number.isInteger(v) || v < 0 || v > 6)) {
+      throw new Error("CEFR_WRITING_RUBRIC_SCORE_INVALID");
+    }
+    const raw = [...t1, ...t2].reduce((sum, value) => sum + value, 0);
+    const conversion = [0,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,66,67,69,71,73,74,75,75];
+    const score = conversion[raw];
+    return { score, level: levelFor(score), raw_score: raw, raw_max: 36, task1_raw: t1.reduce((a,b)=>a+b,0), task2_raw: t2.reduce((a,b)=>a+b,0), scoring_method: "UZBMB writing rubric conversion table" };
+  }
+
+  if (stage === "speaking" && questionSetVersion >= 51) {
+    const values = [1,2,3,4].map(n => {
+      const m = answer.match(new RegExp("LVLUP_S" + n + "\\s*:\\s*(\\d+)", "i"));
+      return m ? Number(m[1]) : NaN;
+    });
+    const maxima = [5,5,5,6];
+    if (values.some((v,i) => !Number.isInteger(v) || v < 0 || v > maxima[i])) throw new Error("CEFR_SPEAKING_RUBRIC_SCORES_INVALID");
+    const raw = values.reduce((a,b)=>a+b,0);
+    const score = Math.round(raw / 21 * 75);
+    return { score, level: levelFor(score), raw_score: raw, raw_max: 21, part_scores: values, scoring_method: "UZBMB new-format speaking rating scale; /75 is an AI estimate" };
+  }
+
   const match = answer.match(/LVLUP_SCORE\s*:\s*(\d{1,2})\s*\/\s*75/i);
   const level = answer.match(/LVLUP_LEVEL\s*:\s*(Below B1|B1|B2|C1)/i);
   if (!match) throw new Error("AI_SCORE_MISSING");
   const score = Number(match[1]);
   if (!Number.isInteger(score) || score < 0 || score > 75) throw new Error("AI_SCORE_INVALID");
-  return { score, level: level?.[1] ?? (score >= 65 ? "C1" : score >= 51 ? "B2" : score >= 38 ? "B1" : "Below B1") };
+  return { score, level: level?.[1] ?? levelFor(score) };
 }
 
 Deno.serve(async (req: Request) => {
@@ -91,7 +121,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const sessions = await readRows(url, serviceKey, "exam_mode_sessions", {
-      select: "id,user_id,track,status,current_stage,stage_progress,stage_deadline",
+      select: "id,user_id,track,status,current_stage,stage_progress,stage_deadline,question_set_version",
       id: `eq.${sessionId}`,
       user_id: `eq.${userId}`,
       limit: "1",
@@ -208,7 +238,7 @@ Deno.serve(async (req: Request) => {
       const answer = isIelts
         ? "LVLUP_BAND: 0\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0."
         : "LVLUP_SCORE: 0/75\\nLVLUP_LEVEL: Below B1\\nNo Speaking audio was submitted before the deadline. The Speaking score is 0.";
-      const score = scoreFromAnswer(answer, session.track);
+      const score = scoreFromAnswer(answer, session.track, stage, Number(session.question_set_version ?? 0));
       const feedback = { text: answer, ...score, evaluated_at: new Date().toISOString(), source: "server assessment — no response submitted" };
       const saved = await fetch(`${url}/rest/v1/rpc/save_full_exam_ai_feedback_internal`, {
         method: "POST",
@@ -260,7 +290,7 @@ Deno.serve(async (req: Request) => {
     if (!result) return json({ error: "AI_ASSESSMENT_UNAVAILABLE" }, 502);
 
     let score: Record<string, unknown>;
-    try { score = scoreFromAnswer(result.answer, session.track); }
+    try { score = scoreFromAnswer(result.answer, session.track, stage, Number(session.question_set_version ?? 0)); }
     catch (error) { console.error("Exam score parse failed", error); return json({ error: "AI_SCORE_NOT_RETURNED" }, 502); }
 
     const feedback = { text: result.answer, ...score, evaluated_at: new Date().toISOString(), source: "server AI estimate", model: result.model };
