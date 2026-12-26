@@ -447,7 +447,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    r.onstop=()=>{const blob=new Blob(chunks.current,{type:r.mimeType});if(blob.size>0){blobs.current[questionId]=blob;setPreviews(prev=>{const old=prev[questionId];if(old)URL.revokeObjectURL(old);return {...prev,[questionId]:URL.createObjectURL(blob)};});}media?.getTracks().forEach(t=>t.stop());if(stream.current===media)stream.current=null;if(recorder.current===r)recorder.current=null;setRecordingQuestionId(current=>current===questionId?null:current);};
    const SR=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;
    if(SR){const sr=new SR();sr.lang="en-GB";sr.continuous=true;sr.interimResults=true;sr.onresult=(e:any)=>{let text="";for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";setTranscripts(prev=>({...prev,[questionId]:text.trim()}));};recognition.current=sr;try{sr.start();}catch{}}
-   if(speakingQuestion?.part_number===2&&(session.track==="IELTS"||session.track==="CEFR_MULTILEVEL")){
+   if(speakingQuestion&&(speakingQuestion.part_number===2||(session.track==="CEFR_MULTILEVEL"&&speakingQuestion.part_number===3))){
     const timerResult=await requestSpeakingTimer(session.id,session.track,questionId,"recording_start");
     if(!timerResult||timerResult.phase!=="answer"){
      media.getTracks().forEach(t=>t.stop());if(stream.current===media)stream.current=null;
