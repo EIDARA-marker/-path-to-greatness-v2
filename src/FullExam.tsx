@@ -443,13 +443,15 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const speakingQuestion=stageQuestions.find(q=>q.id===questionId);
   if(session?.track==="IELTS"&&speakingQuestion?.part_number===2&&speakingPart2Phase!=="answer"){setNotice("Avval 1 daqiqalik tayyorgarlik tugashini kuting.");return;}
   if(session?.track==="CEFR_MULTILEVEL"&&speakingQuestion&&speakingQuestion.part_number===2&&cefrSpeakingTimers[questionId]?.phase!=="answer"){setNotice("Avval 1 daqiqalik tayyorgarlik tugashini kuting.");return;}
-  if(session?.stage_deadline&&Date.now()>=new Date(session.stage_deadline).getTime()){setNotice("Speaking vaqti tugadi. Bu urinishni bekor qilib, qayta boshlashingiz mumkin.");return;}
+  const deadlineBeforePermission=session?.stage_deadline;
+  if(deadlineBeforePermission&&Date.now()>=new Date(deadlineBeforePermission).getTime()){setNotice("Speaking vaqti tugadi. Bu urinishni bekor qilib, qayta boshlashingiz mumkin.");return;}
   recordingStart.current=true;setRecordingStartingQuestionId(questionId);
   let media:MediaStream|null=null;
   try{
    setNotice("");chunks.current=[];
    media=await navigator.mediaDevices.getUserMedia({audio:true});stream.current=media;
-   if(session?.stage_deadline&&Date.now()>=new Date(session.stage_deadline).getTime()){
+   const deadlineAfterPermission=session?.stage_deadline;
+   if(deadlineAfterPermission&&Date.now()>=new Date(deadlineAfterPermission).getTime()){
     media.getTracks().forEach(t=>t.stop());if(stream.current===media)stream.current=null;
     setNotice("Speaking vaqti tugagan. Yangi yozuv boshlash mumkin emas.");
     return;
