@@ -9,6 +9,7 @@ const errors = [];
 const seenIds = new Set();
 const seenTitles = new Set();
 const globalQuestionSet = new Set();
+const genericExplanationPattern = /to[’‘']g[’‘']ri javob|bu mavzudagi grammatik qoida|gap mazmuniga mos shakl|bu mavzuda grammatik shakl|bu mavzuda vaqt va ma’no/i;
 
 if (topics.length !== 141) errors.push(`Expected 141 grammar topics, found ${topics.length}.`);
 
@@ -52,6 +53,7 @@ for (const topic of topics) {
       if (!Array.isArray(question.options) || question.options.length !== 4 || new Set(question.options).size !== 4) errors.push(`${q}: exactly four unique answer options are required.`);
       if (!question.options?.includes(question.answer)) errors.push(`${q}: answer is not present in options.`);
       if (!question.explanationUz?.trim()) errors.push(`${q}: Uzbek answer explanation is missing.`);
+      if (genericExplanationPattern.test(question.explanationUz ?? "")) errors.push(`${q}: explanation is too generic; explain the rule and why this answer fits.`);
       if (questionSet.has(question.question)) errors.push(`${q}: duplicate question within topic.`);
       questionSet.add(question.question);
       const normalizedQuestion = question.question?.trim().toLowerCase().replace(/\s+/g, " ");
