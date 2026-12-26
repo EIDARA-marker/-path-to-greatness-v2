@@ -67,6 +67,8 @@ Deno.serve(async(req:Request)=>{
   const part=Number(input.partNumber);
   if(session.status!=="in_progress"||session.current_stage!=="listening")return json({error:"Listening section is not active"},403);
   if(!Number.isInteger(part)||part<1||part>6)return json({error:"Invalid listening part"},400);
+  const currentPart=Number(session.stage_progress?.listening?.current_part??1);
+  if(part!==currentPart)return json({error:"Only the current Listening part can be opened"},403);
   const {data:partQuestion,error:partQuestionError}=await db.from("exam_questions").select("id").eq("set_id",form.set_id).eq("stage","listening").eq("part_number",part).limit(1).maybeSingle();
   if(partQuestionError)return json({error:"Listening part lookup failed"},500);
   if(!partQuestion)return json({error:"Listening part not found"},404);
@@ -161,9 +163,10 @@ Deno.serve(async(req:Request)=>{
   if(stage==="speaking"&&session.speaking_scheduled_at&&new Date(session.speaking_scheduled_at).getTime()>Date.now())return json({error:"Speaking belgilangan vaqtdan oldin ochilmaydi",availableAt:session.speaking_scheduled_at},403);
   const {data:rows,error}=await db.from("exam_questions").select("id,stage,part_number,sequence_number,question_type,prompt,stimulus,options,points,metadata").eq("set_id",form.set_id).eq("stage",stage).order("sequence_number");
   if(error)return json({error:"Question load failed"},500);
+  const stageRows=stage==="listening"?(rows??[]).filter((q:any)=>q.part_number===Number(session.stage_progress?.listening?.current_part??1)):(rows??[]);
   const {data:responses}=await db.from("exam_responses").select("question_id,response,saved_at").eq("session_id",session.id).eq("user_id",user.id);
-  const questionIds=new Set((rows??[]).map((q:any)=>q.id));
-  const visibleQuestions=(rows??[]).map((q:any)=>({...q,
+  const questionIds=new Set(stageRows.map((q:any)=>q.id));
+  const visibleQuestions=stageRows.map((q:any)=>({...q,
    stimulus:stage==="listening"?null:q.stimulus,
    metadata:safeMetadata(q.metadata)
   }));
