@@ -366,7 +366,9 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
     const message=String(error.message??error);
     throw new Error(message.includes("AUDIO_PLAY_LIMIT_REACHED")?"Bu audio qismi uchun tinglash limiti tugadi.":message);
    }
-   setAudioPlays(prev=>({...prev,[part]:Number(data??used+1)}));
+   const usedCount=Number(data??used+1);
+   setAudioPlays(prev=>({...prev,[part]:usedCount}));
+   return usedCount;
   };
   try{
    audioRef.current?.pause();
@@ -375,8 +377,16 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
    const url=String(data?.audioUrl??"");
    if(!url)throw new Error(data?.error??"Listening audio tayyorlanmadi.");
    const audio=new Audio(url);audioRef.current=audio;
-   audio.onended=()=>{if(audioRef.current===audio)audioRef.current=null;};
-   try{await audio.play();await consumePlay();}
+   let usedCount=used;let audioEnded=false;let nextLoaded=false;
+   const loadNextPart=()=>{
+    const maxParts=session.track==="CEFR_MULTILEVEL"?6:4;
+    if(audioEnded&&usedCount>=limit&&part<maxParts&&!nextLoaded){
+     nextLoaded=true;
+     void loadSession(session.id).catch((error:any)=>setNotice(error?.message??"Keyingi Listening qismi yuklanmadi."));
+    }
+   };
+   audio.onended=()=>{audioEnded=true;if(audioRef.current===audio)audioRef.current=null;loadNextPart();};
+   try{await audio.play();usedCount=await consumePlay();loadNextPart();}
    catch(error){audio.pause();if(audioRef.current===audio)audioRef.current=null;throw error;}
   }catch(error:any){setNotice(error?.message??"Listening audio ijro etilmadi.");}
   finally{startingAudioParts.current.delete(part);}
