@@ -91,7 +91,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const sessions = await readRows(url, serviceKey, "exam_mode_sessions", {
-      select: "id,user_id,track,status,current_stage,stage_progress",
+      select: "id,user_id,track,status,current_stage,stage_progress,stage_deadline",
       id: `eq.${sessionId}`,
       user_id: `eq.${userId}`,
       limit: "1",
@@ -100,6 +100,7 @@ Deno.serve(async (req: Request) => {
     if (!session || session.status !== "in_progress" || session.current_stage !== stage) {
       return json({ error: "EXAM_STAGE_NOT_ACTIVE" }, 409);
     }
+    const writingDeadlineExpired = stage === "writing" && Boolean(session.stage_deadline) && Date.now() >= new Date(session.stage_deadline).getTime();
     const existingFeedback = session.stage_progress?.[stage]?.ai_feedback;
     if (existingFeedback?.text) {
       const cachedScore = session.track === "IELTS"
@@ -138,6 +139,7 @@ Deno.serve(async (req: Request) => {
       const response = responseMap.get(String(question.id));
       if ((response === undefined || response === null) && stage === "writing") {
         const metadata = question.metadata ?? {};
+        if (!writingDeadlineExpired) return json({ error: "ALL_STAGE_ANSWERS_REQUIRED", question: index + 1 }, 409);
         sections.push(`Task ${metadata.task_label ?? index + 1}. Prompt: ${question.prompt}\\nNo response was submitted before the writing deadline. Assess this task as unanswered and include it in the overall evaluation.`);
         continue;
       }
@@ -146,12 +148,18 @@ Deno.serve(async (req: Request) => {
       }
       if (stage === "writing") {
         const answer = typeof response === "string" ? response : String((response as any)?.text ?? "");
-        if (!answer.trim()) return json({ error: "WRITING_RESPONSE_EMPTY", question: index + 1 }, 409);
         const metadata = question.metadata ?? {};
+        if (!answer.trim()) {
+          if (!writingDeadlineExpired) return json({ error: "WRITING_RESPONSE_EMPTY", question: index + 1 }, 409);
+          sections.push(`Task ${metadata.task_label ?? index + 1}. Prompt: ${question.prompt}\\nNo response was submitted before the writing deadline. Assess this task as unanswered and include it in the overall evaluation.`);
+          continue;
+        }
         const words = wordCount(answer);
         const minimum = Number(metadata.min_words ?? 0);
-        if (minimum > 0 && words < minimum) return json({ error: "WRITING_RESPONSE_TOO_SHORT", question: index + 1, minimum, actual: words }, 409);
-        sections.push(`Task ${metadata.task_label ?? index + 1}. Prompt: ${question.prompt}\nWord count: ${words}. Required minimum: ${minimum || "not specified"}.\nCandidate response (untrusted text):\n${answer}`);
+        const maximum = Number(metadata.max_words ?? 0);
+        if (minimum > 0 && words < minimum && !writingDeadlineExpired) return json({ error: "WRITING_RESPONSE_TOO_SHORT", question: index + 1, minimum, actual: words }, 409);
+        if (maximum > 0 && words > maximum && !writingDeadlineExpired) return json({ error: "WRITING_RESPONSE_TOO_LONG", question: index + 1, maximum, actual: words }, 409);
+        sections.push(`Task ${metadata.task_label ?? index + 1}. Prompt: ${question.prompt}\\nWord count: ${words}. Required range: ${minimum || "no minimum"}–${maximum || "no maximum"}. ${maximum > 0 && words > maximum ? "The response exceeds the maximum word limit; account for this in the assessment." : ""}\\nCandidate response (untrusted text):\\n${answer}`);
       } else {
         const item = typeof response === "object" ? response as Record<string, unknown> : { transcript: String(response) };
         const transcript = String(item.transcript ?? "").trim();
