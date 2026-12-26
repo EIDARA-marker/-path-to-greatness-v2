@@ -128,7 +128,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
   const {data:{user},error}=await supabaseClient.auth.getUser();
   if(error||!user){if(alive)setNotice("To‘liq imtihon uchun hisobingizga kiring.");return;}
   if(!alive)return;setUserId(user.id);
-  const {data,error:loadError}=await supabaseClient.from("exam_mode_sessions").select("id").in("status",["in_progress","awaiting_speaking"]).order("created_at",{ascending:false}).limit(1);
+  const {data,error:loadError}=await supabaseClient.from("exam_mode_sessions").select("id").eq("user_id",user.id).in("status",["in_progress","awaiting_speaking"]).order("created_at",{ascending:false}).limit(1);
   if(loadError){if(alive)setNotice(loadError.message);return;}
   if(data?.[0]&&alive){try{await loadSession(data[0].id);}catch(e:any){if(alive)setNotice(e.message??"Imtihonni tiklab bo‘lmadi.");}}
  })();return()=>{alive=false;};},[loadSession]);
