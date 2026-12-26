@@ -425,7 +425,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  };
 
  const startRecording=async(questionId:string)=>{
-  if(recordingStart.current||recordingQuestionId||busy)return;
+  if(!session||!supabaseClient||recordingStart.current||recordingQuestionId||busy)return;
   const speakingQuestion=stageQuestions.find(q=>q.id===questionId);
   if(session?.track==="IELTS"&&speakingQuestion?.part_number===2&&speakingPart2Phase!=="answer"){setNotice("Avval 1 daqiqalik tayyorgarlik tugashini kuting.");return;}
   if(session?.track==="CEFR_MULTILEVEL"&&speakingQuestion&&speakingQuestion.part_number===2&&cefrSpeakingTimers[questionId]?.phase!=="answer"){setNotice("Avval 1 daqiqalik tayyorgarlik tugashini kuting.");return;}
