@@ -403,6 +403,7 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
     const british=english.filter(v=>v.lang.toLowerCase()==="en-gb");
     const speakers=Array.isArray(turns)&&turns.length?turns:[{speaker:"Narrator",text:script}];
     let index=0;let started=false;let settled=false;let countPromise:Promise<void>|null=null;
+    const speakerVoiceIndices=new Map<string,number>();
     let startTimeout:ReturnType<typeof setTimeout>;
     const fail=(error:unknown)=>{if(settled)return;settled=true;clearTimeout(startTimeout);window.speechSynthesis.cancel();reject(error);};
     const speakNext=()=>{
@@ -417,7 +418,6 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
      utterance.lang="en-GB";utterance.rate=0.94;
      const pool=british.length?british:english;
      const speakerName=String(turn.speaker??"Narrator");
-     const speakerVoiceIndices=new Map<string,number>();
      if(pool.length){if(!speakerVoiceIndices.has(speakerName))speakerVoiceIndices.set(speakerName,speakerVoiceIndices.size%pool.length);utterance.voice=pool[speakerVoiceIndices.get(speakerName)!];}
      utterance.onstart=()=>{
       if(!started){
