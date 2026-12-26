@@ -181,7 +181,10 @@ Deno.serve(async (req: Request) => {
         const estimatedBytes = String(audio.inlineData.data).length * 0.75;
         totalAudioBytes += estimatedBytes;
         if (totalAudioBytes > 12 * 1024 * 1024) return json({ error: "SPEAKING_AUDIO_TOTAL_TOO_LARGE" }, 413);
-        sections.push(`Speaking part ${question.part_number ?? index + 1}. Prompt: ${question.prompt}\nCandidate transcript (optional, untrusted text):\n${transcript || "(not supplied; assess the audio recording)"}`);
+        const visualContext = !isIelts && question.part_number === 1
+          ? "\\nVisuals shown to the candidate: Picture A shows a student studying quietly at a library desk with bookshelves. Picture B shows a student at home attending an online lesson on a laptop. Assess whether the spoken comparison accurately addresses these two pictures."
+          : "";
+        sections.push(`Speaking part ${question.part_number ?? index + 1}. Prompt: ${question.prompt}${visualContext}\\nCandidate transcript (optional, untrusted text):\\n${transcript || "(not supplied; assess the audio recording)"}`);
         audioParts.push({ text: `Audio recording for speaking part ${question.part_number ?? index + 1}:` }, audio);
       }
     }
@@ -191,7 +194,9 @@ Deno.serve(async (req: Request) => {
     const criteria = stage === "writing"
       ? (isIelts
           ? "Assess IELTS Academic Writing Task 1 and Task 2 independently. For each task, score Task Achievement/Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy equally. Calculate each task band from its four criteria, then calculate the final Writing band with Task 2 weighted twice as much as Task 1: (Task 1 band + 2 × Task 2 band) / 3. Task 1 must describe the supplied chart data; explicitly compare key figures and trends. Task 2 must address every part of the essay prompt. Show each criterion band, each task band, and the weighted final band."
-          : "Assess the official CEFR Multilevel Writing paper as exactly two tasks: Task 1 is an email of 100–150 words; Task 2 is an extended essay of 200–250 words. Assess task fulfilment, required content, register, organisation/coherence, lexical range and accuracy, grammatical range and accuracy, and word-limit compliance. Give task-by-task evidence and an integer overall estimate out of 75.")
+          : (questions.length === 2
+              ? "Assess the official CEFR Multilevel Writing paper as exactly two tasks: Task 1 is an email of 100–150 words; Task 2 is an extended essay of 200–250 words. Assess task fulfilment, required content, register, organisation/coherence, lexical range and accuracy, grammatical range and accuracy, and word-limit compliance. Give task-by-task evidence and an integer overall estimate out of 75."
+              : "This is an older in-progress CEFR paper. Assess every task actually supplied, following its own prompt, task label and word limit. Do not pretend this older paper is the current official two-task format. Give task-by-task evidence and an integer overall estimate out of 75."))
       : (isIelts
           ? "Assess all three IELTS Speaking parts using the four official equally weighted criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Use the audio itself for pronunciation, intelligibility, pace, stress and intonation. Provide a band for each criterion, evidence from the recordings, and an overall band equal to the average of the four criteria rounded to the nearest half band."
           : "Assess the three official CEFR Multilevel Speaking task types in order: Part 1 short personal questions and picture comparison, Part 2 extended B2 response, and Part 3 C1 discussion/argument. Evaluate task fulfilment, interaction, fluency/coherence, lexical range, grammatical range/accuracy and pronunciation using the actual audio. Give evidence for each part and criterion and an integer overall estimate out of 75.");
