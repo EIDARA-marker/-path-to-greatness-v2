@@ -331,7 +331,7 @@ export default function Messenger(){
  };
  const reactToMessage=async(id:string,emoji:string)=>{
   if(!supabaseClient)return;
-  const {error}=await supabaseClient.from("message_reactions").upsert({message_id:id,user_id:userId,reaction:emoji},{onConflict:"message_id,user_id,reaction"});
+  const {error}=await supabaseClient.from("message_reactions").upsert({message_id:id,user_id:userId,reaction:emoji},{onConflict:"message_id,user_id,reaction",ignoreDuplicates:true});
   if(error)setNotice(error.message);else if(active)void loadMessages(active,userId);
  };
  const saveProfile=async()=>{
