@@ -85,12 +85,10 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
     const question = clean(item.question);
     const answer = clean(item.answer);
     const options = unique(item.options ?? []);
-    if (question && answer && options.includes(answer) && options.length >= 4) {
-      // Keep the correct answer even when it appears after the first four
-      // source options; otherwise the displayed question can become unsolvable.
-      const distractors = stableOrder(options.filter((option) => option !== answer), `${topic.id}:authored:${question}`).slice(0, 3);
-      const selectedOptions = stableOrder([answer, ...distractors], `${topic.id}:authored-options:${question}`);
-      add({ question, options: selectedOptions, answer, explanationUz: clean(item.explanationUz) });
+    if (question && answer && options.length === 4 && options.includes(answer)) {
+      // Authored option order is deliberately preserved: each 20-question
+      // topic is balanced at five correct answers in each A–D position.
+      add({ question, options, answer, explanationUz: clean(item.explanationUz) });
     }
   }
 
