@@ -1,1 +1,4 @@
-project_id = "cfkaevnrzvcftcckprab"
+project_id = "jcifzfxlxsuxsjdfgqau"
+
+[functions.exam-ai-assessment]
+verify_jwt = true
