@@ -85,7 +85,7 @@ begin
     end if;
     if (select count(*) from public.exam_questions q
         where q.set_id=v_new_id and q.stage='listening' and q.part_number=2
-          and q.question_type='map_label' and q.metadata ? 'map_layout')<>5 then
+          and q.question_type='map_label' and q.metadata ? 'map_layout')<>1 then
       raise exception 'IELTS_MAP_FIX_QUESTION_COUNT_INVALID';
     end if;
     if exists(
