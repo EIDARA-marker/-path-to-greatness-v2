@@ -91,7 +91,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const sessions = await readRows(url, serviceKey, "exam_mode_sessions", {
-      select: "id,user_id,track,status,current_stage",
+      select: "id,user_id,track,status,current_stage,stage_progress",
       id: `eq.${sessionId}`,
       user_id: `eq.${userId}`,
       limit: "1",
@@ -99,6 +99,13 @@ Deno.serve(async (req: Request) => {
     const session = sessions?.[0];
     if (!session || session.status !== "in_progress" || session.current_stage !== stage) {
       return json({ error: "EXAM_STAGE_NOT_ACTIVE" }, 409);
+    }
+    const existingFeedback = session.stage_progress?.[stage]?.ai_feedback;
+    if (existingFeedback?.text) {
+      const cachedScore = session.track === "IELTS"
+        ? { band: existingFeedback.band }
+        : { score: existingFeedback.score, level: existingFeedback.level };
+      return json({ answer: existingFeedback.text, score: cachedScore, reused: true });
     }
 
     const forms = await readRows(url, serviceKey, "exam_session_forms", {
