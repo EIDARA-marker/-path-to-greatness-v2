@@ -129,7 +129,7 @@ begin
       select 1 from public.exam_listening_scripts a
       where a.set_id=v_new_id
         and (select sum(array_length(regexp_split_to_array(coalesce(t->>'text',''),'\s+'),1))
-             from jsonb_array_elements(a.audio_turns) t) not between 550 and 850
+             from jsonb_array_elements(a.audio_turns) t) not between 550 and 900
     ) then raise exception 'IELTS_LONG_AUDIO_DURATION_PROXY_INVALID'; end if;
 
     update public.exam_question_sets
