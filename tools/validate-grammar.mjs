@@ -8,6 +8,8 @@ const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const errors = [];
 const seenIds = new Set();
 const seenTitles = new Set();
+const globalQuestionSet = new Set();
+const genericExplanationPattern = /to[’‘']g[’‘']ri javob|bu mavzudagi grammatik qoida|gap mazmuniga mos shakl|bu mavzuda grammatik shakl|bu mavzuda vaqt va ma’no/i;
 
 if (topics.length !== 141) errors.push(`Expected 141 grammar topics, found ${topics.length}.`);
 
@@ -40,19 +42,29 @@ for (const topic of topics) {
   if (!Array.isArray(topic.commonMistakes) || topic.commonMistakes.length < 1) {
     errors.push(`${label}: common mistakes are missing.`);
   }
-  if (!Array.isArray(topic.quiz) || topic.quiz.length < 3) {
-    errors.push(`${label}: at least three authored quiz questions are required.`);
+  if (!Array.isArray(topic.quiz) || topic.quiz.length !== 20) {
+    errors.push(`${label}: expected exactly 20 authored quiz questions, found ${Array.isArray(topic.quiz) ? topic.quiz.length : 0}.`);
   } else {
     const questionSet = new Set();
+    const answerPositions = [0, 0, 0, 0];
     topic.quiz.forEach((question, index) => {
       const q = `${label}, quiz ${index + 1}`;
       if (!question.question?.trim()) errors.push(`${q}: question text is missing.`);
-      if (!Array.isArray(question.options) || question.options.length < 4) errors.push(`${q}: four answer options are required.`);
+      if (!Array.isArray(question.options) || question.options.length !== 4 || new Set(question.options).size !== 4) errors.push(`${q}: exactly four unique answer options are required.`);
       if (!question.options?.includes(question.answer)) errors.push(`${q}: answer is not present in options.`);
       if (!question.explanationUz?.trim()) errors.push(`${q}: Uzbek answer explanation is missing.`);
-      if (questionSet.has(question.question)) errors.push(`${q}: duplicate question.`);
+      if (genericExplanationPattern.test(question.explanationUz ?? "")) errors.push(`${q}: explanation is too generic; explain the rule and why this answer fits.`);
+      if (questionSet.has(question.question)) errors.push(`${q}: duplicate question within topic.`);
       questionSet.add(question.question);
+      const normalizedQuestion = question.question?.trim().toLowerCase().replace(/\s+/g, " ");
+      if (normalizedQuestion && globalQuestionSet.has(normalizedQuestion)) errors.push(`${q}: duplicate question across the curriculum.`);
+      if (normalizedQuestion) globalQuestionSet.add(normalizedQuestion);
+      const answerIndex = Array.isArray(question.options) ? question.options.indexOf(question.answer) : -1;
+      if (answerIndex >= 0) answerPositions[answerIndex] += 1;
     });
+    if (answerPositions.some((count) => count !== 5)) {
+      errors.push(`${label}: answer positions must be balanced at 5 per option (A–D); found ${answerPositions.join("/")}.`);
+    }
   }
 }
 
@@ -69,4 +81,4 @@ if (errors.length) {
 const distribution = Object.fromEntries(levels.map((level) => [level, topics.filter((topic) => topic.level === level).length]));
 console.log(`Grammar validation passed: ${topics.length} complete lessons across A1–C2.`);
 console.log(`CEFR distribution: ${Object.entries(distribution).map(([level, count]) => `${level} ${count}`).join(", ")}.`);
-console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bilingual examples, common mistakes, and valid authored questions.");
+console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bilingual examples, common mistakes, and exactly 20 valid authored questions.");

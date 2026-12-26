@@ -1,0 +1,28 @@
+-- Restore missing answer keys for existing published quiz questions.
+insert into private.quiz_answer_keys(question_id, answer_value) values
+(526,'Despite'),
+(527,'is'),
+(528,'waking up'),
+(529,'had studied'),
+(530,'would have called'),
+(531,'is'),
+(532,'did he apologise'),
+(533,'goes'),
+(534,'was built'),
+(535,'were having'),
+(536,'an answer to a problem'),
+(537,'can be trusted'),
+(538,'fast'),
+(539,'dangerous'),
+(540,'make a decision'),
+(541,'limited or not enough'),
+(542,'take something temporarily and return it'),
+(543,'take care of'),
+(544,'modern'),
+(545,'environment'),
+(546,'safe and useful'),
+(547,'Planting trees'),
+(548,'Shade'),
+(549,'Water and maintenance'),
+(550,'More chances to meet neighbours')
+on conflict (question_id) do update set answer_value=excluded.answer_value;

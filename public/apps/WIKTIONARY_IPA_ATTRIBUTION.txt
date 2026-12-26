@@ -1,0 +1,14 @@
+Additional IPA source: Wiktionary
+The following existing vocabulary entries use British/Received Pronunciation transcriptions from Wiktionary:
+- numeral: https://en.wiktionary.org/wiki/numeral
+- equate: https://en.wiktionary.org/wiki/equate
+- stead: https://en.wiktionary.org/wiki/stead
+- crease: https://en.wiktionary.org/wiki/crease
+- quotient: https://en.wiktionary.org/wiki/quotient
+- populate: https://en.wiktionary.org/wiki/populate
+- suffix: https://en.wiktionary.org/wiki/suffix
+- quart: https://en.wiktionary.org/wiki/quart
+
+Wiktionary text is available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Only pronunciation metadata for existing entries is included; no vocabulary items were added.

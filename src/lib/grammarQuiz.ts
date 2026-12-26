@@ -15,6 +15,7 @@ type GrammarTopic = {
   whenToUse?: string;
   examples?: GrammarExample[];
   quiz?: GrammarQuizQuestion[];
+  commonMistakes?: string[];
 };
 
 const clean = (value: unknown) => String(value ?? "").trim();
@@ -30,6 +31,13 @@ function stableOrder(values: string[], seed: string): string[] {
     return result >>> 0;
   };
   return [...values].sort((a, b) => hash(seed + a) - hash(seed + b));
+}
+
+function otherExamplesFor(topic: GrammarTopic, topics: GrammarTopic[], topicIndex: number): string[] {
+  return topics
+    .filter((item, index) => index !== topicIndex && item.level === topic.level)
+    .flatMap((item) => (item.examples ?? []).map((example) => clean(example.en)))
+    .filter(Boolean);
 }
 
 function makeQuestion(
@@ -50,7 +58,9 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
   if (!topic) return [];
   const title = clean(topic.title) || "Ushbu grammatika mavzusi";
   const examples = (topic.examples ?? []).filter((example) => clean(example.en) && clean(example.uz));
-  const otherTopics = topics.filter((item, index) => index !== topicIndex);
+  // Distractors must come from the same CEFR band. Mixing A1 answers with C1/C2
+  // explanations makes beginner tests artificially easy and pedagogically invalid.
+  const otherTopics = topics.filter((item, index) => index !== topicIndex && item.level === topic.level);
   const allExamples = otherTopics.flatMap((item) => item.examples ?? []);
   const otherTitles = otherTopics.map((item) => clean(item.title)).filter(Boolean);
   const otherStructures = otherTopics.map((item) => clean(item.structure)).filter(Boolean);
@@ -59,9 +69,15 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
   const quiz: GrammarQuizQuestion[] = [];
   const seen = new Set<string>();
   const add = (item: GrammarQuizQuestion | null) => {
-    if (!item || quiz.length >= 20 || seen.has(item.question)) return;
-    seen.add(item.question);
-    quiz.push(item);
+    if (!item || quiz.length >= 20) return;
+    const question = clean(item.question);
+    const answer = clean(item.answer);
+    const options = unique(item.options ?? []);
+    const explanationUz = clean(item.explanationUz);
+    if (!question || seen.has(question) || options.length !== 4) return;
+    if (options.filter((option) => option === answer).length !== 1 || !explanationUz) return;
+    seen.add(question);
+    quiz.push({ question, options, answer, explanationUz });
   };
 
   for (const item of topic.quiz ?? []) {
@@ -69,8 +85,10 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
     const question = clean(item.question);
     const answer = clean(item.answer);
     const options = unique(item.options ?? []);
-    if (question && answer && options.includes(answer) && options.length >= 4) {
-      add({ question, options: options.slice(0, 4), answer, explanationUz: clean(item.explanationUz) });
+    if (question && answer && options.length === 4 && options.includes(answer)) {
+      // Authored option order is deliberately preserved: each 20-question
+      // topic is balanced at five correct answers in each A–D position.
+      add({ question, options, answer, explanationUz: clean(item.explanationUz) });
     }
   }
 
@@ -151,16 +169,34 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
     ));
   }
 
-  // Every topic in the curriculum has at least three examples. These final
-  // variants check recognition and rule application without changing the lesson.
+  // Build a balanced practice set from verified lesson material. Keep authored
+  // questions first, then add distinct evidence-based checks. Do not invent
+  // grammatical transformations when the lesson has not supplied the needed rule.
   examples.forEach((example, index) => {
     const en = clean(example.en);
+    const uz = clean(example.uz);
     add(makeQuestion(
-      `Quyidagi gaplardan qaysi biri “${title}” qoidasini amalda ko‘rsatadi? (${index + 1}-misol)`,
+      `“${uz}” mazmunini ifodalovchi to‘g‘ri inglizcha gap qaysi?`,
       en,
       allExamples.map((item) => clean(item.en)).filter(Boolean),
-      `“${en}” ushbu mavzu uchun berilgan misollardan biridir.`,
-      `${topic.id}:application:${index}`,
+      `“${en}” — “${uz}”. Ushbu misol “${title}” qoidasini ko‘rsatadi.`,
+      `${topic.id}:meaning-check:${index}`,
+    ));
+  });
+
+  // Use the topic's own examples and common mistakes to produce additional
+  // checks, rather than borrowing unrelated explanations from other CEFR levels.
+  (topic.commonMistakes ?? []).forEach((mistake, index) => {
+    const text = clean(mistake);
+    const correctMatch = text.match(/(?:to‘g‘risi|to'g'risi|to‘g‘ri|correct(?: form)?\s*[:—-])\s*([^;.)]+)/i);
+    const answer = clean(correctMatch?.[1]);
+    if (!answer) return;
+    add(makeQuestion(
+      `Quyidagi xatoni “${title}” qoidasiga muvofiq qanday tuzatish kerak? ${text}`,
+      answer,
+      examples.map((item) => clean(item.en)).filter(Boolean).concat(otherExamplesFor(topic, topics, topicIndex)),
+      `To‘g‘ri shakl: ${answer}. ${text}`,
+      `${topic.id}:mistake:${index}`,
     ));
   });
 
