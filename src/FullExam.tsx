@@ -97,6 +97,26 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  };
 
 
+
+ useEffect(()=>{
+  if((speakingPart2Phase!=="prep"&&speakingPart2Phase!=="answer")||speakingPart2Seconds!==0||!session||stage!=="speaking")return;
+  const question=stageQuestions.find(q=>q.part_number===2);
+  if(question)void requestSpeakingTimer(session.id,session.track,question.id,"sync");
+ },[speakingPart2Phase,speakingPart2Seconds,session?.id,session?.track,stage,stageQuestions]);
+
+
+ useEffect(()=>{
+  if(stage!=="speaking"||session?.track!=="CEFR_MULTILEVEL")return;
+  Object.entries(cefrSpeakingTimers).forEach(([id,value])=>{
+   if((value.phase==="prep"||value.phase==="answer")&&value.seconds===0)void requestSpeakingTimer(session.id,session.track,id,"sync");
+  });
+ },[stage,session?.id,session?.track,cefrSpeakingTimers]);
+
+ useEffect(()=>{
+  if(!recordingQuestionId)return;
+  const question=stageQuestions.find(q=>q.id===recordingQuestionId);
+  if(session?.track==="IELTS"&&question?.part_number===2&&speakingPart2Phase==="done")stopRecording();
+  if(session?.track==="CEFR_MULTILEVEL"&&cefrSpeakingTimers[recordingQuestionId]?.phase==="done")stopRecording();
  },[recordingQuestionId,session?.track,speakingPart2Phase,cefrSpeakingTimers,stageQuestions]);
 
  const loadSession=useCallback(async(id:string)=>{
