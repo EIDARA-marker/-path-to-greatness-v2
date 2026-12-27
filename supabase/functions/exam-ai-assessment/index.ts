@@ -49,8 +49,8 @@ function scoreFromAnswer(answer: string, track: string, stage: string, questionS
     const validBand = (value: number) => Number.isFinite(value) && value >= 0 && value <= 9 && value * 2 % 1 === 0;
     const roundHalf = (value: number) => Math.round(value * 2) / 2;
     if (stage === "writing") {
-      const t1 = answer.match(/LVLUP_WT1\\s*:\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)/i);
-      const t2 = answer.match(/LVLUP_WT2\\s*:\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)/i);
+      const t1 = answer.match(/LVLUP_WT1\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
+      const t2 = answer.match(/LVLUP_WT2\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
       if (!t1 || !t2) throw new Error("IELTS_WRITING_CRITERION_SCORES_MISSING");
       const task1 = t1.slice(1).map(Number), task2 = t2.slice(1).map(Number);
       if ([...task1,...task2].some(v => !validBand(v))) throw new Error("IELTS_WRITING_CRITERION_BAND_INVALID");
@@ -60,7 +60,7 @@ function scoreFromAnswer(answer: string, track: string, stage: string, questionS
       return { band, task1_band: roundHalf(task1Band), task2_band: roundHalf(task2Band), task1_criteria: task1, task2_criteria: task2, weighting: "Task 2 double-weighted" };
     }
     if (stage === "speaking") {
-      const speaking = answer.match(/LVLUP_SP\\s*:\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)\\s*,\\s*(\\d(?:\\.5)?)/i);
+      const speaking = answer.match(/LVLUP_SP\s*:\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)\s*,\s*(\d(?:\.5)?)/i);
       if (!speaking) throw new Error("IELTS_SPEAKING_CRITERION_SCORES_MISSING");
       const criteria = speaking.slice(1).map(Number);
       if (criteria.some(v => !validBand(v))) throw new Error("IELTS_SPEAKING_CRITERION_BAND_INVALID");
@@ -112,7 +112,7 @@ function scoreFromAnswer(answer: string, track: string, stage: string, questionS
 
   if (stage === "speaking" && questionSetVersion >= 51) {
     const values = [1,2,3,4].map(n => {
-      const m = answer.match(new RegExp("LVLUP_S" + n + "\\s*:\\s*(\\d+)", "i"));
+      const m = answer.match(new RegExp("LVLUP_S" + n + "\s*:\s*(\d+)", "i"));
       return m ? Number(m[1]) : NaN;
     });
     const maxima = [5,5,5,6];
