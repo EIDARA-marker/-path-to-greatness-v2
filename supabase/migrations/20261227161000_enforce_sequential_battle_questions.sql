@@ -92,21 +92,8 @@ BEGIN
   WHERE a.room_id = p_room_id
     AND a.user_id = v_uid;
 
-  -- Prefetch is limited to one question ahead, and only after the current
-  -- question has actually been opened by this player.
-  IF NOT EXISTS (
-    SELECT 1
-    FROM public.battle_question_views v
-    JOIN public.battle_room_questions current_q
-      ON current_q.id = v.question_id
-     AND current_q.room_id = v.room_id
-    WHERE v.room_id = p_room_id
-      AND v.user_id = v_uid
-      AND current_q.question_order = v_answered + 1
-  ) THEN
-    RETURN;
-  END IF;
-
+  -- Prefetch is limited to exactly one question beyond the next unanswered
+  -- question; the UI may request this while the current question is opening.
   RETURN QUERY
   SELECT q.id, q.question_order, q.prompt, q.choices, q.points
   FROM public.battle_room_questions q
