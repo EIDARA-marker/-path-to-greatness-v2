@@ -39,6 +39,28 @@ export async function saveLessonProgress(
     last_seen_at: now,
     completed_at: status === "completed" ? existing?.completed_at ?? now : existing?.completed_at ?? null,
   };
+
+  // RLS only permits a new lesson_progress row to be inserted as "started".
+  // Create that row first when a learner completes a word directly from a
+  // quiz, then let the owner-only UPDATE policy promote it to "completed".
+  if (status === "completed" && !existing) {
+    const { error: startError } = await supabaseClient
+      .from("lesson_progress")
+      .upsert(
+        {
+          ...payload,
+          status: "started",
+          score: null,
+          completed_at: null,
+        },
+        {
+          onConflict: "user_id,lesson_kind,lesson_id",
+          ignoreDuplicates: true,
+        },
+      );
+    if (startError) throw startError;
+  }
+
   const { error } = await supabaseClient
     .from("lesson_progress")
     .upsert(payload, { onConflict: "user_id,lesson_kind,lesson_id" });
