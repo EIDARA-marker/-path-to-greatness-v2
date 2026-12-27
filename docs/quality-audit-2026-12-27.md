@@ -31,6 +31,10 @@ Supabase: Path to Greatness production project
 - Javob kalitlari private jadvalda qoladi; clientga yuborilmaydi.
 - Bir savolga qayta javob berib ballni ko‘paytirish unique constraint bilan to‘silgan.
 
+### Auth
+- Parolni tiklash UI’sida 6 xonali kod kiritish va `verifyOtp(type: recovery)` oqimi mavjud.
+- Signup’da Supabase email confirmation hozir yoqilgan: `signUp` session qaytarmasa UI tasdiqlash kerakligini bildiradi. Oldingi talab bo‘yicha email tasdiqlash o‘chirilishi kerak, lekin mavjud boshqaruv vositalarida Auth sozlamasini o‘zgartirish amali yo‘q. Email shablonining OTP kodi yuborishini ham dashboard’da tekshirish kerak.
+
 ### Supabase xavfsizligi va ma’lumotlar yaxlitligi
 - Messenger uchun 13 ta RLS siyosatidagi takroriy `auth.uid()` chaqiruvlari optimallashtirildi; shu turdagi qolgan sekin siyosatlar soni 0.
 - 8 ta username bo‘sh profilga yagona vaqtinchalik `learner_<hex>` nomi berildi.
@@ -73,14 +77,15 @@ Uchala to‘plamda Listening/Reading savollarining javob kalitlari mavjud. IELTS
 
 ## 3. Hali qolgan tasdiqlangan yoki ochiq masalalar
 
-1. **Supabase Leaked Password Protection o‘chiq.** Bu xavfsizlik sozlamasi. Ulanib turgan vositalarimda Auth password-security sozlamasini o‘zgartirish amali yo‘q; Supabase Dashboard’da qo‘lda yoqish kerak.
-2. **Reading Practice score client’dan keladi.** `reading_attempts.score` serverda javoblar bilan qayta hisoblanmaydi. Foydalanuvchi o‘z practice natijasini API orqali soxtalashtirishi mumkin. Leaderboard endi bu jadvaldan ball olmaydi, ammo practice natijasi serverda to‘liq ishonchli emas. To‘liq tuzatish uchun Reading javob kalitlarini private server jadvaliga ko‘chirib, client javoblarini serverda baholash kerak.
-3. **Grammar score ham to‘liq serverda qayta hisoblanmaydi.** DB endi 80% dan past natijani qabul qilmaydi, lekin client 100 yuborganini server savollarga berilgan javoblar bilan mustaqil tekshirmaydi. Buning uchun Grammar answer key’larini client bundle’dan ajratib, serverda baholash kerak.
-4. **IELTS General Training v61 Reading evidence** — 40 savol uchun passage dalillari kiritilmagan.
-5. **Vocabulary kontent hajmi** — 1 057 so‘z va 34 phrase. Oldingi maqsaddagi 20 000 so‘z va 1 000 phrase hajmiga hali yetmagan. Bu kod xatosi emas, kontent tugallanmagan.
-6. **Telegram self-service linking** — bazada 3 ta Telegram chat bog‘langan, ammo ilovada yangi foydalanuvchi o‘z chatini ulashi uchun self-service token/link interfeysi yo‘q. Webhook allaqachon saqlangan chat ID’ni tasdiqlaydi, lekin o‘zi yangi chat ID yaratmaydi.
-7. **Messenger audio/video qo‘ng‘iroqlari** — UI’da o‘chirilgan; WebRTC media server sozlanmagan. Bu hozircha ishlamaydigan, lekin foydalanuvchiga disabled holatda ko‘rsatilgan imkoniyat.
-8. **Real qurilma E2E sinovi** — Android’da mikrofon yozuvi/yuklanishi, kechiktirilgan Speaking, TTS, AI baholash, natija saqlanishi va sertifikatni oxirigacha haqiqiy foydalanuvchi oqimida sinash qolgan. Build muvaffaqiyati bu sinov o‘rnini bosmaydi.
+1. **Signup email confirmation yoqilgan.** Oldingi talab bo‘yicha yangi akkaunt email tasdiqlashni kutmasligi kerak; Supabase Auth Dashboard’da Confirm email o‘chirilishi kerak.
+2. **Supabase Leaked Password Protection o‘chiq.** Bu xavfsizlik sozlamasi. Ulanib turgan vositalarimda Auth password-security sozlamasini o‘zgartirish amali yo‘q; Supabase Dashboard’da qo‘lda yoqish kerak.
+3. **Reading Practice score client’dan keladi.** `reading_attempts.score` serverda javoblar bilan qayta hisoblanmaydi. Foydalanuvchi o‘z practice natijasini API orqali soxtalashtirishi mumkin. Leaderboard endi bu jadvaldan ball olmaydi, ammo practice natijasi serverda to‘liq ishonchli emas. To‘liq tuzatish uchun Reading javob kalitlarini private server jadvaliga ko‘chirib, client javoblarini serverda baholash kerak.
+4. **Grammar score ham to‘liq serverda qayta hisoblanmaydi.** DB endi 80% dan past natijani qabul qilmaydi, lekin client 100 yuborganini server savollarga berilgan javoblar bilan mustaqil tekshirmaydi. Buning uchun Grammar answer key’larini client bundle’dan ajratib, serverda baholash kerak.
+5. **IELTS General Training v61 Reading evidence** — 40 savol uchun passage dalillari kiritilmagan.
+6. **Vocabulary kontent hajmi** — 1 057 so‘z va 34 phrase. Oldingi maqsaddagi 20 000 so‘z va 1 000 phrase hajmiga hali yetmagan. Bu kod xatosi emas, kontent tugallanmagan.
+7. **Telegram self-service linking** — bazada 3 ta Telegram chat bog‘langan, ammo ilovada yangi foydalanuvchi o‘z chatini ulashi uchun self-service token/link interfeysi yo‘q. Webhook allaqachon saqlangan chat ID’ni tasdiqlaydi, lekin o‘zi yangi chat ID yaratmaydi.
+8. **Messenger audio/video qo‘ng‘iroqlari** — UI’da o‘chirilgan; WebRTC media server sozlanmagan. Bu hozircha ishlamaydigan, lekin foydalanuvchiga disabled holatda ko‘rsatilgan imkoniyat.
+9. **Real qurilma E2E sinovi** — Android’da mikrofon yozuvi/yuklanishi, kechiktirilgan Speaking, TTS, AI baholash, natija saqlanishi va sertifikatni oxirigacha haqiqiy foydalanuvchi oqimida sinash qolgan. Build muvaffaqiyati bu sinov o‘rnini bosmaydi.
 
 ## 4. Supabase advisor ogohlantirishlari — defect deb noto‘g‘ri hisoblanmasin
 
