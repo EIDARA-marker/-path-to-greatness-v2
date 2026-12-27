@@ -16,7 +16,7 @@ async function ensureProfile(userId:string){
   return;
  }
  if(!data.username?.trim()){
-  const {error:updateError}=await client.from("profiles").update({username:fallbackUsername}).eq("id",userId).is("username",null);
+  const {error:updateError}=await client.from("profiles").update({username:fallbackUsername}).eq("id",userId).or("username.is.null,username.eq.");
   if(updateError)throw updateError;
  }
 }
