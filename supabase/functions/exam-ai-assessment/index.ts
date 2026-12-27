@@ -112,7 +112,7 @@ function scoreFromAnswer(answer: string, track: string, stage: string, questionS
 
   if (stage === "speaking" && questionSetVersion >= 51) {
     const values = [1,2,3,4].map(n => {
-      const m = answer.match(new RegExp("LVLUP_S" + n + "\s*:\s*(\d+)", "i"));
+      const m = answer.match(new RegExp("LVLUP_S" + n + "\\s*:\\s*(\\d+)", "i"));
       return m ? Number(m[1]) : NaN;
     });
     const maxima = [5,5,5,6];
