@@ -97,44 +97,6 @@ export default function FullExam({onBack}:{onBack?:()=>void}){
  };
 
 
- useEffect(()=>{
-  if(stage!=="speaking"||session?.track!=="IELTS"||(speakingPart2Phase!=="prep"&&speakingPart2Phase!=="answer"))return;
-  const timer=setInterval(()=>setSpeakingPart2Seconds(value=>Math.max(0,value-1)),1000);
-  return ()=>clearInterval(timer);
- },[stage,session?.id,session?.track,speakingPart2Phase]);
-
- useEffect(()=>{
-  if((speakingPart2Phase!=="prep"&&speakingPart2Phase!=="answer")||speakingPart2Seconds!==0||!session||stage!=="speaking")return;
-  const question=stageQuestions.find(q=>q.part_number===2);
-  if(question)void requestSpeakingTimer(session.id,session.track,question.id,"sync");
- },[speakingPart2Phase,speakingPart2Seconds,session?.id,session?.track,stage,stageQuestions]);
-
- useEffect(()=>{
-  if(stage!=="speaking"||session?.track!=="CEFR_MULTILEVEL")return;
-  const timer=setInterval(()=>setCefrSpeakingTimers(previous=>{
-   let changed=false;const next={...previous};
-   Object.entries(previous).forEach(([id,value])=>{
-    if(value.phase!=="prep"&&value.phase!=="answer")return;
-    changed=true;
-    next[id]={...value,seconds:Math.max(0,value.seconds-1)};
-   });
-   return changed?next:previous;
-  }),1000);
-  return ()=>clearInterval(timer);
- },[stage,session?.id,session?.track]);
-
- useEffect(()=>{
-  if(stage!=="speaking"||session?.track!=="CEFR_MULTILEVEL")return;
-  Object.entries(cefrSpeakingTimers).forEach(([id,value])=>{
-   if((value.phase==="prep"||value.phase==="answer")&&value.seconds===0)void requestSpeakingTimer(session.id,session.track,id,"sync");
-  });
- },[stage,session?.id,session?.track,cefrSpeakingTimers]);
-
- useEffect(()=>{
-  if(!recordingQuestionId)return;
-  const question=stageQuestions.find(q=>q.id===recordingQuestionId);
-  if(session?.track==="IELTS"&&question?.part_number===2&&speakingPart2Phase==="done")stopRecording();
-  if(session?.track==="CEFR_MULTILEVEL"&&cefrSpeakingTimers[recordingQuestionId]?.phase==="done")stopRecording();
  },[recordingQuestionId,session?.track,speakingPart2Phase,cefrSpeakingTimers,stageQuestions]);
 
  const loadSession=useCallback(async(id:string)=>{
