@@ -7,18 +7,24 @@ const client=supabaseClient;
 const REF_KEY="ptg-invite-code";
 async function ensureProfile(userId:string){
  if(!client)return;
- const {data,error}=await client.from("profiles").select("id").eq("id",userId).maybeSingle();
+ const {data,error}=await client.from("profiles").select("id,username").eq("id",userId).maybeSingle();
  if(error)throw error;
+ const fallbackUsername="learner_"+userId.replace(/-/g,"").slice(0,12);
  if(!data){
-  const {error:insertError}=await client.from("profiles").insert({id:userId,username:"learner_"+userId.replace(/-/g,"").slice(0,12),display_name:"Learner"});
+  const {error:insertError}=await client.from("profiles").insert({id:userId,username:fallbackUsername,display_name:"Learner"});
   if(insertError)throw insertError;
+  return;
+ }
+ if(!data.username?.trim()){
+  const {error:updateError}=await client.from("profiles").update({username:fallbackUsername}).eq("id",userId).is("username",null);
+  if(updateError)throw updateError;
  }
 }
 async function applyStoredReferral(){
  if(!client)return "";
- const code=localStorage.getItem(REF_KEY);
- if(!code)return "";
  try{
+  const code=localStorage.getItem(REF_KEY);
+  if(!code)return "";
   const {data,error}=await client.rpc("ptg_apply_referral",{p_code:code});
   if(error)throw error;
   localStorage.removeItem(REF_KEY);
