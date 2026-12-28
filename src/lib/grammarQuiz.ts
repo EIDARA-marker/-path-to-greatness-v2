@@ -183,12 +183,27 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
   examples.forEach((example, index) => {
     const en = clean(example.en);
     const uz = clean(example.uz);
+    const englishDistractors = allExamples.map((item) => clean(item.en)).filter(Boolean);
     add(makeQuestion(
       `“${uz}” mazmunini ifodalovchi to‘g‘ri inglizcha gap qaysi?`,
       en,
-      allExamples.map((item) => clean(item.en)).filter(Boolean),
+      englishDistractors,
       `“${en}” — “${uz}”. Ushbu misol “${title}” qoidasini ko‘rsatadi.`,
       `${topic.id}:meaning-check:${index}`,
+    ));
+    add(makeQuestion(
+      `Quyidagi o‘zbekcha gapga mos inglizcha variantni tanlang: “${uz}”.`,
+      en,
+      englishDistractors,
+      `“${uz}” mazmunini “${en}” ifodalaydi.`,
+      `${topic.id}:translation-check:${index}`,
+    ));
+    add(makeQuestion(
+      `“${uz}” mazmuni qaysi inglizcha gapda to‘g‘ri berilgan?`,
+      en,
+      englishDistractors,
+      `To‘g‘ri variant: “${en}”.`,
+      `${topic.id}:meaning-choice:${index}`,
     ));
   });
 
