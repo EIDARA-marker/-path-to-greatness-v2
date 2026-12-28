@@ -40,7 +40,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Be (am/is/are)?",
+          "question": "Choose the sentence with the correct form of be for she.",
           "options": [
             "She am happy.",
             "She be happy.",
@@ -250,7 +250,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Subject pronouns?",
+          "question": "Choose the sentence that uses a subject pronoun correctly.",
           "options": [
             "Me am tired.",
             "I am tired.",
@@ -460,7 +460,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Object pronouns?",
+          "question": "Choose the sentence that uses the correct object pronoun.",
           "options": [
             "She called my.",
             "She called mine.",
@@ -670,7 +670,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Possessive adjectives?",
+          "question": "Choose the sentence with the possessive adjective in the correct position.",
           "options": [
             "She is me friend.",
             "She is mine friend.",
@@ -880,7 +880,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Possessive pronouns?",
+          "question": "Choose the sentence that uses a possessive pronoun correctly.",
           "options": [
             "This bag is hers.",
             "This is hers bag.",
@@ -1102,7 +1102,7 @@
           "question": "Choose the phrase that follows the rule for A1: Articles a/an.",
           "options": [
             "an university",
-            "an European university",
+            "the university (first mention)",
             "an book",
             "a university"
           ]
@@ -1354,7 +1354,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for The definite article?",
+          "question": "Choose the sentence that uses the definite article correctly with a lake name.",
           "options": [
             "The Lake Baikal is deep.",
             "An Lake Baikal is deep.",
@@ -1528,7 +1528,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Singular and plural nouns?",
+          "question": "Choose the sentence with the correct plural noun and verb agreement.",
           "options": [
             "There are three apple.",
             "There are three apples.",
@@ -1584,7 +1584,7 @@
         {
           "question": "Complete: Two ___ are waiting outside.",
           "options": [
-            "person's",
+            "persons only",
             "person",
             "peoples",
             "people"
@@ -1783,7 +1783,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for This/that/these/those?",
+          "question": "Choose the sentence with the correct demonstrative and verb agreement.",
           "options": [
             "This are my keys.",
             "These are my keys.",
@@ -1975,7 +1975,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for There is/there are?",
+          "question": "Choose the sentence with the correct there is/there are form.",
           "options": [
             "There have some water.",
             "There are some water.",
@@ -2135,7 +2135,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Which sentence correctly applies the rule for Have got?",
+          "question": "Choose the sentence with the correct have got form for she.",
           "options": [
             "She has got a dog.",
             "She is got a dog.",
@@ -2349,7 +2349,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Which sentence correctly applies the rule for Present simple affirmative?",
+          "question": "Choose the sentence with the correct present simple affirmative form.",
           "options": [
             "He does plays tennis.",
             "He plays tennis.",
@@ -2412,12 +2412,12 @@
           ]
         },
         {
-          "question": "My cousin ___ three languages.",
+          "question": "Water ___ at 100°C.",
           "options": [
-            "speak",
-            "speaks",
-            "speaking",
-            "is speak"
+            "boil",
+            "boils",
+            "is boil",
+            "boiling"
           ]
         },
         {
@@ -3009,7 +3009,7 @@
           ]
         },
         {
-          "question": "Which question asks about her preferences?",
+          "question": "Which question correctly follows A1: Wh- questions?",
           "options": [
             "What is she like? (intended: what does she like)",
             "What does she like?",
@@ -3036,7 +3036,7 @@
           ]
         },
         {
-          "question": "___ did you meet at the station?",
+          "question": "___ is your English teacher?",
           "options": [
             "Why",
             "Where",
@@ -3268,12 +3268,12 @@
           ]
         },
         {
-          "question": "Which question correctly uses 'be' with a singular subject?",
+          "question": "Choose the correct yes/no question.",
           "options": [
-            "Are your sister at home?",
-            "Is your sister at home?",
-            "Does your sister at home?",
-            "Do your sister at home?"
+            "Do you are ready?",
+            "Are you ready?",
+            "Is you ready?",
+            "You are ready?"
           ]
         },
         {
@@ -3367,7 +3367,7 @@
           ]
         },
         {
-          "question": "___ the shop open its doors at 9 a.m. on Sundays?",
+          "question": "___ the shop open on Sundays?",
           "options": [
             "Has",
             "Does",
@@ -3633,7 +3633,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Which sentence correctly applies the rule for Can for ability and permission?",
+          "question": "Choose the sentence that uses can correctly to express ability.",
           "options": [
             "He can swim.",
             "He cans swim.",
@@ -3847,7 +3847,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Which sentence correctly applies the rule for Like/love/hate + noun or -ing?",
+          "question": "Choose the sentence that uses like followed by a gerund correctly.",
           "options": [
             "I like read books.",
             "I liking read books.",
@@ -4088,7 +4088,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Adverbs of frequency?",
+          "question": "Choose the sentence with the correct adverb placement and present simple form.",
           "options": [
             "He is never drink coffee.",
             "He never drinks coffee.",
@@ -4775,7 +4775,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Countable and uncountable nouns?",
+          "question": "Choose the sentence that uses an uncountable noun correctly.",
           "options": [
             "I need informations.",
             "I need an information.",
@@ -4998,7 +4998,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Some/any?",
+          "question": "Choose the affirmative sentence that uses some correctly.",
           "options": [
             "I have any homework.",
             "I have a homework.",
@@ -5363,7 +5363,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Basic adjectives and word order?",
+          "question": "Choose the sentence with the adjective in the correct position before the noun.",
           "options": [
             "She has a bag blue.",
             "She has blues bag.",
@@ -5568,7 +5568,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Present continuous?",
+          "question": "Choose the sentence with the correct present continuous structure.",
           "options": [
             "They playing football.",
             "They are play football.",
@@ -5809,7 +5809,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Present simple vs present continuous?",
+          "question": "Choose the sentence describing a temporary situation happening this week.",
           "options": [
             "He is working from home this week.",
             "He work from home this week.",
@@ -6158,7 +6158,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Past simple regular verbs?",
+          "question": "Choose the sentence using a regular verb in the past simple.",
           "options": [
             "He arrived yesterday.",
             "He arrive yesterday.",
@@ -6237,7 +6237,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Past simple irregular verbs?",
+          "question": "Choose the sentence with the correct negative past simple form.",
           "options": [
             "He didn't go out.",
             "He didn't went out.",
@@ -6638,7 +6638,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Past continuous?",
+          "question": "Choose the sentence with the correct past continuous structure.",
           "options": [
             "They were playing.",
             "They was playing.",
@@ -6861,7 +6861,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Past simple vs past continuous?",
+          "question": "Choose the sentence using past continuous for an ongoing action interrupted by a past simple event.",
           "options": [
             "I cooked when he was arriving.",
             "I was cooking when he arrived.",
@@ -7932,7 +7932,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Superlatives?",
+          "question": "Choose the sentence that uses a superlative adjective correctly.",
           "options": [
             "He is the most tall in class.",
             "He is more tall in class.",
@@ -8352,7 +8352,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Must/mustn't?",
+          "question": "Choose the sentence with the correct form of must.",
           "options": [
             "She must go.",
             "She musts go.",
@@ -8880,7 +8880,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Should/shouldn't?",
+          "question": "Choose the sentence using should followed by the base form of a verb.",
           "options": [
             "They should practising more.",
             "They should practises more.",
@@ -9402,7 +9402,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Gerund and infinitive basics?",
+          "question": "Choose the sentence using a gerund after avoid.",
           "options": [
             "She avoids drive.",
             "She avoid drive.",
@@ -9603,7 +9603,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Object + infinitive?",
+          "question": "Choose the correct object + to-infinitive construction.",
           "options": [
             "I expect he to arrive.",
             "I expect him arrive.",
@@ -10023,7 +10023,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for First conditional?",
+          "question": "Choose the first conditional sentence with a present simple if-clause.",
           "options": [
             "If it will snow, we will stay in.",
             "If it snow, we stayed in.",
@@ -10443,7 +10443,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Relative clauses with who/which/that?",
+          "question": "Choose the sentence using who correctly for a person.",
           "options": [
             "The girl which sings",
             "The girl where sings",
@@ -10788,7 +10788,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Adverbs of manner?",
+          "question": "Choose the sentence with the adverb of manner in the correct position.",
           "options": [
             "She carefully driver.",
             "She drives carefully.",
@@ -11073,7 +11073,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Present perfect vs past simple?",
+          "question": "Choose the sentence using the past simple with a finished past-time expression.",
           "options": [
             "I have buy it last week.",
             "I buy it last week.",
@@ -11337,7 +11337,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Present perfect with ever/never?",
+          "question": "Choose the present perfect question that uses ever correctly.",
           "options": [
             "Have ever you eaten mango?",
             "Have you never eat mango?",
@@ -11703,7 +11703,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Present perfect continuous?",
+          "question": "Choose the sentence with the correct present perfect continuous form.",
           "options": [
             "I have been work since 9.",
             "I has been working since 9.",
@@ -12459,7 +12459,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Would for past habits?",
+          "question": "Choose the sentence using would + base verb to describe a past habit.",
           "options": [
             "Every night, Dad would reads us a story.",
             "Every night, Dad would to read us a story.",
@@ -13597,7 +13597,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Present perfect passive?",
+          "question": "Choose the sentence with the correct present perfect passive structure.",
           "options": [
             "The room has cleaned.",
             "The room have been cleaned.",
@@ -14227,7 +14227,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Reported commands?",
+          "question": "Choose the reported command with the correct object + to-infinitive pattern.",
           "options": [
             "She asked that I to wait.",
             "She asked me to wait.",
@@ -14791,7 +14791,7 @@
           ]
         },
         {
-          "question": "My cousin, ___ lives in London, is coming tomorrow.",
+          "question": "My cousin, ___ I haven't seen for years, is coming tomorrow.",
           "options": [
             "that",
             "whose",
@@ -17074,7 +17074,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for If only?",
+          "question": "Choose the sentence expressing a present wish with if only.",
           "options": [
             "If only I will knew the answer now.",
             "If only I knew the answer now.",
@@ -17512,7 +17512,7 @@
           ]
         },
         {
-          "question": "Which sentence correctly applies the rule for Causative have/get?",
+          "question": "Choose the correct causative structure with get + object + past participle.",
           "options": [
             "She got her hair cutting yesterday.",
             "She got cut her hair yesterday.",
@@ -19531,7 +19531,7 @@
           ]
         },
         {
-          "question": "He ___ be the manager; he is wearing the manager's badge and the staff are asking him to make decisions.",
+          "question": "He ___ be the manager; I recognise him.",
           "options": [
             "wouldn't",
             "can't",
@@ -19549,7 +19549,7 @@
           ]
         },
         {
-          "question": "She ___ have forgotten the appointment; she is already waiting outside the room.",
+          "question": "She ___ have forgotten; she wrote it down.",
           "options": [
             "can't",
             "might",
@@ -19594,7 +19594,7 @@
           ]
         },
         {
-          "question": "They ___ have taken the earlier train; I saw them at home when it departed.",
+          "question": "They ___ have taken the earlier train; I saw them later.",
           "options": [
             "needn't",
             "must",
@@ -19612,7 +19612,7 @@
           ]
         },
         {
-          "question": "The museum ___ be open; its website says it may close on public holidays.",
+          "question": "The museum ___ be open; it is a public holiday.",
           "options": [
             "may not",
             "can't have",
@@ -19621,7 +19621,7 @@
           ]
         },
         {
-          "question": "She ___ have been waiting long; she arrived only a minute ago.",
+          "question": "She ___ have been waiting long; her train arrived five minutes ago.",
           "options": [
             "might",
             "can't",
@@ -20380,12 +20380,12 @@
           ]
         },
         {
-          "question": "___ the instructions were clear, several people still made mistakes.",
+          "question": "Although the instructions were clear, ___ people made mistakes.",
           "options": [
-            "Although",
-            "Despite",
-            "Nevertheless",
-            "Because"
+            "several",
+            "even though",
+            "despite",
+            "whereas"
           ]
         },
         {
