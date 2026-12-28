@@ -55,7 +55,7 @@ for (const topic of topics) {
       if (Object.prototype.hasOwnProperty.call(question, "explanationUz")) errors.push(`${q}: answer explanation must remain server-side.`);
       if (questionSet.has(question.question)) errors.push(`${q}: duplicate question within topic.`);
       questionSet.add(question.question);
-      const normalizedQuestion = question.question?.trim().toLowerCase().replace(/\\s+/g, " ");
+      const normalizedQuestion = question.question?.trim().toLowerCase().replace(/\s+/g, " ");
       if (normalizedQuestion && globalQuestionSet.has(normalizedQuestion)) errors.push(`${q}: duplicate question across the curriculum.`);
       if (normalizedQuestion) globalQuestionSet.add(normalizedQuestion);
     });
