@@ -5,6 +5,12 @@ export type GrammarQuizQuestion = {
   explanationUz: string;
 };
 
+export type GrammarTestQuestion = {
+  question: string;
+  options: string[];
+  explanationUz: string;
+};
+
 type GrammarExample = { en?: string; uz?: string };
 type GrammarTopic = {
   id?: number | string;
@@ -14,7 +20,7 @@ type GrammarTopic = {
   structure?: string;
   whenToUse?: string;
   examples?: GrammarExample[];
-  quiz?: GrammarQuizQuestion[];
+  quiz?: GrammarTestQuestion[];
   commonMistakes?: string[];
 };
 
@@ -53,6 +59,21 @@ function makeQuestion(
   return { question, options, answer, explanationUz };
 }
 
+export function buildGrammarTestQuiz(topics: GrammarTopic[], topicIndex: number): GrammarTestQuestion[] {
+  const topic = topics[topicIndex];
+  if (!topic || !Array.isArray(topic.quiz)) return [];
+  const questions = topic.quiz.map((item) => ({
+    question: clean(item.question),
+    options: unique(item.options ?? []),
+    explanationUz: clean(item.explanationUz),
+  }));
+  if (
+    questions.length !== 20 ||
+    questions.some((item) => !item.question || item.options.length !== 4 || !item.explanationUz)
+  ) return [];
+  return questions;
+}
+
 export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): GrammarQuizQuestion[] {
   const topic = topics[topicIndex];
   if (!topic) return [];
@@ -79,18 +100,6 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
     seen.add(question);
     quiz.push({ question, options, answer, explanationUz });
   };
-
-  for (const item of topic.quiz ?? []) {
-    if (quiz.length >= 20) break;
-    const question = clean(item.question);
-    const answer = clean(item.answer);
-    const options = unique(item.options ?? []);
-    if (question && answer && options.length === 4 && options.includes(answer)) {
-      // Authored option order is deliberately preserved: each 20-question
-      // topic is balanced at five correct answers in each A–D position.
-      add({ question, options, answer, explanationUz: clean(item.explanationUz) });
-    }
-  }
 
   examples.forEach((example, index) => {
     const en = clean(example.en);
@@ -169,18 +178,32 @@ export function buildGrammarQuiz(topics: GrammarTopic[], topicIndex: number): Gr
     ));
   }
 
-  // Build a balanced practice set from verified lesson material. Keep authored
-  // questions first, then add distinct evidence-based checks. Do not invent
-  // grammatical transformations when the lesson has not supplied the needed rule.
+  // Practice questions are generated from lesson examples and explanations.
+  // The separate test bank contains no client-side answer keys.
   examples.forEach((example, index) => {
     const en = clean(example.en);
     const uz = clean(example.uz);
+    const englishDistractors = allExamples.map((item) => clean(item.en)).filter(Boolean);
     add(makeQuestion(
       `“${uz}” mazmunini ifodalovchi to‘g‘ri inglizcha gap qaysi?`,
       en,
-      allExamples.map((item) => clean(item.en)).filter(Boolean),
+      englishDistractors,
       `“${en}” — “${uz}”. Ushbu misol “${title}” qoidasini ko‘rsatadi.`,
       `${topic.id}:meaning-check:${index}`,
+    ));
+    add(makeQuestion(
+      `Quyidagi o‘zbekcha gapga mos inglizcha variantni tanlang: “${uz}”.`,
+      en,
+      englishDistractors,
+      `“${uz}” mazmunini “${en}” ifodalaydi.`,
+      `${topic.id}:translation-check:${index}`,
+    ));
+    add(makeQuestion(
+      `“${uz}” mazmuni qaysi inglizcha gapda to‘g‘ri berilgan?`,
+      en,
+      englishDistractors,
+      `To‘g‘ri variant: “${en}”.`,
+      `${topic.id}:meaning-choice:${index}`,
     ));
   });
 

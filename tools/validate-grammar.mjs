@@ -46,12 +46,10 @@ for (const topic of topics) {
     errors.push(`${label}: expected exactly 20 authored quiz questions, found ${Array.isArray(topic.quiz) ? topic.quiz.length : 0}.`);
   } else {
     const questionSet = new Set();
-    const answerPositions = [0, 0, 0, 0];
     topic.quiz.forEach((question, index) => {
       const q = `${label}, quiz ${index + 1}`;
       if (!question.question?.trim()) errors.push(`${q}: question text is missing.`);
       if (!Array.isArray(question.options) || question.options.length !== 4 || new Set(question.options).size !== 4) errors.push(`${q}: exactly four unique answer options are required.`);
-      if (!question.options?.includes(question.answer)) errors.push(`${q}: answer is not present in options.`);
       if (!question.explanationUz?.trim()) errors.push(`${q}: Uzbek answer explanation is missing.`);
       if (genericExplanationPattern.test(question.explanationUz ?? "")) errors.push(`${q}: explanation is too generic; explain the rule and why this answer fits.`);
       if (questionSet.has(question.question)) errors.push(`${q}: duplicate question within topic.`);
@@ -59,17 +57,56 @@ for (const topic of topics) {
       const normalizedQuestion = question.question?.trim().toLowerCase().replace(/\s+/g, " ");
       if (normalizedQuestion && globalQuestionSet.has(normalizedQuestion)) errors.push(`${q}: duplicate question across the curriculum.`);
       if (normalizedQuestion) globalQuestionSet.add(normalizedQuestion);
-      const answerIndex = Array.isArray(question.options) ? question.options.indexOf(question.answer) : -1;
-      if (answerIndex >= 0) answerPositions[answerIndex] += 1;
     });
-    if (answerPositions.some((count) => count !== 5)) {
-      errors.push(`${label}: answer positions must be balanced at 5 per option (A–D); found ${answerPositions.join("/")}.`);
-    }
   }
 }
 
 for (const level of levels) {
   if (!topics.some((topic) => topic.level === level)) errors.push(`No grammar topics found for ${level}.`);
+}
+
+// Keep the private server answer keys aligned with the exact 20 authored questions.
+const answerKeyMigration = path.resolve("supabase/migrations/20261228190000_grammar_server_scoring.sql");
+const answerKeySql = fs.readFileSync(answerKeyMigration, "utf8");
+const answerKeyPattern = /\((\d+), '((?:[^']|'')*)', '((?:[^']|'')*)'::jsonb\)/g;
+const answerKeys = new Map();
+for (const match of answerKeySql.matchAll(answerKeyPattern)) {
+  const sourceId = Number(match[1]);
+  const title = match[2].replace(/''/g, "'");
+  const jsonText = match[3].replace(/''/g, "'");
+  let acceptedAnswers;
+  try {
+    acceptedAnswers = JSON.parse(jsonText);
+  } catch {
+    errors.push(`Grammar answer key ${sourceId}: invalid JSON.`);
+    continue;
+  }
+  if (answerKeys.has(sourceId)) errors.push(`Grammar answer key ${sourceId}: duplicate source ID.`);
+  answerKeys.set(sourceId, { title, acceptedAnswers });
+}
+
+if (answerKeys.size !== topics.length) {
+  errors.push(`Expected ${topics.length} private Grammar answer keys, found ${answerKeys.size}.`);
+}
+for (const topic of topics) {
+  const key = answerKeys.get(Number(topic.id));
+  if (!key) {
+    errors.push(`${topic.title}: private server answer key is missing.`);
+    continue;
+  }
+  if (key.title !== topic.title) {
+    errors.push(`${topic.title}: private answer key title does not match source ID ${topic.id}.`);
+  }
+  if (!Array.isArray(key.acceptedAnswers) || key.acceptedAnswers.length !== 20) {
+    errors.push(`${topic.title}: private answer key must contain exactly 20 answers.`);
+    continue;
+  }
+  if (key.acceptedAnswers.some((answer) => typeof answer !== "string" || !answer.trim())) {
+    errors.push(`${topic.title}: private answer key contains an empty or invalid answer.`);
+  }
+  if (topic.quiz?.some((question) => Object.hasOwn(question, "answer"))) {
+    errors.push(`${topic.title}: private answer key leaked into public Grammar data.`);
+  }
 }
 
 if (errors.length) {
@@ -81,4 +118,5 @@ if (errors.length) {
 const distribution = Object.fromEntries(levels.map((level) => [level, topics.filter((topic) => topic.level === level).length]));
 console.log(`Grammar validation passed: ${topics.length} complete lessons across A1–C2.`);
 console.log(`CEFR distribution: ${Object.entries(distribution).map(([level, count]) => `${level} ${count}`).join(", ")}.`);
-console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bilingual examples, common mistakes, and exactly 20 valid authored questions.");
+console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bilingual examples, common mistakes, and exactly 20 answer-free test questions.");
+console.log("All private server answer keys are present and are not exposed in the public Grammar curriculum.");
