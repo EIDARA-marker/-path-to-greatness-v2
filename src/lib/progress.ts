@@ -136,6 +136,51 @@ export async function submitReadingAttempt(
   return data as ReadingAttemptResult;
 }
 
+
+export type GrammarAttemptResult = {
+  success: true;
+  topic_id: number;
+  passed: boolean;
+  score: { correct: number; total: 20; percent: number };
+  details: Array<{ question_index: number; correct: boolean; correct_answer: string }>;
+};
+
+export async function submitGrammarAttempt(
+  topicId: number,
+  answers: Record<number, string>,
+): Promise<GrammarAttemptResult> {
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
+  if (!Number.isSafeInteger(topicId) || topicId <= 0) throw new Error("Grammar mavzu ID raqami noto‘g‘ri.");
+  const cleanAnswers: Record<string, string> = {};
+  for (let index = 0; index < 20; index += 1) {
+    const value = answers[index];
+    if (typeof value !== "string" || value.length > 500) {
+      throw new Error("20 ta javobning barchasi to‘liq bo‘lishi kerak.");
+    }
+    cleanAnswers[String(index)] = value;
+  }
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError) throw userError;
+  if (!user) throw new Error("Grammar natijasini tekshirish uchun tizimga kiring.");
+  const { data, error } = await supabaseClient.functions.invoke("grammar-score-submit", {
+    body: { topic_id: topicId, answers: cleanAnswers },
+  });
+  if (error) throw error;
+  if (
+    data?.success !== true ||
+    data?.topic_id !== topicId ||
+    typeof data?.passed !== "boolean" ||
+    !Number.isInteger(data?.score?.correct) ||
+    data?.score?.total !== 20 ||
+    !Number.isInteger(data?.score?.percent) ||
+    !Array.isArray(data?.details) ||
+    data.details.length !== 20
+  ) {
+    throw new Error("Grammar server noto‘g‘ri natija qaytardi.");
+  }
+  return data as GrammarAttemptResult;
+}
+
 export async function saveWritingSubmission(taskId: number, responseText: string): Promise<number> {
   if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
