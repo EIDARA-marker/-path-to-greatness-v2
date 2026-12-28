@@ -85,14 +85,6 @@ for (const match of answerKeySql.matchAll(answerKeyPattern)) {
   answerKeys.set(sourceId, { title, acceptedAnswers });
 }
 
-const normalizeAnswer = (value) => String(value ?? "")
-  .toLowerCase()
-  .replace(/\bnot given\b/g, "no information")
-  .replace(/[’‘ʻ\x60´']/g, "'")
-  .replace(/[.,!?;:()\[\]]/g, "")
-  .replace(/\s+/g, " ")
-  .trim();
-
 if (answerKeys.size !== topics.length) {
   errors.push(`Expected ${topics.length} private Grammar answer keys, found ${answerKeys.size}.`);
 }
@@ -110,10 +102,10 @@ for (const topic of topics) {
     continue;
   }
   if (key.acceptedAnswers.some((answer) => typeof answer !== "string" || !answer.trim())) {
-    errors.push(\`${topic.title}: private answer key contains an empty or invalid answer.\`);
+    errors.push(`${topic.title}: private answer key contains an empty or invalid answer.`);
   }
   if (topic.quiz?.some((question) => Object.hasOwn(question, "answer"))) {
-    errors.push(\`${topic.title}: private answer key leaked into public Grammar data.\`);
+    errors.push(`${topic.title}: private answer key leaked into public Grammar data.`);
   }
 }
 
