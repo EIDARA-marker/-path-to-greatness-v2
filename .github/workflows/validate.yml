@@ -18,6 +18,12 @@ jobs:
         run: npm install
       - name: Type-check and build
         run: npm run build
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check Grammar server function
+        run: deno check supabase/functions/grammar-score-submit/index.ts
       - name: Validate all Reading banks and exam formats
         run: npm run validate:reading
       - name: Validate complete Grammar curriculum
