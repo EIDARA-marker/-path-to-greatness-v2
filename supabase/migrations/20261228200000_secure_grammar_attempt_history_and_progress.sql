@@ -121,7 +121,7 @@ begin
 
   return jsonb_build_object(
     'attempt_id', v_attempt_id,
-    'passed', v_passed or v_progress.status = 'completed',
+    'passed', v_passed,
     'progress_status', v_progress.status,
     'best_score', v_progress.score,
     'completed_at', v_progress.completed_at
