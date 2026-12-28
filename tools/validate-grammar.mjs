@@ -72,6 +72,57 @@ for (const level of levels) {
   if (!topics.some((topic) => topic.level === level)) errors.push(`No grammar topics found for ${level}.`);
 }
 
+// Keep the private server answer keys aligned with the exact 20 authored questions.
+const answerKeyMigration = path.resolve("supabase/migrations/20261228190000_grammar_server_scoring.sql");
+const answerKeySql = fs.readFileSync(answerKeyMigration, "utf8");
+const answerKeyPattern = /\\((\\d+), '((?:[^']|'')*)', '((?:[^']|'')*)'::jsonb\\)/g;
+const answerKeys = new Map();
+for (const match of answerKeySql.matchAll(answerKeyPattern)) {
+  const sourceId = Number(match[1]);
+  const title = match[2].replace(/''/g, "'");
+  const jsonText = match[3].replace(/''/g, "'");
+  let acceptedAnswers;
+  try {
+    acceptedAnswers = JSON.parse(jsonText);
+  } catch {
+    errors.push(`Grammar answer key ${sourceId}: invalid JSON.`);
+    continue;
+  }
+  if (answerKeys.has(sourceId)) errors.push(`Grammar answer key ${sourceId}: duplicate source ID.`);
+  answerKeys.set(sourceId, { title, acceptedAnswers });
+}
+
+const normalizeAnswer = (value) => String(value ?? "")
+  .toLowerCase()
+  .replace(/\\bnot given\\b/g, "no information")
+  .replace(/[’‘ʻ\\x60´']/g, "'")
+  .replace(/[.,!?;:()\\[\\]]/g, "")
+  .replace(/\\s+/g, " ")
+  .trim();
+
+if (answerKeys.size !== topics.length) {
+  errors.push(`Expected ${topics.length} private Grammar answer keys, found ${answerKeys.size}.`);
+}
+for (const topic of topics) {
+  const key = answerKeys.get(Number(topic.id));
+  if (!key) {
+    errors.push(`${topic.title}: private server answer key is missing.`);
+    continue;
+  }
+  if (key.title !== topic.title) {
+    errors.push(`${topic.title}: private answer key title does not match source ID ${topic.id}.`);
+  }
+  if (!Array.isArray(key.acceptedAnswers) || key.acceptedAnswers.length !== 20) {
+    errors.push(`${topic.title}: private answer key must contain exactly 20 answers.`);
+    continue;
+  }
+  for (let index = 0; index < 20; index += 1) {
+    if (normalizeAnswer(key.acceptedAnswers[index]) !== normalizeAnswer(topic.quiz?.[index]?.answer)) {
+      errors.push(`${topic.title}: private answer key differs from authored answer ${index + 1}.`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Grammar validation failed with ${errors.length} issue(s):`);
   errors.forEach((error) => console.error(`- ${error}`));
