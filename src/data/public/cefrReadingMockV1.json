@@ -1,0 +1,554 @@
+{
+  "track": "CEFR Multilevel",
+  "version": 1,
+  "durationMin": 60,
+  "totalQuestions": 35,
+  "parts": [
+    {
+      "part": 1,
+      "level": "B1",
+      "title": "The Community Garden",
+      "passage": "A group of neighbours started a community garden last spring after asking the local council for permission. Volunteers meet Saturday morning and work for two hours. They grow vegetables, which are shared among families. Children visit to learn how plants grow from seeds. During dry weeks, the group uses rainwater collected from roofs of nearby buildings. A local shop supports the project by donating seeds.\n\nThe garden has separate beds for vegetables and herbs. Each bed is labelled with the plant name and the month it was sown, so new members can follow the plan. A weekly rota divides watering, weeding and compost duties. Families can join gardening sessions during school holidays, while residents share advice about growing plants in small spaces. The group hopes to add a seating area when enough money has been collected. The project has turned unused land into a place where neighbours work together.",
+      "questions": [
+        {
+          "q": "Gap 1: The neighbours asked the council for ______.",
+          "type": "short",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "q": "Gap 2: Volunteers meet every ______ morning.",
+          "type": "short",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "q": "Gap 3: The garden produces fresh ______.",
+          "type": "short",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "q": "Gap 4: Children learn how plants grow from ______.",
+          "type": "short",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "q": "Gap 5: The group collects ______ water.",
+          "type": "short",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
+        },
+        {
+          "q": "Gap 6: The local shop donates ______.",
+          "type": "short",
+          "choices": [],
+          "explanationUz": "Javob matndagi dalilga asoslanadi.",
+          "wordLimit": "ONE WORD"
+        }
+      ],
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
+    },
+    {
+      "part": 2,
+      "level": "B1",
+      "title": "Community notices: Local services",
+      "questions": [
+        {
+          "q": "Which statement matches text 1 (Riverside Library)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Kutubxonada kichik guruh bilan o‘qish uchun bepul xona bor."
+        },
+        {
+          "q": "Which statement matches text 2 (Green Steps)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Green Steps yangi boshlovchilar uchun sayr uyushtiradi va yengil yomg‘irda ham davom etadi."
+        },
+        {
+          "q": "Which statement matches text 3 (City Bikes)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Velosiped ta’miri boshlanishidan oldin taxminiy narx beriladi."
+        },
+        {
+          "q": "Which statement matches text 4 (Northwood Theatre)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Talabalar payshanba oqshomida ayrim spektakllarga chegirmali chipta olishi mumkin."
+        },
+        {
+          "q": "Which statement matches text 5 (Community Kitchen)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Kechki pazandachilik mashg‘ulotlarida retseptlar beriladi va allergiya haqida oldindan xabar qilish mumkin."
+        },
+        {
+          "q": "Which statement matches text 6 (Language Exchange)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Mahalliy ko‘ngillilar bilan ingliz va o‘zbek tillarini mashq qilish mumkin."
+        },
+        {
+          "q": "Which statement matches text 7 (Park Volunteers)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Har oy daraxt ekish ishlarida qatnashish mumkin."
+        },
+        {
+          "q": "Which statement matches text 8 (Music Room)?",
+          "type": "matching",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "explanationUz": "Asbobni sotib olishdan oldin bir hafta sinab ko‘rish mumkin."
+        }
+      ],
+      "optionsTitle": "Statements A–J · TWO statements are extra",
+      "options": [
+        {
+          "key": "A",
+          "text": "You need a quiet room for a small group to study after school."
+        },
+        {
+          "key": "B",
+          "text": "You want a beginner-friendly outdoor walk that can continue in light rain."
+        },
+        {
+          "key": "C",
+          "text": "You need a bicycle repaired and want an estimated cost before work begins."
+        },
+        {
+          "key": "D",
+          "text": "You are a student looking for a discounted ticket for a Thursday performance."
+        },
+        {
+          "key": "E",
+          "text": "You want an evening cooking class with recipes and advice about food allergies."
+        },
+        {
+          "key": "F",
+          "text": "You want to practise English and Uzbek with local volunteers."
+        },
+        {
+          "key": "G",
+          "text": "You would like to help plant trees as part of a regular monthly project."
+        },
+        {
+          "key": "H",
+          "text": "You want to try a musical instrument for a week before buying one."
+        },
+        {
+          "key": "I",
+          "text": "You need a large number of pages printed immediately without arranging it in advance."
+        },
+        {
+          "key": "J",
+          "text": "You are looking for a new bicycle to buy at a discounted price."
+        }
+      ],
+      "texts": [
+        {
+          "key": "1",
+          "title": "Riverside Library",
+          "body": "The library stays open until 8 pm on weekdays. Visitors can reserve a free study room online for up to ninety minutes. A computer area is available on the ground floor, where a limited number of pages can be printed. Large printing jobs must be arranged with staff in advance."
+        },
+        {
+          "key": "2",
+          "title": "Green Steps",
+          "body": "This weekend walking group welcomes beginners and follows a different route each month. Walks are usually three to five kilometres, and the leader checks that paths are suitable. The group continues in light rain but cancels if conditions make the route unsafe."
+        },
+        {
+          "key": "3",
+          "title": "City Bikes",
+          "body": "The workshop repairs bicycles while customers wait and keeps common replacement parts in stock. Specialist components can be ordered separately. Customers may leave a bicycle in the morning and collect it later; an estimated cost is provided before any work begins."
+        },
+        {
+          "key": "4",
+          "title": "Northwood Theatre",
+          "body": "Students can buy half-price tickets for selected performances on Thursday evenings. A valid student card must be shown when purchasing a ticket. The discount cannot be combined with other promotions and is not available for every seat."
+        },
+        {
+          "key": "5",
+          "title": "Community Kitchen",
+          "body": "Evening classes teach participants to prepare affordable meals, and all ingredients are included in the course fee. Everyone receives a printed collection of recipes after the session. People with food allergies should contact the organiser before booking."
+        },
+        {
+          "key": "6",
+          "title": "Language Exchange",
+          "body": "Local volunteers meet with learners every Tuesday to practise English and Uzbek in small groups. The sessions are informal, and participants can ask questions, exchange useful expressions and build confidence through conversation."
+        },
+        {
+          "key": "7",
+          "title": "Park Volunteers",
+          "body": "Volunteers help plant trees on the first Saturday of each month. Basic tools and gloves are provided, although participants are advised to bring gloves that fit them well. No previous gardening experience is required."
+        },
+        {
+          "key": "8",
+          "title": "Music Room",
+          "body": "Beginners can hire a musical instrument for one week before deciding whether to buy it. A deposit is required and returned when the instrument is brought back in good condition. Staff can explain how to care for each instrument."
+        }
+      ],
+      "passage": ""
+    },
+    {
+      "part": 3,
+      "level": "B2",
+      "title": "Why Cities Are Planting Trees",
+      "passage": "A. In many cities, trees were once treated as decoration. Recent research has changed that view. Trees are now discussed as part of essential urban infrastructure because they influence heat, water, air quality and public space. Their benefits are not limited to appearance, and planners increasingly include them in long-term development plans. Treating trees as infrastructure also means planning for their full life cycle rather than simply counting new plantings. A programme succeeds only when locations, species, maintenance and community needs are considered together.\n\nB. Leaves provide shade and release water vapour through a process known as transpiration. Together, these effects can lower temperatures around streets and buildings during hot weather. The difference matters where dark surfaces absorb heat and tall buildings limit air movement. A shaded pavement may be more comfortable for people walking or waiting for public transport, while trees near homes can reduce direct sunlight entering rooms. The cooling effect depends on tree size and health, water availability and street design. A young tree cannot provide the same shade as a mature one, so benefits increase over time.\n\nC. Trees can also slow rainwater as it reaches the ground. Leaves intercept some rainfall, while roots and surrounding soil help water soak into the earth. This can reduce the volume entering drains at the same moment, easing pressure during heavy storms. The effect is not a complete solution to flooding: soil type, rainfall and drainage conditions still matter. Cities therefore combine planting with other measures, such as permeable pavements and storage areas. When these systems are planned together, streets can manage sudden rainfall more effectively without relying on a single intervention.\n\nD. Choosing the right species is important because trees respond differently to urban conditions. Some need more space than narrow pavements provide, while others struggle with dry soil, polluted air or limited sunlight. Roots must be considered alongside underground pipes and building foundations; branches should not block street lights or visibility at road crossings. A species that grows well in a large park may be unsuitable beside a busy road. City teams often consult landscape specialists before selecting locations. The aim is not to choose the fastest-growing tree, but one likely to remain healthy in that particular place.\n\nE. Caring for young trees requires regular watering, protection and checks for damage. A planting programme can fail if maintenance is not included in its budget. During the first years, trees may need extra water in dry weather and support against strong winds. In streets with heavy traffic, barriers can prevent vehicles from damaging trunks. Residents can report broken branches or signs of disease, although treatment decisions should be made by trained staff. Councils also need to plan for replacement when a tree cannot survive. Counting new trees gives only a partial picture; survival and healthy growth are better measures of success.\n\nF. Residents are more likely to support a project when they help choose locations and understand how trees will be cared for. Some cities invite schools to monitor trees, while neighbourhood associations organise planting days or explain plans to nearby households. These activities create responsibility and make public spaces feel shared. Public consultation can reveal local concerns that may not appear in planning documents. A clear maintenance schedule also helps residents understand what will happen after planting day. Fairness matters too: areas with fewer parks may experience higher summer temperatures, yet have less space available for planting. Councils can use maps of shade, population and street design to identify where new trees could help most. The aim is a connected network that benefits different neighbourhoods, not just one attractive district.",
+      "questions": [
+        {
+          "q": "Paragraph A: choose the best heading.",
+          "type": "headings",
+          "choices": [
+            "Trees as part of city infrastructure",
+            "Cooling streets naturally",
+            "Managing rainwater",
+            "Selecting suitable species",
+            "Why long-term care matters",
+            "The value of resident involvement",
+            "A history of wooden buildings",
+            "The commercial value of parks"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Paragraph B: choose the best heading.",
+          "type": "headings",
+          "choices": [
+            "Trees as part of city infrastructure",
+            "Cooling streets naturally",
+            "Managing rainwater",
+            "Selecting suitable species",
+            "Why long-term care matters",
+            "The value of resident involvement",
+            "A history of wooden buildings",
+            "The commercial value of parks"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Paragraph C: choose the best heading.",
+          "type": "headings",
+          "choices": [
+            "Trees as part of city infrastructure",
+            "Cooling streets naturally",
+            "Managing rainwater",
+            "Selecting suitable species",
+            "Why long-term care matters",
+            "The value of resident involvement",
+            "A history of wooden buildings",
+            "The commercial value of parks"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Paragraph D: choose the best heading.",
+          "type": "headings",
+          "choices": [
+            "Trees as part of city infrastructure",
+            "Cooling streets naturally",
+            "Managing rainwater",
+            "Selecting suitable species",
+            "Why long-term care matters",
+            "The value of resident involvement",
+            "A history of wooden buildings",
+            "The commercial value of parks"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Paragraph E: choose the best heading.",
+          "type": "headings",
+          "choices": [
+            "Trees as part of city infrastructure",
+            "Cooling streets naturally",
+            "Managing rainwater",
+            "Selecting suitable species",
+            "Why long-term care matters",
+            "The value of resident involvement",
+            "A history of wooden buildings",
+            "The commercial value of parks"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Paragraph F: choose the best heading.",
+          "type": "headings",
+          "choices": [
+            "Trees as part of city infrastructure",
+            "Cooling streets naturally",
+            "Managing rainwater",
+            "Selecting suitable species",
+            "Why long-term care matters",
+            "The value of resident involvement",
+            "A history of wooden buildings",
+            "The commercial value of parks"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        }
+      ],
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
+    },
+    {
+      "part": 4,
+      "level": "B2",
+      "title": "The Cost of Convenience",
+      "passage": "Online delivery services have changed the way people buy food, books and household goods. A customer can compare products, read reviews and place an order without travelling to a shop. For people with limited mobility or busy schedules, this convenience can be valuable. Small businesses may also reach customers who would not normally visit their premises.\n\nHowever, the final price is not always obvious. Some services add delivery fees, service charges or small-order costs at the last stage of checkout. Customers may focus on the advertised price and overlook these additions. Restaurants, meanwhile, may receive less money from each order because platforms charge commission. Some businesses respond by offering collection discounts or developing their own ordering websites.\n\nThe environmental effect is also complicated. A delivery vehicle may replace several separate car journeys if it carries many orders along one route. On the other hand, individual deliveries can increase traffic when routes are poorly planned. Packaging creates another concern, particularly when meals are placed in several layers of disposable containers. Some companies have introduced reusable packaging, but this requires a reliable system for collecting and cleaning it.\n\nResearchers say that convenience should not be judged only by speed. They recommend considering the full cost, the working conditions of delivery staff, the effect on local businesses and the amount of waste produced. Customers can make more informed choices when services explain their charges clearly and provide realistic delivery times.\n\nThe experience of delivery workers is another part of the discussion. Drivers and cyclists may face pressure to complete many orders in a short period, especially during busy evenings. If an address is difficult to find or a customer does not answer the door, the delivery can take longer than expected. Some platforms provide route information and support, but the quality of these services differs. Clear instructions from customers can reduce confusion, although they cannot remove every delay.\n\nLocal shops have responded in different ways. Some use delivery platforms because they do not have enough staff to operate their own service. Others prefer telephone orders or collection because they want to keep a closer relationship with customers. A few shops work together to share a delivery vehicle, which may reduce costs if several orders are travelling in the same direction. These choices depend on the size of the business and the needs of the neighbourhood.\n\nCustomers can also compare the convenience of delivery with other options. A person who walks to a nearby shop may avoid a delivery charge and choose products directly. Someone who lives far from the centre may find delivery more practical, particularly when carrying heavy items. The most suitable option is therefore not identical for everyone.\n\nResearchers emphasise that better information can improve decisions. A checkout page should show the full price before payment, including any additional charges. Services should explain whether packaging can be reused and give a realistic arrival window. These changes do not solve every environmental or employment issue, but they make the service easier to evaluate.\n\nSome neighbourhoods have started to compare delivery services with local collection points. A shared collection locker can allow several customers to receive orders in one place, reducing the number of separate stops. However, lockers require space and may be inconvenient for people who cannot travel easily. Businesses also need to explain how orders are stored and what happens if a customer cannot collect an item. These examples show why a single solution rarely suits every street or customer. Local conditions, access and clear information remain important when services are planned. Clear communication can help customers plan around delivery delays.",
+      "questions": [
+        {
+          "q": "What is one benefit of online delivery mentioned in the passage?",
+          "type": "mcq",
+          "choices": [
+            "It removes all extra costs",
+            "It can help people with limited mobility",
+            "It guarantees lower prices",
+            "It prevents traffic"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Why may restaurants receive less money from platform orders?",
+          "type": "mcq",
+          "choices": [
+            "They pay commission",
+            "They use more electricity",
+            "They must close their dining rooms",
+            "They sell fewer products"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "What may reduce the number of separate car journeys?",
+          "type": "mcq",
+          "choices": [
+            "A single route carrying many orders",
+            "More individual deliveries",
+            "Larger packaging",
+            "Longer delivery times"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "What does the writer recommend considering besides speed?",
+          "type": "mcq",
+          "choices": [
+            "Only the product colour",
+            "The wider social and environmental costs",
+            "The number of online reviews",
+            "The age of the delivery vehicle"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "All delivery services show every extra charge before checkout.",
+          "type": "tfng",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "The passage says that every restaurant has created its own ordering website.",
+          "type": "tfng",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "Reusable packaging requires a system for collecting and cleaning it.",
+          "type": "tfng",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "The writer claims that online delivery always produces more pollution than shopping in person.",
+          "type": "tfng",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        },
+        {
+          "q": "The passage gives an exact percentage of restaurant commission fees.",
+          "type": "tfng",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "explanationUz": "Javob matndagi dalilga asoslanadi."
+        }
+      ],
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
+    },
+    {
+      "part": 5,
+      "level": "C1",
+      "title": "The Value of Deliberate Attention",
+      "passage": "In an environment engineered to reward rapid responses, sustained attention can appear inefficient. Yet complex tasks frequently demand the opposite: the willingness to remain with an unfamiliar problem long enough for its structure to emerge. This is not merely a matter of avoiding distraction. It involves selecting what deserves attention, tolerating uncertainty, and revising an initial interpretation when evidence contradicts it. The capacity to do so may be less visible than speed, but it is central to thoughtful decision-making.\n\nAttention is shaped by the environment in which a person works. Open offices, frequent messages and a constant stream of notifications can make it difficult to stay with one task. Some people respond by setting aside a period when they do not check messages. Others divide a large project into smaller stages and decide in advance what evidence they need. These approaches do not work equally well for everyone, but they make it easier to notice when attention has moved away from the main problem.\n\nSchools face a similar challenge. A lesson that moves quickly from one activity to another may keep students busy, yet it may leave little time to examine why an answer is correct. Teachers can encourage deeper attention by asking learners to explain their reasoning, compare different solutions and return to an idea after receiving feedback. The aim is not to make every task slow. It is to give important questions enough time for careful thought.\n\nDeliberate attention also involves recognising uncertainty. When information is incomplete, people may be tempted to accept the first explanation that seems reasonable. A more careful approach is to identify what is known, what remains unclear and what additional evidence would help. This can be especially important when decisions affect other people. In professional settings, teams may record assumptions and review them when new information becomes available.\n\nRest and recovery matter as well. Concentration is harder to maintain when people are tired or have no opportunity to pause. Short breaks can help someone return to a difficult task with a clearer view. The value of attention is therefore connected not only with personal discipline but also with the design of workplaces, classrooms and daily routines.\n\nThe same principle applies to workplaces. A team asked to solve a complicated problem may benefit from a quiet period in which members can read the evidence before discussing it. If discussion begins too early, the first confident suggestion can shape the whole conversation. Giving people time to write down separate interpretations can reveal disagreements that would otherwise remain hidden. It can also prevent a quick decision from being mistaken for a well-supported one.\n\nDigital tools can support attention when they are used deliberately. A calendar reminder may protect a period for concentrated work, and a shared document can help a team keep track of questions that still need answers. Yet the same tools can create interruptions when alerts appear without distinction. People may therefore benefit from deciding which messages require an immediate response and which can wait. Organisations can help by setting realistic expectations about availability rather than treating every message as urgent.\n\nAttention is not a fixed personal quality that some people possess and others lack. It is influenced by sleep, workload, the clarity of a task and the way an environment is organised. A person who struggles to concentrate may need a clearer goal or fewer interruptions, not simply stronger willpower. By adjusting routines and allowing time for reflection, schools and workplaces can make careful thinking easier to practise. In this sense, sustained attention is both an individual skill and a shared responsibility.",
+      "questions": [
+        {
+          "q": "The capacity to remain with an unfamiliar problem is sustained ______.",
+          "type": "short",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "Matnda murakkab vazifada davomli e’tibor zarurligi aytiladi."
+        },
+        {
+          "q": "Deliberate attention involves selecting what deserves attention, tolerating uncertainty and ______ an initial interpretation when evidence changes.",
+          "type": "short",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "Muallif dalillar o‘zgarsa dastlabki talqinni qayta ko‘rib chiqishni ta’kidlaydi."
+        },
+        {
+          "q": "Teachers can encourage deeper attention by asking learners to explain their ______.",
+          "type": "short",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "O‘qituvchilar o‘quvchilardan javobining sababini tushuntirishni so‘rashi mumkin."
+        },
+        {
+          "q": "Teams may record their ______ and review them when new information becomes available.",
+          "type": "short",
+          "wordLimit": "ONE WORD",
+          "explanationUz": "Jamoalar taxminlarini yozib, yangi ma’lumot kelganda qayta ko‘rib chiqishi mumkin."
+        },
+        {
+          "q": "What does the passage suggest about deeper learning in schools?",
+          "type": "mcq",
+          "choices": [
+            "Moving quickly between activities always improves understanding",
+            "Students should have time to explain and compare ideas",
+            "Feedback should be avoided",
+            "Every classroom task should be slow"
+          ],
+          "explanationUz": "Matnda fikrlash, yechimlarni taqqoslash va fikr-mulohazaga qaytish muhimligi aytiladi."
+        },
+        {
+          "q": "What can short breaks help a person do?",
+          "type": "mcq",
+          "choices": [
+            "Avoid difficult tasks completely",
+            "Return to a difficult task with a clearer view",
+            "Finish every task immediately",
+            "Work without planning"
+          ],
+          "explanationUz": "Qisqa tanaffusdan so‘ng murakkab vazifaga aniqroq fikr bilan qaytish mumkin."
+        }
+      ],
+      "instruction": "Read the passage. For questions 30–33, complete the summary using ONE WORD from the passage. For questions 34–35, choose the correct answer A, B, C or D.",
+      "optionsTitle": null,
+      "options": [],
+      "texts": []
+    }
+  ]
+}
