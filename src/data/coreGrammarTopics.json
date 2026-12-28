@@ -40,7 +40,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Be (am/is/are)?",
           "options": [
             "She am happy.",
             "She be happy.",
@@ -250,7 +250,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Subject pronouns?",
           "options": [
             "Me am tired.",
             "I am tired.",
@@ -460,7 +460,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Object pronouns?",
           "options": [
             "She called my.",
             "She called mine.",
@@ -670,7 +670,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Possessive adjectives?",
           "options": [
             "She is me friend.",
             "She is mine friend.",
@@ -880,7 +880,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Possessive pronouns?",
           "options": [
             "This bag is hers.",
             "This is hers bag.",
@@ -1354,7 +1354,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for The definite article?",
           "options": [
             "The Lake Baikal is deep.",
             "An Lake Baikal is deep.",
@@ -1528,7 +1528,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Singular and plural nouns?",
           "options": [
             "There are three apple.",
             "There are three apples.",
@@ -1783,7 +1783,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for This/that/these/those?",
           "options": [
             "This are my keys.",
             "These are my keys.",
@@ -1975,7 +1975,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for There is/there are?",
           "options": [
             "There have some water.",
             "There are some water.",
@@ -2135,7 +2135,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Have got?",
           "options": [
             "She has got a dog.",
             "She is got a dog.",
@@ -2349,7 +2349,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Present simple affirmative?",
           "options": [
             "He does plays tennis.",
             "He plays tennis.",
@@ -3633,7 +3633,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Can for ability and permission?",
           "options": [
             "He can swim.",
             "He cans swim.",
@@ -3847,7 +3847,7 @@
       "contentStatus": "lesson_written",
       "quiz": [
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Like/love/hate + noun or -ing?",
           "options": [
             "I like read books.",
             "I liking read books.",
@@ -4088,7 +4088,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Adverbs of frequency?",
           "options": [
             "He is never drink coffee.",
             "He never drinks coffee.",
@@ -4775,7 +4775,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Countable and uncountable nouns?",
           "options": [
             "I need informations.",
             "I need an information.",
@@ -4998,7 +4998,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Some/any?",
           "options": [
             "I have any homework.",
             "I have a homework.",
@@ -5363,7 +5363,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Basic adjectives and word order?",
           "options": [
             "She has a bag blue.",
             "She has blues bag.",
@@ -5568,7 +5568,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Present continuous?",
           "options": [
             "They playing football.",
             "They are play football.",
@@ -5809,7 +5809,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Present simple vs present continuous?",
           "options": [
             "He is working from home this week.",
             "He work from home this week.",
@@ -6158,7 +6158,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Past simple regular verbs?",
           "options": [
             "He arrived yesterday.",
             "He arrive yesterday.",
@@ -6237,7 +6237,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Past simple irregular verbs?",
           "options": [
             "He didn't go out.",
             "He didn't went out.",
@@ -6638,7 +6638,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Past continuous?",
           "options": [
             "They were playing.",
             "They was playing.",
@@ -6861,7 +6861,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Past simple vs past continuous?",
           "options": [
             "I cooked when he was arriving.",
             "I was cooking when he arrived.",
@@ -7932,7 +7932,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Superlatives?",
           "options": [
             "He is the most tall in class.",
             "He is more tall in class.",
@@ -8352,7 +8352,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Must/mustn't?",
           "options": [
             "She must go.",
             "She musts go.",
@@ -8880,7 +8880,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Should/shouldn't?",
           "options": [
             "They should practising more.",
             "They should practises more.",
@@ -9402,7 +9402,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Gerund and infinitive basics?",
           "options": [
             "She avoids drive.",
             "She avoid drive.",
@@ -9603,7 +9603,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Object + infinitive?",
           "options": [
             "I expect he to arrive.",
             "I expect him arrive.",
@@ -10023,7 +10023,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for First conditional?",
           "options": [
             "If it will snow, we will stay in.",
             "If it snow, we stayed in.",
@@ -10443,7 +10443,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Relative clauses with who/which/that?",
           "options": [
             "The girl which sings",
             "The girl where sings",
@@ -10788,7 +10788,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Adverbs of manner?",
           "options": [
             "She carefully driver.",
             "She drives carefully.",
@@ -11073,7 +11073,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Present perfect vs past simple?",
           "options": [
             "I have buy it last week.",
             "I buy it last week.",
@@ -11337,7 +11337,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Present perfect with ever/never?",
           "options": [
             "Have ever you eaten mango?",
             "Have you never eat mango?",
@@ -11703,7 +11703,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Present perfect continuous?",
           "options": [
             "I have been work since 9.",
             "I has been working since 9.",
@@ -12459,7 +12459,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Would for past habits?",
           "options": [
             "Every night, Dad would reads us a story.",
             "Every night, Dad would to read us a story.",
@@ -13597,7 +13597,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Present perfect passive?",
           "options": [
             "The room has cleaned.",
             "The room have been cleaned.",
@@ -14227,7 +14227,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Reported commands?",
           "options": [
             "She asked that I to wait.",
             "She asked me to wait.",
@@ -17074,7 +17074,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for If only?",
           "options": [
             "If only I will knew the answer now.",
             "If only I knew the answer now.",
@@ -17512,7 +17512,7 @@
           ]
         },
         {
-          "question": "Choose the grammatically correct sentence.",
+          "question": "Which sentence correctly applies the rule for Causative have/get?",
           "options": [
             "She got her hair cutting yesterday.",
             "She got cut her hair yesterday.",
