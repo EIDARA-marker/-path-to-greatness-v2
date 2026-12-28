@@ -1,5 +1,5 @@
 create table if not exists public.grammar_topic_answer_keys (
-  topic_id bigint primary key references public.grammar_topics(id) on delete cascade,
+  topic_id bigint primary key,
   accepted_answers jsonb not null,
   updated_at timestamptz not null default now(),
   constraint grammar_topic_answer_keys_20 check (jsonb_typeof(accepted_answers) = 'array' and jsonb_array_length(accepted_answers) = 20)
