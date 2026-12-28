@@ -13,10 +13,10 @@ const json = (body: unknown, status = 200) =>
 const normalize = (value: string) =>
   value
     .toLowerCase()
-    .replace(/\\bnot given\\b/g, "no information")
+    .replace(/\bnot given\b/g, "no information")
     .replace(/[’‘ʻ\x60´']/g, "'")
-    .replace(/[.,!?;:()\\[\\]]/g, "")
-    .replace(/\\s+/g, " ")
+    .replace(/[.,!?;:()\[\]]/g, "")
+    .replace(/\s+/g, " ")
     .trim();
 
 Deno.serve(async (req: Request) => {
@@ -66,7 +66,7 @@ Deno.serve(async (req: Request) => {
   const submittedNumbers = Object.keys(submittedAnswers);
   if (submittedNumbers.length > 50) return json({ error: "TOO_MANY_ANSWERS" }, 400);
   for (const [questionNumber, value] of Object.entries(submittedAnswers)) {
-    if (!/^\\d{1,3}$/.test(questionNumber) || typeof value !== "string" || value.length > 300) {
+    if (!/^\d{1,3}$/.test(questionNumber) || typeof value !== "string" || value.length > 300) {
       return json({ error: "INVALID_ANSWER_FORMAT" }, 400);
     }
   }
