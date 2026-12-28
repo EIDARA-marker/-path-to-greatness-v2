@@ -144,6 +144,10 @@ export type GrammarAttemptResult = {
   passed: boolean;
   score: { correct: number; total: 20; percent: number };
   details: Array<{ question_index: number; correct: boolean; correct_answer: string }>;
+  attempt_id: number;
+  best_score: number;
+  progress_status: "started" | "completed";
+  completed_at: string | null;
 };
 
 export async function submitGrammarAttempt(
@@ -176,7 +180,11 @@ export async function submitGrammarAttempt(
     data?.score?.total !== 20 ||
     !Number.isInteger(data?.score?.percent) ||
     !Array.isArray(data?.details) ||
-    data.details.length !== 20
+    data.details.length !== 20 ||
+    !Number.isSafeInteger(data?.attempt_id) || data.attempt_id <= 0 ||
+    !Number.isInteger(data?.best_score) || data.best_score < 0 || data.best_score > 100 ||
+    !["started", "completed"].includes(data?.progress_status) ||
+    !(data?.completed_at === null || typeof data?.completed_at === "string")
   ) {
     throw new Error("Grammar server noto‘g‘ri natija qaytardi.");
   }
