@@ -42,9 +42,7 @@ export default function AdminPanel(){
   if(!supabaseClient||config.userPanel)return;
   setBusy(true);
   let query=supabaseClient.from(config.table).select("*",{count:"exact"}).order(config.order,{ascending:true});
-  if(search.trim())query=query.ilike(config.titleField,`%${search.trim().replace(/[%_\\]/g,"\\const {data,error}=await supabaseClient.from(config.table).select("*").order(config.order,{ascending:true}).limit(1000);
-  if(error)setNotice(error.message);
-  else if(config.key==="questions"&&(data??[]).length){")}%`);
+  if(search.trim())query=query.ilike(config.titleField,`%${search.trim().replace(/[\\%_]/g, "\\$&")}%`);
   const {data,error,count}=await query.range(page*pageSize,(page+1)*pageSize-1);
   if(error)setNotice(error.message);
   else {setTotalRows(count??0);if(config.key==="questions"&&(data??[]).length){
