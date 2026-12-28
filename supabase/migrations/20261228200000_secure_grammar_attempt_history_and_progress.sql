@@ -60,13 +60,17 @@ begin
     raise exception 'INVALID_GRAMMAR_ATTEMPT_IDENTITY' using errcode = '22023';
   end if;
 
-  if p_total_questions <> 20
-     or p_correct_answers < 0 or p_correct_answers > 20
-     or p_score < 0 or p_score > 100
-     or p_score <> round((p_correct_answers::numeric / 20) * 100)::integer
-     or jsonb_typeof(p_details) <> 'array'
-     or jsonb_array_length(p_details) <> 20 then
+  if p_total_questions is distinct from 20
+     or p_correct_answers is null or p_correct_answers < 0 or p_correct_answers > 20
+     or p_score is null or p_score < 0 or p_score > 100
+     or p_score is distinct from round((p_correct_answers::numeric / 20) * 100)::integer
+     or p_details is null
+     or jsonb_typeof(p_details) is distinct from 'array' then
     raise exception 'INVALID_GRAMMAR_ATTEMPT_RESULT' using errcode = '22023';
+  end if;
+
+  if jsonb_array_length(p_details) <> 20 then
+    raise exception 'INVALID_GRAMMAR_ATTEMPT_DETAILS' using errcode = '22023';
   end if;
 
   v_passed := p_score >= 80;
