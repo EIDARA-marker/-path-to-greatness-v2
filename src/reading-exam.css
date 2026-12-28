@@ -114,3 +114,5 @@
 .rex-shared-options strong{color:#a5ff32}
 
 .rex-texts p{white-space:pre-line}
+
+.rex-submit-error{margin:14px 0;padding:12px 14px;border:1px solid rgba(220,80,80,.45);border-radius:12px;background:rgba(220,80,80,.08);color:var(--danger,#b42318);font-size:14px;line-height:1.5}
