@@ -1,20 +1,20 @@
-import {lazy,Suspense,useEffect,useMemo,useState} from "react";
+import {lazy,Suspense,useCallback,useEffect,useRef,useState} from "react";
 import {ArrowLeft,Clock,CheckCircle2,XCircle,Trophy,FileText,ChevronRight,ChevronLeft} from "lucide-react";
-import mock5 from "./data/readingMocks5.json";
-import mock6 from "./data/readingMocks6.json";
-import mock7 from "./data/readingMocks7.json";
-import mock8 from "./data/readingMocks8.json";
-import mock9 from "./data/readingMocks9.json";
-import mock10 from "./data/readingMocks10.json";
-import ieltsReadingMock from "./data/ieltsReadingMock.json";
-import cefrReadingMockV1 from "./data/cefrReadingMockV1.json";
-import ieltsAcademicReadingV1 from "./data/ieltsAcademicReadingV1.json";
-import ieltsGeneralReadingV1 from "./data/ieltsGeneralReadingV1.json";
+import mock5 from "./data/public/readingMocks5.json";
+import mock6 from "./data/public/readingMocks6.json";
+import mock7 from "./data/public/readingMocks7.json";
+import mock8 from "./data/public/readingMocks8.json";
+import mock9 from "./data/public/readingMocks9.json";
+import mock10 from "./data/public/readingMocks10.json";
+import ieltsReadingMock from "./data/public/ieltsReadingMock.json";
+import cefrReadingMockV1 from "./data/public/cefrReadingMockV1.json";
+import ieltsAcademicReadingV1 from "./data/public/ieltsAcademicReadingV1.json";
+import ieltsGeneralReadingV1 from "./data/public/ieltsGeneralReadingV1.json";
 import "./reading-exam.css";
 import {logMistake} from "./lib/mistakes";
-import {saveReadingAttempt} from "./lib/progress";
+import {submitReadingAttempt, type ReadingAttemptResult} from "./lib/progress";
 
-export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];answer:string;wordLimit?:string|null};
+export type ExamItem={n:number;kind:"gap"|"mcq"|"letter"|"tfng";text:string;choices?:string[];wordLimit?:string|null};
 export type ExamPart={number:number;title:string;instruction:string;passage?:string;optionsTitle?:string;options?:{key:string;text:string}[];texts?:{key:string;title:string;body:string}[];items:ExamItem[]};
 export type ExamMock={id:string;title:string;durationMin:number;parts:ExamPart[];partLabel?:"Part"|"Section";track?:"cefr"|"ielts-academic"|"ielts-general"};
 
@@ -37,7 +37,6 @@ const ieltsAcademicMock: ExamMock = {
     kind: (q.type === "multiple_choice" ? "mcq" : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? "tfng" : q.type === "matching_headings" || q.type === "matching_information" ? "letter" : "gap") as ExamItem["kind"],
     text: q.prompt,
     choices: q.type === "multiple_choice" ? q.options?.map(option=>option.label) : q.type === "true_false_not_given" || q.type === "yes_no_not_given" ? q.options?.map(option=>option.value) : q.type === "matching_headings" || q.type === "matching_information" ? q.options?.map(option=>option.value) : undefined,
-    answer: String(q.answer),
     wordLimit:q.wordLimit
    }))
   };
@@ -70,7 +69,6 @@ const ieltsGeneralMock: ExamMock = {
     kind:(q.type==="multiple_choice"?"mcq":q.type==="true_false_not_given"?"tfng":"gap") as ExamItem["kind"],
     text:q.prompt,
     choices:q.type==="short_answer"?undefined:q.options?.map(option=>option.label),
-    answer:String(q.answer),
     wordLimit:q.wordLimit
    }))
   };
@@ -92,9 +90,8 @@ const cefrDatabaseMock: ExamMock = {
     items:part.questions.map((q,index)=>{
     const type=q.type??(q.choices?.length?"mcq":"short");
     const kind=(type==="short"?"gap":type==="tfng"?"tfng":type==="matching"||type==="headings"?"letter":"mcq") as ExamItem["kind"];
-    const answer=type==="short"||type==="matching"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
     const choices=type==="mcq"||type==="tfng"?q.choices:type==="matching"?q.choices:type==="headings"?q.choices?.map((_,i)=>choiceLetter(i)):undefined;
-    return {n:offset+index+1,kind,text:q.q,choices,answer,wordLimit:(q as {wordLimit?:string}).wordLimit??(type==="short"?"ONE WORD":undefined)};
+    return {n:offset+index+1,kind,text:q.q,choices,wordLimit:(q as {wordLimit?:string}).wordLimit??(type==="short"?"ONE WORD":undefined)};
    })
   };
  })
@@ -111,9 +108,8 @@ const ieltsAcademicDatabaseMock: ExamMock = {
    items:part.questions.map((q,index)=>{
     const type=q.type??(q.choices?.length===3&&q.choices.every((choice:string)=>["TRUE","FALSE","NOT GIVEN"].includes(String(choice).toUpperCase()))?"tfng":q.choices?.length?"mcq":"short");
     const kind=(type==="short"?"gap":type==="tfng"?"tfng":"mcq") as ExamItem["kind"];
-    const answer=type==="short"?String(q.answer):type==="tfng"?String(q.choices?.[Number(q.answer)]??q.answer):choiceLetter(Number(q.answer));
     const choices=type==="short"?undefined:q.choices;
-    return {n:offset+index+1,kind,text:q.q,choices,answer};
+    return {n:offset+index+1,kind,text:q.q,choices};
    })
   };
  })
@@ -121,13 +117,6 @@ const ieltsAcademicDatabaseMock: ExamMock = {
 const withDefaultGapLimits=(mock:ExamMock):ExamMock=>({...mock,parts:mock.parts.map(part=>({...part,items:part.items.map(item=>item.kind==="gap"&&!item.wordLimit&&/ONE WORD/i.test(part.instruction)?{...item,wordLimit:"ONE WORD"}:item)}))});
 const mocks=[mock5,mock6,mock7,mock8,mock9,mock10,cefrDatabaseMock,ieltsAcademicDatabaseMock,ieltsAcademicMock,ieltsGeneralMock].map(mock=>withDefaultGapLimits(mock as ExamMock));
 const SkillsPractice=lazy(()=>import("./SkillsPractice"));
-const norm=(value:string)=>String(value??"").toLowerCase().replace(/\bnot given\b/g,"no information").replace(/[’‘ʻ`´']/g,"'").replace(/[.,!?;:()\[\]]/g,"").replace(/\s+/g," ").trim();
-const isCorrect=(item:ExamItem,value:string|undefined)=>{
-  if(!value)return false;
-  const accepted=String(item.answer).split("|").map(norm);
-  const picked=item.choices&&/^[A-J]$/.test(value)?(item.choices[value.charCodeAt(0)-65]??value):value;
-  return accepted.includes(norm(value))||accepted.includes(norm(picked));
-};
 const totalItems=(mock:ExamMock)=>mock.parts.reduce((sum,part)=>sum+part.items.length,0);
 const wordLimitCount=(limit?:string|null)=>{
  if(!limit)return null;
@@ -143,23 +132,11 @@ const pickedLabel=(item:ExamItem,value:string|undefined,part:ExamPart)=>{
  }
  return value;
 };
-const answerLabel=(item:ExamItem,part:ExamPart)=>{
- const answer=String(item.answer).split("|")[0];
+const answerLabel=(item:ExamItem,part:ExamPart,answer:string)=>{
+ if(!answer)return "—";
  if(item.kind==="mcq"&&/^[A-J]$/.test(answer))return item.choices?.[answer.charCodeAt(0)-65]??answer;
- if(item.kind==="letter"){const text=part.options?.find(option=>option.key===answer)?.text;return text?.trim()?text:answer;}
+ if(item.kind==="letter"){const text=part.options?.find(option=>option.key===answer)?.text;return text?.trim()?answer+" — "+text:answer;}
  return answer;
-};
-const ieltsGeneralBand=(correct:number)=>{
- if(correct>=40)return 9;if(correct>=39)return 8.5;if(correct>=37)return 8;if(correct>=36)return 7.5;
- if(correct>=34)return 7;if(correct>=32)return 6.5;if(correct>=30)return 6;if(correct>=27)return 5.5;
- if(correct>=23)return 5;if(correct>=19)return 4.5;if(correct>=15)return 4;if(correct>=12)return 3.5;
- if(correct>=9)return 3;if(correct>=6)return 2.5;if(correct>=3)return 2;return correct?1.5:0;
-};
-const ieltsBand=(correct:number)=>{
- if(correct>=39)return 9;if(correct>=37)return 8.5;if(correct>=35)return 8;if(correct>=33)return 7.5;
- if(correct>=30)return 7;if(correct>=27)return 6.5;if(correct>=23)return 6;if(correct>=19)return 5.5;
- if(correct>=15)return 5;if(correct>=13)return 4.5;if(correct>=10)return 4;if(correct>=8)return 3.5;
- if(correct>=6)return 3;if(correct>=4)return 2.5;if(correct>=2)return 2;if(correct===1)return 1;return 0;
 };
 
 type Props={onBack?:()=>void};
@@ -171,47 +148,72 @@ export default function ReadingExam({onBack}:Props){
  const [submitted,setSubmitted]=useState(false);
  const [remaining,setRemaining]=useState(0);
  const [practice,setPractice]=useState(false);
+ const [serverResult,setServerResult]=useState<ReadingAttemptResult|null>(null);
+ const [isSubmitting,setIsSubmitting]=useState(false);
+ const [submitError,setSubmitError]=useState<string|null>(null);
+ const submitLock=useRef(false);
+ const timerExpired=useRef(false);
 
+ const score=serverResult?.score??{
+  correct:0,total:active?totalItems(active):0,percent:0,
+  perPart:[] as {part:number;correct:number;total:number}[]
+ };
+ const verifiedAnswers=serverResult?.answers??{};
 
+ const finishExam=useCallback(async()=>{
+  if(!active||submitted||submitLock.current)return;
+  submitLock.current=true;
+  timerExpired.current=true;
+  setIsSubmitting(true);
+  setSubmitError(null);
+  try{
+   const verified=await submitReadingAttempt(active.id,answers);
+   setServerResult(verified);
+   active.parts.forEach(part=>part.items.forEach(item=>{
+    const given=answers[item.n];
+    const itemResult=verified.answers[String(item.n)];
+    if(itemResult?.correct)return;
+    const correctText=answerLabel(item,part,itemResult?.answer??"");
+    logMistake({
+     source:"Reading imtihoni",
+     level:active.id.startsWith("ielts-")?"IELTS":"Multilevel",
+     question:item.text,
+     options:item.choices,
+     answer:correctText,
+     picked:given,
+     explanationUz:part.title+" · To‘g‘ri javob: "+correctText
+    });
+   }));
+   setSubmitted(true);
+  }catch(error){
+   setSubmitError(error instanceof Error?error.message:"Reading natijasini serverda tekshirib bo‘lmadi. Qayta urinib ko‘ring.");
+  }finally{
+   submitLock.current=false;
+   setIsSubmitting(false);
+  }
+ },[active,answers,submitted]);
 
  useEffect(()=>{
-  if(!active||submitted)return;
-  const timer=setInterval(()=>{
-   setRemaining(value=>{
-    if(value<=1){setSubmitted(true);return 0;}
-    return value-1;
-   });
-  },1000);
+  if(!active||submitted||isSubmitting||remaining<=0)return;
+  const timer=setInterval(()=>setRemaining(value=>Math.max(0,value-1)),1000);
   return()=>clearInterval(timer);
- },[active,submitted]);
+ },[active,submitted,isSubmitting,remaining>0]);
+
+ useEffect(()=>{
+  if(active&&!submitted&&remaining===0&&!isSubmitting&&!timerExpired.current){
+   timerExpired.current=true;
+   void finishExam();
+  }
+ },[active,submitted,remaining,isSubmitting,finishExam]);
 
  const start=(mock:ExamMock)=>{
+  submitLock.current=false;
+  timerExpired.current=false;
   setActive(mock);setPartIndex(0);setAnswers({});setSubmitted(false);
+  setServerResult(null);setSubmitError(null);setIsSubmitting(false);
   setRemaining(mock.durationMin*60);
   if(typeof window!=="undefined")window.scrollTo({top:0,behavior:"smooth"});
  };
-
- const score=useMemo(()=>{
-  if(!active)return {correct:0,total:0,percent:0,perPart:[] as {part:number;correct:number;total:number}[]};
-  let correct=0,total=0;
-  const perPart=active.parts.map(part=>{
-   const partCorrect=part.items.filter(item=>isCorrect(item,answers[item.n])).length;
-   correct+=partCorrect;total+=part.items.length;
-   return {part:part.number,correct:partCorrect,total:part.items.length};
-  });
-  return {correct,total,percent:total?Math.round(correct/total*100):0,perPart};
- },[active,answers]);
-
- useEffect(()=>{
-  if(!submitted||!active)return;
-  active.parts.forEach(part=>part.items.forEach(item=>{
-   const given=answers[item.n];
-   if(isCorrect(item,given))return;
-   logMistake({source:"Reading imtihoni",level:active.id.startsWith("ielts-")?"IELTS":"Multilevel",question:item.text,options:item.choices,answer:answerLabel(item,part),picked:given,explanationUz:part.title+" · To‘g‘ri javob: "+answerLabel(item,part)});
-  }));
-  void saveReadingAttempt(String(active.id),score.percent).catch(error=>console.warn("Reading natijasini saqlab bo‘lmadi",error));
- },[submitted,active,answers,score.percent]);
-
  if(practice)return <Suspense fallback={<div className="route-loading"><span className="lugat-spinner"/>Yuklanmoqda…</div>}><SkillsPractice mode="Reading" onBack={()=>setPractice(false)}/></Suspense>;
 
  if(!active)return <div className="rex-hub">
@@ -236,7 +238,7 @@ export default function ReadingExam({onBack}:Props){
  </div>;
 
  const part=active.parts[partIndex];
- const answered=Object.keys(answers).length;
+ const answered=Object.values(answers).filter(value=>value.trim().length>0).length;
 
  if(submitted)return <div className="rex-sheet-page">
   <div className="rex-result-head">
@@ -254,27 +256,27 @@ export default function ReadingExam({onBack}:Props){
   <div className="rex-review">
    {active.parts.map(partItem=><div key={partItem.number}>
     <h3>{active.partLabel??"Part"} {partItem.number} · {partItem.title}</h3>
-    {partItem.items.map(item=>{const given=answers[item.n];const ok=isCorrect(item,given);return <div className={"rex-review-row "+(ok?"ok":"bad")} key={item.n}>
+    {partItem.items.map(item=>{const given=answers[item.n];const itemResult=verifiedAnswers[String(item.n)];const ok=itemResult?.correct===true;const correctText=answerLabel(item,partItem,itemResult?.answer??"");return <div className={"rex-review-row "+(ok?"ok":"bad")} key={item.n}>
      <b>{item.n}.</b>
      <div>
       <p>{item.text}</p>
       <small>Sizning javobingiz: <b>{pickedLabel(item,given,partItem)}</b></small>
-      {!ok&&<small className="rex-answer">To‘g‘ri javob: <b>{answerLabel(item,partItem)}</b></small>}
+      {!ok&&<small className="rex-answer">To‘g‘ri javob: <b>{correctText}</b></small>}
      </div>
      {ok?<CheckCircle2 size={18}/>:<XCircle size={18}/>}
     </div>;})}
    </div>)}
   </div>
   <div className="rex-result-actions">
-   <button className="rex-start" onClick={()=>{setActive(null);setSubmitted(false);setAnswers({});}}>Boshqa testni tanlash</button>
-   <button className="rex-back" onClick={()=>{setSubmitted(false);setAnswers({});setPartIndex(0);setRemaining(active.durationMin*60);}}>Qayta ishlash</button>
+   <button className="rex-start" onClick={()=>{setActive(null);setSubmitted(false);setAnswers({});setServerResult(null);setSubmitError(null);}}>Boshqa testni tanlash</button>
+   <button className="rex-back" onClick={()=>{timerExpired.current=false;setSubmitted(false);setAnswers({});setServerResult(null);setSubmitError(null);setPartIndex(0);setRemaining(active.durationMin*60);}}>Qayta ishlash</button>
   </div>
  </div>;
 
  return <div className="rex-run">
   <header className="rex-bar">
    <div className="rex-bar-left">
-    <button className="rex-back" onClick={()=>{setActive(null);setAnswers({});}}><ArrowLeft size={16}/> Chiqish</button>
+    <button className="rex-back" onClick={()=>{setActive(null);setAnswers({});setServerResult(null);setSubmitError(null);setSubmitted(false);}}><ArrowLeft size={16}/> Chiqish</button>
     <div><small>{active.track==="ielts-general"?"IELTS GENERAL TRAINING · READING":active.id.startsWith("ielts-")?"IELTS ACADEMIC · READING":"MULTILEVEL · READING"}</small><b>{active.title}</b></div>
    </div>
    <div className="rex-bar-right">
@@ -319,11 +321,12 @@ export default function ReadingExam({onBack}:Props){
     </div>)}
    </div>
 
+   {submitError&&<div className="rex-submit-error" role="alert">{submitError} Natijani qayta tekshirish uchun yakunlash tugmasini bosing.</div>}
    <div className="rex-nav-row">
     <button className="rex-back" disabled={partIndex===0} onClick={()=>setPartIndex(i=>Math.max(0,i-1))}><ChevronLeft size={16}/> Oldingi qism</button>
     {partIndex<active.parts.length-1
      ?<button className="rex-start" onClick={()=>setPartIndex(i=>i+1)}>Keyingi qism <ChevronRight size={16}/></button>
-     :<button className="rex-start" onClick={()=>setSubmitted(true)}>Imtihonni yakunlash <CheckCircle2 size={16}/></button>}
+     :<button className="rex-start" disabled={isSubmitting} onClick={()=>void finishExam()}>{isSubmitting?"Natija tekshirilmoqda...":"Imtihonni yakunlash"} <CheckCircle2 size={16}/></button>}
    </div>
   </div>
 
@@ -336,7 +339,7 @@ export default function ReadingExam({onBack}:Props){
      }}>{item.n}</button>)}
    </div>
    <small>{score.total-answered} ta savol qoldi</small>
-   <button className="rex-start" onClick={()=>setSubmitted(true)}>Yakunlash</button>
+   <button className="rex-start" disabled={isSubmitting} onClick={()=>void finishExam()}>{isSubmitting?"Tekshirilmoqda...":"Yakunlash"}</button>
   </aside>
  </div>;
 }
