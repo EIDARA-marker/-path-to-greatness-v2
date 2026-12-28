@@ -1,0 +1,30 @@
+-- Remove the retired Messenger feature's database tables and stored user content.
+drop table if exists public.call_signals cascade;
+drop table if exists public.call_sessions cascade;
+drop table if exists public.story_views cascade;
+drop table if exists public.user_reports cascade;
+drop table if exists public.user_blocks cascade;
+drop table if exists public.channel_posts cascade;
+drop table if exists public.message_attachments cascade;
+drop table if exists public.message_pins cascade;
+drop table if exists public.message_reactions cascade;
+drop table if exists public.message_reads cascade;
+drop table if exists public.messages cascade;
+drop table if exists public.messenger_channels cascade;
+drop table if exists public.conversation_members cascade;
+drop table if exists public.conversations cascade;
+
+drop function if exists public.messenger_add_member(uuid,uuid) cascade;
+drop function if exists public.messenger_answer_call(uuid,boolean) cascade;
+drop function if exists public.messenger_can_interact(uuid,uuid) cascade;
+drop function if exists public.messenger_create_channel(text,text,boolean) cascade;
+drop function if exists public.messenger_create_direct_chat(uuid) cascade;
+drop function if exists public.messenger_create_group(text,text,uuid[]) cascade;
+drop function if exists public.messenger_end_call(uuid) cascade;
+drop function if exists public.messenger_increment_story_view(uuid) cascade;
+drop function if exists public.messenger_is_admin(uuid,uuid) cascade;
+drop function if exists public.messenger_is_member(uuid,uuid) cascade;
+drop function if exists public.messenger_join_public_channel(uuid) cascade;
+drop function if exists public.messenger_manage_member(uuid,uuid,text,text) cascade;
+drop function if exists public.messenger_toggle_pin(uuid,uuid,boolean) cascade;
+drop function if exists public.messenger_touch_conversation() cascade;
