@@ -139,6 +139,19 @@ const answerLabel=(item:ExamItem,part:ExamPart,answer:string)=>{
  return answer;
 };
 
+const ieltsGeneralBand=(correct:number)=>{
+ if(correct>=40)return 9;if(correct>=39)return 8.5;if(correct>=37)return 8;if(correct>=36)return 7.5;
+ if(correct>=34)return 7;if(correct>=32)return 6.5;if(correct>=30)return 6;if(correct>=27)return 5.5;
+ if(correct>=23)return 5;if(correct>=19)return 4.5;if(correct>=15)return 4;if(correct>=12)return 3.5;
+ if(correct>=9)return 3;if(correct>=6)return 2.5;if(correct>=3)return 2;return correct?1.5:0;
+};
+const ieltsBand=(correct:number)=>{
+ if(correct>=39)return 9;if(correct>=37)return 8.5;if(correct>=35)return 8;if(correct>=33)return 7.5;
+ if(correct>=30)return 7;if(correct>=27)return 6.5;if(correct>=23)return 6;if(correct>=19)return 5.5;
+ if(correct>=15)return 5;if(correct>=13)return 4.5;if(correct>=10)return 4;if(correct>=8)return 3.5;
+ if(correct>=6)return 3;if(correct>=4)return 2.5;if(correct>=2)return 2;if(correct===1)return 1;return 0;
+};
+
 type Props={onBack?:()=>void};
 
 export default function ReadingExam({onBack}:Props){
@@ -154,9 +167,9 @@ export default function ReadingExam({onBack}:Props){
  const submitLock=useRef(false);
  const timerExpired=useRef(false);
 
- const score=serverResult?.score??{
-  correct:0,total:active?totalItems(active):0,percent:0,
-  perPart:[] as {part:number;correct:number;total:number}[]
+ const score={
+  ...(serverResult?.score??{correct:0,total:active?totalItems(active):0,percent:0}),
+  perPart:serverResult?.perPart??[]
  };
  const verifiedAnswers=serverResult?.answers??{};
 
