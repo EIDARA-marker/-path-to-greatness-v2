@@ -1102,7 +1102,7 @@
           "question": "Choose the phrase that follows the rule for A1: Articles a/an.",
           "options": [
             "an university",
-            "the university (first mention)",
+            "an European university",
             "an book",
             "a university"
           ]
@@ -1584,7 +1584,7 @@
         {
           "question": "Complete: Two ___ are waiting outside.",
           "options": [
-            "persons only",
+            "person's",
             "person",
             "peoples",
             "people"
@@ -2412,12 +2412,12 @@
           ]
         },
         {
-          "question": "Water ___ at 100°C.",
+          "question": "My cousin ___ three languages.",
           "options": [
-            "boil",
-            "boils",
-            "is boil",
-            "boiling"
+            "speak",
+            "speaks",
+            "speaking",
+            "is speak"
           ]
         },
         {
@@ -3009,7 +3009,7 @@
           ]
         },
         {
-          "question": "Which question correctly follows A1: Wh- questions?",
+          "question": "Which question asks about her preferences?",
           "options": [
             "What is she like? (intended: what does she like)",
             "What does she like?",
@@ -3036,7 +3036,7 @@
           ]
         },
         {
-          "question": "___ is your English teacher?",
+          "question": "___ did you meet at the station?",
           "options": [
             "Why",
             "Where",
@@ -3268,12 +3268,12 @@
           ]
         },
         {
-          "question": "Choose the correct yes/no question.",
+          "question": "Which question correctly uses 'be' with a singular subject?",
           "options": [
-            "Do you are ready?",
-            "Are you ready?",
-            "Is you ready?",
-            "You are ready?"
+            "Are your sister at home?",
+            "Is your sister at home?",
+            "Does your sister at home?",
+            "Do your sister at home?"
           ]
         },
         {
@@ -3367,7 +3367,7 @@
           ]
         },
         {
-          "question": "___ the shop open on Sundays?",
+          "question": "___ the shop open its doors at 9 a.m. on Sundays?",
           "options": [
             "Has",
             "Does",
