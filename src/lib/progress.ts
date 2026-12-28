@@ -147,10 +147,11 @@ export type GrammarAttemptResult = {
 
 export async function submitGrammarAttempt(
   topicId: number,
+  lessonId: number,
   answers: Record<number, string>,
 ): Promise<GrammarAttemptResult> {
   if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
-  if (!Number.isSafeInteger(topicId) || topicId <= 0) throw new Error("Grammar mavzu ID raqami noto‘g‘ri.");
+  if (!Number.isSafeInteger(topicId) || topicId <= 0 || !Number.isSafeInteger(lessonId) || lessonId <= 0) throw new Error("Grammar mavzu ID raqami noto‘g‘ri.");
   const cleanAnswers: Record<string, string> = {};
   for (let index = 0; index < 20; index += 1) {
     const value = answers[index];
@@ -163,12 +164,13 @@ export async function submitGrammarAttempt(
   if (userError) throw userError;
   if (!user) throw new Error("Grammar natijasini tekshirish uchun tizimga kiring.");
   const { data, error } = await supabaseClient.functions.invoke("grammar-score-submit", {
-    body: { topic_id: topicId, answers: cleanAnswers },
+    body: { topic_id: topicId, lesson_id: lessonId, answers: cleanAnswers },
   });
   if (error) throw error;
   if (
     data?.success !== true ||
     data?.topic_id !== topicId ||
+    data?.lesson_id !== lessonId ||
     typeof data?.passed !== "boolean" ||
     !Number.isInteger(data?.score?.correct) ||
     data?.score?.total !== 20 ||
