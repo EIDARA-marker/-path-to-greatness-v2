@@ -101,7 +101,7 @@ export default function AdminPanel(){
  if(!allowed)return <div className="word"><Lock/><h2>Ruxsat yo‘q</h2><p>Bu bo‘lim faqat tasdiqlangan Super Admin va administratorlar uchun.</p>{notice&&<div className="notice">{notice}</div>}</div>;
  if(config.userPanel)return <div className="word admin-panel">
   <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Foydalanuvchilarga Pro, QC, XP va admin huquqi berish</small></div></div>
-  <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>
+  <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");setPage(0);setSearch("");setTotalRows(0);}}>{c.label}</button>)}</div>
   <div style={{marginTop:16}}><AdminUsers/></div>
  </div>;
  return <div className="word admin-panel">
