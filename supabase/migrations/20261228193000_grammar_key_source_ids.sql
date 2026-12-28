@@ -1,0 +1,1 @@
+alter table public.grammar_topic_answer_keys drop constraint if exists grammar_topic_answer_keys_topic_id_fkey;
