@@ -88,19 +88,52 @@ export async function saveLessonProgress(
   }
 }
 
-export async function saveReadingAttempt(taskId: string, score: number): Promise<void> {
-  if (!supabaseClient) return;
-  if (!taskId.trim()) throw new Error("Reading topshirig‘i ID raqami bo‘sh.");
-  if (!Number.isFinite(score)) throw new Error("Reading natijasi haqiqiy son bo‘lishi kerak.");
+export type ReadingAttemptResult = {
+  success: true;
+  score: { correct: number; total: number; percent: number };
+  perPart: Array<{ part: number; correct: number; total: number }>;
+  answers: Record<string, { correct: boolean; answer: string }>;
+};
+
+export async function submitReadingAttempt(
+  taskId: string,
+  answers: Record<number, string>,
+): Promise<ReadingAttemptResult> {
+  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
+  const cleanTaskId = taskId.trim();
+  if (!cleanTaskId || cleanTaskId.length > 80) throw new Error("Reading test ID raqami noto‘g‘ri.");
   const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
   if (userError) throw userError;
-  if (!user) return;
-  const { error } = await supabaseClient.from("reading_attempts").upsert({
-    user_id: user.id,
-    task_id: taskId.trim(),
-    score: Math.max(0, Math.min(100, Math.round(score))),
-  }, { onConflict: "user_id,task_id" });
+  if (!user) throw new Error("Reading natijasini saqlash uchun tizimga kiring.");
+
+  const cleanAnswers: Record<string, string> = {};
+  for (const [rawNumber, rawValue] of Object.entries(answers)) {
+    const questionNumber = Number(rawNumber);
+    if (!Number.isSafeInteger(questionNumber) || questionNumber <= 0) {
+      throw new Error("Reading savol raqami noto‘g‘ri.");
+    }
+    if (typeof rawValue !== "string" || rawValue.length > 300) {
+      throw new Error("Reading javobi ruxsat etilgan hajmdan katta.");
+    }
+    if (rawValue.trim()) cleanAnswers[String(questionNumber)] = rawValue.trim();
+  }
+
+  const { data, error } = await supabaseClient.functions.invoke("reading-score-submit", {
+    body: { task_id: cleanTaskId, answers: cleanAnswers },
+  });
   if (error) throw error;
+  if (
+    data?.success !== true ||
+    !Number.isInteger(data?.score?.correct) ||
+    !Number.isInteger(data?.score?.total) ||
+    !Number.isInteger(data?.score?.percent) ||
+    !Array.isArray(data?.perPart) ||
+    !data?.answers ||
+    typeof data.answers !== "object"
+  ) {
+    throw new Error("Reading server noto‘g‘ri natija qaytardi.");
+  }
+  return data as ReadingAttemptResult;
 }
 
 export async function saveWritingSubmission(taskId: number, responseText: string): Promise<number> {

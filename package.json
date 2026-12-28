@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "validate:reading": "node tools/validate-reading.mjs",
+    "validate:reading": "node tools/validate-reading.mjs && node tools/validate-reading-client-bank.mjs",
     "validate:grammar": "node tools/validate-grammar.mjs",
-    "validate:vocabulary": "node tools/validate-vocabulary.mjs"
+    "validate:vocabulary": "node tools/validate-vocabulary.mjs",
+    "predev": "node tools/build-reading-client-bank.mjs",
+    "prebuild": "node tools/build-reading-client-bank.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
