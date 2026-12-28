@@ -75,7 +75,7 @@ for (const level of levels) {
 // Keep the private server answer keys aligned with the exact 20 authored questions.
 const answerKeyMigration = path.resolve("supabase/migrations/20261228190000_grammar_server_scoring.sql");
 const answerKeySql = fs.readFileSync(answerKeyMigration, "utf8");
-const answerKeyPattern = /\\((\\d+), '((?:[^']|'')*)', '((?:[^']|'')*)'::jsonb\\)/g;
+const answerKeyPattern = /\((\d+), '((?:[^']|'')*)', '((?:[^']|'')*)'::jsonb\)/g;
 const answerKeys = new Map();
 for (const match of answerKeySql.matchAll(answerKeyPattern)) {
   const sourceId = Number(match[1]);
@@ -94,10 +94,10 @@ for (const match of answerKeySql.matchAll(answerKeyPattern)) {
 
 const normalizeAnswer = (value) => String(value ?? "")
   .toLowerCase()
-  .replace(/\\bnot given\\b/g, "no information")
-  .replace(/[’‘ʻ\\x60´']/g, "'")
-  .replace(/[.,!?;:()\\[\\]]/g, "")
-  .replace(/\\s+/g, " ")
+  .replace(/\bnot given\b/g, "no information")
+  .replace(/[’‘ʻ\x60´']/g, "'")
+  .replace(/[.,!?;:()\[\]]/g, "")
+  .replace(/\s+/g, " ")
   .trim();
 
 if (answerKeys.size !== topics.length) {
