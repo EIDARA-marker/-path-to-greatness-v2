@@ -143,7 +143,7 @@ export type GrammarAttemptResult = {
   lesson_id: number;
   passed: boolean;
   score: { correct: number; total: 20; percent: number };
-  details: Array<{ question_index: number; correct: boolean; correct_answer: string }>;
+  details: Array<{ question_index: number; correct: boolean; correct_answer: string; explanation_uz: string }>;
 };
 
 export async function submitGrammarAttempt(
