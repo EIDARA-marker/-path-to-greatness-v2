@@ -93,6 +93,9 @@ Deno.serve(async (req: Request) => {
   if (submittedNumbers.some((number) => !validNumbers.has(number))) {
     return json({ error: "UNKNOWN_QUESTION_NUMBER" }, 400);
   }
+  if (submittedNumbers.length !== validNumbers.size || [...validNumbers].some((number) => !Object.prototype.hasOwnProperty.call(submittedAnswers, number))) {
+    return json({ error: "INCOMPLETE_ANSWERS" }, 400);
+  }
 
   let correct = 0;
   const perPart = new Map<number, { correct: number; total: number }>();
