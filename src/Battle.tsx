@@ -112,6 +112,24 @@ export default function Battle(){
       setUnits(unitData??[]);setTopics(topicData??[]);setRatings(initialRatings??[]);
       if(unitData?.length)setSelectedUnitIds([String(unitData[0].id)]);
       if(topicData?.length)setSelectedTopicIds(topicData.filter((t:any)=>t.cefr_level==="A1").slice(0,2).map((t:any)=>String(t.id)));
+      const {data:members,error:membersError}=await client.from("battle_room_players").select("room_id").eq("user_id",current.id).order("joined_at",{ascending:false}).limit(20);
+      if(membersError)console.warn("Battle active room lookup failed:",membersError);
+      const roomIds=[...new Set((members??[]).map((row:any)=>String(row.room_id)).filter(Boolean))];
+      if(roomIds.length){
+        const {data:activeRooms,error:roomsError}=await client.from("battle_rooms").select("id,room_code").in("id",roomIds).in("status",["waiting","in_progress"]).order("created_at",{ascending:false}).limit(1);
+        if(roomsError)console.warn("Battle reconnect lookup failed:",roomsError);
+        else if(activeRooms?.[0]&&active){
+          setRoomId(String(activeRooms[0].id));
+          setRoomCode(String(activeRooms[0].room_code??""));
+          setRestoredRoomId(null);
+          setRoom(null);
+          setQuestion(null);
+          setAnswerResult(null);
+          setPrefetched(null);
+          setDone(false);
+          setQuestionOrder(1);
+        }
+      }
     })();
     return()=>{active=false};
   },[client]);
