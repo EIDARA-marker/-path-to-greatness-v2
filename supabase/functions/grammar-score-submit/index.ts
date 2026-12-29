@@ -36,6 +36,19 @@ Deno.serve(async (req: Request) => {
       return json({ error: error instanceof Error ? error.message : "Grammar answers are invalid." }, 400);
     }
 
+    // Atomically cap repeated score submissions per user (10 per 10 minutes).
+    // The database function serializes concurrent requests with an advisory lock.
+    const rateLimitResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_grammar_submission_slot`, {
+      method: "POST",
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_user_id: user.id }),
+    });
+    if (!rateLimitResponse.ok) throw new Error("Could not verify the Grammar submission limit.");
+    const rateLimitAllowed = await rateLimitResponse.json();
+    if (rateLimitAllowed !== true) {
+      return json({ error: "Juda ko‘p urinish qilindi. 10 daqiqadan keyin qayta urinib ko‘ring." }, 429);
+    }
+
     const keyResponse = await fetch(`${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=eq.${topicId}&select=accepted_answers,topic_title`, {
       headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
     });
