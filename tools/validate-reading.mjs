@@ -68,6 +68,7 @@ for (let n = 5; n <= 10; n++) {
 }
 
 const practice = read("examSkillsBank.json").items.filter((item) => item.type === "reading");
+const readingScoreSource = fs.readFileSync(new URL("../supabase/functions/reading-score-submit/index.ts", import.meta.url), "utf8");
 check(practice.length === 8, `Reading practice bank: expected 8 tasks, found ${practice.length}`);
 const matchingPractice = practice.find((task) => task.id === "read-b1-02");
 check(matchingPractice?.texts?.length === 8 && matchingPractice?.options?.length === 10 && matchingPractice.questions?.length === 8, "Standalone CEFR Part 2: expected eight texts, ten statements and eight matches");
