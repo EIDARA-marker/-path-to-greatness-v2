@@ -12,7 +12,7 @@ const scoringSource = fs.readFileSync(scoringFile, "utf8");
 const appSource = fs.readFileSync(appFile, "utf8");
 if (!scoringSource.includes('mode !== "test"')) errors.push("Grammar scoring endpoint must reject non-test modes.");
 if (/correct_answer\s*:/.test(scoringSource) || /explanation_uz\s*:/.test(scoringSource)) errors.push("Grammar scoring endpoint must never return answer keys or explanations.");
-if (scoringSource.includes("details") && /return json\(\{[^}]*details/.test(scoringSource)) errors.push("Grammar scoring endpoint must not return per-question correctness details.");
+if (scoringSource.includes("details")) errors.push("Grammar scoring endpoint must not return per-question correctness details.");
 if (appSource.includes("submitGrammarPracticeAnswer")) errors.push("Practice must not call the formal test answer-key endpoint.");
 if (!appSource.includes('task:"Grammar practice question generation"')) errors.push("Practice must generate separate questions instead of reusing the formal test bank.");
 const seenIds = new Set();
