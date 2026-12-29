@@ -38,6 +38,11 @@ if (!appSource.includes("currentUserId!==userId")) errors.push("Grammar progress
 if (!appSource.includes("user_grammar_settings") || !appSource.includes("placement_level")) errors.push("Grammar placement level must sync with the authenticated learner account.");
 if (!appSource.includes("ptg-cefr-user-id") || !appSource.includes("cachedOwner===userId")) errors.push("Cached Grammar placement must be bound to its original learner account.");
 if (!fs.existsSync(placementMigration)) errors.push("Grammar placement settings migration is missing.");
+else {
+  const placementSql = fs.readFileSync(placementMigration, "utf8");
+  const normalizedPlacementSql = placementSql.toLowerCase();
+  if (!normalizedPlacementSql.includes("auth.uid() = user_id") || !normalizedPlacementSql.includes("force row level security")) errors.push("Grammar placement settings must be protected by owner-only RLS.");
+}
 if (!fs.existsSync(practicePlacementMigration)) errors.push("Grammar practice persistence and private placement-session migration is missing.");
 else {
   const sql = fs.readFileSync(practicePlacementMigration, "utf8").toLowerCase();
@@ -52,15 +57,10 @@ else {
   const bank = fs.readFileSync(placementBank, "utf8");
   if (!fn.includes("complete_grammar_placement_test") || !fn.includes("correct_option_index")) errors.push("Placement test must score server-held answer keys and finalize atomically.");
   if (!fn.includes("expires_at") || !fn.includes("submitted_at")) errors.push("Placement test sessions must expire and reject repeat submissions.");
-  if ((bank.match(/\\"id\\":/g) || []).length !== 48) errors.push("Server placement bank must contain all 48 existing LevelTest questions.");
+  if ((bank.match(/"id":/g) || []).length !== 48) errors.push("Server placement bank must contain all 48 existing LevelTest questions.");
 }
 if (!levelTestSource.includes("grammar-placement-test") || levelTestSource.includes("const BANK")) errors.push("LevelTest must obtain its questions and score from the server, not a browser answer bank.");
 if (!appSource.includes("grammar_practice_sessions") || !appSource.includes("resumeGrammarPracticeSession")) errors.push("AI Grammar Practice must save and restore its session after reload.");
-else {
-  const placementSql = fs.readFileSync(placementMigration, "utf8");
-  const normalizedPlacementSql = placementSql.toLowerCase();
-  if (!normalizedPlacementSql.includes("auth.uid() = user_id") || !normalizedPlacementSql.includes("force row level security")) errors.push("Grammar placement settings must be protected by owner-only RLS.");
-}
 const seenIds = new Set();
 const seenTitles = new Set();
 const globalQuestionSet = new Set();
