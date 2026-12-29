@@ -60,6 +60,7 @@ else {
   if ((bank.match(/"id":/g) || []).length !== 48) errors.push("Server placement bank must contain all 48 existing LevelTest questions.");
 }
 if (!levelTestSource.includes("grammar-placement-test") || levelTestSource.includes("const BANK")) errors.push("LevelTest must obtain its questions and score from the server, not a browser answer bank.");
+if (!placementFunction.includes("slice(0, 5)") || !levelTestSource.includes("length !== 30") || !placementFunction.includes("scores[level] >= 3")) errors.push("Grammar placement must use five questions per CEFR level and the matching server threshold.");
 if (!appSource.includes("grammar_practice_sessions") || !appSource.includes("resumeGrammarPracticeSession")) errors.push("AI Grammar Practice must save and restore its session after reload.");
 const seenIds = new Set();
 const seenTitles = new Set();
