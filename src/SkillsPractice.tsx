@@ -26,7 +26,7 @@ export default function SkillsPractice({mode,onBack}:Props){
   if(!task||readingSubmitting)return;
   setReadingSubmitting(true);setNotice("");
   try{
-   const cleanAnswers=Object.fromEntries(task.questions.map((q:any,i:number)=>[String(i+1),String(answers[i]??"").replace(/^text:/,"").trim()]));
+   const cleanAnswers:Record<number,string>={};task.questions.forEach((q:any,i:number)=>{cleanAnswers[i+1]=String(answers[i]??"").replace(/^text:/,"").trim();});
    const result=await submitReadingAttempt(String(task.id),cleanAnswers);
    setReadingResult(result);setDone(true);setNotice("Reading natijasi serverda tekshirildi va saqlandi.");
   }catch(error:any){setNotice(error?.message??"Reading javoblarini serverda tekshirib bo‘lmadi. Qayta urinib ko‘ring.");}
