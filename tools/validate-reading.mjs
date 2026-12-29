@@ -87,6 +87,10 @@ for (const task of practice) {
 
 const unique = (values) => new Set(values.map((value) => String(value).trim().toLowerCase())).size === values.length;
 const practiceKeysMigration = fs.readFileSync(new URL("../supabase/migrations/20261229230000_secure_standalone_reading_practice_keys.sql", import.meta.url), "utf8");
+const readingAccessMigration = fs.readFileSync(new URL("../supabase/migrations/20261229234000_restrict_reading_material_client_access.sql", import.meta.url), "utf8").toLowerCase();
+check(readingAccessMigration.includes("revoke select on table public.reading_materials from public, anon, authenticated"), "Reading materials containing answer keys must not be visible to ordinary client roles");
+check(readingAccessMigration.includes("using (private.is_admin((select auth.uid())))"), "Reading materials must remain readable only by trusted admins and server functions");
+
 const practiceKeyRows = practiceKeysMigration.split("\n").filter((line) => line.startsWith("('read-") && line.includes(", 1, ") && line.includes(", ARRAY["));
 check(practiceKeyRows.length === 53, "Standalone Reading Practice: expected all 53 server-side answer keys in the migration");
 for (const task of practice) check(practiceKeysMigration.includes("'" + task.id + "'"), task.id + ": missing from the server-side Reading answer-key migration");
