@@ -1,4 +1,4 @@
-import { calculatePlacementLevel } from "./logic.ts";
+import { calculatePlacementLevel, toPublicPlacementQuestions } from "./logic.ts";
 
 Deno.test("placement starts at A1 when A1 threshold is not met", () => {
   const scores = { A1: 2, A2: 5, B1: 5, B2: 5, C1: 5, C2: 5 };
@@ -20,4 +20,14 @@ Deno.test("placement threshold is exactly three out of five", () => {
   const failed = { A1: 3, A2: 2, B1: 5, B2: 5, C1: 5, C2: 5 };
   if (calculatePlacementLevel(passed) !== "C2") throw new Error("Expected C2");
   if (calculatePlacementLevel(failed) !== "A1") throw new Error("Expected A1");
+});
+
+Deno.test("public placement questions never expose the private correct option index", () => {
+  const privateQuestions = Array.from({ length: 30 }, (_, index) => ({
+    id: index + 1, level: "A1", question: "Question " + index, options: ["a", "b", "c", "d"], correct_option_index: 2,
+  }));
+  const publicQuestions = toPublicPlacementQuestions(privateQuestions);
+  if (publicQuestions.length !== 30) throw new Error("Expected 30 public questions");
+  if ("correct_option_index" in publicQuestions[0]) throw new Error("Private answer key leaked to client");
+  if (JSON.stringify(Object.keys(publicQuestions[0]).sort()) !== JSON.stringify(["id", "level", "options", "question"])) throw new Error("Unexpected public question fields");
 });
