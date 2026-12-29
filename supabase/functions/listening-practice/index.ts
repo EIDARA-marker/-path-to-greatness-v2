@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { BANK } from "./bank.ts";
+import { evaluateListeningAnswers } from "./logic.ts";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
@@ -70,39 +71,14 @@ Deno.serve(async (req: Request) => {
         source = "database";
       }
       if (!task || !Array.isArray(task.questions) || task.questions.length === 0) return json({ error: "Listening topshirig‘i topilmadi." }, 404);
-      const keys = Object.keys(submitted);
-      if (keys.length !== task.questions.length) return json({ error: "Barcha Listening savollariga javob bering." }, 400);
-      let correct = 0;
-      const verified: Record<string, { correct: boolean; answer: string; explanation_uz: string }> = {};
-      const mistakes: any[] = [];
-      for (let i = 0; i < task.questions.length; i++) {
-        const q = task.questions[i];
-        if (!Object.prototype.hasOwnProperty.call(submitted, String(i))) return json({ error: "Listening savol javobi yetishmayapti." }, 400);
-        const raw = submitted[String(i)];
-        const choices = Array.isArray(q.choices) ? q.choices : [];
-        let isCorrect = false;
-        let answerLabel = "";
-        let pickedLabel = "";
-        if (choices.length) {
-          const picked = Number(raw);
-          const answer = Number(q.answer);
-          if (!Number.isInteger(picked) || picked < 0 || picked >= choices.length || !Number.isInteger(answer) || answer < 0 || answer >= choices.length) return json({ error: "Listening variant javobi noto‘g‘ri." }, 400);
-          isCorrect = picked === answer;
-          answerLabel = String(choices[answer]);
-          pickedLabel = String(choices[picked]);
-        } else {
-          if (typeof raw !== "string" || raw.trim().length === 0 || raw.length > 300) return json({ error: "Listening matn javobi noto‘g‘ri." }, 400);
-          const accepted = Array.isArray(q.answer) ? q.answer.map(String) : [String(q.answer ?? "")];
-          isCorrect = accepted.some((answer: string) => normalize(answer) === normalize(raw));
-          answerLabel = accepted[0] ?? "";
-          pickedLabel = raw.trim();
-        }
-        if (isCorrect) correct++;
-        verified[String(i)] = { correct: isCorrect, answer: answerLabel, explanation_uz: String(q.explanationUz ?? "Javob audio mazmuniga asoslanadi.") };
-        if (!isCorrect) mistakes.push({ question: String(q.q ?? q.question ?? ""), picked: pickedLabel, answer: answerLabel, explanationUz: String(q.explanationUz ?? "") });
+      let evaluation;
+      try {
+        evaluation = evaluateListeningAnswers(task.questions, submitted as Record<string, unknown>);
+      } catch (error) {
+        return json({ error: error instanceof Error ? error.message : "Listening javoblari noto‘g‘ri." }, 400);
       }
-      const total = task.questions.length;
-      const percent = Math.round(correct / total * 100);
+      const { score, answers: verified, mistakes } = evaluation;
+      const { correct, total, percent } = score;
       const saved = await fetch(url + "/rest/v1/learning_attempts", {
         method: "POST", headers: { ...headers, Prefer: "return=minimal" },
         body: JSON.stringify({
@@ -116,7 +92,7 @@ Deno.serve(async (req: Request) => {
         console.error("Listening attempt save failed", saved.status, details.slice(0, 400));
         throw new Error("Listening natijasini hisobga saqlab bo‘lmadi.");
       }
-      return json({ success: true, score: { correct, total, percent }, answers: verified });
+      return json({ success: true, score, answers: verified });
     }
     return json({ error: "Noma’lum amal." }, 400);
   } catch (error) {
