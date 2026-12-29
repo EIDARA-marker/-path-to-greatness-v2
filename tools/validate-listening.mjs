@@ -31,8 +31,8 @@ check(client.includes('functions.invoke("listening-practice"') && client.include
 check(endpoint.includes("evaluateListeningAnswers") && endpoint.includes('"/rest/v1/learning_attempts"'), "Listening endpoint must validate answers and persist learning attempts.");
 check(logic.includes("All Listening questions must be answered.") && tests.includes("Deno.test"), "Listening validation logic and automated tests are required.");
 check(migration.toLowerCase().includes("revoke all on table public.listening_materials from public, anon, authenticated"), "Listening materials must revoke all client privileges.");
-check(!/grant\\s+select[^;]*\\bto\\s+authenticated/i.test(migration), "Listening source materials must not grant SELECT back to authenticated clients.");
-check(/grant\\s+select\\s+on\\s+table\\s+public\\.listening_materials\\s+to\\s+service_role/i.test(migration), "Listening server endpoint must retain service_role SELECT access.");
+check(!/grant\s+select[^;]*\bto\s+authenticated/i.test(migration), "Listening source materials must not grant SELECT back to authenticated clients.");
+check(/grant\s+select\s+on\s+table\s+public\.listening_materials\s+to\s+service_role/i.test(migration), "Listening server endpoint must retain service_role SELECT access.");
 
 if (errors.length) {
   console.error("Listening validation failed:");
