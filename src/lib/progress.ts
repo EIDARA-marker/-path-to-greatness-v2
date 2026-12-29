@@ -122,7 +122,6 @@ export type GrammarAttemptResult = {
   lesson_id: number;
   passed: boolean;
   score: { correct: number; total: 20; percent: number };
-  details: Array<{ question_index: number; correct: boolean }>;
 };
 
 export async function submitGrammarAttempt(
@@ -154,14 +153,6 @@ export async function submitGrammarAttempt(
     !Number.isInteger(data?.score?.correct) ||
     data?.score?.total !== 20 ||
     !Number.isInteger(data?.score?.percent) ||
-    !Array.isArray(data?.details) ||
-    data.details.length !== 20 ||
-    data.details.some((detail: any, index: number) =>
-      detail?.question_index !== index ||
-      typeof detail?.correct !== "boolean" ||
-      Object.prototype.hasOwnProperty.call(detail, "correct_answer") ||
-      Object.prototype.hasOwnProperty.call(detail, "explanation_uz")
-    ) ||
     data.score.percent !== Math.round((data.score.correct / 20) * 100) ||
     data.passed !== (data.score.correct >= 16)
   ) {
