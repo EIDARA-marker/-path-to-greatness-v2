@@ -4,6 +4,7 @@ const client = fs.readFileSync("src/SkillsPractice.tsx", "utf8");
 const ai = fs.readFileSync("supabase/functions/path-to-greatness-ai/index.ts", "utf8");
 const audioOnlyMigration = fs.readFileSync("supabase/migrations/20261229241000_allow_audio_only_speaking_practice.sql", "utf8").toLowerCase();
 const secureBucket = fs.readFileSync("supabase/migrations/20261229235000_secure_speaking_recording_storage.sql", "utf8").toLowerCase();
+const promptMigration = fs.readFileSync("supabase/migrations/20261229242000_persist_speaking_prompt_text.sql", "utf8").toLowerCase();
 const errors = [];
 const required = [
   "values ('speaking-recordings', 'speaking-recordings', false",
@@ -21,5 +22,6 @@ if (!ai.includes("consume_ptg_ai_request_slot") || !ai.includes("p_limit: 15") |
 if (!quotaMigration.includes("pg_advisory_xact_lock") || !quotaMigration.includes("grant execute on function public.consume_ptg_ai_request_slot(uuid, integer, integer) to service_role")) errors.push("AI request quota must be atomic and callable only by service_role.");
 if (!audioOnlyMigration.includes("new.audio_path") || !audioOnlyMigration.includes("speaking_response_too_short") || !audioOnlyMigration.includes("split_part(new.audio_path")) errors.push("Speaking trigger must allow owned audio-only submissions and reject foreign audio paths.");
 if (!secureBucket.includes("12582912") || !secureBucket.includes("audio/wav")) errors.push("Private Speaking bucket size and MIME types must match the client uploader.");
+if (!promptMigration.includes("add column if not exists prompt_text text not null default") || !client.includes("prompt_text,response_text,audio_path")) errors.push("Speaking submissions must preserve the exact prompt for retry after reload.");
 if (errors.length) { console.error("Speaking security validation failed:\n" + errors.join("\n")); process.exit(1); }
 console.log("Speaking security validation passed: private bucket and owner-scoped upload/read/delete policies.");
