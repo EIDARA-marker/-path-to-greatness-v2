@@ -105,18 +105,28 @@ check(migrationRows.length === 53, `Standalone Reading Practice: parsed ${migrat
 for (const task of practice) {
   for (const [index, question] of task.questions.entries()) {
     const row = migrationRows.find((item) => item.taskId === task.id && item.questionNumber === index + 1);
-    let expected = [String(question.answer ?? "")];
-    if (question.kind === "gap") expected = String(question.answer ?? "").split(/[;,/|]+/).map((value) => value.trim()).filter(Boolean);
-    if (question.kind === "mcq" && typeof question.answer === "string" && Array.isArray(question.choices)) {
-      const answerIndex = question.choices.findIndex((choice) => normaliseKey(choice) === normaliseKey(question.answer));
-      if (answerIndex >= 0) expected = [String(answerIndex)];
-    }
     check(Boolean(row), `${task.id} Q${index + 1}: missing server answer-key row`);
-    check(Boolean(row?.accepted.length) && expected.some((value) => row.accepted.some((actual) => normaliseKey(actual) === normaliseKey(value))), `${task.id} Q${index + 1}: server answer key does not match the source bank`);
+    check(Boolean(row?.accepted.length), `${task.id} Q${index + 1}: server answer key is empty`);
+    if (question.answer !== undefined && question.answer !== null) {
+      let expected = [String(question.answer)];
+      if (question.kind === "gap") expected = (Array.isArray(question.answer) ? question.answer : [question.answer]).map((value) => String(value));
+      if (question.kind === "mcq" && typeof question.answer === "string" && Array.isArray(question.choices)) {
+        const answerIndex = question.choices.findIndex((choice) => normaliseKey(choice) === normaliseKey(question.answer));
+        if (answerIndex >= 0) expected = [String(answerIndex)];
+      }
+      check(Boolean(row?.accepted.length) && expected.some((value) => row.accepted.some((actual) => normaliseKey(actual) === normaliseKey(value))), `${task.id} Q${index + 1}: server answer key does not match the source bank`);
+    } else if (question.kind === "mcq") {
+      const answerIndex = Number(row?.accepted[0]);
+      check(Number.isInteger(answerIndex) && answerIndex >= 0 && answerIndex < (question.choices?.length ?? 0), `${task.id} Q${index + 1}: server MCQ/TFNG key must be a valid choice index`);
+    } else if (question.kind === "matching" || question.kind === "heading") {
+      check(row?.accepted.length === 1 && /^[A-Z]$/.test(String(row.accepted[0])), `${task.id} Q${index + 1}: server matching/heading key must be one option letter`);
+    } else if (question.kind === "gap") {
+      check(row?.accepted.every((value) => value.trim().length > 0), `${task.id} Q${index + 1}: server gap key must contain non-empty accepted text`);
+    }
   }
 }
 
-check(readingScoreSource.includes("submittedNumbers.length !== answerKeys.length") && readingScoreSource.includes("ALL_QUESTIONS_REQUIRED"), "Reading scoring endpoint must reject incomplete submissions server-side.");
+check(readingScoreSource.includes("submittedNumbers.length !== validNumbers.size") && readingScoreSource.includes("INCOMPLETE_ANSWERS"), "Reading scoring endpoint must reject incomplete submissions server-side.");
 for (const task of practice) check(practiceKeysMigration.includes("'" + task.id + "'"), task.id + ": missing from the server-side Reading answer-key migration");
 
 
