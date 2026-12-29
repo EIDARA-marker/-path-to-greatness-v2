@@ -63,6 +63,7 @@ else {
   if ((bank.match(/"id":/g) || []).length !== 48) errors.push("Server placement bank must contain all 48 existing LevelTest questions.");
 }
 if (!levelTestSource.includes("grammar-placement-test") || levelTestSource.includes("const BANK")) errors.push("LevelTest must obtain its questions and score from the server, not a browser answer bank.");
+if (!appSource.includes('from("user_grammar_settings").select("placement_level")') || appSource.includes('from("user_grammar_settings").upsert(')) errors.push("Client must read, not write, the server-verified Grammar placement setting.");
 if (!levelTestSource.includes("length !== 30")) errors.push("Grammar placement frontend must require all 30 answers.");
 if (!appSource.includes("grammar_practice_sessions") || !appSource.includes("resumeGrammarPracticeSession")) errors.push("AI Grammar Practice must save and restore its session after reload.");
 const seenIds = new Set();
