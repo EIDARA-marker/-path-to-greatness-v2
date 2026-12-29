@@ -146,15 +146,21 @@ export default function BattleLabVocabulary() {
       sendToFrame([]);
       if (nextUserId === "guest") return;
       try {
-        const { data, error } = await client
-          .from("learning_review_items")
-          .select("source_id,prompt,answer,explanation,metadata,due_at,interval_days,repetitions")
-          .eq("user_id", nextUserId)
-          .eq("skill", "vocabulary")
-          .limit(5000);
-        if (error) throw error;
-        if (!active || generation !== currentGeneration || userId !== nextUserId) return;
-        const words: SyncedWord[] = (data ?? []).map((row: any) => {
+        const rows: any[] = [];
+        const pageSize = 1000;
+        for (let offset = 0; ; offset += pageSize) {
+          const { data, error } = await client
+            .from("learning_review_items")
+            .select("source_id,prompt,answer,explanation,metadata,due_at,interval_days,repetitions")
+            .eq("user_id", nextUserId)
+            .eq("skill", "vocabulary")
+            .range(offset, offset + pageSize - 1);
+          if (error) throw error;
+          if (!active || generation !== currentGeneration || userId !== nextUserId) return;
+          rows.push(...(data ?? []));
+          if ((data?.length ?? 0) < pageSize) break;
+        }
+        const words: SyncedWord[] = rows.map((row: any) => {
           const metadata = row.metadata && typeof row.metadata === "object" ? row.metadata : {};
           const item: SyncedWord = {
             unitId: String(metadata.unitId ?? ""),
