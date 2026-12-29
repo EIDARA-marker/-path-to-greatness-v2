@@ -71,7 +71,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
       <p className="sub">{NAMES[result]} · Natija serverda hisoblandi va hisobingizga saqlandi.</p>
       <div className="word">
         <b style={{ display: "flex", alignItems: "center", gap: 6 }}><Trophy size={18}/> Daraja bo‘yicha natija</b>
-        {LEVELS.map(level => <div key={level} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0" }}><span>{level} · {NAMES[level]}</span><span>{scores[level] ?? 0} / 3</span></div>)}
+        {LEVELS.map(level => <div key={level} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0" }}><span>{level} · {NAMES[level]}</span><span>{scores[level] ?? 0} / 5</span></div>)}
       </div>
       <button className="lime full" onClick={() => void savePlacement()} disabled={savingPlacement}>{savingPlacement ? "Saqlanmoqda…" : "Shu darajadan boshlash"}</button>
       {saveError && <p role="alert" className="errorText">{saveError}</p>}
