@@ -24,13 +24,23 @@ Deno.serve(async (req: Request) => {
 
     const body = await req.json();
     const topicId = Number(body?.topic_id);
+    const mode = body?.mode ?? "test";
     const submitted = body?.answers;
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json({ error: "Grammar topic ID is invalid." }, 400);
-    if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) return json({ error: "Answers must be an object." }, 400);
-    const keys = Object.keys(submitted);
-    if (keys.length !== 20 || keys.some((key) => !/^(?:[0-9]|1[0-9])$/.test(key))) return json({ error: "Exactly 20 numbered answers are required." }, 400);
-    for (let index = 0; index < 20; index += 1) {
-      if (typeof submitted[String(index)] !== "string" || submitted[String(index)].length > 500) return json({ error: "One or more answers are invalid." }, 400);
+    if (mode === "practice") {
+      if (!Number.isSafeInteger(body?.question_index) || body.question_index < 0 || body.question_index >= 20 ||
+          typeof body?.answer !== "string" || !body.answer.trim() || body.answer.length > 500) {
+        return json({ error: "Practice answer is invalid." }, 400);
+      }
+    } else if (mode === "test") {
+      if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) return json({ error: "Answers must be an object." }, 400);
+      const keys = Object.keys(submitted);
+      if (keys.length !== 20 || keys.some((key) => !/^(?:[0-9]|1[0-9])$/.test(key))) return json({ error: "Exactly 20 numbered answers are required." }, 400);
+      for (let index = 0; index < 20; index += 1) {
+        if (typeof submitted[String(index)] !== "string" || submitted[String(index)].length > 500) return json({ error: "One or more answers are invalid." }, 400);
+      }
+    } else {
+      return json({ error: "Grammar submission mode is invalid." }, 400);
     }
 
     const keyResponse = await fetch(`${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=eq.${topicId}&select=accepted_answers,topic_title`, {
@@ -43,6 +53,22 @@ Deno.serve(async (req: Request) => {
     const topicTitle = keyRow?.topic_title;
     if (!Array.isArray(accepted) || accepted.length !== 20 || typeof topicTitle !== "string") {
       return json({ error: "This Grammar test is not configured on the server." }, 404);
+    }
+
+    if (mode === "practice") {
+      const questionIndex = Number(body.question_index);
+      const acceptedAnswer = accepted[questionIndex];
+      if (typeof acceptedAnswer !== "string" || typeof explanations[questionIndex] !== "string") {
+        return json({ error: "This Grammar practice item is not configured." }, 404);
+      }
+      return json({
+        success: true,
+        topic_id: topicId,
+        question_index: questionIndex,
+        correct: body.answer === acceptedAnswer,
+        correct_answer: acceptedAnswer,
+        explanation_uz: explanations[questionIndex],
+      });
     }
 
     const topicLookup = await fetch(`${supabaseUrl}/rest/v1/grammar_topics?title=eq.${encodeURIComponent(topicTitle)}&select=id`, {
