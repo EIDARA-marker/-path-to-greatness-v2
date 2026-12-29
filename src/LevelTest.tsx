@@ -92,7 +92,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
       {error && <p role="alert" className="errorText">{error}</p>}
       <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
         {step > 0 && <button onClick={() => setStep(s => s - 1)} style={{ flex: 1 }}>‹ Orqaga</button>}
-        {step < questions.length - 1 ? <button className="lime" style={{ flex: 2 }} disabled={picked === undefined} onClick={() => setStep(s => s + 1)}>Keyingi savol ›</button> : <button className="lime" style={{ flex: 2 }} disabled={Object.keys(answers).length !== 18 || submitting} onClick={() => void submitTest()}>{submitting ? "Server tekshirmoqda…" : "Natijani serverda tekshirish"}</button>}
+        {step < questions.length - 1 ? <button className="lime" style={{ flex: 2 }} disabled={picked === undefined} onClick={() => setStep(s => s + 1)}>Keyingi savol ›</button> : <button className="lime" style={{ flex: 2 }} disabled={Object.keys(answers).length !== 30 || submitting} onClick={() => void submitTest()}>{submitting ? "Server tekshirmoqda…" : "Natijani serverda tekshirish"}</button>}
       </div>
     </div>
   );
