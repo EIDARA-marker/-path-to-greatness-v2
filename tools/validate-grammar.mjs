@@ -130,7 +130,6 @@ if (!levelTestSource.includes("{scores[level] ?? 0} / 5")) errors.push("Grammar 
 if (!appSource.includes("const updates:any={updated_at:new Date().toISOString()}") || !appSource.includes("await persistGrammarPracticeSession({question,options,selected_answer:null")) errors.push("Grammar practice must persist new questions before allowing an answer and must update only changed session fields to avoid stale-state overwrites.");
 
 
-const appSource = fs.readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
 if (/from\(["']user_grammar_settings["']\)\.upsert/.test(appSource)) errors.push("Client must not write server-verified Grammar placement directly.");
 if (!appSource.includes('select("placement_level")')) errors.push("Grammar placement must be confirmed from the server before applying it in the UI.");
 
