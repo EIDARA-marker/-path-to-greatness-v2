@@ -60,9 +60,21 @@ Deno.serve(async (req: Request) => {
     }
     const lessonId = Number(matchingTopics[0].id);
 
-    // Enforce topic order inside each CEFR level on the server, not only in the UI.
-    // The placement test determines which level the UI offers; this guard prevents
-    // skipping earlier topics within whichever level the learner starts.
+    const placementResponse = await fetch(
+      `${supabaseUrl}/rest/v1/user_grammar_settings?user_id=eq.${user.id}&select=placement_level`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!placementResponse.ok) throw new Error("Could not verify the learner's Grammar placement level.");
+    const placementRows = await placementResponse.json();
+    if (!Array.isArray(placementRows) || placementRows.length > 1) {
+      throw new Error("The learner's Grammar placement setting is invalid.");
+    }
+    const placementLevel = placementRows[0]?.placement_level ?? "A1";
+    if (!["A1", "A2", "B1", "B2", "C1", "C2"].includes(placementLevel)) {
+      throw new Error("The learner's Grammar placement level is invalid.");
+    }
+
+    // Enforce placement-level access and sequential progress across CEFR levels on the server.
     const previousKeysResponse = await fetch(
       `${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=lt.${topicId}&select=topic_title`,
       { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
@@ -86,12 +98,13 @@ Deno.serve(async (req: Request) => {
         topicCatalog,
         completedLessonIds,
         currentTopicAlreadyCompleted,
+        placementLevel,
       );
     } catch (error) {
       return json({ error: error instanceof Error ? error.message : "Grammar topic prerequisites are invalid." }, 404);
     }
     if (!prerequisitesMet) {
-      return json({ error: "Avval shu CEFR darajasidagi oldingi Grammar mavzularini yakunlang." }, 403);
+      return json({ error: "Avval joylashuv darajangizdan boshlab oldingi Grammar mavzularini ketma-ket yakunlang." }, 403);
     }
 
     // Atomically cap repeated score submissions per user (10 per 10 minutes).
