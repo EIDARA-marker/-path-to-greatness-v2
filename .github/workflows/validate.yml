@@ -30,6 +30,10 @@ jobs:
           deno-version: v2.x
       - name: Type-check Reading scoring Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/reading-score-submit/index.ts
+      - name: Type-check Listening practice Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/listening-practice/index.ts
+      - name: Test Listening practice scoring logic
+        run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/listening-practice/logic.test.ts
       - name: Type-check Grammar scoring Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/index.ts
       - name: Type-check Grammar placement Edge Function
