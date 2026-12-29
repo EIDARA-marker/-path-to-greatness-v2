@@ -27,7 +27,7 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const headers = { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Content-Type": "application/json" };
     if (body?.action === "start") {
-      const selected = LEVELS.flatMap(level => shuffle(BANK.filter(q => q.level === level)).slice(0, 3));
+      const selected = LEVELS.flatMap(level => shuffle(BANK.filter(q => q.level === level)).slice(0, 5));
       const privateQuestions = selected.map(q => {
         const order = shuffle([0, 1, 2, 3]);
         return { id: q.id, level: q.level, question: q.q, options: order.map(i => q.options[i]), correct_option_index: order.indexOf(q.answer) };
@@ -54,13 +54,13 @@ Deno.serve(async (req: Request) => {
       if (session.submitted_at) return json({ error: "Bu test allaqachon topshirilgan." }, 409);
       if (Date.parse(session.expires_at) <= Date.now()) return json({ error: "Test vaqti tugagan. Yangi test boshlang." }, 410);
       const questions = session.questions;
-      if (!Array.isArray(questions) || questions.length !== 18) throw new Error("Test savollari serverda noto‘g‘ri saqlangan.");
+      if (!Array.isArray(questions) || questions.length !== 30) throw new Error("Test savollari serverda noto‘g‘ri saqlangan.");
       const keys = Object.keys(answers);
-      if (keys.length !== 18 || questions.some((q: any) => !Object.prototype.hasOwnProperty.call(answers, String(q.id)) || !Number.isInteger(answers[String(q.id)]) || answers[String(q.id)] < 0 || answers[String(q.id)] > 3)) return json({ error: "Barcha 18 savolga javob bering." }, 400);
+      if (keys.length !== 30 || questions.some((q: any) => !Object.prototype.hasOwnProperty.call(answers, String(q.id)) || !Number.isInteger(answers[String(q.id)]) || answers[String(q.id)] < 0 || answers[String(q.id)] > 3)) return json({ error: "Barcha 18 savolga javob bering." }, 400);
       const scores: Record<string, number> = Object.fromEntries(LEVELS.map(level => [level, 0]));
       for (const q of questions) if (answers[String(q.id)] === q.correct_option_index) scores[q.level] += 1;
       let result = "A1";
-      for (const level of LEVELS) { if (scores[level] >= 2) result = level; else break; }
+      for (const level of LEVELS) { if (scores[level] >= 3) result = level; else break; }
       const now = new Date().toISOString();
       const completed = await fetch(url + "/rest/v1/rpc/complete_grammar_placement_test", {
         method: "POST", headers,
