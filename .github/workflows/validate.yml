@@ -34,6 +34,8 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Type-check AI tutor Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/path-to-greatness-ai/index.ts
       - name: Type-check Reading scoring Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/reading-score-submit/index.ts
       - name: Type-check Listening practice Edge Function
