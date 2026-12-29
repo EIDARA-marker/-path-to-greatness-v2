@@ -194,7 +194,7 @@ export async function saveWritingSubmission(taskId: number, responseText: string
   return Number(data.id);
 }
 
-export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string,audioPath:string|null=null,audioMimeType:string|null=null,audioDurationMs:number|null=null):Promise<number>{
+export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string,audioPath:string|null=null,audioMimeType:string|null=null,audioDurationMs:number|null=null,promptText:string=""):Promise<number>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError)throw userError;
@@ -202,7 +202,7 @@ export async function saveSpeakingSubmission(promptId:number|null,promptTitle:st
   const cleanText=responseText.trim();
   if(promptId!==null&&(!Number.isSafeInteger(promptId)||promptId<=0))throw new Error("Speaking topshirig‘i ID raqami noto‘g‘ri.");
   if(!promptTitle.trim()||(!cleanText&&!audioPath)||cleanText.length>12000)throw new Error("Speaking uchun audio yoki transkript yuboring; matn 12 000 belgidan oshmasin.");
-  if(audioPath&&(!audioPath.startsWith(user.id+"/")||audioPath.includes("..")||audioPath.startsWith("/")))throw new Error("Speaking audio yo‘li noto‘g‘ri.");const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,response_text:cleanText,audio_path:audioPath,audio_mime_type:audioMimeType,audio_duration_ms:audioDurationMs}).select("id").single();
+  if(audioPath&&(!audioPath.startsWith(user.id+"/")||audioPath.includes("..")||audioPath.startsWith("/")))throw new Error("Speaking audio yo‘li noto‘g‘ri.");const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,prompt_text:promptText.trim().slice(0,4000),response_text:cleanText,audio_path:audioPath,audio_mime_type:audioMimeType,audio_duration_ms:audioDurationMs}).select("id").single();
   if(error)throw error;
   return Number(data.id);
 }
