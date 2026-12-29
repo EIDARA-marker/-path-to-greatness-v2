@@ -65,27 +65,6 @@ export async function saveLessonProgress(
     .from("lesson_progress")
     .upsert(payload, { onConflict: "user_id,lesson_kind,lesson_id" });
   if (error) throw error;
-  if (status === "completed") {
-    // Atomic insert-if-absent avoids duplicate-key failures when multiple
-    // completion events arrive at nearly the same time. Existing schedules
-    // are deliberately left untouched.
-    const reviewPayload = {
-      user_id: user.id,
-      item_type: lessonKind,
-      item_id: numericLessonId,
-      due_at: new Date().toISOString(),
-      interval_days: 0,
-      repetitions: 0,
-      ease_factor: 2.5,
-    };
-    const { error: reviewError } = await supabaseClient
-      .from("review_queue")
-      .upsert(reviewPayload, {
-        onConflict: "user_id,item_type,item_id",
-        ignoreDuplicates: true,
-      });
-    if (reviewError) throw reviewError;
-  }
 }
 
 export type ReadingAttemptResult = {
