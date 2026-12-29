@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
       const questions = session.questions;
       if (!Array.isArray(questions) || questions.length !== 30) throw new Error("Test savollari serverda noto‘g‘ri saqlangan.");
       const keys = Object.keys(answers);
-      if (keys.length !== 30 || questions.some((q: any) => !Object.prototype.hasOwnProperty.call(answers, String(q.id)) || !Number.isInteger(answers[String(q.id)]) || answers[String(q.id)] < 0 || answers[String(q.id)] > 3)) return json({ error: "Barcha 18 savolga javob bering." }, 400);
+      if (keys.length !== 30 || questions.some((q: any) => !Object.prototype.hasOwnProperty.call(answers, String(q.id)) || !Number.isInteger(answers[String(q.id)]) || answers[String(q.id)] < 0 || answers[String(q.id)] > 3)) return json({ error: "Barcha 30 savolga javob bering." }, 400);
       const scores: Record<string, number> = Object.fromEntries(LEVELS.map(level => [level, 0]));
       for (const q of questions) if (answers[String(q.id)] === q.correct_option_index) scores[q.level] += 1;
       let result = "A1";
