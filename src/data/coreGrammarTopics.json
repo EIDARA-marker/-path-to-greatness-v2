@@ -10653,7 +10653,7 @@
           ]
         },
         {
-          "question": "Good ravish shakli qaysi?",
+          "question": "What is the adverb form of “good”?",
           "options": [
             "well",
             "goodly",
@@ -10665,8 +10665,8 @@
           "question": "The soup smells ___.",
           "options": [
             "deliciously",
-            "deliciousness",
             "delicious",
+            "deliciousness",
             "deliciously good"
           ]
         },
