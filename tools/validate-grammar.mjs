@@ -11,6 +11,7 @@ const errors = [];
 const scoringSource = fs.readFileSync(scoringFile, "utf8");
 const appSource = fs.readFileSync(appFile, "utf8");
 if (!scoringSource.includes('mode !== "test"')) errors.push("Grammar scoring endpoint must reject non-test modes.");
+if (!scoringSource.includes("previousTopicIds.some")) errors.push("Grammar scoring endpoint must enforce sequential topics within each CEFR level.");
 if (/correct_answer\s*:/.test(scoringSource) || /explanation_uz\s*:/.test(scoringSource)) errors.push("Grammar scoring endpoint must never return answer keys or explanations.");
 if (scoringSource.includes("details")) errors.push("Grammar scoring endpoint must not return per-question correctness details.");
 if (appSource.includes("submitGrammarPracticeAnswer")) errors.push("Practice must not call the formal test answer-key endpoint.");
