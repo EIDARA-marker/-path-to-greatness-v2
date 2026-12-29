@@ -96,11 +96,25 @@ const buildQuiz = (): Q[] => {
   return out;
 };
 
-export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onDone?: (level: string) => void }) {
+export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onDone?: (level: string) => void | Promise<void> }) {
   const [seed, setSeed] = useState(0);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [done, setDone] = useState(false);
+  const [savingPlacement, setSavingPlacement] = useState(false);
+  const [placementSaveError, setPlacementSaveError] = useState("");
+  const savePlacement = async () => {
+    if (!onDone || savingPlacement) return;
+    setSavingPlacement(true);
+    setPlacementSaveError("");
+    try {
+      await onDone(result);
+    } catch (error) {
+      setPlacementSaveError(error instanceof Error ? error.message : "Daraja saqlanmadi. Qayta urinib ko‘ring.");
+    } finally {
+      setSavingPlacement(false);
+    }
+  };
   const quiz = useMemo(() => buildQuiz(), [seed]);
 
   const stats = useMemo(() => {
@@ -161,7 +175,8 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
             </div>
           ))}
         </div>
-        <button className="lime full" onClick={() => onDone?.(result)}>Shu darajadan boshlash</button>
+        <button className="lime full" onClick={() => void savePlacement()} disabled={savingPlacement}>{savingPlacement ? "Saqlanmoqda…" : "Shu darajadan boshlash"}</button>
+        {placementSaveError && <p role="alert" className="errorText">{placementSaveError}</p>}
         <button className="full" style={{ marginTop: 8 }} onClick={restart}><RotateCcw size={15} /> Boshqa savollar bilan qayta ishlash</button>
       </div>
     );

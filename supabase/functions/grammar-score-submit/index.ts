@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { calculateGrammarScore, hasGrammarTopicPrerequisites, validateGrammarSubmission } from "./logic.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -25,34 +26,14 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const topicId = Number(body?.topic_id);
     const mode = body?.mode ?? "test";
-    const submitted = body?.answers;
+    const rawSubmitted = body?.answers;
+    if (mode !== "test") return json({ error: "Only full test submissions are supported. Practice uses separate AI-generated questions." }, 400);
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json({ error: "Grammar topic ID is invalid." }, 400);
-    const explanationResponse = await fetch(
-      `${supabaseUrl}/rest/v1/grammar_topic_answer_explanations?topic_id=eq.${topicId}&select=explanations_uz`,
-      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
-    );
-    if (!explanationResponse.ok) throw new Error("Could not load the server explanations.");
-    const explanationRows = await explanationResponse.json();
-    const explanations = explanationRows?.[0]?.explanations_uz;
-    if (!Array.isArray(explanations) || explanations.length !== 20 ||
-        explanations.some((item: unknown) => typeof item !== "string" || !item.trim())) {
-      return json({ error: "This Grammar test does not have 20 valid explanations configured." }, 404);
-    }
-
-    if (mode === "practice") {
-      if (!Number.isSafeInteger(body?.question_index) || body.question_index < 0 || body.question_index >= 20 ||
-          typeof body?.answer !== "string" || !body.answer.trim() || body.answer.length > 500) {
-        return json({ error: "Practice answer is invalid." }, 400);
-      }
-    } else if (mode === "test") {
-      if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) return json({ error: "Answers must be an object." }, 400);
-      const keys = Object.keys(submitted);
-      if (keys.length !== 20 || keys.some((key) => !/^(?:[0-9]|1[0-9])$/.test(key))) return json({ error: "Exactly 20 numbered answers are required." }, 400);
-      for (let index = 0; index < 20; index += 1) {
-        if (typeof submitted[String(index)] !== "string" || submitted[String(index)].length > 500) return json({ error: "One or more answers are invalid." }, 400);
-      }
-    } else {
-      return json({ error: "Grammar submission mode is invalid." }, 400);
+    let submitted: Record<string, string>;
+    try {
+      submitted = validateGrammarSubmission(rawSubmitted);
+    } catch (error) {
+      return json({ error: error instanceof Error ? error.message : "Grammar answers are invalid." }, 400);
     }
 
     const keyResponse = await fetch(`${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=eq.${topicId}&select=accepted_answers,topic_title`, {
@@ -67,41 +48,79 @@ Deno.serve(async (req: Request) => {
       return json({ error: "This Grammar test is not configured on the server." }, 404);
     }
 
-    if (mode === "practice") {
-      const questionIndex = Number(body.question_index);
-      const acceptedAnswer = accepted[questionIndex];
-      if (typeof acceptedAnswer !== "string" || typeof explanations[questionIndex] !== "string") {
-        return json({ error: "This Grammar practice item is not configured." }, 404);
-      }
-      return json({
-        success: true,
-        topic_id: topicId,
-        question_index: questionIndex,
-        correct: body.answer === acceptedAnswer,
-        correct_answer: acceptedAnswer,
-        explanation_uz: explanations[questionIndex],
-      });
-    }
-
-    const topicLookup = await fetch(`${supabaseUrl}/rest/v1/grammar_topics?title=eq.${encodeURIComponent(topicTitle)}&select=id`, {
+    const topicCatalogResponse = await fetch(`${supabaseUrl}/rest/v1/grammar_topics?select=id,title`, {
       headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
     });
-    if (!topicLookup.ok) throw new Error("Could not resolve the Grammar lesson.");
-    const topicRows = await topicLookup.json();
-    if (!Array.isArray(topicRows) || topicRows.length !== 1 || !Number.isSafeInteger(Number(topicRows[0]?.id))) {
+    if (!topicCatalogResponse.ok) throw new Error("Could not load the Grammar topic catalog.");
+    const topicCatalog = await topicCatalogResponse.json();
+    if (!Array.isArray(topicCatalog)) throw new Error("The Grammar topic catalog is invalid.");
+    const matchingTopics = topicCatalog.filter((topic: any) => topic?.title === topicTitle);
+    if (matchingTopics.length !== 1 || !Number.isSafeInteger(Number(matchingTopics[0]?.id))) {
       return json({ error: "The Grammar lesson mapping is missing or ambiguous." }, 404);
     }
-    const lessonId = Number(topicRows[0].id);
+    const lessonId = Number(matchingTopics[0].id);
 
-    const details = accepted.map((answer: string, index: number) => ({
-      question_index: index,
-      correct: submitted[String(index)] === answer,
-      correct_answer: answer,
-      explanation_uz: explanations[index],
-    }));
-    const correct = details.filter((item: { correct: boolean }) => item.correct).length;
-    const percent = Math.round((correct / 20) * 100);
-    const passed = correct >= 16;
+    const placementResponse = await fetch(
+      `${supabaseUrl}/rest/v1/user_grammar_settings?user_id=eq.${user.id}&select=placement_level`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!placementResponse.ok) throw new Error("Could not verify the learner's Grammar placement level.");
+    const placementRows = await placementResponse.json();
+    if (!Array.isArray(placementRows) || placementRows.length > 1) {
+      throw new Error("The learner's Grammar placement setting is invalid.");
+    }
+    const placementLevel = placementRows[0]?.placement_level ?? "A1";
+    if (!["A1", "A2", "B1", "B2", "C1", "C2"].includes(placementLevel)) {
+      throw new Error("The learner's Grammar placement level is invalid.");
+    }
+
+    // Enforce placement-level access and sequential progress across CEFR levels on the server.
+    const previousKeysResponse = await fetch(
+      `${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=lt.${topicId}&select=topic_title`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!previousKeysResponse.ok) throw new Error("Could not verify the previous Grammar topics.");
+    const previousKeyRows = await previousKeysResponse.json();
+    const progressResponse = await fetch(
+      `${supabaseUrl}/rest/v1/lesson_progress?user_id=eq.${user.id}&lesson_kind=eq.grammar&status=eq.completed&select=lesson_id`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!progressResponse.ok) throw new Error("Could not verify Grammar progress.");
+    const progressRows = await progressResponse.json();
+    if (!Array.isArray(progressRows)) throw new Error("Grammar progress data is invalid.");
+    const completedLessonIds = new Set(progressRows.map((row: any) => String(row.lesson_id)));
+    const currentTopicAlreadyCompleted = completedLessonIds.has(String(lessonId));
+    let prerequisitesMet = false;
+    try {
+      prerequisitesMet = hasGrammarTopicPrerequisites(
+        topicTitle,
+        previousKeyRows,
+        topicCatalog,
+        completedLessonIds,
+        currentTopicAlreadyCompleted,
+        placementLevel,
+      );
+    } catch (error) {
+      return json({ error: error instanceof Error ? error.message : "Grammar topic prerequisites are invalid." }, 404);
+    }
+    if (!prerequisitesMet) {
+      return json({ error: "Avval joylashuv darajangizdan boshlab oldingi Grammar mavzularini ketma-ket yakunlang." }, 403);
+    }
+
+    // Atomically cap repeated score submissions per user (10 per 10 minutes).
+    // The database function serializes concurrent requests with an advisory lock.
+    const rateLimitResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_grammar_submission_slot`, {
+      method: "POST",
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_user_id: user.id }),
+    });
+    if (!rateLimitResponse.ok) throw new Error("Could not verify the Grammar submission limit.");
+    const rateLimitAllowed = await rateLimitResponse.json();
+    if (rateLimitAllowed !== true) {
+      return json({ error: "Juda ko‘p urinish qilindi. 10 daqiqadan keyin qayta urinib ko‘ring." }, 429);
+    }
+
+    const { correct, percent, passed } = calculateGrammarScore(accepted, submitted);
 
     if (passed) {
       const now = new Date().toISOString();
@@ -113,7 +132,7 @@ Deno.serve(async (req: Request) => {
       if (!progressResponse.ok) throw new Error("Could not save the verified Grammar result.");
 
     }
-    return json({ success: true, topic_id: topicId, lesson_id: lessonId, passed, score: { correct, total: 20, percent }, details });
+    return json({ success: true, topic_id: topicId, lesson_id: lessonId, passed, score: { correct, total: 20, percent } });
   } catch (error) {
     console.error("grammar-score-submit failed", error);
     return json({ error: error instanceof Error ? error.message : "Grammar scoring failed." }, 500);
