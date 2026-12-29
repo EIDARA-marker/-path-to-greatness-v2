@@ -22234,7 +22234,7 @@
           ]
         },
         {
-          "question": "If it ___ for your advice, I would have made a serious mistake.",
+          "question": "If it ___ for the advice you gave me yesterday, I would have made a serious mistake.",
           "options": [
             "wasn't",
             "weren't",
@@ -25054,12 +25054,12 @@
           ]
         },
         {
-          "question": "She remembered ___ the door before leaving.",
+          "question": "Which form describes remembering a completed action, rather than remembering an obligation?",
           "options": [
             "locked",
             "locking",
-            "lock",
-            "to lock"
+            "to lock",
+            "lock"
           ]
         },
         {
@@ -25072,12 +25072,12 @@
           ]
         },
         {
-          "question": "The suspect was seen ___ the building shortly after midnight.",
+          "question": "The active sentence 'They saw him leave the building' becomes 'He was seen ___ the building.'",
           "options": [
-            "to leaving",
             "to leave",
+            "leaving",
             "left",
-            "leaving"
+            "leave"
           ]
         },
         {
