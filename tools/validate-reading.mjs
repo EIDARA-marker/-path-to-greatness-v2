@@ -78,7 +78,7 @@ for (const task of practice) {
   check(prompts.every(Boolean), `${task.title}: blank prompt`);
   check(new Set(prompts).size === prompts.length, `${task.title}: duplicate question prompt`);
   for (const [index, q] of task.questions.entries()) {
-    check(q.answer !== undefined && q.answer !== null && String(q.answer).trim() !== "", `${task.title} Q${index + 1}: missing answer key`);
+    check(q.answer === undefined && q.explanationUz === undefined, `${task.title} Q${index + 1}: answer key or explanation must not ship in the public client bank`);
     if (q.kind === "mcq") check((q.choices?.length ?? 0) >= 2, task.title + " Q" + (index + 1) + ": MCQ has no choices");
     if (q.kind === "gap") check(Boolean(q.wordLimit), task.title + " Q" + (index + 1) + ": gap has no word limit");
   }
@@ -86,6 +86,11 @@ for (const task of practice) {
 
 
 const unique = (values) => new Set(values.map((value) => String(value).trim().toLowerCase())).size === values.length;
+const practiceKeysMigration = fs.readFileSync(new URL("../supabase/migrations/20261229230000_secure_standalone_reading_practice_keys.sql", import.meta.url), "utf8");
+const practiceKeyRows = practiceKeysMigration.split("\n").filter((line) => line.startsWith("('read-") && line.includes(", 1, ") && line.includes(", ARRAY["));
+check(practiceKeyRows.length === 53, "Standalone Reading Practice: expected all 53 server-side answer keys in the migration");
+for (const task of practice) check(practiceKeysMigration.includes("'" + task.id + "'"), task.id + ": missing from the server-side Reading answer-key migration");
+
 
 // CEFR level progression and question-option integrity.
 check(cefr.parts.map((part) => part.level).join(",") === "B1,B1,B2,B2,C1", "CEFR v1: expected B1/B1/B2/B2/C1 progression");
@@ -161,7 +166,7 @@ for (const task of practice) {
     if (q.kind === "mcq") {
       check(Array.isArray(q.choices) && q.choices.length >= 3 && unique(q.choices), `${task.id} Q${qIndex + 1}: invalid MCQ choices`);
       const tfng = q.choices.length === 3 && q.choices.every((choice) => ["TRUE", "FALSE", "NOT GIVEN"].includes(String(choice).toUpperCase()));
-      check(tfng ? ["TRUE", "FALSE", "NOT GIVEN"].includes(String(q.answer).toUpperCase()) : Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) < q.choices.length, `${task.id} Q${qIndex + 1}: MCQ/TFNG answer key invalid`);
+      check(q.answer === undefined, `${task.id} Q${qIndex + 1}: MCQ/TFNG answer key must remain server-only`);
     }
     if (q.kind === "gap") check(Boolean(q.wordLimit), `${task.id} Q${qIndex + 1}: gap missing word limit`);
   }
