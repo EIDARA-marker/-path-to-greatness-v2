@@ -126,6 +126,7 @@ for (const level of levels) {
 }
 
 if (!levelTestSource.includes("{scores[level] ?? 0} / 5")) errors.push("Grammar placement results must display the actual five questions per CEFR level.");
+if (!appSource.includes("const updates:any={updated_at:new Date().toISOString()}") || !appSource.includes("await persistGrammarPracticeSession({question,options,selected_answer:null")) errors.push("Grammar practice must persist new questions before allowing an answer and must update only changed session fields to avoid stale-state overwrites.");
 
 if (errors.length) {
   console.error(`Grammar validation failed with ${errors.length} issue(s):`);
