@@ -59,10 +59,11 @@ else {
   const logic = fs.readFileSync(placementLogic, "utf8");
   if (!fn.includes("complete_grammar_placement_test") || !fn.includes("correct_option_index")) errors.push("Placement test must score server-held answer keys and finalize atomically.");
   if (!fn.includes("expires_at") || !fn.includes("submitted_at")) errors.push("Placement test sessions must expire and reject repeat submissions.");
+  if (!fn.includes("slice(0, 5)") || !logic.includes("Number(scores[level] ?? 0) >= 3")) errors.push("Grammar placement must use five questions per CEFR level and the matching server threshold.");
   if ((bank.match(/"id":/g) || []).length !== 48) errors.push("Server placement bank must contain all 48 existing LevelTest questions.");
 }
 if (!levelTestSource.includes("grammar-placement-test") || levelTestSource.includes("const BANK")) errors.push("LevelTest must obtain its questions and score from the server, not a browser answer bank.");
-if (!placementFunction.includes("slice(0, 5)") || !levelTestSource.includes("length !== 30") || !logic.includes("Number(scores[level] ?? 0) >= 3")) errors.push("Grammar placement must use five questions per CEFR level and the matching server threshold.");
+if (!levelTestSource.includes("length !== 30")) errors.push("Grammar placement frontend must require all 30 answers.");
 if (!appSource.includes("grammar_practice_sessions") || !appSource.includes("resumeGrammarPracticeSession")) errors.push("AI Grammar Practice must save and restore its session after reload.");
 const seenIds = new Set();
 const seenTitles = new Set();
