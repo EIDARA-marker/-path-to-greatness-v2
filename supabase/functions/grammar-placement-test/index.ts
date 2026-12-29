@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { BANK } from "./bank.ts";
+import { calculatePlacementLevel } from "./logic.ts";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
@@ -59,8 +60,7 @@ Deno.serve(async (req: Request) => {
       if (keys.length !== 30 || questions.some((q: any) => !Object.prototype.hasOwnProperty.call(answers, String(q.id)) || !Number.isInteger(answers[String(q.id)]) || answers[String(q.id)] < 0 || answers[String(q.id)] > 3)) return json({ error: "Barcha 30 savolga javob bering." }, 400);
       const scores: Record<string, number> = Object.fromEntries(LEVELS.map(level => [level, 0]));
       for (const q of questions) if (answers[String(q.id)] === q.correct_option_index) scores[q.level] += 1;
-      let result = "A1";
-      for (const level of LEVELS) { if (scores[level] >= 3) result = level; else break; }
+      const result = calculatePlacementLevel(scores);
       const now = new Date().toISOString();
       const completed = await fetch(url + "/rest/v1/rpc/complete_grammar_placement_test", {
         method: "POST", headers,
