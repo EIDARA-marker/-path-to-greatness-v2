@@ -68,6 +68,7 @@ for (let n = 5; n <= 10; n++) {
 }
 
 const practice = read("examSkillsBank.json").items.filter((item) => item.type === "reading");
+const readingScoreSource = fs.readFileSync(new URL("../supabase/functions/reading-score-submit/index.ts", import.meta.url), "utf8");
 check(practice.length === 8, `Reading practice bank: expected 8 tasks, found ${practice.length}`);
 const matchingPractice = practice.find((task) => task.id === "read-b1-02");
 check(matchingPractice?.texts?.length === 8 && matchingPractice?.options?.length === 10 && matchingPractice.questions?.length === 8, "Standalone CEFR Part 2: expected eight texts, ten statements and eight matches");
@@ -78,7 +79,7 @@ for (const task of practice) {
   check(prompts.every(Boolean), `${task.title}: blank prompt`);
   check(new Set(prompts).size === prompts.length, `${task.title}: duplicate question prompt`);
   for (const [index, q] of task.questions.entries()) {
-    check(q.answer !== undefined && q.answer !== null && String(q.answer).trim() !== "", `${task.title} Q${index + 1}: missing answer key`);
+    check(q.answer === undefined && q.explanationUz === undefined, `${task.title} Q${index + 1}: answer key or explanation must not ship in the public client bank`);
     if (q.kind === "mcq") check((q.choices?.length ?? 0) >= 2, task.title + " Q" + (index + 1) + ": MCQ has no choices");
     if (q.kind === "gap") check(Boolean(q.wordLimit), task.title + " Q" + (index + 1) + ": gap has no word limit");
   }
@@ -86,6 +87,32 @@ for (const task of practice) {
 
 
 const unique = (values) => new Set(values.map((value) => String(value).trim().toLowerCase())).size === values.length;
+const practiceKeysMigration = fs.readFileSync(new URL("../supabase/migrations/20261229230000_secure_standalone_reading_practice_keys.sql", import.meta.url), "utf8");
+const readingAccessMigration = fs.readFileSync(new URL("../supabase/migrations/20261229234000_restrict_reading_material_client_access.sql", import.meta.url), "utf8").toLowerCase();
+check(readingAccessMigration.includes("revoke select on table public.reading_materials from public, anon, authenticated"), "Reading materials containing answer keys must not be visible to ordinary client roles");
+check(readingAccessMigration.includes("using (private.is_admin((select auth.uid())))"), "Reading materials must remain readable only by trusted admins and server functions");
+
+const practiceKeyRows = practiceKeysMigration.split("\n").filter((line) => line.startsWith("('read-") && line.includes(", 1, ") && line.includes(", ARRAY["));
+check(practiceKeyRows.length === 53, "Standalone Reading Practice: expected all 53 server-side answer keys in the migration");
+
+const migrationRows = [...practiceKeysMigration.matchAll(/^\('([^']+)',\s*(\d+),\s*(\d+),\s*ARRAY\[(.*?)\]::text\[\],/gm)].map((match) => ({
+  taskId: match[1],
+  questionNumber: Number(match[3]),
+  accepted: [...match[4].matchAll(/'((?:''|[^'])*)'/g)].map((item) => item[1].replace(/''/g, "'")),
+}));
+check(migrationRows.length === 53, `Standalone Reading Practice: parsed ${migrationRows.length} answer-key rows, expected 53`);
+const migrationKeys = migrationRows.map((row) => row.taskId + ":" + row.questionNumber);
+check(new Set(migrationKeys).size === 53, "Standalone Reading Practice: duplicate task/question answer-key rows found");
+check(migrationRows.every((row) => row.accepted.length > 0 && row.accepted.every((answer) => answer.trim())), "Standalone Reading Practice: every server answer-key row must contain a non-empty accepted answer");
+for (const task of practice) {
+  const taskRows = migrationRows.filter((row) => row.taskId === task.id).sort((a, b) => a.questionNumber - b.questionNumber);
+  check(taskRows.length === task.questions.length, `${task.id}: expected ${task.questions.length} server answer keys, found ${taskRows.length}`);
+  check(taskRows.every((row, index) => row.questionNumber === index + 1), `${task.id}: server answer-key question numbering must be continuous`);
+}
+
+check(readingScoreSource.includes("submittedNumbers.length !== validNumbers.size") && readingScoreSource.includes("INCOMPLETE_ANSWERS"), "Reading scoring endpoint must reject incomplete submissions server-side.");
+for (const task of practice) check(practiceKeysMigration.includes("'" + task.id + "'"), task.id + ": missing from the server-side Reading answer-key migration");
+
 
 // CEFR level progression and question-option integrity.
 check(cefr.parts.map((part) => part.level).join(",") === "B1,B1,B2,B2,C1", "CEFR v1: expected B1/B1/B2/B2/C1 progression");
@@ -161,7 +188,7 @@ for (const task of practice) {
     if (q.kind === "mcq") {
       check(Array.isArray(q.choices) && q.choices.length >= 3 && unique(q.choices), `${task.id} Q${qIndex + 1}: invalid MCQ choices`);
       const tfng = q.choices.length === 3 && q.choices.every((choice) => ["TRUE", "FALSE", "NOT GIVEN"].includes(String(choice).toUpperCase()));
-      check(tfng ? ["TRUE", "FALSE", "NOT GIVEN"].includes(String(q.answer).toUpperCase()) : Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) < q.choices.length, `${task.id} Q${qIndex + 1}: MCQ/TFNG answer key invalid`);
+      check(q.answer === undefined, `${task.id} Q${qIndex + 1}: MCQ/TFNG answer key must remain server-only`);
     }
     if (q.kind === "gap") check(Boolean(q.wordLimit), `${task.id} Q${qIndex + 1}: gap missing word limit`);
   }

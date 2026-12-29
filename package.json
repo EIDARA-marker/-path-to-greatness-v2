@@ -11,7 +11,10 @@
     "validate:grammar": "node tools/validate-grammar.mjs",
     "validate:vocabulary": "node tools/validate-vocabulary.mjs",
     "predev": "node tools/build-reading-client-bank.mjs",
-    "prebuild": "node tools/build-reading-client-bank.mjs"
+    "prebuild": "node tools/build-reading-client-bank.mjs",
+    "validate:listening": "node tools/validate-listening.mjs",
+    "validate:profile-security": "node tools/validate-profile-security.mjs",
+    "validate:speaking-security": "node tools/validate-speaking-security.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

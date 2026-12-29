@@ -140,43 +140,31 @@
         {
           "kind": "gap",
           "q": "Residents can order books by phone or by using an online ______.",
-          "answer": "form",
-          "explanationUz": "Matnda 'simple online form' deyiladi.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "A team of ______ delivers the books to people's homes.",
-          "answer": "volunteers",
-          "explanationUz": "Kitoblarni ko‘ngillilar yetkazib beradi.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "The library bought two electric ______ for deliveries.",
-          "answer": "bicycles",
-          "explanationUz": "Matnda electric bicycles deb yozilgan.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Readers can keep each book for three ______.",
-          "answer": "weeks",
-          "explanationUz": "Kitobni uch hafta saqlash mumkin.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "The free workshops take place on ______.",
-          "answer": "Saturday",
-          "explanationUz": "Mashg‘ulotlar Saturday kuni o‘tkaziladi.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Next year, the library hopes to add books in other ______.",
-          "answer": "languages",
-          "explanationUz": "Kutubxona boshqa tillardagi kitoblarni qo‘shmoqchi.",
           "wordLimit": "ONE WORD"
         }
       ]
@@ -275,51 +263,35 @@
       "questions": [
         {
           "kind": "matching",
-          "q": "Which statement matches text 1 (Town Heritage Walks)?",
-          "answer": "D",
-          "explanationUz": "Town Heritage Walks tarixiy ko‘chalar va binolarni o‘rganishga yordam beradi."
+          "q": "Which statement matches text 1 (Town Heritage Walks)?"
         },
         {
           "kind": "matching",
-          "q": "Which statement matches text 2 (Language Café)?",
-          "answer": "A",
-          "explanationUz": "Language Café ish yoki o‘qishdan keyin til mashq qilish uchun uchrashadi."
+          "q": "Which statement matches text 2 (Language Café)?"
         },
         {
           "kind": "matching",
-          "q": "Which statement matches text 3 (Bike Repair Corner)?",
-          "answer": "B",
-          "explanationUz": "Bike Repair Corner velosiped ta’miri bo‘yicha arzon yordam beradi."
+          "q": "Which statement matches text 3 (Bike Repair Corner)?"
         },
         {
           "kind": "matching",
-          "q": "Which statement matches text 4 (First Steps Walking Club)?",
-          "answer": "E",
-          "explanationUz": "First Steps Walking Club yangi sayr qiluvchilar uchun oson yo‘nalishlarni tanlaydi."
+          "q": "Which statement matches text 4 (First Steps Walking Club)?"
         },
         {
           "kind": "matching",
-          "q": "Which statement matches text 5 (Reading Buddies)?",
-          "answer": "C",
-          "explanationUz": "Reading Buddies boshlang‘ich sinf bolalariga kitob o‘qib beradigan ko‘ngillilarni qidiradi."
+          "q": "Which statement matches text 5 (Reading Buddies)?"
         },
         {
           "kind": "matching",
-          "q": "Which statement matches text 6 (Healthy Kitchen Sessions)?",
-          "answer": "G",
-          "explanationUz": "Healthy Kitchen Sessions foydali va hamyonbop ovqat tayyorlashni o‘rgatadi."
+          "q": "Which statement matches text 6 (Healthy Kitchen Sessions)?"
         },
         {
           "kind": "matching",
-          "q": "Which statement matches text 7 (Book Swap Saturday)?",
-          "answer": "F",
-          "explanationUz": "Book Swap Saturday o‘qilgan kitoblarni boshqalariga almashtirish imkonini beradi."
+          "q": "Which statement matches text 7 (Book Swap Saturday)?"
         },
         {
           "kind": "matching",
-          "q": "Which statement matches text 8 (Photography for Everyone)?",
-          "answer": "H",
-          "explanationUz": "Photography for Everyone yangi boshlovchilarga suratga olishni o‘rgatadi."
+          "q": "Which statement matches text 8 (Photography for Everyone)?"
         }
       ]
     },
@@ -368,39 +340,27 @@
       "questions": [
         {
           "kind": "heading",
-          "q": "Paragraph 1",
-          "answer": "C",
-          "explanationUz": "Birinchi paragraf tashqi ko‘rinishdan kundalik foydalilikka o‘tishni tushuntiradi."
+          "q": "Paragraph 1"
         },
         {
           "kind": "heading",
-          "q": "Paragraph 2",
-          "answer": "F",
-          "explanationUz": "Ikkinchi paragraf turli yosh va imkoniyatdagi odamlar ehtiyojlarini ko‘rib chiqadi."
+          "q": "Paragraph 2"
         },
         {
           "kind": "heading",
-          "q": "Paragraph 3",
-          "answer": "A",
-          "explanationUz": "Uchinchi paragraf mahalliy aholining tajribasi va bilimiga urg‘u beradi."
+          "q": "Paragraph 3"
         },
         {
           "kind": "heading",
-          "q": "Paragraph 4",
-          "answer": "H",
-          "explanationUz": "To‘rtinchi paragraf uzoq muddatli parvarish va ta’mirlash haqida."
+          "q": "Paragraph 4"
         },
         {
           "kind": "heading",
-          "q": "Paragraph 5",
-          "answer": "B",
-          "explanationUz": "Beshinchi paragraf natijani juda erta o‘lchash noto‘g‘ri bo‘lishini aytadi."
+          "q": "Paragraph 5"
         },
         {
           "kind": "heading",
-          "q": "Paragraph 6",
-          "answer": "E",
-          "explanationUz": "Oltinchi paragraf loyihalarning uzoq muddatli xarajatlarini muhokama qiladi."
+          "q": "Paragraph 6"
         }
       ]
     },
@@ -420,9 +380,7 @@
             "The benefits of trees depend on more than the number planted.",
             "All tree species provide identical cooling effects.",
             "Indoor cooling should replace street planting."
-          ],
-          "answer": 1,
-          "explanationUz": "Matn daraxt foydasi joylashuvi, turi va holatiga bog‘liqligini ta’kidlaydi."
+          ]
         },
         {
           "kind": "mcq",
@@ -432,9 +390,7 @@
             "Large parks can hide the lack of shade on residential streets.",
             "Researchers refuse to compare different districts.",
             "Tree cover is unrelated to population density."
-          ],
-          "answer": 1,
-          "explanationUz": "Katta park umumiy ko‘rsatkichni oshirishi, ammo yaqin ko‘chalarda soya bo‘lmasligi mumkin."
+          ]
         },
         {
           "kind": "mcq",
@@ -444,9 +400,7 @@
             "It removes the need for maintenance.",
             "It reduces the risk of widespread damage from one pest or disease.",
             "It guarantees that pavements will not be damaged."
-          ],
-          "answer": 2,
-          "explanationUz": "Turli turlar bitta kasallik yoki zararkunanda butun hududga zarar yetkazish xavfini kamaytiradi."
+          ]
         },
         {
           "kind": "mcq",
@@ -456,9 +410,7 @@
             "They always reduce public transport use.",
             "They prevent residents from taking part in planning.",
             "They make all nearby parks less accessible."
-          ],
-          "answer": 0,
-          "explanationUz": "Yashil hududlar yaxshilanganda uy-joy narxlari oshib, ayrim aholi ko‘chishga majbur bo‘lishi mumkin."
+          ]
         },
         {
           "kind": "tfng",
@@ -467,9 +419,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "FALSE",
-          "explanationUz": "Yakuniy paragrafda faqat ko‘chat soni yetarli emasligi aytiladi."
+          ]
         },
         {
           "kind": "tfng",
@@ -478,9 +428,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "NOT GIVEN",
-          "explanationUz": "Matnda ayrim tez o‘sadigan daraxtlar ko‘p suv talab qilishi aytiladi, lekin barchasi haqida umumiy qoida berilmagan."
+          ]
         },
         {
           "kind": "tfng",
@@ -489,9 +437,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "TRUE",
-          "explanationUz": "Parvarish dasturida aholiga zarar haqida xabar berish roli berilgan."
+          ]
         },
         {
           "kind": "tfng",
@@ -500,9 +446,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "FALSE",
-          "explanationUz": "Yakuniy jumlada daraxtlar har bir ekologik muammoga tezkor yechim emasligi aytiladi."
+          ]
         },
         {
           "kind": "tfng",
@@ -511,9 +455,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "NOT GIVEN",
-          "explanationUz": "Matnda bunday aniq foiz ko‘rsatilmagan."
+          ]
         }
       ]
     },
@@ -528,29 +470,21 @@
         {
           "kind": "gap",
           "q": "Modern libraries increasingly act as community ______.",
-          "answer": "hubs",
-          "explanationUz": "Ikkinchi paragrafda libraries have become community hubs deyiladi.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Digital catalogues help readers search beyond physical ______.",
-          "answer": "shelves",
-          "explanationUz": "Birinchi paragrafda physical shelves iborasi ishlatilgan.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "Some libraries lend tools, instruments and other ______.",
-          "answer": "equipment",
-          "explanationUz": "Ikkinchi paragrafda qarzga beriladigan buyumlar equipment deb ataladi.",
           "wordLimit": "ONE WORD"
         },
         {
           "kind": "gap",
           "q": "The passage says long-term success requires careful ______.",
-          "answer": "planning",
-          "explanationUz": "To‘rtinchi paragraf long-term planning zarurligini aytadi.",
           "wordLimit": "ONE WORD"
         },
         {
@@ -561,9 +495,7 @@
             "Some people lack devices, internet access or digital skills.",
             "Libraries no longer employ trained staff.",
             "Online catalogues contain too many languages."
-          ],
-          "answer": 1,
-          "explanationUz": "Matnda qurilma, internet va raqamli ko‘nikmalar hamma uchun mavjud emasligi aytilgan."
+          ]
         },
         {
           "kind": "mcq",
@@ -573,9 +505,7 @@
             "Libraries are valuable when they combine information access with human support and community space.",
             "Digital services will soon replace all public libraries.",
             "Libraries should focus only on lending equipment."
-          ],
-          "answer": 1,
-          "explanationUz": "Yakuniy paragraf kutubxona qiymati axborot, insoniy yordam va ishonchli jamoat makonini birlashtirishida ekanini ta’kidlaydi."
+          ]
         }
       ]
     },
@@ -594,16 +524,12 @@
             "More people may decide to drive",
             "Buses become free",
             "People stop travelling"
-          ],
-          "answer": 1,
-          "explanationUz": "Kengroq yo‘llar ko‘proq haydovchilarni jalb qilishi mumkin."
+          ]
         },
         {
           "kind": "gap",
           "q": "Some cities introduce bus ______ to help buses avoid traffic.",
           "choices": [],
-          "answer": "lanes",
-          "explanationUz": "Matnda bus lanes iborasi ishlatilgan.",
           "wordLimit": "ONE WORD"
         },
         {
@@ -614,9 +540,7 @@
             "Irregular services",
             "Reliable buses and clear information",
             "More car parks"
-          ],
-          "answer": 2,
-          "explanationUz": "Ishonchli avtobuslar va aniq ma’lumot muhim."
+          ]
         },
         {
           "kind": "mcq",
@@ -625,16 +549,12 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "FALSE",
-          "explanationUz": "Matnda har bir shahar uchun yagona yechim yo‘qligi aytiladi."
+          ]
         },
         {
           "kind": "gap",
           "q": "What may shops worry about if parking spaces are removed?",
           "choices": [],
-          "answer": "customers",
-          "explanationUz": "Do‘konlar mijozlar soni kamayishidan xavotir olishi mumkin.",
           "wordLimit": "ONE WORD"
         },
         {
@@ -644,9 +564,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "TRUE",
-          "explanationUz": "Uchinchi transport yechimlari qatorida bu aniq aytilgan."
+          ]
         }
       ]
     },
@@ -665,16 +583,12 @@
             "At the beginning of the school term",
             "During the winter holiday",
             "After moving house"
-          ],
-          "answer": 1,
-          "explanationUz": "U yangi o‘quv davri boshida tartibini o‘zgartirdi."
+          ]
         },
         {
           "kind": "gap",
           "q": "Maya prepares her school ______ the night before.",
           "choices": [],
-          "answer": "bag",
-          "explanationUz": "Matnda school bag deyiladi.",
           "wordLimit": "ONE WORD"
         },
         {
@@ -685,9 +599,7 @@
             "About fifteen minutes",
             "About twenty minutes",
             "About half an hour"
-          ],
-          "answer": 1,
-          "explanationUz": "Yo‘l taxminan 15 daqiqa davom etadi."
+          ]
         },
         {
           "kind": "mcq",
@@ -696,16 +608,12 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "FALSE",
-          "explanationUz": "Matnda haftasiga uch tongda yurishi aytilgan."
+          ]
         },
         {
           "kind": "gap",
           "q": "Where does Maya leave her phone in the evening?",
           "choices": [],
-          "answer": "another room",
-          "explanationUz": "Telefonini boshqa xonada quvvatlashga qo‘yadi.",
           "wordLimit": "NO MORE THAN 2 WORDS"
         },
         {
@@ -715,9 +623,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "TRUE",
-          "explanationUz": "Matnda routine realistic rather than strict bo‘lishi kerakligi aytilgan."
+          ]
         }
       ]
     },
@@ -736,20 +642,12 @@
             "Shade",
             "Higher buildings",
             "Louder streets"
-          ],
-          "answer": 1,
-          "explanationUz": "Daraxtlar issiq havoda soya beradi."
+          ]
         },
         {
           "kind": "gap",
           "q": "Name one thing city authorities need to consider when creating green spaces.",
           "choices": [],
-          "answer": [
-            "water",
-            "maintenance",
-            "access"
-          ],
-          "explanationUz": "Matnda suv, parvarish va qulay kirish masalalari sanalgan.",
           "wordLimit": "ONE WORD"
         },
         {
@@ -759,9 +657,7 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "TRUE",
-          "explanationUz": "Parklar odamlar uchrashishi uchun imkoniyat yaratadi."
+          ]
         },
         {
           "kind": "mcq",
@@ -771,9 +667,7 @@
             "It makes parks private",
             "It removes the need for planning",
             "It stops all rainfall"
-          ],
-          "answer": 0,
-          "explanationUz": "Parkni xavfsiz va foydali holatda saqlash kerak."
+          ]
         },
         {
           "kind": "mcq",
@@ -782,16 +676,12 @@
             "TRUE",
             "FALSE",
             "NOT GIVEN"
-          ],
-          "answer": "NOT GIVEN",
-          "explanationUz": "Aniq son ko‘rsatilmagan."
+          ]
         },
         {
           "kind": "gap",
           "q": "What should a successful park be easy for the community to do?",
           "choices": [],
-          "answer": "reach",
-          "explanationUz": "Matnda park jamoa uchun easy to reach bo‘lishi kerakligi aytiladi.",
           "wordLimit": "ONE WORD"
         }
       ]

@@ -71,7 +71,7 @@ export type ReadingAttemptResult = {
   success: true;
   score: { correct: number; total: number; percent: number };
   perPart: Array<{ part: number; correct: number; total: number }>;
-  answers: Record<string, { correct: boolean; answer: string }>;
+  answers: Record<string, { correct: boolean; answer: string; explanation_uz?: string }>;
 };
 
 export async function submitReadingAttempt(
@@ -194,15 +194,15 @@ export async function saveWritingSubmission(taskId: number, responseText: string
   return Number(data.id);
 }
 
-export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string):Promise<number>{
+export async function saveSpeakingSubmission(promptId:number|null,promptTitle:string,responseText:string,audioPath:string|null=null,audioMimeType:string|null=null,audioDurationMs:number|null=null,promptText:string=""):Promise<number>{
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError)throw userError;
   if(!user)throw new Error("Speaking javobini saqlash uchun tizimga kiring.");
   const cleanText=responseText.trim();
   if(promptId!==null&&(!Number.isSafeInteger(promptId)||promptId<=0))throw new Error("Speaking topshirig‘i ID raqami noto‘g‘ri.");
-  if(!promptTitle.trim()||!cleanText||cleanText.length>12000)throw new Error("Speaking javobi bo‘sh yoki ruxsat etilgan hajmdan katta.");
-  const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,response_text:cleanText}).select("id").single();
+  if(!promptTitle.trim()||(!cleanText&&!audioPath)||cleanText.length>12000)throw new Error("Speaking uchun audio yoki transkript yuboring; matn 12 000 belgidan oshmasin.");
+  if(audioPath&&(!audioPath.startsWith(user.id+"/")||audioPath.includes("..")||audioPath.startsWith("/")))throw new Error("Speaking audio yo‘li noto‘g‘ri.");const {data,error}=await supabaseClient.from("speaking_submissions").insert({user_id:user.id,prompt_id:promptId,prompt_title:promptTitle,prompt_text:promptText.trim().slice(0,4000),response_text:cleanText,audio_path:audioPath,audio_mime_type:audioMimeType,audio_duration_ms:audioDurationMs}).select("id").single();
   if(error)throw error;
   return Number(data.id);
 }
@@ -237,19 +237,20 @@ export async function requestSpeakingFeedback(submissionId:number,prompt:string,
   if(!supabaseClient)throw new Error("Supabase ulanishi sozlanmagan.");
   if(!Number.isSafeInteger(submissionId)||submissionId<=0)throw new Error("Speaking javobi ID raqami noto‘g‘ri.");
   const cleanResponse=responseText.trim();
-  if(!cleanResponse||cleanResponse.length>12000)throw new Error("Speaking transkripti bo‘sh yoki ruxsat etilgan hajmdan katta.");
+  if(cleanResponse.length>12000)throw new Error("Speaking transkripti 12 000 belgidan oshmasin.");
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError)throw userError;
   if(!user)throw new Error("Speaking javobini tekshirish uchun tizimga kiring.");
-  const {data:owned,error:lookupError}=await supabaseClient.from("speaking_submissions").select("id").eq("id",submissionId).eq("user_id",user.id).maybeSingle();
+  const {data:owned,error:lookupError}=await supabaseClient.from("speaking_submissions").select("id,audio_path").eq("id",submissionId).eq("user_id",user.id).maybeSingle();
   if(lookupError)throw lookupError;
   if(!owned)throw new Error("Speaking javobi topilmadi yoki sizga tegishli emas.");
-  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",prompt:`Evaluate this English speaking transcript. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, and coherence. Discuss fluency only as inferred from the text. Identify specific errors with corrections and give 3 practical improvements. Do not claim to assess pronunciation, accent, pace or audio quality because this is a transcript, not audio. Be supportive and concise.
-
-Speaking prompt: ${prompt.slice(0,3000)}
-
-Learner transcript:
-${cleanResponse}` }});
+  const audioPath=typeof owned.audio_path==="string"?owned.audio_path:"";
+  if(audioPath&&(!audioPath.startsWith(user.id+"/")||audioPath.includes("..")||audioPath.startsWith("/")))throw new Error("Speaking audio yo‘li noto‘g‘ri.");
+  if(!audioPath&&!cleanResponse)throw new Error("Speaking uchun audio yoki transkript yuboring.");
+  const instruction=audioPath
+    ?"Evaluate the attached English speaking audio itself. Assess fluency and coherence, lexical resource, grammatical range and accuracy, and pronunciation with cautious CEFR feedback. Use the transcript as supporting evidence, not as a substitute for audio."
+    :"Evaluate this English speaking transcript only. Give a cautious CEFR estimate (A1-C2), task relevance, grammar accuracy, vocabulary range, and coherence. Explicitly state that pronunciation, accent, pace and intonation could not be assessed because no audio was submitted.";
+  const {data,error}=await supabaseClient.functions.invoke("path-to-greatness-ai",{body:{task:"Speaking feedback",audio_path:audioPath||undefined,prompt:instruction+"\\n\\nSpeaking prompt: "+prompt.slice(0,3000)+"\\n\\nLearner transcript:\\n"+cleanResponse}});
   if(error)throw error;
   const feedback=String(data?.answer??"").trim();
   if(!feedback)throw new Error("AI Speaking tekshiruvi javob qaytarmadi.");

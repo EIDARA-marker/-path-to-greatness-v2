@@ -22,13 +22,31 @@ jobs:
         run: npm run validate:reading
       - name: Validate complete Grammar curriculum
         run: npm run validate:grammar
+      - name: Validate Listening security and scoring
+        run: npm run validate:listening
+      - name: Validate profile cosmetic ownership
+        run: npm run validate:profile-security
+      - name: Validate private Speaking recording access
+        run: npm run validate:speaking-security
       - name: Validate vocabulary IPA and iframe scripts
         run: npm run validate:vocabulary
       - name: Set up Deno for Supabase Edge Function checks
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Type-check AI tutor Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/path-to-greatness-ai/index.ts
+      - name: Type-check Reading scoring Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/reading-score-submit/index.ts
+      - name: Type-check Listening practice Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/listening-practice/index.ts
+      - name: Test Listening practice scoring logic
+        run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/listening-practice/logic.test.ts
       - name: Type-check Grammar scoring Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/index.ts
+      - name: Type-check Grammar placement Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-placement-test/index.ts
+      - name: Test Grammar placement scoring logic
+        run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/grammar-placement-test/logic.test.ts
       - name: Test Grammar scoring and unlock rules
         run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/logic.test.ts

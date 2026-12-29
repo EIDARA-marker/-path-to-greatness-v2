@@ -72,7 +72,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const keysUrl = new URL(`${url}/rest/v1/reading_answer_keys`);
-  keysUrl.searchParams.set("select", "question_number,part_number,accepted_answers");
+  keysUrl.searchParams.set("select", "question_number,part_number,accepted_answers,explanation_uz");
   keysUrl.searchParams.set("task_id", `eq.${taskId}`);
   keysUrl.searchParams.set("order", "question_number.asc");
 
@@ -89,19 +89,27 @@ Deno.serve(async (req: Request) => {
     return json({ error: "READING_TEST_NOT_AVAILABLE" }, 404);
   }
 
+  if (submittedNumbers.length !== answerKeys.length) {
+    return json({ error: "ALL_QUESTIONS_REQUIRED" }, 400);
+  }
+
   const validNumbers = new Set(answerKeys.map((row: any) => String(row.question_number)));
   if (submittedNumbers.some((number) => !validNumbers.has(number))) {
     return json({ error: "UNKNOWN_QUESTION_NUMBER" }, 400);
   }
+  if (submittedNumbers.length !== validNumbers.size || [...validNumbers].some((number) => !Object.prototype.hasOwnProperty.call(submittedAnswers, number))) {
+    return json({ error: "INCOMPLETE_ANSWERS" }, 400);
+  }
 
   let correct = 0;
   const perPart = new Map<number, { correct: number; total: number }>();
-  const verifiedAnswers: Record<string, { correct: boolean; answer: string }> = {};
+  const verifiedAnswers: Record<string, { correct: boolean; answer: string; explanation_uz: string }> = {};
 
   for (const row of answerKeys as Array<{
     question_number: number;
     part_number: number;
     accepted_answers: string[];
+    explanation_uz?: string;
   }>) {
     const questionNumber = String(row.question_number);
     const selected = typeof submittedAnswers[questionNumber] === "string"
@@ -119,7 +127,7 @@ Deno.serve(async (req: Request) => {
     part.total++;
     if (isCorrect) part.correct++;
     perPart.set(row.part_number, part);
-    verifiedAnswers[questionNumber] = { correct: isCorrect, answer: accepted[0] };
+    verifiedAnswers[questionNumber] = { correct: isCorrect, answer: accepted[0], explanation_uz: String(row.explanation_uz ?? "") };
   }
 
   const total = answerKeys.length;

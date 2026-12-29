@@ -6,12 +6,19 @@ const scoringFile = path.resolve("supabase/functions/grammar-score-submit/index.
 const appFile = path.resolve("src/App.tsx");
 const rateLimitMigration = path.resolve("supabase/migrations/20261229210000_grammar_submission_rate_limit.sql");
 const placementMigration = path.resolve("supabase/migrations/20261229211000_user_grammar_settings.sql");
+const practicePlacementMigration = path.resolve("supabase/migrations/20261229220000_persist_grammar_practice_and_secure_placement.sql");
+const atomicPlacementMigration = path.resolve("supabase/migrations/20261229221000_atomic_grammar_placement_completion.sql");
+const placementFunction = path.resolve("supabase/functions/grammar-placement-test/index.ts");
+const placementBank = path.resolve("supabase/functions/grammar-placement-test/bank.ts");
+const placementLogic = path.resolve("supabase/functions/grammar-placement-test/logic.ts");
+const levelTestFile = path.resolve("src/LevelTest.tsx");
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
 const topics = Array.isArray(data.topics) ? data.topics : [];
 const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const errors = [];
 const scoringSource = fs.readFileSync(scoringFile, "utf8");
 const appSource = fs.readFileSync(appFile, "utf8");
+const levelTestSource = fs.readFileSync(levelTestFile, "utf8");
 if (!scoringSource.includes('mode !== "test"')) errors.push("Grammar scoring endpoint must reject non-test modes.");
 if (!scoringSource.includes("hasGrammarTopicPrerequisites")) errors.push("Grammar scoring endpoint must enforce sequential topics within each CEFR level.");
 if (!scoringSource.includes("currentTopicAlreadyCompleted")) errors.push("Grammar topic sequencing must preserve retakes for already completed topics.");
@@ -30,13 +37,35 @@ if (!appSource.includes('task:"Grammar practice question generation"')) errors.p
 if (!appSource.includes("auth.onAuthStateChange")) errors.push("Grammar progress must refresh when the signed-in account changes.");
 if (!appSource.includes("currentUserId!==userId")) errors.push("Grammar progress must clear stale completion state when accounts change.");
 if (!appSource.includes("user_grammar_settings") || !appSource.includes("placement_level")) errors.push("Grammar placement level must sync with the authenticated learner account.");
-if (!appSource.includes("ptg-cefr-user-id") || !appSource.includes("cachedOwner===userId")) errors.push("Cached Grammar placement must be bound to its original learner account.");
+if (!appSource.includes("ptg-cefr-user-id") || !appSource.includes("cachedOwner!==userId")) errors.push("Cached Grammar placement must be bound to its original learner account.");
 if (!fs.existsSync(placementMigration)) errors.push("Grammar placement settings migration is missing.");
 else {
   const placementSql = fs.readFileSync(placementMigration, "utf8");
   const normalizedPlacementSql = placementSql.toLowerCase();
   if (!normalizedPlacementSql.includes("auth.uid() = user_id") || !normalizedPlacementSql.includes("force row level security")) errors.push("Grammar placement settings must be protected by owner-only RLS.");
 }
+if (!fs.existsSync(practicePlacementMigration)) errors.push("Grammar practice persistence and private placement-session migration is missing.");
+else {
+  const sql = fs.readFileSync(practicePlacementMigration, "utf8").toLowerCase();
+  if (!sql.includes("grammar_practice_sessions") || !sql.includes("force row level security") || !sql.includes("auth.uid() = user_id")) errors.push("AI Grammar practice sessions must be persisted with owner-only RLS.");
+  if (!sql.includes("revoke insert, update, delete on table public.user_grammar_settings from authenticated")) errors.push("Learners must not be able to directly change server-verified Grammar placement.");
+}
+if (!fs.existsSync(atomicPlacementMigration)) errors.push("Atomic placement completion migration is missing.");
+else if (!fs.readFileSync(atomicPlacementMigration, "utf8").includes("complete_grammar_placement_test")) errors.push("Placement test result and setting must be saved atomically.");
+if (!fs.existsSync(placementFunction) || !fs.existsSync(placementBank) || !fs.existsSync(placementLogic)) errors.push("Server-only Grammar placement test function, question bank or scoring logic is missing.");
+else {
+  const fn = fs.readFileSync(placementFunction, "utf8");
+  const bank = fs.readFileSync(placementBank, "utf8");
+  const logic = fs.readFileSync(placementLogic, "utf8");
+  if (!fn.includes("complete_grammar_placement_test") || !fn.includes("correct_option_index")) errors.push("Placement test must score server-held answer keys and finalize atomically.");
+  if (!fn.includes("expires_at") || !fn.includes("submitted_at")) errors.push("Placement test sessions must expire and reject repeat submissions.");
+  if (!fn.includes("slice(0, 5)") || !logic.includes("Number(scores[level] ?? 0) >= 3")) errors.push("Grammar placement must use five questions per CEFR level and the matching server threshold.");
+  if ((bank.match(/"id":/g) || []).length !== 48) errors.push("Server placement bank must contain all 48 existing LevelTest questions.");
+}
+if (!levelTestSource.includes("grammar-placement-test") || levelTestSource.includes("const BANK")) errors.push("LevelTest must obtain its questions and score from the server, not a browser answer bank.");
+if (!appSource.includes('from("user_grammar_settings").select("placement_level")') || appSource.includes('from("user_grammar_settings").upsert(')) errors.push("Client must read, not write, the server-verified Grammar placement setting.");
+if (!levelTestSource.includes("length !== 30")) errors.push("Grammar placement frontend must require all 30 answers.");
+if (!appSource.includes("grammar_practice_sessions") || !appSource.includes("resumeGrammarPracticeSession")) errors.push("AI Grammar Practice must save and restore its session after reload.");
 const seenIds = new Set();
 const seenTitles = new Set();
 const globalQuestionSet = new Set();
@@ -97,6 +126,13 @@ for (const level of levels) {
   if (!topics.some((topic) => topic.level === level)) errors.push(`No grammar topics found for ${level}.`);
 }
 
+if (!levelTestSource.includes("{scores[level] ?? 0} / 5")) errors.push("Grammar placement results must display the actual five questions per CEFR level.");
+if (!appSource.includes("const updates:any={updated_at:new Date().toISOString()}") || !appSource.includes("await persistGrammarPracticeSession({question,options,selected_answer:null")) errors.push("Grammar practice must persist new questions before allowing an answer and must update only changed session fields to avoid stale-state overwrites.");
+
+
+if (/from\(["']user_grammar_settings["']\)\.upsert/.test(appSource)) errors.push("Client must not write server-verified Grammar placement directly.");
+if (!appSource.includes('select("placement_level")')) errors.push("Grammar placement must be confirmed from the server before applying it in the UI.");
+
 if (errors.length) {
   console.error(`Grammar validation failed with ${errors.length} issue(s):`);
   errors.forEach((error) => console.error(`- ${error}`));
@@ -109,3 +145,4 @@ console.log(`CEFR distribution: ${Object.entries(distribution).map(([level, coun
 console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bilingual examples, common mistakes, and exactly 20 authored questions.");
 console.log("Browser-facing quiz data contains no answer keys or answer explanations.");
 console.log("Grammar scoring rate limits and account-level CEFR placement safeguards are present.");
+

@@ -24,13 +24,15 @@ Deno.serve(async (req: Request) => {
   const backupKey = Deno.env.get("GEMINI_API_KEY_4");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-  if ((!primaryKey && !backupKey) || !supabaseUrl || !anonKey) {
+  if ((!primaryKey && !backupKey) || !supabaseUrl || !anonKey || !serviceRoleKey) {
     console.error("AI configuration missing", {
       hasGeminiPrimary: !!primaryKey,
       hasGeminiBackup: !!backupKey,
       hasSupabaseUrl: !!supabaseUrl,
       hasAnonKey: !!anonKey,
+      hasServiceRoleKey: !!serviceRoleKey,
     });
     return new Response(JSON.stringify({
       error: "Gemini AI sozlamalari to'liq emas. GEMINI_API_KEY_3 va GEMINI_API_KEY_4 hamda Supabase sozlamalarini tekshiring.",
@@ -80,11 +82,36 @@ Deno.serve(async (req: Request) => {
     return new Response(JSON.stringify({ error: "Prompt bo'sh yoki juda uzun." }), { status: 400, headers: cors });
   }
 
+  if (audioPath && (!audioPath.startsWith(`${authenticatedUserId}/`) || audioPath.includes("..") || audioPath.startsWith("/"))) {
+    return new Response(JSON.stringify({ error: "Audio faylga ruxsat yo'q." }), { status: 403, headers: cors });
+  }
+
+  // Fail closed if the database-backed per-user AI quota cannot be checked.
+  try {
+    const quotaResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_ptg_ai_request_slot`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${serviceRoleKey}`,
+        "apikey": serviceRoleKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_user_id: authenticatedUserId, p_limit: 15, p_window_seconds: 600 }),
+    });
+    if (!quotaResponse.ok) {
+      console.error("AI quota check failed:", quotaResponse.status);
+      return new Response(JSON.stringify({ error: "AI xizmatini tekshirish vaqtincha ishlamayapti. Keyinroq qayta urinib ko‘ring." }), { status: 503, headers: cors });
+    }
+    const allowed = await quotaResponse.json();
+    if (allowed !== true) {
+      return new Response(JSON.stringify({ error: "AI so‘rovlari limiti tugadi. 10 daqiqadan keyin qayta urinib ko‘ring." }), { status: 429, headers: cors });
+    }
+  } catch (error) {
+    console.error("AI quota check failed:", error);
+    return new Response(JSON.stringify({ error: "AI xizmatini tekshirish vaqtincha ishlamayapti. Keyinroq qayta urinib ko‘ring." }), { status: 503, headers: cors });
+  }
+
   let audioPart: { inlineData: { mimeType: string; data: string } } | null = null;
   if (audioPath) {
-    if (!audioPath.startsWith(`${authenticatedUserId}/`) || audioPath.includes("..") || audioPath.startsWith("/")) {
-      return new Response(JSON.stringify({ error: "Audio faylga ruxsat yo'q." }), { status: 403, headers: cors });
-    }
     try {
       const encodedPath = audioPath.split("/").map((part: string) => encodeURIComponent(part)).join("/");
       const audioResponse = await fetch(`${supabaseUrl}/storage/v1/object/authenticated/speaking-recordings/${encodedPath}`, {
