@@ -16,6 +16,7 @@ if (scoringSource.includes("details")) errors.push("Grammar scoring endpoint mus
 if (appSource.includes("submitGrammarPracticeAnswer")) errors.push("Practice must not call the formal test answer-key endpoint.");
 if (!appSource.includes('task:"Grammar practice question generation"')) errors.push("Practice must generate separate questions instead of reusing the formal test bank.");
 if (!appSource.includes("auth.onAuthStateChange")) errors.push("Grammar progress must refresh when the signed-in account changes.");
+if (!appSource.includes("currentUserId!==userId")) errors.push("Grammar progress must clear stale completion state when accounts change.");
 const seenIds = new Set();
 const seenTitles = new Set();
 const globalQuestionSet = new Set();
