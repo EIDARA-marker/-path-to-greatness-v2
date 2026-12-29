@@ -36,6 +36,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
   const [showTranscript, setShowTranscript] = useState(false);
   const [notice, setNotice] = useState("");
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const playbackToken = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -63,6 +64,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
   }, []);
 
   const stop = () => {
+    playbackToken.current += 1;
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     setPlaying(false);
   };
@@ -74,19 +76,22 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
       setShowTranscript(true);
       return;
     }
+    if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); setPlaying(true); return; }
     window.speechSynthesis.cancel();
+    const token = ++playbackToken.current;
     const segments = speechSegments(task.transcript);
     const locale = task.voiceLocale || "en-GB";
     let index = 0;
     setNotice("");
     setPlaying(true);
     const speakNext = () => {
+      if (token !== playbackToken.current) return;
       if (index >= segments.length) { setPlaying(false); return; }
       const utterance = new SpeechSynthesisUtterance(segments[index++]);
       utterance.lang = locale;
       utterance.rate = 0.92;
-      utterance.onend = speakNext;
-      utterance.onerror = speakNext;
+      utterance.onend = () => { if (token === playbackToken.current) speakNext(); };
+      utterance.onerror = () => { if (token === playbackToken.current) speakNext(); };
       utteranceRef.current = utterance;
       window.speechSynthesis.speak(utterance);
     };
