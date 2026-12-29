@@ -7,7 +7,7 @@ const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
 
 const bankSource = read("supabase/functions/listening-practice/bank.ts");
-const bankMatch = bankSource.match(/^export const BANK = ([\\s\\S]+) as const;\\s*$/);
+const bankMatch = bankSource.match(/^export const BANK = ([\s\S]+) as const;\s*$/);
 let bank = [];
 try { bank = JSON.parse(bankMatch?.[1] ?? "[]"); } catch { errors.push("Server Listening bank is not valid JSON."); }
 const client = read("src/ListeningPractice.tsx");
