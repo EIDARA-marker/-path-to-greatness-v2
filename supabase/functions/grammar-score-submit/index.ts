@@ -57,11 +57,8 @@ Deno.serve(async (req: Request) => {
     }
     const lessonId = Number(topicRows[0].id);
 
-    const details = accepted.map((answer: string, index: number) => ({
-      question_index: index,
-      correct: submitted[String(index)] === answer,
-    }));
-    const correct = details.filter((item: { correct: boolean }) => item.correct).length;
+    const correct = accepted.reduce((total: number, answer: string, index: number) =>
+      total + (submitted[String(index)] === answer ? 1 : 0), 0);
     const percent = Math.round((correct / 20) * 100);
     const passed = correct >= 16;
 
@@ -75,7 +72,7 @@ Deno.serve(async (req: Request) => {
       if (!progressResponse.ok) throw new Error("Could not save the verified Grammar result.");
 
     }
-    return json({ success: true, topic_id: topicId, lesson_id: lessonId, passed, score: { correct, total: 20, percent }, details });
+    return json({ success: true, topic_id: topicId, lesson_id: lessonId, passed, score: { correct, total: 20, percent } });
   } catch (error) {
     console.error("grammar-score-submit failed", error);
     return json({ error: error instanceof Error ? error.message : "Grammar scoring failed." }, 500);
