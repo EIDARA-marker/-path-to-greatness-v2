@@ -4935,11 +4935,11 @@
           ]
         },
         {
-          "question": "Do you need ___ help?",
+          "question": "There are hardly ___ biscuits left in the tin.",
           "options": [
             "some",
             "any",
-            "many",
+            "much",
             "a"
           ]
         },
@@ -5149,12 +5149,12 @@
           ]
         },
         {
-          "question": "There are ___ people at the station.",
+          "question": "There are ___ of people at the station.",
           "options": [
-            "any of",
             "many",
             "much",
-            "a lot of"
+            "a lot",
+            "few"
           ]
         },
         {
@@ -5818,12 +5818,12 @@
           ]
         },
         {
-          "question": "I usually ___ coffee, but today I ___ tea.",
+          "question": "He ___ a car, but he ___ his brother's this week.",
           "options": [
-            "am drinking / drink",
-            "drink / drink",
-            "drink / am drinking",
-            "drinks / drinking"
+            "has / is borrowing",
+            "is having / borrows",
+            "have / borrowing",
+            "has / borrows"
           ]
         },
         {
