@@ -26,6 +26,8 @@ jobs:
         run: npm run validate:listening
       - name: Validate profile cosmetic ownership
         run: npm run validate:profile-security
+      - name: Validate private Speaking recording access
+        run: npm run validate:speaking-security
       - name: Validate vocabulary IPA and iframe scripts
         run: npm run validate:vocabulary
       - name: Set up Deno for Supabase Edge Function checks
