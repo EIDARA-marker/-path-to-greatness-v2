@@ -34,15 +34,19 @@ export default function BattleLabVocabulary() {
   const frameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    if (!supabaseClient) return;
+    const client = supabaseClient;
+    if (!client) return;
     let active = true;
     let userId = "";
+    let generation = 0;
+    let authEventSeen = false;
     const synced = new Map<string, string>();
     let pending: SyncedWord[] = [];
     const pendingDeletes = new Set<string>();
     let saving = false;
     let latestSync: SyncedWord[] = [];
     let pendingSyncSignature = "";
+
     const sendToFrame = (words: SyncedWord[]) => {
       frameRef.current?.contentWindow?.postMessage(
         { type: "PTG_VOCAB_SYNC", userId, words },
@@ -51,57 +55,27 @@ export default function BattleLabVocabulary() {
     };
     const handleFrameLoad = () => sendToFrame(latestSync);
 
-    const loadProgress = async () => {
-      const { data: auth, error: authError } = await supabaseClient!.auth.getUser();
-      if (authError) throw authError;
-      if (!auth.user || !active) return;
-      userId = auth.user.id;
-
-      const { data, error } = await supabaseClient!
-        .from("learning_review_items")
-        .select("source_id,prompt,answer,explanation,metadata,due_at,interval_days,repetitions")
-        .eq("user_id", userId)
-        .eq("skill", "vocabulary")
-        .limit(5000);
-      if (error) throw error;
-      if (!active) return;
-
-      const words: SyncedWord[] = (data ?? []).map((row: any) => {
-        const metadata = row.metadata && typeof row.metadata === "object" ? row.metadata : {};
-        const item: SyncedWord = {
-          unitId: String(metadata.unitId ?? ""),
-          word: String(row.prompt ?? ""),
-          translation: String(row.answer ?? ""),
-          example: String(row.explanation ?? ""),
-          learnedAt: metadata.learnedAt ? String(metadata.learnedAt) : null,
-          dueAt: row.due_at ?? null,
-          intervalDays: Number(row.interval_days ?? 0),
-          repetitions: Number(row.repetitions ?? 0),
-          wrongCount: Number(metadata.wrongCount ?? 0),
-        };
-        synced.set(String(row.source_id), progressSignature(item));
-        return item;
-      });
-      latestSync = words;
-      sendToFrame(words);
-      void flush();
-    };
-
     const flush = async () => {
-      if (saving || !active || !userId) return;
+      if (saving || !active || !userId || userId === "guest") return;
       saving = true;
+      const targetUserId = userId;
+      const targetGeneration = generation;
       try {
-        while ((pending.length || pendingDeletes.size) && active) {
+        while ((pending.length || pendingDeletes.size) && active && generation === targetGeneration && userId === targetUserId) {
           for (const sourceId of [...pendingDeletes]) {
-            const { error } = await supabaseClient!.from("learning_review_items").delete()
-              .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId);
+            if (generation !== targetGeneration || userId !== targetUserId) break;
+            const { error } = await client.from("learning_review_items").delete()
+              .eq("user_id", targetUserId).eq("skill", "vocabulary").eq("source_id", sourceId);
             if (error) throw error;
+            if (generation !== targetGeneration || userId !== targetUserId) break;
             pendingDeletes.delete(sourceId);
             synced.delete(sourceId);
           }
+          if (generation !== targetGeneration || userId !== targetUserId) break;
           const batch = pending;
           pending = [];
           for (let index = 0; index < batch.length; index += 1) {
+            if (generation !== targetGeneration || userId !== targetUserId) break;
             const item = batch[index];
             if (!item.word.trim()) continue;
             const sourceId = progressKey(item.unitId, item.word);
@@ -114,13 +88,10 @@ export default function BattleLabVocabulary() {
             const learnedAt = item.learnedAt
               ? new Date(item.learnedAt + (item.learnedAt.length === 10 ? "T12:00:00" : "")).toISOString()
               : new Date().toISOString();
-            const intervalDays = Math.max(
-              0,
-              Math.min(365, Math.round((new Date(dueAt).getTime() - Date.now()) / 86400000)),
-            );
+            const intervalDays = Math.max(0, Math.min(365, Math.round((new Date(dueAt).getTime() - Date.now()) / 86400000)));
             const now = new Date().toISOString();
-            const { error } = await supabaseClient!.from("learning_review_items").upsert({
-              user_id: userId,
+            const { error } = await client.from("learning_review_items").upsert({
+              user_id: targetUserId,
               skill: "vocabulary",
               source_id: sourceId,
               prompt: item.word.trim(),
@@ -139,13 +110,13 @@ export default function BattleLabVocabulary() {
               updated_at: now,
             }, { onConflict: "user_id,skill,source_id" });
             if (error) {
-              pending = [...batch.slice(index), ...pending];
+              if (generation === targetGeneration && userId === targetUserId) pending = [...batch.slice(index), ...pending];
               throw error;
             }
-            synced.set(sourceId, signature);
+            if (generation === targetGeneration && userId === targetUserId) synced.set(sourceId, signature);
           }
         }
-        if (pendingSyncSignature) {
+        if (generation === targetGeneration && userId === targetUserId && pendingSyncSignature) {
           frameRef.current?.contentWindow?.postMessage(
             { type: "PTG_VOCAB_SYNC_ACK", signature: pendingSyncSignature },
             window.location.origin,
@@ -153,22 +124,79 @@ export default function BattleLabVocabulary() {
           pendingSyncSignature = "";
         }
       } catch (error) {
-        console.warn("Vocabulary progress sync failed:", error);
+        if (generation === targetGeneration && userId === targetUserId) {
+          console.warn("Vocabulary progress sync failed:", error);
+        }
       } finally {
         saving = false;
+        if (active && userId && userId !== "guest" && (pending.length || pendingDeletes.size)) void flush();
+      }
+    };
+
+    const switchAccount = async (nextUserId: string) => {
+      if (!active || !nextUserId || nextUserId === userId) return;
+      generation += 1;
+      const currentGeneration = generation;
+      userId = nextUserId;
+      pending = [];
+      pendingDeletes.clear();
+      synced.clear();
+      latestSync = [];
+      pendingSyncSignature = "";
+      sendToFrame([]);
+      if (nextUserId === "guest") return;
+      try {
+        const { data, error } = await client
+          .from("learning_review_items")
+          .select("source_id,prompt,answer,explanation,metadata,due_at,interval_days,repetitions")
+          .eq("user_id", nextUserId)
+          .eq("skill", "vocabulary")
+          .limit(5000);
+        if (error) throw error;
+        if (!active || generation !== currentGeneration || userId !== nextUserId) return;
+        const words: SyncedWord[] = (data ?? []).map((row: any) => {
+          const metadata = row.metadata && typeof row.metadata === "object" ? row.metadata : {};
+          const item: SyncedWord = {
+            unitId: String(metadata.unitId ?? ""),
+            word: String(row.prompt ?? ""),
+            translation: String(row.answer ?? ""),
+            example: String(row.explanation ?? ""),
+            learnedAt: metadata.learnedAt ? String(metadata.learnedAt) : null,
+            dueAt: row.due_at ?? null,
+            intervalDays: Number(row.interval_days ?? 0),
+            repetitions: Number(row.repetitions ?? 0),
+            wrongCount: Number(metadata.wrongCount ?? 0),
+          };
+          synced.set(String(row.source_id), progressSignature(item));
+          return item;
+        });
+        latestSync = words;
+        sendToFrame(words);
+        void flush();
+      } catch (error) {
+        if (active && generation === currentGeneration && userId === nextUserId) {
+          console.warn("Vocabulary progress could not be loaded:", error);
+        }
       }
     };
 
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type === "PTG_VOCAB_SYNC_ACK") {
+        if (typeof event.data.signature === "string" && event.data.signature === pendingSyncSignature) {
+          pendingSyncSignature = "";
+        }
+        return;
+      }
       if (event.data?.type === "PTG_VOCAB_REMOVE") {
+        if (!userId || userId === "guest") return;
         const sourceId = progressKey(String(event.data.unitId ?? ""), String(event.data.word ?? ""));
         pendingDeletes.add(sourceId);
         pending = pending.filter(item => progressKey(item.unitId, item.word) !== sourceId);
         void flush();
         return;
       }
-      if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words)) return;
+      if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words) || !userId || userId === "guest") return;
       if (typeof event.data.signature === "string") pendingSyncSignature = event.data.signature;
       pending.push(...event.data.words.filter((item: any) =>
         item && typeof item.word === "string" && typeof item.unitId === "string",
@@ -178,9 +206,21 @@ export default function BattleLabVocabulary() {
 
     window.addEventListener("message", onMessage);
     frameRef.current?.addEventListener("load", handleFrameLoad);
-    void loadProgress().catch(error => console.warn("Vocabulary progress could not be loaded:", error));
+    const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
+      authEventSeen = true;
+      void switchAccount(session?.user?.id ?? "guest");
+    });
+    void client.auth.getUser().then(({ data, error }) => {
+      if (error) throw error;
+      if (!authEventSeen) void switchAccount(data.user?.id ?? "guest");
+    }).catch(error => {
+      if (active) console.warn("Vocabulary account could not be checked:", error);
+    });
+
     return () => {
       active = false;
+      generation += 1;
+      subscription.unsubscribe();
       window.removeEventListener("message", onMessage);
       frameRef.current?.removeEventListener("load", handleFrameLoad);
     };
