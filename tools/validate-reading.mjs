@@ -94,6 +94,28 @@ check(readingAccessMigration.includes("using (private.is_admin((select auth.uid(
 
 const practiceKeyRows = practiceKeysMigration.split("\n").filter((line) => line.startsWith("('read-") && line.includes(", 1, ") && line.includes(", ARRAY["));
 check(practiceKeyRows.length === 53, "Standalone Reading Practice: expected all 53 server-side answer keys in the migration");
+
+const migrationRows = [...practiceKeysMigration.matchAll(/^\\('([^']+)',\\s*(\\d+),\\s*(\\d+),\\s*ARRAY\\[(.*?)\\]::text\\[\\],/gm)].map((match) => ({
+  taskId: match[1],
+  questionNumber: Number(match[3]),
+  accepted: [...match[4].matchAll(/'((?:''|[^'])*)'/g)].map((item) => item[1].replace(/''/g, "'")),
+}));
+const normaliseKey = (value) => String(value ?? "").trim().toLowerCase().replace(/[’‘ʻ\x60´']/g, "").replace(/[.,!?;:()\\[\\]{}]/g, "").replace(/\\s+/g, " ");
+check(migrationRows.length === 53, `Standalone Reading Practice: parsed ${migrationRows.length} answer-key rows, expected 53`);
+for (const task of practice) {
+  for (const [index, question] of task.questions.entries()) {
+    const row = migrationRows.find((item) => item.taskId === task.id && item.questionNumber === index + 1);
+    let expected = [String(question.answer ?? "")];
+    if (question.kind === "gap") expected = String(question.answer ?? "").split(/[;,/|]+/).map((value) => value.trim()).filter(Boolean);
+    if (question.kind === "mcq" && typeof question.answer === "string" && Array.isArray(question.choices)) {
+      const answerIndex = question.choices.findIndex((choice) => normaliseKey(choice) === normaliseKey(question.answer));
+      if (answerIndex >= 0) expected = [String(answerIndex)];
+    }
+    check(Boolean(row), `${task.id} Q${index + 1}: missing server answer-key row`);
+    check(Boolean(row?.accepted.length) && expected.some((value) => row.accepted.some((actual) => normaliseKey(actual) === normaliseKey(value))), `${task.id} Q${index + 1}: server answer key does not match the source bank`);
+  }
+}
+
 check(readingScoreSource.includes("submittedNumbers.length !== answerKeys.length") && readingScoreSource.includes("ALL_QUESTIONS_REQUIRED"), "Reading scoring endpoint must reject incomplete submissions server-side.");
 for (const task of practice) check(practiceKeysMigration.includes("'" + task.id + "'"), task.id + ": missing from the server-side Reading answer-key migration");
 
