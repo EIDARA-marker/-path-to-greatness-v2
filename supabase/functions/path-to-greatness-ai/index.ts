@@ -24,13 +24,15 @@ Deno.serve(async (req: Request) => {
   const backupKey = Deno.env.get("GEMINI_API_KEY_4");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-  if ((!primaryKey && !backupKey) || !supabaseUrl || !anonKey) {
+  if ((!primaryKey && !backupKey) || !supabaseUrl || !anonKey || !serviceRoleKey) {
     console.error("AI configuration missing", {
       hasGeminiPrimary: !!primaryKey,
       hasGeminiBackup: !!backupKey,
       hasSupabaseUrl: !!supabaseUrl,
       hasAnonKey: !!anonKey,
+      hasServiceRoleKey: !!serviceRoleKey,
     });
     return new Response(JSON.stringify({
       error: "Gemini AI sozlamalari to'liq emas. GEMINI_API_KEY_3 va GEMINI_API_KEY_4 hamda Supabase sozlamalarini tekshiring.",
@@ -89,8 +91,8 @@ Deno.serve(async (req: Request) => {
     const quotaResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_ptg_ai_request_slot`, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""}`,
-        "apikey": Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+        "Authorization": `Bearer ${serviceRoleKey}`,
+        "apikey": serviceRoleKey,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ p_user_id: authenticatedUserId, p_limit: 15, p_window_seconds: 600 }),
