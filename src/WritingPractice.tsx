@@ -29,7 +29,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   if(!user){setHistory([]);return;}
   setTasksHistoryLoading(true);
   const {data,error}=await supabaseClient.from("writing_practice_submissions")
-   .select("id,track,task_key,task_title,task_kind,response_text,word_count,feedback,submitted_at")
+   .select("id,track,task_key,task_title,task_kind,task_prompt,response_text,word_count,feedback,submitted_at")
    .eq("user_id",user.id).order("submitted_at",{ascending:false}).limit(10);
   if(!error)setHistory(data??[]);
   setTasksHistoryLoading(false);
