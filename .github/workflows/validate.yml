@@ -28,6 +28,8 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Type-check Reading scoring Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/reading-score-submit/index.ts
       - name: Type-check Grammar scoring Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/index.ts
       - name: Type-check Grammar placement Edge Function
