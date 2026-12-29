@@ -125,6 +125,8 @@ for (const level of levels) {
   if (!topics.some((topic) => topic.level === level)) errors.push(`No grammar topics found for ${level}.`);
 }
 
+if (!levelTestSource.includes("{scores[level] ?? 0} / 5")) errors.push("Grammar placement results must display the actual five questions per CEFR level.");
+
 if (errors.length) {
   console.error(`Grammar validation failed with ${errors.length} issue(s):`);
   errors.forEach((error) => console.error(`- ${error}`));
@@ -138,4 +140,3 @@ console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bi
 console.log("Browser-facing quiz data contains no answer keys or answer explanations.");
 console.log("Grammar scoring rate limits and account-level CEFR placement safeguards are present.");
 
-if (!levelTestSource.includes("{scores[level] ?? 0} / 5")) errors.push("Grammar placement results must display the actual five questions per CEFR level.");
