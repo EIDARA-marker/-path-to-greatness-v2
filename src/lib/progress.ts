@@ -144,7 +144,19 @@ export async function submitGrammarAttempt(
   const { data, error } = await supabaseClient.functions.invoke("grammar-score-submit", {
     body: { topic_id: topicId, answers: cleanAnswers },
   });
-  if (error) throw error;
+  if (error) {
+    let message = error.message || "Grammar test serverida xatolik yuz berdi.";
+    const response = (error as any)?.context;
+    if (response && typeof response.clone === "function") {
+      try {
+        const payload = await response.clone().json();
+        if (typeof payload?.error === "string" && payload.error.trim()) message = payload.error;
+      } catch {
+        // Keep the original Functions error when the response is not JSON.
+      }
+    }
+    throw new Error(message);
+  }
   if (
     data?.success !== true ||
     data?.topic_id !== topicId ||
