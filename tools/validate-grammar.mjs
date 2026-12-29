@@ -21,7 +21,8 @@ if (!scoringSource.includes("consume_grammar_submission_slot") || !scoringSource
 if (!fs.existsSync(rateLimitMigration)) errors.push("Grammar submission rate-limit migration is missing.");
 else {
   const rateLimitSql = fs.readFileSync(rateLimitMigration, "utf8");
-  if (!rateLimitSql.includes("pg_advisory_xact_lock") || !rateLimitSql.includes("10 minutes") || !rateLimitSql.includes("attempt_count >= 10")) errors.push("Grammar rate-limit migration must atomically enforce 10 attempts per 10 minutes.");
+  const normalizedRateLimitSql = rateLimitSql.toLowerCase();
+  if (!normalizedRateLimitSql.includes("pg_advisory_xact_lock") || !normalizedRateLimitSql.includes("10 minutes") || !normalizedRateLimitSql.includes("current_count >= 10")) errors.push("Grammar rate-limit migration must atomically enforce 10 attempts per 10 minutes.");
 }
 if (appSource.includes("submitGrammarPracticeAnswer")) errors.push("Practice must not call the formal test answer-key endpoint.");
 if (!appSource.includes('task:"Grammar practice question generation"')) errors.push("Practice must generate separate questions instead of reusing the formal test bank.");
@@ -31,7 +32,8 @@ if (!appSource.includes("user_grammar_settings") || !appSource.includes("placeme
 if (!fs.existsSync(placementMigration)) errors.push("Grammar placement settings migration is missing.");
 else {
   const placementSql = fs.readFileSync(placementMigration, "utf8");
-  if (!placementSql.includes("auth.uid() = user_id") || !placementSql.includes("FORCE ROW LEVEL SECURITY")) errors.push("Grammar placement settings must be protected by owner-only RLS.");
+  const normalizedPlacementSql = placementSql.toLowerCase();
+  if (!normalizedPlacementSql.includes("auth.uid() = user_id") || !normalizedPlacementSql.includes("force row level security")) errors.push("Grammar placement settings must be protected by owner-only RLS.");
 }
 const seenIds = new Set();
 const seenTitles = new Set();
