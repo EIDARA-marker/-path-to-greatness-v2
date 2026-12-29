@@ -80,11 +80,36 @@ Deno.serve(async (req: Request) => {
     return new Response(JSON.stringify({ error: "Prompt bo'sh yoki juda uzun." }), { status: 400, headers: cors });
   }
 
+  if (audioPath && (!audioPath.startsWith(`${authenticatedUserId}/`) || audioPath.includes("..") || audioPath.startsWith("/"))) {
+    return new Response(JSON.stringify({ error: "Audio faylga ruxsat yo'q." }), { status: 403, headers: cors });
+  }
+
+  // Fail closed if the database-backed per-user AI quota cannot be checked.
+  try {
+    const quotaResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_ptg_ai_request_slot`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""}`,
+        "apikey": Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_user_id: authenticatedUserId, p_limit: 15, p_window_seconds: 600 }),
+    });
+    if (!quotaResponse.ok) {
+      console.error("AI quota check failed:", quotaResponse.status);
+      return new Response(JSON.stringify({ error: "AI xizmatini tekshirish vaqtincha ishlamayapti. Keyinroq qayta urinib ko‘ring." }), { status: 503, headers: cors });
+    }
+    const allowed = await quotaResponse.json();
+    if (allowed !== true) {
+      return new Response(JSON.stringify({ error: "AI so‘rovlari limiti tugadi. 10 daqiqadan keyin qayta urinib ko‘ring." }), { status: 429, headers: cors });
+    }
+  } catch (error) {
+    console.error("AI quota check failed:", error);
+    return new Response(JSON.stringify({ error: "AI xizmatini tekshirish vaqtincha ishlamayapti. Keyinroq qayta urinib ko‘ring." }), { status: 503, headers: cors });
+  }
+
   let audioPart: { inlineData: { mimeType: string; data: string } } | null = null;
   if (audioPath) {
-    if (!audioPath.startsWith(`${authenticatedUserId}/`) || audioPath.includes("..") || audioPath.startsWith("/")) {
-      return new Response(JSON.stringify({ error: "Audio faylga ruxsat yo'q." }), { status: 403, headers: cors });
-    }
     try {
       const encodedPath = audioPath.split("/").map((part: string) => encodeURIComponent(part)).join("/");
       const audioResponse = await fetch(`${supabaseUrl}/storage/v1/object/authenticated/speaking-recordings/${encodedPath}`, {
