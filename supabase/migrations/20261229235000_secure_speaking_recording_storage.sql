@@ -1,8 +1,8 @@
 -- Private, per-user access to speaking recordings uploaded by Skills Practice.
 -- The AI Edge Function fetches these files through the authenticated Storage endpoint.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('speaking-recordings', 'speaking-recordings', false, 20971520,
-  array['audio/webm','audio/ogg','audio/mp4','audio/mpeg']::text[])
+values ('speaking-recordings', 'speaking-recordings', false, 12582912,
+  array['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/wav']::text[])
 on conflict (id) do update set
   public = false,
   file_size_limit = excluded.file_size_limit,
