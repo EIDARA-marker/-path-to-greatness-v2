@@ -5,6 +5,7 @@ const file = path.resolve("src/data/coreGrammarTopics.json");
 const scoringFile = path.resolve("supabase/functions/grammar-score-submit/index.ts");
 const appFile = path.resolve("src/App.tsx");
 const rateLimitMigration = path.resolve("supabase/migrations/20261229210000_grammar_submission_rate_limit.sql");
+const placementMigration = path.resolve("supabase/migrations/20261229211000_user_grammar_settings.sql");
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
 const topics = Array.isArray(data.topics) ? data.topics : [];
 const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -26,6 +27,12 @@ if (appSource.includes("submitGrammarPracticeAnswer")) errors.push("Practice mus
 if (!appSource.includes('task:"Grammar practice question generation"')) errors.push("Practice must generate separate questions instead of reusing the formal test bank.");
 if (!appSource.includes("auth.onAuthStateChange")) errors.push("Grammar progress must refresh when the signed-in account changes.");
 if (!appSource.includes("currentUserId!==userId")) errors.push("Grammar progress must clear stale completion state when accounts change.");
+if (!appSource.includes("user_grammar_settings") || !appSource.includes("placement_level")) errors.push("Grammar placement level must sync with the authenticated learner account.");
+if (!fs.existsSync(placementMigration)) errors.push("Grammar placement settings migration is missing.");
+else {
+  const placementSql = fs.readFileSync(placementMigration, "utf8");
+  if (!placementSql.includes("auth.uid() = user_id") || !placementSql.includes("FORCE ROW LEVEL SECURITY")) errors.push("Grammar placement settings must be protected by owner-only RLS.");
+}
 const seenIds = new Set();
 const seenTitles = new Set();
 const globalQuestionSet = new Set();
