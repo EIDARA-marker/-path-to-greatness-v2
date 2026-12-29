@@ -26,33 +26,13 @@ Deno.serve(async (req: Request) => {
     const topicId = Number(body?.topic_id);
     const mode = body?.mode ?? "test";
     const submitted = body?.answers;
+    if (mode !== "test") return json({ error: "Only full test submissions are supported. Practice uses separate AI-generated questions." }, 400);
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json({ error: "Grammar topic ID is invalid." }, 400);
-    const explanationResponse = await fetch(
-      `${supabaseUrl}/rest/v1/grammar_topic_answer_explanations?topic_id=eq.${topicId}&select=explanations_uz`,
-      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
-    );
-    if (!explanationResponse.ok) throw new Error("Could not load the server explanations.");
-    const explanationRows = await explanationResponse.json();
-    const explanations = explanationRows?.[0]?.explanations_uz;
-    if (!Array.isArray(explanations) || explanations.length !== 20 ||
-        explanations.some((item: unknown) => typeof item !== "string" || !item.trim())) {
-      return json({ error: "This Grammar test does not have 20 valid explanations configured." }, 404);
-    }
-
-    if (mode === "practice") {
-      if (!Number.isSafeInteger(body?.question_index) || body.question_index < 0 || body.question_index >= 20 ||
-          typeof body?.answer !== "string" || !body.answer.trim() || body.answer.length > 500) {
-        return json({ error: "Practice answer is invalid." }, 400);
-      }
-    } else if (mode === "test") {
-      if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) return json({ error: "Answers must be an object." }, 400);
-      const keys = Object.keys(submitted);
-      if (keys.length !== 20 || keys.some((key) => !/^(?:[0-9]|1[0-9])$/.test(key))) return json({ error: "Exactly 20 numbered answers are required." }, 400);
-      for (let index = 0; index < 20; index += 1) {
-        if (typeof submitted[String(index)] !== "string" || submitted[String(index)].length > 500) return json({ error: "One or more answers are invalid." }, 400);
-      }
-    } else {
-      return json({ error: "Grammar submission mode is invalid." }, 400);
+    if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) return json({ error: "Answers must be an object." }, 400);
+    const keys = Object.keys(submitted);
+    if (keys.length !== 20 || keys.some((key) => !/^(?:[0-9]|1[0-9])$/.test(key))) return json({ error: "Exactly 20 numbered answers are required." }, 400);
+    for (let index = 0; index < 20; index += 1) {
+      if (typeof submitted[String(index)] !== "string" || !submitted[String(index)].trim() || submitted[String(index)].length > 500) return json({ error: "One or more answers are invalid." }, 400);
     }
 
     const keyResponse = await fetch(`${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=eq.${topicId}&select=accepted_answers,topic_title`, {
@@ -65,22 +45,6 @@ Deno.serve(async (req: Request) => {
     const topicTitle = keyRow?.topic_title;
     if (!Array.isArray(accepted) || accepted.length !== 20 || typeof topicTitle !== "string") {
       return json({ error: "This Grammar test is not configured on the server." }, 404);
-    }
-
-    if (mode === "practice") {
-      const questionIndex = Number(body.question_index);
-      const acceptedAnswer = accepted[questionIndex];
-      if (typeof acceptedAnswer !== "string" || typeof explanations[questionIndex] !== "string") {
-        return json({ error: "This Grammar practice item is not configured." }, 404);
-      }
-      return json({
-        success: true,
-        topic_id: topicId,
-        question_index: questionIndex,
-        correct: body.answer === acceptedAnswer,
-        correct_answer: acceptedAnswer,
-        explanation_uz: explanations[questionIndex],
-      });
     }
 
     const topicLookup = await fetch(`${supabaseUrl}/rest/v1/grammar_topics?title=eq.${encodeURIComponent(topicTitle)}&select=id`, {
@@ -96,8 +60,6 @@ Deno.serve(async (req: Request) => {
     const details = accepted.map((answer: string, index: number) => ({
       question_index: index,
       correct: submitted[String(index)] === answer,
-      correct_answer: answer,
-      explanation_uz: explanations[index],
     }));
     const correct = details.filter((item: { correct: boolean }) => item.correct).length;
     const percent = Math.round((correct / 20) * 100);
