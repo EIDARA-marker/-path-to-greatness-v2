@@ -95,12 +95,12 @@ check(readingAccessMigration.includes("using (private.is_admin((select auth.uid(
 const practiceKeyRows = practiceKeysMigration.split("\n").filter((line) => line.startsWith("('read-") && line.includes(", 1, ") && line.includes(", ARRAY["));
 check(practiceKeyRows.length === 53, "Standalone Reading Practice: expected all 53 server-side answer keys in the migration");
 
-const migrationRows = [...practiceKeysMigration.matchAll(/^\\('([^']+)',\\s*(\\d+),\\s*(\\d+),\\s*ARRAY\\[(.*?)\\]::text\\[\\],/gm)].map((match) => ({
+const migrationRows = [...practiceKeysMigration.matchAll(/^\('([^']+)',\s*(\d+),\s*(\d+),\s*ARRAY\[(.*?)\]::text\[\],/gm)].map((match) => ({
   taskId: match[1],
   questionNumber: Number(match[3]),
   accepted: [...match[4].matchAll(/'((?:''|[^'])*)'/g)].map((item) => item[1].replace(/''/g, "'")),
 }));
-const normaliseKey = (value) => String(value ?? "").trim().toLowerCase().replace(/[’‘ʻ\x60´']/g, "").replace(/[.,!?;:()\\[\\]{}]/g, "").replace(/\\s+/g, " ");
+const normaliseKey = (value) => String(value ?? "").trim().toLowerCase().replace(/[’‘ʻ\x60´']/g, "").replace(/[.,!?;:()\[\]{}]/g, "").replace(/\s+/g, " ");
 check(migrationRows.length === 53, `Standalone Reading Practice: parsed ${migrationRows.length} answer-key rows, expected 53`);
 for (const task of practice) {
   for (const [index, question] of task.questions.entries()) {
