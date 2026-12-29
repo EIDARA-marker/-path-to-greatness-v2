@@ -75,12 +75,12 @@ Deno.test("Grammar sequence respects placement and requires prior CEFR levels", 
     "Topics below the assessed placement level must remain locked.",
   );
   assert(
-    !hasGrammarTopicPrerequisites("B1: Topic 2", previousKeys, catalog, new Set(["301"]), false, "B1"),
+    !hasGrammarTopicPrerequisites("B1: Topic 2", previousKeys, catalog, new Set(), false, "B1"),
     "An incomplete earlier topic within the placement level must keep the next topic locked.",
   );
   assert(
-    hasGrammarTopicPrerequisites("B1: Topic 2", previousKeys, catalog, new Set(["301"]), false, "B1") === false,
-    "A B1 topic must not unlock before its previous B1 topic is completed.",
+    hasGrammarTopicPrerequisites("B1: Topic 2", previousKeys, catalog, new Set(["301"]), false, "B1"),
+    "Completing the previous B1 topic should unlock the next B1 topic.",
   );
   assert(
     !hasGrammarTopicPrerequisites("B2: Topic 1", previousKeys, catalog, new Set(["301"]), false, "B1"),
@@ -89,10 +89,6 @@ Deno.test("Grammar sequence respects placement and requires prior CEFR levels", 
   assert(
     hasGrammarTopicPrerequisites("B2: Topic 1", previousKeys, catalog, new Set(["301", "302"]), false, "B1"),
     "Completing all B1 topics should unlock the first B2 topic.",
-  );
-  assert(
-    hasGrammarTopicPrerequisites("B1: Topic 2", previousKeys, catalog, new Set(), false, "B1") === false,
-    "The second B1 topic must remain locked when the first is incomplete.",
   );
   assert(
     hasGrammarTopicPrerequisites("A1: Topic 1", previousKeys, catalog, new Set(), true, "B1"),
