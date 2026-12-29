@@ -90,7 +90,8 @@ Deno.serve(async (req: Request) => {
     const progressRows = await progressResponse.json();
     if (!Array.isArray(progressRows)) throw new Error("Grammar progress data is invalid.");
     const completedLessonIds = new Set(progressRows.map((row: any) => String(row.lesson_id)));
-    if (previousTopicIds.some((previousId) => !completedLessonIds.has(String(previousId)))) {
+    const currentTopicAlreadyCompleted = completedLessonIds.has(String(lessonId));
+    if (!currentTopicAlreadyCompleted && previousTopicIds.some((previousId) => !completedLessonIds.has(String(previousId)))) {
       return json({ error: "Avval shu CEFR darajasidagi oldingi Grammar mavzularini yakunlang." }, 403);
     }
 
