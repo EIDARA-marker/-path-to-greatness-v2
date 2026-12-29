@@ -122,41 +122,8 @@ export type GrammarAttemptResult = {
   lesson_id: number;
   passed: boolean;
   score: { correct: number; total: 20; percent: number };
-  details: Array<{ question_index: number; correct: boolean; correct_answer: string; explanation_uz: string }>;
+  details: Array<{ question_index: number; correct: boolean }>;
 };
-
-export type GrammarPracticeResult = {
-  success: true;
-  topic_id: number;
-  question_index: number;
-  correct: boolean;
-  correct_answer: string;
-  explanation_uz: string;
-};
-
-export async function submitGrammarPracticeAnswer(
-  topicId: number,
-  questionIndex: number,
-  selectedAnswer: string,
-): Promise<GrammarPracticeResult> {
-  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
-  if (!Number.isSafeInteger(topicId) || topicId <= 0) throw new Error("Grammar mavzu ID raqami noto‘g‘ri.");
-  if (!Number.isSafeInteger(questionIndex) || questionIndex < 0 || questionIndex >= 20) throw new Error("Savol raqami noto‘g‘ri.");
-  if (typeof selectedAnswer !== "string" || !selectedAnswer.trim() || selectedAnswer.length > 500) throw new Error("Javob noto‘g‘ri.");
-  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
-  if (userError) throw userError;
-  if (!user) throw new Error("Mashq javobini tekshirish uchun tizimga kiring.");
-  const { data, error } = await supabaseClient.functions.invoke("grammar-score-submit", {
-    body: { mode: "practice", topic_id: topicId, question_index: questionIndex, answer: selectedAnswer },
-  });
-  if (error) throw error;
-  if (data?.success !== true || data.topic_id !== topicId || data.question_index !== questionIndex ||
-      typeof data.correct !== "boolean" || typeof data.correct_answer !== "string" ||
-      typeof data.explanation_uz !== "string" || !data.explanation_uz.trim()) {
-    throw new Error("Grammar server mashq uchun noto‘g‘ri natija qaytardi.");
-  }
-  return data as GrammarPracticeResult;
-}
 
 export async function submitGrammarAttempt(
   topicId: number,
@@ -192,9 +159,8 @@ export async function submitGrammarAttempt(
     data.details.some((detail: any, index: number) =>
       detail?.question_index !== index ||
       typeof detail?.correct !== "boolean" ||
-      typeof detail?.correct_answer !== "string" ||
-      typeof detail?.explanation_uz !== "string" ||
-      !detail.explanation_uz.trim()
+      Object.prototype.hasOwnProperty.call(detail, "correct_answer") ||
+      Object.prototype.hasOwnProperty.call(detail, "explanation_uz")
     ) ||
     data.score.percent !== Math.round((data.score.correct / 20) * 100) ||
     data.passed !== (data.score.correct >= 16)
