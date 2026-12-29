@@ -29,7 +29,7 @@ Deno.serve(async (req: Request) => {
     const rawSubmitted = body?.answers;
     if (mode !== "test") return json({ error: "Only full test submissions are supported. Practice uses separate AI-generated questions." }, 400);
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json({ error: "Grammar topic ID is invalid." }, 400);
-    let submitted;
+    let submitted: Record<string, string>;
     try {
       submitted = validateGrammarSubmission(rawSubmitted);
     } catch (error) {
