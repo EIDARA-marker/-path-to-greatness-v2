@@ -27,7 +27,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
     try {
       const { data, error: invokeError } = await supabaseClient.functions.invoke("grammar-placement-test", { body: { action: "start" } });
       if (invokeError) throw invokeError;
-      if (!data?.session_id || !Array.isArray(data.questions) || data.questions.length !== 18) throw new Error("Server to‘liq test savollarini qaytarmadi.");
+      if (!data?.session_id || !Array.isArray(data.questions) || data.questions.length !== 30) throw new Error("Server to‘liq test savollarini qaytarmadi.");
       setSessionId(String(data.session_id));
       setQuestions(data.questions);
     } catch (e: any) {
@@ -38,7 +38,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
   useEffect(() => { void startTest(); }, [startTest]);
 
   const submitTest = async () => {
-    if (!supabaseClient || !sessionId || submitting || Object.keys(answers).length !== 18) return;
+    if (!supabaseClient || !sessionId || submitting || Object.keys(answers).length !== 30) return;
     setSubmitting(true); setError("");
     try {
       const { data, error: invokeError } = await supabaseClient.functions.invoke("grammar-placement-test", { body: { action: "submit", session_id: sessionId, answers } });
@@ -86,7 +86,7 @@ export default function LevelTest({ onBack, onDone }: { onBack?: () => void; onD
       <button className="back" onClick={onBack}><ArrowLeft size={16}/> Bosh sahifa</button>
       <small className="limeText">DARAJA TESTI · {step + 1}/{questions.length}</small>
       <h1>Darajangizni aniqlaymiz</h1>
-      <p className="sub">Har bir CEFR darajasidan 3 ta savol. Javoblar serverda tekshiriladi.</p>
+      <p className="sub">Har bir CEFR darajasidan 5 ta savol. Javoblar serverda tekshiriladi.</p>
       <div className="passed" style={{ height: 6, background: "#24183f", borderRadius: 6, margin: "14px 0" }}><div style={{ width: ((step + 1) / questions.length) * 100 + "%", height: "100%", background: "#a5ff32", borderRadius: 6 }}/></div>
       {q && <div className="word"><small className="purpletag">{q.level} SAVOL</small><h2>{q.question}</h2>{q.options.map((option, i) => <button key={i} className="full" onClick={() => setAnswers(current => ({ ...current, [q.id]: i }))} style={{ marginTop: 8, textAlign: "left", ...(picked === i ? { outline: "1px solid #a5ff32" } : {}) }}>{picked === i ? <CheckCircle2 size={15} style={{ marginRight: 6, verticalAlign: "middle" }}/> : null}{option}</button>)}</div>}
       {error && <p role="alert" className="errorText">{error}</p>}
