@@ -26,3 +26,6 @@ verify_jwt = true
 
 [functions.grammar-placement-test]
 verify_jwt = true
+
+[functions.listening-practice]
+verify_jwt = true
