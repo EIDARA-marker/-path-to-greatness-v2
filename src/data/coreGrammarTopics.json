@@ -18016,11 +18016,11 @@
           ]
         },
         {
-          "question": "Never ___ such a convincing explanation before.",
+          "question": "Never before ___ such a convincing explanation.",
           "options": [
             "heard I",
-            "I had hear",
-            "did I hear",
+            "I have heard",
+            "have I heard",
             "I heard"
           ]
         },
@@ -18562,7 +18562,7 @@
           ]
         },
         {
-          "question": "He was lucky ___ the accident.",
+          "question": "He claims ___ the accident, although no one believes his story.",
           "options": [
             "survived",
             "to have survived",
