@@ -29,6 +29,7 @@ if (!appSource.includes('task:"Grammar practice question generation"')) errors.p
 if (!appSource.includes("auth.onAuthStateChange")) errors.push("Grammar progress must refresh when the signed-in account changes.");
 if (!appSource.includes("currentUserId!==userId")) errors.push("Grammar progress must clear stale completion state when accounts change.");
 if (!appSource.includes("user_grammar_settings") || !appSource.includes("placement_level")) errors.push("Grammar placement level must sync with the authenticated learner account.");
+if (!appSource.includes("ptg-cefr-user-id") || !appSource.includes("cachedOwner===userId")) errors.push("Cached Grammar placement must be bound to its original learner account.");
 if (!fs.existsSync(placementMigration)) errors.push("Grammar placement settings migration is missing.");
 else {
   const placementSql = fs.readFileSync(placementMigration, "utf8");
