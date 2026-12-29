@@ -10,6 +10,7 @@ const practicePlacementMigration = path.resolve("supabase/migrations/20261229220
 const atomicPlacementMigration = path.resolve("supabase/migrations/20261229221000_atomic_grammar_placement_completion.sql");
 const placementFunction = path.resolve("supabase/functions/grammar-placement-test/index.ts");
 const placementBank = path.resolve("supabase/functions/grammar-placement-test/bank.ts");
+const placementLogic = path.resolve("supabase/functions/grammar-placement-test/logic.ts");
 const levelTestFile = path.resolve("src/LevelTest.tsx");
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
 const topics = Array.isArray(data.topics) ? data.topics : [];
@@ -51,16 +52,17 @@ else {
 }
 if (!fs.existsSync(atomicPlacementMigration)) errors.push("Atomic placement completion migration is missing.");
 else if (!fs.readFileSync(atomicPlacementMigration, "utf8").includes("complete_grammar_placement_test")) errors.push("Placement test result and setting must be saved atomically.");
-if (!fs.existsSync(placementFunction) || !fs.existsSync(placementBank)) errors.push("Server-only Grammar placement test function or question bank is missing.");
+if (!fs.existsSync(placementFunction) || !fs.existsSync(placementBank) || !fs.existsSync(placementLogic)) errors.push("Server-only Grammar placement test function, question bank or scoring logic is missing.");
 else {
   const fn = fs.readFileSync(placementFunction, "utf8");
   const bank = fs.readFileSync(placementBank, "utf8");
+  const logic = fs.readFileSync(placementLogic, "utf8");
   if (!fn.includes("complete_grammar_placement_test") || !fn.includes("correct_option_index")) errors.push("Placement test must score server-held answer keys and finalize atomically.");
   if (!fn.includes("expires_at") || !fn.includes("submitted_at")) errors.push("Placement test sessions must expire and reject repeat submissions.");
   if ((bank.match(/"id":/g) || []).length !== 48) errors.push("Server placement bank must contain all 48 existing LevelTest questions.");
 }
 if (!levelTestSource.includes("grammar-placement-test") || levelTestSource.includes("const BANK")) errors.push("LevelTest must obtain its questions and score from the server, not a browser answer bank.");
-if (!placementFunction.includes("slice(0, 5)") || !levelTestSource.includes("length !== 30") || !placementFunction.includes("scores[level] >= 3")) errors.push("Grammar placement must use five questions per CEFR level and the matching server threshold.");
+if (!placementFunction.includes("slice(0, 5)") || !levelTestSource.includes("length !== 30") || !logic.includes("Number(scores[level] ?? 0) >= 3")) errors.push("Grammar placement must use five questions per CEFR level and the matching server threshold.");
 if (!appSource.includes("grammar_practice_sessions") || !appSource.includes("resumeGrammarPracticeSession")) errors.push("AI Grammar Practice must save and restore its session after reload.");
 const seenIds = new Set();
 const seenTitles = new Set();
