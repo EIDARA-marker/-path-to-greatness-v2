@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { calculateGrammarScore, hasGrammarTopicPrerequisites, validateGrammarSubmission } from "./logic.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -25,14 +26,14 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const topicId = Number(body?.topic_id);
     const mode = body?.mode ?? "test";
-    const submitted = body?.answers;
+    const rawSubmitted = body?.answers;
     if (mode !== "test") return json({ error: "Only full test submissions are supported. Practice uses separate AI-generated questions." }, 400);
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json({ error: "Grammar topic ID is invalid." }, 400);
-    if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) return json({ error: "Answers must be an object." }, 400);
-    const keys = Object.keys(submitted);
-    if (keys.length !== 20 || keys.some((key) => !/^(?:[0-9]|1[0-9])$/.test(key))) return json({ error: "Exactly 20 numbered answers are required." }, 400);
-    for (let index = 0; index < 20; index += 1) {
-      if (typeof submitted[String(index)] !== "string" || !submitted[String(index)].trim() || submitted[String(index)].length > 500) return json({ error: "One or more answers are invalid." }, 400);
+    let submitted;
+    try {
+      submitted = validateGrammarSubmission(rawSubmitted);
+    } catch (error) {
+      return json({ error: error instanceof Error ? error.message : "Grammar answers are invalid." }, 400);
     }
 
     const keyResponse = await fetch(`${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=eq.${topicId}&select=accepted_answers,topic_title`, {
@@ -62,26 +63,12 @@ Deno.serve(async (req: Request) => {
     // Enforce topic order inside each CEFR level on the server, not only in the UI.
     // The placement test determines which level the UI offers; this guard prevents
     // skipping earlier topics within whichever level the learner starts.
-    const levelPrefix = topicTitle.split(":")[0]?.trim();
-    if (!levelPrefix) return json({ error: "The Grammar topic level is invalid." }, 404);
     const previousKeysResponse = await fetch(
       `${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=lt.${topicId}&select=topic_title`,
       { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
     );
     if (!previousKeysResponse.ok) throw new Error("Could not verify the previous Grammar topics.");
     const previousKeyRows = await previousKeysResponse.json();
-    if (!Array.isArray(previousKeyRows)) throw new Error("The previous Grammar topic list is invalid.");
-    const previousTitles = previousKeyRows
-      .filter((row: any) => typeof row?.topic_title === "string" && row.topic_title.startsWith(`${levelPrefix}:`))
-      .map((row: any) => row.topic_title);
-    const previousTopicIds: number[] = [];
-    for (const previousTitle of previousTitles) {
-      const matches = topicCatalog.filter((topic: any) => topic?.title === previousTitle);
-      if (matches.length !== 1 || !Number.isSafeInteger(Number(matches[0]?.id))) {
-        return json({ error: "A previous Grammar topic mapping is missing or ambiguous." }, 404);
-      }
-      previousTopicIds.push(Number(matches[0].id));
-    }
     const progressResponse = await fetch(
       `${supabaseUrl}/rest/v1/lesson_progress?user_id=eq.${user.id}&lesson_kind=eq.grammar&status=eq.completed&select=lesson_id`,
       { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
@@ -91,14 +78,23 @@ Deno.serve(async (req: Request) => {
     if (!Array.isArray(progressRows)) throw new Error("Grammar progress data is invalid.");
     const completedLessonIds = new Set(progressRows.map((row: any) => String(row.lesson_id)));
     const currentTopicAlreadyCompleted = completedLessonIds.has(String(lessonId));
-    if (!currentTopicAlreadyCompleted && previousTopicIds.some((previousId) => !completedLessonIds.has(String(previousId)))) {
+    let prerequisitesMet = false;
+    try {
+      prerequisitesMet = hasGrammarTopicPrerequisites(
+        topicTitle,
+        previousKeyRows,
+        topicCatalog,
+        completedLessonIds,
+        currentTopicAlreadyCompleted,
+      );
+    } catch (error) {
+      return json({ error: error instanceof Error ? error.message : "Grammar topic prerequisites are invalid." }, 404);
+    }
+    if (!prerequisitesMet) {
       return json({ error: "Avval shu CEFR darajasidagi oldingi Grammar mavzularini yakunlang." }, 403);
     }
 
-    const correct = accepted.reduce((total: number, answer: string, index: number) =>
-      total + (submitted[String(index)] === answer ? 1 : 0), 0);
-    const percent = Math.round((correct / 20) * 100);
-    const passed = correct >= 16;
+    const { correct, percent, passed } = calculateGrammarScore(accepted, submitted);
 
     if (passed) {
       const now = new Date().toISOString();
