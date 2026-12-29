@@ -71,7 +71,7 @@ export type ReadingAttemptResult = {
   success: true;
   score: { correct: number; total: number; percent: number };
   perPart: Array<{ part: number; correct: number; total: number }>;
-  answers: Record<string, { correct: boolean; answer: string }>;
+  answers: Record<string, { correct: boolean; answer: string; explanation_uz?: string }>;
 };
 
 export async function submitReadingAttempt(
