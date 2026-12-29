@@ -133,7 +133,7 @@ export async function submitGrammarAttempt(
   const cleanAnswers: Record<string, string> = {};
   for (let index = 0; index < 20; index += 1) {
     const value = answers[index];
-    if (typeof value !== "string" || value.length > 500) {
+    if (typeof value !== "string" || !value.trim() || value.length > 500) {
       throw new Error("20 ta javobning barchasi to‘liq bo‘lishi kerak.");
     }
     cleanAnswers[String(index)] = value;
@@ -150,9 +150,11 @@ export async function submitGrammarAttempt(
     data?.topic_id !== topicId ||
     !Number.isSafeInteger(data?.lesson_id) || data.lesson_id <= 0 ||
     typeof data?.passed !== "boolean" ||
-    !Number.isInteger(data?.score?.correct) ||
+    !Number.isInteger(data?.score?.correct) || data.score.correct < 0 || data.score.correct > 20 ||
     data?.score?.total !== 20 ||
-    !Number.isInteger(data?.score?.percent) ||
+    !Number.isInteger(data?.score?.percent) || data.score.percent < 0 || data.score.percent > 100 ||
+    Object.keys(data ?? {}).some((key) => !["success", "topic_id", "lesson_id", "passed", "score"].includes(key)) ||
+    Object.keys(data?.score ?? {}).some((key) => !["correct", "total", "percent"].includes(key)) ||
     data.score.percent !== Math.round((data.score.correct / 20) * 100) ||
     data.passed !== (data.score.correct >= 16)
   ) {
