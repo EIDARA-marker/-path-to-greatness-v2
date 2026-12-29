@@ -89,6 +89,10 @@ Deno.serve(async (req: Request) => {
     return json({ error: "READING_TEST_NOT_AVAILABLE" }, 404);
   }
 
+  if (submittedNumbers.length !== answerKeys.length) {
+    return json({ error: "ALL_QUESTIONS_REQUIRED" }, 400);
+  }
+
   const validNumbers = new Set(answerKeys.map((row: any) => String(row.question_number)));
   if (submittedNumbers.some((number) => !validNumbers.has(number))) {
     return json({ error: "UNKNOWN_QUESTION_NUMBER" }, 400);
