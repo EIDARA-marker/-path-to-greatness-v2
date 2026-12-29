@@ -27,6 +27,18 @@ Deno.serve(async (req: Request) => {
     const mode = body?.mode ?? "test";
     const submitted = body?.answers;
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json({ error: "Grammar topic ID is invalid." }, 400);
+    const explanationResponse = await fetch(
+      `${supabaseUrl}/rest/v1/grammar_topic_answer_explanations?topic_id=eq.${topicId}&select=explanations_uz`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!explanationResponse.ok) throw new Error("Could not load the server explanations.");
+    const explanationRows = await explanationResponse.json();
+    const explanations = explanationRows?.[0]?.explanations_uz;
+    if (!Array.isArray(explanations) || explanations.length !== 20 ||
+        explanations.some((item: unknown) => typeof item !== "string" || !item.trim())) {
+      return json({ error: "This Grammar test does not have 20 valid explanations configured." }, 404);
+    }
+
     if (mode === "practice") {
       if (!Number.isSafeInteger(body?.question_index) || body.question_index < 0 || body.question_index >= 20 ||
           typeof body?.answer !== "string" || !body.answer.trim() || body.answer.length > 500) {
@@ -80,18 +92,6 @@ Deno.serve(async (req: Request) => {
       return json({ error: "The Grammar lesson mapping is missing or ambiguous." }, 404);
     }
     const lessonId = Number(topicRows[0].id);
-
-    const explanationResponse = await fetch(
-      `${supabaseUrl}/rest/v1/grammar_topic_answer_explanations?topic_id=eq.${topicId}&select=explanations_uz`,
-      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
-    );
-    if (!explanationResponse.ok) throw new Error("Could not load the server explanations.");
-    const explanationRows = await explanationResponse.json();
-    const explanations = explanationRows?.[0]?.explanations_uz;
-    if (!Array.isArray(explanations) || explanations.length !== 20 ||
-        explanations.some((item: unknown) => typeof item !== "string" || !item.trim())) {
-      return json({ error: "This Grammar test does not have 20 valid explanations configured." }, 404);
-    }
 
     const details = accepted.map((answer: string, index: number) => ({
       question_index: index,
