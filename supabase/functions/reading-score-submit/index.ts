@@ -96,12 +96,13 @@ Deno.serve(async (req: Request) => {
 
   let correct = 0;
   const perPart = new Map<number, { correct: number; total: number }>();
-  const verifiedAnswers: Record<string, { correct: boolean; answer: string }> = {};
+  const verifiedAnswers: Record<string, { correct: boolean; answer: string; explanation_uz: string }> = {};
 
   for (const row of answerKeys as Array<{
     question_number: number;
     part_number: number;
     accepted_answers: string[];
+    explanation_uz?: string;
   }>) {
     const questionNumber = String(row.question_number);
     const selected = typeof submittedAnswers[questionNumber] === "string"
