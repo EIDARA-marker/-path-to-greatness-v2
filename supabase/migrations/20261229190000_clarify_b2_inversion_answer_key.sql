@@ -1,0 +1,1 @@
+update public.grammar_topic_answer_keys set accepted_answers=jsonb_set(accepted_answers,'{3}','"have I heard"'::jsonb) where topic_id=86;
