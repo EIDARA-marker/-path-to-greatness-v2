@@ -56,7 +56,7 @@ export default function BattleLabVocabulary() {
     const handleFrameLoad = () => sendToFrame(latestSync);
 
     const flush = async () => {
-      if (saving || !active || !userId || userId === "guest" || event.data.userId !== userId) return;
+      if (saving || !active || !userId || userId === "guest") return;
       saving = true;
       const targetUserId = userId;
       const targetGeneration = generation;
@@ -203,7 +203,7 @@ export default function BattleLabVocabulary() {
         void flush();
         return;
       }
-      if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words) || !userId || userId === "guest") return;
+      if (event.data?.type !== "PTG_VOCAB_PROGRESS" || !Array.isArray(event.data.words) || !userId || userId === "guest" || event.data.userId !== userId) return;
       if (typeof event.data.signature === "string") pendingSyncSignature = event.data.signature;
       pending.push(...event.data.words.filter((item: any) =>
         item && typeof item.word === "string" && typeof item.unitId === "string",
