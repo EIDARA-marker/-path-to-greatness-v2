@@ -45,12 +45,12 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
   if(answer.trim().length>20000){setNotice("Javob 20 000 belgidan oshmasligi kerak.");return;}
   if(count<(task.min??50)){setNotice("Javob so‘zlari yetarli emas. Tavsiya etilgan minimum: "+(task.min??50));return;}
   setBusy(true);setNotice("");setFeedback("");
+  let currentSubmissionId=submissionId;
   try{
    if(!supabaseClient)throw new Error("AI tekshiruvi uchun Supabase ulanishi kerak.");
    const {data:{user},error:userError}=await supabaseClient.auth.getUser();
    if(userError)throw userError;
    if(!user)throw new Error("Yozuvni saqlash uchun tizimga kiring.");
-   let currentSubmissionId=submissionId;
    if(!currentSubmissionId){
     const {data:submission,error:saveError}=await supabaseClient.from("writing_practice_submissions").insert({
      user_id:user.id,track,task_key:String(task.id),task_title:String(task.title??"Writing task"),
@@ -74,7 +74,7 @@ export default function WritingPractice({onBack}:{onBack:()=>void}){
    if(feedbackError)throw feedbackError;
    if(!updated)throw new Error("AI bahosini saqlab bo‘lmadi.");
    setFeedback(result);setNotice("Javob tekshirildi.");setSubmitted(true);await loadHistory();
-  }catch(e:any){setNotice((submissionId?"Saqlangan javobni qayta tekshirishda xatolik: ":"Yuborishda xatolik: ")+(e?.message??"Qayta urinib ko‘ring."));void loadHistory();}
+  }catch(e:any){setNotice((currentSubmissionId?"Saqlangan javobni qayta tekshirishda xatolik: ":"Yuborishda xatolik: ")+(e?.message??"Qayta urinib ko‘ring."));void loadHistory();}
   finally{setBusy(false);}
  };
  return <div className="content narrow writing-practice">
