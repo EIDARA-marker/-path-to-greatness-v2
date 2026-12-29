@@ -50,13 +50,6 @@ Deno.test("Grammar scoring passes at 16/20 and fails at 15/20", () => {
 });
 
 Deno.test("Grammar sequence respects placement and requires prior CEFR levels", () => {
-  const previousKeys = [
-    { topic_title: "A1: Topic 1" },
-    { topic_title: "A1: Topic 2" },
-    { topic_title: "A2: Topic 1" },
-    { topic_title: "B1: Topic 1" },
-    { topic_title: "B1: Topic 2" },
-  ];
   const catalog = [
     { id: 101, title: "A1: Topic 1" },
     { id: 102, title: "A1: Topic 2" },
@@ -65,33 +58,40 @@ Deno.test("Grammar sequence respects placement and requires prior CEFR levels", 
     { id: 302, title: "B1: Topic 2" },
     { id: 401, title: "B2: Topic 1" },
   ];
+  const beforeB1First = [
+    { topic_title: "A1: Topic 1" },
+    { topic_title: "A1: Topic 2" },
+    { topic_title: "A2: Topic 1" },
+  ];
+  const beforeB1Second = [...beforeB1First, { topic_title: "B1: Topic 1" }];
+  const beforeB2First = [...beforeB1Second, { topic_title: "B1: Topic 2" }];
 
   assert(
-    hasGrammarTopicPrerequisites("B1: Topic 1", previousKeys, catalog, new Set(), false, "B1"),
+    hasGrammarTopicPrerequisites("B1: Topic 1", beforeB1First, catalog, new Set(), false, "B1"),
     "The first topic at the assessed placement level should be available.",
   );
   assert(
-    !hasGrammarTopicPrerequisites("A2: Topic 1", previousKeys, catalog, new Set(), false, "B1"),
+    !hasGrammarTopicPrerequisites("A2: Topic 1", beforeB1First, catalog, new Set(), false, "B1"),
     "Topics below the assessed placement level must remain locked.",
   );
   assert(
-    !hasGrammarTopicPrerequisites("B1: Topic 2", previousKeys, catalog, new Set(), false, "B1"),
+    !hasGrammarTopicPrerequisites("B1: Topic 2", beforeB1Second, catalog, new Set(), false, "B1"),
     "An incomplete earlier topic within the placement level must keep the next topic locked.",
   );
   assert(
-    hasGrammarTopicPrerequisites("B1: Topic 2", previousKeys, catalog, new Set(["301"]), false, "B1"),
+    hasGrammarTopicPrerequisites("B1: Topic 2", beforeB1Second, catalog, new Set(["301"]), false, "B1"),
     "Completing the previous B1 topic should unlock the next B1 topic.",
   );
   assert(
-    !hasGrammarTopicPrerequisites("B2: Topic 1", previousKeys, catalog, new Set(["301"]), false, "B1"),
+    !hasGrammarTopicPrerequisites("B2: Topic 1", beforeB2First, catalog, new Set(["301"]), false, "B1"),
     "The next CEFR level must stay locked until all B1 topics are completed.",
   );
   assert(
-    hasGrammarTopicPrerequisites("B2: Topic 1", previousKeys, catalog, new Set(["301", "302"]), false, "B1"),
+    hasGrammarTopicPrerequisites("B2: Topic 1", beforeB2First, catalog, new Set(["301", "302"]), false, "B1"),
     "Completing all B1 topics should unlock the first B2 topic.",
   );
   assert(
-    hasGrammarTopicPrerequisites("A1: Topic 1", previousKeys, catalog, new Set(), true, "B1"),
+    hasGrammarTopicPrerequisites("A1: Topic 1", beforeB1First, catalog, new Set(), true, "B1"),
     "Previously completed topics must remain available for retakes.",
   );
 });
