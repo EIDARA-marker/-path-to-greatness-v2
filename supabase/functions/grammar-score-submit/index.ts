@@ -112,12 +112,6 @@ Deno.serve(async (req: Request) => {
       });
       if (!progressResponse.ok) throw new Error("Could not save the verified Grammar result.");
 
-      const reviewResponse = await fetch(`${supabaseUrl}/rest/v1/review_queue?on_conflict=user_id,item_type,item_id`, {
-        method: "POST",
-        headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=minimal" },
-        body: JSON.stringify({ user_id: user.id, item_type: "grammar", item_id: lessonId, due_at: now, interval_days: 0, repetitions: 0, ease_factor: 2.5 }),
-      });
-      if (!reviewResponse.ok) throw new Error("Verified result saved, but review scheduling failed.");
     }
     return json({ success: true, topic_id: topicId, lesson_id: lessonId, passed, score: { correct, total: 20, percent }, details });
   } catch (error) {
