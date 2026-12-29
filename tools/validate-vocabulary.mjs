@@ -85,7 +85,7 @@ inlineScripts.forEach((match, index) => {
 });
 
 const errors = [];
-if (!bridge.includes("onAuthStateChange") || !bridge.includes("event.data.userId !== userId")) errors.push("Vocabulary progress bridge must isolate data when the authenticated account changes.");
+if (!bridge.includes("onAuthStateChange") || bridge.split("event.data.userId !== userId").length - 1 < 2) errors.push("Vocabulary progress bridge must isolate both progress and delete messages when the authenticated account changes.");
 if (!bridge.includes("const pageSize = 1000") || !bridge.includes(".range(offset, offset + pageSize - 1)")) errors.push("Vocabulary progress must load all saved words in pages instead of silently truncating large libraries.");
 if (!html.includes('userId:ACCOUNT_ID') || !html.includes('event.data.userId===ACCOUNT_ID')) errors.push("Vocabulary iframe messages must be tagged and acknowledged for the active account only.");
 if (missing.length) errors.push("Missing IPA for: " + missing.join(", "));
