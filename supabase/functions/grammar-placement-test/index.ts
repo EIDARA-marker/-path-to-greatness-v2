@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { BANK } from "./bank.ts";
-import { calculatePlacementLevel } from "./logic.ts";
+import { calculatePlacementLevel, toPublicPlacementQuestions } from "./logic.ts";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
@@ -28,6 +28,20 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const headers = { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Content-Type": "application/json" };
     if (body?.action === "start") {
+      const activeUrl = new URL(url + "/rest/v1/grammar_placement_test_sessions");
+      activeUrl.searchParams.set("user_id", "eq." + user.id);
+      activeUrl.searchParams.set("submitted_at", "is.null");
+      activeUrl.searchParams.set("expires_at", "gt." + new Date().toISOString());
+      activeUrl.searchParams.set("select", "id,questions");
+      activeUrl.searchParams.set("order", "created_at.desc");
+      activeUrl.searchParams.set("limit", "1");
+      const activeResponse = await fetch(activeUrl, { headers });
+      if (!activeResponse.ok) throw new Error("Oldingi daraja testi sessiyasini tiklab bo‘lmadi.");
+      const activeRows = await activeResponse.json();
+      const activeSession = activeRows?.[0];
+      if (activeSession?.id && Array.isArray(activeSession.questions)) {
+        return json({ session_id: activeSession.id, questions: toPublicPlacementQuestions(activeSession.questions) });
+      }
       const selected = LEVELS.flatMap(level => shuffle(BANK.filter(q => q.level === level)).slice(0, 5));
       const privateQuestions = selected.map(q => {
         const order = shuffle([0, 1, 2, 3]);
@@ -41,7 +55,7 @@ Deno.serve(async (req: Request) => {
       const rows = await inserted.json();
       const session = rows?.[0];
       if (!session?.id) throw new Error("Daraja testi sessiyasi yaratilmadi.");
-      return json({ session_id: session.id, questions: privateQuestions.map(({ id, level, question, options }) => ({ id, level, question, options })) });
+      return json({ session_id: session.id, questions: toPublicPlacementQuestions(privateQuestions) });
     }
     if (body?.action === "submit") {
       const sessionId = String(body?.session_id ?? "");
