@@ -25594,7 +25594,7 @@
           ]
         },
         {
-          "question": "The doctor insisted that he ___ resting for another day.",
+          "question": "The doctor insisted that he ___ in bed for another day.",
           "options": [
             "remaining",
             "remains",
@@ -25831,7 +25831,7 @@
           ]
         },
         {
-          "question": "The director requested that the staff ___ overtime this week.",
+          "question": "Using the mandative subjunctive, complete: The director requested that the staff ___ overtime this week.",
           "options": [
             "not worked",
             "does not work",
@@ -27073,7 +27073,7 @@
           ]
         },
         {
-          "question": "He ___ have forgotten the meeting: he sent a reminder himself.",
+          "question": "He ___ have forgotten the meeting; he is currently chairing it.",
           "options": [
             "can't",
             "may",
@@ -27190,7 +27190,7 @@
           ]
         },
         {
-          "question": "She ___ have been waiting long; her train arrived only five minutes ago.",
+          "question": "She ___ have been waiting long; she arrived at the station only five minutes ago.",
           "options": [
             "should",
             "can't",
@@ -27721,12 +27721,12 @@
           ]
         },
         {
-          "question": "Suppose the supplier ___ tomorrow; what would we do?",
+          "question": "Supposing the supplier failed to deliver tomorrow, what ___ we do?",
           "options": [
-            "doesn't deliver",
-            "wouldn't deliver",
-            "didn't deliver",
-            "hadn't delivered"
+            "does",
+            "will",
+            "would",
+            "had"
           ]
         },
         {
@@ -28423,7 +28423,7 @@
           ]
         },
         {
-          "question": "The company hopes ___ the new facility by autumn.",
+          "question": "Which infinitive form explicitly presents completion before a later reference point?",
           "options": [
             "complete",
             "to completing",
