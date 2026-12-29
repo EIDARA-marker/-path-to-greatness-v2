@@ -47,15 +47,52 @@ Deno.serve(async (req: Request) => {
       return json({ error: "This Grammar test is not configured on the server." }, 404);
     }
 
-    const topicLookup = await fetch(`${supabaseUrl}/rest/v1/grammar_topics?title=eq.${encodeURIComponent(topicTitle)}&select=id`, {
+    const topicCatalogResponse = await fetch(`${supabaseUrl}/rest/v1/grammar_topics?select=id,title`, {
       headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
     });
-    if (!topicLookup.ok) throw new Error("Could not resolve the Grammar lesson.");
-    const topicRows = await topicLookup.json();
-    if (!Array.isArray(topicRows) || topicRows.length !== 1 || !Number.isSafeInteger(Number(topicRows[0]?.id))) {
+    if (!topicCatalogResponse.ok) throw new Error("Could not load the Grammar topic catalog.");
+    const topicCatalog = await topicCatalogResponse.json();
+    if (!Array.isArray(topicCatalog)) throw new Error("The Grammar topic catalog is invalid.");
+    const matchingTopics = topicCatalog.filter((topic: any) => topic?.title === topicTitle);
+    if (matchingTopics.length !== 1 || !Number.isSafeInteger(Number(matchingTopics[0]?.id))) {
       return json({ error: "The Grammar lesson mapping is missing or ambiguous." }, 404);
     }
-    const lessonId = Number(topicRows[0].id);
+    const lessonId = Number(matchingTopics[0].id);
+
+    // Enforce the sequence inside the learner's selected CEFR level on the server,
+    // not only in the browser UI. A placement-level learner may begin at the first
+    // topic of that level, but cannot skip ahead within the same level.
+    const levelPrefix = topicTitle.split(":")[0]?.trim();
+    if (!levelPrefix) return json({ error: "The Grammar topic level is invalid." }, 404);
+    const previousKeysResponse = await fetch(
+      `${supabaseUrl}/rest/v1/grammar_topic_answer_keys?topic_id=lt.${topicId}&select=topic_title`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!previousKeysResponse.ok) throw new Error("Could not verify the previous Grammar topics.");
+    const previousKeyRows = await previousKeysResponse.json();
+    if (!Array.isArray(previousKeyRows)) throw new Error("The previous Grammar topic list is invalid.");
+    const previousTitles = previousKeyRows
+      .filter((row: any) => typeof row?.topic_title === "string" && row.topic_title.startsWith(`${levelPrefix}:`))
+      .map((row: any) => row.topic_title);
+    const previousTopicIds: number[] = [];
+    for (const previousTitle of previousTitles) {
+      const matches = topicCatalog.filter((topic: any) => topic?.title === previousTitle);
+      if (matches.length !== 1 || !Number.isSafeInteger(Number(matches[0]?.id))) {
+        return json({ error: "A previous Grammar topic mapping is missing or ambiguous." }, 404);
+      }
+      previousTopicIds.push(Number(matches[0].id));
+    }
+    const progressResponse = await fetch(
+      `${supabaseUrl}/rest/v1/lesson_progress?user_id=eq.${user.id}&lesson_kind=eq.grammar&status=eq.completed&select=lesson_id`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!progressResponse.ok) throw new Error("Could not verify Grammar progress.");
+    const progressRows = await progressResponse.json();
+    if (!Array.isArray(progressRows)) throw new Error("Grammar progress data is invalid.");
+    const completedLessonIds = new Set(progressRows.map((row: any) => String(row.lesson_id)));
+    if (previousTopicIds.some((previousId) => !completedLessonIds.has(String(previousId)))) {
+      return json({ error: "Avval shu CEFR darajasidagi oldingi Grammar mavzularini yakunlang." }, 403);
+    }
 
     const correct = accepted.reduce((total: number, answer: string, index: number) =>
       total + (submitted[String(index)] === answer ? 1 : 0), 0);
