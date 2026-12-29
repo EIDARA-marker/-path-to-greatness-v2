@@ -104,3 +104,4 @@ console.log(`Grammar validation passed: ${topics.length} lessons across A1–C2.
 console.log(`CEFR distribution: ${Object.entries(distribution).map(([level, count]) => `${level} ${count}`).join(", ")}.`);
 console.log("Every lesson has an Uzbek explanation, structure, usage note, 3+ bilingual examples, common mistakes, and exactly 20 authored questions.");
 console.log("Browser-facing quiz data contains no answer keys or answer explanations.");
+console.log("Grammar scoring rate limits and account-level CEFR placement safeguards are present.");
