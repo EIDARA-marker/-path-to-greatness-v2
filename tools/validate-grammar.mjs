@@ -4,6 +4,7 @@ import path from "node:path";
 const file = path.resolve("src/data/coreGrammarTopics.json");
 const scoringFile = path.resolve("supabase/functions/grammar-score-submit/index.ts");
 const appFile = path.resolve("src/App.tsx");
+const rateLimitMigration = path.resolve("supabase/migrations/20261229210000_grammar_submission_rate_limit.sql");
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
 const topics = Array.isArray(data.topics) ? data.topics : [];
 const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -15,6 +16,12 @@ if (!scoringSource.includes("hasGrammarTopicPrerequisites")) errors.push("Gramma
 if (!scoringSource.includes("currentTopicAlreadyCompleted")) errors.push("Grammar topic sequencing must preserve retakes for already completed topics.");
 if (/correct_answer\s*:/.test(scoringSource) || /explanation_uz\s*:/.test(scoringSource)) errors.push("Grammar scoring endpoint must never return answer keys or explanations.");
 if (scoringSource.includes("details")) errors.push("Grammar scoring endpoint must not return per-question correctness details.");
+if (!scoringSource.includes("consume_grammar_submission_slot") || !scoringSource.includes("rateLimitAllowed !== true")) errors.push("Grammar scoring endpoint must enforce the database-backed submission limit.");
+if (!fs.existsSync(rateLimitMigration)) errors.push("Grammar submission rate-limit migration is missing.");
+else {
+  const rateLimitSql = fs.readFileSync(rateLimitMigration, "utf8");
+  if (!rateLimitSql.includes("pg_advisory_xact_lock") || !rateLimitSql.includes("10 minutes") || !rateLimitSql.includes("attempt_count >= 10")) errors.push("Grammar rate-limit migration must atomically enforce 10 attempts per 10 minutes.");
+}
 if (appSource.includes("submitGrammarPracticeAnswer")) errors.push("Practice must not call the formal test answer-key endpoint.");
 if (!appSource.includes('task:"Grammar practice question generation"')) errors.push("Practice must generate separate questions instead of reusing the formal test bank.");
 if (!appSource.includes("auth.onAuthStateChange")) errors.push("Grammar progress must refresh when the signed-in account changes.");
