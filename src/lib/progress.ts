@@ -122,41 +122,7 @@ export type GrammarAttemptResult = {
   lesson_id: number;
   passed: boolean;
   score: { correct: number; total: 20; percent: number };
-  details: Array<{ question_index: number; correct: boolean; correct_answer: string; explanation_uz: string }>;
 };
-
-export type GrammarPracticeResult = {
-  success: true;
-  topic_id: number;
-  question_index: number;
-  correct: boolean;
-  correct_answer: string;
-  explanation_uz: string;
-};
-
-export async function submitGrammarPracticeAnswer(
-  topicId: number,
-  questionIndex: number,
-  selectedAnswer: string,
-): Promise<GrammarPracticeResult> {
-  if (!supabaseClient) throw new Error("Supabase ulanishi sozlanmagan.");
-  if (!Number.isSafeInteger(topicId) || topicId <= 0) throw new Error("Grammar mavzu ID raqami noto‘g‘ri.");
-  if (!Number.isSafeInteger(questionIndex) || questionIndex < 0 || questionIndex >= 20) throw new Error("Savol raqami noto‘g‘ri.");
-  if (typeof selectedAnswer !== "string" || !selectedAnswer.trim() || selectedAnswer.length > 500) throw new Error("Javob noto‘g‘ri.");
-  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
-  if (userError) throw userError;
-  if (!user) throw new Error("Mashq javobini tekshirish uchun tizimga kiring.");
-  const { data, error } = await supabaseClient.functions.invoke("grammar-score-submit", {
-    body: { mode: "practice", topic_id: topicId, question_index: questionIndex, answer: selectedAnswer },
-  });
-  if (error) throw error;
-  if (data?.success !== true || data.topic_id !== topicId || data.question_index !== questionIndex ||
-      typeof data.correct !== "boolean" || typeof data.correct_answer !== "string" ||
-      typeof data.explanation_uz !== "string" || !data.explanation_uz.trim()) {
-    throw new Error("Grammar server mashq uchun noto‘g‘ri natija qaytardi.");
-  }
-  return data as GrammarPracticeResult;
-}
 
 export async function submitGrammarAttempt(
   topicId: number,
@@ -167,7 +133,7 @@ export async function submitGrammarAttempt(
   const cleanAnswers: Record<string, string> = {};
   for (let index = 0; index < 20; index += 1) {
     const value = answers[index];
-    if (typeof value !== "string" || value.length > 500) {
+    if (typeof value !== "string" || !value.trim() || value.length > 500) {
       throw new Error("20 ta javobning barchasi to‘liq bo‘lishi kerak.");
     }
     cleanAnswers[String(index)] = value;
@@ -178,24 +144,29 @@ export async function submitGrammarAttempt(
   const { data, error } = await supabaseClient.functions.invoke("grammar-score-submit", {
     body: { topic_id: topicId, answers: cleanAnswers },
   });
-  if (error) throw error;
+  if (error) {
+    let message = error.message || "Grammar test serverida xatolik yuz berdi.";
+    const response = (error as any)?.context;
+    if (response && typeof response.clone === "function") {
+      try {
+        const payload = await response.clone().json();
+        if (typeof payload?.error === "string" && payload.error.trim()) message = payload.error;
+      } catch {
+        // Keep the original Functions error when the response is not JSON.
+      }
+    }
+    throw new Error(message);
+  }
   if (
     data?.success !== true ||
     data?.topic_id !== topicId ||
     !Number.isSafeInteger(data?.lesson_id) || data.lesson_id <= 0 ||
     typeof data?.passed !== "boolean" ||
-    !Number.isInteger(data?.score?.correct) ||
+    !Number.isInteger(data?.score?.correct) || data.score.correct < 0 || data.score.correct > 20 ||
     data?.score?.total !== 20 ||
-    !Number.isInteger(data?.score?.percent) ||
-    !Array.isArray(data?.details) ||
-    data.details.length !== 20 ||
-    data.details.some((detail: any, index: number) =>
-      detail?.question_index !== index ||
-      typeof detail?.correct !== "boolean" ||
-      typeof detail?.correct_answer !== "string" ||
-      typeof detail?.explanation_uz !== "string" ||
-      !detail.explanation_uz.trim()
-    ) ||
+    !Number.isInteger(data?.score?.percent) || data.score.percent < 0 || data.score.percent > 100 ||
+    Object.keys(data ?? {}).some((key) => !["success", "topic_id", "lesson_id", "passed", "score"].includes(key)) ||
+    Object.keys(data?.score ?? {}).some((key) => !["correct", "total", "percent"].includes(key)) ||
     data.score.percent !== Math.round((data.score.correct / 20) * 100) ||
     data.passed !== (data.score.correct >= 16)
   ) {
