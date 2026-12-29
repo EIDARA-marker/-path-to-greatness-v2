@@ -18,6 +18,7 @@ if (!scoringSource.includes("currentTopicAlreadyCompleted")) errors.push("Gramma
 if (/correct_answer\s*:/.test(scoringSource) || /explanation_uz\s*:/.test(scoringSource)) errors.push("Grammar scoring endpoint must never return answer keys or explanations.");
 if (scoringSource.includes("details")) errors.push("Grammar scoring endpoint must not return per-question correctness details.");
 if (!scoringSource.includes("consume_grammar_submission_slot") || !scoringSource.includes("rateLimitAllowed !== true")) errors.push("Grammar scoring endpoint must enforce the database-backed submission limit.");
+if (!scoringSource.includes("user_grammar_settings?user_id=") || !scoringSource.includes("placementLevel")) errors.push("Grammar scoring endpoint must enforce the saved CEFR placement level.");
 if (!fs.existsSync(rateLimitMigration)) errors.push("Grammar submission rate-limit migration is missing.");
 else {
   const rateLimitSql = fs.readFileSync(rateLimitMigration, "utf8");
