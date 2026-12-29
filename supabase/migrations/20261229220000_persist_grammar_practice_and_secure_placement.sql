@@ -28,7 +28,7 @@ grant select on table public.user_grammar_settings to authenticated;
 create table if not exists public.grammar_placement_test_sessions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  questions jsonb not null check (jsonb_typeof(questions) = 'array' and jsonb_array_length(questions) = 18),
+  questions jsonb not null check (jsonb_typeof(questions) = 'array' and jsonb_array_length(questions) = 30),
   expires_at timestamptz not null,
   submitted_at timestamptz,
   result_level text check (result_level is null or result_level in ('A1','A2','B1','B2','C1','C2')),
