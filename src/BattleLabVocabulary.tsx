@@ -154,6 +154,7 @@ export default function BattleLabVocabulary() {
             .select("source_id,prompt,answer,explanation,metadata,due_at,interval_days,repetitions")
             .eq("user_id", nextUserId)
             .eq("skill", "vocabulary")
+            .order("source_id", { ascending: true })
             .range(offset, offset + pageSize - 1);
           if (error) throw error;
           if (!active || generation !== currentGeneration || userId !== nextUserId) return;
