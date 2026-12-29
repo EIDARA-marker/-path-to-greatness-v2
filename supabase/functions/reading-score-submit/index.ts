@@ -72,7 +72,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const keysUrl = new URL(`${url}/rest/v1/reading_answer_keys`);
-  keysUrl.searchParams.set("select", "question_number,part_number,accepted_answers");
+  keysUrl.searchParams.set("select", "question_number,part_number,accepted_answers,explanation_uz");
   keysUrl.searchParams.set("task_id", `eq.${taskId}`);
   keysUrl.searchParams.set("order", "question_number.asc");
 
@@ -119,7 +119,7 @@ Deno.serve(async (req: Request) => {
     part.total++;
     if (isCorrect) part.correct++;
     perPart.set(row.part_number, part);
-    verifiedAnswers[questionNumber] = { correct: isCorrect, answer: accepted[0] };
+    verifiedAnswers[questionNumber] = { correct: isCorrect, answer: accepted[0], explanation_uz: String(row.explanation_uz ?? "") };
   }
 
   const total = answerKeys.length;
