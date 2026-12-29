@@ -7,6 +7,7 @@ const htmlPath = path.join(root, "public/apps/lugat.html");
 const ipaPath = path.join(root, "public/apps/vocabulary-ipa.json");
 const corePath = path.join(root, "src/data/coreVocabulary.json");
 const html = fs.readFileSync(htmlPath, "utf8");
+const bridge = fs.readFileSync(path.join(root, "src/BattleLabVocabulary.tsx"), "utf8");
 const ipa = JSON.parse(fs.readFileSync(ipaPath, "utf8"));
 const core = JSON.parse(fs.readFileSync(corePath, "utf8"));
 
@@ -84,6 +85,8 @@ inlineScripts.forEach((match, index) => {
 });
 
 const errors = [];
+if (!bridge.includes("onAuthStateChange") || !bridge.includes("event.data.userId !== userId")) errors.push("Vocabulary progress bridge must isolate data when the authenticated account changes.");
+if (!html.includes('userId:ACCOUNT_ID') || !html.includes('event.data.userId===ACCOUNT_ID')) errors.push("Vocabulary iframe messages must be tagged and acknowledged for the active account only.");
 if (missing.length) errors.push("Missing IPA for: " + missing.join(", "));
 if (malformed.length) errors.push("Malformed IPA values: " + malformed.map(([word]) => word).join(", "));
 errors.push(...syntaxErrors);
