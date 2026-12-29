@@ -56,7 +56,7 @@ export default function BattleLabVocabulary() {
     const handleFrameLoad = () => sendToFrame(latestSync);
 
     const flush = async () => {
-      if (saving || !active || !userId || userId === "guest") return;
+      if (saving || !active || !userId || userId === "guest" || event.data.userId !== userId) return;
       saving = true;
       const targetUserId = userId;
       const targetGeneration = generation;
@@ -118,7 +118,7 @@ export default function BattleLabVocabulary() {
         }
         if (generation === targetGeneration && userId === targetUserId && pendingSyncSignature) {
           frameRef.current?.contentWindow?.postMessage(
-            { type: "PTG_VOCAB_SYNC_ACK", signature: pendingSyncSignature },
+            { type: "PTG_VOCAB_SYNC_ACK", userId: targetUserId, signature: pendingSyncSignature },
             window.location.origin,
           );
           pendingSyncSignature = "";
@@ -183,13 +183,13 @@ export default function BattleLabVocabulary() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
       if (event.data?.type === "PTG_VOCAB_SYNC_ACK") {
-        if (typeof event.data.signature === "string" && event.data.signature === pendingSyncSignature) {
+        if (event.data.userId === userId && typeof event.data.signature === "string" && event.data.signature === pendingSyncSignature) {
           pendingSyncSignature = "";
         }
         return;
       }
       if (event.data?.type === "PTG_VOCAB_REMOVE") {
-        if (!userId || userId === "guest") return;
+        if (!userId || userId === "guest" || event.data.userId !== userId) return;
         const sourceId = progressKey(String(event.data.unitId ?? ""), String(event.data.word ?? ""));
         pendingDeletes.add(sourceId);
         pending = pending.filter(item => progressKey(item.unitId, item.word) !== sourceId);
