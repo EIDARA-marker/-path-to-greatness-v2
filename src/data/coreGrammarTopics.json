@@ -3705,12 +3705,12 @@
           ]
         },
         {
-          "question": "Choose the correct sentence. (A1: Can for ability and permission)",
+          "question": "Choose the correct short answer: 'Can she play chess?' — 'Yes, ___.'",
           "options": [
-            "He can swim.",
-            "He cans swim.",
-            "He is can swim.",
-            "He can to swim."
+            "she does",
+            "she is",
+            "she can",
+            "she has"
           ]
         },
         {
@@ -3777,12 +3777,12 @@
           ]
         },
         {
-          "question": "Complete: ___ I open the window?",
+          "question": "Complete: My parents ___ speak Spanish, but I can't.",
           "options": [
-            "Do",
-            "Can",
-            "Have",
-            "Am"
+            "can to",
+            "cans",
+            "are can",
+            "can"
           ]
         },
         {
@@ -3892,12 +3892,12 @@
           ]
         },
         {
-          "question": "I enjoy ___ books in the evening.",
+          "question": "I love ___ books in the evening.",
           "options": [
             "read",
             "reads",
-            "to reading",
-            "reading"
+            "reading",
+            "to reading"
           ]
         },
         {
@@ -4133,11 +4133,11 @@
           ]
         },
         {
-          "question": "We ___ eat out because we prefer home cooking.",
+          "question": "We ___ eat out; only once or twice a year because we prefer home cooking.",
           "options": [
-            "usually",
             "always",
             "often",
+            "usually",
             "rarely"
           ]
         },
