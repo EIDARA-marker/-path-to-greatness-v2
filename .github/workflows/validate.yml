@@ -34,5 +34,7 @@ jobs:
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/index.ts
       - name: Type-check Grammar placement Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-placement-test/index.ts
+      - name: Test Grammar placement scoring logic
+        run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/grammar-placement-test/logic.test.ts
       - name: Test Grammar scoring and unlock rules
         run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/logic.test.ts
