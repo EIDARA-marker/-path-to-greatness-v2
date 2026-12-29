@@ -59,6 +59,7 @@ export default function ListeningPractice({ onBack }: { onBack?: () => void }) {
 
   useEffect(() => {
     return () => {
+      playbackToken.current += 1;
       if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     };
   }, []);
