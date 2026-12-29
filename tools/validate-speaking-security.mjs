@@ -2,6 +2,8 @@ import fs from "node:fs";
 const migration = fs.readFileSync("supabase/migrations/20261229235000_secure_speaking_recording_storage.sql", "utf8").toLowerCase();
 const client = fs.readFileSync("src/SkillsPractice.tsx", "utf8");
 const ai = fs.readFileSync("supabase/functions/path-to-greatness-ai/index.ts", "utf8");
+const audioOnlyMigration = fs.readFileSync("supabase/migrations/20261229241000_allow_audio_only_speaking_practice.sql", "utf8").toLowerCase();
+const secureBucket = fs.readFileSync("supabase/migrations/20261229235000_secure_speaking_recording_storage.sql", "utf8").toLowerCase();
 const errors = [];
 const required = [
   "values ('speaking-recordings', 'speaking-recordings', false",
@@ -17,5 +19,7 @@ if (!ai.includes("/storage/v1/object/authenticated/speaking-recordings/")) error
 const quotaMigration = fs.readFileSync("supabase/migrations/20261229240000_rate_limit_ai_feedback_requests.sql", "utf8").toLowerCase();
 if (!ai.includes("consume_ptg_ai_request_slot") || !ai.includes("p_limit: 15") || !ai.includes("status: 429") || !ai.includes("const serviceRoleKey = Deno.env.get(\"SUPABASE_SERVICE_ROLE_KEY\")")) errors.push("AI endpoint must enforce a per-user request quota before calling Gemini.");
 if (!quotaMigration.includes("pg_advisory_xact_lock") || !quotaMigration.includes("grant execute on function public.consume_ptg_ai_request_slot(uuid, integer, integer) to service_role")) errors.push("AI request quota must be atomic and callable only by service_role.");
+if (!audioOnlyMigration.includes("new.audio_path") || !audioOnlyMigration.includes("speaking_response_too_short") || !audioOnlyMigration.includes("split_part(new.audio_path")) errors.push("Speaking trigger must allow owned audio-only submissions and reject foreign audio paths.");
+if (!secureBucket.includes("12582912") || !secureBucket.includes("audio/wav")) errors.push("Private Speaking bucket size and MIME types must match the client uploader.");
 if (errors.length) { console.error("Speaking security validation failed:\n" + errors.join("\n")); process.exit(1); }
 console.log("Speaking security validation passed: private bucket and owner-scoped upload/read/delete policies.");
