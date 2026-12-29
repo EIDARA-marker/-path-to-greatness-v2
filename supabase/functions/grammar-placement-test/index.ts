@@ -62,15 +62,13 @@ Deno.serve(async (req: Request) => {
       let result = "A1";
       for (const level of LEVELS) { if (scores[level] >= 2) result = level; else break; }
       const now = new Date().toISOString();
-      const setting = await fetch(url + "/rest/v1/user_grammar_settings?on_conflict=user_id", {
-        method: "POST", headers: { ...headers, Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify({ user_id: user.id, placement_level: result, updated_at: now })
+      const completed = await fetch(url + "/rest/v1/rpc/complete_grammar_placement_test", {
+        method: "POST", headers,
+        body: JSON.stringify({ p_session_id: sessionId, p_user_id: user.id, p_result_level: result, p_level_scores: scores })
       });
-      if (!setting.ok) throw new Error("Tasdiqlangan darajani hisobga saqlab bo‘lmadi.");
-      const updated = await fetch(url + "/rest/v1/grammar_placement_test_sessions?id=eq." + encodeURIComponent(sessionId) + "&user_id=eq." + user.id, {
-        method: "PATCH", headers, body: JSON.stringify({ submitted_at: now, result_level: result, level_scores: scores })
-      });
-      if (!updated.ok) throw new Error("Test natijasini saqlab bo‘lmadi.");
+      if (!completed.ok) throw new Error("Tasdiqlangan darajani hisobga saqlab bo‘lmadi.");
+      const finalized = await completed.json();
+      if (finalized !== true) return json({ error: "Test sessiyasi avval topshirilgan yoki muddati tugagan. Yangi test boshlang." }, 409);
       return json({ success: true, level: result, scores });
     }
     return json({ error: "Noma’lum amal." }, 400);
