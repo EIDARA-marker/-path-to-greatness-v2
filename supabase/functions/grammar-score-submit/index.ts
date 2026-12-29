@@ -59,9 +59,9 @@ Deno.serve(async (req: Request) => {
     }
     const lessonId = Number(matchingTopics[0].id);
 
-    // Enforce the sequence inside the learner's selected CEFR level on the server,
-    // not only in the browser UI. A placement-level learner may begin at the first
-    // topic of that level, but cannot skip ahead within the same level.
+    // Enforce topic order inside each CEFR level on the server, not only in the UI.
+    // The placement test determines which level the UI offers; this guard prevents
+    // skipping earlier topics within whichever level the learner starts.
     const levelPrefix = topicTitle.split(":")[0]?.trim();
     if (!levelPrefix) return json({ error: "The Grammar topic level is invalid." }, 404);
     const previousKeysResponse = await fetch(
