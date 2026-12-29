@@ -93,6 +93,7 @@ check(readingAccessMigration.includes("using (private.is_admin((select auth.uid(
 
 const practiceKeyRows = practiceKeysMigration.split("\n").filter((line) => line.startsWith("('read-") && line.includes(", 1, ") && line.includes(", ARRAY["));
 check(practiceKeyRows.length === 53, "Standalone Reading Practice: expected all 53 server-side answer keys in the migration");
+check(readingScoreSource.includes("submittedNumbers.length !== answerKeys.length") && readingScoreSource.includes("ALL_QUESTIONS_REQUIRED"), "Reading scoring endpoint must reject incomplete submissions server-side.");
 for (const task of practice) check(practiceKeysMigration.includes("'" + task.id + "'"), task.id + ": missing from the server-side Reading answer-key migration");
 
 
