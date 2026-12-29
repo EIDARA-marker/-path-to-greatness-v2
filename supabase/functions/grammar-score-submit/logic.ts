@@ -54,12 +54,15 @@ export function calculateGrammarScore(
   };
 }
 
+const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
+
 export function hasGrammarTopicPrerequisites(
   topicTitle: string,
   previousKeyRows: unknown,
   topicCatalog: unknown,
   completedLessonIds: ReadonlySet<string>,
   currentTopicAlreadyCompleted: boolean,
+  placementLevel = "A1",
 ): boolean {
   if (currentTopicAlreadyCompleted) return true;
   if (!Array.isArray(previousKeyRows) || !Array.isArray(topicCatalog)) {
@@ -67,13 +70,24 @@ export function hasGrammarTopicPrerequisites(
   }
 
   const levelPrefix = topicTitle.split(":")[0]?.trim();
-  if (!levelPrefix) throw new Error("The Grammar topic level is invalid.");
+  const targetLevelIndex = CEFR_LEVELS.indexOf(levelPrefix as typeof CEFR_LEVELS[number]);
+  const placementLevelIndex = CEFR_LEVELS.indexOf(placementLevel as typeof CEFR_LEVELS[number]);
+  if (targetLevelIndex < 0 || placementLevelIndex < 0) {
+    throw new Error("The Grammar placement or topic level is invalid.");
+  }
+
+  // A learner starts at their assessed placement level. Earlier levels are
+  // intentionally skipped, but every topic from that level onward must be
+  // completed in order before entering the next CEFR level.
+  if (targetLevelIndex < placementLevelIndex) return false;
 
   const previousTitles = previousKeyRows
-    .filter((row: any) =>
-      typeof row?.topic_title === "string" &&
-      row.topic_title.startsWith(`${levelPrefix}:`)
-    )
+    .filter((row: any) => {
+      if (typeof row?.topic_title !== "string") return false;
+      const previousLevel = row.topic_title.split(":")[0]?.trim();
+      const previousLevelIndex = CEFR_LEVELS.indexOf(previousLevel as typeof CEFR_LEVELS[number]);
+      return previousLevelIndex >= placementLevelIndex && previousLevelIndex <= targetLevelIndex;
+    })
     .map((row: any) => row.topic_title);
 
   for (const previousTitle of previousTitles) {
