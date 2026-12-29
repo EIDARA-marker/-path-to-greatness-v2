@@ -859,7 +859,7 @@ let G=null,S,R={tab:"home",unit:null,sess:null,rs:"due",rm:"mix",rd:today(),ru:[
 let ACCOUNT_ID="",STORAGE_KEY="lq1:pending",SYNC_READY=false,LAST_SYNC_SIGNATURE="",PENDING_SYNC_SIGNATURE="";
 const nw=(en,uz,o)=>Object.assign({id:uid(),en,uz,ex:"",syn:"",ant:"",l:null,b:0,d:null},o||{});
 const fresh=()=>({units:[],xp:0,goal:10,log:{},streak:0,last:""});
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}try{if(ACCOUNT_ID&&SYNC_READY&&window.parent&&window.parent!==window){const learned=all().filter(x=>x.w.l).map(x=>({unitId:String(x.u),word:x.w.en,translation:x.w.uz||"",example:x.w.ex||"",learnedAt:x.w.l,dueAt:x.w.d||x.w.l,repetitions:x.w.b||0,wrongCount:x.w.x||0}));const signature=JSON.stringify(learned);if(signature!==LAST_SYNC_SIGNATURE){PENDING_SYNC_SIGNATURE=signature;window.parent.postMessage({type:"PTG_VOCAB_PROGRESS",signature,words:learned},location.origin)}}}catch(e){}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}try{if(ACCOUNT_ID&&SYNC_READY&&window.parent&&window.parent!==window){const learned=all().filter(x=>x.w.l).map(x=>({unitId:String(x.u),word:x.w.en,translation:x.w.uz||"",example:x.w.ex||"",learnedAt:x.w.l,dueAt:x.w.d||x.w.l,repetitions:x.w.b||0,wrongCount:x.w.x||0}));const signature=JSON.stringify(learned);if(signature!==LAST_SYNC_SIGNATURE){PENDING_SYNC_SIGNATURE=signature;window.parent.postMessage({type:"PTG_VOCAB_PROGRESS",userId:ACCOUNT_ID,signature,words:learned},location.origin)}}}catch(e){}}
 function seed(){SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");S.units.push({id:"u"+p[0],n:+p[0],t:p[1],w:[]})}else if(l.includes("=")){const p=l.split("=");S.units[S.units.length-1].w.push(nw(p[0],p[1]))}});seedInUsePdf();seedCefr();seedAdditional();save()}
 function load(){try{S=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){S=null}if(!S||!Array.isArray(S.units)){S=fresh();seed()}else merge();seedInUsePdf();seedCefr();seedAdditional()}
 function merge(){let cu=null,ok=false;SEED.split("\n").forEach(l=>{if(l.includes("|")){const p=l.split("|");cu=S.units.find(u=>u.id==="u"+p[0]);if(!cu){cu={id:"u"+p[0],n:+p[0],t:p[1],w:[]};S.units.push(cu);ok=true}else ok=cu.w.length===0}else if(l.includes("=")&&cu&&ok){const p=l.split("=");cu.w.push(nw(p[0],p[1]))}});S.units.sort((a,b)=>a.n-b.n);save()}
@@ -976,7 +976,7 @@ if(G.g==="grid")return `<div class="row"><button class="btn s" onclick="go('play
 if(G.g==="blitz"){if(G.over)return `<div class="card c"><h2>⏱ Tugadi!</h2><p class="xp">${G.s} ta to‘g‘ri · +${G.s*2} XP</p></div><button class="btn big" onclick="blitz()">Yana</button><button class="btn s big" onclick="go('play')">Menyu</button>`;
 return `<div class="row"><b>⏱ <span id="tm">${G.t}</span> s</b><b>✅ ${G.s}</b></div><div class="card c"><h2>${esc(G.w.en)}</h2></div>`+G.o.map((o,i)=>`<button class="btn opt ${G.fl<0?"":o===G.w.uz?"good":i===G.fl?"bad":""}" onclick="ba(${i})">${esc(o)}</button>`).join("")}
 return `<div class="row"><button class="btn s" onclick="go('play')">←</button><b>✅ ${G.s}</b></div><div class="card c"><small>HARFLARDAN SO‘Z TUZING</small><h2 style="letter-spacing:6px">${G.a.join(" ").toUpperCase()}</h2><p class="m">${esc(G.w.uz)}</p></div>`+(G.fb===1?`<div class="card fb good">✓ ${esc(G.w.en)} · +5 XP</div><button class="btn big" onclick="sn()">Keyingisi →</button>`:`<input id="in" class="big-in" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')sc()"><button class="btn big" onclick="sc()">Tekshirish</button><button class="btn s big" onclick="sn()">O‘tkazish</button>`)}
-function removeSyncedProgress(unitId,w){try{if(ACCOUNT_ID&&SYNC_READY&&w?.en&&window.parent&&window.parent!==window)window.parent.postMessage({type:"PTG_VOCAB_REMOVE",unitId:String(unitId),word:w.en},location.origin)}catch(e){}}
+function removeSyncedProgress(unitId,w){try{if(ACCOUNT_ID&&SYNC_READY&&w?.en&&window.parent&&window.parent!==window)window.parent.postMessage({type:"PTG_VOCAB_REMOVE",userId:ACCOUNT_ID,unitId:String(unitId),word:w.en},location.origin)}catch(e){}}
 function tl(id){const u=U(),w=u.w.find(x=>x.id===id);if(!w)return;if(w.l){w.l=null;w.d=null;w.b=0;removeSyncedProgress(u.id,w)}else{w.l=today();w.b=0;w.d=add(today(),1);gain(10,1)}save();render()}
 function startLearn(){const id=R.unit;R.sess={kind:"learn",q:U().w.filter(w=>!w.l).map(w=>({w,u:id})),i:0,ok:0,xp:0,rev:false};render()}
 function pool(){
@@ -1054,7 +1054,7 @@ fetch("/apps/vocabulary-ipa.json").then(response=>response.ok?response.json():{}
 window.addEventListener("message",function(event){
   if(event.origin!==location.origin||event.source!==window.parent)return;
   if(event.data?.type==="PTG_VOCAB_SYNC_ACK"){
-    if(typeof event.data.signature==="string"&&event.data.signature===PENDING_SYNC_SIGNATURE){
+    if(event.data.userId===ACCOUNT_ID&&typeof event.data.signature==="string"&&event.data.signature===PENDING_SYNC_SIGNATURE){
       LAST_SYNC_SIGNATURE=event.data.signature;
       PENDING_SYNC_SIGNATURE="";
     }
