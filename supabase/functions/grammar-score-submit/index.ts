@@ -50,12 +50,28 @@ Deno.serve(async (req: Request) => {
     });
     if (!topicLookup.ok) throw new Error("Could not resolve the Grammar lesson.");
     const topicRows = await topicLookup.json();
-    const lessonId = Number(topicRows?.[0]?.id ?? topicId);
+    if (!Array.isArray(topicRows) || topicRows.length !== 1 || !Number.isSafeInteger(Number(topicRows[0]?.id))) {
+      return json({ error: "The Grammar lesson mapping is missing or ambiguous." }, 404);
+    }
+    const lessonId = Number(topicRows[0].id);
+
+    const explanationResponse = await fetch(
+      `${supabaseUrl}/rest/v1/grammar_topic_answer_explanations?topic_id=eq.${topicId}&select=explanations_uz`,
+      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
+    );
+    if (!explanationResponse.ok) throw new Error("Could not load the server explanations.");
+    const explanationRows = await explanationResponse.json();
+    const explanations = explanationRows?.[0]?.explanations_uz;
+    if (!Array.isArray(explanations) || explanations.length !== 20 ||
+        explanations.some((item: unknown) => typeof item !== "string" || !item.trim())) {
+      return json({ error: "This Grammar test does not have 20 valid explanations configured." }, 404);
+    }
 
     const details = accepted.map((answer: string, index: number) => ({
       question_index: index,
       correct: submitted[String(index)] === answer,
       correct_answer: answer,
+      explanation_uz: explanations[index],
     }));
     const correct = details.filter((item: { correct: boolean }) => item.correct).length;
     const percent = Math.round((correct / 20) * 100);
