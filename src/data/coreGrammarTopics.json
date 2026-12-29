@@ -13540,7 +13540,7 @@
           ]
         },
         {
-          "question": "The documents ___ by the secretary this morning.",
+          "question": "The documents ___ by the secretary yesterday afternoon.",
           "options": [
             "was signed",
             "were signed",
@@ -13633,7 +13633,7 @@
           ]
         },
         {
-          "question": "My laptop ___, so I can't use it.",
+          "question": "My laptop ___, so I can use it again.",
           "options": [
             "is repaired yesterday",
             "has been repaired",
