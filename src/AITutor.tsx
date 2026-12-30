@@ -17,6 +17,7 @@ export default function AITutor({ open, onClose }: { open: boolean; onClose: () 
   const [answer, setAnswer] = useState("");
   const [confidence, setConfidence] = useState<"high" | "medium" | "low" | "">("");
   const [uncertainty, setUncertainty] = useState("");
+  const [evidenceUsed, setEvidenceUsed] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -41,6 +42,7 @@ export default function AITutor({ open, onClose }: { open: boolean; onClose: () 
     setAnswer("");
     setConfidence("");
     setUncertainty("");
+    setEvidenceUsed([]);
     try {
       const { data, error: invokeError } = await supabaseClient.functions.invoke("path-to-greatness-ai", {
         body: { task, prompt: question },
@@ -50,6 +52,7 @@ export default function AITutor({ open, onClose }: { open: boolean; onClose: () 
       setAnswer(String(data.answer));
       setConfidence(data.confidence === "high" || data.confidence === "medium" || data.confidence === "low" ? data.confidence : "");
       setUncertainty(typeof data.uncertainty === "string" ? data.uncertainty : "");
+      setEvidenceUsed(Array.isArray(data.evidenceUsed) ? data.evidenceUsed.filter((item: unknown): item is string => typeof item === "string").slice(0, 8) : []);
       setPrompt("");
     } catch (e: any) {
       setError(e?.message || "AI bilan bog'lanishda xatolik. Billing yoki API sozlamalarini tekshiring.");
@@ -83,8 +86,9 @@ export default function AITutor({ open, onClose }: { open: boolean; onClose: () 
             {tasks.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
           </select>
           {answer && <div style={{ whiteSpace: "pre-wrap", padding: 12, marginBottom: 10, borderRadius: 12, background: "#252a33", lineHeight: 1.5 }}>{answer}</div>}
-          {answer && confidence && <small style={{ display: "block", marginBottom: 8, opacity: .7 }}>AI ishonchlilik bahosi: {confidence === "high" ? "yuqori" : confidence === "medium" ? "o‘rta" : "past"}. Bu rasmiy baho emas.</small>}
+          {answer && confidence && <small style={{ display: "block", marginBottom: 8, opacity: .7 }}>Modelning o‘z javobiga ishonch bahosi: {confidence === "high" ? "yuqori" : confidence === "medium" ? "o‘rta" : "past"}. Bu mustaqil tekshiruv yoki rasmiy baho emas.</small>}
           {answer && uncertainty && <small style={{ display: "block", marginBottom: 10, color: "#f2cc8f" }}>Cheklov: {uncertainty}</small>}
+          {answer && evidenceUsed.length > 0 && <div style={{ marginBottom: 10, fontSize: 12, opacity: .8 }}><b>AI tayangan dalillar:</b><ul style={{ margin: "5px 0", paddingLeft: 18 }}>{evidenceUsed.map((item, index) => <li key={index}>{item}</li>)}</ul></div>}
           {error && <div role="alert" style={{ color: "#ffb4b4", marginBottom: 10 }}>{error}</div>}
           <textarea value={prompt} onChange={e => setPrompt(e.target.value)} maxLength={6000} rows={4} placeholder="Savolingizni yozing..." style={{ boxSizing: "border-box", width: "100%", resize: "vertical", padding: 11, borderRadius: 10, color: "#fff", background: "#20242c", border: "1px solid #424753" }} />
           <button onClick={ask} disabled={busy || !prompt.trim()} style={{ width: "100%", marginTop: 8, border: 0, borderRadius: 10, padding: 12, background: "#c7f36a", color: "#111", fontWeight: 700, display: "flex", justifyContent: "center", alignItems: "center", gap: 8, cursor: busy ? "wait" : "pointer", opacity: busy || !prompt.trim() ? .6 : 1 }}>
