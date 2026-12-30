@@ -1034,8 +1034,11 @@ function expo(){
   try{document.execCommand("copy");toast("Nusxalandi")}catch(e){}
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ta.value],{type:"application/json"}));a.download="lugatquest.json";a.click()}catch(e){}}
 function impo(){
-  try{const d=JSON.parse($("#ta").value);if(!Array.isArray(d.units))throw 0;
-  ask("Joriy ma’lumot almashtiriladi. Davom etasizmi?",()=>{try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"PTG_VOCAB_CLEAR"},location.origin)}catch(e){}S=Object.assign(fresh(),d);save();render();toast("Import qilindi")})}catch(e){toast("JSON noto‘g‘ri")}}
+  try{
+    const d=JSON.parse($("#ta").value);
+    if(!d||!Array.isArray(d.units)||d.units.some(u=>!u||typeof u.id!=="string"||!u.id||!Number.isFinite(Number(u.n))||typeof u.t!=="string"||!Array.isArray(u.w)||u.w.some(w=>!w||typeof w.id!=="string"||!w.id||typeof w.en!=="string"||!w.en.trim()||typeof w.uz!=="string"||!w.uz.trim())))throw 0;
+    ask("Joriy ma’lumot almashtiriladi. Davom etasizmi?",()=>{try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"PTG_VOCAB_CLEAR"},location.origin)}catch(e){}S=Object.assign(fresh(),d);S.goal=Math.max(1,Number(S.goal)||10);S.xp=Math.max(0,Number(S.xp)||0);save();render();toast("Import qilindi")})
+  }catch(e){toast("JSON noto‘g‘ri yoki lug‘at ma’lumotlari to‘liq emas")}}
 function rf(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#ta").value=r.result;impo()};r.readAsText(f)}
 function imt(){
   let cu=null,nu=0,nwd=0;
