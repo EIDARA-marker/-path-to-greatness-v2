@@ -46,7 +46,7 @@ export default function AITutor({ open, onClose }: { open: boolean; onClose: () 
         learnerContext =
           "Learner evidence snapshot (informational context; do not treat as an official assessment): " +
           JSON.stringify(snapshot) +
-          "\\n\\n";
+          "\n\n";
       } else {
         learnerContext =
           "No verified learner evidence snapshot is available for this request. Do not infer the learner's level or weaknesses; ask for relevant information when needed.\\n\\n";
