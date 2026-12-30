@@ -42,10 +42,12 @@ Deno.serve(async (req: Request) => {
     progressUrl.searchParams.set("select", "lesson_kind,lesson_id,status,score,last_seen_at,completed_at");
     progressUrl.searchParams.set("order", "last_seen_at.desc");
     progressUrl.searchParams.set("limit", "30");
+    // Defense in depth: constrain both queries to the Auth-verified user as well as RLS.
+    progressUrl.searchParams.set("user_id", `eq.${userId}`);
 
     const [progressResponse, grammarResponse] = await Promise.all([
       fetch(progressUrl, { headers }),
-      fetch(`${supabaseUrl}/rest/v1/user_grammar_settings?select=placement_level,updated_at&limit=1`, { headers }),
+      fetch(`${supabaseUrl}/rest/v1/user_grammar_settings?select=placement_level,updated_at&user_id=eq.${encodeURIComponent(userId)}&limit=1`, { headers }),
     ]);
 
     if (!progressResponse.ok || !grammarResponse.ok) {
