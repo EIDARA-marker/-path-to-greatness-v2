@@ -25,21 +25,21 @@ export function buildLearnerEvidenceContext(snapshot: unknown): string {
     const item = summary[skill];
     if (!isRecord(item)) continue;
     safeSummary[skill] = {
-      completed: typeof item.completed === "number" ? item.completed : null,
-      scored: typeof item.scored === "number" ? item.scored : null,
-      averageScore: typeof item.averageScore === "number" ? item.averageScore : null,
+      completed: Number.isSafeInteger(item.completed) && Number(item.completed) >= 0 ? item.completed : null,
+      scored: Number.isSafeInteger(item.scored) && Number(item.scored) >= 0 ? item.scored : null,
+      averageScore: typeof item.averageScore === "number" && Number.isFinite(item.averageScore) && item.averageScore >= 0 && item.averageScore <= 100 ? item.averageScore : null,
     };
   }
 
-  const safePlacement = placement && typeof placement.level === "string"
-    ? { level: placement.level, updatedAt: typeof placement.updatedAt === "string" ? placement.updatedAt : null }
+  const safePlacement = placement && typeof placement.level === "string" && ["A1", "A2", "B1", "B2", "C1", "C2"].includes(placement.level)
+    ? { level: placement.level, updatedAt: typeof placement.updatedAt === "string" ? placement.updatedAt.slice(0, 40) : null }
     : null;
 
   const safeRecent = Array.isArray(snapshot.recentCompletedLessons)
     ? snapshot.recentCompletedLessons.slice(0, 12).filter(isRecord).map((row) => ({
         skill: typeof row.skill === "string" ? row.skill.slice(0, 40) : "unknown",
-        lessonId: typeof row.lessonId === "number" ? row.lessonId : null,
-        score: typeof row.score === "number" ? row.score : null,
+        lessonId: Number.isSafeInteger(row.lessonId) && Number(row.lessonId) > 0 ? row.lessonId : null,
+        score: typeof row.score === "number" && Number.isFinite(row.score) && row.score >= 0 && row.score <= 100 ? row.score : null,
         completedAt: typeof row.completedAt === "string" ? row.completedAt.slice(0, 40) : null,
       }))
     : [];
