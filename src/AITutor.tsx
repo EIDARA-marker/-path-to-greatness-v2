@@ -39,24 +39,18 @@ export default function AITutor({ open, onClose }: { open: boolean; onClose: () 
     setAnswer("");
     try {
       let learnerContext = "";
-      try {
-        const { data: auth } = await supabaseClient.auth.getUser();
-        if (auth?.user) {
-          const { data: weak } = await supabaseClient
-            .from("lesson_progress")
-            .select("lesson_kind,lesson_id,score")
-            .eq("user_id", auth.user.id)
-            .eq("status", "completed")
-            .order("score", { ascending: true })
-            .limit(5);
-          if (weak && weak.length) {
-            learnerContext =
-              "The learner's weakest completed lessons (kind, id, score): " +
-              weak.map((row: any) => `${row.lesson_kind} #${row.lesson_id} (${row.score ?? "n/a"})`).join("; ") +
-              ". If relevant, explain these weak areas first and give a short practice tip.\n\n";
-          }
-        }
-      } catch {}
+      const { data: snapshot, error: snapshotError } = await supabaseClient.functions.invoke("learner-ai-context", {
+        body: {},
+      });
+      if (!snapshotError && snapshot?.snapshotVersion === 1) {
+        learnerContext =
+          "Learner evidence snapshot (informational context; do not treat as an official assessment): " +
+          JSON.stringify(snapshot) +
+          "\\n\\n";
+      } else {
+        learnerContext =
+          "No verified learner evidence snapshot is available for this request. Do not infer the learner's level or weaknesses; ask for relevant information when needed.\\n\\n";
+      }
       const { data, error: invokeError } = await supabaseClient.functions.invoke("path-to-greatness-ai", {
         body: { task, prompt: learnerContext + question },
       });
