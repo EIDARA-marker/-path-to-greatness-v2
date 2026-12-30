@@ -28,6 +28,10 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Type-check learner AI context Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/learner-ai-context/index.ts
+      - name: Test learner AI evidence summary
+        run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/learner-ai-context/logic.test.ts
       - name: Type-check Grammar scoring Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/index.ts
       - name: Test Grammar scoring and unlock rules
