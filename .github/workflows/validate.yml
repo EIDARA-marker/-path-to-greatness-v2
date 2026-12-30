@@ -32,6 +32,10 @@ jobs:
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/learner-ai-context/index.ts
       - name: Test learner AI evidence summary
         run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/learner-ai-context/logic.test.ts
+      - name: Type-check AI tutor Edge Function
+        run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/path-to-greatness-ai/index.ts
+      - name: Test structured AI tutor response validation
+        run: deno test --config supabase/functions/deno.json --no-lock supabase/functions/path-to-greatness-ai/response.test.ts
       - name: Type-check Grammar scoring Edge Function
         run: deno check --config supabase/functions/deno.json --no-lock supabase/functions/grammar-score-submit/index.ts
       - name: Test Grammar scoring and unlock rules
