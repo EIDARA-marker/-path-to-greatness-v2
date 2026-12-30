@@ -208,7 +208,7 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
   if (primaryKey) {
     const primary = await callGemini(primaryKey, "primary", PRIMARY_MODEL);
     if (primary.ok) {
-      return new Response(JSON.stringify({ answer: primary.answer }), { status: 200, headers: cors });
+      return new Response(JSON.stringify({ answer: primary.answer, confidence: primary.confidence, evidenceUsed: primary.evidenceUsed, uncertainty: primary.uncertainty }), { status: 200, headers: cors });
     }
     if (!backupKey) {
       return new Response(JSON.stringify({ error: "Asosiy Gemini AI ishlamadi. Zaxira Gemini kaliti sozlanmagan.", provider_status: primary.status }), { status: 502, headers: cors });
@@ -219,12 +219,12 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
   if (backupKey) {
     const backup = await callGemini(backupKey, "backup", BACKUP_MODEL);
     if (backup.ok) {
-      return new Response(JSON.stringify({ answer: backup.answer }), { status: 200, headers: cors });
+      return new Response(JSON.stringify({ answer: backup.answer, confidence: backup.confidence, evidenceUsed: backup.evidenceUsed, uncertainty: backup.uncertainty }), { status: 200, headers: cors });
     }
     console.warn("Backup Gemini failed; trying last resort model with backup key.");
     const lastResort = await callGemini(backupKey, "backup-last-resort", LAST_RESORT_MODEL);
     if (lastResort.ok) {
-      return new Response(JSON.stringify({ answer: lastResort.answer }), { status: 200, headers: cors });
+      return new Response(JSON.stringify({ answer: lastResort.answer, confidence: lastResort.confidence, evidenceUsed: lastResort.evidenceUsed, uncertainty: lastResort.uncertainty }), { status: 200, headers: cors });
     }
     return new Response(JSON.stringify({
       error: "Asosiy va zaxira Gemini xizmatlari vaqtincha javob bermadi. Birozdan keyin qayta urinib ko'ring.",
