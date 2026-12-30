@@ -1,3 +1,4 @@
+import { parseTutorResponse } from "./response.ts";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const cors = {
@@ -170,29 +171,14 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
         console.error(`${provider} Gemini returned no text`, model, JSON.stringify(data).slice(0, 1000));
         return { ok: false as const, status: 502, model, error: "empty_response" };
       }
-      let structured: { answer?: unknown; confidence?: unknown; evidenceUsed?: unknown; uncertainty?: unknown };
-      try {
-        structured = JSON.parse(rawOutput);
-      } catch {
-        console.error(`${provider} Gemini returned invalid structured output`, model, rawOutput.slice(0, 1000));
-        return { ok: false as const, status: 502, model, error: "invalid_structured_response" };
-      }
-      if (
-        typeof structured.answer !== "string" || !structured.answer.trim() ||
-        !["high", "medium", "low"].includes(String(structured.confidence)) ||
-        !Array.isArray(structured.evidenceUsed) ||
-        !structured.evidenceUsed.every((item) => typeof item === "string") ||
-        typeof structured.uncertainty !== "string"
-      ) {
-        console.error(`${provider} Gemini structured output failed validation`, model);
+      const structured = parseTutorResponse(rawOutput);
+      if (!structured) {
+        console.error(`${provider} Gemini structured output failed validation`, model, rawOutput.slice(0, 1000));
         return { ok: false as const, status: 502, model, error: "invalid_structured_response" };
       }
       return {
         ok: true as const,
-        answer: structured.answer.trim(),
-        confidence: structured.confidence,
-        evidenceUsed: structured.evidenceUsed.slice(0, 8),
-        uncertainty: structured.uncertainty.slice(0, 1000),
+        ...structured,
         provider,
         model,
       };
