@@ -1035,7 +1035,7 @@ function expo(){
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ta.value],{type:"application/json"}));a.download="lugatquest.json";a.click()}catch(e){}}
 function impo(){
   try{const d=JSON.parse($("#ta").value);if(!Array.isArray(d.units))throw 0;
-  ask("Joriy ma’lumot almashtiriladi. Davom etasizmi?",()=>{S=Object.assign(fresh(),d);save();render();toast("Import qilindi")})}catch(e){toast("JSON noto‘g‘ri")}}
+  ask("Joriy ma’lumot almashtiriladi. Davom etasizmi?",()=>{try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"PTG_VOCAB_CLEAR"},location.origin)}catch(e){}S=Object.assign(fresh(),d);save();render();toast("Import qilindi")})}catch(e){toast("JSON noto‘g‘ri")}}
 function rf(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#ta").value=r.result;impo()};r.readAsText(f)}
 function imt(){
   let cu=null,nu=0,nwd=0;
@@ -1047,7 +1047,7 @@ function imt(){
     const p=l.split(/\s+[—–-]\s+/);
     if(p.length>=2&&cu){const en=p[0].trim(),uz=p.slice(1).join(" — ").trim();if(!cu.w.some(w=>w.en===en)){cu.w.push(nw(en,uz));nwd++}}});
   S.units.sort((a,b)=>a.n-b.n);save();render();toast(nu+" ta Unit, "+nwd+" ta so‘z qo‘shildi")}
-function rst(){ask("Hamma narsa o‘chiriladi. Ishonchingiz komilmi?",()=>{S=fresh();seed();render()})}
+function rst(){ask("Hamma narsa o‘chiriladi. Ishonchingiz komilmi?",()=>{try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"PTG_VOCAB_CLEAR"},location.origin)}catch(e){}S=fresh();seed();render()})}
 {const _rr=render;render=function(){document.body.dataset.s=R.tab;_rr()}}
 load();render();
 fetch("/apps/vocabulary-ipa.json").then(response=>response.ok?response.json():{}).then(data=>{IPA_LOOKUP=data||{};render()}).catch(()=>{});
