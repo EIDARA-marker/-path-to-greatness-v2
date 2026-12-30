@@ -81,6 +81,7 @@ Deno.serve(async (req: Request) => {
 
   // Load learner evidence inside the trusted server boundary. Never trust a client-supplied snapshot.
   let learnerEvidenceContext = "No verified learner evidence snapshot is available. Do not infer the learner's level, mastery, or weaknesses.";
+  let learnerSnapshotAvailable = false;
   const contextController = new AbortController();
   const contextTimeout = setTimeout(() => contextController.abort(), 8000);
   try {
@@ -95,7 +96,9 @@ Deno.serve(async (req: Request) => {
       signal: contextController.signal,
     });
     if (snapshotResponse.ok) {
-      learnerEvidenceContext = buildLearnerEvidenceContext(await snapshotResponse.json());
+      const snapshot = await snapshotResponse.json();
+      learnerSnapshotAvailable = snapshot?.snapshotVersion === 1;
+      learnerEvidenceContext = buildLearnerEvidenceContext(snapshot);
     } else {
       console.warn("Learner evidence snapshot unavailable", snapshotResponse.status);
     }
@@ -206,6 +209,9 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
       return {
         ok: true as const,
         ...structured,
+        uncertainty: !learnerSnapshotAvailable
+          ? [structured.uncertainty, "Shaxsiy o‘quv progressi serverdan tasdiqlanmadi; bu javob o‘quvchining umumiy darajasini tasdiqlamaydi."].filter(Boolean).join(" ")
+          : structured.uncertainty,
         provider,
         model,
       };
