@@ -43,6 +43,7 @@ export default function BattleLabVocabulary() {
     let saving = false;
     let latestSync: SyncedWord[] = [];
     let pendingSyncSignature = "";
+    let clearRequested = false;
     const sendToFrame = (words: SyncedWord[]) => {
       frameRef.current?.contentWindow?.postMessage(
         { type: "PTG_VOCAB_SYNC", userId, words },
@@ -82,8 +83,8 @@ export default function BattleLabVocabulary() {
         synced.set(String(row.source_id), progressSignature(item));
         return item;
       });
-      latestSync = words;
-      sendToFrame(words);
+      latestSync = clearRequested ? [] : words;
+      if (!clearRequested) sendToFrame(words);
       void flush();
     };
 
@@ -91,7 +92,15 @@ export default function BattleLabVocabulary() {
       if (saving || !active || !userId) return;
       saving = true;
       try {
-        while ((pending.length || pendingDeletes.size) && active) {
+        while ((pending.length || pendingDeletes.size || clearRequested) && active) {
+          if (clearRequested) {
+            clearRequested = false;
+            const { error } = await supabaseClient!.from("learning_review_items").delete()
+              .eq("user_id", userId).eq("skill", "vocabulary");
+            if (error) throw error;
+            pendingDeletes.clear();
+            synced.clear();
+          }
           for (const sourceId of [...pendingDeletes]) {
             const { error } = await supabaseClient!.from("learning_review_items").delete()
               .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId);
@@ -161,6 +170,14 @@ export default function BattleLabVocabulary() {
 
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type === "PTG_VOCAB_CLEAR") {
+        clearRequested = true;
+        latestSync = [];
+        pending = [];
+        pendingDeletes.clear();
+        void flush();
+        return;
+      }
       if (event.data?.type === "PTG_VOCAB_REMOVE") {
         const sourceId = progressKey(String(event.data.unitId ?? ""), String(event.data.word ?? ""));
         pendingDeletes.add(sourceId);

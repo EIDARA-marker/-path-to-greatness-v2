@@ -1,3 +1,5 @@
+import { parseTutorResponse } from "./response.ts";
+import { buildLearnerEvidenceContext } from "./context.ts";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const cors = {
@@ -73,9 +75,38 @@ Deno.serve(async (req: Request) => {
   }
 
   const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
-  const context = typeof body?.context === "string" ? body.context.trim().slice(0, 4000) : "";
+
   const task = typeof body?.task === "string" ? body.task.trim().slice(0, 80) : "English tutor";
   const audioPath = typeof body?.audio_path === "string" ? body.audio_path.trim() : "";
+
+  // Load learner evidence inside the trusted server boundary. Never trust a client-supplied snapshot.
+  let learnerEvidenceContext = "No verified learner evidence snapshot is available. Do not infer the learner's level, mastery, or weaknesses.";
+  let learnerSnapshotAvailable = false;
+  const contextController = new AbortController();
+  const contextTimeout = setTimeout(() => contextController.abort(), 8000);
+  try {
+    const snapshotResponse = await fetch(`${supabaseUrl}/functions/v1/learner-ai-context`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        apikey: anonKey,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+      signal: contextController.signal,
+    });
+    if (snapshotResponse.ok) {
+      const snapshot = await snapshotResponse.json();
+      learnerSnapshotAvailable = snapshot?.snapshotVersion === 1;
+      learnerEvidenceContext = buildLearnerEvidenceContext(snapshot);
+    } else {
+      console.warn("Learner evidence snapshot unavailable", snapshotResponse.status);
+    }
+  } catch (error) {
+    console.warn("Learner evidence snapshot request failed", error);
+  } finally {
+    clearTimeout(contextTimeout);
+  }
   if (!prompt || prompt.length > 15000) {
     return new Response(JSON.stringify({ error: "Prompt bo'sh yoki juda uzun." }), { status: 400, headers: cors });
   }
@@ -122,7 +153,7 @@ For Speaking when an audio part is supplied, assess the actual audio for Fluency
 
 For Reading, respect the supplied answer key and passage. Explain why each incorrect answer is wrong using passage evidence. Do not change the answer key or invent evidence. If the question/answer key is ambiguous, flag it rather than guessing.
 
-Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, Xatolar va tuzatishlar, Keyingi qadamlar. Keep feedback actionable and do not rewrite the entire learner response unless explicitly requested. For Grammar coach tasks, act as an expert English grammar teacher for an Uzbek-speaking learner. When the learner supplies a grammar question, their selected answer, the correct answer, and lesson context, explain whether the selected answer is correct and why. If incorrect, identify the exact rule they misunderstood, contrast the chosen form with the correct form, and provide a simple Uzbek explanation. Always include: 1) Natija, 2) Nima uchun, 3) Qoida sodda tilda, 4) Yangi misollar (at least two English examples with Uzbek translations), 5) Eslab qolish usuli. Adapt vocabulary and depth to the stated CEFR level. If the learner asks a follow-up, explain differently with a simpler analogy or a new example instead of repeating the same wording. Check the grammar carefully; if the supplied answer key or question appears ambiguous or wrong, say so clearly and do not blindly defend it. Do not invent rules. For a correct answer, still explain why it fits and why the most tempting alternative does not fit when relevant. Do not shame the learner.\n\nTask type: ${task}. Context: ${context}`;
+Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, Xatolar va tuzatishlar, Keyingi qadamlar. Keep feedback actionable and do not rewrite the entire learner response unless explicitly requested. For Grammar coach tasks, act as an expert English grammar teacher for an Uzbek-speaking learner. When the learner supplies a grammar question, their selected answer, the correct answer, and lesson context, explain whether the selected answer is correct and why. If incorrect, identify the exact rule they misunderstood, contrast the chosen form with the correct form, and provide a simple Uzbek explanation. Always include: 1) Natija, 2) Nima uchun, 3) Qoida sodda tilda, 4) Yangi misollar (at least two English examples with Uzbek translations), 5) Eslab qolish usuli. Adapt vocabulary and depth to the stated CEFR level. If the learner asks a follow-up, explain differently with a simpler analogy or a new example instead of repeating the same wording. Check the grammar carefully; if the supplied answer key or question appears ambiguous or wrong, say so clearly and do not blindly defend it. Do not invent rules. For a correct answer, still explain why it fits and why the most tempting alternative does not fit when relevant. Do not shame the learner.\n\nTask type: ${task}.\n\nLearner evidence context (server-verified, limited, and informational only):\n${learnerEvidenceContext}\n\nNever treat learner activity counts or average scores as official CEFR/IELTS results. Never claim that an answer key, rubric, passage, audio transcript, or lesson rule was checked unless it was actually supplied in this request. For answer-key-based feedback, explicitly state when the key or source material is missing. EvidenceUsed must contain only concrete evidence present in the learner prompt or verified snapshot; do not invent evidence.`;
 
   const parts: any[] = [];
   if (audioPart) parts.push({ text: "Evaluate the attached learner speaking recording. The transcript below may help identify the words, but use the audio itself for pronunciation and fluency criteria." }, audioPart);
@@ -130,7 +161,20 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
   const requestBody = {
     systemInstruction: { parts: [{ text: system }] },
     contents: [{ role: "user", parts }],
-    generationConfig: { maxOutputTokens: audioPart ? 1800 : 1600 },
+    generationConfig: {
+      maxOutputTokens: audioPart ? 1800 : 1600,
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: "OBJECT",
+        properties: {
+          answer: { type: "STRING", description: "Complete learner-facing tutoring response in Uzbek Latin with English examples where relevant." },
+          confidence: { type: "STRING", enum: ["high", "medium", "low"] },
+          evidenceUsed: { type: "ARRAY", items: { type: "STRING" } },
+          uncertainty: { type: "STRING", description: "State missing or insufficient evidence; use an empty string when none." },
+        },
+        required: ["answer", "confidence", "evidenceUsed", "uncertainty"],
+      },
+    },
   };
 
   async function callGemini(apiKey: string, provider: string, model: string) {
@@ -149,15 +193,28 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
         return { ok: false as const, status: response.status, model, error: "provider_error" };
       }
       const data = await response.json();
-      const answer = data?.candidates?.[0]?.content?.parts
+      const rawOutput = data?.candidates?.[0]?.content?.parts
         ?.map((part: any) => typeof part?.text === "string" ? part.text : "")
         .join("")
         .trim();
-      if (!answer) {
+      if (!rawOutput) {
         console.error(`${provider} Gemini returned no text`, model, JSON.stringify(data).slice(0, 1000));
         return { ok: false as const, status: 502, model, error: "empty_response" };
       }
-      return { ok: true as const, answer, provider, model };
+      const structured = parseTutorResponse(rawOutput);
+      if (!structured) {
+        console.error(`${provider} Gemini structured output failed validation`, model, rawOutput.slice(0, 1000));
+        return { ok: false as const, status: 502, model, error: "invalid_structured_response" };
+      }
+      return {
+        ok: true as const,
+        ...structured,
+        uncertainty: !learnerSnapshotAvailable
+          ? [structured.uncertainty, "Shaxsiy o‘quv progressi serverdan tasdiqlanmadi; bu javob o‘quvchining umumiy darajasini tasdiqlamaydi."].filter(Boolean).join(" ")
+          : structured.uncertainty,
+        provider,
+        model,
+      };
     } catch (error) {
       console.error(`${provider} Gemini request failed`, model, error);
       return { ok: false as const, status: 502, model, error: "network_error" };
@@ -170,7 +227,7 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
   if (primaryKey) {
     const primary = await callGemini(primaryKey, "primary", PRIMARY_MODEL);
     if (primary.ok) {
-      return new Response(JSON.stringify({ answer: primary.answer }), { status: 200, headers: cors });
+      return new Response(JSON.stringify({ answer: primary.answer, confidence: primary.confidence, evidenceUsed: primary.evidenceUsed, uncertainty: primary.uncertainty }), { status: 200, headers: cors });
     }
     if (!backupKey) {
       return new Response(JSON.stringify({ error: "Asosiy Gemini AI ishlamadi. Zaxira Gemini kaliti sozlanmagan.", provider_status: primary.status }), { status: 502, headers: cors });
@@ -181,12 +238,12 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
   if (backupKey) {
     const backup = await callGemini(backupKey, "backup", BACKUP_MODEL);
     if (backup.ok) {
-      return new Response(JSON.stringify({ answer: backup.answer }), { status: 200, headers: cors });
+      return new Response(JSON.stringify({ answer: backup.answer, confidence: backup.confidence, evidenceUsed: backup.evidenceUsed, uncertainty: backup.uncertainty }), { status: 200, headers: cors });
     }
     console.warn("Backup Gemini failed; trying last resort model with backup key.");
     const lastResort = await callGemini(backupKey, "backup-last-resort", LAST_RESORT_MODEL);
     if (lastResort.ok) {
-      return new Response(JSON.stringify({ answer: lastResort.answer }), { status: 200, headers: cors });
+      return new Response(JSON.stringify({ answer: lastResort.answer, confidence: lastResort.confidence, evidenceUsed: lastResort.evidenceUsed, uncertainty: lastResort.uncertainty }), { status: 200, headers: cors });
     }
     return new Response(JSON.stringify({
       error: "Asosiy va zaxira Gemini xizmatlari vaqtincha javob bermadi. Birozdan keyin qayta urinib ko'ring.",
