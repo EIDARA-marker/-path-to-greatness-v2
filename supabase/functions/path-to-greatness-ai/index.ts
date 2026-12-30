@@ -130,7 +130,20 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
   const requestBody = {
     systemInstruction: { parts: [{ text: system }] },
     contents: [{ role: "user", parts }],
-    generationConfig: { maxOutputTokens: audioPart ? 1800 : 1600 },
+    generationConfig: {
+      maxOutputTokens: audioPart ? 1800 : 1600,
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: "OBJECT",
+        properties: {
+          answer: { type: "STRING", description: "Complete learner-facing tutoring response in Uzbek Latin with English examples where relevant." },
+          confidence: { type: "STRING", enum: ["high", "medium", "low"] },
+          evidenceUsed: { type: "ARRAY", items: { type: "STRING" } },
+          uncertainty: { type: "STRING", description: "State missing or insufficient evidence; use an empty string when none." },
+        },
+        required: ["answer", "confidence", "evidenceUsed", "uncertainty"],
+      },
+    },
   };
 
   async function callGemini(apiKey: string, provider: string, model: string) {
@@ -149,15 +162,40 @@ Structure the response with clear headings: Natija, Mezonlar, Kuchli tomonlar, X
         return { ok: false as const, status: response.status, model, error: "provider_error" };
       }
       const data = await response.json();
-      const answer = data?.candidates?.[0]?.content?.parts
+      const rawOutput = data?.candidates?.[0]?.content?.parts
         ?.map((part: any) => typeof part?.text === "string" ? part.text : "")
         .join("")
         .trim();
-      if (!answer) {
+      if (!rawOutput) {
         console.error(`${provider} Gemini returned no text`, model, JSON.stringify(data).slice(0, 1000));
         return { ok: false as const, status: 502, model, error: "empty_response" };
       }
-      return { ok: true as const, answer, provider, model };
+      let structured: { answer?: unknown; confidence?: unknown; evidenceUsed?: unknown; uncertainty?: unknown };
+      try {
+        structured = JSON.parse(rawOutput);
+      } catch {
+        console.error(`${provider} Gemini returned invalid structured output`, model, rawOutput.slice(0, 1000));
+        return { ok: false as const, status: 502, model, error: "invalid_structured_response" };
+      }
+      if (
+        typeof structured.answer !== "string" || !structured.answer.trim() ||
+        !["high", "medium", "low"].includes(String(structured.confidence)) ||
+        !Array.isArray(structured.evidenceUsed) ||
+        !structured.evidenceUsed.every((item) => typeof item === "string") ||
+        typeof structured.uncertainty !== "string"
+      ) {
+        console.error(`${provider} Gemini structured output failed validation`, model);
+        return { ok: false as const, status: 502, model, error: "invalid_structured_response" };
+      }
+      return {
+        ok: true as const,
+        answer: structured.answer.trim(),
+        confidence: structured.confidence,
+        evidenceUsed: structured.evidenceUsed.slice(0, 8),
+        uncertainty: structured.uncertainty.slice(0, 1000),
+        provider,
+        model,
+      };
     } catch (error) {
       console.error(`${provider} Gemini request failed`, model, error);
       return { ok: false as const, status: 502, model, error: "network_error" };
