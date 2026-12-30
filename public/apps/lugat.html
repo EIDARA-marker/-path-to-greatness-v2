@@ -1092,6 +1092,37 @@ window.addEventListener("message",function(event){
     w.b=Math.max(0,Math.min(20,Number(item.repetitions)||0));
     w.x=Math.max(0,Number(item.wrongCount)||0);
   });
+  const pendingImportKey="lq1:pending-imported:"+ACCOUNT_ID;
+  if(!localStorage.getItem(pendingImportKey)){
+    try{
+      const pendingData=JSON.parse(localStorage.getItem("lq1:pending")||"null");
+      const pendingLearned=(pendingData?.units||[]).some(unit=>Array.isArray(unit.w)&&unit.w.some(word=>word?.l));
+      if(pendingLearned&&window.confirm("Hisobga ulanishdan oldin shu qurilmada yodlangan so‘zlar bor. Ularni akkauntingizdagi lug‘at progressiga qo‘shamizmi?")){
+        for(const pendingUnit of pendingData.units){
+          if(!pendingUnit?.id||!Array.isArray(pendingUnit.w))continue;
+          const pendingWords=pendingUnit.w.filter(word=>word?.l);
+          if(!pendingWords.length)continue;
+          let target=S.units.find(unit=>String(unit.id)===String(pendingUnit.id));
+          if(!target){
+            target={id:String(pendingUnit.id),n:Number(pendingUnit.n)||0,t:String(pendingUnit.t||"Imported unit"),w:[]};
+            S.units.push(target);
+          }
+          for(const pendingWord of pendingWords){
+            const existing=target.w.find(word=>wordKey(word)===wordKey(pendingWord));
+            if(!existing){target.w.push({...pendingWord});continue;}
+            if(!existing.l||String(pendingWord.l)>String(existing.l)){
+              existing.l=pendingWord.l;
+              existing.d=pendingWord.d||pendingWord.l;
+              existing.b=Math.max(0,Number(pendingWord.b)||0);
+              existing.x=Math.max(0,Number(pendingWord.x)||0);
+            }
+          }
+        }
+        S.units.sort((a,b)=>(Number(a.n)||0)-(Number(b.n)||0));
+      }
+      localStorage.setItem(pendingImportKey,"true");
+    }catch(e){}
+  }
   SYNC_READY=true;
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}
   render();save();
