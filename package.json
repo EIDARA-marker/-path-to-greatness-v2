@@ -11,7 +11,7 @@
     "validate:grammar": "node tools/validate-grammar.mjs",
     "validate:vocabulary": "node tools/validate-vocabulary.mjs",
     "predev": "node tools/build-reading-client-bank.mjs",
-    "prebuild": "node tools/build-reading-client-bank.mjs"
+    "prebuild": "node tools/build-reading-client-bank.mjs && node tools/validate-vocabulary.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
