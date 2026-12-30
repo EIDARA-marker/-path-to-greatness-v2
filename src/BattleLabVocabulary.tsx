@@ -172,6 +172,7 @@ export default function BattleLabVocabulary() {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
       if (event.data?.type === "PTG_VOCAB_CLEAR") {
         clearRequested = true;
+        latestSync = [];
         pending = [];
         pendingDeletes.clear();
         void flush();
