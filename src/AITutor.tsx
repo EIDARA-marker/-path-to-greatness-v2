@@ -42,21 +42,8 @@ export default function AITutor({ open, onClose }: { open: boolean; onClose: () 
     setConfidence("");
     setUncertainty("");
     try {
-      let learnerContext = "";
-      const { data: snapshot, error: snapshotError } = await supabaseClient.functions.invoke("learner-ai-context", {
-        body: {},
-      });
-      if (!snapshotError && snapshot?.snapshotVersion === 1) {
-        learnerContext =
-          "Learner evidence snapshot (informational context; do not treat as an official assessment): " +
-          JSON.stringify(snapshot) +
-          "\n\n";
-      } else {
-        learnerContext =
-          "No verified learner evidence snapshot is available for this request. Do not infer the learner's level or weaknesses; ask for relevant information when needed.\\n\\n";
-      }
       const { data, error: invokeError } = await supabaseClient.functions.invoke("path-to-greatness-ai", {
-        body: { task, prompt: learnerContext + question },
+        body: { task, prompt: question },
       });
       if (invokeError) throw invokeError;
       if (!data?.answer) throw new Error("AI javobi kelmadi.");
