@@ -83,9 +83,21 @@ inlineScripts.forEach((match, index) => {
   }
 });
 
+const coreExampleGroups = new Map();
+for (const entry of core.entries ?? []) {
+  const example = normalise(entry.exampleEn);
+  if (!example) continue;
+  const words = coreExampleGroups.get(example) ?? [];
+  words.push(entry.word);
+  coreExampleGroups.set(example, words);
+}
+const duplicateCoreExamples = [...coreExampleGroups.entries()]
+  .filter(([, words]) => words.length > 1);
+
 const errors = [];
 if (missing.length) errors.push("Missing IPA for: " + missing.join(", "));
 if (malformed.length) errors.push("Malformed IPA values: " + malformed.map(([word]) => word).join(", "));
+if (duplicateCoreExamples.length) errors.push("Duplicate Core Vocabulary examples: " + duplicateCoreExamples.map(([example, words]) => words.join(" / ") + " => " + example).join("; "));
 errors.push(...syntaxErrors);
 
 if (errors.length) {
@@ -98,3 +110,4 @@ console.log("Vocabulary validation passed.");
 console.log("Existing vocabulary headwords checked: " + allWords.length + ".");
 console.log("IPA entries: " + Object.keys(ipa).length + "; missing: 0; malformed: 0.");
 console.log("Inline Lug‘at JavaScript blocks syntax-checked: " + inlineScripts.length + ".");
+console.log("Core Vocabulary duplicate examples: 0.");
