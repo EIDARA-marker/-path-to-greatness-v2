@@ -33,20 +33,24 @@ export default function AdminPanel(){
  const [allowed,setAllowed]=useState(false),[checking,setChecking]=useState(true),[section,setSection]=useState(configs[0].key);
  const [rows,setRows]=useState<any[]>([]),[form,setForm]=useState<Record<string,any>>({}),[editing,setEditing]=useState<string|number|null>(null);
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState("");
+ const [page,setPage]=useState(0),[search,setSearch]=useState(""),[totalRows,setTotalRows]=useState(0);
+ const pageSize=50;
  const config=useMemo(()=>configs.find(x=>x.key===section)??configs[0],[section]);
  const load=useCallback(async()=>{
   if(!supabaseClient||config.userPanel)return;
   setBusy(true);
-  const {data,error}=await supabaseClient.from(config.table).select("*").order(config.order,{ascending:true}).limit(1000);
+  let query=supabaseClient.from(config.table).select("*",{count:"exact"}).order(config.order,{ascending:true});
+  if(search.trim())query=query.ilike(config.titleField,`%${search.trim().replace(/[\\%_]/g, "\\$&")}%`);
+  const {data,error,count}=await query.range(page*pageSize,(page+1)*pageSize-1);
   if(error)setNotice(error.message);
-  else if(config.key==="questions"&&(data??[]).length){
+  else {setTotalRows(count??0);if(config.key==="questions"&&(data??[]).length){
    const {data:keys,error:keyError}=await supabaseClient.rpc("admin_get_quiz_answer_keys",{p_question_ids:(data??[]).map((row:any)=>row.id)});
    if(keyError)setNotice("Javob kalitlari yuklanmadi: "+keyError.message);
    const keyMap=new Map((keys??[]).map((item:any)=>[Number(item.question_id),item.answer_value]));
    setRows((data??[]).map((row:any)=>({...row,correct_answer:keyMap.get(Number(row.id))??""})));
-  }else setRows(data??[]);
+  }else setRows(data??[]);}
   setBusy(false);
- },[config]);
+ },[config,page,search]);
  useEffect(()=>{let live=true;(async()=>{if(!supabaseClient){if(live){setNotice("Supabase sozlamalari topilmadi.");setChecking(false);}return;}
   const {data,error}=await supabaseClient.rpc("current_user_is_admin");
   if(live){setAllowed(!error&&data===true);if(error)setNotice("Admin huquqini tekshirib bo‘lmadi: "+error.message);setChecking(false);}
@@ -95,13 +99,13 @@ export default function AdminPanel(){
  if(!allowed)return <div className="word"><Lock/><h2>Ruxsat yo‘q</h2><p>Bu bo‘lim faqat tasdiqlangan Super Admin va administratorlar uchun.</p>{notice&&<div className="notice">{notice}</div>}</div>;
  if(config.userPanel)return <div className="word admin-panel">
   <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Foydalanuvchilarga Pro, QC, XP va admin huquqi berish</small></div></div>
-  <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>
+  <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");setPage(0);setSearch("");setTotalRows(0);setPage(0);setSearch("");setTotalRows(0);}}>{c.label}</button>)}</div>
   <div style={{marginTop:16}}><AdminUsers/></div>
  </div>;
  return <div className="word admin-panel">
   <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><ShieldCheck/><div><h2>Admin boshqaruv paneli</h2><small>Kontentni xavfsiz boshqarish · RLS orqali himoyalangan</small></div></div>
   <div className="vocab-modebar" style={{flexWrap:"wrap",marginTop:16}}>{configs.map(c=><button key={c.key} className={section===c.key?"sel":""} onClick={()=>{setSection(c.key);setForm({});setEditing(null);setNotice("");}}>{c.label}</button>)}</div>
-  <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"16px 0"}}><b>{config.label}</b><span>{rows.length} ta yozuv (1000 tagacha ko‘rsatiladi)</span><button onClick={beginNew}><Plus size={16}/> Yangi qo‘shish</button><button onClick={()=>void load()} disabled={busy}><RefreshCw size={16}/> Yangilash</button></div>
+  <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"16px 0"}}><b>{config.label}</b><span>{totalRows} ta yozuv · {page+1}-sahifa</span><input aria-label="Yozuvlarni qidirish" placeholder={`${config.label} ichidan qidirish…`} value={search} onChange={e=>{setSearch(e.target.value);setPage(0);}} style={{minWidth:190}}/><button onClick={beginNew}><Plus size={16}/> Yangi qo‘shish</button><button onClick={()=>void load()} disabled={busy}><RefreshCw size={16}/> Yangilash</button></div>
   {notice&&<div className="notice">{notice}</div>}
   {Object.keys(form).length>0&&<section className="example" style={{display:"grid",gap:10}}>
    <h3>{editing===null?"Yangi yozuv":"Yozuvni tahrirlash"}</h3>
@@ -115,5 +119,6 @@ export default function AdminPanel(){
    <div><b>#{row.id} · {String(row[config.titleField]??"Untitled").slice(0,110)}</b><small style={{display:"block"}}>{row.cefr_level??row.content_type??""} {row.is_published===false||row.published===false?"· Draft":"· Published"} · {String(row.correct_answer??"").trim()?"Javob kiritilgan":"JAVOB KUTILMOQDA"}</small></div>
    <div style={{display:"flex",gap:6}}><button onClick={()=>beginEdit(row)}>Tahrirlash</button><button onClick={()=>void remove(row.id)} disabled={busy}><Trash2 size={15}/></button></div>
   </div>)}</div>
+  <div style={{display:"flex",gap:8,alignItems:"center",justifyContent:"center",marginTop:16,flexWrap:"wrap"}}><button onClick={()=>setPage(p=>Math.max(0,p-1))} disabled={busy||page===0}>Oldingi</button><span>{totalRows===0?0:page*pageSize+1}–{Math.min((page+1)*pageSize,totalRows)} / {totalRows}</span><button onClick={()=>setPage(p=>p+1)} disabled={busy||(page+1)*pageSize>=totalRows}>Keyingi</button></div>
  </div>;
 }

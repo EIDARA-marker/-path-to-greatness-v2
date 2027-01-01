@@ -43,15 +43,25 @@ Deno.serve(async (req) => {
       });
       if (configWriteError) return new Response("webhook config save failed", { status: 500 });
     }
-    const { data: rows, error } = await supabase
-      .from("user_preferences")
-      .select("user_id,reminder_time,telegram_chat_id,telegram_last_sent,reminder_tz_offset")
-      .eq("reminder_enabled", true)
-      .not("telegram_chat_id", "is", null);
-    if (error) return new Response("db error: " + error.message, { status: 500 });
+    const rows: Array<{user_id:string;reminder_time:string|null;telegram_chat_id:string;telegram_last_sent:string|null;reminder_tz_offset:number|null}> = [];
+    const pageSize = 500;
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await supabase
+        .from("user_preferences")
+        .select("user_id,reminder_time,telegram_chat_id,telegram_last_sent,reminder_tz_offset")
+        .eq("reminder_enabled", true)
+        .not("telegram_chat_id", "is", null)
+        .order("user_id", { ascending: true })
+        .range(from, from + pageSize - 1);
+      if (error) return new Response("db error: " + error.message, { status: 500 });
+      rows.push(...(data ?? []));
+      if ((data?.length ?? 0) < pageSize) break;
+    }
     const now = new Date();
     let sent = 0;
-    for (const row of rows || []) {
+    let failed = 0;
+    let updated = 0;
+    for (const row of rows) {
       const offset = (row.reminder_tz_offset ?? 0);
       const local = new Date(now.getTime() - offset * 60000);
       const today = local.toISOString().slice(0, 10);
@@ -66,12 +76,17 @@ Deno.serve(async (req) => {
           text: "⏰ LVLUP — mashq vaqti keldi! Bugungi missiyalarni bajaring va streakni saqlang 🔥",
         }),
       });
-      if (res.ok) {
-        await supabase.from("user_preferences").update({ telegram_last_sent: today }).eq("user_id", row.user_id);
-        sent++;
+      const telegramResult = await res.json().catch(() => ({}));
+      if (res.ok && telegramResult?.ok === true) {
+        const { error: updateError } = await supabase.from("user_preferences").update({ telegram_last_sent: today }).eq("user_id", row.user_id);
+        if (updateError) failed++;
+        else { sent++; updated++; }
+      } else {
+        failed++;
+        console.error("Telegram reminder delivery failed", { user_id: row.user_id, status: res.status, description: telegramResult?.description });
       }
     }
-    return new Response(JSON.stringify({ sent }), { headers: { "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ scanned: rows.length, sent, failed, last_sent_updated: updated }), { headers: { "Content-Type": "application/json" } });
   } catch (e) {
     console.error("Telegram reminder error", e);
     return new Response("error", { status: 500 });
