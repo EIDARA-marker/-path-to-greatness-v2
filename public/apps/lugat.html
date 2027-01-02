@@ -1082,10 +1082,20 @@ window.addEventListener("message",function(event){
     seedInUsePdf();seedCefr();seedAdditional();
   }
   const byKey=new Map(all().map(x=>[String(x.u)+":"+wordKey(x.w),x.w]));
-  const byWord=new Map(all().map(x=>[wordKey(x.w),x.w]));
+  const byWord=new Map();
+  all().forEach(x=>{
+    const key=wordKey(x.w),matches=byWord.get(key)||[];
+    matches.push(x.w);byWord.set(key,matches);
+  });
   event.data.words.forEach(item=>{
-    const key=String(item.unitId||"")+":"+String(item.word||"").trim().toLowerCase().replace(/\s+/g," ");
-    const w=byKey.get(key)||byWord.get(String(item.word||"").trim().toLowerCase().replace(/\s+/g," "));
+    const normalizedWord=wordKey(String(item.word||""));
+    const unitId=String(item.unitId||"").trim();
+    const key=unitId+":"+normalizedWord;
+    // Never attach a progress record with a known Unit ID to a different Unit.
+    // Legacy records without a Unit ID are imported only when the word is unique.
+    const exact=unitId?byKey.get(key):null;
+    const legacyMatches=unitId?[]:(byWord.get(normalizedWord)||[]);
+    const w=exact||(legacyMatches.length===1?legacyMatches[0]:null);
     if(!w)return;
     if(item.learnedAt)w.l=String(item.learnedAt).slice(0,10);
     if(item.dueAt)w.d=String(item.dueAt).slice(0,10);
