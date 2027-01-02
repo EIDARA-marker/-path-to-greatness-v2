@@ -20,7 +20,7 @@ This is a source/PR/CI audit, not a live signed-in end-to-end audit. A passing G
 
 ## Immediate blockers observed
 
-1. PR #59's first Validate application run failed at the Vocabulary IPA validator. The branch introduced the corrected phrase `at the crack of dawn` without a matching phrase IPA entry. A phrase IPA entry has now been added to the PR branch; the new CI run must finish before the PR can be considered green.
+1. PR #59's first Validate application run failed at the Vocabulary IPA validator because the phrase `at the crack of dawn` had no matching IPA entry. The entry was added on the PR branch. The subsequent `Validate application` and `Build Check` runs both completed successfully for head `f713d969861fcb9d212e43756a88c3f72598075e`. This clears the automated validation blocker; editorial review and integration are still pending.
 2. PRs #56–#60 each modify the same large `public/apps/lugat.html` file from the same `main` baseline. They must be integrated and regression-tested as a coordinated set; merging them blindly one by one risks conflicts or overwriting one another's edits.
 3. Multiple substantial PRs are still drafts or have dirty merge states. Their existence does not mean their changes are part of `main`.
 4. The README's feature/status description is inconsistent with the newer implementation and PR history; it needs a source-verified update after the implementation inventory is complete.
