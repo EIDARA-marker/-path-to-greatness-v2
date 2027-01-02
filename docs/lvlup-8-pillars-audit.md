@@ -40,3 +40,10 @@ This is a source/PR/CI audit, not a live signed-in end-to-end audit. A passing G
 ## Completion rule
 
 A pillar may be marked complete only after code review, automated checks, and the relevant end-to-end/security/content checks have passed. Draft PRs, source-only changes, and successful builds alone are not completion evidence.
+
+## Execution update — 2027-01-02
+
+- PR #59 automated checks now pass after adding the missing IPA entry: both `Validate application` and `Build Check` succeeded for the corrected head.
+- PR #56–#60 have been consolidated into draft PR #62, `Integrate coordinated Vocabulary quality fixes (#56–#60)`, rather than being merged independently. The integration includes exact-unit progress matching, CEFR duplicate-level resolution, expected-count labels for the two sets with known expected counts, synonym/near-expression wording and data edits, A-list translation updates, and the missing IPA entry.
+- PR #62's GitHub Actions validation was still running at the time of this update. Its Vercel status was a Preview deployment, not a production deployment. The PR remains draft and must not be merged until CI and editorial/regression checks pass.
+- No production deployment and no Supabase migration/function deployment were performed.
