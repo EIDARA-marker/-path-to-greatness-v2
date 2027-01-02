@@ -1095,8 +1095,10 @@ function imt(){
     if(p.length>=2&&cu){const en=p[0].trim(),uz=p.slice(1).join(" — ").trim();if(!cu.w.some(w=>w.en===en)){cu.w.push(nw(en,uz));nwd++}}});
   S.units.sort((a,b)=>a.n-b.n);save();render();toast(nu+" ta Unit, "+nwd+" ta so‘z qo‘shildi")}
 function rst(){ask("Hamma narsa o‘chiriladi. Ishonchingiz komilmi?",()=>{
-  // Clear the same learned records from the account, not only this browser.
-  if(ACCOUNT_ID&&SYNC_READY)all().filter(x=>x.w.l).forEach(x=>removeSyncedProgress(x.u,x.w));
+  // Clear every server-side vocabulary row, including legacy rows not in this word bank.
+  if(ACCOUNT_ID&&SYNC_READY&&window.parent&&window.parent!==window){
+    window.parent.postMessage({type:"PTG_VOCAB_CLEAR_ALL"},location.origin);
+  }
   S=fresh();seed();render();
 })}
 {const _rr=render;render=function(){document.body.dataset.s=R.tab;_rr()}}
