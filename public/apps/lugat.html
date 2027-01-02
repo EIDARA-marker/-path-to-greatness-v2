@@ -873,7 +873,7 @@ function mergeInUseTranslation(unit,word,translation,source){
   return false;
  }
  const primary=matches.find(w=>w.source==="inuse")||matches[0];
- const variants=[...new Set([...matches.map(w=>w.uz),translation].flatMap(x=>String(x||"").split(/\\s*(?:;|\\/|,)\\s*/)).map(x=>x.trim()).filter(Boolean))];
+ const variants=[...new Set([...matches.map(w=>w.uz),translation].flatMap(x=>String(x||"").split(/\s*(?:;|\/|,)\s*/)).map(x=>x.trim()).filter(Boolean))];
  const merged=variants.join("; ");
  let changed=false;
  if(primary.uz!==merged){primary.uz=merged;changed=true;}
