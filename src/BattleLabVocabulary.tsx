@@ -40,6 +40,7 @@ export default function BattleLabVocabulary() {
     const synced = new Map<string, string>();
     let pending: SyncedWord[] = [];
     const pendingDeletes = new Set<string>();
+    let clearAllRequested = false;
     let saving = false;
     let latestSync: SyncedWord[] = [];
     let pendingSyncSignature = "";
@@ -91,7 +92,23 @@ export default function BattleLabVocabulary() {
       if (saving || !active || !userId) return;
       saving = true;
       try {
-        while ((pending.length || pendingDeletes.size) && active) {
+        while ((clearAllRequested || pending.length || pendingDeletes.size) && active) {
+          if (clearAllRequested) {
+            clearAllRequested = false;
+            const afterClear = pending;
+            pending = [];
+            pendingDeletes.clear();
+            const { error } = await supabaseClient!.from("learning_review_items").delete()
+              .eq("user_id", userId).eq("skill", "vocabulary");
+            if (error) {
+              clearAllRequested = true;
+              pending = [...afterClear, ...pending];
+              throw error;
+            }
+            synced.clear();
+            pending = [...afterClear, ...pending];
+            continue;
+          }
           for (const sourceId of [...pendingDeletes]) {
             const { error } = await supabaseClient!.from("learning_review_items").delete()
               .eq("user_id", userId).eq("skill", "vocabulary").eq("source_id", sourceId);
@@ -102,6 +119,7 @@ export default function BattleLabVocabulary() {
           const batch = pending;
           pending = [];
           for (let index = 0; index < batch.length; index += 1) {
+            if (clearAllRequested) break;
             const item = batch[index];
             if (!item.word.trim()) continue;
             const sourceId = progressKey(item.unitId, item.word);
@@ -145,7 +163,7 @@ export default function BattleLabVocabulary() {
             synced.set(sourceId, signature);
           }
         }
-        if (pendingSyncSignature) {
+        if (!clearAllRequested && pendingSyncSignature) {
           frameRef.current?.contentWindow?.postMessage(
             { type: "PTG_VOCAB_SYNC_ACK", signature: pendingSyncSignature },
             window.location.origin,
@@ -161,6 +179,15 @@ export default function BattleLabVocabulary() {
 
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type === "PTG_VOCAB_CLEAR_ALL") {
+        if (!userId) return;
+        pending = [];
+        pendingDeletes.clear();
+        pendingSyncSignature = "";
+        clearAllRequested = true;
+        void flush();
+        return;
+      }
       if (event.data?.type === "PTG_VOCAB_REMOVE") {
         const sourceId = progressKey(String(event.data.unitId ?? ""), String(event.data.word ?? ""));
         pendingDeletes.add(sourceId);
